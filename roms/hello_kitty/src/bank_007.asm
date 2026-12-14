@@ -7,7 +7,11 @@ SECTION "ROM Bank $007", ROMX[$4000], BANK[$7]
 
 ; ================================================================================================================
 ; Mode1A_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $1A (word 0 of Mode1A_StateTable).
+; Hello Kitty Pocket Camera: Mode $1A set-up, the same code as mode $19: two far calls, two far copies, the tile
+; toggle at line $1F, one object, the LCD; photo 0 loaded (`Photo_LoadToBufferAndVram`) and its frame drawn
+; (`wSlotTagBorder` to `wMode06_State00_D931`, `FrameRec_LoadDefault`); a fade in to state 1. Nothing in the ROM
+; enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it shows an empty flower-
+; and-apple frame.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
 ;     Oam_ClearShadow (+ 3 more)
@@ -64,7 +68,7 @@ Mode1A_State00::
 
 ; ================================================================================================================
 ; Mode1A_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $1A (word 1 of Mode1A_StateTable).
+; Hello Kitty Pocket Camera: Mode $1A: B fades to the Play menu.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -116,7 +120,11 @@ Mode1A_StateTable::
 
 ; ================================================================================================================
 ; Mode1B_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $1B (word 0 of Mode1B_StateTable).
+; Hello Kitty Pocket Camera: Mode $1B, the printing screens' fruit game on its own: two far calls, the choice flag
+; cleared, two far copies, the LCD, the printing game's music; the catches `wMode06_State23_D94F` cleared and 7
+; fruits to fall (`wMode06_State10_D950`); the catches and the record (`wPrintGameRecord`) in two digits ($97A0,
+; $97D0); the game's four objects; a fade in to state 1. Nothing in the ROM enters this mode
+; (roms/hello_kitty/README.md, The modes seen only by forcing).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
 ;     Object_Create (+ 1 more)
@@ -189,7 +197,8 @@ Mode1B_State00::
 
 ; ================================================================================================================
 ; Mode1B_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $1B (word 1 of Mode1B_StateTable).
+; Hello Kitty Pocket Camera: Mode $1B: bit 1 of the choice flag or SELECT fades to the Play menu (the catches are
+; never added to the Kitts).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew, wMode07_StateTable_D8E0
@@ -255,7 +264,11 @@ Mode1B_StateTable::
 
 ; ================================================================================================================
 ; Mode1C_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $1C (word 0 of Mode1C_StateTable).
+; Hello Kitty Pocket Camera: Mode $1C set-up, the same code as mode $19: two far calls, two far copies, the tile
+; toggle at line $1F, one object, the LCD; photo 0 loaded (`Photo_LoadToBufferAndVram`) and its frame drawn
+; (`wSlotTagBorder` to `wMode06_State00_D931`, `FrameRec_LoadDefault`); a fade in to state 1. Nothing in the ROM
+; enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it shows an empty flower-
+; and-apple frame.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
 ;     Oam_ClearShadow (+ 3 more)
@@ -312,7 +325,7 @@ Mode1C_State00::
 
 ; ================================================================================================================
 ; Mode1C_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $1C (word 1 of Mode1C_StateTable).
+; Hello Kitty Pocket Camera: Mode $1C: B fades to the Play menu.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -2276,7 +2289,8 @@ Mode12_StateTable::
 
 ; ================================================================================================================
 ; Mode13_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $13 (word 0 of Mode13_StateTable).
+; Hello Kitty Pocket Camera: Mode $13: an empty state. Nothing in the ROM enters this mode
+; (roms/hello_kitty/README.md, The modes seen only by forcing).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

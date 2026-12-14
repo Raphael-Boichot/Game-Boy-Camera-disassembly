@@ -7,7 +7,9 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 
 ; ================================================================================================================
 ; Mode15_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $15 (word 0 of Mode15_StateTable).
+; Hello Kitty Pocket Camera: Mode $15 set-up: two far calls, one object, the LCD; a fade in to state 1. Nothing in
+; the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it draws no
+; graphics of its own.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_CreateWithParam,
 ;     Serial_SetFarCallback
@@ -45,7 +47,7 @@ Mode15_State00::
 
 ; ================================================================================================================
 ; Mode15_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $15 (word 1 of Mode15_StateTable).
+; Hello Kitty Pocket Camera: Mode $15: SELECT fades to the Play menu (mode $04 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -97,7 +99,9 @@ Mode15_StateTable::
 
 ; ================================================================================================================
 ; Mode16_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $16 (word 0 of Mode16_StateTable).
+; Hello Kitty Pocket Camera: Mode $16 set-up: two far calls, two objects, the LCD; a fade in to state 1. Nothing
+; in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it draws no
+; graphics of its own.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_CreateWithParam,
 ;     Serial_SetFarCallback
@@ -136,7 +140,7 @@ Mode16_State00::
 
 ; ================================================================================================================
 ; Mode16_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $16 (word 1 of Mode16_StateTable).
+; Hello Kitty Pocket Camera: Mode $16: SELECT fades to the Play menu (mode $04 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -188,7 +192,9 @@ Mode16_StateTable::
 
 ; ================================================================================================================
 ; Mode17_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $17 (word 0 of Mode17_StateTable).
+; Hello Kitty Pocket Camera: Mode $17 set-up, an unnumbered print-error picture: two far calls, two far copies
+; (tiles 14:4000, map 2D:7820), the LCD; a fade in to state 1. Nothing in the ROM enters this mode
+; (roms/hello_kitty/README.md, The modes seen only by forcing).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Serial_SetFarCallback
 ; Listed in: Mode17_StateTable
@@ -230,7 +236,7 @@ Mode17_State00::
 
 ; ================================================================================================================
 ; Mode17_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $17 (word 1 of Mode17_StateTable).
+; Hello Kitty Pocket Camera: Mode $17: SELECT fades to the Play menu (mode $04 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -385,7 +391,10 @@ Mode18_StateTable::
 
 ; ================================================================================================================
 ; Mode19_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $19 (word 0 of Mode19_StateTable).
+; Hello Kitty Pocket Camera: Mode $19 set-up: two far calls, two far copies, the tile toggle at line $1F, one
+; object, the LCD; photo 0 loaded (`Photo_LoadToBufferAndVram`) and its frame drawn (`wSlotTagBorder` to
+; `wMode06_State00_D931`, `FrameRec_LoadDefault`); a fade in to state 1. Nothing in the ROM enters this mode
+; (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it shows an empty flower-and-apple frame.
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
 ;     Oam_ClearShadow (+ 3 more)
@@ -442,7 +451,7 @@ Mode19_State00::
 
 ; ================================================================================================================
 ; Mode19_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $19 (word 1 of Mode19_StateTable).
+; Hello Kitty Pocket Camera: Mode $19: B fades to the Play menu (mode $04 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
@@ -7429,7 +7438,12 @@ Mode09_StateTable::
 
 ; ================================================================================================================
 ; Mode1D_State00
-; Hello Kitty Pocket Camera: Handler of state $00 of mode $1D (word 0 of Mode1D_StateTable).
+; Hello Kitty Pocket Camera: Mode $1D set-up: objects cleared, the LCD idle; then `Copy_FarInline` with arguments
+; laid out for a 4-byte form ($9000, $0800): the routine reads 7 bytes, so it takes the next `call` as part of its
+; arguments (a copy of $0245 bytes from 00:9000 to $CD08) and returns onto the last 4 bytes, which run as `nop /
+; sbc b / nop / inc b` (the listing shows them so); the frame callback, the LCD; state 1. Nothing in the ROM
+; enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). (The other 115 calls of
+; `Copy_FarInline` all have 7 bytes; that these 4 were meant for an older or another inline routine is I.)
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Far_Call, Lcd_SetupInline, Serial_SetFarCallback, Stat_SetIdle
 ; Writes: hState
@@ -7467,7 +7481,8 @@ Mode1D_State00::
 
 ; ================================================================================================================
 ; Mode1D_State01
-; Hello Kitty Pocket Camera: Handler of state $01 of mode $1D (word 1 of Mode1D_StateTable).
+; Hello Kitty Pocket Camera: Mode $1D: SELECT moves to the next state and turns the LCD off (`wLcdcShadow` 0); a
+; byte counter (`wDoodleFromShutterbug`) goes up every frame.
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNew
 ; Writes: wLcdcShadow
@@ -7494,7 +7509,7 @@ jr_006_6d5c:
 
 ; ================================================================================================================
 ; Mode1D_State02
-; Hello Kitty Pocket Camera: Handler of state $02 of mode $1D (word 2 of Mode1D_StateTable).
+; Hello Kitty Pocket Camera: Mode $1D: two far calls, the LCD idle, then set up again; state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Lcd_SetupInline, Stat_SetIdle
 ; Writes: hState
@@ -7525,7 +7540,8 @@ Mode1D_State02::
 
 ; ================================================================================================================
 ; Mode1D_State03
-; Hello Kitty Pocket Camera: Handler of state $03 of mode $1D (word 3 of Mode1D_StateTable).
+; Hello Kitty Pocket Camera: Mode $1D: every frame the OAM list emptied (`wOamUsedEnd` 0) and the counter
+; `wDoodleFromShutterbug` + 1.
 ; -- cross-references, generated from the code --
 ; Writes: wOamUsedEnd
 ; Takes the address of: wDoodleFromShutterbug

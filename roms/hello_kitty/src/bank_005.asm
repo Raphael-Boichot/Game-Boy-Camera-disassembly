@@ -2202,9 +2202,8 @@ Mode02_State0A::
 
 ; ================================================================================================================
 ; Unused_Mode02_State0C
-; Hello Kitty Pocket Camera: Handler of state $0C of mode $02 (word 12 of Mode02_StateTable): nothing enters it
-; (no store of state $0C for mode $02, no ModeState_Set / inline / saved return with (2, $0C): byte search of the
-; ROM). (I)
+; Hello Kitty Pocket Camera: Camera state $0C, which nothing sets: the plane masks set from
+; `wUnused_Mode02_State0C_D930` (`Unused_TakePhotos_SetPlaneMasks`), then state 1.
 ; -- cross-references, generated from the code --
 ; Calls: Serial_SetFarCallback, Unused_TakePhotos_SetPlaneMasks
 ; Reads: wUnused_Mode02_State0C_D930

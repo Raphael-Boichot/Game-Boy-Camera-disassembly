@@ -669,7 +669,7 @@ bank,addr,place,label,tag,text
 05,4CAF,header,Mode02_State08,C,"Hello Kitty Pocket Camera: Waits until the slide started by Left / Right ends (bit 7 of `wMode06_State0E_D8D3`), then back to the live view (state 1)."
 05,4CC3,header,Mode02_State09,C,"Hello Kitty Pocket Camera: Opens the exposure overlay (Start held in the live view): frame record $21, its tiles (23:7950, $300 bytes to $8C00), the key repeat, two objects, the overlay's callback (`TakePhotos_FrameCallback2`); state 1."
 05,4CF4,header,Mode02_State0A,C,Hello Kitty Pocket Camera: One exposure step with no capture: the exposure from the brightness (`Cam_PopcountLevelByIndex`) and the dither matrix from the contrast.
-05,4D10,header,Unused_Mode02_State0C,I,"Hello Kitty Pocket Camera: Handler of state $0C of mode $02 (word 12 of Mode02_StateTable): nothing enters it (no store of state $0C for mode $02, no ModeState_Set / inline / saved return with (2, $0C): byte search of the ROM)."
+05,4D10,header,Unused_Mode02_State0C,C,"Hello Kitty Pocket Camera: Camera state $0C, which nothing sets: the plane masks set from `wUnused_Mode02_State0C_D930` (`Unused_TakePhotos_SetPlaneMasks`), then state 1."
 05,4DC1,header,TakePhotos_LoadFrameTiles,C,"Hello Kitty Pocket Camera: The tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by A; first run in mode $02 state $01 (camera view)."
 05,4EB0,header,TakePhotos_PlaceFrameObjects,C,"Hello Kitty Pocket Camera: Up to four objects (05:5F6B, 5F72, 5F79) at the positions of record 05:4E10 + 8 x [$D8FD] ($FF = none): the decorations of the frame."
 05,4F07,header,TakePhotos_ResetFrameState,C,"Hello Kitty Pocket Camera: $D8FF-$D902 = $FF, $D903-$D906 = 1, $D92D-$D92E = $41CE (a pointer)."
@@ -765,20 +765,20 @@ bank,addr,place,label,tag,text
 05,75D6,header,Mode03_State13,C,"Hello Kitty Pocket Camera: Waits for the copy animation (the choice flag), then the album (state 1)."
 05,75E3,header,Mode03_ViewAlbum,C,Hello Kitty Pocket Camera: ModeTable entry $03: BGB screen 03:02 (album binder).
 05,75EE,header,Mode03_StateTable,C,"Hello Kitty Pocket Camera: State table of mode $03, read by $0189 with hFF8E."
-06,4000,header,Mode15_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $15 (word 0 of Mode15_StateTable).
-06,403A,header,Mode15_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $15 (word 1 of Mode15_StateTable).
+06,4000,header,Mode15_State00,C,"Hello Kitty Pocket Camera: Mode $15 set-up: two far calls, one object, the LCD; a fade in to state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it draws no graphics of its own."
+06,403A,header,Mode15_State01,C,Hello Kitty Pocket Camera: Mode $15: SELECT fades to the Play menu (mode $04 state 0).
 06,4049,header,Mode15_FadeOut15,I,Hello Kitty Pocket Camera: ModeTable entry $15: forced: goes to the fade (mode 1E) at once.
-06,4058,header,Mode16_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $16 (word 0 of Mode16_StateTable).
-06,4098,header,Mode16_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $16 (word 1 of Mode16_StateTable).
+06,4058,header,Mode16_State00,C,"Hello Kitty Pocket Camera: Mode $16 set-up: two far calls, two objects, the LCD; a fade in to state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it draws no graphics of its own."
+06,4098,header,Mode16_State01,C,Hello Kitty Pocket Camera: Mode $16: SELECT fades to the Play menu (mode $04 state 0).
 06,40A7,header,Mode16_FadeOut16,I,Hello Kitty Pocket Camera: ModeTable entry $16: forced: goes to the fade (mode 1E) at once.
-06,40B6,header,Mode17_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $17 (word 0 of Mode17_StateTable).
-06,40FE,header,Mode17_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $17 (word 1 of Mode17_StateTable).
+06,40B6,header,Mode17_State00,C,"Hello Kitty Pocket Camera: Mode $17 set-up, an unnumbered print-error picture: two far calls, two far copies (tiles 14:4000, map 2D:7820), the LCD; a fade in to state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing)."
+06,40FE,header,Mode17_State01,C,Hello Kitty Pocket Camera: Mode $17: SELECT fades to the Play menu (mode $04 state 0).
 06,410D,header,Mode17_PrintError,I,Hello Kitty Pocket Camera: ModeTable entry $17: forced BGB screen (print error).
 06,411C,header,Unused_Mode18_State00,I,"Hello Kitty Pocket Camera: State $00 of mode $18: loads Gfx_14_5800_PompompurinPicture and Map_2E_7800_PompompurinPicture, palette, then state $01 (06:415E, the only B = $18 of the ROM); unused: no code outside mode $18 sets mode $18 (all 195 mode-change calls checked) and the Play menu table 02:5AB7 has four items."
 06,4167,header,Unused_Mode18_State01,I,"Hello Kitty Pocket Camera: State $01 of mode $18: Select (new key bit 2) fades to mode $04 state $00, the Play menu; unused like 06:411C."
 06,4176,header,Unused_Mode18_PompompurinPicture,I,"Hello Kitty Pocket Camera: ModeTable entry $18 (the Pompompurin picture, BGB screen only when forced); unused: see 06:411C."
-06,4185,header,Mode19_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $19 (word 0 of Mode19_StateTable).
-06,41EF,header,Mode19_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $19 (word 1 of Mode19_StateTable).
+06,4185,header,Mode19_State00,C,"Hello Kitty Pocket Camera: Mode $19 set-up: two far calls, two far copies, the tile toggle at line $1F, one object, the LCD; photo 0 loaded (`Photo_LoadToBufferAndVram`) and its frame drawn (`wSlotTagBorder` to `wMode06_State00_D931`, `FrameRec_LoadDefault`); a fade in to state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it shows an empty flower-and-apple frame."
+06,41EF,header,Mode19_State01,C,Hello Kitty Pocket Camera: Mode $19: B fades to the Play menu (mode $04 state 0).
 06,41FE,header,Mode19_EmptyFrame19,I,Hello Kitty Pocket Camera: ModeTable entry $19: forced BGB screen (an empty photo frame).
 06,4478,header,Mode14_State00,C,"Hello Kitty Pocket Camera: The message screen (mode $14, `Message_Show`; the print errors, the album full, no photo): VRAM tiles $8000-$97FF filled with $FF; one of four pictures at random (`Rng_Next` AND 3, the 3-byte far pointers after `Mode14_State01_Tbl420D` + $257), $800 bytes to $9000 and $600 to $8000; the picture of message `wMessage_Show_D8EC` ($280 bytes of bank $1C to $8800, its offset from the word table at + $243); one more far copy; the scrolling text's variables (glyph index 0, tile slot $14, glyph source 11:4000 by default); the tile toggle, the frame callback; one of four tunes at random (`Rng_Next` AND 6, + $263); the LCD; a fade in to state 1."
 06,453F,header,Mode14_State01,C,"Hello Kitty Pocket Camera: The message scrolling: A or B, a sound and back to the screen that showed it (`wReturnModeB` / `wReturnStateB`). Every 32 frames (a 16-bit step of $80 a frame in `wDoodleFromShutterbug` / `wMode14_State01_D801`) the next character of the message's text (its pointer in the word table at `Mode14_State01_Tbl420D` + $22F): $FF starts the text again, $FE and $FD switch the glyph source (11:4000 or 12:6000); any other code copies that 8 x 16 glyph inverted (`Copy_FarInverted`, 32 bytes) into the next of 32 tile slots at $8B00."
@@ -910,20 +910,20 @@ bank,addr,place,label,tag,text
 06,6CAB,header,Mode09_State07,C,"Hello Kitty Pocket Camera: The end of both paths (states 7 and $10): when the objects set D9FE to $F0 (the end of the animation), back to the exchange screen (mode $07 state 0)."
 06,6CBB,header,CardStats_IncDA64,C,"Hello Kitty Pocket Camera: $DA64 / $DA65 + 1 (at most 99) by the bits 0 / 1 of $DAE8, then $DA66 + 1; called by the receiving branch of mode $09 states $06 / $0F; the receiving unit of the linked BGB exchange (2026-11-08) ran state $0F and got the photo."
 06,6CEC,header,Mode09_ExchangeCommunicating,C,Hello Kitty Pocket Camera: ModeTable entry $09: BGB linked exchange (two units): giving states $01-$05.
-06,6D19,header,Mode1D_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $1D (word 0 of Mode1D_StateTable).
-06,6D4D,header,Mode1D_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $1D (word 1 of Mode1D_StateTable).
-06,6D61,header,Mode1D_State02,C,Hello Kitty Pocket Camera: Handler of state $02 of mode $1D (word 2 of Mode1D_StateTable).
-06,6D8D,header,Mode1D_State03,C,Hello Kitty Pocket Camera: Handler of state $03 of mode $1D (word 3 of Mode1D_StateTable).
+06,6D19,header,Mode1D_State00,C,"Hello Kitty Pocket Camera: Mode $1D set-up: objects cleared, the LCD idle; then `Copy_FarInline` with arguments laid out for a 4-byte form ($9000, $0800): the routine reads 7 bytes, so it takes the next `call` as part of its arguments (a copy of $0245 bytes from 00:9000 to $CD08) and returns onto the last 4 bytes, which run as `nop / sbc b / nop / inc b` (the listing shows them so); the frame callback, the LCD; state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). (The other 115 calls of `Copy_FarInline` all have 7 bytes; that these 4 were meant for an older or another inline routine is I.)"
+06,6D4D,header,Mode1D_State01,C,Hello Kitty Pocket Camera: Mode $1D: SELECT moves to the next state and turns the LCD off (`wLcdcShadow` 0); a byte counter (`wDoodleFromShutterbug`) goes up every frame.
+06,6D61,header,Mode1D_State02,C,"Hello Kitty Pocket Camera: Mode $1D: two far calls, the LCD idle, then set up again; state 3."
+06,6D8D,header,Mode1D_State03,C,Hello Kitty Pocket Camera: Mode $1D: every frame the OAM list emptied (`wOamUsedEnd` 0) and the counter `wDoodleFromShutterbug` + 1.
 06,6D96,header,Mode1D_BackToMainMenu1D,I,Hello Kitty Pocket Camera: ModeTable entry $1D: forced: returns to mode 01 at once (no screen of its own).
 06,6DA1,header,Mode1D_StateTable,C,"Hello Kitty Pocket Camera: State table of mode $1D, read by $0189 with hFF8E."
-07,4000,header,Mode1A_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $1A (word 0 of Mode1A_StateTable).
-07,406A,header,Mode1A_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $1A (word 1 of Mode1A_StateTable).
+07,4000,header,Mode1A_State00,C,"Hello Kitty Pocket Camera: Mode $1A set-up, the same code as mode $19: two far calls, two far copies, the tile toggle at line $1F, one object, the LCD; photo 0 loaded (`Photo_LoadToBufferAndVram`) and its frame drawn (`wSlotTagBorder` to `wMode06_State00_D931`, `FrameRec_LoadDefault`); a fade in to state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it shows an empty flower-and-apple frame."
+07,406A,header,Mode1A_State01,C,Hello Kitty Pocket Camera: Mode $1A: B fades to the Play menu.
 07,4079,header,Mode1A_EmptyFrame1A,I,Hello Kitty Pocket Camera: ModeTable entry $1A: forced BGB screen (an empty photo frame).
-07,4088,header,Mode1B_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $1B (word 0 of Mode1B_StateTable).
-07,4118,header,Mode1B_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $1B (word 1 of Mode1B_StateTable).
+07,4088,header,Mode1B_State00,C,"Hello Kitty Pocket Camera: Mode $1B, the printing screens' fruit game on its own: two far calls, the choice flag cleared, two far copies, the LCD, the printing game's music; the catches `wMode06_State23_D94F` cleared and 7 fruits to fall (`wMode06_State10_D950`); the catches and the record (`wPrintGameRecord`) in two digits ($97A0, $97D0); the game's four objects; a fade in to state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing)."
+07,4118,header,Mode1B_State01,C,Hello Kitty Pocket Camera: Mode $1B: bit 1 of the choice flag or SELECT fades to the Play menu (the catches are never added to the Kitts).
 07,4137,header,Mode1B_PrintingAppleGame,I,Hello Kitty Pocket Camera: ModeTable entry $1B: forced BGB screen (printing: catch the apples while the printer works).
-07,4146,header,Mode1C_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $1C (word 0 of Mode1C_StateTable).
-07,41B0,header,Mode1C_State01,C,Hello Kitty Pocket Camera: Handler of state $01 of mode $1C (word 1 of Mode1C_StateTable).
+07,4146,header,Mode1C_State00,C,"Hello Kitty Pocket Camera: Mode $1C set-up, the same code as mode $19: two far calls, two far copies, the tile toggle at line $1F, one object, the LCD; photo 0 loaded (`Photo_LoadToBufferAndVram`) and its frame drawn (`wSlotTagBorder` to `wMode06_State00_D931`, `FrameRec_LoadDefault`); a fade in to state 1. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing). Forced, it shows an empty flower-and-apple frame."
+07,41B0,header,Mode1C_State01,C,Hello Kitty Pocket Camera: Mode $1C: B fades to the Play menu.
 07,41BF,header,Mode1C_EmptyFrame1C,I,Hello Kitty Pocket Camera: ModeTable entry $1C: forced BGB screen (an empty photo frame).
 07,4312,header,FrameAnim_StepA,C,"Hello Kitty Pocket Camera: Animation channel A of the camera frame: timer $D903 - 1; at 0 the index $D8FF + 1 and the next 5-byte keyframe (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe."
 07,4336,header,FrameAnim_KeyAddrA,C,Hello Kitty Pocket Camera: HL = DE + 5 x [$D8FF].
@@ -982,7 +982,7 @@ bank,addr,place,label,tag,text
 07,4A23,step,Mode12_State03,C,At random: never the same photo twice in a row.
 07,4A60,header,Mode12_State04,C,"Hello Kitty Pocket Camera: Showing a photo: bit 1 of the choice flag ends the show (state 0, the settings); when the interval `wSlideShow_SetInterval_D927` runs out, the next photo (`Mode12_State03`)."
 07,4A7E,header,Mode12_SlideShow,C,Hello Kitty Pocket Camera: ModeTable entry $12: BGB screens 12:01 (settings) and 12:04 (playing).
-07,4A93,header,Mode13_State00,C,Hello Kitty Pocket Camera: Handler of state $00 of mode $13 (word 0 of Mode13_StateTable).
+07,4A93,header,Mode13_State00,C,"Hello Kitty Pocket Camera: Mode $13: an empty state. Nothing in the ROM enters this mode (roms/hello_kitty/README.md, The modes seen only by forcing)."
 07,4A94,header,Mode13_BackToMainMenu13,I,Hello Kitty Pocket Camera: ModeTable entry $13: forced: returns to mode 01 at once (no screen of its own).
 07,4E59,header,StrawberryCh_SetCornerTable,C,Hello Kitty Pocket Camera: $D92D-$D92E = word [$D92A] (the channel) of 07:4E4B: the corner pieces of the channel.
 07,4EF5,header,StrawberryCh_PickRandomPage,C,Hello Kitty Pocket Camera: $D92B = Rng_Scaled of byte [$D92A] of 07:4EEE: a random story page of the channel.
