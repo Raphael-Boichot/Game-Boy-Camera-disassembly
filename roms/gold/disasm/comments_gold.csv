@@ -3413,6 +3413,7 @@ bank,addr,place,label,tag,text
 0A,6227,step,Fx41_MirrorRtoL_OnFlipV,C,8 tiles in each row.
 0A,622B,step,Fx41_MirrorRtoL_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
 0A,6235,step,Fx41_MirrorRtoL_OnFlipV,C,The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
+0A,6245,step,Fx41_MirrorRtoL_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 0A,625C,step,Fx41_MirrorRtoL_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 0A,6269,header,Fx42_MirrorLtoR_OnFlipV,C,"Effect slot $42 (docs §16.28): right half of the picture = left half of the photo mirrored, = slot 02 applied to the photo flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 0A,6269,step,Fx42_MirrorLtoR_OnFlipV,C,"From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7)."
@@ -3421,6 +3422,7 @@ bank,addr,place,label,tag,text
 0A,6275,step,Fx42_MirrorLtoR_OnFlipV,C,8 tiles in each row.
 0A,6279,step,Fx42_MirrorLtoR_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
 0A,6283,step,Fx42_MirrorLtoR_OnFlipV,C,The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
+0A,6293,step,Fx42_MirrorLtoR_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 0A,62AA,step,Fx42_MirrorLtoR_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 0A,62B8,header,Fx45_StretchV2x_FlipV,C,"Effect slot $45 (docs §16.28): the middle band of the photo stretched to double height, = slot 05 with its picture flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 0A,62B8,step,Fx45_StretchV2x_FlipV,C,"From the photo at $A400 (tile row 3, column 0, line 0) to `wPhotoImage` + $D0C (tile row 13, column 0, line 6)."
@@ -3434,6 +3436,7 @@ bank,addr,place,label,tag,text
 0A,6322,step,Fx46_StretchH2x_OnFlipV,C,8 tiles in each row.
 0A,6326,step,Fx46_StretchH2x_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
 0A,632C,step,Fx46_StretchH2x_OnFlipV,C,"The zoom tables: the left 4 pixels of a byte widened to 8 (Hi), then the right 4 (Lo)."
+0A,6347,step,Fx46_StretchH2x_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 0A,635E,step,Fx46_StretchH2x_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 0A,636A,header,Fx47_Zoom2x_FlipV,C,"Effect slot $47 (docs §16.28): the centre of the photo magnified x2 (both axes), = slot 07 with its picture flipped upside down. Selected with the Up option of the option cross (`wShootCaptureSel`: $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 0A,6374,header,Fx47_Zoom2x_FlipV_PassTop,C,The pass loop of Fx47_Zoom2x_FlipV: sets the row counter `hScratchB` = 8 (eight pixel rows of a tile row) and falls into its group loop.

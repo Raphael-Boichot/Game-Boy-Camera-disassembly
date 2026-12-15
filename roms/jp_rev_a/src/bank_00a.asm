@@ -7272,6 +7272,8 @@ jr_00a_622f:
     ld e, a                                       ; $6242
     ld a, c                                       ; $6243
     ld [de], a                                    ; $6244
+
+    ; Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down.
     dec e                                         ; $6245
     dec e                                         ; $6246
     dec e                                         ; $6247
@@ -7364,6 +7366,8 @@ jr_00a_627d:
     ld e, a                                       ; $6290
     ld a, c                                       ; $6291
     ld [de], a                                    ; $6292
+
+    ; Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down.
     dec e                                         ; $6293
     dec e                                         ; $6294
     dec e                                         ; $6295
@@ -7562,6 +7566,8 @@ jr_00a_632a:
     ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6343
     ld a, [bc]                                    ; $6345
     ld [de], a                                    ; $6346
+
+    ; Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down.
     dec e                                         ; $6347
     dec e                                         ; $6348
     dec e                                         ; $6349

@@ -391,12 +391,14 @@ bank,addr,place,label,tag,text
 04,6C97,step,Fx41_MirrorRtoL_OnFlipV,C,8 tiles in each row.
 04,6C9B,step,Fx41_MirrorRtoL_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
 04,6CA5,step,Fx41_MirrorRtoL_OnFlipV,C,The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
+04,6CB5,step,Fx41_MirrorRtoL_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 04,6CCC,step,Fx41_MirrorRtoL_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6CD9,header,Fx42_MirrorLtoR_OnFlipV,C,"Effect slot $42 (docs §16.28): right half of the picture = left half of the photo mirrored, = slot 02 applied to the photo flipped upside down. Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 04,6CE1,step,Fx42_MirrorLtoR_OnFlipV,C,14 tile rows.
 04,6CE5,step,Fx42_MirrorLtoR_OnFlipV,C,8 tiles in each row.
 04,6CE9,step,Fx42_MirrorLtoR_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
 04,6CF3,step,Fx42_MirrorLtoR_OnFlipV,C,The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
+04,6D03,step,Fx42_MirrorLtoR_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 04,6D1A,step,Fx42_MirrorLtoR_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6D28,header,Fx45_StretchV2x_FlipV,C,"Effect slot $45 (docs §16.28): the middle band of the photo stretched to double height, = slot 05 with its picture flipped upside down. Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 04,6D2E,step,Fx45_StretchV2x_FlipV,C,7 tile rows.
@@ -407,6 +409,7 @@ bank,addr,place,label,tag,text
 04,6D8E,step,Fx46_StretchH2x_OnFlipV,C,14 tile rows.
 04,6D92,step,Fx46_StretchH2x_OnFlipV,C,8 tiles in each row.
 04,6D96,step,Fx46_StretchH2x_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
+04,6DB7,step,Fx46_StretchH2x_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 04,6DCE,step,Fx46_StretchH2x_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6DDA,header,Fx47_Zoom2x_FlipV_GroupTop,C,The group loop of Fx47_Zoom2x_FlipV: sets the column counter `hScratchD` = 4 and transforms the next source bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 04,6DE8,step,Jump_004_6de8,C,"Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile beside it, each line written twice: half of a 2 x 2 block of tiles."

@@ -7308,6 +7308,8 @@ jr_004_6c9f:
     ld e, a                                       ; $6CB2
     ld a, c                                       ; $6CB3
     ld [de], a                                    ; $6CB4
+
+    ; Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down.
     dec e                                         ; $6CB5
     dec e                                         ; $6CB6
     dec e                                         ; $6CB7
@@ -7396,6 +7398,8 @@ jr_004_6ced:
     ld e, a                                       ; $6D00
     ld a, c                                       ; $6D01
     ld [de], a                                    ; $6D02
+
+    ; Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down.
     dec e                                         ; $6D03
     dec e                                         ; $6D04
     dec e                                         ; $6D05
@@ -7587,6 +7591,8 @@ jr_004_6d9a:
     ld b, $42                                     ; $6DB3
     ld a, [bc]                                    ; $6DB5
     ld [de], a                                    ; $6DB6
+
+    ; Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down.
     dec e                                         ; $6DB7
     dec e                                         ; $6DB8
     dec e                                         ; $6DB9
