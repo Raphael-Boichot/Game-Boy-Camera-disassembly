@@ -177,7 +177,7 @@ d978,1,wPuzzle15_ObjSetCC_D978,*,I,"touched by Puzzle15_ObjSetCC_D978 (1), Puzzl
 d979,1,wPuzzle15_ScriptedKey_D979,*,I,"touched by Puzzle15_ScriptedKey (2), Puzzle15_ShuffleInit (1)"
 d97a,1,wPuzzlePicture,*,C,"the drawing (0-4) or the photo of the puzzle, from wPuzzleDrawingsDone or Rng_Scaled (Mode0F_State02 / 03)  (hand 2026-11-15)"
 d97b,1,wScript_LoadCounterD97B,*,I,"touched by Script_LoadCounterD97B (1), Script_SaveCounterD97B (1), Mode0F_State00 (1)"
-d97c,1,wScript_SetD97C,*,I,"touched by Script_SetD97C (1), Puzzle15_ObjFrameByD97C (1), Mode0F_State00 (1)"
+d97c,1,wPuzzleTimeLeft,*,C,"the 15 puzzle's time bar: 16 units when the puzzle opens (Mode0F_State00), one less every 900 frames (Script_SetD97C from the bar's script Script_01_510A); the prize is 20 + 5 per unit left (Mode0F_State0F); measured in the core, tools/kitty_puzzle_timer.py (named wScript_SetD97C until 2026-12-15, owner)  (hand 2026-12-15)"
 d97d,1,wNameCardEdit_PhotoCursorUpdate_D97D,*,I,"touched by NameCardEdit_PhotoCursorUpdate (4), Obj_KeyMaskStep (3), Menu06_CursorUpdate (1)"
 d97e,1,wNameCardEdit_PhotoCursorUpdate_D97E,*,I,"touched by NameCardEdit_PhotoCursorUpdate (4), NameCardEdit_ObjFieldTick (2), Menu06_CursorUpdate (2)"
 d97f,1,wNameCardEdit_PhotoCursorUpdate_D97F,*,I,"touched by NameCardEdit_PhotoCursorUpdate (4), NameCardEdit_FieldAction (4), NameCardEdit_ObjFieldTick (2)"

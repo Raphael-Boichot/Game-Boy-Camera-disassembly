@@ -7,10 +7,10 @@
 
 Written by `tools/kitty_l4.py` (roadmap step 11, 2026-11-15), with the names, the SRAM files and the constants; never edit these files by hand.
 
-**Names** (`disasm/ram_names_kitty.csv`, 478 rows: WRAM 397, HRAM 81; tag C 150, I 328; `tools/kitty_ram_names.py`):
+**Names** (`disasm/ram_names_kitty.csv`, 478 rows: WRAM 397, HRAM 81; tag C 151, I 327; `tools/kitty_ram_names.py`):
 
-* 63 by hand (`disasm/layers/ram_names_kitty_hand.csv`, each with its evidence): the mode and state, the keys (named as the Japanese ROM names its own: `wKeysHeld`, `wKeysNew`, `wKeysNewRepeat`, `wKeyRepeatDelay` ...), the LCD shadows the VBlank handler copies (`wLcdcShadow` ... `wLycShadow`), the fade (`wPaletteTarget`, `wFadeLevel`), the OAM shadow and the VRAM queue, the 15 puzzle, the counters block that mirrors SRAM `$B000-$B011` (`wCountTaken` ... `wKitts`, `wPuzzleDrawingsDone`, `wNameCardMade`), the ID card, the name card photos and the photo tag (`wSlotTag*`, the offsets of the Japanese tag);
+* 64 by hand (`disasm/layers/ram_names_kitty_hand.csv`, each with its evidence): the mode and state, the keys (named as the Japanese ROM names its own: `wKeysHeld`, `wKeysNew`, `wKeysNewRepeat`, `wKeyRepeatDelay` ...), the LCD shadows the VBlank handler copies (`wLcdcShadow` ... `wLycShadow`), the fade (`wPaletteTarget`, `wFadeLevel`), the OAM shadow and the VRAM queue, the 15 puzzle, the counters block that mirrors SRAM `$B000-$B011` (`wCountTaken` ... `wKitts`, `wPuzzleDrawingsDone`, `wNameCardMade`), the ID card, the name card photos and the photo tag (`wSlotTag*`, the offsets of the Japanese tag);
 * 130 from the Japanese ROM: an access site of this ROM pairs with a Japanese site of the same kind (`disasm/match_jp_kitty.csv`: same code; `disasm/similar_jp_kitty.csv`: an aligned copy) and the Japanese name of that address is taken, at the start most paired sites give; tag C when the code is the same, no other name shares the bytes and every paired site agrees (the sound engine, the printer and link drivers, the camera registers, the RNG);
-* 285 named after the routine that touches the address most, `w` / `h` + routine + address (`wMode14_State01_D8ED`), tag I: to be named when their routines are read.
+* 284 named after the routine that touches the address most, `w` / `h` + routine + address (`wMode14_State01_D8ED`), tag I: to be named when their routines are read.
 
 Derived: `disasm/ram_kitty.inc` (`DEF ... EQU`) and `pocketcamera_kitty_ram.sym` (`tools/ram_names.py`). The constants of the values these variables hold (modes, states, keys, palettes, sound ids) are in `disasm/const_*_kitty.csv` and `disasm/const_kitty.inc`.

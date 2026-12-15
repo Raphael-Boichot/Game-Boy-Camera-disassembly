@@ -1791,16 +1791,16 @@ ObjScript_02_5032_Mode11_StrawberryChannel_State04::
 ; ================================================================================================================
 ; Puzzle15_ObjFrameByD97C
 ; Hello Kitty Pocket Camera: Object command of the puzzle's bar marker: its x (`hMode07_StateTable_FFD2`) from the
-; 17-byte table after the routine, indexed by the units left in `wScript_SetD97C` (0: $C0, off the screen; 1-16:
+; 17-byte table after the routine, indexed by the units left in `wPuzzleTimeLeft` (0: $C0, off the screen; 1-16:
 ; $18 to $90 in steps of 8), so the marker follows the end of the bar.
 ; -- cross-references, generated from the code --
-; Reads: wScript_SetD97C
+; Reads: wPuzzleTimeLeft
 ; Writes: hMode07_StateTable_FFD2
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: hFFD2 = byte [$D97C] of 02:507E
 Puzzle15_ObjFrameByD97C::
-    ld a, [wScript_SetD97C]                       ; $5070
+    ld a, [wPuzzleTimeLeft]                       ; $5070
     ld c, a                                       ; $5073
     ld b, $00                                     ; $5074
     ld hl, Puzzle15_ObjFrameByD97C + $E           ; $5076

@@ -1971,7 +1971,7 @@ Map_01_50B8_Mode0F_FifteenPuzzle_State0A::
 ; ================================================================================================================
 ; Script_01_510A_Mode0F_FifteenPuzzle_State0A
 ; Hello Kitty Pocket Camera: The puzzle's time bar, a script of the script slots: `ScriptCmd_JumpByByte` on
-; `wScript_SetD97C` goes to the block of the units left ($5117 for 16 ... $5224 for 0); each block runs
+; `wPuzzleTimeLeft` goes to the block of the units left ($5117 for 16 ... $5224 for 0); each block runs
 ; `ScriptCmd_SetLoop` 15, a wait of 60 frames that draws the bar's window ($50BD + 16 - units),
 ; `Script_SaveCounterD97B`, `ScriptCmd_Loop`, then `Script_SetD97C` with one unit less. One unit lasts 900 frames
 ; (about 15 seconds), the whole bar 14,400 (about 4 minutes; the core: tools/kitty_puzzle_timer.py,
@@ -2050,17 +2050,17 @@ Script_SaveCounterD97B::
 
 ; ================================================================================================================
 ; Script_SetD97C
-; Hello Kitty Pocket Camera: Script command: the puzzle's time bar `wScript_SetD97C` = the next byte (the byte
+; Hello Kitty Pocket Camera: Script command: the puzzle's time bar `wPuzzleTimeLeft` = the next byte (the byte
 ; after it is skipped). The bar's script (`Script_01_510A_Mode0F_FifteenPuzzle_State0A`) uses it once per unit, 16
 ; down to 0.
 ; -- cross-references, generated from the code --
-; Writes: wScript_SetD97C
+; Writes: wPuzzleTimeLeft
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: script callback: $D97C = next byte, skip one
 Script_SetD97C::
     ld a, [hl+]                                   ; $5238
-    ld [wScript_SetD97C], a                       ; $5239
+    ld [wPuzzleTimeLeft], a                       ; $5239
     inc hl                                        ; $523C
     scf                                           ; $523D
     ret                                           ; $523E

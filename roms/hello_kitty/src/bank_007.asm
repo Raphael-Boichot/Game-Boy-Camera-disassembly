@@ -4932,7 +4932,7 @@ Puzzle15_LoadGfx::
 ; Hello Kitty Pocket Camera: The 15 puzzle (mode $0F, paid to the Kitt host; roms/hello_kitty/README.md, The 15
 ; puzzle, played to the end), a new game: objects and scripts cleared; the choice flag and the prize
 ; (`wMode0F_State0F_D93F` / `wMode10_State03_D940`) cleared; the empty cell at column 3, row 3;
-; `wScript_LoadCounterD97B` $0F and `wScript_SetD97C` $10 (values the puzzle's scripts then change); the graphics
+; `wScript_LoadCounterD97B` $0F and `wPuzzleTimeLeft` $10 (values the puzzle's scripts then change); the graphics
 ; (`Puzzle15_LoadGfx`), the solved board (`Puzzle15_ResetBoard`), the picture of the kind `wPuzzleKind` (0 a
 ; drawing, 1 an album photo, 2 the live camera) (through `Puzzle15_DispatchA`, a jump table on the kind; states
 ; 2-4 of the state table are never set as states), two objects; then by kind: a drawing or a photo fades in to the
@@ -4986,7 +4986,7 @@ Mode0F_State00::
     ; The two counters of the scripts ($0F and $10).
     ld [wScript_LoadCounterD97B], a               ; $5B4F
     ld a, $10                                     ; $5B52
-    ld [wScript_SetD97C], a                       ; $5B54
+    ld [wPuzzleTimeLeft], a                       ; $5B54
 
     ; The tiles, the board reset and drawn.
     call Puzzle15_LoadGfx                         ; $5B57
@@ -5495,11 +5495,11 @@ jr_007_5d7a:
 
 ; ================================================================================================================
 ; Mode0F_State0D
-; Hello Kitty Pocket Camera: Solved: the solved music; when `wScript_SetD97C` is not 0, tile $7E at $9801 + that
+; Hello Kitty Pocket Camera: Solved: the solved music; when `wPuzzleTimeLeft` is not 0, tile $7E at $9801 + that
 ; value; the solved picture's map (26:7840, $220 bytes to $9820), an object; state $0E.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, ModeState_Set, Oam_ClearShadow, Object_CreateWithParam, Vram_CopyHBlankFar, Vram_WaitHBlankLine
-; Reads: wScript_SetD97C
+; Reads: wPuzzleTimeLeft
 ; Writes: wSndMusicReq
 ; Listed in: Mode0F_StateTable
 ; ================================================================================================================
@@ -5516,7 +5516,7 @@ Mode0F_State0D::
     ld a, MUSIC_FIFTEEN_PUZZLE_0F_0D              ; $5DB1
     ld [wSndMusicReq], a                          ; $5DB3
     pop af                                        ; $5DB6
-    ld a, [wScript_SetD97C]                       ; $5DB7
+    ld a, [wPuzzleTimeLeft]                       ; $5DB7
     and a                                         ; $5DBA
     jr z, jr_007_5dd6                             ; $5DBB
 
@@ -5581,11 +5581,11 @@ jr_007_5e03:
 ; ================================================================================================================
 ; Mode0F_State0F
 ; Hello Kitty Pocket Camera: The solved picture shown: A or B, a sound; the prize in `wMode0F_State0F_D93F` (BCD)
-; is 20 plus 5 for each unit left on the time bar (`wScript_SetD97C`, 16 at the start, one unit less every 15
+; is 20 plus 5 for each unit left on the time bar (`wPuzzleTimeLeft`, 16 at the start, one unit less every 15
 ; seconds): 100 at most, 20 after about 4 minutes; back to the Kitt host (mode $0E state 0) with its line $20.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Add, Fade_GoToB
-; Reads: wKeysNew, wScript_SetD97C
+; Reads: wKeysNew, wPuzzleTimeLeft
 ; Writes: wMode0E_State1E_D943, wSndSfx1
 ; Takes the address of: wMode0F_State0F_D93F
 ; Listed in: Mode0F_StateTable
@@ -5604,14 +5604,14 @@ Mode0F_State0F::
     ld hl, wMode0F_State0F_D93F                   ; $5E15
     ld c, $02                                     ; $5E18
     call Bcd_Add                                  ; $5E1A
-    ld a, [wScript_SetD97C]                       ; $5E1D
+    ld a, [wPuzzleTimeLeft]                       ; $5E1D
     and a                                         ; $5E20
     jr z, jr_007_5e33                             ; $5E21
 
 jr_007_5e23:
     push af                                       ; $5E23
 
-    ; 5 more for each unit left in wScript_SetD97C.
+    ; 5 more for each unit left in wPuzzleTimeLeft.
     ld de, $0005                                  ; $5E24
     ld hl, wMode0F_State0F_D93F                   ; $5E27
     ld c, $02                                     ; $5E2A

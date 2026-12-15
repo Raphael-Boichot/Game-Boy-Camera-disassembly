@@ -177,7 +177,7 @@
 00:D979 wPuzzle15_ScriptedKey_D979
 00:D97A wPuzzlePicture
 00:D97B wScript_LoadCounterD97B
-00:D97C wScript_SetD97C
+00:D97C wPuzzleTimeLeft
 00:D97D wNameCardEdit_PhotoCursorUpdate_D97D
 00:D97E wNameCardEdit_PhotoCursorUpdate_D97E
 00:D97F wNameCardEdit_PhotoCursorUpdate_D97F

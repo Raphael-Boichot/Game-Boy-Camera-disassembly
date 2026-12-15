@@ -179,7 +179,7 @@ DEF wPuzzle15_ObjSetCC_D978    EQU $d978 ; I 1  touched by Puzzle15_ObjSetCC_D97
 DEF wPuzzle15_ScriptedKey_D979 EQU $d979 ; I 1  touched by Puzzle15_ScriptedKey (2), Puzzle15_ShuffleInit (1)
 DEF wPuzzlePicture             EQU $d97a ; C 1  the drawing (0-4) or the photo of the puzzle, from wPuzzleDrawingsDone or Rng_Scaled (Mode
 DEF wScript_LoadCounterD97B    EQU $d97b ; I 1  touched by Script_LoadCounterD97B (1), Script_SaveCounterD97B (1), Mode0F_State00 (1)
-DEF wScript_SetD97C            EQU $d97c ; I 1  touched by Script_SetD97C (1), Puzzle15_ObjFrameByD97C (1), Mode0F_State00 (1)
+DEF wPuzzleTimeLeft            EQU $d97c ; C 1  the 15 puzzle's time bar: 16 units when the puzzle opens (Mode0F_State00), one less every 
 DEF wNameCardEdit_PhotoCursorUpdate_D97D EQU $d97d ; I 1  touched by NameCardEdit_PhotoCursorUpdate (4), Obj_KeyMaskStep (3), Menu06_CursorUpdate (1
 DEF wNameCardEdit_PhotoCursorUpdate_D97E EQU $d97e ; I 1  touched by NameCardEdit_PhotoCursorUpdate (4), NameCardEdit_ObjFieldTick (2), Menu06_Curso
 DEF wNameCardEdit_PhotoCursorUpdate_D97F EQU $d97f ; I 1  touched by NameCardEdit_PhotoCursorUpdate (4), NameCardEdit_FieldAction (4), NameCardEdit_
