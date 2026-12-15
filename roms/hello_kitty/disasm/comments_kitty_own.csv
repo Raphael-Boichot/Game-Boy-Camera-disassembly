@@ -288,9 +288,11 @@ bank,addr,place,label,tag,text
 01,5030,header,Puzzle15_ScriptSetPtrByItem,C,Hello Kitty Pocket Camera: Script callback: hFFE3-hFFE4 = word [$D8F4] of 01:5046.
 01,5068,header,Puzzle15_ScriptSetMapPtr,C,Hello Kitty Pocket Camera: Script callback: Puzzle15_SetMapPtr.
 01,508A,header,Puzzle15_ScriptSetMapPtrPrev,C,Hello Kitty Pocket Camera: Script callback: Puzzle15_SetMapPtrPrev and the cell of Puzzle15_CellAddrPrev; runs on its screen in the core replays.
+01,50B8,header,Map_01_50B8_Mode0F_FifteenPuzzle_State0A,C,"Hello Kitty Pocket Camera: The puzzle's time bar: a strip of tiles ($7E full, $7F the end, $7D empty) of which the bar's script draws a 16-tile window, one byte further at each unit ($50BD for 16 units left ... $50CD for none); after the strip, the start of the bar's script (`Script_01_510A_Mode0F_FifteenPuzzle_State0A`). Measured in the core: tools/kitty_puzzle_timer.py."
+01,510A,header,Script_01_510A_Mode0F_FifteenPuzzle_State0A,C,"Hello Kitty Pocket Camera: The puzzle's time bar, a script of the script slots: `ScriptCmd_JumpByByte` on `wScript_SetD97C` goes to the block of the units left ($5117 for 16 ... $5224 for 0); each block runs `ScriptCmd_SetLoop` 15, a wait of 60 frames that draws the bar's window ($50BD + 16 - units), `Script_SaveCounterD97B`, `ScriptCmd_Loop`, then `Script_SetD97C` with one unit less. One unit lasts 900 frames (about 15 seconds), the whole bar 14,400 (about 4 minutes; the core: tools/kitty_puzzle_timer.py, trace/puzzle_timer_kitty.csv)."
 01,522A,header,Script_LoadCounterD97B,C,Hello Kitty Pocket Camera: Script callback: hFFE9 = $D97B.
 01,5231,header,Script_SaveCounterD97B,C,Hello Kitty Pocket Camera: Script callback: $D97B = hFFE9.
-01,5238,header,Script_SetD97C,C,"Hello Kitty Pocket Camera: Script callback: $D97C = next byte, skip one."
+01,5238,header,Script_SetD97C,C,"Hello Kitty Pocket Camera: Script command: the puzzle's time bar `wScript_SetD97C` = the next byte (the byte after it is skipped). The bar's script (`Script_01_510A_Mode0F_FifteenPuzzle_State0A`) uses it once per unit, 16 down to 0."
 01,523F,header,Script_Nop523F,C,Hello Kitty Pocket Camera: A script command that does nothing.
 01,5244,header,Script_ClearD8E0,C,Hello Kitty Pocket Camera: Script callback: $D8E0 = 0.
 01,5434,header,Menu_ScriptOnItemChange,C,Hello Kitty Pocket Camera: When $D8F4 differs from hFFEA: hFFEA = $D8F4 and the script 01:5443 is started (00:2263); runs on its screen in the core replays.
@@ -524,7 +526,7 @@ bank,addr,place,label,tag,text
 02,4FF9,header,StrawberryCh_DotTick,C,Hello Kitty Pocket Camera: StrawberryCh_DotPosition; hidden ($C0) while $D92C is set.
 02,500B,header,StrawberryCh_DotHidden,C,"Hello Kitty Pocket Camera: Waits for $D92C = 0, then back to 02:4FF9."
 02,501C,header,StrawberryCh_HintTick,C,Hello Kitty Pocket Camera: HFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early.
-02,5070,header,Puzzle15_ObjFrameByD97C,C,Hello Kitty Pocket Camera: HFFD2 = byte [$D97C] of 02:507E.
+02,5070,header,Puzzle15_ObjFrameByD97C,C,"Hello Kitty Pocket Camera: Object command of the puzzle's bar marker: its x (`hMode07_StateTable_FFD2`) from the 17-byte table after the routine, indexed by the units left in `wScript_SetD97C` (0: $C0, off the screen; 1-16: $18 to $90 in steps of 8), so the marker follows the end of the bar."
 02,5099,header,Puzzle15_ObjWaitMove,C,"Hello Kitty Pocket Camera: Waits for $D975 bit 0, then 02:50AB."
 02,50AB,header,Puzzle15_ObjMoving,C,"Hello Kitty Pocket Camera: While $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099."
 02,50CE,header,Puzzle15_ObjTick,C,Hello Kitty Pocket Camera: Ends when $D8E0 bit 2 is set; animates on hFF9D bit 3.
@@ -1494,7 +1496,7 @@ bank,addr,place,label,tag,text
 07,5D7A,step,Mode0F_State0C,C,Wait for the capture to finish.
 07,5D9D,header,Mode0F_State0D,C,"Hello Kitty Pocket Camera: Solved: the solved music; when `wScript_SetD97C` is not 0, tile $7E at $9801 + that value; the solved picture's map (26:7840, $220 bytes to $9820), an object; state $0E."
 07,5DF5,header,Mode0F_State0E,C,Hello Kitty Pocket Camera: Waits for bit 0 of the choice flag; state $0F.
-07,5E04,header,Mode0F_State0F,C,"Hello Kitty Pocket Camera: The solved picture shown: A or B, a sound; the prize in `wMode0F_State0F_D93F` (BCD) is 20 plus 5 times `wScript_SetD97C`; back to the Kitt host (mode $0E state 0) with its line $20."
+07,5E04,header,Mode0F_State0F,C,"Hello Kitty Pocket Camera: The solved picture shown: A or B, a sound; the prize in `wMode0F_State0F_D93F` (BCD) is 20 plus 5 for each unit left on the time bar (`wScript_SetD97C`, 16 at the start, one unit less every 15 seconds): 100 at most, 20 after about 4 minutes; back to the Kitt host (mode $0E state 0) with its line $20."
 07,5E24,step,Mode0F_State0F,C,5 more for each unit left in wScript_SetD97C.
 07,5E40,header,Mode0F_FifteenPuzzle,C,Hello Kitty Pocket Camera: ModeTable entry $0F: forced BGB screen (15 puzzle board); reached in the core runs (from the Play menu).
 07,5E6B,header,Scratch_ClearSpots,C,Hello Kitty Pocket Camera: The 6 spots $D952-$D957 = 0.

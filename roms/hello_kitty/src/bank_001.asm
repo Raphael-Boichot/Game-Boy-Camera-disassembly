@@ -1954,6 +1954,10 @@ Puzzle15_ScriptSetMapPtrPrev::
 
 ; ================================================================================================================
 ; Map_01_50B8_Mode0F_FifteenPuzzle_State0A
+; Hello Kitty Pocket Camera: The puzzle's time bar: a strip of tiles ($7E full, $7F the end, $7D empty) of which
+; the bar's script draws a 16-tile window, one byte further at each unit ($50BD for 16 units left ... $50CD for
+; none); after the strip, the start of the bar's script (`Script_01_510A_Mode0F_FifteenPuzzle_State0A`). Measured
+; in the core: tools/kitty_puzzle_timer.py.
 ; -- cross-references, generated from the code --
 ; Data: tile map, 82 bytes (82 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -1966,6 +1970,12 @@ Map_01_50B8_Mode0F_FifteenPuzzle_State0A::
 
 ; ================================================================================================================
 ; Script_01_510A_Mode0F_FifteenPuzzle_State0A
+; Hello Kitty Pocket Camera: The puzzle's time bar, a script of the script slots: `ScriptCmd_JumpByByte` on
+; `wScript_SetD97C` goes to the block of the units left ($5117 for 16 ... $5224 for 0); each block runs
+; `ScriptCmd_SetLoop` 15, a wait of 60 frames that draws the bar's window ($50BD + 16 - units),
+; `Script_SaveCounterD97B`, `ScriptCmd_Loop`, then `Script_SetD97C` with one unit less. One unit lasts 900 frames
+; (about 15 seconds), the whole bar 14,400 (about 4 minutes; the core: tools/kitty_puzzle_timer.py,
+; trace/puzzle_timer_kitty.csv).
 ; -- cross-references, generated from the code --
 ; Data: 142 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2040,7 +2050,9 @@ Script_SaveCounterD97B::
 
 ; ================================================================================================================
 ; Script_SetD97C
-; Hello Kitty Pocket Camera: Script callback: $D97C = next byte, skip one.
+; Hello Kitty Pocket Camera: Script command: the puzzle's time bar `wScript_SetD97C` = the next byte (the byte
+; after it is skipped). The bar's script (`Script_01_510A_Mode0F_FifteenPuzzle_State0A`) uses it once per unit, 16
+; down to 0.
 ; -- cross-references, generated from the code --
 ; Writes: wScript_SetD97C
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).

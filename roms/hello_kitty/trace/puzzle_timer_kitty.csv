@@ -1,0 +1,26 @@
+run,frame_after_deal,D97C,kitts_after_paying,kitts_after_prize,prize,screen
+idle,0,16,975,,,0F:0A
+idle,828,15,,,,0F:0A
+idle,1728,14,,,,0F:0A
+idle,2628,13,,,,0F:0A
+idle,3528,12,,,,0F:0A
+idle,4428,11,,,,0F:0A
+idle,5328,10,,,,0F:0A
+idle,6228,9,,,,0F:0A
+idle,7128,8,,,,0F:0A
+idle,8028,7,,,,0F:0A
+idle,8928,6,,,,0F:0A
+idle,9828,5,,,,0F:0A
+idle,10728,4,,,,0F:0A
+idle,11628,3,,,,0F:0A
+idle,12528,2,,,,0F:0A
+idle,13428,1,,,,0F:0A
+idle,14328,0,,,,0F:0A
+solved_after_0,0,"16 at the wait, 13 when solved",975,1060,85,04:01
+solved_after_840,840,"15 at the wait, 12 when solved",975,1055,80,04:01
+solved_after_900,900,"15 at the wait, 12 when solved",975,1055,80,04:01
+solved_after_1800,1800,"14 at the wait, 11 when solved",975,1050,75,04:01
+solved_after_7200,7200,"8 at the wait, 5 when solved",975,1020,45,04:01
+solved_after_13500,13500,"1 at the wait, 0 when solved",975,995,20,04:01
+solved_after_14460,14460,"0 at the wait, 0 when solved",975,995,20,04:01
+solved_after_16200,16200,"0 at the wait, 0 when solved",975,995,20,04:01

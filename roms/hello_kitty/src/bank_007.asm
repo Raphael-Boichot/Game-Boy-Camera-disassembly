@@ -5581,7 +5581,8 @@ jr_007_5e03:
 ; ================================================================================================================
 ; Mode0F_State0F
 ; Hello Kitty Pocket Camera: The solved picture shown: A or B, a sound; the prize in `wMode0F_State0F_D93F` (BCD)
-; is 20 plus 5 times `wScript_SetD97C`; back to the Kitt host (mode $0E state 0) with its line $20.
+; is 20 plus 5 for each unit left on the time bar (`wScript_SetD97C`, 16 at the start, one unit less every 15
+; seconds): 100 at most, 20 after about 4 minutes; back to the Kitt host (mode $0E state 0) with its line $20.
 ; -- cross-references, generated from the code --
 ; Calls: Bcd_Add, Fade_GoToB
 ; Reads: wKeysNew, wScript_SetD97C
