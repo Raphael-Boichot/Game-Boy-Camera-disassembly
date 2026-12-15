@@ -423,7 +423,6 @@ Cam_LiveInit_Far::
 ; Calls: Cam_PopcountSampleLoop
 ; Reads: hScratchA, hScratchB, wCamA001Shadow, wCamExposureShadow, wCamGainAlt, wCamGainSel
 ; Writes: hScratchA, hScratchB, hSram_Format_FF8C, wCamExposureShadow
-; Takes the address of: hMode07_StateTable_FFD0, hStamp_ObjPlaceOnStart_FFF0
 ; ================================================================================================================
 ; C: Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3,
 ; at most $9F); runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese
@@ -561,13 +560,13 @@ jr_004_4ab2:
     bit 7, a                                      ; $4ADB
     jp nz, Cam_MainDispatch_Band1                 ; $4ADD
 
-    ld de, hMode07_StateTable_FFD0                ; $4AE0
+    ld de, $ffd0                                  ; $4ae0: $11 $d0 $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $4AE3
     jp c, Cam_MainDispatch_EnterBand1             ; $4AE4
 
     ld h, b                                       ; $4AE7
     ld l, c                                       ; $4AE8
-    ld de, hStamp_ObjPlaceOnStart_FFF0            ; $4AE9
+    ld de, $fff0                                  ; $4ae9: $11 $f0 $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $4AEC
     jp c, Jump_004_4ceb                           ; $4AED
 

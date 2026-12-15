@@ -392,6 +392,8 @@ Sram_VerifyPhotoInfo::
     ldh a, [hSram_Format_FF8C]                    ; $47EE
     push af                                       ; $47F0
     ld a, b                                       ; $47F1
+
+    ; The slot's bank and address.
     call Sram_PhotoSlotAddr                       ; $47F2
     ldh [hSram_Format_FF8C], a                    ; $47F5
     ld [rRAMB], a                                 ; $47F7
@@ -402,18 +404,22 @@ Sram_VerifyPhotoInfo::
     push hl                                       ; $4801
     ld bc, $0f55                                  ; $4802
     add hl, bc                                    ; $4805
+
+    ; The magic at + $F55.
     call Sram_CompareMagic                        ; $4806
     pop bc                                        ; $4809
     jr nz, jr_001_4830                            ; $480A
 
     push bc                                       ; $480C
-    ld hl, Prn_SendData_0F00                      ; $480D
+    ld hl, $0F00                                  ; $480D
     add hl, bc                                    ; $4810
     ld e, l                                       ; $4811
     ld d, h                                       ; $4812
-    ld hl, Prn_SendData + $DF                     ; $4813
+    ld hl, $0F5A                                  ; $4813
     add hl, bc                                    ; $4816
     ld bc, $005a                                  ; $4817
+
+    ; The checksum over the $5A bytes at + $F00; carry when either is bad.
     call Sram_VerifyChecksum                      ; $481A
     pop bc                                        ; $481D
     jr nz, jr_001_4830                            ; $481E
@@ -725,6 +731,8 @@ Sram_WritePhotoInfo::
     ldh a, [hSram_Format_FF8C]                    ; $49BE
     push af                                       ; $49C0
     ld a, b                                       ; $49C1
+
+    ; The slot's bank and address.
     call Sram_PhotoSlotAddr                       ; $49C2
     ldh [hSram_Format_FF8C], a                    ; $49C5
     ld [rRAMB], a                                 ; $49C7
@@ -739,10 +747,12 @@ Sram_WritePhotoInfo::
     push hl                                       ; $49D9
     ld bc, $0f55                                  ; $49DA
     add hl, bc                                    ; $49DD
+
+    ; The magic at + $F55, the checksum at + $F5A.
     call Sram_WriteMagic                          ; $49DE
     pop bc                                        ; $49E1
     push bc                                       ; $49E2
-    ld hl, Prn_SendData_0F00                      ; $49E3
+    ld hl, $0F00                                  ; $49E3
     add hl, bc                                    ; $49E6
     ld e, l                                       ; $49E7
     ld d, h                                       ; $49E8
@@ -751,13 +761,15 @@ Sram_WritePhotoInfo::
     ld bc, $005a                                  ; $49ED
     call Sram_WriteChecksum                       ; $49F0
     pop bc                                        ; $49F3
-    ld hl, Prn_SendData_0F00                      ; $49F4
+    ld hl, $0F00                                  ; $49F4
     add hl, bc                                    ; $49F7
     ld e, l                                       ; $49F8
     ld d, h                                       ; $49F9
     ld hl, $0f5c                                  ; $49FA
     add hl, bc                                    ; $49FD
     ld bc, $005c                                  ; $49FE
+
+    ; The $5C bytes copied to the echo at + $F5C.
     call Copy_DEtoHL                              ; $4A01
     push af                                       ; $4A04
     xor a                                         ; $4A05
@@ -956,6 +968,8 @@ Photo_LoadToBufferAndVram::
     ldh a, [hSram_Format_FF8C]                    ; $4B0B
     push af                                       ; $4B0D
     ld a, b                                       ; $4B0E
+
+    ; The slot's bank and address.
     call Sram_PhotoSlotAddr                       ; $4B0F
     ldh [hSram_Format_FF8C], a                    ; $4B12
     ld [rRAMB], a                                 ; $4B14
@@ -1011,6 +1025,8 @@ Photo_LoadToVram::
     ldh a, [hSram_Format_FF8C]                    ; $4B62
     push af                                       ; $4B64
     ld a, b                                       ; $4B65
+
+    ; The slot's bank and address.
     call Sram_PhotoSlotAddr                       ; $4B66
     ldh [hSram_Format_FF8C], a                    ; $4B69
     ld [rRAMB], a                                 ; $4B6B
@@ -1160,6 +1176,8 @@ Photo_Store::
     ldh a, [hSram_Format_FF8C]                    ; $4C2C
     push af                                       ; $4C2E
     ld a, b                                       ; $4C2F
+
+    ; SRAM on, the slot's bank and address.
     call Sram_PhotoSlotAddr                       ; $4C30
     ldh [hSram_Format_FF8C], a                    ; $4C33
     ld [rRAMB], a                                 ; $4C35
@@ -1168,11 +1186,15 @@ Photo_Store::
     ld [rRAMG], a                                 ; $4C3B
     pop af                                        ; $4C3E
     push hl                                       ; $4C3F
+
+    ; The picture and thumbnail, $F00 bytes.
     ld de, $c000                                  ; $4C40
     ld bc, $0f00                                  ; $4C43
     call Copy_DEtoHL                              ; $4C46
     pop hl                                        ; $4C49
     push hl                                       ; $4C4A
+
+    ; The record ($55 bytes) at + $F00, the magic, the checksum over $5A bytes, the echo copy at + $F5C.
     ld de, wSlotTagOwnerCopy                      ; $4C4B
     ld bc, $0f00                                  ; $4C4E
     add hl, bc                                    ; $4C51
@@ -1185,7 +1207,7 @@ Photo_Store::
     call Sram_WriteMagic                          ; $4C5E
     pop bc                                        ; $4C61
     push bc                                       ; $4C62
-    ld hl, Prn_SendData_0F00                      ; $4C63
+    ld hl, $0F00                                  ; $4C63
     add hl, bc                                    ; $4C66
     ld e, l                                       ; $4C67
     ld d, h                                       ; $4C68
@@ -1194,7 +1216,7 @@ Photo_Store::
     ld bc, $005a                                  ; $4C6D
     call Sram_WriteChecksum                       ; $4C70
     pop bc                                        ; $4C73
-    ld hl, Prn_SendData_0F00                      ; $4C74
+    ld hl, $0F00                                  ; $4C74
     add hl, bc                                    ; $4C77
     ld e, l                                       ; $4C78
     ld d, h                                       ; $4C79
@@ -1756,6 +1778,8 @@ Photo_LoadToVramScreenOff::
     ldh a, [hSram_Format_FF8C]                    ; $4F70
     push af                                       ; $4F72
     ld a, b                                       ; $4F73
+
+    ; The slot's bank and address.
     call Sram_PhotoSlotAddr                       ; $4F74
     ldh [hSram_Format_FF8C], a                    ; $4F77
     ld [rRAMB], a                                 ; $4F79
@@ -3283,6 +3307,8 @@ jr_001_5975:
 ScriptSlots_Add::
     push de                                       ; $597E
     ld de, $0014                                  ; $597F
+
+    ; The first free slot of the 6 (20 bytes each).
     ld hl, wScriptSlots_Tick_DC67                 ; $5982
     ld b, $06                                     ; $5985
 
@@ -3312,6 +3338,8 @@ jr_001_5998:
     ld [hl+], a                                   ; $599C
     ld a, $80                                     ; $599D
     ld [hl+], a                                   ; $599F
+
+    ; The script pointer and the per-frame routine from DE; the slot's timers cleared.
     ld a, [de]                                    ; $59A0
     ld [hl+], a                                   ; $59A1
     inc de                                        ; $59A2
@@ -4390,6 +4418,8 @@ Jump_001_6c1b:
 ; C: handler of state $03 of mode $06 (word 3 of Mode06_StateTable)
 Mode06_State03::
     ld a, [wKeysNew]                              ; $6C2A
+
+    ; B: the frame stored, back to the album; START held: the print intensity.
     bit PADB_B, a                                 ; $6C2D
     jp nz, Jump_001_6bcc                          ; $6C2F
 
@@ -4398,6 +4428,8 @@ Mode06_State03::
     jp nz, Jump_001_6bf7                          ; $6C37
 
     ld a, [wKeysNew]                              ; $6C3A
+
+    ; A: a sound and the print question (state $0A on a print frame, $0B on a wild one).
     bit PADB_A, a                                 ; $6C3D
     jr z, jr_001_6c57                             ; $6C3F
 
@@ -4416,6 +4448,8 @@ Mode06_State03::
 
 jr_001_6c57:
     ld a, [wKeysNewRepeat]                        ; $6C57
+
+    ; Left / Right (with repeat): the slide object, this state kept, state $0E waits for the slide.
     bit PADB_LEFT, a                              ; $6C5A
     jr z, jr_001_6c6d                             ; $6C5C
 
@@ -4444,6 +4478,8 @@ jr_001_6c6d:
 
 jr_001_6c83:
     ld a, [wKeysNew]                              ; $6C83
+
+    ; Up / Down: to the wild frames.
     and PADF_UP | PADF_DOWN                       ; $6C86
     jp nz, Jump_001_6c1b                          ; $6C88
 
@@ -4592,6 +4628,8 @@ jr_001_6d00:
 ; C: handler of state $06 of mode $06 (word 6 of Mode06_StateTable)
 Mode06_State06::
     ld a, [wKeysNew]                              ; $6D09
+
+    ; B: the frame stored, back to the album; START held: the print intensity.
     bit PADB_B, a                                 ; $6D0C
     jp nz, Jump_001_6bcc                          ; $6D0E
 
@@ -4600,6 +4638,8 @@ Mode06_State06::
     jp nz, Jump_001_6bf7                          ; $6D16
 
     ld a, [wKeysNew]                              ; $6D19
+
+    ; A: a sound and the print question (state $0A on a print frame, $0B on a wild one).
     bit PADB_A, a                                 ; $6D1C
     jr z, jr_001_6d3c                             ; $6D1E
 
@@ -4608,6 +4648,8 @@ Mode06_State06::
     ld [wSndSfx1], a                              ; $6D23
     pop af                                        ; $6D26
     ld hl, wMode06_State0E_D8D3                   ; $6D27
+
+    ; Not while the frame object is still moving.
     bit 6, [hl]                                   ; $6D2A
     ret z                                         ; $6D2C
 
@@ -4622,6 +4664,8 @@ Mode06_State06::
 
 jr_001_6d3c:
     ld a, [wKeysNewRepeat]                        ; $6D3C
+
+    ; Up / Down (with repeat): the slide object, state 8 (previous frame) or 9 (next).
     bit PADB_UP, a                                ; $6D3F
     jr z, jr_001_6d4e                             ; $6D41
 
@@ -4646,6 +4690,8 @@ jr_001_6d4e:
 
 jr_001_6d60:
     ld a, [wKeysNew]                              ; $6D60
+
+    ; Left / Right: back to the print frames.
     and PADF_RIGHT | PADF_LEFT                    ; $6D63
     jp nz, Jump_001_6c0c                          ; $6D65
 
@@ -4749,6 +4795,8 @@ jr_001_6d9f:
 ; C: handler of state $0A of mode $06 (word 10 of Mode06_StateTable)
 Mode06_State0A::
     ld a, [wMode06_State0A_D8DF]                  ; $6DA0
+
+    ; B: back to state 3.
     bit 1, a                                      ; $6DA3
     jr z, jr_001_6dac                             ; $6DA5
 
@@ -4759,6 +4807,8 @@ Mode06_State0A::
 
 jr_001_6dac:
     ld a, [wMode06_State0A_D8DF]                  ; $6DAC
+
+    ; A: the frame stored with the photo (`Photo_StoreCurrent`, the busy flag around it), then the print (state $10).
     bit 0, a                                      ; $6DAF
     jr z, jr_001_6dd7                             ; $6DB1
 
@@ -4783,6 +4833,8 @@ jr_001_6dac:
 
 jr_001_6dd7:
     ld a, [wMode06_State0A_D8DF]                  ; $6DD7
+
+    ; START: the same, with the album-page flag (bit 0 of `wMode06_State24_D3FC`) set.
     bit 3, a                                      ; $6DDA
     jr z, jr_001_6e07                             ; $6DDC
 
@@ -4827,6 +4879,8 @@ jr_001_6e07:
 ; C: handler of state $0B of mode $06 (word 11 of Mode06_StateTable)
 Mode06_State0B::
     ld a, [wMode06_State0A_D8DF]                  ; $6E08
+
+    ; B: back to state 6.
     bit 1, a                                      ; $6E0B
     jr z, jr_001_6e14                             ; $6E0D
 
@@ -4837,6 +4891,8 @@ Mode06_State0B::
 
 jr_001_6e14:
     ld a, [wMode06_State0A_D8DF]                  ; $6E14
+
+    ; A: the frame stored with the photo (`Photo_StoreCurrent`, the busy flag around it), then the print (state $11).
     bit 0, a                                      ; $6E17
     jr z, jr_001_6e3f                             ; $6E19
 
@@ -4861,6 +4917,8 @@ jr_001_6e14:
 
 jr_001_6e3f:
     ld a, [wMode06_State0A_D8DF]                  ; $6E3F
+
+    ; START: the same, with the album-page flag (bit 0 of `wMode06_State24_D3FC`) set.
     bit 3, a                                      ; $6E42
     jr z, jr_001_6e6f                             ; $6E44
 
@@ -5081,6 +5139,8 @@ jr_001_6f36:
 ; C: handler of state $10 of mode $06 (word 16 of Mode06_StateTable)
 Mode06_State10::
     di                                            ; $6F49
+
+    ; Objects, OAM and scripts cleared with the LCD off; the frame callback.
     ld b, BANK(Objects_ClearAll)                  ; $6F4A
     ld hl, Objects_ClearAll                       ; $6F4C
     call Far_Call                                 ; $6F4F
@@ -5098,6 +5158,8 @@ Mode06_State10::
     xor a                                         ; $6F6A
     ld [wMode06_State10_D951], a                  ; $6F6B
     ld a, $09                                     ; $6F6E
+
+    ; The fruit count for the page (9 for a print frame, 3 for a wild frame's first page).
     ld [wMode06_State10_D950], a                  ; $6F70
     xor a                                         ; $6F73
     ld [wPrint_StreamFromD3F4], a                 ; $6F74
@@ -5121,12 +5183,16 @@ jr_001_6f95:
     ld a, $01                                     ; $6F95
     ld [wMode06_State24_D3F9], a                  ; $6F97
     ld a, $00                                     ; $6F9A
+
+    ; The picture streamed from $C000.
     ld [wPrintSrcTable], a                        ; $6F9C
     ld a, $c0                                     ; $6F9F
     ld [wPrintSrcTable + $1], a                   ; $6FA1
     ld a, $00                                     ; $6FA4
     ld [wPrintSrcTable + $2], a                   ; $6FA6
     ld a, $0d                                     ; $6FA9
+
+    ; The print script, then the printing screen (state $18).
     ld [wPrintScript_NextState_D93B], a           ; $6FAB
     ld a, $6a                                     ; $6FAE
     ld [wPrintScript_NextState_D93C], a           ; $6FB0
@@ -5148,6 +5214,8 @@ jr_001_6f95:
 ; C: handler of state $11 of mode $06 (word 17 of Mode06_StateTable)
 Mode06_State11::
     di                                            ; $6FB6
+
+    ; Objects, OAM and scripts cleared with the LCD off; the frame callback.
     ld b, BANK(Objects_ClearAll)                  ; $6FB7
     ld hl, Objects_ClearAll                       ; $6FB9
     call Far_Call                                 ; $6FBC
@@ -5165,6 +5233,8 @@ Mode06_State11::
     xor a                                         ; $6FD7
     ld [wMode06_State10_D951], a                  ; $6FD8
     ld a, $03                                     ; $6FDB
+
+    ; The fruit count for the page (9 for a print frame, 3 for a wild frame's first page).
     ld [wMode06_State10_D950], a                  ; $6FDD
     ld a, $10                                     ; $6FE0
     ld [wMode06_State10_D380], a                  ; $6FE2
@@ -5179,13 +5249,19 @@ Mode06_State11::
     ld [wPrint_StreamFromD3F4_D3F5], a            ; $6FF8
     ld [wPrint_SetFrameSide_D3F6], a              ; $6FFB
     ld a, $00                                     ; $6FFE
+
+    ; The picture streamed from $C000.
     ld [wPrintSrcTable], a                        ; $7000
     ld a, $c0                                     ; $7003
     ld [wPrintSrcTable + $1], a                   ; $7005
     ld a, $00                                     ; $7008
     ld [wPrintSrcTable + $2], a                   ; $700A
+
+    ; The wild frame's strips chosen.
     call PrintFrame_Select                        ; $700D
     ld a, $13                                     ; $7010
+
+    ; The print script, then the printing screen (state $18).
     ld [wPrintScript_NextState_D93B], a           ; $7012
     ld a, $6a                                     ; $7015
     ld [wPrintScript_NextState_D93C], a           ; $7017
@@ -5313,6 +5389,8 @@ jr_001_709e:
 ; C: handler of state $14 of mode $06 (word 20 of Mode06_StateTable)
 Mode06_State14::
     di                                            ; $70AD
+
+    ; Objects, OAM and scripts cleared with the LCD off; the frame callback.
     ld b, BANK(Objects_ClearAll)                  ; $70AE
     ld hl, Objects_ClearAll                       ; $70B0
     call Far_Call                                 ; $70B3
@@ -5330,6 +5408,8 @@ Mode06_State14::
     xor a                                         ; $70CE
     ld [wMode06_State10_D951], a                  ; $70CF
     ld a, $09                                     ; $70D2
+
+    ; The fruit count for the page.
     ld [wMode06_State10_D950], a                  ; $70D4
     xor a                                         ; $70D7
     ld [wPrint_StreamFromD3F4], a                 ; $70D8
@@ -5345,12 +5425,16 @@ Mode06_State14::
     ld a, $01                                     ; $70F2
     ld [wMode06_State24_D3F9], a                  ; $70F4
     ld a, $00                                     ; $70F7
+
+    ; The picture streamed from $C000; no album page.
     ld [wPrintSrcTable], a                        ; $70F9
     ld a, $c0                                     ; $70FC
     ld [wPrintSrcTable + $1], a                   ; $70FE
     ld a, $00                                     ; $7101
     ld [wPrintSrcTable + $2], a                   ; $7103
     ld a, $0d                                     ; $7106
+
+    ; The print script.
     ld [wPrintScript_NextState_D93B], a           ; $7108
     ld a, $6a                                     ; $710B
     ld [wPrintScript_NextState_D93C], a           ; $710D
@@ -5426,6 +5510,8 @@ jr_001_7123:
 ; C: handler of state $16 of mode $06 (word 22 of Mode06_StateTable)
 Mode06_State16::
     di                                            ; $7162
+
+    ; Objects, OAM and scripts cleared with the LCD off; the frame callback.
     ld b, BANK(Objects_ClearAll)                  ; $7163
     ld hl, Objects_ClearAll                       ; $7165
     call Far_Call                                 ; $7168
@@ -5445,16 +5531,24 @@ Mode06_State16::
     xor a                                         ; $7188
     ld [wMode06_State10_D951], a                  ; $7189
     ld a, $07                                     ; $718C
+
+    ; The fruit count for the page.
     ld [wMode06_State10_D950], a                  ; $718E
     ld a, $10                                     ; $7191
     ld [wMode06_State10_D380], a                  ; $7193
     ld a, $00                                     ; $7196
     ld [wMode06_State10_D381], a                  ; $7198
+
+    ; The card's picture.
     call Print_LoadItemPicture                    ; $719B
     ld a, $2b                                     ; $719E
+
+    ; The print script.
     ld [wPrintScript_NextState_D93B], a           ; $71A0
     ld a, $6a                                     ; $71A3
     ld [wPrintScript_NextState_D93C], a           ; $71A5
+
+    ; Name, birthday, blood type and sex drawn into the print buffer; the printing screen.
     ld b, BANK(IdCard_DrawNameToPrintBuf)         ; $71A8
     ld hl, IdCard_DrawNameToPrintBuf              ; $71AA
     call Far_Call                                 ; $71AD
@@ -5661,10 +5755,12 @@ jr_001_72b9:
 ; ================================================================================================================
 ; C: handler of state $1A of mode $06 (word 26 of Mode06_StateTable)
 Mode06_State1A::
+    ; After the fade.
     ld a, [wFadeRunning]                          ; $72D5
     and a                                         ; $72D8
     ret nz                                        ; $72D9
 
+    ; INIT until the printer stops answering $F0; $FF or a device other than $81 is the error.
     call Prn_SendInit                             ; $72DA
     cp $f0                                        ; $72DD
     ret z                                         ; $72DF
@@ -5677,9 +5773,13 @@ Mode06_State1A::
     jp nz, Jump_001_690c                          ; $72EA
 
     xor a                                         ; $72ED
+
+    ; Band and page counters cleared.
     ld [wMode06_State1C_D3F7], a                  ; $72EE
     ld [wPrintLastBand], a                        ; $72F1
     ld [wPrintLastPage], a                        ; $72F4
+
+    ; The print script: the object set, then the moving object's speed.
     ld a, [wPrintScript_NextState_D93B]           ; $72F7
     ld l, a                                       ; $72FA
     ld a, [wPrintScript_NextState_D93C]           ; $72FB
@@ -5698,12 +5798,14 @@ Mode06_State1A::
     and a                                         ; $7312
     jr z, jr_001_7323                             ; $7313
 
+    ; Set 1: two objects.
     ld de, ObjScript_02_6F60_Mode06_Printing_State1F + $6 ; $7315
     call Object_Create                            ; $7318
     ld de, ObjScript_02_7044_Mode06_Printing_State1F + $E ; $731B
     call Object_Create                            ; $731E
     jr jr_001_7335                                ; $7321
 
+    ; Set 0: three objects.
 jr_001_7323:
     ld de, ObjScript_02_6F1A_Mode06_Printing_State1F ; $7323
     call Object_Create                            ; $7326
@@ -5712,6 +5814,7 @@ jr_001_7323:
     ld de, ObjScript_02_7023_Mode06_Printing_State1F ; $732F
     call Object_Create                            ; $7332
 
+    ; The next state from the script.
 jr_001_7335:
     call PrintScript_NextState                    ; $7335
     call ModeState_Set                            ; $7338
@@ -6172,6 +6275,7 @@ jr_001_7544:
 ; ================================================================================================================
 ; C: handler of state $24 of mode $06 (word 36 of Mode06_StateTable)
 Mode06_State24::
+    ; $FF or an error bit is the print error; still printing (bit 1): wait.
     ld a, [wPrnStatus]                            ; $754B
     ld b, a                                       ; $754E
     cp $ff                                        ; $754F
@@ -6184,6 +6288,8 @@ Mode06_State24::
     ret nz                                        ; $755B
 
     push hl                                       ; $755C
+
+    ; The printed counter + 1, with the busy flag around it.
     ld hl, wMode06_State0A_D896                   ; $755D
     set 0, [hl]                                   ; $7560
     pop hl                                        ; $7562
@@ -6194,6 +6300,8 @@ Mode06_State24::
     ld hl, wMode06_State0A_D896                   ; $756C
     res 0, [hl]                                   ; $756F
     pop hl                                        ; $7571
+
+    ; START chosen: flags and counters cleared, the album page (state $15).
     ld a, [wMode06_State24_D3FC]                  ; $7572
     bit 0, a                                      ; $7575
     jr z, jr_001_7591                             ; $7577
@@ -6218,6 +6326,8 @@ jr_001_7591:
     ld [wPrintLastBand], a                        ; $759B
     ld [wPrintLastPage], a                        ; $759E
     ld b, MODE_PRINTING                           ; $75A1
+
+    ; Otherwise the last strip (state $17).
     ld c, $17                                     ; $75A3
     call Fade_GoToB                               ; $75A5
     ret                                           ; $75A8
@@ -6306,6 +6416,7 @@ Mode06_State26::
 ; ================================================================================================================
 ; C: handler of state $27 of mode $06 (word 39 of Mode06_StateTable)
 Mode06_State27::
+    ; $FF or an error bit is the print error; still printing (bit 1): wait.
     ld a, [wPrnStatus]                            ; $75F5
     ld b, a                                       ; $75F8
     cp $ff                                        ; $75F9
@@ -6318,6 +6429,8 @@ Mode06_State27::
     ret nz                                        ; $7605
 
     push hl                                       ; $7606
+
+    ; The printed counter + 1, with the busy flag around it.
     ld hl, wMode06_State0A_D896                   ; $7607
     set 0, [hl]                                   ; $760A
     pop hl                                        ; $760C
@@ -6328,6 +6441,8 @@ Mode06_State27::
     ld hl, wMode06_State0A_D896                   ; $7616
     res 0, [hl]                                   ; $7619
     pop hl                                        ; $761B
+
+    ; START chosen: flags and counters cleared, the album page (state $15).
     ld a, [wMode06_State24_D3FC]                  ; $761C
     bit 0, a                                      ; $761F
     jr z, jr_001_763b                             ; $7621
@@ -6352,6 +6467,8 @@ jr_001_763b:
     ld [wPrintLastBand], a                        ; $7645
     ld [wPrintLastPage], a                        ; $7648
     ld b, MODE_PRINTING                           ; $764B
+
+    ; Otherwise the last strip (state $17).
     ld c, $17                                     ; $764D
     call Fade_GoToB                               ; $764F
     ret                                           ; $7652

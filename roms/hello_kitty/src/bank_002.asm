@@ -2934,7 +2934,6 @@ Obj_SetD8E0Four_B::
 ; Jumped to from: Scratch_ObjTick
 ; Reads: wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
-; Takes the address of: hScratch_ObjPlace_FFF8
 ; ================================================================================================================
 ; C: position from the record at [$DC5E] - 8; runs on its screen (10:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
@@ -2943,7 +2942,7 @@ Scratch_ObjPlace::
     ld l, a                                       ; $564D
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F] ; $564E
     ld h, a                                       ; $5651
-    ld bc, hScratch_ObjPlace_FFF8                 ; $5652
+    ld bc, $fff8                                  ; $5652: $01 $f8 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $5655
     ld a, [hl+]                                   ; $5656
     ldh [hMode07_StateTable_FFD2], a              ; $5657
@@ -5603,8 +5602,7 @@ Stamp_ObjPlaceOnStart::
 ;     wStamp_CursorUpdate_D996, wStamp_CursorUpdate_D997, wStamp_CursorUpdate_D9A8 (+ 4 more)
 ; Writes: hCopyReqSrcDstCnt, hState, wSndSfx4, wStamp_CursorUpdate_D9A9, wStamp_CursorUpdate_D9AA,
 ;     wStamp_ObjPlaceOnStart_D9AB, wStamp_ObjPlaceOnStart_D9AC, wStamp_ObjPlaceOnStart_D9AF (+ 2 more)
-; Takes the address of: hStamp_ObjPlaceOnStart_FFF0, wStamp_CursorUpdate_D998, wStamp_ObjPlaceOnStart_D993,
-;     wStamp_ObjPlaceOnStart_D9B1
+; Takes the address of: wStamp_CursorUpdate_D998, wStamp_ObjPlaceOnStart_D993, wStamp_ObjPlaceOnStart_D9B1
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_002_6ae1:
@@ -5666,7 +5664,7 @@ jr_002_6b39:
     jr jr_002_6b69                                ; $6B4D
 
 jr_002_6b4f:
-    ld bc, hStamp_ObjPlaceOnStart_FFF0            ; $6B4F
+    ld bc, $fff0                                  ; $6b4f: $01 $f0 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $6B52
     ld a, h                                       ; $6B53
     cp $fe                                        ; $6B54
@@ -5706,7 +5704,7 @@ jr_002_6b69:
     jr jr_002_6b9f                                ; $6B83
 
 jr_002_6b85:
-    ld bc, hStamp_ObjPlaceOnStart_FFF0            ; $6B85
+    ld bc, $fff0                                  ; $6b85: $01 $f0 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $6B88
     ld a, h                                       ; $6B89
     cp $fe                                        ; $6B8A
@@ -5908,7 +5906,6 @@ ObjScript_02_6C3E_Mode05_StampWindow_State06::
 ; Reads: hState, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F,
 ;     wStamp_ObjPlaceOnStart_D9AD, wStamp_ObjPlaceOnStart_D9AE, wStamp_ObjSlideIn_D994
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
-; Takes the address of: hScratch_ObjPlace_FFF8
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: restarts the script 02:6D05 when $D994 is not 0
@@ -5940,7 +5937,7 @@ jr_002_6ca2:
     ld l, a                                       ; $6CAD
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F] ; $6CAE
     ld h, a                                       ; $6CB1
-    ld bc, hScratch_ObjPlace_FFF8                 ; $6CB2
+    ld bc, $fff8                                  ; $6cb2: $01 $f8 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $6CB5
     ld a, [hl+]                                   ; $6CB6
     sub e                                         ; $6CB7
@@ -6033,6 +6030,8 @@ Stamp_ObjSlideIn::
     ld a, $01                                     ; $6D21
     ld [wStamp_ObjSlideIn_D994], a                ; $6D23
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $6D26
+
+    ; Not yet at the stop: the speed changed by -$C0 each frame.
     cp $f0                                        ; $6D28
     jr c, jr_002_6d5c                             ; $6D2A
 
@@ -6040,6 +6039,8 @@ Stamp_ObjSlideIn::
     ldh [hMode07_StateTable_FFD3], a              ; $6D2D
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $6D2F
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $6D31
+
+    ; At the stop: the speed reversed and halved, a bounce; when it is under one pixel the slide ends.
     xor $ff                                       ; $6D33
     ld c, a                                       ; $6D35
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $6D36
@@ -6064,6 +6065,8 @@ jr_002_6d4e:
     ld a, b                                       ; $6D51
     ldh [hCopyReqSrcDstCnt + $3], a               ; $6D52
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $6D54
+
+    ; The window follows the object (y + $58).
     add $58                                       ; $6D56
     ld [wDoodleFromShutterbug], a                 ; $6D58
     ret                                           ; $6D5B
@@ -6103,6 +6106,8 @@ Stamp_ObjSlideOut::
     ld a, $03                                     ; $6D74
     ld [wStamp_ObjSlideIn_D994], a                ; $6D76
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $6D79
+
+    ; Not yet at the stop: the speed changed by +$C0 each frame.
     cp $38                                        ; $6D7B
     jr c, jr_002_6db8                             ; $6D7D
 
@@ -6111,6 +6116,8 @@ Stamp_ObjSlideOut::
     ld a, $39                                     ; $6D82
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $6D84
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $6D86
+
+    ; At the stop: the speed reversed and halved, a bounce; when it is under one pixel the slide ends.
     xor $ff                                       ; $6D88
     ld c, a                                       ; $6D8A
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $6D8B
@@ -6138,6 +6145,8 @@ jr_002_6daa:
     ld a, b                                       ; $6DAD
     ldh [hCopyReqSrcDstCnt + $3], a               ; $6DAE
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $6DB0
+
+    ; The window follows the object (y + $58).
     add $58                                       ; $6DB2
     ld [wDoodleFromShutterbug], a                 ; $6DB4
     ret                                           ; $6DB7
@@ -6534,6 +6543,8 @@ jr_002_6fc7:
 ; (port/entry_modes_kitty.csv); code read
 AppleGame_ObjCatch::
     ld a, [wKeysNew]                              ; $6FC8
+
+    ; A: a sound and the catching animation.
     bit PADB_A, a                                 ; $6FCB
     jr z, jr_002_6fdc                             ; $6FCD
 
@@ -6547,6 +6558,8 @@ AppleGame_ObjCatch::
 jr_002_6fdc:
     call AppleGame_ObjSetD886                     ; $6FDC
     ldh a, [hMode07_StateTable_FFD2]              ; $6FDF
+
+    ; Off the screen ($D0 / $D1): the result 8 and the object stops.
     cp $d0                                        ; $6FE1
     jr z, jr_002_6fe9                             ; $6FE3
 
@@ -6564,6 +6577,8 @@ jr_002_6fe9:
 
 jr_002_6ff6:
     ld a, [wKeysNew]                              ; $6FF6
+
+    ; B: the result 2, a sound, the speed reversed and the leaving animation.
     bit PADB_B, a                                 ; $6FF9
     jr z, jr_002_701d                             ; $6FFB
 
@@ -6676,10 +6691,9 @@ ObjScript_02_7044_Mode06_Printing_State1F::
 ; Calls: Call_002_7066, Far_CallKeepA, Obj_GetSpriteBC, Obj_SetSpriteBC
 ; Reads: hStamp_ObjSlideIn_FFD4, wMode06_State23_D94F
 ; Writes: hExchange_ObjFollowD9FD_FFD8, wMode06_State23_D94F
-; Takes the address of: hStamp_ObjPlaceOnStart_FFF0
 ; ================================================================================================================
 Call_002_7066:
-    ld hl, hStamp_ObjPlaceOnStart_FFF0            ; $7066
+    ld hl, $fff0                                  ; $7066: $21 $f0 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $7069
     ld c, l                                       ; $706A
     ld b, h                                       ; $706B
@@ -6847,9 +6861,13 @@ jr_002_7118:
 ; game, mode $06 states $23 / $24); code read
 PrintGame_ObjFall::
     call Obj_GetSpriteBC                          ; $7121
+
+    ; Gravity added, the speed clamped.
     call PrintGame_AddGravity                     ; $7124
     call PrintGame_ClampSpeed                     ; $7127
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $712A
+
+    ; On the ground (y $78): up to 3 bounces at half the speed, then it stays.
     cp $78                                        ; $712C
     jr c, jr_002_7156                             ; $712E
 
@@ -6881,6 +6899,8 @@ jr_002_7153:
 
 jr_002_7156:
     call Obj_SetSpriteBC                          ; $7156
+
+    ; Caught by Kitty: a sound, the fruit ends and a catch object appears at its place.
     call PrintGame_ObjCheckCatch                  ; $7159
     jr nc, jr_002_7174                            ; $715C
 
@@ -7158,17 +7178,18 @@ jr_002_73bd:
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjKitty, PrintGame_SaveKittyPos
 ; Reads: wKeysHeld
-; Takes the address of: hScratch_ObjPlace_FFF8, hStamp_ObjPlaceOnStart_FFF0
 ; ================================================================================================================
 ; C: Left / Right held ($D8D8 bits 5 / 4): the speed BC - 8 / + 8, kept in range; first run in the core replays of
 ; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
 PrintGame_SpeedFromKeys::
     ld a, [wKeysHeld]                             ; $73C6
+
+    ; Left held: the speed - 8; Right held: + 8.
     bit PADB_LEFT, a                              ; $73C9
     jr z, jr_002_73d8                             ; $73CB
 
-    ld hl, hScratch_ObjPlace_FFF8                 ; $73CD
+    ld hl, $fff8                                  ; $73cd: $21 $f8 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $73D0
     ld c, l                                       ; $73D1
     ld b, h                                       ; $73D2
@@ -7193,6 +7214,7 @@ jr_002_73d8:
     ret                                           ; $73E9
 
 
+    ; No key: friction of 16 towards 0.
 jr_002_73ea:
     bit 7, b                                      ; $73EA
     jr z, jr_002_73f7                             ; $73EC
@@ -7208,7 +7230,7 @@ jr_002_73ee:
 
 
 jr_002_73f7:
-    ld hl, hStamp_ObjPlaceOnStart_FFF0            ; $73F7
+    ld hl, $fff0                                  ; $73f7: $21 $f0 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $73FA
     ld c, l                                       ; $73FB
     ld b, h                                       ; $73FC
@@ -7217,6 +7239,7 @@ jr_002_73f7:
     ret                                           ; $73FF
 
 
+    ; Crossing 0: stopped.
 jr_002_7400:
     ld bc, $0000                                  ; $7400
     ret                                           ; $7403
@@ -7232,14 +7255,15 @@ jr_002_7400:
 ; -- cross-references, generated from the code --
 ; Called by: Call_002_7570, PrintGame_ObjKittyJumpStep
 ; Reads: wKeysHeld
-; Takes the address of: hStamp_ObjPlaceOnStart_FFF0
 ; ================================================================================================================
 Call_002_7430:
     ld a, [wKeysHeld]                             ; $7430
+
+    ; The second speed routine: Left - 16, Right + 16, no friction.
     bit PADB_LEFT, a                              ; $7433
     jr z, jr_002_743e                             ; $7435
 
-    ld hl, hStamp_ObjPlaceOnStart_FFF0            ; $7437
+    ld hl, $fff0                                  ; $7437: $21 $f0 $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $743A
     ld c, l                                       ; $743B
     ld b, h                                       ; $743C
@@ -7282,6 +7306,8 @@ PrintGame_SaveKittyPos::
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $7452
     ld [wPrintGame_ObjCheckCatch_D94E], a         ; $7454
     ldh a, [hMode07_StateTable_FFD2]              ; $7457
+
+    ; x - $50 kept in 0-$60.
     sub $50                                       ; $7459
     jr c, jr_002_7465                             ; $745B
 
@@ -7305,10 +7331,14 @@ jr_002_746a:
 
 
     call Obj_GetSpeed                             ; $7470
+
+    ; Kitty's per-frame routine: the speed from the keys, x clamped, the position stored.
     call PrintGame_SpeedFromKeys                  ; $7473
     call PrintGame_ClampX                         ; $7476
     call PrintGame_SaveKittyPos                   ; $7479
     ld a, [wKeysNew]                              ; $747C
+
+    ; A: a sound and the jump animation; moving: the walk; B: a third animation.
     bit PADB_A, a                                 ; $747F
     jr z, jr_002_7491                             ; $7481
 
@@ -7834,6 +7864,8 @@ AlbumText_ObjSlideIn::
     ld a, $01                                     ; $785A
     ld [wStamp_ObjSlideIn_D994], a                ; $785C
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $785F
+
+    ; Not yet at the stop: the speed changed by -$C0 each frame.
     cp $f0                                        ; $7861
     jr c, jr_002_7895                             ; $7863
 
@@ -7841,6 +7873,8 @@ AlbumText_ObjSlideIn::
     ldh [hMode07_StateTable_FFD3], a              ; $7866
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $7868
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $786A
+
+    ; At the stop: the speed reversed and halved, a bounce; when it is under one pixel the slide ends.
     xor $ff                                       ; $786C
     ld c, a                                       ; $786E
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $786F
@@ -7865,6 +7899,8 @@ jr_002_7887:
     ld a, b                                       ; $788A
     ldh [hCopyReqSrcDstCnt + $3], a               ; $788B
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $788D
+
+    ; The window follows the object (y + $58).
     add $58                                       ; $788F
     ld [wWyShadow], a                             ; $7891
     ret                                           ; $7894
@@ -7903,6 +7939,8 @@ AlbumText_ObjSlideOut::
     ld a, $03                                     ; $78AD
     ld [wStamp_ObjSlideIn_D994], a                ; $78AF
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $78B2
+
+    ; Not yet at the stop: the speed changed by +$C0 each frame.
     cp $38                                        ; $78B4
     jr c, jr_002_78e9                             ; $78B6
 
@@ -7911,6 +7949,8 @@ AlbumText_ObjSlideOut::
     ld a, $39                                     ; $78BB
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $78BD
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $78BF
+
+    ; At the stop: the speed reversed and halved, a bounce; when it is under one pixel the slide ends.
     xor $ff                                       ; $78C1
     ld c, a                                       ; $78C3
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $78C4
@@ -7935,6 +7975,8 @@ jr_002_78db:
     ld a, b                                       ; $78DE
     ldh [hCopyReqSrcDstCnt + $3], a               ; $78DF
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $78E1
+
+    ; The window follows the object (y + $58).
     add $58                                       ; $78E3
     ld [wWyShadow], a                             ; $78E5
     ret                                           ; $78E8
@@ -8302,6 +8344,8 @@ NameCardEdit_ObjSlideIn::
     ld a, $01                                     ; $7A7B
     ld [wStamp_ObjSlideIn_D994], a                ; $7A7D
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $7A80
+
+    ; Not yet at the stop: the speed changed by -$C0 each frame.
     cp $f0                                        ; $7A82
     jr c, jr_002_7ab6                             ; $7A84
 
@@ -8309,6 +8353,8 @@ NameCardEdit_ObjSlideIn::
     ldh [hMode07_StateTable_FFD3], a              ; $7A87
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $7A89
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $7A8B
+
+    ; At the stop: the speed reversed and halved, a bounce; when it is under one pixel the slide ends.
     xor $ff                                       ; $7A8D
     ld c, a                                       ; $7A8F
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $7A90
@@ -8333,6 +8379,8 @@ jr_002_7aa8:
     ld a, b                                       ; $7AAB
     ldh [hCopyReqSrcDstCnt + $3], a               ; $7AAC
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $7AAE
+
+    ; The window follows the object (y + $58).
     add $58                                       ; $7AB0
     ld [wWyShadow], a                             ; $7AB2
     ret                                           ; $7AB5
@@ -8371,6 +8419,8 @@ NameCardEdit_ObjSlideOut::
     ld a, $03                                     ; $7ACE
     ld [wStamp_ObjSlideIn_D994], a                ; $7AD0
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $7AD3
+
+    ; Not yet at the stop: the speed changed by +$C0 each frame.
     cp $38                                        ; $7AD5
     jr c, jr_002_7b0a                             ; $7AD7
 
@@ -8379,6 +8429,8 @@ NameCardEdit_ObjSlideOut::
     ld a, $39                                     ; $7ADC
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $7ADE
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $7AE0
+
+    ; At the stop: the speed reversed and halved, a bounce; when it is under one pixel the slide ends.
     xor $ff                                       ; $7AE2
     ld c, a                                       ; $7AE4
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $7AE5
@@ -8403,6 +8455,8 @@ jr_002_7afc:
     ld a, b                                       ; $7AFF
     ldh [hCopyReqSrcDstCnt + $3], a               ; $7B00
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $7B02
+
+    ; The window follows the object (y + $58).
     add $58                                       ; $7B04
     ld [wWyShadow], a                             ; $7B06
     ret                                           ; $7B09
@@ -8603,6 +8657,8 @@ ObjScript_02_7BD4_Mode0B_NameCardEdit_State10::
 ; (port/entry_modes_kitty.csv); code read
 Exchange_ObjFollowD9FD::
     call Obj_AdvanceFrame30                       ; $7BDA
+
+    ; A new direction: the animation of that direction from the object's table.
     ld a, [wMode07_State02_D9FD]                  ; $7BDD
     ld c, a                                       ; $7BE0
     ldh a, [hScratch_CursorUpdate_FFD9]           ; $7BE1
@@ -8624,6 +8680,8 @@ Exchange_ObjFollowD9FD::
 
 jr_002_7bf6:
     ldh a, [hState]                               ; $7BF6
+
+    ; In state 4: blinks for $17 frames (hidden every other 4 frames), then the result 4.
     cp $04                                        ; $7BF8
     jr nz, jr_002_7c0b                            ; $7BFA
 

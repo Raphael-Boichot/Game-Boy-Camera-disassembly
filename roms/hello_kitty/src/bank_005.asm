@@ -18,6 +18,7 @@ SECTION "ROM Bank $005", ROMX[$4000], BANK[$5]
 ; C: when the 4 bytes $DADB-$DADE are all 0: fills them with 8 random digits (Rng_Next mod 10, + 1); first run on the
 ; name card, mode $0B state $01
 NameCard_MakeIdNumber::
+    ; The card loaded; nothing to do if the 4 ID bytes are not all 0.
     ld b, BANK(Sram_LoadIdCard)                   ; $4000
     ld hl, Sram_LoadIdCard                        ; $4002
     call Far_Call                                 ; $4005
@@ -35,6 +36,8 @@ jr_005_400e:
     jr nz, jr_005_4050                            ; $4014
 
     ld hl, wIdCard                                ; $4016
+
+    ; 8 digits: a random 0-15 plus the previous one, reduced mod 10, stored + 1 (1-10), two per byte.
     ld bc, $0800                                  ; $4019
 
 jr_005_401c:
@@ -61,6 +64,7 @@ jr_005_402b:
 
     inc hl                                        ; $4035
 
+    ; Between digits the generator runs 0-31 more times, from the frame counter that runs on the editor's menu.
 jr_005_4036:
     ld a, [wNameCard_MakeIdNumber_D8E2]           ; $4036
     and $1f                                       ; $4039
@@ -77,6 +81,7 @@ jr_005_403c:
     dec b                                         ; $4045
     jr nz, jr_005_401c                            ; $4046
 
+    ; The card stored.
     ld b, BANK(Sram_StoreIdCard)                  ; $4048
     ld hl, Sram_StoreIdCard                       ; $404A
     call Far_Call                                 ; $404D
@@ -535,11 +540,15 @@ Mode00_State06::
 ; C: handler of state $07 of mode $00 (word 7 of Mode00_StateTable)
 Mode00_State07::
     call Rng_Next                                 ; $42BB
+
+    ; The random generator runs every frame; wait for the fade.
     ld a, [wFadeRunning]                          ; $42BE
     and a                                         ; $42C1
     jp nz, Jump_005_4357                          ; $42C2
 
     ld a, $05                                     ; $42C5
+
+    ; One of the five pictures, $A0 bytes of tiles to $8300.
     call Rng_Scaled                               ; $42C7
     ld e, $00                                     ; $42CA
     ld d, a                                       ; $42CC
@@ -551,11 +560,15 @@ Mode00_State07::
     ld bc, $00a0                                  ; $42D6
     ld a, $1b                                     ; $42D9
     call Vram_CopyHBlankFar                       ; $42DB
+
+    ; The title map.
     ld de, Map_2E_7C80_Mode00_BootAndTitle_State00 ; $42DE
     ld hl, $9880                                  ; $42E1
     ld bc, $01c0                                  ; $42E4
     ld a, $2e                                     ; $42E7
     call Vram_CopyHBlankFar                       ; $42E9
+
+    ; The title objects at their places, then the title screen.
     ld bc, $7250                                  ; $42EC
     ld de, ObjScript_02_5B35_PlayMenu_ObjItemRecord + $16 ; $42EF
     call Object_CreateWithParam                   ; $42F2
@@ -684,6 +697,8 @@ Mode00_StateTable::
 ; C: handler of state $00 of mode $0D (word 0 of Mode0D_StateTable)
 Mode0D_State00::
     di                                            ; $4388
+
+    ; Objects and scripts cleared, two far copies with the LCD off.
     call Lcd_Off                                  ; $4389
     ld b, BANK(Objects_ClearAll)                  ; $438C
     ld hl, Objects_ClearAll                       ; $438E
@@ -699,6 +714,7 @@ Mode0D_State00::
 
     db $f0, $69, $31, $00, $98, $40, $02
 
+    ; SRAM bank 2: the bytes at $AFF0, $AFF1, $AFFC and $AFFD printed in hexadecimal; the bank put back.
     ldh a, [hSram_Format_FF8C]                    ; $43B0
     push af                                       ; $43B2
     ld a, $02                                     ; $43B3
@@ -719,6 +735,8 @@ Mode0D_State00::
     pop af                                        ; $43DE
     ldh [hSram_Format_FF8C], a                    ; $43DF
     ld [rRAMB], a                                 ; $43E1
+
+    ; The frame callback, the LCD, the music; fade in to the please-wait state.
     call Serial_SetFarCallback                    ; $43E4
 
     dwb Frame_UpdateAll
@@ -783,9 +801,12 @@ FactoryCheck_PutHexDigit::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $0D (word 1 of Mode0D_StateTable)
 Mode0D_State01::
+    ; The sensor measured.
     ld b, BANK(Cam_CalibSanityCheck_Measure_Far)  ; $4415
     ld hl, Cam_CalibSanityCheck_Measure_Far       ; $4417
     call Far_Call                                 ; $441A
+
+    ; The two calibration bytes and the two measured values printed in hexadecimal.
     ld hl, $990c                                  ; $441D
     ld a, [wCamCalibVector + $a]                  ; $4420
     call FactoryCheck_PutHexByteVram              ; $4423
@@ -802,6 +823,8 @@ Mode0D_State01::
     call FactoryCheck_PutHexDigitVram             ; $4441
     ldh a, [hDiff2]                               ; $4444
     call FactoryCheck_PutHexByteVram              ; $4446
+
+    ; Passed: the OK row and a music; failed: another row and music. Then state 2.
     ldh a, [hCalibSanityPassFlag]                 ; $4449
     and a                                         ; $444B
     jr nz, jr_005_4468                            ; $444C
@@ -1136,6 +1159,8 @@ Mode01_State00::
 ; C: handler of state $01 of mode $01 (word 1 of Mode01_StateTable)
 Mode01_State01::
     di                                            ; $45E3
+
+    ; The cursor put back; objects and scripts cleared, the key repeat.
     ld a, [wMode01_State02_D8F5]                  ; $45E4
     ld [wMenu07_CursorUpdate_D8F4], a             ; $45E7
     call Oam_ClearShadow                          ; $45EA
@@ -1151,6 +1176,8 @@ Mode01_State01::
 
     ld a, $01                                     ; $4602
     ld [wFadeRunning], a                          ; $4604
+
+    ; The menu objects again, in pairs left and right.
     ld de, ObjScript_02_4DF2_Mode01_MainMenu_State00 + $6 ; $4607
     call Object_Create                            ; $460A
     ld de, ObjScript_02_5CCE_MainMenu_ObjTickB + $9F ; $460D
@@ -1173,6 +1200,8 @@ Mode01_State01::
     ld de, ObjScript_02_5C2A_MainMenu_ObjTick + $83 ; $4640
     ld bc, $6b89                                  ; $4643
     call Object_CreateWithParam                   ; $4646
+
+    ; Back to the menu state.
     ld b, MODE_MAIN_MENU                          ; $4649
     ld c, STATE_01_MAIN_MENU_TAKE_VIEW_PLAY       ; $464B
     call ModeState_Set                            ; $464D
@@ -2278,6 +2307,8 @@ TakePhotos_LoadFrameTiles::
     rl b                                          ; $4DCE
     sla c                                         ; $4DD0
     rl b                                          ; $4DD2
+
+    ; The frame's record (8 bytes): source, bank, length; the tiles to $8800.
     ld hl, TakePhotos_LoadFrameTiles_Tbl4D21      ; $4DD4
     add hl, bc                                    ; $4DD7
     ld a, [hl+]                                   ; $4DD8
@@ -2294,6 +2325,8 @@ TakePhotos_LoadFrameTiles::
     ld hl, $8800                                  ; $4DE3
     call Vram_CopyHBlankFar                       ; $4DE6
     pop af                                        ; $4DE9
+
+    ; The record's last byte picks the object: 1 and 2 have their own, any other the default.
     cp $01                                        ; $4DEA
     jr z, jr_005_4dfc                             ; $4DEC
 
@@ -2365,6 +2398,8 @@ TakePhotos_PlaceFrameObjects::
     rl b                                          ; $4EBC
     sla c                                         ; $4EBE
     rl b                                          ; $4EC0
+
+    ; The frame's record (8 bytes): up to four positions, $FF in y for none.
     ld hl, TakePhotos_PlaceFrameObjects_Tbl4E10   ; $4EC2
     add hl, bc                                    ; $4EC5
     ld a, [hl+]                                   ; $4EC6
@@ -3077,6 +3112,8 @@ Mode02_State0D::
 ; C: handler of state $0E of mode $02 (word 14 of Mode02_StateTable)
 Mode02_State0E::
     ld a, [wMode06_State0A_D8DF]                  ; $5244
+
+    ; Yes: photo 1 erased (out of the vector, the vector and its info stored, one more erased).
     bit 0, a                                      ; $5247
     jr z, jr_005_5295                             ; $5249
 
@@ -3110,6 +3147,8 @@ jr_005_5280:
     ld hl, wMode06_State0A_D896                   ; $5281
     res 0, [hl]                                   ; $5284
     pop hl                                        ; $5286
+
+    ; Then back to the camera.
     call Serial_SetFarCallback                    ; $5287
 
     dwb Bank05_FrameUpdate
@@ -3122,6 +3161,8 @@ jr_005_5280:
 
 jr_005_5295:
     ld a, [wMode06_State0A_D8DF]                  ; $5295
+
+    ; No: back to the camera without erasing.
     bit 1, a                                      ; $5298
     jr z, jr_005_52aa                             ; $529A
 
@@ -3529,6 +3570,7 @@ Stamp_LoadGfx::
 ; C: the mask of the same stamp into $C5A0 when $D9E0 is neither 0 nor $FF (read in part); runs on its screen (05:06)
 ; in the core replays (port/entry_modes_kitty.csv); code read
 Stamp_LoadMask::
+    ; No mask bank (0 or $FF): the buffer filled instead.
     ld a, [wStamp_LoadMask_D9E0]                  ; $55E2
     and a                                         ; $55E5
     jr z, jr_005_563a                             ; $55E6
@@ -3536,6 +3578,8 @@ Stamp_LoadMask::
     cp $ff                                        ; $55E8
     jr z, jr_005_563a                             ; $55EA
 
+    ; The mask's address: the stamp's index on the page times the stamp size, plus the page offset, halved, plus the
+    ; category's base.
     ld a, [wStamp_LoadPageTiles_D9D4]             ; $55EC
     ld c, a                                       ; $55EF
     ld a, [wStamp_LoadPageTiles_D9D5]             ; $55F0
@@ -3566,6 +3610,8 @@ Stamp_LoadMask::
     add hl, de                                    ; $5621
     ld e, l                                       ; $5622
     ld d, h                                       ; $5623
+
+    ; Half the stamp size copied to $C5A0.
     ld hl, $c5a0                                  ; $5624
     ld a, [wStamp_LoadMask_D9D6]                  ; $5627
     ld c, a                                       ; $562A
@@ -3587,6 +3633,8 @@ jr_005_563a:
     ld b, a                                       ; $5645
     sra b                                         ; $5646
     rr c                                          ; $5648
+
+    ; Filled with the byte in A.
     call Mem_FillByte                             ; $564A
     ret                                           ; $564D
 
@@ -4144,7 +4192,6 @@ Stamp_CursorCallback::
 ;     wStamp_CursorUpdate_D9AA (+ 5 more)
 ; Writes: hMode07_StateTable_FFD2, hObject_RunAll_FFC5, hObject_RunAll_FFC6, hObject_RunAll_FFC9,
 ;     hObject_RunAll_FFCA, hStamp_ObjSlideIn_FFD4, wSndSfx1, wStamp_CursorUpdate_D996 (+ 4 more)
-; Takes the address of: hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA
 ; ================================================================================================================
 ; C: object callback: position from $D9A9-$D9AA; in step $D994 = 0 shows it (00:222C), = 2 reads the D-pad ($D8DA) to
 ; move it; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
@@ -4153,7 +4200,7 @@ Stamp_CursorUpdate::
     ld l, a                                       ; $5847
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F] ; $5848
     ld h, a                                       ; $584B
-    ld de, hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA ; $584C
+    ld de, $fffa                                  ; $584c: $11 $fa $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $584F
     ld a, [wStamp_CursorUpdate_D9A9]              ; $5850
     ldh [hMode07_StateTable_FFD2], a              ; $5853
@@ -4704,18 +4751,24 @@ jr_005_5f11:
 Stamp_SetShiftMasks::
     ld a, b                                       ; $5F29
     and $07                                       ; $5F2A
+
+    ; The shift for x & 7.
     add $38                                       ; $5F2C
     ld [wStamp_BlitFromD9F3_D9EA], a              ; $5F2E
     ld a, b                                       ; $5F31
     and $07                                       ; $5F32
     ld e, a                                       ; $5F34
     ld d, $00                                     ; $5F35
+
+    ; The left edge's mask and its complement.
     ld hl, Stamp_SetShiftMasks_Tbl5F86            ; $5F37
     add hl, de                                    ; $5F3A
     ld a, [hl]                                    ; $5F3B
     ld [wStamp_BlitFromD9F3_D9ED], a              ; $5F3C
     cpl                                           ; $5F3F
     ld [wBlit_MaskPass_SrcB_D9EE], a              ; $5F40
+
+    ; The right edge's mask (x + width) and its complement.
     ld hl, wStamp_SetShiftMasks_D9F1              ; $5F43
     ld a, b                                       ; $5F46
     add [hl]                                      ; $5F47
@@ -4735,10 +4788,13 @@ Stamp_SetShiftMasks::
     srl a                                         ; $5F61
     inc a                                         ; $5F63
     ld [wBlit_MaskPass_SrcB_D9E8], a              ; $5F64
+
+    ; Mirrored ($40): $F0; otherwise (width / 8 - 1) x 16.
     ld a, [wStamp_MirrorIfFlagged_D9E1]           ; $5F67
     and $40                                       ; $5F6A
     jr nz, jr_005_5f80                            ; $5F6C
 
+    ; The width in bytes, rounded up.
     ld a, [wStamp_SetShiftMasks_D9F1]             ; $5F6E
     srl a                                         ; $5F71
     srl a                                         ; $5F73
@@ -4849,6 +4905,8 @@ jr_005_5fb6:
 ; C: handler of state $00 of mode $05 (word 0 of Mode05_StateTable)
 Mode05_State00::
     di                                            ; $5FC9
+
+    ; Set up with the LCD off: objects and scripts cleared, three far copies, the frame callback, the music.
     call Lcd_Off                                  ; $5FCA
     call Oam_ClearShadow                          ; $5FCD
     ld b, BANK(Objects_ClearAll)                  ; $5FD0
@@ -4892,6 +4950,8 @@ Mode05_State00::
     pop af                                        ; $602A
     ei                                            ; $602B
     ld a, [wMode03_State02_D933]                  ; $602C
+
+    ; The page's photo, or the no-photo picture.
     ld b, BANK(Photo_FindSlotA)                   ; $602F
     ld hl, Photo_FindSlotA                        ; $6031
     call Far_CallKeepA                            ; $6034
@@ -4906,6 +4966,7 @@ jr_005_6043:
     ld a, $01                                     ; $6043
     call Photo_LoadEmptyPicture                   ; $6045
 
+    ; The window's objects; fade in to the stamp screen.
 jr_005_6048:
     ld bc, $2020                                  ; $6048
     ld de, ObjScript_02_61F2_Mode05_StampWindow_State06 + $6 ; $604B
@@ -5224,7 +5285,7 @@ Cursor_Callback61FF::
 ; Reads: wAlbumText_CursorUpdate_D991, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E,
 ;     wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F, wKeysNew, wKeysNewRepeat, wStamp_ObjSlideIn_D994
 ; Writes: hStamp_ObjSlideIn_FFD4
-; Takes the address of: hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA, wAlbumText_CursorUpdate_D98D
+; Takes the address of: wAlbumText_CursorUpdate_D98D
 ; ================================================================================================================
 ; C: object callback like Stamp_CursorUpdate with $D991: shows it in step $D994 = 0, moves it with the D-pad in step
 ; 2; runs in the album text window (mode $03 state $0B)
@@ -5233,7 +5294,7 @@ AlbumText_CursorUpdate::
     ld l, a                                       ; $6202
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F] ; $6203
     ld h, a                                       ; $6206
-    ld de, hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA ; $6207
+    ld de, $fffa                                  ; $6207: $11 $fa $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $620A
     ld a, [wAlbumText_CursorUpdate_D991]          ; $620B
     add [hl]                                      ; $620E
@@ -6185,6 +6246,8 @@ Text_LoadBigGlyphPage::
 ; C: handler of state $0A of mode $03 (word 10 of Mode03_StateTable)
 Mode03_State0A::
     di                                            ; $65FD
+
+    ; Set up with the LCD off: objects and scripts cleared, tiles and maps, the frame callback, the music.
     call Lcd_Off                                  ; $65FE
     call Oam_ClearShadow                          ; $6601
     ld b, BANK(Objects_ClearAll)                  ; $6604
@@ -6201,6 +6264,7 @@ Mode03_State0A::
 
     db $50, $63, $23, $00, $9c, $00, $01
 
+    ; Two more copies chosen by the photo number's parity.
     ld a, [wMode03_State02_D933]                  ; $6628
     and $01                                       ; $662B
     jr nz, jr_005_6645                            ; $662D
@@ -6224,6 +6288,7 @@ jr_005_6645:
 
     db $50, $5f, $23, $00, $98, $40, $02
 
+    ; The photo number and the text line drawn; the cursor's start.
 jr_005_6659:
     ld b, BANK(Digits_CopyDA60)                   ; $6659
     ld hl, Digits_CopyDA60                        ; $665B
@@ -6257,6 +6322,8 @@ jr_005_6659:
     ld [wSndMusicReq], a                          ; $669B
     pop af                                        ; $669E
     ei                                            ; $669F
+
+    ; The cursor and keyboard objects; fade in to state $0B.
     ld de, ObjScript_02_7854_Mode03_ViewAlbum_State0B ; $66A0
     call Object_Create                            ; $66A3
     ld bc, $3800                                  ; $66A6
@@ -6341,6 +6408,7 @@ jr_005_66f6:
 ; tiles at $9887; mode $02 state $08; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv);
 ; code read
 TakePhotos_DrawRowsLeftBg::
+    ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
     call FrameRec_SetRecords                      ; $674B
     ld a, [wPrintSrcTable + $4]                   ; $674E
     ld e, a                                       ; $6751
@@ -6385,6 +6453,8 @@ TakePhotos_DrawRowsLeftBg::
     ld e, l                                       ; $6794
     ld d, h                                       ; $6795
     ld hl, $9887                                  ; $6796
+
+    ; Then a row of 14.
     call MapRows_Copy14                           ; $6799
     jp Far_Return                                 ; $679C
 
@@ -6401,6 +6471,7 @@ TakePhotos_DrawRowsLeftBg::
 ; C: the same at $984F, $986F, $9A4F, $9A6F and $988F; runs on its screen (02:08) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_DrawRowsRightBg::
+    ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
     call FrameRec_SetRecords                      ; $679F
     ld a, [wPrintSrcTable + $4]                   ; $67A2
     ld e, a                                       ; $67A5
@@ -6439,6 +6510,8 @@ TakePhotos_DrawRowsRightBg::
     ld e, l                                       ; $67E0
     ld d, h                                       ; $67E1
     ld hl, $988f                                  ; $67E2
+
+    ; Then a row of 14.
     call MapRows_Copy14                           ; $67E5
     jp Far_Return                                 ; $67E8
 
@@ -6462,6 +6535,7 @@ TakePhotos_DrawRowsRightBg::
 ; C: four 7-tile rows into the window map at $9C42, $9C62, $9E42, $9E62 (00:0ABE), and 2 tiles at $9C8D; runs on its
 ; screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read
 TakePhotos_DrawRowsLeftWin::
+    ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
     call FrameRec_SetRecords                      ; $6837
     ld a, [wPrintSrcTable + $4]                   ; $683A
     ld e, a                                       ; $683D
@@ -6506,6 +6580,8 @@ TakePhotos_DrawRowsLeftWin::
     ld e, l                                       ; $6880
     ld d, h                                       ; $6881
     ld hl, $9c8d                                  ; $6882
+
+    ; Then a row of 14.
     call MapRows_Copy14                           ; $6885
     jp Far_Return                                 ; $6888
 
@@ -6521,6 +6597,7 @@ TakePhotos_DrawRowsLeftWin::
 ; ================================================================================================================
 ; C: the same from $9C49; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read
 TakePhotos_DrawRowsRightWin::
+    ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
     call FrameRec_SetRecords                      ; $688B
     ld a, [wPrintSrcTable + $4]                   ; $688E
     ld e, a                                       ; $6891
@@ -6559,6 +6636,8 @@ TakePhotos_DrawRowsRightWin::
     ld e, l                                       ; $68CC
     ld d, h                                       ; $68CD
     ld hl, $9c89                                  ; $68CE
+
+    ; Then a row of 14.
     call MapRows_Copy14                           ; $68D1
     jp Far_Return                                 ; $68D4
 
@@ -6647,6 +6726,8 @@ FrameRec_LoadMap_Tbl6AC5::
 ; C: handler of state $06 of mode $03 (word 6 of Mode03_StateTable)
 Mode03_State06::
     di                                            ; $6B97
+
+    ; Set up with the LCD off: objects and scripts cleared, tiles and maps, the frame callback, the music.
     call Lcd_Off                                  ; $6B98
     call Oam_ClearShadow                          ; $6B9B
     ld b, BANK(Objects_ClearAll)                  ; $6B9E
@@ -6684,6 +6765,8 @@ Mode03_State06::
     pop af                                        ; $6BE8
     ei                                            ; $6BE9
     ld a, [wMode03_State02_D933]                  ; $6BEA
+
+    ; The page's photo and its frame (kept as the frame being chosen), or the no-photo picture.
     ld b, BANK(Photo_FindSlotA)                   ; $6BED
     ld hl, Photo_FindSlotA                        ; $6BEF
     call Far_CallKeepA                            ; $6BF2
@@ -6703,6 +6786,7 @@ jr_005_6c0a:
     ld a, $00                                     ; $6C0F
     call FrameRec_LoadDefault                     ; $6C11
 
+    ; The objects; fade in to state 7.
 jr_005_6c14:
     ld bc, $2020                                  ; $6C14
     ld de, ObjScript_02_61F2_Mode05_StampWindow_State06 + $6 ; $6C17
@@ -6733,6 +6817,8 @@ jr_005_6c14:
 ; C: handler of state $07 of mode $03 (word 7 of Mode03_StateTable)
 Mode03_State07::
     ld a, [wKeysNew]                              ; $6C31
+
+    ; B: a sound, the chosen frame stored with the photo, back to the album page.
     bit PADB_B, a                                 ; $6C34
     jr z, jr_005_6c63                             ; $6C36
 
@@ -6761,6 +6847,8 @@ Mode03_State07::
 
 jr_005_6c63:
     ld a, [wKeysNewRepeat]                        ; $6C63
+
+    ; Left / Right (with repeat): the slide object and state 8.
     bit PADB_LEFT, a                              ; $6C66
     jr z, jr_005_6c75                             ; $6C68
 
@@ -6785,6 +6873,8 @@ jr_005_6c75:
 
 jr_005_6c87:
     ld a, [wKeysNew]                              ; $6C87
+
+    ; A: a sound, the prompt's sounds and the question (state 9).
     bit PADB_A, a                                 ; $6C8A
     jr z, jr_005_6ca4                             ; $6C8C
 
@@ -7110,6 +7200,7 @@ NameCard_DigitGlyphAddr::
 ; C: the 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into $8B60 (0 drawn as glyph $0A); the birthday of the ID
 ; card (I); runs on its screen (03:00) in the core replays (port/entry_modes_kitty.csv); code read
 NameCard_DrawBirthday::
+    ; 4 bytes, two digits each, 2 tiles per digit.
     ld hl, wIdCard + $e                           ; $6DC5
     ld de, $8b60                                  ; $6DC8
     ld b, $04                                     ; $6DCB
@@ -7117,6 +7208,8 @@ NameCard_DrawBirthday::
 jr_005_6dcd:
     push bc                                       ; $6DCD
     ld a, [hl]                                    ; $6DCE
+
+    ; The high digit.
     swap a                                        ; $6DCF
     and $0f                                       ; $6DD1
     dec a                                         ; $6DD3
@@ -7137,6 +7230,8 @@ jr_005_6dda:
     ld d, h                                       ; $6DE9
     pop hl                                        ; $6DEA
     ld a, [hl]                                    ; $6DEB
+
+    ; The low digit.
     and $0f                                       ; $6DEC
     dec a                                         ; $6DEE
     cp $ff                                        ; $6DEF
@@ -8037,6 +8132,8 @@ jr_005_731c:
 ; C: handler of state $04 of mode $03 (word 4 of Mode03_StateTable)
 Mode03_State04::
     di                                            ; $731D
+
+    ; Set up with the LCD off: objects and scripts cleared, tiles and map, the frame callback, the album music.
     call Lcd_Off                                  ; $731E
     call Oam_ClearShadow                          ; $7321
     ld b, BANK(Objects_ClearAll)                  ; $7324
@@ -8072,6 +8169,8 @@ Mode03_State04::
     pop af                                        ; $736A
     ei                                            ; $736B
     ld a, [wMode03_State02_D933]                  ; $736C
+
+    ; The page's photo and its frame, or the no-photo picture.
     ld b, BANK(Photo_FindSlotA)                   ; $736F
     ld hl, Photo_FindSlotA                        ; $7371
     call Far_CallKeepA                            ; $7374
@@ -8091,6 +8190,7 @@ jr_005_738c:
     ld a, $00                                     ; $7391
     call FrameRec_LoadDefault                     ; $7393
 
+    ; The arrows and the two other objects; fade in to state 5.
 jr_005_7396:
     ld de, ObjScript_02_61CF_Album_ObjOnLeftRight + $14 ; $7396
     call Object_Create                            ; $7399
@@ -8119,6 +8219,8 @@ jr_005_7396:
 ; C: handler of state $05 of mode $03 (word 5 of Mode03_StateTable)
 Mode03_State05::
     ld a, [wKeysNew]                              ; $73B0
+
+    ; B: a sound, back to the album page.
     bit PADB_B, a                                 ; $73B3
     jr z, jr_005_73c6                             ; $73B5
 
@@ -8134,6 +8236,8 @@ Mode03_State05::
 
 jr_005_73c6:
     ld a, [wKeysNewRepeat]                        ; $73C6
+
+    ; Left: the previous photo, from the first to the last.
     bit PADB_LEFT, a                              ; $73C9
     jr z, jr_005_7408                             ; $73CB
 
@@ -8148,6 +8252,8 @@ jr_005_73d6:
 
 jr_005_73d9:
     push af                                       ; $73D9
+
+    ; A sound, the arrow's object, the new photo loaded (or the no-photo picture).
     ld a, SFX1_03                                 ; $73DA
     ld [wSndSfx1], a                              ; $73DC
     pop af                                        ; $73DF
@@ -8176,6 +8282,8 @@ jr_005_7407:
 
 jr_005_7408:
     ld a, [wKeysNewRepeat]                        ; $7408
+
+    ; Right: the next photo, from the last back to the first.
     bit PADB_RIGHT, a                             ; $740B
     jr z, jr_005_741f                             ; $740D
 
@@ -8392,6 +8500,8 @@ Mode03_State0F::
 ; C: handler of state $10 of mode $03 (word 16 of Mode03_StateTable)
 Mode03_State10::
     di                                            ; $7503
+
+    ; Set up with the LCD off: objects and scripts cleared, tiles and maps, the frame callback, the music.
     call Lcd_Off                                  ; $7504
     call Oam_ClearShadow                          ; $7507
     ld b, BANK(Objects_ClearAll)                  ; $750A
@@ -8423,6 +8533,8 @@ Mode03_State10::
     pop af                                        ; $754B
     ei                                            ; $754C
     ld a, [wMode03_State02_D933]                  ; $754D
+
+    ; The photo, in frame $27 with its window map; 8 x 16 sprites.
     ld b, BANK(Photo_FindSlotA)                   ; $7550
     ld hl, Photo_FindSlotA                        ; $7552
     call Far_CallKeepA                            ; $7555
@@ -8436,6 +8548,8 @@ Mode03_State10::
     ld hl, wLcdcShadow                            ; $756A
     set 2, [hl]                                   ; $756D
     ld b, MODE_VIEW_ALBUM                         ; $756F
+
+    ; Fade in to state $11, the prompt's sounds.
     ld c, $11                                     ; $7571
     call Fade_GoTo                                ; $7573
     ld a, $09                                     ; $7576

@@ -3897,7 +3897,6 @@ Sfx3_StepAdvance::
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_StepAdvance
 ; Writes: wSndSfx3
-; Takes the address of: hSfx3_Step_07_FFF3
 ; Listed in: Sfx3_StepTbl
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_07 (1F:4F98, 36 bytes, masked match)
@@ -3909,7 +3908,7 @@ Sfx3_Step_07::
     cp $06                                        ; $4F72
     jr c, jr_00f_4f89                             ; $4F74
 
-    ld bc, hSfx3_Step_07_FFF3                     ; $4F76
+    ld bc, $fff3                                  ; $4f76: $01 $f3 $ff (a number, not a RAM address: ram_exclude)
 
 jr_00f_4f79:
     add hl, bc                                    ; $4F79

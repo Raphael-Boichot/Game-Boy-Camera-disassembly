@@ -1998,6 +1998,8 @@ FrameRec_LoadTiles::
     ld a, b                                       ; $0781
     push af                                       ; $0782
     ld c, $06                                     ; $0783
+
+    ; Record A of the frame table (6 bytes each).
     call Mul_8x8                                  ; $0785
     ld bc, Src_05_68D7_Mode02_TakePhotos_State01 + $110 ; $0788
     add hl, bc                                    ; $078B
@@ -2005,6 +2007,8 @@ FrameRec_LoadTiles::
     ldh [hRomBankShadow], a                       ; $078E
     ld [$2100], a                                 ; $0790
     pop af                                        ; $0793
+
+    ; Frames $2C and $2F have their own path.
     cp $2c                                        ; $0794
     jr z, jr_000_079c                             ; $0796
 
@@ -2031,6 +2035,8 @@ jr_000_07ae:
     ld a, [hl+]                                   ; $07B8
     push hl                                       ; $07B9
     ld [wPrintSrcTable2 + $6], a                  ; $07BA
+
+    ; The frame's $5E0 bytes of tiles to $8A00.
     ld hl, $8a00                                  ; $07BD
     ld bc, $05e0                                  ; $07C0
     call Vram_CopyHBlankFar                       ; $07C3
@@ -2384,6 +2390,8 @@ FrameRec_LoadTilesScreenOff::
     ld a, b                                       ; $0946
     push af                                       ; $0947
     ld c, $06                                     ; $0948
+
+    ; Record A of the frame table (6 bytes each).
     call Mul_8x8                                  ; $094A
     ld bc, Src_05_68D7_Mode02_TakePhotos_State01 + $110 ; $094D
     add hl, bc                                    ; $0950
@@ -2391,6 +2399,8 @@ FrameRec_LoadTilesScreenOff::
     ldh [hRomBankShadow], a                       ; $0953
     ld [$2100], a                                 ; $0955
     pop af                                        ; $0958
+
+    ; Frames $2C and $2F have their own path.
     cp $2c                                        ; $0959
     jr z, jr_000_0961                             ; $095B
 
@@ -2417,6 +2427,8 @@ jr_000_0973:
     ld a, [hl+]                                   ; $097D
     push hl                                       ; $097E
     ld [wPrintSrcTable2 + $6], a                  ; $097F
+
+    ; The frame's $5E0 bytes of tiles to $8A00.
     ld hl, $8a00                                  ; $0982
     ld bc, $05e0                                  ; $0985
     call Copy_FarDEtoHL                           ; $0988
@@ -3624,7 +3636,6 @@ jr_000_0e6f:
 ; Reads: wPrnChunkCnt, wPrnCompEnable, wPrnState, wPrnStatus, wPrnTxBusy
 ; Writes: wPrnBandCompFlag, wPrnBandPtrCopy, wPrnChunkCnt
 ; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
-; Address taken by: Sram_VerifyPhotoInfo
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_SendData (00:19EB, 96 bytes, masked match)
 Prn_SendData::
@@ -3727,14 +3738,6 @@ jr_000_0ee1:
     bit 0, a                                      ; $0EFB
     jp nz, Jump_000_0f13                          ; $0EFD
 
-
-; ================================================================================================================
-; Prn_SendData_0F00
-; -- cross-references, generated from the code --
-; Reads: wPrnStatus
-; Address taken by: Photo_Store, Sram_VerifyPhotoInfo, Sram_WritePhotoInfo
-; ================================================================================================================
-Prn_SendData_0F00:
     ld a, [hl]                                    ; $0F00
     and a                                         ; $0F01
     ld a, [wPrnStatus]                            ; $0F02
@@ -3857,7 +3860,7 @@ Jump_000_0f7b:
 ; ================================================================================================================
 ; Jump_000_0f7c
 ; -- cross-references, generated from the code --
-; Jumped to from: Prn_SendData_0F00
+; Jumped to from: Jump_000_0edb
 ; Calls: Prn_QueueDataEnd
 ; Reads: wPrn_SendData_Abort_DD3C, wPrnStatus
 ; ================================================================================================================
@@ -5397,6 +5400,7 @@ Keys_SetRepeatInline::
 ; ================================================================================================================
 ; C: reads the joypad (P1) into $D8D8, the old keys into $D8DB, new keys and repeats
 Joy_Read::
+    ; The old keys kept; the D-pad and the buttons read from P1 into one byte.
     ld a, [wKeysHeld]                             ; $168B
     ld [wKeysPrev], a                             ; $168E
     ld c, a                                       ; $1691
@@ -5419,6 +5423,8 @@ Joy_Read::
     ldh a, [rP1]                                  ; $16B1
     and $0f                                       ; $16B3
     or b                                          ; $16B5
+
+    ; New keys: held now and not before.
     cpl                                           ; $16B6
     ld [wKeysHeld], a                             ; $16B7
     ld b, a                                       ; $16BA
@@ -5426,6 +5432,8 @@ Joy_Read::
     and b                                         ; $16BC
     ld [wKeysNew], a                              ; $16BD
     ld d, a                                       ; $16C0
+
+    ; The repeat: a key held past the delay repeats every period.
     ld hl, wKeyRepeatCounter                      ; $16C1
     ld a, b                                       ; $16C4
     cp c                                          ; $16C5
@@ -6939,14 +6947,13 @@ jr_000_1dd7:
 ;     ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03
 ; Reads: wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F
 ; Writes: hStamp_ObjSlideIn_FFD4
-; Takes the address of: hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA
 ; ================================================================================================================
 Call_000_1dd8:
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E] ; $1DD8
     ld l, a                                       ; $1DDB
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F] ; $1DDC
     ld h, a                                       ; $1DDF
-    ld bc, hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA ; $1DE0
+    ld bc, $fffa                                  ; $1de0: $01 $fa $ff (a number, not a RAM address: ram_exclude)
     add hl, bc                                    ; $1DE3
     ld a, [hl+]                                   ; $1DE4
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $1DE5
@@ -8138,6 +8145,8 @@ jr_000_21a7:
 Objects_DrawAll::
     ldh a, [hRomBankShadow]                       ; $21BE
     push af                                       ; $21C0
+
+    ; For each of the 16 slots in use and visible: its position, tile and attributes.
     ld hl, wObject_CreateWithParam_DAEE           ; $21C1
     ld b, $10                                     ; $21C4
 
@@ -8172,6 +8181,8 @@ jr_000_21c6:
     jr z, jr_000_21f0                             ; $21E5
 
     push af                                       ; $21E7
+
+    ; The flip flag from `wPrintGame_SaveKittyPos_D94C` for the objects that follow it.
     ld a, [wPrintGame_SaveKittyPos_D94C]          ; $21E8
     cpl                                           ; $21EB
     inc a                                         ; $21EC
@@ -8182,6 +8193,8 @@ jr_000_21c6:
 jr_000_21f0:
     ld l, e                                       ; $21F0
     ld h, d                                       ; $21F1
+
+    ; Drawn; the next slot (23 bytes on).
     call Obj_DrawSprite                           ; $21F2
 
 jr_000_21f5:
@@ -8958,6 +8971,8 @@ jr_000_2442:
 Print_StreamFromD3F4::
     ldh a, [hRomBankShadow]                       ; $244E
     push af                                       ; $2450
+
+    ; The stream's bank and pointer; the descriptors built at $D100.
     ld a, [wPrint_SetFrameSide_D3F6]              ; $2451
     ldh [hRomBankShadow], a                       ; $2454
     ld [$2100], a                                 ; $2456
@@ -8976,6 +8991,8 @@ jr_000_2469:
     push bc                                       ; $2469
     push hl                                       ; $246A
     ld a, [hl+]                                   ; $246B
+
+    ; Each byte x 16: one tile of $C000 for the band.
     swap a                                        ; $246C
     push af                                       ; $246E
     and $f0                                       ; $246F
@@ -8987,6 +9004,8 @@ jr_000_2469:
     add hl, bc                                    ; $2479
     ld c, $04                                     ; $247A
     xor a                                         ; $247C
+
+    ; 20 tiles a row, two rows; the stream pointer moved on.
     call Mode1D_CopyDescriptors                   ; $247D
     pop hl                                        ; $2480
     inc hl                                        ; $2481

@@ -797,6 +797,7 @@ jr_008_6add:
 ; C: SGB VRAM transfer: inline {address, bank}, BGP = $E4, $1000 bytes into $8800, the map $9800 numbered from $80,
 ; then the packet; code read (runs only on a Super Game Boy, not in the core)
 Sgb_VramTransferInline::
+    ; The inline address and bank; the bank switched.
     pop hl                                        ; $6AE4
     ld a, [hl+]                                   ; $6AE5
     ld c, a                                       ; $6AE6
@@ -814,6 +815,8 @@ Sgb_VramTransferInline::
     ld [$2100], a                                 ; $6AF4
     push af                                       ; $6AF7
     push hl                                       ; $6AF8
+
+    ; The data after the 16-byte packet: $1000 bytes to $8800.
     ld a, DMGPAL_0123_NORMAL                      ; $6AF9
     ldh [rBGP], a                                 ; $6AFB
     ld bc, $0010                                  ; $6AFD
@@ -821,6 +824,8 @@ Sgb_VramTransferInline::
     ld de, $8800                                  ; $6B01
     ld bc, $1000                                  ; $6B04
     call Mem_Copy                                 ; $6B07
+
+    ; The map: 13 rows of 20 tiles numbered from $80.
     ld hl, $9800                                  ; $6B0A
     ld de, $000c                                  ; $6B0D
     ld a, $80                                     ; $6B10
@@ -839,6 +844,7 @@ jr_008_6b16:
     dec c                                         ; $6B1C
     jr nz, jr_008_6b14                            ; $6B1D
 
+    ; The LCD on for 5 frames, the packet sent, 6 frames more.
     ld a, LCDCF_ON | LCDCF_BGON                   ; $6B1F
     ldh [rLCDC], a                                ; $6B21
     ld bc, $0005                                  ; $6B23
@@ -848,6 +854,8 @@ jr_008_6b16:
     call Sgb_SendPacket                           ; $6B2B
     ld bc, $0006                                  ; $6B2E
     call Delay_Frames_Busy                        ; $6B31
+
+    ; Palette, LCD and bank put back.
     ld a, [wBgpShadow]                            ; $6B34
     ldh [rBGP], a                                 ; $6B37
     ld a, [wLcdcShadow]                           ; $6B39
@@ -1076,10 +1084,13 @@ jr_008_6c37:
 ; ================================================================================================================
 ; C: MLT_REQ 2 players (08:4010), then reads P1: two joypad ids mean a Super Game Boy
 Sgb_Detect::
+    ; MLT_REQ for two players.
     ld a, BANK(Sgb_MltReqPackets)                 ; $6C3A
     ld hl, Sgb_MltReqPackets + $10                ; $6C3C
     call Sgb_SendPacket                           ; $6C3F
     call Sgb_Delay                                ; $6C42
+
+    ; Joypad id: still 3 after one read cycle of P1 means a single player, not a Super Game Boy.
     ldh a, [rP1]                                  ; $6C45
     and $03                                       ; $6C47
     cp $03                                        ; $6C49
@@ -1109,6 +1120,7 @@ Sgb_Detect::
     cp $03                                        ; $6C77
     jr nz, jr_008_6c8a                            ; $6C79
 
+    ; Back to one player; no carry for a Super Game Boy, carry otherwise.
     ld a, $08                                     ; $6C7B
     ld hl, Sgb_MltReqPackets                      ; $6C7D
     call Sgb_SendPacket                           ; $6C80

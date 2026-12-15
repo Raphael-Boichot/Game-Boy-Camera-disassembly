@@ -738,6 +738,8 @@ def apply(out, sym, rom, cov=None, report=None, names=None, manual_csv=None, rea
             if low and r[0] == 'ptr': r = ('ptr', 0, None, r[3])
             site = '%02X:%04X' % (b, ad or 0)
             mr = manual.get((site, '$%04X' % v))
+            if mr and mr['expr'].startswith('$'):              # read by hand as a number (an offset), whatever the walk found (2026-12-15)
+                r = ('num', None, None, mr['evidence']); mr = None
             if r[0] != 'ptr' and mr:                          # read by hand (rom_operands_manual_jp.csv)
                 tb = int(mr['bank'], 16); al = None
                 if mr['bank_site']:

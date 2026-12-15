@@ -1188,6 +1188,7 @@ Jump_000_0387:
 ; C: developers' name: same code as GAME_INIT in the old build of table 2A at old 0392 and 35 at old 0658 (31 bytes,
 ; masked match)
 GAME_INIT::
+    ; LCD off, VRAM and OAM cleared; WRAM cleared up to $C0EF.
     call LCDCOFF                                  ; $038C
     call VRAM_CLR                                 ; $038F
     call DMACLR                                   ; $0392
@@ -1200,17 +1201,22 @@ jr_000_0398:
     cp $f0                                        ; $039B
     jr nz, jr_000_0398                            ; $039D
 
+    ; DUMP starts at SRAM $A000, bank 0.
     ld a, $a0                                     ; $039F
     ld [wDUMP_ADR_H], a                           ; $03A1
     xor a                                         ; $03A4
     ld [wDUMP_ADR_L], a                           ; $03A5
     ld [wDUMP_BANK], a                            ; $03A8
     ld a, $01                                     ; $03AB
+
+    ; Dither on, contrast $0A, the matrix built.
     ld [wDITHER], a                               ; $03AD
     ld a, $0a                                     ; $03B0
     ld [wCONTRAST], a                             ; $03B2
     call SET_DITH_MATRIX                          ; $03B5
     xor a                                         ; $03B8
+
+    ; The exposure settings' defaults.
     ld [wYURAGI], a                               ; $03B9
     ld a, $04                                     ; $03BC
     ld [wB_MODE], a                               ; $03BE
@@ -1226,6 +1232,8 @@ jr_000_0398:
     ld a, $3a                                     ; $03D8
     ld [wAKARUSA], a                              ; $03DA
     xor a                                         ; $03DD
+
+    ; The flags cleared, the settings cursor at $15.
     ld [wTITLE_FLAG], a                           ; $03DE
     ld [wCHANGE_TH_FLAG], a                       ; $03E1
     ld [wIKKAI_FLAG], a                           ; $03E4
@@ -1234,6 +1242,8 @@ jr_000_0398:
     ld [wBUNKATU_MODE], a                         ; $03ED
     ld a, $15                                     ; $03F0
     ld [wCNF_CUR], a                              ; $03F2
+
+    ; The title, scroll, palettes and window; the title sequence; the LCD on.
     call TITL_GAMEN                               ; $03F5
     call SCYX_SET0                                ; $03F8
     call OBJP_DEF_SET                             ; $03FB
@@ -2038,6 +2048,7 @@ CB2::
 ; C: developers' name: same code as BANK_TEST in the old build of table 2A at old 06E8 and 35 at old 09E2 (85 bytes,
 ; masked match)
 BANK_TEST::
+    ; B (bit 1 of the new keys): back to the menu, cursor on row 1.
     ldh a, [hTRG1]                                ; $06E2
     srl a                                         ; $06E4
     srl a                                         ; $06E6
@@ -2052,11 +2063,13 @@ jr_000_06ec:
     ret                                           ; $06F4
 
 
+    ; Only once (hR0 0).
 jr_000_06f5:
     ldh a, [hR0]                                  ; $06F5
     or a                                          ; $06F7
     ret nz                                        ; $06F8
 
+    ; Banks $01-$3F: each must hold its own number in its first and last byte.
     ld d, $01                                     ; $06F9
 
 jr_000_06fb:
@@ -2077,6 +2090,7 @@ jr_000_06fb:
     inc d                                         ; $0710
     jr jr_000_06fb                                ; $0711
 
+    ; A mismatch: two tiles of the result written at $98CC (the NG mark); then TEST4M.
 jr_000_0713:
     call LCDCOFF                                  ; $0713
     ld a, $ce                                     ; $0716
@@ -2087,6 +2101,7 @@ jr_000_0713:
     ldh [rLCDC], a                                ; $0722
     jr TEST4M                                     ; $0724
 
+    ; All 63 banks right: the OK mark.
 jr_000_0726:
     call LCDCOFF                                  ; $0726
     ld a, $cf                                     ; $0729
@@ -2177,9 +2192,12 @@ jr_000_077b:
 ; C: developers' name: same code as MK_SRAM_MENU in the old build of table 2A at old 0786 and 35 at old 0A80 (105
 ; bytes, masked match)
 MK_SRAM_MENU::
+    ; LCD off, maps and OAM cleared.
     call LCDCOFF                                  ; $0780
     call VRAM_CLR                                 ; $0783
     call DMACLR                                   ; $0786
+
+    ; Bank 2: the FNTOOE2 tiles and the SRAM TEST map.
     ld a, $02                                     ; $0789
     ld [rROMB0], a                                ; $078B
     ld hl, Gfx_02_4001_FNTOOE2                    ; $078E
@@ -2190,6 +2208,8 @@ MK_SRAM_MENU::
     ld de, $9800                                  ; $079D
     ld bc, $0240                                  ; $07A0
     call DATA_MOV                                 ; $07A3
+
+    ; The cursor's row: $3C + 16 per menu line.
     ld a, [wINF_CUR]                              ; $07A6
     ld b, a                                       ; $07A9
     ld a, $3c                                     ; $07AA
@@ -2206,6 +2226,7 @@ jr_000_07ac:
     add $10                                       ; $07B6
     jr jr_000_07ac                                ; $07B8
 
+    ; Two cursor sprites there.
 jr_000_07ba:
     ld hl, wOBJRAM                                ; $07BA
     ldh a, [hR0]                                  ; $07BD
@@ -2225,6 +2246,8 @@ jr_000_07ba:
     ld [hl+], a                                   ; $07D0
     ldh [hOBJ_CT2], a                             ; $07D1
     ld [wOK_FLAG], a                              ; $07D3
+
+    ; Scroll and palettes; LCD on; the SRAM TEST sequence.
     call SCYX_SET0                                ; $07D6
     call OBJP_DEF_SET                             ; $07D9
     call BGP_DEF_SET                              ; $07DC
@@ -2252,6 +2275,7 @@ jr_000_07ba:
 ; C: developers' name: same code as SRAM_MENU in the old build of table 2A at old 07EF and 35 at old 0AE9 (122 bytes,
 ; masked match)
 SRAM_MENU::
+    ; The new keys, shifted out from the top: Down, Up, then B and A.
     ldh a, [hTRG1]                                ; $07E9
     sla a                                         ; $07EB
     jr c, jr_000_083c                             ; $07ED
@@ -2269,17 +2293,22 @@ SRAM_MENU::
     sla a                                         ; $07FF
     jr c, jr_000_0811                             ; $0801
 
+    ; No key: the face animation.
     call KAO_ANIME                                ; $0803
     jr jr_000_0862                                ; $0806
 
 jr_000_0808:
     xor a                                         ; $0808
+
+    ; B: back to the menu, cursor on row 0.
     ld [wINF_CUR], a                              ; $0809
     call MAKE_MENU                                ; $080C
     jr jr_000_0862                                ; $080F
 
 jr_000_0811:
     xor a                                         ; $0811
+
+    ; A: the result cleared, then the item of the cursor's row: VERIFY, WRITE, DATA SELECT (from row $35), DUMP.
     ld [wOK_FLAG], a                              ; $0812
     ld a, [wOBJRAM]                               ; $0815
     cp $3c                                        ; $0818
@@ -2310,6 +2339,7 @@ jr_000_0837:
 jr_000_083a:
     jr jr_000_0862                                ; $083A
 
+    ; Down: the next row, from the last back to VERIFY.
 jr_000_083c:
     ld a, [wOBJRAM]                               ; $083C
     cp $6c                                        ; $083F
@@ -2322,6 +2352,7 @@ jr_000_0847:
     add $10                                       ; $0847
     jr jr_000_0858                                ; $0849
 
+    ; Up: the previous row, from VERIFY to the last.
 jr_000_084b:
     ld a, [wOBJRAM]                               ; $084B
     cp $3c                                        ; $084E
@@ -2333,6 +2364,7 @@ jr_000_084b:
 jr_000_0856:
     sub $10                                       ; $0856
 
+    ; Both cursor sprites moved; the result mark cleared.
 jr_000_0858:
     ld [wOBJRAM], a                               ; $0858
     ld [wMAIN_MENU_C004], a                       ; $085B
@@ -2420,11 +2452,13 @@ jr_000_08b1:
 ; C: developers' name: same code as SRAM_VERIFY in the old build of table 2A at old 08B8 and 35 at old 0BB2 (72 bytes,
 ; exact match)
 SRAM_VERIFY::
+    ; From bank 0, the expected word $55AA; the SRAM enabled.
     ld d, $00                                     ; $08B2
     ld bc, $55aa                                  ; $08B4
     ld a, $01                                     ; $08B7
     ld [$6000], a                                 ; $08B9
 
+    ; One bank a frame: wait for VBlank.
 jr_000_08bc:
     or $ff                                        ; $08BC
     ldh [hMAIN_AFURE], a                          ; $08BE
@@ -2437,6 +2471,8 @@ jr_000_08c0:
     xor a                                         ; $08C5
     ldh [hVBFLG], a                               ; $08C6
     ldh [hMAIN_AFURE], a                          ; $08C8
+
+    ; Each word of $A000-$BFFF must equal the expected one, which goes down by 1 each word.
     ld hl, $a000                                  ; $08CA
     ld a, d                                       ; $08CD
     ld [rRAMB], a                                 ; $08CE
@@ -2462,6 +2498,7 @@ jr_000_08e0:
     cp $c0                                        ; $08E1
     jr nz, jr_000_08d1                            ; $08E3
 
+    ; All 16 banks: OK (1); any mismatch: NG (2).
     ld a, d                                       ; $08E5
     cp $0f                                        ; $08E6
     jr z, jr_000_08ed                             ; $08E8
@@ -2563,11 +2600,14 @@ jr_000_092c:
 ; C: developers' name: same code as MK_SRAM_DATA in the old build of table 2A at old 0938 and 35 at old 0C32 (93
 ; bytes, masked match)
 MK_SRAM_DATA::
+    ; LCD off, maps and OAM cleared.
     call LCDCOFF                                  ; $0932
     call VRAM_CLR                                 ; $0935
     call DMACLR                                   ; $0938
     ldh a, [hBANK_BUF]                            ; $093B
     push af                                       ; $093D
+
+    ; Bank 2: the FNTOOE2 tiles and the DATA SELECT map.
     ld a, $02                                     ; $093E
     ldh [hBANK_BUF], a                            ; $0940
     ld [$2100], a                                 ; $0942
@@ -2579,6 +2619,8 @@ MK_SRAM_DATA::
     ld de, $9800                                  ; $0954
     ld bc, $0240                                  ; $0957
     call DATA_MOV                                 ; $095A
+
+    ; Two cursor sprites at row hR0.
     ld hl, wOBJRAM                                ; $095D
     ldh a, [hR0]                                  ; $0960
     ld [hl+], a                                   ; $0962
@@ -2596,6 +2638,8 @@ MK_SRAM_DATA::
     xor a                                         ; $0972
     ld [hl+], a                                   ; $0973
     ldh [hOBJ_CT2], a                             ; $0974
+
+    ; Scroll and palettes; LCD on; the DATA SELECT sequence.
     call SCYX_SET0                                ; $0976
     call OBJP_DEF_SET                             ; $0979
     call BGP_DEF_SET                              ; $097C
@@ -3783,11 +3827,14 @@ PUT_BYTE3::
 ; C: developers' name: same code as DUMP_1MEN in the old build of table 2A at old 0E55 and 35 at old 114F (80 bytes,
 ; masked match)
 DUMP_1MEN::
+    ; With the LCD off: the bank number at $9811.
     call LCDCOFF                                  ; $0E4F
     ld a, [wDUMP_BANK]                            ; $0E52
     ld b, a                                       ; $0E55
     ld hl, $9811                                  ; $0E56
     call PUT_BYTE                                 ; $0E59
+
+    ; The SRAM bank switched; 16 lines from the address.
     ld a, [wDUMP_ADR_H]                           ; $0E5C
     ld d, a                                       ; $0E5F
     ld a, [wDUMP_ADR_L]                           ; $0E60
@@ -3798,6 +3845,7 @@ DUMP_1MEN::
     ld a, $10                                     ; $0E6D
     ldh [hR1], a                                  ; $0E6F
 
+    ; Each line: the address, then 8 bytes in hexadecimal.
 jr_000_0e71:
     ld b, d                                       ; $0E71
     call PUT_BYTE2                                ; $0E72
@@ -3833,6 +3881,7 @@ jr_000_0e7b:
     or a                                          ; $0E97
     jr nz, jr_000_0e71                            ; $0E98
 
+    ; The LCD back on.
     ld a, $c7                                     ; $0E9A
     ldh [rLCDC], a                                ; $0E9C
     ret                                           ; $0E9E
@@ -3856,6 +3905,7 @@ jr_000_0e7b:
 ; ================================================================================================================
 ; C: developers' name: same code as MAKE_MOVIE in the old build of table 2A at old 0EA5 (107 bytes, masked match)
 MAKE_MOVIE::
+    ; LCD off, maps and OAM cleared.
     call LCDCOFF                                  ; $0E9F
     call VRAM_CLR                                 ; $0EA2
     call DMACLR                                   ; $0EA5
@@ -3863,6 +3913,8 @@ MAKE_MOVIE::
     ld [wPANASI], a                               ; $0EA9
     ldh a, [hBANK_BUF]                            ; $0EAC
     push af                                       ; $0EAE
+
+    ; Bank 3: the FNTOOE3 tiles and the MOVIE map.
     ld a, $03                                     ; $0EAF
     ldh [hBANK_BUF], a                            ; $0EB1
     ld [$2100], a                                 ; $0EB3
@@ -3874,6 +3926,8 @@ MAKE_MOVIE::
     ld de, $9800                                  ; $0EC5
     ld bc, $0240                                  ; $0EC8
     call DATA_MOV                                 ; $0ECB
+
+    ; Brightness, contrast, split mode and the test value drawn.
     ld a, [wAKARUSA]                              ; $0ECE
     call AKARUSA_HYOUJI                           ; $0ED1
     ld a, [wCONTRAST]                             ; $0ED4
@@ -3885,9 +3939,13 @@ MAKE_MOVIE::
     pop af                                        ; $0EE6
     ldh [hBANK_BUF], a                            ; $0EE7
     ld [$2100], a                                 ; $0EE9
+
+    ; Scroll and palettes.
     call SCYX_SET0                                ; $0EEC
     call OBJP_DEF_SET                             ; $0EEF
     call BGP_DEF_SET                              ; $0EF2
+
+    ; The transfer pointers: VRAM $8800 and the source $D000; SRAM bank $10 (the sensor registers) selected.
     ld hl, wVRAM_ADD_L                            ; $0EF5
     xor a                                         ; $0EF8
     ld [hl+], a                                   ; $0EF9
@@ -3918,11 +3976,14 @@ MAKE_MOVIE::
 ; ================================================================================================================
 ; C: developers' name: same code as PARA_SET in the old build of table 2A at old 0F10 (102 bytes, masked match)
 PARA_SET::
+    ; The sensor registers of the mode; the black level found (`Sensor_FillDitherFlat`).
     ld a, [wB_MODE]                               ; $0F0A
     call ParaSet_ByMode                           ; $0F0D
     call Sensor_FillDitherFlat                    ; $0F10
     ld a, $10                                     ; $0F13
     ld [rRAMB], a                                 ; $0F15
+
+    ; The dither matrix from the dither switch and the contrast.
     ld a, [wDITHER]                               ; $0F18
     ld b, a                                       ; $0F1B
     ld a, [wCONTRAST]                             ; $0F1C
@@ -3930,6 +3991,8 @@ PARA_SET::
     call SET_DITH_MATRIX                          ; $0F20
     ld a, $10                                     ; $0F23
     ld [rRAMB], a                                 ; $0F25
+
+    ; Three captures started one after another, each awaited (bit 0 of $A000); the third read into the buffer.
     ld a, [wB_CNTR0]                              ; $0F28
     or $01                                        ; $0F2B
     ld [$a000], a                                 ; $0F2D
@@ -3952,6 +4015,8 @@ jr_000_0f3f:
     or $01                                        ; $0F49
     ld [$a000], a                                 ; $0F4B
     call GET_A_IMMAGE                             ; $0F4E
+
+    ; The palette, drawing on, VBlank interrupt, the MOVIE sequence, the STAT mode-0 source, LCD on.
     ld a, $e4                                     ; $0F51
     ldh [rBGP], a                                 ; $0F53
     ld a, $01                                     ; $0F55
@@ -4623,9 +4688,11 @@ Unreached_00_1207::
 ; C: developers' name: same code as H_BLANK_TX in the old build of table 2A at old 120E and 35 at old 1857 (72 bytes,
 ; exact match)
 H_BLANK_TX::
+    ; 128 times 4 bytes.
     ld a, $80                                     ; $1208
     ldh [hR0], a                                  ; $120A
 
+    ; 4 bytes from the picture, its pointer moved on.
 jr_000_120c:
     ld a, [wIMMAGE_ADD_H]                         ; $120C
     ld h, a                                       ; $120F
@@ -4648,6 +4715,7 @@ jr_000_120c:
     ld a, [wVRAM_ADD_L]                           ; $1228
     ld l, a                                       ; $122B
 
+    ; Wait for the start of an HBlank, then the 4 bytes to VRAM.
 jr_000_122c:
     ldh a, [rSTAT]                                ; $122C
     and $03                                       ; $122E
@@ -4787,11 +4855,14 @@ VB_MOVIE::
 ; ================================================================================================================
 ; C: developers' name: same code as MAKE_CONFIG in the old build of table 2A at old 127B (135 bytes, masked match)
 MAKE_CONFIG::
+    ; LCD off, maps and OAM cleared.
     call LCDCOFF                                  ; $1275
     call VRAM_CLR                                 ; $1278
     call DMACLR                                   ; $127B
     ldh a, [hBANK_BUF]                            ; $127E
     push af                                       ; $1280
+
+    ; Bank 3: the CONF2 tiles and the settings map.
     ld a, $03                                     ; $1281
     ldh [hBANK_BUF], a                            ; $1283
     ld [$2100], a                                 ; $1285
@@ -4803,6 +4874,8 @@ MAKE_CONFIG::
     ld de, $9800                                  ; $1297
     ld bc, $0240                                  ; $129A
     call DATA_MOV                                 ; $129D
+
+    ; The cursor sprite at row `wCNF_CUR`, the other sprites from `CONF_OBJ_PAT`.
     ld hl, wOBJRAM                                ; $12A0
     ld a, [wCNF_CUR]                              ; $12A3
     ld [hl+], a                                   ; $12A6
@@ -4817,6 +4890,8 @@ MAKE_CONFIG::
     ld bc, $0030                                  ; $12B5
     call DATA_MOV                                 ; $12B8
     call CONF_SET_OBJ                             ; $12BB
+
+    ; Every setting's value drawn.
     call PUT_MODE                                 ; $12BE
     call PUT_EDGE                                 ; $12C1
     call PUT_VREF                                 ; $12C4
@@ -4829,6 +4904,8 @@ MAKE_CONFIG::
     pop af                                        ; $12D9
     ldh [hBANK_BUF], a                            ; $12DA
     ld [$2100], a                                 ; $12DC
+
+    ; Scroll and palettes; VBlank interrupt; the settings sequence; LCD on; no number entry yet.
     call SCYX_SET0                                ; $12DF
     call OBJP_DEF_SET                             ; $12E2
     call BGP_DEF_SET                              ; $12E5
@@ -6010,11 +6087,14 @@ CONF_OBJ_PAT::
 ; C: developers' name: same code as MK_PROTECT in the old build of table 2A at old 197F and 35 at old 257B (96 bytes,
 ; masked match)
 MK_PROTECT::
+    ; LCD off, maps and OAM cleared.
     call LCDCOFF                                  ; $19AD
     call VRAM_CLR                                 ; $19B0
     call DMACLR                                   ; $19B3
     ldh a, [hBANK_BUF]                            ; $19B6
     push af                                       ; $19B8
+
+    ; Bank 2: the FNTOOE2 tiles and the PROTECT map.
     ld a, $02                                     ; $19B9
     ldh [hBANK_BUF], a                            ; $19BB
     ld [$2100], a                                 ; $19BD
@@ -6026,6 +6106,8 @@ MK_PROTECT::
     ld de, $9800                                  ; $19CF
     ld bc, $0240                                  ; $19D2
     call DATA_MOV                                 ; $19D5
+
+    ; Two cursor sprites at row $3C.
     ld hl, wOBJRAM                                ; $19D8
     ld a, $3c                                     ; $19DB
     ld [hl+], a                                   ; $19DD
@@ -6044,6 +6126,8 @@ MK_PROTECT::
     ld [hl+], a                                   ; $19EE
     ldh [hOBJ_CT2], a                             ; $19EF
     ld [wOK_FLAG], a                              ; $19F1
+
+    ; Scroll and palettes; LCD on; the PROTECT TEST sequence.
     call SCYX_SET0                                ; $19F4
     call OBJP_DEF_SET                             ; $19F7
     call BGP_DEF_SET                              ; $19FA
@@ -6073,6 +6157,7 @@ MK_PROTECT::
 ; C: developers' name: same code as PROTECT_TEST in the old build of table 2A at old 19DF and 35 at old 25DB (112
 ; bytes, masked match)
 PROTECT_TEST::
+    ; The new keys, shifted out from the top: Down, Up, then B and A.
     ldh a, [hTRG1]                                ; $1A0D
     sla a                                         ; $1A0F
     jr c, jr_000_1a54                             ; $1A11
@@ -6090,15 +6175,18 @@ PROTECT_TEST::
     sla a                                         ; $1A23
     jr c, jr_000_1a36                             ; $1A25
 
+    ; No key: the face animation.
     call KAO_ANIME                                ; $1A27
     jr jr_000_1a7c                                ; $1A2A
 
+    ; B: back to the menu, cursor on row 2.
 jr_000_1a2c:
     ld a, $02                                     ; $1A2C
     ld [wINF_CUR], a                              ; $1A2E
     call MAKE_MENU                                ; $1A31
     jr jr_000_1a7c                                ; $1A34
 
+    ; A: the test of the cursor's row (TEST, OFF or ON).
 jr_000_1a36:
     ld a, [wOBJRAM]                               ; $1A36
     cp $3c                                        ; $1A39
@@ -6123,6 +6211,7 @@ jr_000_1a4b:
 jr_000_1a52:
     jr jr_000_1a7c                                ; $1A52
 
+    ; Down: the next row, from ON back to TEST.
 jr_000_1a54:
     ld a, [wOBJRAM]                               ; $1A54
     cp $5c                                        ; $1A57
@@ -6135,6 +6224,7 @@ jr_000_1a5f:
     add $10                                       ; $1A5F
     jr jr_000_1a72                                ; $1A61
 
+    ; Up: the previous row, from TEST to ON.
 jr_000_1a63:
     ld a, [wOBJRAM]                               ; $1A63
     cp $3c                                        ; $1A66
@@ -6147,6 +6237,7 @@ jr_000_1a6e:
     sub $10                                       ; $1A6E
     jr jr_000_1a72                                ; $1A70
 
+    ; Both cursor sprites moved; the result mark cleared.
 jr_000_1a72:
     ld [wOBJRAM], a                               ; $1A72
     ld [wMAIN_MENU_C004], a                       ; $1A75
@@ -6356,6 +6447,7 @@ jr_000_1b2e:
 ; C: developers' name: same code as VB_PROTECT in the old build of table 2A at old 1B07 and 35 at old 2703 (125 bytes,
 ; exact match)
 VB_PROTECT::
+    ; 0: the three result places blank ($A0).
     ld a, [wOK_FLAG]                              ; $1B35
     or a                                          ; $1B38
     jr nz, jr_000_1b51                            ; $1B39
@@ -6369,6 +6461,7 @@ VB_PROTECT::
     ld [$994f], a                                 ; $1B4C
     jr jr_000_1bb1                                ; $1B4F
 
+    ; 1 / 2: OK / NG on the TEST line; 3 / 4 on the OFF line; 5 / 6 on the ON line.
 jr_000_1b51:
     cp $01                                        ; $1B51
     jr nz, jr_000_1b61                            ; $1B53
@@ -6824,11 +6917,14 @@ SAVESIMASITA::
 ; C: developers' name: same code as MAKE_GALLERY in the old build of table 2A at old 1D33 and 35 at old 292F (124
 ; bytes, masked match)
 MAKE_GALLERY::
+    ; LCD off, maps and OAM cleared.
     call LCDCOFF                                  ; $1D61
     call VRAM_CLR                                 ; $1D64
     call DMACLR                                   ; $1D67
     ldh a, [hBANK_BUF]                            ; $1D6A
     push af                                       ; $1D6C
+
+    ; Bank 3: the FNTOOE3 tiles and the MOVIE map.
     ld a, $03                                     ; $1D6D
     ldh [hBANK_BUF], a                            ; $1D6F
     ld [$2100], a                                 ; $1D71
@@ -6840,6 +6936,8 @@ MAKE_GALLERY::
     ld de, $9800                                  ; $1D83
     ld bc, $0240                                  ; $1D86
     call DATA_MOV                                 ; $1D89
+
+    ; The slot before `wPICT_NUM` (from 0 back to 29), two per SRAM bank: its $E00 bytes to $8800.
     ld hl, $a000                                  ; $1D8C
     ld a, [wPICT_NUM]                             ; $1D8F
     or a                                          ; $1D92
@@ -6861,6 +6959,8 @@ jr_000_1da2:
     ld de, $8800                                  ; $1DA7
     ld bc, $0e00                                  ; $1DAA
     call DATA_MOV                                 ; $1DAD
+
+    ; The slot number in sprites; scroll and palettes.
     call GALLERY_OBJ_SET                          ; $1DB0
     pop af                                        ; $1DB3
     ldh [hBANK_BUF], a                            ; $1DB4
@@ -6868,6 +6968,8 @@ jr_000_1da2:
     call SCYX_SET0                                ; $1DB9
     call OBJP_DEF_SET                             ; $1DBC
     call BGP_DEF_SET                              ; $1DBF
+
+    ; Drawing on, VBlank interrupt, the STAT mode-0 source; the GALLERY sequence; LCD on.
     ld a, $01                                     ; $1DC2
     ld [wDRAWING_F], a                            ; $1DC4
     ld a, $01                                     ; $1DC7
@@ -7053,18 +7155,23 @@ H_BLANK_TX2::
 
 ; ================================================================================================================
 ; Jump_000_1e74
+; DEBAGAME prototype: The body of `H_BLANK_TX2` (a delay loop's label, not a routine of its own): a wait of 16
+; decrements, then the 128 transfers of 4 bytes through `HBLK`.
 ; -- cross-references, generated from the code --
 ; Reads: hR0, wHBLANK_F, wIMMAGE_ADD_H, wIMMAGE_ADD_L, wVRAM_ADD_H, wVRAM_ADD_L
 ; Writes: hR0, hR3, wHBLANK_F, wIMMAGE_ADD_H, wIMMAGE_ADD_L, wVRAM_ADD_H, wVRAM_ADD_L
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_1e74:
+    ; A short delay.
     dec a                                         ; $1E74
     jp nz, Jump_000_1e74                          ; $1E75
 
+    ; The STAT interrupt only.
     ld a, $02                                     ; $1E78
     ldh [rIE], a                                  ; $1E7A
 
+    ; 4 bytes of the picture into B-E, the pointers moved on.
 jr_000_1e7c:
     ld a, [wIMMAGE_ADD_H]                         ; $1E7C
     ld h, a                                       ; $1E7F
@@ -7088,6 +7195,7 @@ jr_000_1e7c:
     ld l, a                                       ; $1E9B
     ei                                            ; $1E9C
 
+    ; Interrupts on until `HBLK` has written them in an HBlank and set the flag; the new VRAM pointer kept.
 jr_000_1e9d:
     ld a, [wHBLANK_F]                             ; $1E9D
     and a                                         ; $1EA0
@@ -7105,6 +7213,7 @@ jr_000_1e9d:
     ldh [hR0], a                                  ; $1EB3
     jr nz, jr_000_1e7c                            ; $1EB5
 
+    ; VBlank only again; the line `rLY` kept in `hR3`.
     ld a, $01                                     ; $1EB7
     ldh [rIE], a                                  ; $1EB9
     ei                                            ; $1EBB
@@ -10910,11 +11019,14 @@ Copy_Pages::
 ; ================================================================================================================
 ; C: developers' name: same code as MAKE_EMI in the old build of table 2A at old 29ED (115 bytes, masked match)
 MAKE_EMI::
+    ; LCD off, maps and OAM cleared.
     call LCDCOFF                                  ; $31FB
     call VRAM_CLR                                 ; $31FE
     call DMACLR                                   ; $3201
     ldh a, [hBANK_BUF]                            ; $3204
     push af                                       ; $3206
+
+    ; Bank 3: the FNTOOE3 tiles and the MOVIE map.
     ld a, $03                                     ; $3207
     ldh [hBANK_BUF], a                            ; $3209
     ld [$2100], a                                 ; $320B
@@ -10929,11 +11041,15 @@ MAKE_EMI::
     pop af                                        ; $3226
     ldh [hBANK_BUF], a                            ; $3227
     ld [$2100], a                                 ; $3229
+
+    ; The serial port: $FE sent on the external clock.
     ld a, $80                                     ; $322C
     ldh [rSC], a                                  ; $322E
     ld a, $fe                                     ; $3230
     ldh [rSB], a                                  ; $3232
     xor a                                         ; $3234
+
+    ; Window, scroll and palettes.
     ldh [rWY], a                                  ; $3235
     ldh [rSCY], a                                 ; $3237
     ldh [hSCYW], a                                ; $3239
@@ -10947,6 +11063,8 @@ MAKE_EMI::
     ld a, $d0                                     ; $3249
     ldh [rOBP1], a                                ; $324B
     ldh [hOBP1W], a                               ; $324D
+
+    ; The COM sequence, LCD on, the sprite at (88, 93), no command yet.
     ld a, SEQ_EMI                                 ; $324F
     ld [wGAME_SEQ], a                             ; $3251
     xor a                                         ; $3254
@@ -11300,9 +11418,11 @@ LINE_CHECK::
 ; ================================================================================================================
 ; C: developers' name: same code as SCREEN_CHECK in the old build of table 2A at old 314B (84 bytes, masked match)
 SCREEN_CHECK::
+    ; 28 rounds.
     ld a, $1c                                     ; $33DA
     ldh [hR0], a                                  ; $33DC
 
+    ; Eight counts per round, $14 or $04 bytes apart.
 jr_000_33de:
     call BIT_COUNT                                ; $33DE
     ld hl, $0014                                  ; $33E1
@@ -11344,6 +11464,8 @@ jr_000_33de:
     add hl, de                                    ; $3423
     ld d, h                                       ; $3424
     ld e, l                                       ; $3425
+
+    ; The next round.
     ldh a, [hR0]                                  ; $3426
     dec a                                         ; $3428
     ret z                                         ; $3429
@@ -11949,8 +12071,11 @@ Jump_000_370c:
 
 ; ================================================================================================================
 ; Sensor_FillDitherFlat
-; DEBAGAME prototype: SRAM bank $10 (camera registers): writes $80, or $55 when the mode in $C0F2 is 6, to the 48
-; dither registers from $A006.
+; DEBAGAME prototype: Finds the black level for MOVIE TEST. SRAM bank $10 (the sensor registers): the 48 dither
+; registers from $A006 all set to $80 when the mode `wB_MODE` is 6, to $55 otherwise; registers 2 and 3 to $00 /
+; $21, register 5 to (`wB_CNTR5` & $C0) | $3F. Two captures to settle, then captures with the offset stepped down
+; (`OFFSET_DOWN`) until `CHECK_BLACK` sees black or the offset cannot go lower; registers 2 and 3 put back from
+; `wB_CNTR2` / `wB_CNTR3`.
 ; -- cross-references, generated from the code --
 ; Called by: PARA_SET
 ; Calls: CHECK_BLACK, OFFSET_DOWN
@@ -11962,6 +12087,8 @@ Jump_000_370c:
 Sensor_FillDitherFlat::
     ld a, $10                                     ; $3732
     ld [rRAMB], a                                 ; $3734
+
+    ; $80 for mode 6, $55 for the others, into the 48 dither registers.
     ld b, $80                                     ; $3737
     ld a, [wB_MODE]                               ; $3739
     and $0f                                       ; $373C
@@ -11983,6 +12110,8 @@ jr_000_374a:
     jr nz, jr_000_374a                            ; $374F
 
     xor a                                         ; $3751
+
+    ; Registers 2 and 3 to $00 / $21, register 5 to its top two bits + $3F.
     ld [$a002], a                                 ; $3752
     ld a, $21                                     ; $3755
     ld [$a003], a                                 ; $3757
@@ -11994,6 +12123,8 @@ jr_000_374a:
     ld [$a005], a                                 ; $3765
     ld a, $10                                     ; $3768
     ld [rRAMB], a                                 ; $376A
+
+    ; Two captures, each started (bit 0 of $A000) and awaited.
     ld a, [wB_CNTR0]                              ; $376D
     set 0, a                                      ; $3770
     ld [$a000], a                                 ; $3772
@@ -12012,6 +12143,7 @@ jr_000_3784:
     bit 0, a                                      ; $3787
     jr nz, jr_000_3784                            ; $3789
 
+    ; A capture, then black? Done. Otherwise the offset one step lower and again, until it cannot go lower.
 jr_000_378b:
     ld a, $10                                     ; $378B
     ld [rRAMB], a                                 ; $378D
@@ -12032,6 +12164,7 @@ jr_000_3798:
     or a                                          ; $37A8
     jr z, jr_000_378b                             ; $37A9
 
+    ; Registers 2 and 3 put back.
 jr_000_37ab:
     ld a, [wB_CNTR2]                              ; $37AB
     ld [$a002], a                                 ; $37AE

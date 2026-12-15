@@ -42,8 +42,10 @@ bank,site,kind,operand,value,target,expression,evidence,read
 00,00:2C89,ptr,call,$5337,0F:5337,Snd_Tick,C: call target with bank 0F written to the MBC just before,yes
 01,01:475B,?,bc,$1E00,,,overwritten before any use,
 01,01:4802,?,bc,$0F55,,,added to HL before the dereference: a bank-0 base or an offset,
-01,01:480D,ptr,hl,$0F00,00:0F00,Prn_SendData_0F00,C: dereferenced at 01:4714 (bank 00 mapped),yes
-01,01:4813,ptr,hl,$0F5A,00:0F5A,Prn_SendData + $DF,C: dereferenced at 01:47E5 (bank 00 mapped),no
+01,01:480D,num,hl,$0F00,,,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
+01,01:480D,num,expr,$0F00,,$0F00,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
+01,01:4813,num,hl,$0F5A,,,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
+01,01:4813,num,expr,$0F5A,,$0F5A,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
 01,01:491E,num,bc,$1000,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 01,01:4931,num,bc,$2000,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 01,01:4944,num,bc,$0FF0,,,"C: read as bytes (arithmetic, comparison) before any dereference",
@@ -53,9 +55,11 @@ bank,site,kind,operand,value,target,expression,evidence,read
 01,01:4991,num,bc,$2000,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 01,01:49D2,num,bc,$0FB8,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 01,01:49DA,num,bc,$0F55,,,"C: written through at 01:470B: a RAM / VRAM address reached by adding to it, not a ROM pointer",
-01,01:49E3,ptr,hl,$0F00,00:0F00,Prn_SendData_0F00,C: dereferenced at 01:4714 (bank 00 mapped),yes
+01,01:49E3,num,hl,$0F00,,,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
+01,01:49E3,num,expr,$0F00,,$0F00,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
 01,01:49E9,num,hl,$0F5A,,,"C: written through at 01:472B: a RAM / VRAM address reached by adding to it, not a ROM pointer",
-01,01:49F4,ptr,hl,$0F00,00:0F00,Prn_SendData_0F00,C: dereferenced at 00:021C (bank 00 mapped),yes
+01,01:49F4,num,hl,$0F00,,,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
+01,01:49F4,num,expr,$0F00,,$0F00,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
 01,01:49FA,num,hl,$0F5C,,,"C: written through at 00:021D: a RAM / VRAM address reached by adding to it, not a ROM pointer",
 01,01:4AF5,num,bc,$0690,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 01,01:4B28,num,bc,$0F00,,,"C: read as bytes (arithmetic, comparison) before any dereference",
@@ -73,9 +77,11 @@ bank,site,kind,operand,value,target,expression,evidence,read
 01,01:4C43,num,bc,$0F00,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 01,01:4C4E,num,bc,$0F00,,,"C: written through at 00:021D: a RAM / VRAM address reached by adding to it, not a ROM pointer",
 01,01:4C5A,num,bc,$0F55,,,"C: written through at 01:470B: a RAM / VRAM address reached by adding to it, not a ROM pointer",
-01,01:4C63,ptr,hl,$0F00,00:0F00,Prn_SendData_0F00,C: dereferenced at 01:4714 (bank 00 mapped),yes
+01,01:4C63,num,hl,$0F00,,,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
+01,01:4C63,num,expr,$0F00,,$0F00,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
 01,01:4C69,num,hl,$0F5A,,,"C: written through at 01:472B: a RAM / VRAM address reached by adding to it, not a ROM pointer",
-01,01:4C74,ptr,hl,$0F00,00:0F00,Prn_SendData_0F00,C: dereferenced at 00:021C (bank 00 mapped),yes
+01,01:4C74,num,hl,$0F00,,,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
+01,01:4C74,num,expr,$0F00,,$0F00,"C (code read 2026-12-15): the offset of the photo record inside an SRAM slot, added to the slot's base by the `add hl, bc` that follows (Sram_PhotoSlotAddr); not a pointer into bank 0",
 01,01:4C7A,num,hl,$0F5C,,,"C: written through at 00:021D: a RAM / VRAM address reached by adding to it, not a ROM pointer",
 01,01:4CA3,num,bc,$0690,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 01,01:4CC9,num,bc,$0690,,,"C: read as bytes (arithmetic, comparison) before any dereference",
