@@ -77,7 +77,7 @@ Leftover_20_7B80::
 ; Map_20_7C00_Mode06_Printing_State07
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
-; Shown on: mode $06 state $0F
+; Shown on: mode $06 state $02, mode $06 state $07, mode $06 state $0F
 ; Address taken by: Mode06_State0F, Printing_ObjPhotoToVram
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07

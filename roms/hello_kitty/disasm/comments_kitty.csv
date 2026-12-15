@@ -1265,8 +1265,8 @@ bank,addr,place,label,tag,text
 02,6FA8,header,AppleGame_ObjFruitKind,C,"Hello Kitty Pocket Camera: By the frame hFFD2 ($C0, $C1, $C2 ...)."
 02,6FC8,header,AppleGame_ObjCatch,C,Hello Kitty Pocket Camera: A ($D8D9 bit 0): sound $03 on channel 2.
 02,6FCB,step,AppleGame_ObjCatch,C,A: a sound and the catching animation.
-02,6FE1,step,AppleGame_ObjCatch,C,Off the screen ($D0 / $D1): the result 8 and the object stops.
-02,6FF9,step,AppleGame_ObjCatch,C,"B: the result 2, a sound, the speed reversed and the leaving animation."
+02,6FE1,step,AppleGame_ObjCatch_6FDC,C,Off the screen ($D0 / $D1): the result 8 and the object stops.
+02,6FF9,step,AppleGame_ObjCatch_6FDC,C,"B: the result 2, a sound, the speed reversed and the leaving animation."
 02,701E,header,Obj_ClearD8E0_C,C,Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a third copy).
 02,7029,header,PrintGame_ObjCheckLanded,C,"Hello Kitty Pocket Camera: The falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core replays of tools/kitty_core_paths.py."
 02,70DE,header,PrintGame_ObjCheckCatch,C,Hello Kitty Pocket Camera: Is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py.
@@ -1290,8 +1290,8 @@ bank,addr,place,label,tag,text
 02,7433,step,Call_002_7430,C,"The second speed routine: Left - 16, Right + 16, no friction."
 02,744D,header,PrintGame_SaveKittyPos,C,"Hello Kitty Pocket Camera: Kitty position into $D94D / $D94E, and [$D94C] = x - $50 kept in 0-$5F (where the next fruit falls); first run in the core replays of tools/kitty_core_paths.py."
 02,7459,step,PrintGame_SaveKittyPos,C,x - $50 kept in 0-$60.
-02,7473,step,PrintGame_SaveKittyPos,C,"Kitty's per-frame routine: the speed from the keys, x clamped, the position stored."
-02,747F,step,PrintGame_SaveKittyPos,C,A: a sound and the jump animation; moving: the walk; B: a third animation.
+02,7473,step,PrintGame_SaveKittyPos_7470,C,"Kitty's per-frame routine: the speed from the keys, x clamped, the position stored."
+02,747F,step,PrintGame_SaveKittyPos_7470,C,A: a sound and the jump animation; moving: the walk; B: a third animation.
 02,74AB,header,PrintGame_ObjKitty,C,"Hello Kitty Pocket Camera: Kitty: speed from the keys, x clamped, position saved; A ($D8D9 bit 0) jumps (sound $3A on channel 1, script 02:7686); first run in the core replays of tools/kitty_core_paths.py."
 02,74AB,step,PrintGame_ObjKitty,C,"Each pose: the speed from the keys, X kept in the field, the position saved for the fruits."
 02,74BF,step,PrintGame_ObjKitty,C,"A: a jump, with its sound and script."

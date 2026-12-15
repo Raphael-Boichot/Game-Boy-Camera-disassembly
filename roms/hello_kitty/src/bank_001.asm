@@ -1867,7 +1867,8 @@ Puzzle15_ScriptSetPtrByItem::
 ; Script_01_5046_Puzzle15_ScriptSetPtrByItem
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
-; Address taken by: Puzzle15_ScriptSetPtrByItem
+; Shown on: mode $10 state $00, mode $10 state $01, mode $10 state $03
+; Address taken by: Jump_002_5480, Puzzle15_ScriptSetPtrByItem, Scratch_DrawSpots, Scratch_FirstMarkedSpot
 ; ================================================================================================================
 ; C: named by the code of Puzzle15_ScriptSetPtrByItem (01:5039); read in the runs by ScriptSlots_Run,
 ; Puzzle15_ScriptSetPtrByItem, ScriptSlots_Add; first read on the screen Mode0F_FifteenPuzzle_State05
@@ -1901,7 +1902,10 @@ Puzzle15_ScriptSetMapPtr::
 ; Script_01_5074_Mode0F_FifteenPuzzle_State05
 ; -- cross-references, generated from the code --
 ; Data: 22 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0F state $00
+; Address taken by: Puzzle15_ShuffleStartScript
+; Listed in: ObjScript_02_521E_Puzzle15_ObjTick, ObjScript_02_5239_Puzzle15_ObjTick,
+;     ObjScript_02_5254_Puzzle15_ObjTick, ObjScript_02_526F_Puzzle15_ObjTick
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, ScriptSlots_Add, ScriptCmd_SetE1; first read on the screen
 ; Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)
@@ -1960,7 +1964,7 @@ Puzzle15_ScriptSetMapPtrPrev::
 ; in the core: tools/kitty_puzzle_timer.py.
 ; -- cross-references, generated from the code --
 ; Data: tile map, 82 bytes (82 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: Puzzle15_ObjArrived
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyRect, ScriptSlots_Run, ScriptSlots_Add; first read on the screen
 ; Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind MAP from the evidence of
@@ -2083,7 +2087,8 @@ Script_Nop523F::
 ; Script_01_5240_Mode0F_FifteenPuzzle_State08
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0F state $08
+; Address taken by: Mode0F_State08
 ; ================================================================================================================
 ; C: named by the code of Mode0F_State08 (07:5C65); read in the runs by ScriptSlots_Add; first read on the screen
 ; Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz)
@@ -2111,7 +2116,9 @@ Script_ClearD8E0::
 ; Script_01_524A_Mode11_StrawberryChannel_State08
 ; -- cross-references, generated from the code --
 ; Data: binary (490 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $11 state $01, mode $11 state $04, mode $11 state $0A
+; Address taken by: Mode11_State01, Mode11_State04, Mode11_State0A, StrawberryCh_LockedCallback,
+;     StrawberryCh_LockedNoticeCallback
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptSlots_Add; first read on the screen
 ; Mode11_StrawberryChannel_State08 (trace/read_screens_kitty*.npz)
@@ -2145,7 +2152,8 @@ Menu_ScriptOnItemChange::
 ; Script_01_5443_Menu_ScriptOnItemChange
 ; -- cross-references, generated from the code --
 ; Data: 96 bytes
-; Address taken by: Menu_ScriptOnItemChange
+; Shown on: mode $12 state $00
+; Address taken by: Menu_ScriptOnItemChange, Mode12_State00
 ; ================================================================================================================
 ; C: named by the code of Menu_ScriptOnItemChange (01:543D); read in the runs by ScriptSlots_Run, ScriptCmd_SetE3,
 ; ScriptCmd_JumpByByte; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz)
@@ -2316,7 +2324,8 @@ NameCard_ScriptNop5576::
 ; Script_01_5589_Mode0A_NameCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 4 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0A state $01 (Name card: the finished ID card (its three photos take turns))
+; Address taken by: Mode0A_State01
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Add; first read on the screen Mode0A_NameCard_State03
 ; (trace/read_screens_kitty*.npz)
@@ -2478,7 +2487,8 @@ NameCard_ScriptNop5660::
 ; Script_01_5673_Mode0A_NameCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 7 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0A state $01 (Name card: the finished ID card (its three photos take turns))
+; Address taken by: Mode0A_State01
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Add, Map_CopyRect; first read on the screen Mode0A_NameCard_State03
 ; (trace/read_screens_kitty*.npz)
@@ -2620,12 +2630,12 @@ RecordBook_CountUnits::
 ; ================================================================================================================
 ; C: slot script shared by the 5 vines: waits, then grows the hundreds, tens and units flowers one by one
 RecordBook_FlowerScript::
-    db $0c, $59, $01, $19, $59, $98, $1e, $59, $01, $01, $e9, $58, $3c, $00, $91, $56
+    db $0c, $59, $01, $19, $59, $98, $1e, $59, $01, $01, $e9, $58, $3c, $00
+    dw ObjScript_02_5691_Mode10_ScratchCard_State03
     db $ec, $56, $3a, $59, $01, $b2, $58, $29, $00, $20, $80, $77, $56, $42, $59, $ff
-    db $ff, $01, $59, $d9, $56, $b1, $56, $03, $57
+    db $ff, $01, $59, $d9, $56, $b1, $56, $03, $57, $3a, $59, $01, $b2, $58, $29, $00
+    db $20, $80, $78, $56, $42, $59, $ff, $ff, $01, $59, $f0, $56
 
-    db $3a, $59, $01, $b2, $58, $29, $00, $20, $80, $78, $56, $42, $59, $ff, $ff, $01
-    db $59, $f0, $56
 
 
 ; ================================================================================================================
@@ -2664,11 +2674,14 @@ RecordBook_GetTaken::
 ; RecordBook_VineTaken
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0C state $00
+; Address taken by: Mode0C_State00
 ; ================================================================================================================
 ; C: vine script of the taken counter (descriptor at 01:5732)
 RecordBook_VineTaken::
-    db $1c, $57, $11, $59, $73, $00, $f7, $58, $c7, $56, $28, $57, $7a, $56
+    db $1c, $57, $11
+    dw ObjScript_02_734F_Mode06_Printing_State2A + $A
+    db $00, $f7, $58, $c7, $56, $28, $57, $7a, $56
 
 
 ; ================================================================================================================
@@ -2694,7 +2707,8 @@ RecordBook_GetErased::
 ; RecordBook_VineErased
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0C state $00
+; Address taken by: Mode0C_State00
 ; ================================================================================================================
 ; C: vine script of the thrown-away counter (descriptor at 01:574C)
 RecordBook_VineErased::
@@ -2744,7 +2758,8 @@ jr_001_5760:
 ; RecordBook_VineExchanged
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0C state $00
+; Address taken by: Mode0C_State00
 ; ================================================================================================================
 ; C: vine script of the exchanged counter (descriptor at 01:5779)
 RecordBook_VineExchanged::
@@ -2807,7 +2822,8 @@ jr_001_57a8:
 ; RecordBook_VineReceived
 ; -- cross-references, generated from the code --
 ; Data: 14 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0C state $00
+; Address taken by: Mode0C_State00
 ; ================================================================================================================
 ; C: vine script of the received counter (descriptor at 01:57C1)
 RecordBook_VineReceived::
@@ -2855,7 +2871,8 @@ jr_001_57d5:
 ; RecordBook_VinePrinted
 ; -- cross-references, generated from the code --
 ; Data: 30 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0C state $00
+; Address taken by: Mode0C_State00
 ; ================================================================================================================
 ; C: vine script of the printed counter (descriptor at 01:57EE)
 RecordBook_VinePrinted::
@@ -3562,7 +3579,7 @@ Mode1D_CopyDescriptors_Tbl6050::
 ; Hello Kitty Pocket Camera: A as two BCD digits (00:0C9A) with the 8x8 digits of 0C:7C40 at DE (HBlank copy).
 ; -- cross-references, generated from the code --
 ; Calls: Bin_ToBcd, Number_DrawDigit
-; Address taken by: Call_002_7066, Mode06_State23, Mode1B_State00
+; Address taken by: Mode06_State23, Mode1B_State00, ObjScript_02_7044_Mode06_Printing_State1F_706D
 ; ================================================================================================================
 ; C: A as two BCD digits (00:0C9A) with the 8x8 digits of 0C:7C40 at DE (HBlank copy)
 Number_DrawTwoDigits::
@@ -3721,7 +3738,9 @@ PrintFrame_Select::
 ; PrintFrame_Select_Tbl687D
 ; -- cross-references, generated from the code --
 ; Data: 18 bytes
-; Shown on: mode $06 state $02, mode $06 state $0F, mode $06 state $11
+; Shown on: mode $06 state $02, mode $06 state $04 (Printing: choose a wild frame (six; Up / Down)), mode $06
+;     state $06 (Printing: the photo in the wild frame (A prints)), mode $06 state $08, mode $06 state $09, mode
+;     $06 state $0F (+ 1 more)
 ; Address taken by: PrintFrame_LoadPart, PrintFrame_LoadTiles, PrintFrame_Select
 ; ================================================================================================================
 ; C: named by the code of PrintFrame_Select, PrintFrame_LoadTiles, PrintFrame_LoadPart (01:6856 01:6896 01:68D5); read
@@ -4036,7 +4055,9 @@ Print_LoadItemPicture::
 ; PrintScript_NextState, Mode06_State1A; first read on the screen Mode06_Printing_State16
 ; (trace/read_screens_kitty*.npz)
 Print_LoadItemPicture_Tbl69DD::
-    db $30, $c2, $60, $c4, $90, $c6
+    db $30
+    dw ObjScript_02_5FF8_Mode02_TakePhotos_State08 + $CA
+    db $c4, $90, $c6
     dwb Gfx_2F_6B70_Mode0A_NameCard_State01
     db $40, $7e, $28, $c0, $66, $2c, $40, $7e, $2b
     dwb Gfx_27_75E0_Mode0A_NameCard_State03

@@ -9,6 +9,8 @@ SECTION "ROM Bank $00c", ROMX[$4000], BANK[$c]
 ; Gfx_0C_4000_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 904 tiles (14464 bytes, INCBIN)
+; Shown on: mode $03 state $00, mode $03 state $01, mode $03 state $04, mode $03 state $06, mode $05 state $00,
+;     mode $06 state $00
 ; Address taken by: Photo_DrawNumber
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode05_StampWindow_State06

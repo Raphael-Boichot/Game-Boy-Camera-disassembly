@@ -2477,9 +2477,9 @@ TakePhotos_ResetFrameState::
     ld [wFrameAnim_StepB_D904], a                 ; $4F1A
     ld [wFrameAnim_StepC_D905], a                 ; $4F1D
     ld [wFrameAnim_StepD_D906], a                 ; $4F20
-    ld a, $ce                                     ; $4F23
+    ld a, FrameCorner_Draw_Tbl41CE & $FF          ; $4F23
     ld [wTakePhotos_ResetFrameState_D92D], a      ; $4F25
-    ld a, $41                                     ; $4F28
+    ld a, (FrameCorner_Draw_Tbl41CE >> 8) & $FF   ; $4F28
     ld [wTakePhotos_ResetFrameState_D92E], a      ; $4F2A
     ret                                           ; $4F2D
 
@@ -3235,9 +3235,10 @@ Mode02_StateTable::
 Stamp_CursorTbls::
     db $1e, $5a, $50, $6b, $c0, $03, $c0, $03, $e0, $01, $04, $45, $05, $06, $00, $00
     db $3e, $5a, $50, $6d, $00, $03, $00, $03, $00, $01, $2c, $45, $04, $04, $00, $00
-    db $66, $5a, $50, $6e, $00, $03, $80, $01, $80, $00, $2c, $45, $04, $02, $00, $00
-    db $a6, $5a, $50, $6f, $80, $02, $40, $01, $40, $00, $40, $45, $02, $02, $00, $00
-    db $06, $5b, $50, $70, $40, $01, $a0, $00, $20, $00, $40, $45, $01, $02, $00, $00
+    dw ObjScript_02_598B_Mode0E_KittGamesHost_State08 + $DB
+    db $50, $6e, $00, $03, $80, $01, $80, $00, $2c, $45, $04, $02, $00, $00, $a6, $5a
+    db $50, $6f, $80, $02, $40, $01, $40, $00, $40, $45, $02, $02, $00, $00, $06, $5b
+    db $50, $70, $40, $01, $a0, $00, $20, $00, $40, $45, $01, $02, $00, $00
 
 
 ; ================================================================================================================
@@ -3264,6 +3265,7 @@ Stamp_VariantTbls::
 ; $11:4000 and $12:6000.
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
+; Shown on: mode $05 state $00
 ; Address taken by: Stamp_SelectCategory
 ; ================================================================================================================
 ; C: the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by
@@ -6677,7 +6679,7 @@ TakePhotos_DrawRowsRightWin::
 ; -- cross-references, generated from the code --
 ; Data: binary (422 bytes, INCBIN)
 ; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
-;     mode $03 state $04 (+ 18 more)
+;     mode $03 state $04 (+ 20 more)
 ; Address taken by: FrameRec_LoadMap, FrameRec_LoadMapScreenOff, FrameRec_LoadMapWin, FrameRec_LoadTiles,
 ;     FrameRec_LoadTilesScreenOff, FrameRec_SetRecords
 ; ================================================================================================================
@@ -7367,7 +7369,7 @@ jr_005_6e43:
 ; -- cross-references, generated from the code --
 ; Calls: Bin_ToBcd, Copy_FarDEtoHL, Vram_CopyHBlankFar
 ; Address taken by: Album_ObjDrawIndex, Album_ObjDrawIndexB, Obj_DrawPhotoCount, Obj_DrawPhotoCountPlus1,
-;     Obj_DrawPhotoIndex
+;     Obj_DrawPhotoIndex, Obj_DrawPhotoIndex_4C23, Obj_DrawPhotoIndex_4C32
 ; ================================================================================================================
 ; C: A (0 taken as 1) as BCD (00:0C9A) with digit tiles of 0C:7840 into $87B0; mode $02 state $03; runs in the camera
 ; view and the album

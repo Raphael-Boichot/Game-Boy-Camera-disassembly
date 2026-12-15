@@ -385,7 +385,8 @@ Mode1C_StateTable::
 ; FrameCorner_Draw_Tbl41CE
 ; -- cross-references, generated from the code --
 ; Data: binary (324 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0F state $00
+; Address taken by: Mode0F_State00, TakePhotos_ResetFrameState
 ; ================================================================================================================
 ; C: read in the runs by FrameCorner_Draw; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz)
@@ -1008,7 +1009,7 @@ jr_007_44eb:
 ; C: named by the code of CameraFrame_Type00to03 (07:44E4); read in the runs by CameraFrame_Type00to03; first read on
 ; the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 CameraFrame_Type00to03_Tbl4501::
-    db $d6, $6c
+    dw Mode04_StateTable + $4
 
 
 ; ================================================================================================================
@@ -1964,7 +1965,7 @@ Mode12_State00::
     call Object_Create                            ; $4906
     ld de, Gfx_00_1DAB_Mode12_SlideShow_State00   ; $4909
     call Object_Create                            ; $490C
-    ld de, $549f                                  ; $490F
+    ld de, Script_01_5443_Menu_ScriptOnItemChange + $5C ; $490F
     ld b, BANK(ScriptSlots_Add)                   ; $4912
     ld hl, ScriptSlots_Add                        ; $4914
     call Far_Call                                 ; $4917
@@ -2972,7 +2973,7 @@ Mode11_State01::
 
     dwb StrawberryCh_FrameCallbackA
 
-    ld de, $53be                                  ; $502E
+    ld de, Script_01_524A_Mode11_StrawberryChannel_State08 + $174 ; $502E
     ld b, BANK(ScriptSlots_Add)                   ; $5031
     ld hl, ScriptSlots_Add                        ; $5033
     call Far_Call                                 ; $5036
@@ -2987,7 +2988,7 @@ jr_007_503f:
 
     dwb StrawberryCh_LockedCallback
 
-    ld de, $5338                                  ; $5045
+    ld de, Script_01_524A_Mode11_StrawberryChannel_State08 + $EE ; $5045
     ld b, BANK(ScriptSlots_Add)                   ; $5048
     ld hl, ScriptSlots_Add                        ; $504A
     call Far_Call                                 ; $504D
@@ -3284,7 +3285,7 @@ Mode11_State04::
 
     dwb StrawberryCh_FrameCallbackA
 
-    ld de, $52b2                                  ; $514F
+    ld de, Script_01_524A_Mode11_StrawberryChannel_State08 + $68 ; $514F
     ld b, BANK(ScriptSlots_Add)                   ; $5152
     ld hl, ScriptSlots_Add                        ; $5154
     call Far_Call                                 ; $5157
@@ -3304,7 +3305,7 @@ jr_007_515f:
 
     dwb StrawberryCh_LockedCallback
 
-    ld de, $527c                                  ; $516C
+    ld de, Script_01_524A_Mode11_StrawberryChannel_State08 + $32 ; $516C
     ld b, BANK(ScriptSlots_Add)                   ; $516F
     ld hl, ScriptSlots_Add                        ; $5171
     call Far_Call                                 ; $5174
@@ -3450,7 +3451,7 @@ jr_007_51e5:
     call Object_Create                            ; $523F
     ld de, ObjScript_02_5016_Mode11_StrawberryChannel_State00 ; $5242
     call Object_Create                            ; $5245
-    ld de, $52b2                                  ; $5248
+    ld de, Script_01_524A_Mode11_StrawberryChannel_State08 + $68 ; $5248
     ld b, BANK(ScriptSlots_Add)                   ; $524B
     ld hl, ScriptSlots_Add                        ; $524D
     call Far_Call                                 ; $5250
@@ -3903,7 +3904,7 @@ StrawberryCh_LockedCallback::
     pop af                                        ; $549B
     ld a, $ff                                     ; $549C
     ld [wObjResult], a                            ; $549E
-    ld de, $5430                                  ; $54A1
+    ld de, Script_01_524A_Mode11_StrawberryChannel_State08 + $1E6 ; $54A1
     ld b, BANK(ScriptSlots_Add)                   ; $54A4
     ld hl, ScriptSlots_Add                        ; $54A6
     call Far_Call                                 ; $54A9
@@ -3960,7 +3961,7 @@ StrawberryCh_LockedNoticeCallback::
     pop af                                        ; $54DC
     ld a, $ff                                     ; $54DD
     ld [wObjResult], a                            ; $54DF
-    ld de, $527c                                  ; $54E2
+    ld de, Script_01_524A_Mode11_StrawberryChannel_State08 + $32 ; $54E2
     ld b, BANK(ScriptSlots_Add)                   ; $54E5
     ld hl, ScriptSlots_Add                        ; $54E7
     call Far_Call                                 ; $54EA
@@ -4977,9 +4978,9 @@ Mode0F_State00::
     ld [wPuzzle15_ObjSetCC_D977], a               ; $5B3B
     ld a, $e0                                     ; $5B3E
     ld [wPuzzle15_ObjSetCC_D978], a               ; $5B40
-    ld a, $ce                                     ; $5B43
+    ld a, FrameCorner_Draw_Tbl41CE & $FF          ; $5B43
     ld [wTakePhotos_ResetFrameState_D92D], a      ; $5B45
-    ld a, $41                                     ; $5B48
+    ld a, (FrameCorner_Draw_Tbl41CE >> 8) & $FF   ; $5B48
     ld [wTakePhotos_ResetFrameState_D92E], a      ; $5B4A
     ld a, $0f                                     ; $5B4D
 
@@ -5239,7 +5240,7 @@ Mode0F_State08::
     ld b, BANK(ScriptSlots_Clear)                 ; $5C5D
     ld hl, ScriptSlots_Clear                      ; $5C5F
     call Far_Call                                 ; $5C62
-    ld de, $5240                                  ; $5C65
+    ld de, Script_01_5240_Mode0F_FifteenPuzzle_State08 ; $5C65
     ld b, BANK(ScriptSlots_Add)                   ; $5C68
     ld hl, ScriptSlots_Add                        ; $5C6A
     call Far_Call                                 ; $5C6D
@@ -6036,7 +6037,7 @@ jr_007_6016:
 
 jr_007_6023:
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6023
-    ld de, $5052                                  ; $6026
+    ld de, Script_01_5046_Puzzle15_ScriptSetPtrByItem + $C ; $6026
     ld b, BANK(ScriptSlots_Add)                   ; $6029
     ld hl, ScriptSlots_Add                        ; $602B
     call Far_Call                                 ; $602E
@@ -6068,7 +6069,7 @@ jr_007_6036:
     ld a, [hl]                                    ; $6041
     and $0f                                       ; $6042
     ld [wScratch_CursorUpdate_D95F], a            ; $6044
-    ld de, $5052                                  ; $6047
+    ld de, Script_01_5046_Puzzle15_ScriptSetPtrByItem + $C ; $6047
     ld b, BANK(ScriptSlots_Add)                   ; $604A
     ld hl, ScriptSlots_Add                        ; $604C
     call Far_Call                                 ; $604F
@@ -6634,12 +6635,14 @@ KittHost_TextStep_Tbl637F::
 ; KittHost_TextStep since the puzzle runs of 2026-11-14 (tools/kitty_puzzle.py); was Mode0E_State00_Tbl668C_Entry6395,
 ; never read
 KittHost_TextStep_Tbl6395::
-    db $fd, $04, $21, $3f, $13, $02, $7b, $7b, $86, $86, $86, $86, $86, $86, $86, $fd
-    db $fa, $f9, $f8, $b4, $d0, $db, $db, $86, $9d, $80, $8f, $84, $68, $7b, $ff, $fd
-    db $0e, $2b, $05, $28, $86, $56, $7d, $61, $68, $eb, $1e, $01, $86, $86, $fd, $05
-    db $2f, $0d, $01, $86, $04, $21, $3f, $13, $02, $7b, $ff, $fd, $11, $33, $05, $28
-    db $86, $00, $0f, $28, $0b, $07, $86, $86, $86, $86, $fd, $4f, $5a, $76, $7d, $4f
-    db $86, $32, $03, $28, $44, $2a, $25, $27, $ff
+    db $fd, $04, $21, $3f, $13, $02
+    dw ObjScript_02_7B7B_Mode0B_NameCardEdit_State10
+    db $86, $86, $86, $86, $86, $86, $86, $fd, $fa, $f9, $f8, $b4, $d0, $db, $db, $86
+    db $9d, $80, $8f, $84, $68, $7b, $ff, $fd, $0e, $2b, $05, $28, $86, $56, $7d, $61
+    db $68, $eb, $1e, $01, $86, $86, $fd, $05, $2f, $0d, $01, $86, $04, $21, $3f, $13
+    db $02, $7b, $ff, $fd, $11, $33, $05, $28, $86, $00, $0f, $28, $0b, $07, $86, $86
+    db $86, $86, $fd, $4f, $5a, $76, $7d, $4f, $86, $32, $03, $28, $44, $2a, $25, $27
+    db $ff
 
 
 ; ================================================================================================================
@@ -8398,6 +8401,7 @@ Mode04_PlayMenu::
 ; Hello Kitty Pocket Camera: State table of mode $04, read by $0189 with hFF8E.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode04_PlayMenu
+; Listed in: CameraFrame_Type00to03_Tbl4501
 ; ================================================================================================================
 ; C: state table of mode $04, read by $0189 with hFF8E
 Mode04_StateTable::

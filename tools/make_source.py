@@ -111,6 +111,19 @@ def gfx_list(src):
     return re.findall(r'^\$\(BUILD\)/(\S+\.2bpp): \$\(SRC\)/(\S+\.png)\n\t\$\(RGBGFX\) -x (\d+)', open(os.path.join(src, 'gfx.mk')).read(), re.M)
 
 
+_HAND_REC = None
+def hand_record_in(bank, ad, n):
+    """True when a hand-read record word (rom_operands_manual_<tag>.csv, bank_site record / far record) lies in bank:ad..ad+n (2026-12-15)"""
+    global _HAND_REC
+    if _HAND_REC is None:
+        _HAND_REC = set()
+        m = T.get('manual')
+        if m and os.path.exists(m):
+            import csv as _csv
+            for r_ in _csv.DictReader(open(m, encoding='utf-8')):
+                if r_['bank_site'] in ('record', 'far record'): _HAND_REC.add((int(r_['site'][:2], 16), int(r_['site'][3:], 16)))
+    return any((bank, a) in _HAND_REC for a in range(ad, ad + n))
+
 def build(src, rom_out, rgbds=None):
     """What the Makefile does: PNG -> 2bpp (rgbgfx), assemble, link, fix; returns the md5."""
     env = dict(os.environ)
@@ -534,7 +547,7 @@ def main():
                             nbytes += len(ops)
                         elif s and not s.startswith(';'): ok = False; break
                         j += 1
-                    if ok and r and nbytes and (name.startswith(ASSET) or kind(name) != 'bin' or nbytes >= BIG):
+                    if ok and r and nbytes and (name.startswith(ASSET) or kind(name) != 'bin' or nbytes >= BIG) and not name.startswith('ObjScript_') and not hand_record_in(bank, int(r['addr'], 16), nbytes):   # object scripts and blocks holding hand-read record words stay db: their pointer words become labels (rom_operands.py, records; 2026-12-15)
                         ad = int(r['addr'], 16); off = ad if bank == 0 else bank * 0x4000 + ad - 0x4000
                         blob = rom[off:off + nbytes]
                         want = bytes(int(x.strip()[1:], 16) for s2 in L[i + 1:j] if s2.strip().startswith('db ') for x in s2.strip()[3:].split(','))

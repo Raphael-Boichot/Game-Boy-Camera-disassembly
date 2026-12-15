@@ -70,7 +70,9 @@ Leftover_03_40F0_OamList::
 ; OamList_03_4118_Mode0E_KittGamesHost_State13
 ; -- cross-references, generated from the code --
 ; Data: binary (1920 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $04 state $00, mode $0E state $04, mode $0E state $06, mode $0E state $07 (15 puzzle: 25 Kitts a
+;     play - play?), mode $0E state $09, mode $0E state $0D (+ 15 more)
+; Listed in: ObjScript_02_4008_Mode0F_FifteenPuzzle_State0A, ObjScript_02_598B_Mode0E_KittGamesHost_State08
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode0E_KittGamesHost_State13
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -96,7 +98,12 @@ Leftover_03_4898::
 ; OamList_03_48E0_Mode12_SlideShow_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (2176 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $00 state $07, mode $01 state $00, mode $01 state $01, mode $01 state $03, mode $01 state $04,
+;     mode $04 state $00 (+ 21 more)
+; Listed in: ObjScript_02_4008_Mode0F_FifteenPuzzle_State0A, ObjScript_02_4110_Mode00_BootAndTitle_State00,
+;     ObjScript_02_42F4_Mode01_MainMenu_State02, ObjScript_02_4310_Mode01_MainMenu_State05,
+;     ObjScript_02_539F_Mode0F_FifteenPuzzle_State07, ObjScript_02_54E3_Scratch_CursorUpdate,
+;     ObjScript_02_5B67_Title_ObjKeys, ObjScript_02_5C2A_MainMenu_ObjTick
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode12_SlideShow_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -123,7 +130,9 @@ Leftover_03_5160::
 ; OamList_03_51C0_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 72 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $04, mode $02 state $09, mode $03 state $00, mode $03 state $01, mode $03 state $04
+; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01, ObjScript_02_61CF_Album_ObjOnLeftRight,
+;     ObjScript_02_621E_Album_Arrow61FE
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -139,7 +148,8 @@ OamList_03_51C0_Mode02_TakePhotos_State01::
 ; Leftover_03_5208
 ; -- cross-references, generated from the code --
 ; Data: 72 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $04, mode $02 state $09
+; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; I: leftover: 72 bytes (03:5208-524F) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_03_5208::
@@ -154,7 +164,8 @@ Leftover_03_5208::
 ; OamList_03_5250_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $04, mode $02 state $09
+; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01, ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -168,7 +179,8 @@ OamList_03_5250_Mode02_TakePhotos_State01::
 ; Leftover_03_5280
 ; -- cross-references, generated from the code --
 ; Data: 96 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $04, mode $02 state $09
+; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01, ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; I: leftover: 96 bytes (03:5280-52DF) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_03_5280::
@@ -184,7 +196,8 @@ Leftover_03_5280::
 ; OamList_03_52E0_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 16 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $09
+; Listed in: ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -196,7 +209,8 @@ OamList_03_52E0_Mode02_TakePhotos_State01::
 ; Leftover_03_52F0
 ; -- cross-references, generated from the code --
 ; Data: 104 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $09
+; Listed in: ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; I: leftover: 104 bytes (03:52F0-5357) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_03_52F0::
@@ -213,7 +227,10 @@ Leftover_03_52F0::
 ; OamList_03_5358_Mode04_PlayMenu_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (2200 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $00 state $07, mode $02 state $00, mode $03 state $00, mode $03 state $01, mode $03 state $04,
+;     mode $03 state $06 (+ 10 more)
+; Listed in: ObjScript_02_43C4_Mode04_PlayMenu_State01, ObjScript_02_4F99_Album_CursorUpdate,
+;     ObjScript_02_61F2_Mode05_StampWindow_State06
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode04_PlayMenu_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -234,7 +251,12 @@ Leftover_03_5BF0::
 ; OamList_03_5D3C_Mode06_Printing_State1F
 ; -- cross-references, generated from the code --
 ; Data: binary (1536 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $0C, mode $06 state $1A, mode $06 state $23, mode $07 state $00, mode $0C state $00,
+;     mode $1B state $00
+; Listed in: ObjScript_02_45C0_Mode06_Printing_State0D, ObjScript_02_45F4_Mode06_Printing_State1F,
+;     ObjScript_02_4654_Mode07_Exchange_State02, ObjScript_02_6F60_Mode06_Printing_State1F,
+;     ObjScript_02_7190_Mode06_Printing_State24, ObjScript_02_71F2_Mode06_Printing_State24,
+;     ObjScript_02_75F0_Mode06_Printing_State24, ObjScript_02_7725_PrintGame_ShowResult
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode06_Printing_State1F
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -259,7 +281,8 @@ Leftover_03_633C::
 ; OamList_03_637C_Mode06_Printing_State19
 ; -- cross-references, generated from the code --
 ; Data: 96 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $23, mode $1B state $00
+; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: read in the runs by VramQueue_Run, Obj_DrawSprite, Map_CopyRect; first read on the screen Mode06_Printing_State19
 ; (trace/read_screens_kitty*.npz)
@@ -276,7 +299,8 @@ OamList_03_637C_Mode06_Printing_State19::
 ; OamList_03_63DC_PrintGame_Kitty
 ; -- cross-references, generated from the code --
 ; Data: 32 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $23, mode $1B state $00
+; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: a frame of Kitty in the print fruit game: the loop 02:76CF of her script 02:7686 (PrintGame_ObjKitty, after A)
 ; shows 03:637C for $70 frames, then this one; read in the core when the printer stays busy as a real one does, at
@@ -290,7 +314,8 @@ OamList_03_63DC_PrintGame_Kitty::
 ; OamList_03_63FC_Mode06_Printing_State2A
 ; -- cross-references, generated from the code --
 ; Data: binary (296 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $23, mode $07 state $00, mode $0C state $00, mode $1B state $00
+; Listed in: ObjScript_02_4654_Mode07_Exchange_State02, ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: sprite layouts read by Obj_DrawSprite: 03:63FC first read on the print game's result screen (06:2A;
 ; ObjScript_02_7725_PrintGame_ShowResult points to it, 02:7747), 03:641E-645B on the main menu (01:02), 03:645C on the
@@ -313,7 +338,8 @@ Leftover_03_6524::
 ; OamList_03_67EC_Mode08_ExchangePhotoTrain_State05
 ; -- cross-references, generated from the code --
 ; Data: binary (680 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05,
+;     ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode08_ExchangePhotoTrain_State05
 ; (trace/read_screens_kitty*.npz)
@@ -324,7 +350,7 @@ OamList_03_67EC_Mode08_ExchangePhotoTrain_State05::
 ; Leftover_03_6A94
 ; -- cross-references, generated from the code --
 ; Data: binary (296 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05
 ; ================================================================================================================
 ; I: leftover: 296 bytes (03:6A94-6BBB) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_03_6A94::
@@ -366,7 +392,8 @@ Leftover_03_6C24::
 ; OamList_03_6C5C_Mode09_ExchangeCommunicating_State0A
 ; -- cross-references, generated from the code --
 ; Data: binary (604 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $03 state $0A, mode $06 state $23
+; Listed in: Leftover_02_4824, ObjScript_02_484C_AlbumText_ObjCursor
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode09_ExchangeCommunicating_State0A
 ; (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange); kind OAM
@@ -391,7 +418,8 @@ Leftover_03_6EB8::
 ; OamList_03_6EE8_Mode0B_NameCardEdit_State10
 ; -- cross-references, generated from the code --
 ; Data: 204 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0B state $03, mode $0B state $07, mode $0B state $09, mode $0B state $0B, mode $0B state $0D
+; Listed in: ObjScript_02_48A8_Mode0B_NameCardEdit_State10
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode0B_NameCardEdit_State10
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -425,7 +453,7 @@ Leftover_03_6FB4::
 ; OamList_03_7148_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: 64 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: ObjScript_02_494C_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -450,7 +478,7 @@ Leftover_03_7188::
 ; OamList_03_72D0_Mode02_TakePhotos_State06
 ; -- cross-references, generated from the code --
 ; Data: 20 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: ObjScript_02_49B4_Mode02_TakePhotos_State06
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -486,7 +514,7 @@ Leftover_03_72E4::
 ; OamList_03_73B0_Mode02_TakePhotos_State06
 ; -- cross-references, generated from the code --
 ; Data: 20 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: ObjScript_02_4A14_Mode02_TakePhotos_State06
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State06
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -517,7 +545,7 @@ Leftover_03_73C4::
 ; to the object's position and written to OAM by `Obj_DrawSprite`; a list ends at the entry whose attribute byte
 ; has bit 0 set. $BE8 bytes of them (the runs read the first on the printing screen, mode $06 state $0A).
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: ObjScript_02_4A34_Mode02_TakePhotos_State06
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode06_Printing_State0A
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py

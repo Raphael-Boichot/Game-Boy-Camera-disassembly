@@ -124,6 +124,7 @@ Map_23_6D50_Mode05_StampWindow_State06::
 ; Map_23_7150_Stamp_LoadWindowMapDefault
 ; -- cross-references, generated from the code --
 ; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
+; Shown on: mode $05 state $00
 ; Address taken by: Stamp_LoadWindowMapDefault
 ; ================================================================================================================
 ; C: named by the code of Stamp_LoadWindowMapDefault (05:54EA); read in the runs by Vram_CopyHBlank; first read on the

@@ -837,6 +837,7 @@ Mode14_MessageScreen::
 ; Mode14_StateTable
 ; -- cross-references, generated from the code --
 ; Data: 24 bytes
+; Shown on: mode $0B state $00, mode $0B state $01, mode $0B state $0F
 ; Address taken by: Mode14_MessageScreen, NameCardEdit_CursorPlace
 ; ================================================================================================================
 ; C: state table of mode $14, read by $0189 with hFF8E
@@ -1580,7 +1581,7 @@ Obj_KeyMaskStep::
 
     ld [wNameCardEdit_PhotoCursorUpdate_D983], a  ; $4B58
     call Obj_ClearCallback                        ; $4B5B
-    ld de, $7fc0                                  ; $4B5E
+    ld de, ObjScript_02_7FBA_Puzzle15_ObjWaitMove + $6 ; $4B5E
     call Call_000_2205                            ; $4B61
     jp Far_Return                                 ; $4B64
 
@@ -4033,7 +4034,7 @@ jr_006_5739:
     ld a, SFX1_03                                 ; $573D
     ld [wSndSfx1], a                              ; $573F
     pop af                                        ; $5742
-    ld de, $5673                                  ; $5743
+    ld de, Script_01_5673_Mode0A_NameCard_State03 ; $5743
     ld b, BANK(ScriptSlots_Add)                   ; $5746
     ld hl, ScriptSlots_Add                        ; $5748
     call Far_Call                                 ; $574B
@@ -4063,7 +4064,7 @@ jr_006_5767:
     ld a, SFX1_03                                 ; $576B
     ld [wSndSfx1], a                              ; $576D
     pop af                                        ; $5770
-    ld de, $5589                                  ; $5771
+    ld de, Script_01_5589_Mode0A_NameCard_State03 ; $5771
     ld b, BANK(ScriptSlots_Add)                   ; $5774
     ld hl, ScriptSlots_Add                        ; $5776
     call Far_Call                                 ; $5779
@@ -4809,7 +4810,7 @@ Kitts_CheckAfford::
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Keys_SetRepeatInline, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
 ;     Object_Create (+ 1 more)
 ; Writes: wSndMusicReq
-; Listed in: Mode0C_StateTable
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: handler of state $00 of mode $0C (word 0 of Mode0C_StateTable)
 Mode0C_State00::
@@ -4857,23 +4858,23 @@ Mode0C_State00::
     ; An object and five scripts; fade in to the first page.
     ld de, ObjScript_02_7E32_Mode0C_RecordBook_State01 + $20 ; $5D30
     call Object_Create                            ; $5D33
-    ld de, $5732                                  ; $5D36
+    ld de, RecordBook_VineTaken + $A              ; $5D36
     ld b, BANK(ScriptSlots_Add)                   ; $5D39
     ld hl, ScriptSlots_Add                        ; $5D3B
     call Far_Call                                 ; $5D3E
-    ld de, $574c                                  ; $5D41
+    ld de, RecordBook_VineErased + $A             ; $5D41
     ld b, BANK(ScriptSlots_Add)                   ; $5D44
     ld hl, ScriptSlots_Add                        ; $5D46
     call Far_Call                                 ; $5D49
-    ld de, $5779                                  ; $5D4C
+    ld de, RecordBook_VineExchanged + $A          ; $5D4C
     ld b, BANK(ScriptSlots_Add)                   ; $5D4F
     ld hl, ScriptSlots_Add                        ; $5D51
     call Far_Call                                 ; $5D54
-    ld de, $57c1                                  ; $5D57
+    ld de, RecordBook_VineReceived + $A           ; $5D57
     ld b, BANK(ScriptSlots_Add)                   ; $5D5A
     ld hl, ScriptSlots_Add                        ; $5D5C
     call Far_Call                                 ; $5D5F
-    ld de, $57ee                                  ; $5D62
+    ld de, RecordBook_VinePrinted + $A            ; $5D62
     ld b, BANK(ScriptSlots_Add)                   ; $5D65
     ld hl, ScriptSlots_Add                        ; $5D67
     call Far_Call                                 ; $5D6A
@@ -4892,7 +4893,7 @@ Mode0C_State00::
 ; Calls: Fade_GoToB
 ; Reads: wKeysNew
 ; Writes: wSndSfx3
-; Listed in: Mode0C_StateTable
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: handler of state $01 of mode $0C (word 1 of Mode0C_StateTable)
 Mode0C_State01::
@@ -4935,28 +4936,40 @@ Mode0C_RecordBook::
 ; ================================================================================================================
 ; Mode0C_StateTable
 ; -- cross-references, generated from the code --
-; Data: 99 bytes
+; Data: 95 bytes
+; Shown on: mode $02 state $03, mode $02 state $0D, mode $03 state $07, mode $03 state $0C, mode $03 state $10,
+;     mode $05 state $02 (+ 9 more)
 ; Address taken by: Mode0C_RecordBook
+; Listed in: KeyPrompt_LoadSounds_Tbl5DFA
 ; ================================================================================================================
 ; C: state table of mode $0C, read by $0189 with hFF8E
 Mode0C_StateTable::
-    dw Mode0C_State00
-    dw Mode0C_State01
+dw Mode0C_State00
+dw Mode0C_State01
+    db $29, $01, $06, $01, $3a, $01, $00, $54, $10, $00, $88, $a0, $00, $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $24
+    db $00, $61, $10, $00, $86, $00, $01, $50, $5e
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $72
+    db $00, $57, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $66
+    db $00, $55, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $6C
+    db $00, $00, $00, $0e, $04, $0a, $03, $00, $00, $00, $54, $10, $00, $88, $a0, $00
+    db $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $18
+    db $00, $54, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $5A
+    db $00, $56, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $60
+    db $00, $00, $00
 
-    db $29, $01, $06, $01, $3a, $01, $00, $54, $10, $00, $88, $a0, $00, $20, $20, $73
-    db $4c, $00, $61, $10, $00, $86, $00, $01, $50, $5e, $c1, $4c, $00, $57, $10, $00
-    db $88, $a0, $00, $30, $74, $b5, $4c, $00, $55, $10, $00, $89, $a0, $00, $70, $74
-    db $bb, $4c, $00, $00, $00
 
-    db $0e, $04, $0a, $03, $00, $00, $00, $54, $10, $00, $88, $a0, $00, $20, $20, $67
-    db $4c, $00, $54, $10, $00, $88, $a0, $00, $30, $74, $a9, $4c, $00, $56, $10, $00
-    db $89, $a0, $00, $70, $74, $af, $4c, $00, $00, $00
 
 
 ; ================================================================================================================
 ; KeyPrompt_LoadSounds_Tbl5DFA
 ; -- cross-references, generated from the code --
-; Data: binary (411 bytes, INCBIN)
+; Data: 411 bytes
 ; Shown on: mode $02 state $03, mode $02 state $0D, mode $03 state $07, mode $03 state $0C, mode $03 state $10,
 ;     mode $05 state $02 (+ 9 more)
 ; Address taken by: KeyPrompt_LoadSounds, KeyPrompt_LoadSoundsB
@@ -4965,7 +4978,83 @@ Mode0C_StateTable::
 ; Mode05_StampWindow_State03 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint
 ; (trace/bgb_reads_kitty.csv: exchange)
 KeyPrompt_LoadSounds_Tbl5DFA::
-    INCBIN "data/bank_06/KeyPrompt_LoadSounds_Tbl5DFA.bin" ; $5DFA, 411 bytes
+    db $17, $01, $16, $01, $3a, $01, $00, $5d, $10, $00, $86, $40, $01, $50, $5e
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $78
+    db $00, $59, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $7E
+    db $00, $55, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $84
+    db $00, $00, $00, $29, $01, $37, $01, $00, $00, $00, $54, $10, $00, $88, $a0, $00
+    db $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $C
+    db $e0, $5e, $10, $00, $8a, $20, $01, $50, $5e
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $8A
+    db $00, $54, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $96
+    db $00, $56, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $9C
+    db $00, $00, $00, $29, $01, $37, $01, $00, $00, $00, $54, $10, $00, $88, $a0, $00
+    db $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $C
+    db $00, $60, $10, $00, $8a, $00, $01, $50, $5e
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $90
+    db $00, $54, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $96
+    db $00, $56, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $9C
+    db $00, $00, $00, $29, $01, $37, $01, $00, $00, $00, $54, $10, $00, $88, $a0, $00
+    db $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $2A
+    db $00, $58, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $A2
+    db $00, $55, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $A8
+    db $00, $00, $00, $0a, $04, $09, $03, $00, $00, $00, $54, $10, $00, $88, $a0, $00
+    db $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $12
+    db $00, $54, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $5A
+    db $00, $56, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $60
+    db $00, $00, $00, $17, $01, $06, $01, $0e, $01, $00, $5c, $10, $00, $86, $00, $01
+    db $50, $5e
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $72
+    db $00, $59, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $66
+    db $00, $55, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $6C
+    db $00, $00, $00, $16, $01, $06, $01, $00, $00, $00, $5b, $10, $00, $88, $a0, $00
+    db $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $5A
+    db $00, $55, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $60
+    db $00, $00, $00, $2f, $01, $09, $03, $00, $00, $00, $54, $10, $00, $88, $a0, $00
+    db $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $12
+    db $00, $54, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $5A
+    db $00, $56, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $60
+    db $00, $00, $00, $29, $01, $37, $01, $00, $00, $00, $54, $10, $00, $88, $a0, $00
+    db $20, $20
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $30
+    db $00, $58, $10, $00, $88, $a0, $00, $30, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $A2
+    db $00, $55, $10, $00, $89, $a0, $00, $70, $74
+    dw ObjScript_02_4C4F_Mode02_TakePhotos_State06 + $A8
+    db $00, $00, $00
+    dw Mode0C_StateTable + $4
+    dw Mode0C_StateTable + $39
+    dw KeyPrompt_LoadSounds_Tbl5DFA
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $2A
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $5F
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $94
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $BE
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $E8
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $112
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $131
+    dw KeyPrompt_LoadSounds_Tbl5DFA + $15B
+
 
 ; ================================================================================================================
 ; KeyPrompt_LoadSounds
@@ -6069,7 +6158,7 @@ Jump_006_6554:
     ld a, [wMode07_StateTable_D9FC]               ; $6565
     dec a                                         ; $6568
     ld [wMode07_StateTable_D9FC], a               ; $6569
-    ld de, $7cb5                                  ; $656C
+    ld de, Leftover_02_7CB5                       ; $656C
     call Call_000_2205                            ; $656F
     ret                                           ; $6572
 
@@ -6097,7 +6186,7 @@ Jump_006_6573:
     ld a, [wMode07_StateTable_D9FC]               ; $6584
     inc a                                         ; $6587
     ld [wMode07_StateTable_D9FC], a               ; $6588
-    ld de, $7d45                                  ; $658B
+    ld de, Leftover_02_7CB5 + $90                 ; $658B
     call Call_000_2205                            ; $658E
     ret                                           ; $6591
 
