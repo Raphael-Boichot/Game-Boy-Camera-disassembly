@@ -2311,7 +2311,7 @@ Mode12_StateTable::
 ; Hello Kitty Pocket Camera: Mode $13: an empty state. Nothing in the ROM enters this mode
 ; (roms/hello_kitty/README.md, The modes seen only by forcing).
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Mode13_StateTable
 ; ================================================================================================================
 ; C: handler of state $00 of mode $13 (word 0 of Mode13_StateTable)
 Mode13_State00::
@@ -2339,110 +2339,360 @@ Mode13_BackToMainMenu13::
 ; ================================================================================================================
 ; Mode13_StateTable
 ; -- cross-references, generated from the code --
-; Data: 950 bytes
-; Shown on: mode $11 state $00, mode $11 state $04
-; Address taken by: Mode13_BackToMainMenu13, StrawberryCh_SetCornerTable
+; Data: 4 bytes
+; Address taken by: Mode13_BackToMainMenu13
 ; ================================================================================================================
 ; C: state table of mode $13, read by $0189 with hFF8E
 Mode13_StateTable::
-dw Mode13_State00
-dw Mode13_State00
-    db $00, $6a, $39, $80, $6d, $39, $00, $71, $39, $80, $74, $39
-    dwb Gfx_38_4000_Mode11_StrawberryChannel_State04
-    db $80, $43, $38, $00, $47, $38, $80, $4a, $38, $00, $4e, $36, $80, $51, $36, $00
-    db $55, $36, $80, $58, $36, $00, $5c, $36, $80, $5f, $36, $00, $63, $36, $80, $66
-    db $36
-    dwb Gfx_35_6A00_Mode11_StrawberryChannel_State07
-    db $80, $6d, $35, $00, $71, $35, $80, $74, $35
-    dwb Gfx_36_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $36, $00, $47, $36, $80, $4a, $36, $00, $6a, $36, $80, $6d, $36, $00
-    db $71, $36, $80, $74, $36, $00, $5c, $37, $80, $5f, $37, $00, $63, $37, $80, $66
-    db $37, $00, $6a, $37, $80, $6d, $37, $00, $71, $37, $80, $74, $37
-    dwb Gfx_37_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $37, $00, $47, $37, $80, $4a, $37, $00, $4e, $37, $80, $51, $37, $00
-    db $55, $37, $80, $58, $37, $00, $4e, $1f, $80, $51, $1f, $00, $55, $1f, $80, $58
-    db $1f
-    dwb Gfx_1F_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $1f, $00, $47, $1f, $80, $4a, $1f, $00, $5c, $1f, $80, $5f, $1f, $00
-    db $63, $1f, $80, $66, $1f
-    dwb Gfx_20_4000_IdCard_NameGlyphAddr
-    db $80, $43, $20, $00, $47, $20, $80, $4a, $20, $00, $6a, $1f, $80, $6d, $1f, $00
-    db $71, $1f, $80, $74, $1f, $00, $6a, $1e, $80, $6d, $1e, $00, $71, $1e, $80, $74
-    db $1e, $00, $5c, $1e, $80, $5f, $1e, $00, $63, $1e, $80, $66, $1e, $00, $4e, $1e
-    db $80, $51, $1e, $00, $55, $1e, $80, $58, $1e
-    dwb Gfx_1E_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $1e, $00, $47, $1e, $80, $4a, $1e
-    dwb Gfx_29_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $29, $00, $47, $29, $80, $4a, $29
-    dwb Gfx_2A_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $2a, $00, $47, $2a, $80, $4a, $2a
-    dwb Gfx_28_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $28, $00, $47, $28, $80, $4a, $28
-    dwb Gfx_26_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $26, $00, $47, $26, $80, $4a, $26
-    dwb Gfx_27_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $27, $00, $47, $27, $80, $4a, $27
-    dwb Gfx_2B_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $2b, $00, $47, $2b, $80, $4a, $2b, $00, $4e, $2e, $80, $51, $2e, $00
-    db $55, $2e, $80, $58, $2e, $00, $5c, $2e, $80, $5f, $2e, $00, $63, $2e, $80, $66
-    db $2e
-    dwb Gfx_2E_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $2e, $00, $47, $2e, $80, $4a, $2e
-    dwb Gfx_2C_4000_Mode02_TakePhotos_State01
-    db $80, $43, $2c, $00, $47, $2c, $80, $4a, $2c
-    dwb Gfx_2D_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $2d, $00, $47, $2d, $80, $4a, $2d
-    dwb Gfx_21_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $21, $00, $47, $21, $80, $4a, $21, $00, $4e, $21, $80, $51, $21, $00
-    db $55, $21, $80, $58, $21, $00, $6a, $20, $80, $6d, $20, $00, $71, $20, $80, $74
-    db $20, $00, $4e, $20, $80, $51, $20, $00, $55, $20, $80, $58, $20, $00, $5c, $20
-    db $80, $5f, $20, $00, $63, $20, $80, $66, $20, $00, $5c, $21, $80, $5f, $21, $00
-    db $63, $21, $80, $66, $21
-    dwb Gfx_24_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $24, $00, $47, $24, $80, $4a, $24
-    dwb Gfx_25_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $25, $00, $47, $25, $80, $4a, $25
-    dwb Gfx_23_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $23, $00, $47, $23, $80, $4a, $23, $00, $6a, $21, $80, $6d, $21, $00
-    db $71, $21, $80, $74, $21
-    dwb Gfx_22_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $22, $00, $47, $22, $80, $4a, $22, $00, $5c, $24, $80, $5f, $24, $00
-    db $63, $24, $80, $66, $24, $00, $5c, $27, $80, $5f, $27, $00, $63, $27, $80, $66
-    db $27, $00, $4e, $25, $80, $51, $25, $00, $55, $25, $80, $58, $25, $00, $4e, $26
-    db $80, $51, $26, $00, $55, $26, $80, $58, $26, $00, $5c, $28, $80, $5f, $28, $00
-    db $63, $28, $80, $66, $28, $00, $5c, $29, $80, $5f, $29, $00, $63, $29, $80, $66
-    db $29, $00, $4e, $24, $80, $51, $24, $00, $55, $24, $80, $58, $24, $00, $4e, $2b
-    db $80, $51, $2b, $00, $55, $2b, $80, $58, $2b, $00, $4e, $2a, $80, $51, $2a, $00
-    db $55, $2a, $80, $58, $2a, $00, $5c, $2b, $80, $5f, $2b, $00, $63, $2b, $80, $66
-    db $2b, $00, $4e, $29, $80, $51, $29, $00, $55, $29, $80, $58, $29, $00, $4e, $27
-    db $80, $51, $27, $00, $55, $27, $80, $58, $27, $00, $4e, $28, $80, $51, $28, $00
-    db $55, $28, $80, $58, $28, $00, $5c, $2a, $80, $5f, $2a, $00, $63, $2a, $80, $66
-    db $2a, $00, $5c, $2d, $80, $5f, $2d, $00, $63, $2d, $80, $66, $2d, $00, $6a, $3c
-    db $80, $6d, $3c, $00, $71, $3c, $80, $74, $3c, $00, $5c, $3c, $80, $5f, $3c, $00
-    db $63, $3c, $80, $66, $3c, $00, $4e, $3c, $80, $51, $3c, $00, $55, $3c, $80, $58
-    db $3c, $00, $5c, $3d, $80, $5f, $3d, $00, $63, $3d, $80, $66, $3d, $00, $4e, $3d
-    db $80, $51, $3d, $00, $55, $3d, $80, $58, $3d
-    dwb Gfx_3D_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $3d, $00, $47, $3d, $80, $4a, $3d
-    dwb Gfx_3C_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $3c, $00, $47, $3c, $80, $4a, $3c
-    dwb Gfx_3B_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $3b, $00, $47, $3b, $80, $4a, $3b, $00, $6a, $3a, $80, $6d, $3a, $00
-    db $71, $3a, $80, $74, $3a, $00, $5c, $3a, $80, $5f, $3a, $00, $63, $3a, $80, $66
-    db $3a, $00, $6a, $3b, $80, $6d, $3b, $00, $71, $3b, $80, $74, $3b, $00, $5c, $3b
-    db $80, $5f, $3b, $00, $63, $3b, $80, $66, $3b, $00, $4e, $3b, $80, $51, $3b, $00
-    db $55, $3b, $80, $58, $3b, $00, $4e, $33, $80, $51, $33, $00, $55, $33, $80, $58
-    db $33, $00, $5c, $3f, $80, $5f, $3f, $00, $63, $3f, $80, $66, $3f, $00, $4e, $2d
-    db $80, $51, $2d, $00, $55, $2d, $80, $58, $2d, $00, $4e, $2f, $80, $51, $2f, $00
-    db $55, $2f, $80, $58, $2f
-    dwb Gfx_31_4E00_Mode11_StrawberryChannel_State07
-    db $80, $51, $31, $00, $55, $31, $80, $58, $31, $00, $4e, $3f, $80, $51, $3f, $00
-    db $55, $3f, $80, $58, $3f, $00, $4e, $3e, $80, $51, $3e, $00, $55, $3e, $80, $58
-    db $3e
-    dwb Gfx_3E_4000_Mode11_StrawberryChannel_State07
-    db $80, $43, $3e, $00, $47, $3e, $80, $4a, $3e, $b7, $4b, $4b, $4b, $eb, $4a, $7b
-    db $4b, $a3, $4a, $17, $4c, $97, $4d
+    dw Mode13_State00
+    dw Mode13_State00
 
+
+; ================================================================================================================
+; StrawberryCh_PieceRecords
+; Hello Kitty Pocket Camera: The 3-byte records {address, bank} of the Strawberry Channel picture pieces (quarters
+; of $380 bytes, 7 rows of 8 tiles), indexed by `FrameCorner_Draw` from the channel's start
+; (`StrawberryCh_ChannelPieceTbl`); the pieces sit in banks $35-$3F and a few others.
+; -- cross-references, generated from the code --
+; Data: 936 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; C: 3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by
+; FrameCorner_Draw; split from Mode13_StateTable (owner 2026-12-15)
+StrawberryCh_PieceRecords::
+    dwb Gfx_39_6A00_StrawberryCh_Pieces
+    db $80, $6d, $39
+    db $00, $71, $39
+    db $80, $74, $39
+    dwb Gfx_38_4000_Mode11_StrawberryChannel_State04
+    db $80, $43, $38
+    db $00, $47, $38
+    db $80, $4a, $38
+    db $00, $4e, $36
+    db $80, $51, $36
+    db $00, $55, $36
+    db $80, $58, $36
+    db $00, $5c, $36
+    db $80, $5f, $36
+    db $00, $63, $36
+    db $80, $66, $36
+    dwb Gfx_35_6A00_Mode11_StrawberryChannel_State07
+    db $80, $6d, $35
+    db $00, $71, $35
+    db $80, $74, $35
+    dwb Gfx_36_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $36
+    db $00, $47, $36
+    db $80, $4a, $36
+    db $00, $6a, $36
+    db $80, $6d, $36
+    db $00, $71, $36
+    db $80, $74, $36
+    db $00, $5c, $37
+    db $80, $5f, $37
+    db $00, $63, $37
+    db $80, $66, $37
+    db $00, $6a, $37
+    db $80, $6d, $37
+    db $00, $71, $37
+    db $80, $74, $37
+    dwb Gfx_37_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $37
+    db $00, $47, $37
+    db $80, $4a, $37
+    db $00, $4e, $37
+    db $80, $51, $37
+    db $00, $55, $37
+    db $80, $58, $37
+    db $00, $4e, $1f
+    db $80, $51, $1f
+    db $00, $55, $1f
+    db $80, $58, $1f
+    dwb Gfx_1F_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $1f
+    db $00, $47, $1f
+    db $80, $4a, $1f
+    db $00, $5c, $1f
+    db $80, $5f, $1f
+    db $00, $63, $1f
+    db $80, $66, $1f
+    dwb Gfx_20_4000_IdCard_NameGlyphAddr
+    db $80, $43, $20
+    db $00, $47, $20
+    db $80, $4a, $20
+    db $00, $6a, $1f
+    db $80, $6d, $1f
+    db $00, $71, $1f
+    db $80, $74, $1f
+    db $00, $6a, $1e
+    db $80, $6d, $1e
+    db $00, $71, $1e
+    db $80, $74, $1e
+    db $00, $5c, $1e
+    db $80, $5f, $1e
+    db $00, $63, $1e
+    db $80, $66, $1e
+    db $00, $4e, $1e
+    db $80, $51, $1e
+    db $00, $55, $1e
+    db $80, $58, $1e
+    dwb Gfx_1E_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $1e
+    db $00, $47, $1e
+    db $80, $4a, $1e
+    dwb Gfx_29_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $29
+    db $00, $47, $29
+    db $80, $4a, $29
+    dwb Gfx_2A_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $2a
+    db $00, $47, $2a
+    db $80, $4a, $2a
+    dwb Gfx_28_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $28
+    db $00, $47, $28
+    db $80, $4a, $28
+    dwb Gfx_26_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $26
+    db $00, $47, $26
+    db $80, $4a, $26
+    dwb Gfx_27_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $27
+    db $00, $47, $27
+    db $80, $4a, $27
+    dwb Gfx_2B_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $2b
+    db $00, $47, $2b
+    db $80, $4a, $2b
+    db $00, $4e, $2e
+    db $80, $51, $2e
+    db $00, $55, $2e
+    db $80, $58, $2e
+    db $00, $5c, $2e
+    db $80, $5f, $2e
+    db $00, $63, $2e
+    db $80, $66, $2e
+    dwb Gfx_2E_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $2e
+    db $00, $47, $2e
+    db $80, $4a, $2e
+    dwb Gfx_2C_4000_Mode02_TakePhotos_State01
+    db $80, $43, $2c
+    db $00, $47, $2c
+    db $80, $4a, $2c
+    dwb Gfx_2D_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $2d
+    db $00, $47, $2d
+    db $80, $4a, $2d
+    dwb Gfx_21_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $21
+    db $00, $47, $21
+    db $80, $4a, $21
+    db $00, $4e, $21
+    db $80, $51, $21
+    db $00, $55, $21
+    db $80, $58, $21
+    db $00, $6a, $20
+    db $80, $6d, $20
+    db $00, $71, $20
+    db $80, $74, $20
+    db $00, $4e, $20
+    db $80, $51, $20
+    db $00, $55, $20
+    db $80, $58, $20
+    db $00, $5c, $20
+    db $80, $5f, $20
+    db $00, $63, $20
+    db $80, $66, $20
+    db $00, $5c, $21
+    db $80, $5f, $21
+    db $00, $63, $21
+    db $80, $66, $21
+    dwb Gfx_24_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $24
+    db $00, $47, $24
+    db $80, $4a, $24
+    dwb Gfx_25_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $25
+    db $00, $47, $25
+    db $80, $4a, $25
+    dwb Gfx_23_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $23
+    db $00, $47, $23
+    db $80, $4a, $23
+    db $00, $6a, $21
+    db $80, $6d, $21
+    db $00, $71, $21
+    db $80, $74, $21
+    dwb Gfx_22_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $22
+    db $00, $47, $22
+    db $80, $4a, $22
+    db $00, $5c, $24
+    db $80, $5f, $24
+    db $00, $63, $24
+    db $80, $66, $24
+    db $00, $5c, $27
+    db $80, $5f, $27
+    db $00, $63, $27
+    db $80, $66, $27
+    db $00, $4e, $25
+    db $80, $51, $25
+    db $00, $55, $25
+    db $80, $58, $25
+    db $00, $4e, $26
+    db $80, $51, $26
+    db $00, $55, $26
+    db $80, $58, $26
+    db $00, $5c, $28
+    db $80, $5f, $28
+    db $00, $63, $28
+    db $80, $66, $28
+    db $00, $5c, $29
+    db $80, $5f, $29
+    db $00, $63, $29
+    db $80, $66, $29
+    db $00, $4e, $24
+    db $80, $51, $24
+    db $00, $55, $24
+    db $80, $58, $24
+    db $00, $4e, $2b
+    db $80, $51, $2b
+    db $00, $55, $2b
+    db $80, $58, $2b
+    db $00, $4e, $2a
+    db $80, $51, $2a
+    db $00, $55, $2a
+    db $80, $58, $2a
+    db $00, $5c, $2b
+    db $80, $5f, $2b
+    db $00, $63, $2b
+    db $80, $66, $2b
+    db $00, $4e, $29
+    db $80, $51, $29
+    db $00, $55, $29
+    db $80, $58, $29
+    db $00, $4e, $27
+    db $80, $51, $27
+    db $00, $55, $27
+    db $80, $58, $27
+    db $00, $4e, $28
+    db $80, $51, $28
+    db $00, $55, $28
+    db $80, $58, $28
+    db $00, $5c, $2a
+    db $80, $5f, $2a
+    db $00, $63, $2a
+    db $80, $66, $2a
+    db $00, $5c, $2d
+    db $80, $5f, $2d
+    db $00, $63, $2d
+    db $80, $66, $2d
+    db $00, $6a, $3c
+    db $80, $6d, $3c
+    db $00, $71, $3c
+    db $80, $74, $3c
+    db $00, $5c, $3c
+    db $80, $5f, $3c
+    db $00, $63, $3c
+    db $80, $66, $3c
+    db $00, $4e, $3c
+    db $80, $51, $3c
+    db $00, $55, $3c
+    db $80, $58, $3c
+    db $00, $5c, $3d
+    db $80, $5f, $3d
+    db $00, $63, $3d
+    db $80, $66, $3d
+    db $00, $4e, $3d
+    db $80, $51, $3d
+    db $00, $55, $3d
+    db $80, $58, $3d
+    dwb Gfx_3D_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $3d
+    db $00, $47, $3d
+    db $80, $4a, $3d
+    dwb Gfx_3C_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $3c
+    db $00, $47, $3c
+    db $80, $4a, $3c
+    dwb Gfx_3B_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $3b
+    db $00, $47, $3b
+    db $80, $4a, $3b
+    db $00, $6a, $3a
+    db $80, $6d, $3a
+    db $00, $71, $3a
+    db $80, $74, $3a
+    dwb Gfx_3A_5C00_StrawberryCh_Pieces
+    db $80, $5f, $3a
+    db $00, $63, $3a
+    db $80, $66, $3a
+    db $00, $6a, $3b
+    db $80, $6d, $3b
+    db $00, $71, $3b
+    db $80, $74, $3b
+    db $00, $5c, $3b
+    db $80, $5f, $3b
+    db $00, $63, $3b
+    db $80, $66, $3b
+    db $00, $4e, $3b
+    db $80, $51, $3b
+    db $00, $55, $3b
+    db $80, $58, $3b
+    db $00, $4e, $33
+    db $80, $51, $33
+    db $00, $55, $33
+    db $80, $58, $33
+    db $00, $5c, $3f
+    db $80, $5f, $3f
+    db $00, $63, $3f
+    db $80, $66, $3f
+    db $00, $4e, $2d
+    db $80, $51, $2d
+    db $00, $55, $2d
+    db $80, $58, $2d
+    db $00, $4e, $2f
+    db $80, $51, $2f
+    db $00, $55, $2f
+    db $80, $58, $2f
+    dwb Gfx_31_4E00_Mode11_StrawberryChannel_State07
+    db $80, $51, $31
+    db $00, $55, $31
+    db $80, $58, $31
+    db $00, $4e, $3f
+    db $80, $51, $3f
+    db $00, $55, $3f
+    db $80, $58, $3f
+    db $00, $4e, $3e
+    db $80, $51, $3e
+    db $00, $55, $3e
+    db $80, $58, $3e
+    dwb Gfx_3E_4000_Mode11_StrawberryChannel_State07
+    db $80, $43, $3e
+    db $00, $47, $3e
+    db $80, $4a, $3e
+
+
+; ================================================================================================================
+; StrawberryCh_ChannelPieceTbl
+; Hello Kitty Pocket Camera: One word per channel: the address in `StrawberryCh_PieceRecords` where the channel's
+; pieces start, read by `StrawberryCh_SetCornerTable` into `wTakePhotos_ResetFrameState_D92D`.
+; -- cross-references, generated from the code --
+; Data: 14 bytes
+; Shown on: mode $11 state $00, mode $11 state $04
+; Address taken by: StrawberryCh_SetCornerTable
+; ================================================================================================================
+; C: one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from
+; Mode13_StateTable (owner 2026-12-15)
+StrawberryCh_ChannelPieceTbl::
+    dw $4bb7
+    dw $4b4b
+    dw $4aeb
+    dw $4b7b
+    dw $4aa3
+    dw $4c17
+    dw $4d97
 
 
 ; ================================================================================================================
@@ -2460,7 +2710,7 @@ StrawberryCh_SetCornerTable::
     sla a                                         ; $4E5C
     ld c, a                                       ; $4E5E
     ld b, $00                                     ; $4E5F
-    ld hl, Mode13_StateTable + $3AC               ; $4E61
+    ld hl, StrawberryCh_ChannelPieceTbl           ; $4E61
     add hl, bc                                    ; $4E64
     ld a, [hl+]                                   ; $4E65
     ld [wTakePhotos_ResetFrameState_D92D], a      ; $4E66

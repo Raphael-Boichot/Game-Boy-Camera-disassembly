@@ -1044,6 +1044,9 @@
 05:5244 Mode02_State0E
 05:52ab Mode02_TakePhotos
 05:52b6 Mode02_StateTable
+05:52d5 Stamp_CursorTbls
+05:5325 Stamp_VariantTbls
+05:5425 Stamp_CategoryRecords
 05:5465 Stamp_SelectCategory
 05:54d4 Stamp_LoadWindowMap
 05:54ea Stamp_LoadWindowMapDefault
@@ -1374,6 +1377,8 @@
 07:4a93 Mode13_State00
 07:4a94 Mode13_BackToMainMenu13
 07:4a9f Mode13_StateTable
+07:4aa3 StrawberryCh_PieceRecords
+07:4e4b StrawberryCh_ChannelPieceTbl
 07:4e59 StrawberryCh_SetCornerTable
 07:4e70 StrawberryCh_PageAddr_Tbl4E70
 07:4ef5 StrawberryCh_PickRandomPage
@@ -2143,9 +2148,9 @@
 38:4000 Gfx_38_4000_Mode11_StrawberryChannel_State04
 38:4e00 Frame_38_4E00_Mode02_TakePhotos_State01
 39:4000 Frame_39_4000_Mode02_TakePhotos_State01
-39:6a08 Gfx_39_6A08_Mode11_StrawberryChannel_State07
+39:6a00 Gfx_39_6A00_StrawberryCh_Pieces
 3a:4000 Frame_3A_4000_Mode02_TakePhotos_State01
-3a:5d12 Gfx_3A_5D12_Mode11_StrawberryChannel_State07
+3a:5c00 Gfx_3A_5C00_StrawberryCh_Pieces
 3b:4000 Gfx_3B_4000_Mode11_StrawberryChannel_State07
 3c:4000 Gfx_3C_4000_Mode11_StrawberryChannel_State07
 3d:4000 Gfx_3D_4000_Mode11_StrawberryChannel_State07
@@ -2903,7 +2908,10 @@
 05:529f .data:3:3
 05:52a2 .code:14
 05:52b6 .data:1e:2
-05:52d4 .data:191
+05:52d4 .data:1
+05:52d5 .data:50:10
+05:5325 .data:100:8
+05:5425 .data:40:8
 05:5465 .code:f4
 05:5559 .data:4:4
 05:555d .code:3
@@ -3327,7 +3335,8 @@
 07:4a89 .data:a:2
 07:4a93 .code:c
 07:4a9f .data:4:2
-07:4aa3 .data:3b6
+07:4aa3 .data:3a8:3
+07:4e4b .data:e:2
 07:4e59 .code:17
 07:4e70 .data:85
 07:4ef5 .code:45

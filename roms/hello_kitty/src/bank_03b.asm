@@ -8,11 +8,11 @@ SECTION "ROM Bank $03b", ROMX[$4000], BANK[$3b]
 ; ================================================================================================================
 ; Gfx_3B_4000_Mode11_StrawberryChannel_State07
 ; Hello Kitty Pocket Camera: Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables (the
-; data after the state words of `Mode13_StateTable`; `StrawberryCh_SetCornerTable` picks the channel's table) and
-; drawn by `FrameCorner_Draw` through `Copy_PictureHalfRows`.
+; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables
+; (`StrawberryCh_PieceRecords`; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by
+; `FrameCorner_Draw` through `Copy_PictureHalfRows`.
 ; -- cross-references, generated from the code --
-; Listed in: Mode13_StateTable
+; Listed in: StrawberryCh_PieceRecords
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

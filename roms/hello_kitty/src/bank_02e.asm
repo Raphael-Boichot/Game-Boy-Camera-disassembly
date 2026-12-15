@@ -9,8 +9,7 @@ SECTION "ROM Bank $02e", ROMX[$4000], BANK[$2e]
 ; Gfx_2E_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: binary (10782 bytes, INCBIN)
-; Shown on: mode $11 state $00, mode $11 state $04
-; Listed in: Mode13_StateTable
+; Listed in: StrawberryCh_PieceRecords
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

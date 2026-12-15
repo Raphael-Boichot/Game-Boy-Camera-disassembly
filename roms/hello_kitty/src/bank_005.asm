@@ -3201,8 +3201,8 @@ Mode02_TakePhotos::
 ; ================================================================================================================
 ; Mode02_StateTable
 ; -- cross-references, generated from the code --
-; Data: 431 bytes
-; Address taken by: Mode02_TakePhotos, Stamp_SelectCategory
+; Data: 31 bytes
+; Address taken by: Mode02_TakePhotos
 ; ================================================================================================================
 ; C: state table of mode $02, read by $0189 with hFF8E
 Mode02_StateTable::
@@ -3222,32 +3222,65 @@ Mode02_StateTable::
     dw Mode02_State0D
     dw Mode02_State0E
 
-    db $00, $1e, $5a, $50, $6b, $c0, $03, $c0, $03, $e0, $01, $04, $45, $05, $06, $00
-    db $00, $3e, $5a, $50, $6d, $00, $03, $00, $03, $00, $01, $2c, $45, $04, $04, $00
-    db $00, $66, $5a, $50, $6e, $00, $03, $80, $01, $80, $00, $2c, $45, $04, $02, $00
-    db $00, $a6, $5a, $50, $6f, $80, $02, $40, $01, $40, $00, $40, $45, $02, $02, $00
-    db $00, $06, $5b, $50, $70, $40, $01, $a0, $00, $20, $00, $40, $45, $01, $02, $00
-    db $00, $00, $62, $10, $00, $00, $42, $60, $42, $00, $62, $10, $00, $00, $42, $60
-    db $42, $00, $62, $10, $00, $00, $42, $60, $42, $00, $62, $10, $00, $00, $42, $60
-    db $42, $00, $40, $13, $00, $00, $41, $60, $41, $00, $40, $13, $00, $00, $41, $60
-    db $41, $00, $40, $13, $00, $00, $41, $60, $41, $00, $40, $13, $00, $00, $41, $60
-    db $41, $00, $6a, $27, $00, $00, $40, $60, $40, $00, $6a, $27, $00, $00, $40, $60
-    db $40, $00, $6a, $27, $00, $00, $40, $60, $40, $00, $6a, $27, $00, $00, $40, $60
-    db $40, $ff, $ff, $ff, $80, $00, $43, $60, $43, $00, $00, $00, $00, $00, $53, $60
-    db $53, $ff, $ff, $ff, $a0, $00, $4e, $60, $4e, $00, $00, $00, $20, $00, $5f, $60
-    db $5f, $ff, $ff, $ff, $80, $00, $44, $60, $44, $00, $00, $00, $00, $00, $54, $60
-    db $54, $ff, $ff, $ff, $a0, $00, $4f, $60, $4f, $00, $00, $00, $20, $00, $69, $60
-    db $69, $ff, $ff, $ff, $80, $00, $45, $60, $45, $00, $00, $00, $00, $00, $5d, $60
-    db $5d, $ff, $ff, $ff, $a0, $00, $50, $60, $50, $00, $00, $00, $20, $00, $6a, $60
-    db $6a, $ff, $ff, $ff, $80, $00, $4c, $60, $4c, $00, $00, $00, $00, $00, $5e, $60
-    db $5e, $ff, $ff, $ff, $a0, $00, $51, $60, $51, $00, $00, $00, $20, $00, $6b, $60
-    db $6b, $00, $6c, $0d, $00, $00, $4d, $60, $4d, $00, $6c, $0d, $20, $00, $52, $60
-    db $52, $00, $6c, $0d, $00, $00, $4d, $60, $4d, $00, $6c, $0d, $20, $00, $52, $60
-    db $52, $00, $40, $0c, $0f, $d5, $52, $25, $53, $00, $40, $0b, $15, $e5, $52, $45
-    db $53, $40, $66, $22, $07, $f5, $52, $65, $53, $00, $40, $11, $30, $15, $53, $85
-    db $53, $00, $60, $12, $30, $15, $53, $a5, $53, $00, $40, $0a, $30, $05, $53, $c5
-    db $53, $00, $40, $1c, $12, $05, $53, $e5, $53, $00, $40, $0e, $1f, $05, $53, $05
-    db $54
+    db $00
+
+
+; ================================================================================================================
+; Stamp_CursorTbls
+; Hello Kitty Pocket Camera: The stamp categories' 16-byte records (5): bytes 4-5 the length of a page's tiles
+; (`Stamp_LoadPageTiles`), 6-7 the size of one stamp, 8-9 the mask's size (`Stamp_LoadMask`); named by bytes 4-5
+; of a category record (`Stamp_CategoryRecords`) and copied to $D9CE by `Stamp_SelectCategory`.
+; -- cross-references, generated from the code --
+; Data: 80 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; C: the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and
+; copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable (owner 2026-12-15)
+Stamp_CursorTbls::
+    db $1e, $5a, $50, $6b, $c0, $03, $c0, $03, $e0, $01, $04, $45, $05, $06, $00, $00
+    db $3e, $5a, $50, $6d, $00, $03, $00, $03, $00, $01, $2c, $45, $04, $04, $00, $00
+    db $66, $5a, $50, $6e, $00, $03, $80, $01, $80, $00, $2c, $45, $04, $02, $00, $00
+    db $a6, $5a, $50, $6f, $80, $02, $40, $01, $40, $00, $40, $45, $02, $02, $00, $00
+    db $06, $5b, $50, $70, $40, $01, $a0, $00, $20, $00, $40, $45, $01, $02, $00, $00
+
+
+; ================================================================================================================
+; Stamp_VariantTbls
+; Hello Kitty Pocket Camera: The variant records: 8 bytes each, four per category ($20 apart), named by bytes 6-7
+; of a category record and copied to $D9DE by `Stamp_SelectCategory` for the chosen variant: the mask's address
+; and bank (`Stamp_LoadMask`, banks $10 and others) and the two blocks of $60 bytes of bank $0D that
+; `Stamp_LoadSmallTiles` copies to $8600 and $8660.
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; C: 8-byte variant records, four per category ($20 apart): the mask's address and bank and the two small-tile blocks
+; of bank $0D, named by bytes 6-7 of a category record and copied to $D9DE by Stamp_SelectCategory; split from
+; Mode02_StateTable (owner 2026-12-15)
+Stamp_VariantTbls::
+    INCBIN "data/bank_05/Stamp_VariantTbls.bin" ; $5325, 256 bytes
+
+; ================================================================================================================
+; Stamp_CategoryRecords
+; Hello Kitty Pocket Camera: The 8-byte records of the stamp categories, read by `Stamp_SelectCategory` with the
+; category x 8 into $D9C6: the stamps' tile source (address, bank), one more byte, the cursor record
+; (`Stamp_CursorTbls`) and the variant table (`Stamp_VariantTbls`). Categories 3 and 4 take their tiles from
+; $11:4000 and $12:6000.
+; -- cross-references, generated from the code --
+; Data: 64 bytes
+; Address taken by: Stamp_SelectCategory
+; ================================================================================================================
+; C: the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by
+; Stamp_SelectCategory with the category x 8; split from Mode02_StateTable (owner 2026-12-15)
+Stamp_CategoryRecords::
+    db $00, $40, $0c, $0f, $d5, $52, $25, $53
+    db $00, $40, $0b, $15, $e5, $52, $45, $53
+    db $40, $66, $22, $07, $f5, $52, $65, $53
+    db $00, $40, $11, $30, $15, $53, $85, $53
+    db $00, $60, $12, $30, $15, $53, $a5, $53
+    db $00, $40, $0a, $30, $05, $53, $c5, $53
+    db $00, $40, $1c, $12, $05, $53, $e5, $53
+    db $00, $40, $0e, $1f, $05, $53, $05, $54
 
 
 ; ================================================================================================================
@@ -3276,7 +3309,7 @@ Stamp_SelectCategory::
     rl b                                          ; $5471
     sla c                                         ; $5473
     rl b                                          ; $5475
-    ld hl, Mode02_StateTable + $16F               ; $5477
+    ld hl, Stamp_CategoryRecords                  ; $5477
     add hl, bc                                    ; $547A
     ld e, l                                       ; $547B
     ld d, h                                       ; $547C

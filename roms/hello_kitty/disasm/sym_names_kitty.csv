@@ -1045,6 +1045,9 @@ bank,addr,name,conf,note,source
 05,5244,Mode02_State0E,C,handler of state $0E of mode $02 (word 14 of Mode02_StateTable),modes
 05,52AB,Mode02_TakePhotos,C,ModeTable entry $02: BGB screens 02:01 (camera view) and 02:06 (photo taken),modes
 05,52B6,Mode02_StateTable,C,"state table of mode $02, read by $0189 with hFF8E",modes
+05,52D5,Stamp_CursorTbls,C,"the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable (owner 2026-12-15)",hand 2026-12-15
+05,5325,Stamp_VariantTbls,C,"8-byte variant records, four per category ($20 apart): the mask's address and bank and the two small-tile blocks of bank $0D, named by bytes 6-7 of a category record and copied to $D9DE by Stamp_SelectCategory; split from Mode02_StateTable (owner 2026-12-15)",hand 2026-12-15
+05,5425,Stamp_CategoryRecords,C,"the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by Stamp_SelectCategory with the category x 8; split from Mode02_StateTable (owner 2026-12-15)",hand 2026-12-15
 05,5465,Stamp_SelectCategory,C,copies the 8-byte record 05:5425 + 8 x [$D996] into $D9C6 and the 16 bytes at [$D9CA] into $D9CE; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand 2026-11-08
 05,54D4,Stamp_LoadWindowMap,C,$100 bytes of map from [$D9D0] (bank $23) into the window map $9C00 (Vram_CopyHBlankFar); mode $05,hand 2026-11-08
 05,54EA,Stamp_LoadWindowMapDefault,C,$100 bytes of map from 23:7150 into the window map $9C00; mode $05,hand 2026-11-08
@@ -1375,6 +1378,8 @@ bank,addr,name,conf,note,source
 07,4A93,Mode13_State00,C,handler of state $00 of mode $13 (word 0 of Mode13_StateTable),modes
 07,4A94,Mode13_BackToMainMenu13,I,ModeTable entry $13: forced: returns to mode 01 at once (no screen of its own),modes
 07,4A9F,Mode13_StateTable,C,"state table of mode $13, read by $0189 with hFF8E",modes
+07,4AA3,StrawberryCh_PieceRecords,C,"3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by FrameCorner_Draw; split from Mode13_StateTable (owner 2026-12-15)",hand 2026-12-15
+07,4E4B,StrawberryCh_ChannelPieceTbl,C,"one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from Mode13_StateTable (owner 2026-12-15)",hand 2026-12-15
 07,4E59,StrawberryCh_SetCornerTable,C,$D92D-$D92E = word [$D92A] (the channel) of 07:4E4B: the corner pieces of the channel,hand 2026-11-08
 07,4E70,StrawberryCh_PageAddr_Tbl4E70,C,"read in the runs by StrawberryCh_PageAddr, StrawberryCh_PickRandomPage; first read on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz)",data
 07,4EF5,StrawberryCh_PickRandomPage,C,$D92B = Rng_Scaled of byte [$D92A] of 07:4EEE: a random story page of the channel,hand 2026-11-08
@@ -2144,9 +2149,9 @@ bank,addr,name,conf,note,source
 38,4000,Gfx_38_4000_Mode11_StrawberryChannel_State04,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 38,4E00,Frame_38_4E00_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py; the rest of Data_38_4000 after a leftover stretch,data
 39,4000,Frame_39_4000_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
-39,6A08,Gfx_39_6A08_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Data_39_4000 after a leftover stretch,data
+39,6A00,Gfx_39_6A00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (39:6A00, 6D80, 7100, 7480); the run evidence started 8 bytes later (owner 2026-12-15)",hand 2026-12-15
 3A,4000,Frame_3A_4000_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
-3A,5D12,Gfx_3A_5D12_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Data_3A_4000 after a leftover stretch,data
+3A,5C00,Gfx_3A_5C00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (3A:5C00 to 7480); the run evidence started at 3A:5D12 (owner 2026-12-15)",hand 2026-12-15
 3B,4000,Gfx_3B_4000_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 3C,4000,Gfx_3C_4000_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 3D,4000,Gfx_3D_4000_Mode11_StrawberryChannel_State07,C,"read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data

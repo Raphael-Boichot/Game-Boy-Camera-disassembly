@@ -1322,3 +1322,8 @@ bank,start,end,type,width,note
 2F,61E0,63E0,data,16,"Gfx: 32 tiles (white kana and icons on black) before Gfx_2F_63E0, never read; their $FF rows are black (hand 2026-11-22, owner: the $FF runs are map or tile data, not fill)"
 2F,6AF0,6B70,data,32,"Map: rows 4-7 of the map stored at Map_2F_6A70_Mode06_Printing_State18 (8 rows of 32), never copied: all $FF, tile number 255 (hand 2026-11-22, owner: the $FF runs are map or tile data, not fill)"
 33,6C40,6E50,data,16,"Gfx: 33 tiles (white kana and Latin letters on black: STRAT ...) after Map_33_6A00 (576 bytes), never read; the first tile all $FF: black (hand 2026-11-22, owner: the $FF runs are map or tile data, not fill)"
+05,52D5,5325,data,16,Stamp_CursorTbls: 5 records of 16 bytes (hand 2026-12-15)
+05,5325,5425,data,8,Stamp_VariantTbls: 8-byte variant records (hand 2026-12-15)
+05,5425,5465,data,8,Stamp_CategoryRecords: 8-byte records (hand 2026-12-15)
+07,4AA3,4E4B,data,3,"StrawberryCh_PieceRecords: 3-byte records {address, bank} (hand 2026-12-15)"
+07,4E4B,4E59,data,2,StrawberryCh_ChannelPieceTbl: one word per channel (hand 2026-12-15)

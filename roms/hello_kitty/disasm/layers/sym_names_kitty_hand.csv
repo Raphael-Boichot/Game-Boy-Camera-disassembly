@@ -1107,3 +1107,12 @@ bank,addr,name,conf,note,source
 04,4938,-,I,replaced by Cam_DitherRamp_ParamsA (04:4920): a run-cut label inside the table the code names (the camera code is the Japanese one),hand 2026-11-22
 04,497C,-,I,replaced by Cam_DitherRamp_ParamsB (04:4960): a run-cut label inside the table the code names (the camera code is the Japanese one),hand 2026-11-22
 04,4980,-,I,replaced by Cam_DitherRamp_ParamsB (04:4960): a run-cut label inside the table the code names (the camera code is the Japanese one),hand 2026-11-22
+05,52D5,Stamp_CursorTbls,C,"the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable (owner 2026-12-15)",hand 2026-12-15
+05,5325,Stamp_VariantTbls,C,"8-byte variant records, four per category ($20 apart): the mask's address and bank and the two small-tile blocks of bank $0D, named by bytes 6-7 of a category record and copied to $D9DE by Stamp_SelectCategory; split from Mode02_StateTable (owner 2026-12-15)",hand 2026-12-15
+05,5425,Stamp_CategoryRecords,C,"the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by Stamp_SelectCategory with the category x 8; split from Mode02_StateTable (owner 2026-12-15)",hand 2026-12-15
+07,4AA3,StrawberryCh_PieceRecords,C,"3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by FrameCorner_Draw; split from Mode13_StateTable (owner 2026-12-15)",hand 2026-12-15
+07,4E4B,StrawberryCh_ChannelPieceTbl,C,"one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from Mode13_StateTable (owner 2026-12-15)",hand 2026-12-15
+39,6A08,-,C,"moved to 39:6A00, where the piece records start (owner 2026-12-15)",hand 2026-12-15
+39,6A00,Gfx_39_6A00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (39:6A00, 6D80, 7100, 7480); the run evidence started 8 bytes later (owner 2026-12-15)",hand 2026-12-15
+3A,5D12,-,C,"moved to 3A:5C00, where the piece records start (owner 2026-12-15)",hand 2026-12-15
+3A,5C00,Gfx_3A_5C00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (3A:5C00 to 7480); the run evidence started at 3A:5D12 (owner 2026-12-15)",hand 2026-12-15

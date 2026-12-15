@@ -8,9 +8,9 @@ SECTION "ROM Bank $03f", ROMX[$4000], BANK[$3f]
 ; ================================================================================================================
 ; Gfx_3F_4000_Mode11_StrawberryChannel_State07
 ; Hello Kitty Pocket Camera: Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables (the
-; data after the state words of `Mode13_StateTable`; `StrawberryCh_SetCornerTable` picks the channel's table) and
-; drawn by `FrameCorner_Draw` through `Copy_PictureHalfRows`.
+; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables
+; (`StrawberryCh_PieceRecords`; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by
+; `FrameCorner_Draw` through `Copy_PictureHalfRows`.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
