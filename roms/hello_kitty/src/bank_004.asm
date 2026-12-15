@@ -3622,13 +3622,17 @@ Fx01_MirrorRtoL::
     ld hl, $a180                                  ; $5F56
     ld de, wPhotoImage + $80                      ; $5F59
     ld b, $41                                     ; $5F5C
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5F5E
     ldh [hScratchA], a                            ; $5F60
 
+    ; 8 tiles in each row.
 jr_004_5f62:
     ld a, $08                                     ; $5F62
     ldh [hScratchB], a                            ; $5F64
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_5f66:
     ld a, $08                                     ; $5F66
     ldh [hScratchD], a                            ; $5F68
@@ -3640,6 +3644,8 @@ jr_004_5f6a:
     ld a, [bc]                                    ; $5F6D
     ld c, a                                       ; $5F6E
     ld a, e                                       ; $5F6F
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $5F70
     ld e, a                                       ; $5F72
     ld a, c                                       ; $5F73
@@ -3667,6 +3673,7 @@ jr_004_5f6a:
     ldh [hScratchB], a                            ; $5F8D
     jr jr_004_5f66                                ; $5F8F
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_5f91:
     ldh a, [hScratchA]                            ; $5F91
     dec a                                         ; $5F93
@@ -3697,13 +3704,17 @@ Fx02_MirrorLtoR::
     ld hl, $a100                                  ; $5F9E
     ld de, wPhotoImage                            ; $5FA1
     ld b, $41                                     ; $5FA4
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5FA6
     ldh [hScratchA], a                            ; $5FA8
 
+    ; 8 tiles in each row.
 jr_004_5faa:
     ld a, $08                                     ; $5FAA
     ldh [hScratchB], a                            ; $5FAC
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_5fae:
     ld a, $08                                     ; $5FAE
     ldh [hScratchD], a                            ; $5FB0
@@ -3715,6 +3726,8 @@ jr_004_5fb2:
     ld a, [bc]                                    ; $5FB5
     ld c, a                                       ; $5FB6
     ld a, e                                       ; $5FB7
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $5FB8
     ld e, a                                       ; $5FBA
     ld a, c                                       ; $5FBB
@@ -3742,6 +3755,7 @@ jr_004_5fb2:
     ldh [hScratchB], a                            ; $5FD5
     jr jr_004_5fae                                ; $5FD7
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_5fd9:
     ldh a, [hScratchA]                            ; $5FD9
     dec a                                         ; $5FDB
@@ -3772,13 +3786,17 @@ Fx03_MirrorBtoT::
     ld hl, $a800                                  ; $5FE7
     ld bc, wPhotoImage + $60e                     ; $5FEA
     ld de, wPhotoImage + $700                     ; $5FED
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5FF0
     ldh [hScratchA], a                            ; $5FF2
 
+    ; 16 tiles in each row.
 jr_004_5ff4:
     ld a, $10                                     ; $5FF4
     ldh [hScratchB], a                            ; $5FF6
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_5ff8:
     ld a, $08                                     ; $5FF8
     ldh [hScratchD], a                            ; $5FFA
@@ -3789,6 +3807,8 @@ jr_004_5ffc:
     ld [bc], a                                    ; $5FFE
     inc e                                         ; $5FFF
     inc c                                         ; $6000
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld a, [hl+]                                   ; $6001
     ld [de], a                                    ; $6002
     ld [bc], a                                    ; $6003
@@ -3811,6 +3831,7 @@ jr_004_5ffc:
     ld c, a                                       ; $6019
     jr jr_004_5ff8                                ; $601A
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_601c:
     ldh a, [hScratchA]                            ; $601C
     dec a                                         ; $601E
@@ -3841,13 +3862,17 @@ Fx04_MirrorTtoB::
     ld hl, $a100                                  ; $602A
     ld de, wPhotoImage                            ; $602D
     ld bc, wPhotoImage + $d0e                     ; $6030
+
+    ; 7 tile rows.
     ld a, $07                                     ; $6033
     ldh [hScratchA], a                            ; $6035
 
+    ; 16 tiles in each row.
 jr_004_6037:
     ld a, $10                                     ; $6037
     ldh [hScratchB], a                            ; $6039
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_603b:
     ld a, $08                                     ; $603B
     ldh [hScratchD], a                            ; $603D
@@ -3858,6 +3883,8 @@ jr_004_603f:
     ld [bc], a                                    ; $6041
     inc e                                         ; $6042
     inc c                                         ; $6043
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld a, [hl+]                                   ; $6044
     ld [de], a                                    ; $6045
     ld [bc], a                                    ; $6046
@@ -3880,6 +3907,7 @@ jr_004_603f:
     ld c, a                                       ; $605C
     jr jr_004_603b                                ; $605D
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_605f:
     ldh a, [hScratchA]                            ; $605F
     dec a                                         ; $6061
@@ -3909,13 +3937,17 @@ jr_004_605f:
 Fx05_StretchV2x::
     ld hl, $a400                                  ; $606D
     ld de, wPhotoImage                            ; $6070
+
+    ; 7 tile rows.
     ld a, $07                                     ; $6073
     ldh [hScratchA], a                            ; $6075
 
+    ; 16 tiles in each row.
 jr_004_6077:
     ld a, $10                                     ; $6077
     ldh [hScratchB], a                            ; $6079
 
+    ; 4 source lines a tile, each written to two lines: half a tile doubled in height.
 jr_004_607b:
     ld a, $04                                     ; $607B
     ldh [hScratchD], a                            ; $607D
@@ -3971,6 +4003,7 @@ jr_004_609b:
     dec d                                         ; $60B5
     jr jr_004_607b                                ; $60B6
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_60b8:
     ldh a, [hScratchA]                            ; $60B8
     dec a                                         ; $60BA
@@ -3998,13 +4031,17 @@ jr_004_60b8:
 Fx06_StretchH2x::
     ld hl, $a140                                  ; $60C1
     ld de, wPhotoImage                            ; $60C4
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $60C7
     ldh [hScratchA], a                            ; $60C9
 
+    ; 8 tiles in each row.
 jr_004_60cb:
     ld a, $08                                     ; $60CB
     ldh [hScratchB], a                            ; $60CD
 
+    ; 16 bytes a tile (8 lines of 2 planes), each widened to two bytes: half a tile doubled in width.
 jr_004_60cf:
     ld a, $10                                     ; $60CF
     ldh [hScratchD], a                            ; $60D1
@@ -4039,6 +4076,7 @@ jr_004_60d3:
     ldh [hScratchB], a                            ; $60F5
     jr jr_004_60cf                                ; $60F7
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_60f9:
     ldh a, [hScratchA]                            ; $60F9
     dec a                                         ; $60FB
@@ -4087,6 +4125,8 @@ Jump_004_610f:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_004_6113:
+    ; Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile
+    ; beside it, each line written twice: half of a 2 x 2 block of tiles.
     ld a, $04                                     ; $6113
     ldh [hScratchD], a                            ; $6115
 
@@ -4140,6 +4180,8 @@ jr_004_6117:
     ld a, e                                       ; $614F
     sub $10                                       ; $6150
     ld e, a                                       ; $6152
+
+    ; Lines 4-7 into the two tiles below (the next tile row of the buffer).
     ld a, $04                                     ; $6153
     ldh [hScratchD], a                            ; $6155
 
@@ -4189,6 +4231,7 @@ jr_004_6157:
     ldh [hScratchD], a                            ; $618A
     jr nz, jr_004_6157                            ; $618C
 
+    ; The next source tile (8 in a row): the block two tiles on, left to right.
     ldh a, [hScratchB]                            ; $618E
     dec a                                         ; $6190
     jr z, jr_004_619d                             ; $6191
@@ -4201,6 +4244,7 @@ jr_004_6157:
     jp Jump_004_6113                              ; $619A
 
 
+    ; The next source tile row (7 in all), two buffer tile rows down.
 jr_004_619d:
     ldh a, [hScratchA]                            ; $619D
     dec a                                         ; $619F
@@ -4255,6 +4299,9 @@ Jump_004_61b8:
 ; ================================================================================================================
 ; C: same code as the Japanese Fx08_Reduce2xTile2x2_GroupTop (0A:574C, 239 bytes, masked match)
 Fx08_Reduce2xTile2x2_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low. Each byte is written four
+    ; times: here, 8 tiles to the right, 7 tile rows down, and both (the picture tiled 2 x 2).
     ld a, $04                                     ; $61BC
     ldh [hScratchD], a                            ; $61BE
 
@@ -4340,6 +4387,8 @@ jr_004_61c0:
     ld a, l                                       ; $6222
     sub $10                                       ; $6223
     ld l, a                                       ; $6225
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $6226
     ldh [hScratchD], a                            ; $6228
 
@@ -4421,6 +4470,7 @@ jr_004_622a:
     ldh [hScratchD], a                            ; $6287
     jr nz, jr_004_622a                            ; $6289
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $628B
     dec a                                         ; $628D
     jr z, jr_004_629a                             ; $628E
@@ -4433,6 +4483,7 @@ jr_004_622a:
     jp Fx08_Reduce2xTile2x2_GroupTop              ; $6297
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_004_629a:
     ldh a, [hScratchA]                            ; $629A
     dec a                                         ; $629C
@@ -4526,9 +4577,12 @@ Fx0C_Reduce2xQuadBR::
 Fx0D_CopyLeftHalf::
     ld hl, $a100                                  ; $62C3
     ld de, wPhotoImage                            ; $62C6
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $62C9
     ldh [hScratchA], a                            ; $62CB
 
+    ; 8 tiles in each row.
 jr_004_62cd:
     ld a, $08                                     ; $62CD
     ldh [hScratchB], a                            ; $62CF
@@ -4546,6 +4600,7 @@ jr_004_62d1:
     ldh [hScratchB], a                            ; $6306
     jr jr_004_62d1                                ; $6308
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_630a:
     ldh a, [hScratchA]                            ; $630A
     dec a                                         ; $630C
@@ -4578,9 +4633,12 @@ jr_004_630a:
 Fx0E_CopyRightHalf::
     ld hl, $a180                                  ; $631A
     ld de, wPhotoImage + $80                      ; $631D
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6320
     ldh [hScratchA], a                            ; $6322
 
+    ; 8 tiles in each row.
 jr_004_6324:
     ld a, $08                                     ; $6324
     ldh [hScratchB], a                            ; $6326
@@ -4598,6 +4656,7 @@ jr_004_6328:
     ldh [hScratchB], a                            ; $635D
     jr jr_004_6328                                ; $635F
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6361:
     ldh a, [hScratchA]                            ; $6361
     dec a                                         ; $6363
@@ -4671,6 +4730,7 @@ Fx10_CopyBottomHalf::
 ; ================================================================================================================
 ; C: same code as the Japanese Fx11_CopyQuads_TR_BL (0A:5918, 137 bytes, exact match)
 Fx11_CopyQuads_TR_BL::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $6388
     ld de, wPhotoImage + $80                      ; $638B
     ld c, $07                                     ; $638E
@@ -4864,9 +4924,12 @@ Fx16_CopyBottom10Rows::
 Fx17_CopyWindow::
     ld hl, $a430                                  ; $6489
     ld de, $c330                                  ; $648C
+
+    ; 8 tile rows.
     ld a, $08                                     ; $648F
     ldh [hScratchA], a                            ; $6491
 
+    ; 10 tiles in each row.
 jr_004_6493:
     ld a, $0a                                     ; $6493
     ldh [hScratchB], a                            ; $6495
@@ -4884,6 +4947,7 @@ jr_004_6497:
     ldh [hScratchB], a                            ; $64CC
     jr jr_004_6497                                ; $64CE
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_64d0:
     ldh a, [hScratchA]                            ; $64D0
     dec a                                         ; $64D2
@@ -4911,6 +4975,7 @@ jr_004_64d0:
 ; ================================================================================================================
 ; C: same code as the Japanese Fx18_CopyQuadBR (0A:5A70, 70 bytes, exact match)
 Fx18_CopyQuadBR::
+    ; From the photo at $A880 (tile row 7, column 8, line 0).
     ld hl, $a880                                  ; $64E0
     ld de, $c780                                  ; $64E3
     ld c, $07                                     ; $64E6
@@ -5074,6 +5139,8 @@ Jump_004_6539:
 ; ================================================================================================================
 ; C: same code as the Japanese Fx20_FlipH_GroupTop (0A:5ACD, 106 bytes, masked match)
 Fx20_FlipH_GroupTop::
+    ; A whole tile, each of its 16 bytes mirrored through the bit-reverse table into the same line of the destination
+    ; tile.
     ld a, [hl+]                                   ; $653D
     ld c, a                                       ; $653E
     ld a, [bc]                                    ; $653F
@@ -5154,6 +5221,8 @@ Fx20_FlipH_GroupTop::
     ld a, [bc]                                    ; $658A
     ld [de], a                                    ; $658B
     inc e                                         ; $658C
+
+    ; The next tile (16 in a row), one tile to the left in the buffer.
     ldh a, [hScratchB]                            ; $658D
     dec a                                         ; $658F
     jr z, jr_004_659b                             ; $6590
@@ -5165,6 +5234,7 @@ Fx20_FlipH_GroupTop::
     jp Fx20_FlipH_GroupTop                        ; $6598
 
 
+    ; The next tile row (14 in all), from the right edge again.
 jr_004_659b:
     ldh a, [hScratchA]                            ; $659B
     dec a                                         ; $659D
@@ -5356,13 +5426,17 @@ Fx25_StretchV2x_OnFlipH::
     ld hl, $a400                                  ; $6645
     ld de, wPhotoImage + $f0                      ; $6648
     ld b, $41                                     ; $664B
+
+    ; 7 tile rows.
     ld a, $07                                     ; $664D
     ldh [hScratchA], a                            ; $664F
 
+    ; 16 tiles in each row.
 jr_004_6651:
     ld a, $10                                     ; $6651
     ldh [hScratchB], a                            ; $6653
 
+    ; 4 source lines a tile, each written to two lines: half a tile doubled in height.
 jr_004_6655:
     ld a, $04                                     ; $6655
     ldh [hScratchD], a                            ; $6657
@@ -5424,11 +5498,14 @@ jr_004_6679:
     jr z, jr_004_669e                             ; $6694
 
     ldh [hScratchB], a                            ; $6696
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $6698
     sub $20                                       ; $6699
     ld e, a                                       ; $669B
     jr jr_004_6655                                ; $669C
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_669e:
     ldh a, [hScratchA]                            ; $669E
     dec a                                         ; $66A0
@@ -5459,13 +5536,17 @@ jr_004_669e:
 Fx26_StretchH2x_OnFlipH::
     ld hl, $a140                                  ; $66AA
     ld de, wPhotoImage + $f0                      ; $66AD
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $66B0
     ldh [hScratchA], a                            ; $66B2
 
+    ; 8 tiles in each row.
 jr_004_66b4:
     ld a, $08                                     ; $66B4
     ldh [hScratchB], a                            ; $66B6
 
+    ; 16 bytes a tile (8 lines of 2 planes), each widened to two bytes: half a tile doubled in width.
 jr_004_66b8:
     ld a, $10                                     ; $66B8
     ldh [hScratchD], a                            ; $66BA
@@ -5500,6 +5581,7 @@ jr_004_66bc:
     ldh [hScratchB], a                            ; $66DE
     jr jr_004_66b8                                ; $66E0
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_66e2:
     ldh a, [hScratchA]                            ; $66E2
     dec a                                         ; $66E4
@@ -5550,6 +5632,8 @@ Jump_004_66fa:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_004_66fe:
+    ; Lines 0-3 of a source tile, each byte split mirrored (the Mirror tables): its left 4 pixels widened into one
+    ; tile, its right 4 into the tile beside it, each line written twice: half of a 2 x 2 block of tiles.
     ld a, $04                                     ; $66FE
     ldh [hScratchD], a                            ; $6700
 
@@ -5603,6 +5687,8 @@ jr_004_6702:
     ld a, e                                       ; $673A
     sub $10                                       ; $673B
     ld e, a                                       ; $673D
+
+    ; Lines 4-7 into the two tiles below (the next tile row of the buffer).
     ld a, $04                                     ; $673E
     ldh [hScratchD], a                            ; $6740
 
@@ -5652,6 +5738,7 @@ jr_004_6742:
     ldh [hScratchD], a                            ; $6775
     jr nz, jr_004_6742                            ; $6777
 
+    ; The next source tile (8 in a row): the block two tiles on, right to left.
     ldh a, [hScratchB]                            ; $6779
     dec a                                         ; $677B
     jr z, jr_004_6788                             ; $677C
@@ -5664,6 +5751,7 @@ jr_004_6742:
     jp Jump_004_66fe                              ; $6785
 
 
+    ; The next source tile row (7 in all), two buffer tile rows down.
 jr_004_6788:
     ldh a, [hScratchA]                            ; $6788
     dec a                                         ; $678A
@@ -5718,6 +5806,10 @@ Jump_004_67a3:
 ; ================================================================================================================
 ; C: same code as the Japanese Fx28_Reduce2xTile2x2_FlipH_GroupTop (0A:5D37, 241 bytes, masked match)
 Fx28_Reduce2xTile2x2_FlipH_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the
+    ; mirroring table (8 pixels to 4, left-right reversed), the left tile's into the low nibble, the right tile's into
+    ; the high: the pair mirrored. Each byte is written four times: here, 8 tiles to the right, 7 tile rows down, and
+    ; both (the picture tiled 2 x 2).
     ld a, $04                                     ; $67A7
     ldh [hScratchD], a                            ; $67A9
 
@@ -5803,6 +5895,8 @@ jr_004_67ab:
     ld a, l                                       ; $680D
     sub $10                                       ; $680E
     ld l, a                                       ; $6810
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $6811
     ldh [hScratchD], a                            ; $6813
 
@@ -5887,6 +5981,8 @@ jr_004_6815:
     ld a, e                                       ; $6876
     sub $20                                       ; $6877
     ld e, a                                       ; $6879
+
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $687A
     dec a                                         ; $687C
     jr z, jr_004_6889                             ; $687D
@@ -5899,6 +5995,7 @@ jr_004_6815:
     jp Fx28_Reduce2xTile2x2_FlipH_GroupTop        ; $6886
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_004_6889:
     ldh a, [hScratchA]                            ; $6889
     dec a                                         ; $688B
@@ -5993,13 +6090,17 @@ Fx2D_CopyLeftHalf_OnFlipH::
     ld hl, $a180                                  ; $68B0
     ld de, wPhotoImage + $70                      ; $68B3
     ld b, $41                                     ; $68B6
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $68B8
     ldh [hScratchA], a                            ; $68BA
 
+    ; 8 tiles in each row.
 jr_004_68bc:
     ld a, $08                                     ; $68BC
     ldh [hScratchB], a                            ; $68BE
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_68c0:
     ld a, $08                                     ; $68C0
     ldh [hScratchD], a                            ; $68C2
@@ -6025,11 +6126,14 @@ jr_004_68c4:
     jr z, jr_004_68e2                             ; $68D8
 
     ldh [hScratchB], a                            ; $68DA
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $68DC
     sub $20                                       ; $68DD
     ld e, a                                       ; $68DF
     jr jr_004_68c0                                ; $68E0
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_68e2:
     ldh a, [hScratchA]                            ; $68E2
     dec a                                         ; $68E4
@@ -6062,13 +6166,17 @@ Fx2E_CopyRightHalf_OnFlipH::
     ld hl, $a100                                  ; $68EF
     ld de, wPhotoImage + $f0                      ; $68F2
     ld b, $41                                     ; $68F5
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $68F7
     ldh [hScratchA], a                            ; $68F9
 
+    ; 8 tiles in each row.
 jr_004_68fb:
     ld a, $08                                     ; $68FB
     ldh [hScratchB], a                            ; $68FD
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_68ff:
     ld a, $08                                     ; $68FF
     ldh [hScratchD], a                            ; $6901
@@ -6094,11 +6202,14 @@ jr_004_6903:
     jr z, jr_004_6921                             ; $6917
 
     ldh [hScratchB], a                            ; $6919
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $691B
     sub $20                                       ; $691C
     ld e, a                                       ; $691E
     jr jr_004_68ff                                ; $691F
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6921:
     ldh a, [hScratchA]                            ; $6921
     dec a                                         ; $6923
@@ -6266,13 +6377,17 @@ Fx31_CopyQuads_TR_BL_OnFlipH::
     ld hl, $a100                                  ; $69A9
     ld de, wPhotoImage + $f0                      ; $69AC
     ld b, $41                                     ; $69AF
+
+    ; 7 tile rows.
     ld a, $07                                     ; $69B1
     ldh [hScratchA], a                            ; $69B3
 
+    ; 8 tiles in each row.
 jr_004_69b5:
     ld a, $08                                     ; $69B5
     ldh [hScratchB], a                            ; $69B7
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_69b9:
     ld a, $08                                     ; $69B9
     ldh [hScratchD], a                            ; $69BB
@@ -6298,11 +6413,14 @@ jr_004_69bd:
     jr z, jr_004_69db                             ; $69D1
 
     ldh [hScratchB], a                            ; $69D3
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $69D5
     sub $20                                       ; $69D6
     ld e, a                                       ; $69D8
     jr jr_004_69b9                                ; $69D9
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_69db:
     ldh a, [hScratchA]                            ; $69DB
     dec a                                         ; $69DD
@@ -6388,13 +6506,17 @@ Fx32_CopyQuads_TR_BL_BR_OnFlipH::
     ld hl, $a100                                  ; $6A29
     ld de, wPhotoImage + $f0                      ; $6A2C
     ld b, $41                                     ; $6A2F
+
+    ; 7 tile rows.
     ld a, $07                                     ; $6A31
     ldh [hScratchA], a                            ; $6A33
 
+    ; 8 tiles in each row.
 jr_004_6a35:
     ld a, $08                                     ; $6A35
     ldh [hScratchB], a                            ; $6A37
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6a39:
     ld a, $08                                     ; $6A39
     ldh [hScratchD], a                            ; $6A3B
@@ -6420,11 +6542,14 @@ jr_004_6a3d:
     jr z, jr_004_6a5b                             ; $6A51
 
     ldh [hScratchB], a                            ; $6A53
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $6A55
     sub $20                                       ; $6A56
     ld e, a                                       ; $6A58
     jr jr_004_6a39                                ; $6A59
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6a5b:
     ldh a, [hScratchA]                            ; $6A5B
     dec a                                         ; $6A5D
@@ -6777,13 +6902,17 @@ Fx37_CopyWindow_OnFlipH::
     ld hl, $a430                                  ; $6B9B
     ld de, wPhotoImage + $3c0                     ; $6B9E
     ld b, $41                                     ; $6BA1
+
+    ; 8 tile rows.
     ld a, $08                                     ; $6BA3
     ldh [hScratchA], a                            ; $6BA5
 
+    ; 10 tiles in each row.
 jr_004_6ba7:
     ld a, $0a                                     ; $6BA7
     ldh [hScratchB], a                            ; $6BA9
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6bab:
     ld a, $08                                     ; $6BAB
     ldh [hScratchD], a                            ; $6BAD
@@ -6809,11 +6938,14 @@ jr_004_6baf:
     jr z, jr_004_6bcd                             ; $6BC3
 
     ldh [hScratchB], a                            ; $6BC5
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $6BC7
     sub $20                                       ; $6BC8
     ld e, a                                       ; $6BCA
     jr jr_004_6bab                                ; $6BCB
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6bcd:
     ldh a, [hScratchA]                            ; $6BCD
     dec a                                         ; $6BCF
@@ -6847,13 +6979,17 @@ Fx38_CopyQuadBR_OnFlipH::
     ld hl, $a800                                  ; $6BDB
     ld de, wPhotoImage + $7f0                     ; $6BDE
     ld b, $41                                     ; $6BE1
+
+    ; 7 tile rows.
     ld a, $07                                     ; $6BE3
     ldh [hScratchA], a                            ; $6BE5
 
+    ; 8 tiles in each row.
 jr_004_6be7:
     ld a, $08                                     ; $6BE7
     ldh [hScratchB], a                            ; $6BE9
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6beb:
     ld a, $08                                     ; $6BEB
     ldh [hScratchD], a                            ; $6BED
@@ -6879,11 +7015,14 @@ jr_004_6bef:
     jr z, jr_004_6c0d                             ; $6C03
 
     ldh [hScratchB], a                            ; $6C05
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $6C07
     sub $20                                       ; $6C08
     ld e, a                                       ; $6C0A
     jr jr_004_6beb                                ; $6C0B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6c0d:
     ldh a, [hScratchA]                            ; $6C0D
     dec a                                         ; $6C0F
@@ -7011,15 +7150,20 @@ Fx3F_Nop::
 Fx40_FlipV::
     ld hl, $a100                                  ; $6C22
     ld bc, wPhotoImage + $d0e                     ; $6C25
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6C28
     ldh [hScratchA], a                            ; $6C2A
 
+    ; 16 tiles in each row.
 jr_004_6c2c:
     ld a, $10                                     ; $6C2C
     ldh [hScratchB], a                            ; $6C2E
 
 jr_004_6c30:
     ld a, [hl+]                                   ; $6C30
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6C31
     inc c                                         ; $6C32
     ld a, [hl+]                                   ; $6C33
@@ -7093,6 +7237,7 @@ jr_004_6c30:
     ld c, a                                       ; $6C7A
     jr jr_004_6c30                                ; $6C7B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6c7d:
     ldh a, [hScratchA]                            ; $6C7D
     dec a                                         ; $6C7F
@@ -7125,13 +7270,17 @@ Fx41_MirrorRtoL_OnFlipV::
     ld hl, $a180                                  ; $6C8B
     ld de, wPhotoImage + $d8e                     ; $6C8E
     ld b, $41                                     ; $6C91
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6C93
     ldh [hScratchA], a                            ; $6C95
 
+    ; 8 tiles in each row.
 jr_004_6c97:
     ld a, $08                                     ; $6C97
     ldh [hScratchB], a                            ; $6C99
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6c9b:
     ld a, $08                                     ; $6C9B
     ldh [hScratchD], a                            ; $6C9D
@@ -7143,6 +7292,8 @@ jr_004_6c9f:
     ld a, [bc]                                    ; $6CA2
     ld c, a                                       ; $6CA3
     ld a, e                                       ; $6CA4
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $6CA5
     ld e, a                                       ; $6CA7
     ld a, c                                       ; $6CA8
@@ -7175,6 +7326,7 @@ jr_004_6c9f:
     ldh [hScratchB], a                            ; $6CC8
     jr jr_004_6c9b                                ; $6CCA
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6ccc:
     ldh a, [hScratchA]                            ; $6CCC
     dec a                                         ; $6CCE
@@ -7206,13 +7358,17 @@ Fx42_MirrorLtoR_OnFlipV::
     ld hl, $a100                                  ; $6CD9
     ld de, wPhotoImage + $d0e                     ; $6CDC
     ld b, $41                                     ; $6CDF
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6CE1
     ldh [hScratchA], a                            ; $6CE3
 
+    ; 8 tiles in each row.
 jr_004_6ce5:
     ld a, $08                                     ; $6CE5
     ldh [hScratchB], a                            ; $6CE7
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6ce9:
     ld a, $08                                     ; $6CE9
     ldh [hScratchD], a                            ; $6CEB
@@ -7224,6 +7380,8 @@ jr_004_6ced:
     ld a, [bc]                                    ; $6CF0
     ld c, a                                       ; $6CF1
     ld a, e                                       ; $6CF2
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $6CF3
     ld e, a                                       ; $6CF5
     ld a, c                                       ; $6CF6
@@ -7256,6 +7414,7 @@ jr_004_6ced:
     ldh [hScratchB], a                            ; $6D16
     jr jr_004_6ce9                                ; $6D18
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6d1a:
     ldh a, [hScratchA]                            ; $6D1A
     dec a                                         ; $6D1C
@@ -7286,13 +7445,17 @@ jr_004_6d1a:
 Fx45_StretchV2x_FlipV::
     ld hl, $a400                                  ; $6D28
     ld de, wPhotoImage + $d0c                     ; $6D2B
+
+    ; 7 tile rows.
     ld a, $07                                     ; $6D2E
     ldh [hScratchA], a                            ; $6D30
 
+    ; 16 tiles in each row.
 jr_004_6d32:
     ld a, $10                                     ; $6D32
     ldh [hScratchB], a                            ; $6D34
 
+    ; 4 source lines a tile, each written to two lines: half a tile doubled in height.
 jr_004_6d36:
     ld a, $04                                     ; $6D36
     ldh [hScratchD], a                            ; $6D38
@@ -7355,6 +7518,7 @@ jr_004_6d59:
     inc d                                         ; $6D7A
     jr jr_004_6d36                                ; $6D7B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6d7d:
     ldh a, [hScratchA]                            ; $6D7D
     dec a                                         ; $6D7F
@@ -7384,13 +7548,17 @@ jr_004_6d7d:
 Fx46_StretchH2x_OnFlipV::
     ld hl, $a140                                  ; $6D88
     ld de, wPhotoImage + $d0e                     ; $6D8B
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6D8E
     ldh [hScratchA], a                            ; $6D90
 
+    ; 8 tiles in each row.
 jr_004_6d92:
     ld a, $08                                     ; $6D92
     ldh [hScratchB], a                            ; $6D94
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6d96:
     ld a, $08                                     ; $6D96
     ldh [hScratchD], a                            ; $6D98
@@ -7437,6 +7605,7 @@ jr_004_6d9a:
     ldh [hScratchB], a                            ; $6DCA
     jr jr_004_6d96                                ; $6DCC
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6dce:
     ldh a, [hScratchA]                            ; $6DCE
     dec a                                         ; $6DD0
@@ -7486,6 +7655,8 @@ Jump_004_6de4:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_004_6de8:
+    ; Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile
+    ; beside it, each line written twice: half of a 2 x 2 block of tiles.
     ld a, $04                                     ; $6DE8
     ldh [hScratchD], a                            ; $6DEA
 
@@ -7539,6 +7710,8 @@ jr_004_6dec:
     ld a, e                                       ; $6E24
     add $10                                       ; $6E25
     ld e, a                                       ; $6E27
+
+    ; Lines 4-7 into the two tiles above (the next tile row of the buffer).
     ld a, $04                                     ; $6E28
     ldh [hScratchD], a                            ; $6E2A
 
@@ -7588,6 +7761,7 @@ jr_004_6e2c:
     ldh [hScratchD], a                            ; $6E5F
     jr nz, jr_004_6e2c                            ; $6E61
 
+    ; The next source tile (8 in a row): the block two tiles on, left to right.
     ldh a, [hScratchB]                            ; $6E63
     dec a                                         ; $6E65
     jr z, jr_004_6e72                             ; $6E66
@@ -7600,6 +7774,7 @@ jr_004_6e2c:
     jp Jump_004_6de8                              ; $6E6F
 
 
+    ; The next source tile row (7 in all), two buffer tile rows up.
 jr_004_6e72:
     ldh a, [hScratchA]                            ; $6E72
     dec a                                         ; $6E74
@@ -7654,6 +7829,9 @@ Jump_004_6e8d:
 ; ================================================================================================================
 ; C: same code as the Japanese Fx48_Reduce2xTile2x2_FlipV_GroupTop (0A:6421, 245 bytes, masked match)
 Fx48_Reduce2xTile2x2_FlipV_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up. Each
+    ; byte is written four times: here, 8 tiles to the right, 7 tile rows down, and both (the picture tiled 2 x 2).
     ld a, $04                                     ; $6E91
     ldh [hScratchD], a                            ; $6E93
 
@@ -7741,6 +7919,8 @@ jr_004_6e95:
     ld a, l                                       ; $6EF9
     sub $10                                       ; $6EFA
     ld l, a                                       ; $6EFC
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $6EFD
     ldh [hScratchD], a                            ; $6EFF
 
@@ -7824,6 +8004,7 @@ jr_004_6f01:
     ldh [hScratchD], a                            ; $6F60
     jr nz, jr_004_6f01                            ; $6F62
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $6F64
     dec a                                         ; $6F66
     jr z, jr_004_6f77                             ; $6F67
@@ -7839,6 +8020,7 @@ jr_004_6f01:
     jp Fx48_Reduce2xTile2x2_FlipV_GroupTop        ; $6F74
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_004_6f77:
     ldh a, [hScratchA]                            ; $6F77
     dec a                                         ; $6F79
@@ -7931,19 +8113,25 @@ Fx4C_Reduce2xQuadBR_FlipV::
 Fx4D_CopyLeftHalf_OnFlipV::
     ld hl, $a100                                  ; $6F9E
     ld bc, wPhotoImage + $d0e                     ; $6FA1
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6FA4
     ldh [hScratchA], a                            ; $6FA6
 
+    ; 8 tiles in each row.
 jr_004_6fa8:
     ld a, $08                                     ; $6FA8
     ldh [hScratchB], a                            ; $6FAA
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6fac:
     ld a, $08                                     ; $6FAC
     ldh [hScratchD], a                            ; $6FAE
 
 jr_004_6fb0:
     ld a, [hl+]                                   ; $6FB0
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6FB1
     inc c                                         ; $6FB2
     ld a, [hl+]                                   ; $6FB3
@@ -7966,6 +8154,7 @@ jr_004_6fb0:
     ld c, a                                       ; $6FC9
     jr jr_004_6fac                                ; $6FCA
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_6fcc:
     ldh a, [hScratchA]                            ; $6FCC
     dec a                                         ; $6FCE
@@ -7997,19 +8186,25 @@ jr_004_6fcc:
 Fx4E_CopyRightHalf_OnFlipV::
     ld hl, $a180                                  ; $6FDA
     ld bc, wPhotoImage + $d8e                     ; $6FDD
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6FE0
     ldh [hScratchA], a                            ; $6FE2
 
+    ; 8 tiles in each row.
 jr_004_6fe4:
     ld a, $08                                     ; $6FE4
     ldh [hScratchB], a                            ; $6FE6
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_6fe8:
     ld a, $08                                     ; $6FE8
     ldh [hScratchD], a                            ; $6FEA
 
 jr_004_6fec:
     ld a, [hl+]                                   ; $6FEC
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6FED
     inc c                                         ; $6FEE
     ld a, [hl+]                                   ; $6FEF
@@ -8032,6 +8227,7 @@ jr_004_6fec:
     ld c, a                                       ; $7005
     jr jr_004_6fe8                                ; $7006
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_7008:
     ldh a, [hScratchA]                            ; $7008
     dec a                                         ; $700A
@@ -8063,19 +8259,25 @@ jr_004_7008:
 Fx4F_CopyTopHalf_OnFlipV::
     ld hl, $a800                                  ; $7015
     ld bc, wPhotoImage + $60e                     ; $7018
+
+    ; 7 tile rows.
     ld a, $07                                     ; $701B
     ldh [hScratchA], a                            ; $701D
 
+    ; 16 tiles in each row.
 jr_004_701f:
     ld a, $10                                     ; $701F
     ldh [hScratchB], a                            ; $7021
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_7023:
     ld a, $08                                     ; $7023
     ldh [hScratchD], a                            ; $7025
 
 jr_004_7027:
     ld a, [hl+]                                   ; $7027
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $7028
     inc c                                         ; $7029
     ld a, [hl+]                                   ; $702A
@@ -8098,6 +8300,7 @@ jr_004_7027:
     ld c, a                                       ; $7040
     jr jr_004_7023                                ; $7041
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_7043:
     ldh a, [hScratchA]                            ; $7043
     dec a                                         ; $7045
@@ -8191,19 +8394,25 @@ jr_004_707c:
 Fx51_CopyQuads_TR_BL_OnFlipV::
     ld hl, $a100                                  ; $7087
     ld bc, wPhotoImage + $d0e                     ; $708A
+
+    ; 7 tile rows.
     ld a, $07                                     ; $708D
     ldh [hScratchA], a                            ; $708F
 
+    ; 8 tiles in each row.
 jr_004_7091:
     ld a, $08                                     ; $7091
     ldh [hScratchB], a                            ; $7093
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_7095:
     ld a, $08                                     ; $7095
     ldh [hScratchD], a                            ; $7097
 
 jr_004_7099:
     ld a, [hl+]                                   ; $7099
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $709A
     inc c                                         ; $709B
     ld a, [hl+]                                   ; $709C
@@ -8226,6 +8435,7 @@ jr_004_7099:
     ld c, a                                       ; $70B2
     jr jr_004_7095                                ; $70B3
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_70b5:
     ldh a, [hScratchA]                            ; $70B5
     dec a                                         ; $70B7
@@ -8306,19 +8516,25 @@ jr_004_70f2:
 Fx52_CopyQuads_TR_BL_BR_OnFlipV::
     ld hl, $a100                                  ; $70FF
     ld bc, wPhotoImage + $d0e                     ; $7102
+
+    ; 7 tile rows.
     ld a, $07                                     ; $7105
     ldh [hScratchA], a                            ; $7107
 
+    ; 16 tiles in each row.
 jr_004_7109:
     ld a, $10                                     ; $7109
     ldh [hScratchB], a                            ; $710B
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_710d:
     ld a, $08                                     ; $710D
     ldh [hScratchD], a                            ; $710F
 
 jr_004_7111:
     ld a, [hl+]                                   ; $7111
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $7112
     inc c                                         ; $7113
     ld a, [hl+]                                   ; $7114
@@ -8341,6 +8557,7 @@ jr_004_7111:
     ld c, a                                       ; $712A
     jr jr_004_710d                                ; $712B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_712d:
     ldh a, [hScratchA]                            ; $712D
     dec a                                         ; $712F
@@ -8420,19 +8637,25 @@ jr_004_7167:
 Fx53_CopyTop10Rows_OnFlipV::
     ld hl, $a500                                  ; $7174
     ld bc, wPhotoImage + $90e                     ; $7177
+
+    ; 10 tile rows.
     ld a, $0a                                     ; $717A
     ldh [hScratchA], a                            ; $717C
 
+    ; 16 tiles in each row.
 jr_004_717e:
     ld a, $10                                     ; $717E
     ldh [hScratchB], a                            ; $7180
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_7182:
     ld a, $08                                     ; $7182
     ldh [hScratchD], a                            ; $7184
 
 jr_004_7186:
     ld a, [hl+]                                   ; $7186
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $7187
     inc c                                         ; $7188
     ld a, [hl+]                                   ; $7189
@@ -8455,6 +8678,7 @@ jr_004_7186:
     ld c, a                                       ; $719F
     jr jr_004_7182                                ; $71A0
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_71a2:
     ldh a, [hScratchA]                            ; $71A2
     dec a                                         ; $71A4
@@ -8485,19 +8709,25 @@ jr_004_71a2:
 Fx54_CopyBottom4Rows_OnFlipV::
     ld hl, $a100                                  ; $71AD
     ld bc, wPhotoImage + $d0e                     ; $71B0
+
+    ; 4 tile rows.
     ld a, $04                                     ; $71B3
     ldh [hScratchA], a                            ; $71B5
 
+    ; 16 tiles in each row.
 jr_004_71b7:
     ld a, $10                                     ; $71B7
     ldh [hScratchB], a                            ; $71B9
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_71bb:
     ld a, $08                                     ; $71BB
     ldh [hScratchD], a                            ; $71BD
 
 jr_004_71bf:
     ld a, [hl+]                                   ; $71BF
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $71C0
     inc c                                         ; $71C1
     ld a, [hl+]                                   ; $71C2
@@ -8520,6 +8750,7 @@ jr_004_71bf:
     ld c, a                                       ; $71D8
     jr jr_004_71bb                                ; $71D9
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_71db:
     ldh a, [hScratchA]                            ; $71DB
     dec a                                         ; $71DD
@@ -8677,19 +8908,25 @@ jr_004_724d:
 Fx57_CopyWindow_OnFlipV::
     ld hl, $a430                                  ; $7258
     ld bc, wPhotoImage + $a3e                     ; $725B
+
+    ; 8 tile rows.
     ld a, $08                                     ; $725E
     ldh [hScratchA], a                            ; $7260
 
+    ; 10 tiles in each row.
 jr_004_7262:
     ld a, $0a                                     ; $7262
     ldh [hScratchB], a                            ; $7264
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_7266:
     ld a, $08                                     ; $7266
     ldh [hScratchD], a                            ; $7268
 
 jr_004_726a:
     ld a, [hl+]                                   ; $726A
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $726B
     inc c                                         ; $726C
     ld a, [hl+]                                   ; $726D
@@ -8712,6 +8949,7 @@ jr_004_726a:
     ld c, a                                       ; $7283
     jr jr_004_7266                                ; $7284
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_7286:
     ldh a, [hScratchA]                            ; $7286
     dec a                                         ; $7288
@@ -8744,19 +8982,25 @@ jr_004_7286:
 Fx58_CopyQuadBR_OnFlipV::
     ld hl, $a180                                  ; $7294
     ld bc, wPhotoImage + $d8e                     ; $7297
+
+    ; 7 tile rows.
     ld a, $07                                     ; $729A
     ldh [hScratchA], a                            ; $729C
 
+    ; 8 tiles in each row.
 jr_004_729e:
     ld a, $08                                     ; $729E
     ldh [hScratchB], a                            ; $72A0
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_004_72a2:
     ld a, $08                                     ; $72A2
     ldh [hScratchD], a                            ; $72A4
 
 jr_004_72a6:
     ld a, [hl+]                                   ; $72A6
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $72A7
     inc c                                         ; $72A8
     ld a, [hl+]                                   ; $72A9
@@ -8779,6 +9023,7 @@ jr_004_72a6:
     ld c, a                                       ; $72BF
     jr jr_004_72a2                                ; $72C0
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_004_72c2:
     ldh a, [hScratchA]                            ; $72C2
     dec a                                         ; $72C4
@@ -8924,6 +9169,8 @@ Jump_004_72df:
 ; ================================================================================================================
 ; C: same code as the Japanese FxShared_ReduceBody_G0_GroupTop (0A:6873, 147 bytes, masked match)
 FxShared_ReduceBody_G0_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low.
     ld a, $04                                     ; $72E3
     ldh [hScratchD], a                            ; $72E5
 
@@ -8971,6 +9218,8 @@ jr_004_72e7:
     ld a, l                                       ; $731B
     sub $10                                       ; $731C
     ld l, a                                       ; $731E
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $731F
     ldh [hScratchD], a                            ; $7321
 
@@ -9014,6 +9263,7 @@ jr_004_7323:
     ldh [hScratchD], a                            ; $7352
     jr nz, jr_004_7323                            ; $7354
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $7356
     dec a                                         ; $7358
     jr z, jr_004_7365                             ; $7359
@@ -9026,6 +9276,7 @@ jr_004_7323:
     jp FxShared_ReduceBody_G0_GroupTop            ; $7362
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_004_7365:
     ldh a, [hScratchA]                            ; $7365
     dec a                                         ; $7367
@@ -9078,6 +9329,9 @@ Jump_004_737f:
 ; ================================================================================================================
 ; C: same code as the Japanese FxShared_ReduceBody_G1_GroupTop (0A:6913, 151 bytes, masked match)
 FxShared_ReduceBody_G1_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the
+    ; mirroring table (8 pixels to 4, left-right reversed), the left tile's into the low nibble, the right tile's into
+    ; the high: the pair mirrored.
     ld a, $04                                     ; $7383
     ldh [hScratchD], a                            ; $7385
 
@@ -9125,6 +9379,8 @@ jr_004_7387:
     ld a, l                                       ; $73BB
     sub $10                                       ; $73BC
     ld l, a                                       ; $73BE
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $73BF
     ldh [hScratchD], a                            ; $73C1
 
@@ -9171,6 +9427,8 @@ jr_004_73c3:
     ld a, e                                       ; $73F6
     sub $20                                       ; $73F7
     ld e, a                                       ; $73F9
+
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $73FA
     dec a                                         ; $73FC
     jr z, jr_004_7409                             ; $73FD
@@ -9183,6 +9441,7 @@ jr_004_73c3:
     jp FxShared_ReduceBody_G1_GroupTop            ; $7406
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_004_7409:
     ldh a, [hScratchA]                            ; $7409
     dec a                                         ; $740B
@@ -9235,6 +9494,8 @@ Jump_004_7423:
 ; ================================================================================================================
 ; C: same code as the Japanese FxShared_ReduceBody_G2_GroupTop (0A:69B7, 138 bytes, masked match)
 FxShared_ReduceBody_G2_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up.
     ld a, $04                                     ; $7427
     ldh [hScratchD], a                            ; $7429
 
@@ -9284,6 +9545,8 @@ jr_004_742b:
     ld a, l                                       ; $7461
     sub $10                                       ; $7462
     ld l, a                                       ; $7464
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $7465
     ldh [hScratchD], a                            ; $7467
 
@@ -9329,6 +9592,7 @@ jr_004_7469:
     ldh [hScratchD], a                            ; $749A
     jr nz, jr_004_7469                            ; $749C
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $749E
     dec a                                         ; $74A0
     jr z, FxShared_ReduceBody_G2_OuterLoopTail    ; $74A1

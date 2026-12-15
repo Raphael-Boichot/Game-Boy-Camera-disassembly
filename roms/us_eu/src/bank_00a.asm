@@ -3314,16 +3314,23 @@ Fx00_Copy::
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 01;22; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx01_MirrorCopy_A180toC080
 Fx01_MirrorRtoL::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $54E6
     ld de, wPhotoImage + $80                      ; $54E9
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $54EC
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $54EE
     ldh [hScratchA], a                            ; $54F0
 
+    ; 8 tiles in each row.
 jr_00a_54f2:
     ld a, $08                                     ; $54F2
     ldh [hScratchB], a                            ; $54F4
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_54f6:
     ld a, $08                                     ; $54F6
     ldh [hScratchD], a                            ; $54F8
@@ -3335,6 +3342,8 @@ jr_00a_54fa:
     ld a, [bc]                                    ; $54FD
     ld c, a                                       ; $54FE
     ld a, e                                       ; $54FF
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $5500
     ld e, a                                       ; $5502
     ld a, c                                       ; $5503
@@ -3362,6 +3371,7 @@ jr_00a_54fa:
     ldh [hScratchB], a                            ; $551D
     jr jr_00a_54f6                                ; $551F
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5521:
     ldh a, [hScratchA]                            ; $5521
     dec a                                         ; $5523
@@ -3390,16 +3400,23 @@ jr_00a_5521:
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 02;21; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx02_MirrorCopy_A100toC000
 Fx02_MirrorLtoR::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a100                                  ; $552E
     ld de, wPhotoImage                            ; $5531
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5534
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5536
     ldh [hScratchA], a                            ; $5538
 
+    ; 8 tiles in each row.
 jr_00a_553a:
     ld a, $08                                     ; $553A
     ldh [hScratchB], a                            ; $553C
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_553e:
     ld a, $08                                     ; $553E
     ldh [hScratchD], a                            ; $5540
@@ -3411,6 +3428,8 @@ jr_00a_5542:
     ld a, [bc]                                    ; $5545
     ld c, a                                       ; $5546
     ld a, e                                       ; $5547
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $5548
     ld e, a                                       ; $554A
     ld a, c                                       ; $554B
@@ -3438,6 +3457,7 @@ jr_00a_5542:
     ldh [hScratchB], a                            ; $5565
     jr jr_00a_553e                                ; $5567
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5569:
     ldh a, [hScratchA]                            ; $5569
     dec a                                         ; $556B
@@ -3467,16 +3487,21 @@ jr_00a_5569:
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 03;44; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx03_Copy_A800toC60E
 Fx03_MirrorBtoT::
+    ; From the photo at $A800 (tile row 7, column 0, line 0) to `wPhotoImage` + $60E (tile row 6, column 0, line 7).
     ld hl, $a800                                  ; $5577
     ld bc, wPhotoImage + $60e                     ; $557A
     ld de, wEffRegionRow7                         ; $557D
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5580
     ldh [hScratchA], a                            ; $5582
 
+    ; 16 tiles in each row.
 jr_00a_5584:
     ld a, $10                                     ; $5584
     ldh [hScratchB], a                            ; $5586
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5588:
     ld a, $08                                     ; $5588
     ldh [hScratchD], a                            ; $558A
@@ -3487,6 +3512,8 @@ jr_00a_558c:
     ld [bc], a                                    ; $558E
     inc e                                         ; $558F
     inc c                                         ; $5590
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld a, [hl+]                                   ; $5591
     ld [de], a                                    ; $5592
     ld [bc], a                                    ; $5593
@@ -3509,6 +3536,7 @@ jr_00a_558c:
     ld c, a                                       ; $55A9
     jr jr_00a_5588                                ; $55AA
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_55ac:
     ldh a, [hScratchA]                            ; $55AC
     dec a                                         ; $55AE
@@ -3538,16 +3566,21 @@ jr_00a_55ac:
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 04;43; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx04_Copy_A100toC000
 Fx04_MirrorTtoB::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a100                                  ; $55BA
     ld de, wPhotoImage                            ; $55BD
     ld bc, wPhotoImage + $d0e                     ; $55C0
+
+    ; 7 tile rows.
     ld a, $07                                     ; $55C3
     ldh [hScratchA], a                            ; $55C5
 
+    ; 16 tiles in each row.
 jr_00a_55c7:
     ld a, $10                                     ; $55C7
     ldh [hScratchB], a                            ; $55C9
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_55cb:
     ld a, $08                                     ; $55CB
     ldh [hScratchD], a                            ; $55CD
@@ -3558,6 +3591,8 @@ jr_00a_55cf:
     ld [bc], a                                    ; $55D1
     inc e                                         ; $55D2
     inc c                                         ; $55D3
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld a, [hl+]                                   ; $55D4
     ld [de], a                                    ; $55D5
     ld [bc], a                                    ; $55D6
@@ -3580,6 +3615,7 @@ jr_00a_55cf:
     ld c, a                                       ; $55EC
     jr jr_00a_55cb                                ; $55ED
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_55ef:
     ldh a, [hScratchA]                            ; $55EF
     dec a                                         ; $55F1
@@ -3609,15 +3645,20 @@ jr_00a_55ef:
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 05; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx05_Copy_A400toC000
 Fx05_StretchV2x::
+    ; From the photo at $A400 (tile row 3, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a400                                  ; $55FD
     ld de, wPhotoImage                            ; $5600
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5603
     ldh [hScratchA], a                            ; $5605
 
+    ; 16 tiles in each row.
 jr_00a_5607:
     ld a, $10                                     ; $5607
     ldh [hScratchB], a                            ; $5609
 
+    ; 4 source lines a tile, each written to two lines: half a tile doubled in height.
 jr_00a_560b:
     ld a, $04                                     ; $560B
     ldh [hScratchD], a                            ; $560D
@@ -3673,6 +3714,7 @@ jr_00a_562b:
     dec d                                         ; $5645
     jr jr_00a_560b                                ; $5646
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5648:
     ldh a, [hScratchA]                            ; $5648
     dec a                                         ; $564A
@@ -3699,15 +3741,20 @@ jr_00a_5648:
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 06; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx06_Copy_A140toC000
 Fx06_StretchH2x::
+    ; From the photo at $A140 (tile row 0, column 4, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a140                                  ; $5651
     ld de, wPhotoImage                            ; $5654
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5657
     ldh [hScratchA], a                            ; $5659
 
+    ; 8 tiles in each row.
 jr_00a_565b:
     ld a, $08                                     ; $565B
     ldh [hScratchB], a                            ; $565D
 
+    ; 16 bytes a tile (8 lines of 2 planes), each widened to two bytes: half a tile doubled in width.
 jr_00a_565f:
     ld a, $10                                     ; $565F
     ldh [hScratchD], a                            ; $5661
@@ -3715,6 +3762,8 @@ jr_00a_565f:
 jr_00a_5663:
     ld a, [hl+]                                   ; $5663
     ld c, a                                       ; $5664
+
+    ; The zoom tables: the left 4 pixels of a byte widened to 8 (Hi), then the right 4 (Lo).
     ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $5665
     ld a, [bc]                                    ; $5667
     ld [de], a                                    ; $5668
@@ -3742,6 +3791,7 @@ jr_00a_5663:
     ldh [hScratchB], a                            ; $5685
     jr jr_00a_565f                                ; $5687
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5689:
     ldh a, [hScratchA]                            ; $5689
     dec a                                         ; $568B
@@ -3802,6 +3852,8 @@ Fx07_Zoom2x_PassTop::
 ; C: group top of the zoom 2x loop: sets the column counter $FF8D = 4, then reads the next tile rows through the
 ; lookup table (branch target; code read 2026-10-19)
 Fx07_Zoom2x_GroupTop::
+    ; Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile
+    ; beside it, each line written twice: half of a 2 x 2 block of tiles.
     ld a, $04                                     ; $56A3
     ldh [hScratchD], a                            ; $56A5
 
@@ -3855,6 +3907,8 @@ jr_00a_56a7:
     ld a, e                                       ; $56DF
     sub $10                                       ; $56E0
     ld e, a                                       ; $56E2
+
+    ; Lines 4-7 into the two tiles below (the next tile row of the buffer).
     ld a, $04                                     ; $56E3
     ldh [hScratchD], a                            ; $56E5
 
@@ -3904,6 +3958,7 @@ jr_00a_56e7:
     ldh [hScratchD], a                            ; $571A
     jr nz, jr_00a_56e7                            ; $571C
 
+    ; The next source tile (8 in a row): the block two tiles on, left to right.
     ldh a, [hScratchB]                            ; $571E
     dec a                                         ; $5720
     jr z, jr_00a_572d                             ; $5721
@@ -3916,6 +3971,7 @@ jr_00a_56e7:
     jp Fx07_Zoom2x_GroupTop                       ; $572A
 
 
+    ; The next source tile row (7 in all), two buffer tile rows down.
 jr_00a_572d:
     ldh a, [hScratchA]                            ; $572D
     dec a                                         ; $572F
@@ -3979,6 +4035,9 @@ Fx08_Reduce2xTile2x2_PassTop::
 ; C: group top of the 2x reduction loop: sets the column counter $FF8D = 4, then reads the next tile rows through the
 ; lookup table (branch target; code read 2026-10-19)
 Fx08_Reduce2xTile2x2_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low. Each byte is written four
+    ; times: here, 8 tiles to the right, 7 tile rows down, and both (the picture tiled 2 x 2).
     ld a, $04                                     ; $574C
     ldh [hScratchD], a                            ; $574E
 
@@ -4064,6 +4123,8 @@ jr_00a_5750:
     ld a, l                                       ; $57B2
     sub $10                                       ; $57B3
     ld l, a                                       ; $57B5
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $57B6
     ldh [hScratchD], a                            ; $57B8
 
@@ -4145,6 +4206,7 @@ jr_00a_57ba:
     ldh [hScratchD], a                            ; $5817
     jr nz, jr_00a_57ba                            ; $5819
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $581B
     dec a                                         ; $581D
     jr z, jr_00a_582a                             ; $581E
@@ -4157,6 +4219,7 @@ jr_00a_57ba:
     jp Fx08_Reduce2xTile2x2_GroupTop              ; $5827
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_00a_582a:
     ldh a, [hScratchA]                            ; $582A
     dec a                                         ; $582C
@@ -4276,11 +4339,15 @@ Fx0C_Reduce2xQuadBR::
 ; 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0D; scratch
 ; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
 Fx0D_CopyLeftHalf::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a100                                  ; $5853
     ld de, wPhotoImage                            ; $5856
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5859
     ldh [hScratchA], a                            ; $585B
 
+    ; 8 tiles in each row.
 jr_00a_585d:
     ld a, $08                                     ; $585D
     ldh [hScratchB], a                            ; $585F
@@ -4298,6 +4365,7 @@ jr_00a_5861:
     ldh [hScratchB], a                            ; $5896
     jr jr_00a_5861                                ; $5898
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_589a:
     ldh a, [hScratchA]                            ; $589A
     dec a                                         ; $589C
@@ -4330,11 +4398,15 @@ jr_00a_589a:
 ; 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0E; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx0E_CopyRightHalf::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $58AA
     ld de, wPhotoImage + $80                      ; $58AD
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $58B0
     ldh [hScratchA], a                            ; $58B2
 
+    ; 8 tiles in each row.
 jr_00a_58b4:
     ld a, $08                                     ; $58B4
     ldh [hScratchB], a                            ; $58B6
@@ -4352,6 +4424,7 @@ jr_00a_58b8:
     ldh [hScratchB], a                            ; $58ED
     jr jr_00a_58b8                                ; $58EF
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_58f1:
     ldh a, [hScratchA]                            ; $58F1
     dec a                                         ; $58F3
@@ -4430,6 +4503,7 @@ Fx10_CopyBottomHalf::
 ; y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 11;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx11_CopyQuads_TR_BL::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $5918
     ld de, wPhotoImage + $80                      ; $591B
     ld c, $07                                     ; $591E
@@ -4495,6 +4569,7 @@ jr_00a_5964:
 ; 0-127, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 12;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx12_CopyQuads_TR_BL_BR::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $59A1
     ld de, wPhotoImage + $80                      ; $59A4
     ld c, $07                                     ; $59A7
@@ -4633,11 +4708,15 @@ Fx16_CopyBottom10Rows::
 ; 24-87; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 17; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was Fx17_Copy_A430toC330
 Fx17_CopyWindow::
+    ; From the photo at $A430 (tile row 3, column 3, line 0).
     ld hl, $a430                                  ; $5A19
     ld de, wEffRegionTile33                       ; $5A1C
+
+    ; 8 tile rows.
     ld a, $08                                     ; $5A1F
     ldh [hScratchA], a                            ; $5A21
 
+    ; 10 tiles in each row.
 jr_00a_5a23:
     ld a, $0a                                     ; $5A23
     ldh [hScratchB], a                            ; $5A25
@@ -4655,6 +4734,7 @@ jr_00a_5a27:
     ldh [hScratchB], a                            ; $5A5C
     jr jr_00a_5a27                                ; $5A5E
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5a60:
     ldh a, [hScratchA]                            ; $5A60
     dec a                                         ; $5A62
@@ -4685,6 +4765,7 @@ jr_00a_5a60:
 ; 56-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 18; scratch
 ; FF8A-FF8D loops; selected by the game (06:60DB); was Fx18_Copy_A880toC780
 Fx18_CopyQuadBR::
+    ; From the photo at $A880 (tile row 7, column 8, line 0).
     ld hl, $a880                                  ; $5A70
     ld de, wEffRegionRow7Right                    ; $5A73
     ld c, $07                                     ; $5A76
@@ -4843,6 +4924,8 @@ Fx20_FlipH_PassTop::
 ; C: group top of the flip left-right loop: sets the column counter $FF8D = 4, then reads the next tile rows through
 ; the lookup table (branch target; code read 2026-10-19)
 Fx20_FlipH_GroupTop::
+    ; A whole tile, each of its 16 bytes mirrored through the bit-reverse table into the same line of the destination
+    ; tile.
     ld a, [hl+]                                   ; $5ACD
     ld c, a                                       ; $5ACE
     ld a, [bc]                                    ; $5ACF
@@ -4923,6 +5006,8 @@ Fx20_FlipH_GroupTop::
     ld a, [bc]                                    ; $5B1A
     ld [de], a                                    ; $5B1B
     inc e                                         ; $5B1C
+
+    ; The next tile (16 in a row), one tile to the left in the buffer.
     ldh a, [hScratchB]                            ; $5B1D
     dec a                                         ; $5B1F
     jr z, jr_00a_5b2b                             ; $5B20
@@ -4934,6 +5019,7 @@ Fx20_FlipH_GroupTop::
     jp Fx20_FlipH_GroupTop                        ; $5B28
 
 
+    ; The next tile row (14 in all), from the right edge again.
 jr_00a_5b2b:
     ldh a, [hScratchA]                            ; $5B2B
     dec a                                         ; $5B2D
@@ -4963,16 +5049,21 @@ jr_00a_5b2b:
 ; left-right; reads x 0-127, y 56-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv);
 ; effect table slot(s) 23; scratch FF8A-FF8D loops; selected by the game ...
 Fx23_MirrorBtoT_OnFlipH::
+    ; From the photo at $A800 (tile row 7, column 0, line 0) to `wPhotoImage` + $7F0 (tile row 7, column 15, line 0).
     ld hl, $a800                                  ; $5B37
     ld de, wPhotoImage + $7f0                     ; $5B3A
     ld bc, wPhotoImage + $6fe                     ; $5B3D
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5B40
     ldh [hScratchA], a                            ; $5B42
 
+    ; 16 tiles in each row.
 jr_00a_5b44:
     ld a, $10                                     ; $5B44
     ldh [hScratchB], a                            ; $5B46
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5b48:
     ld a, $08                                     ; $5B48
     ldh [hScratchD], a                            ; $5B4A
@@ -4993,6 +5084,8 @@ jr_00a_5b4c:
     ld l, a                                       ; $5B59
     ld h, HIGH(Cam_BitReverseTbl)                 ; $5B5A
     ld a, [hl]                                    ; $5B5C
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     pop hl                                        ; $5B5D
     ld [de], a                                    ; $5B5E
     ld [bc], a                                    ; $5B5F
@@ -5010,11 +5103,14 @@ jr_00a_5b4c:
     jr z, jr_00a_5b78                             ; $5B6E
 
     ldh [hScratchB], a                            ; $5B70
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5B72
     sub $20                                       ; $5B73
     ld e, a                                       ; $5B75
     jr jr_00a_5b48                                ; $5B76
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5b78:
     ldh a, [hScratchA]                            ; $5B78
     dec a                                         ; $5B7A
@@ -5045,16 +5141,21 @@ jr_00a_5b78:
 ; left-right; reads x 0-127, y 0-55; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv);
 ; effect table slot(s) 24; scratch FF8A-FF8D loops; selected by the game ...
 Fx24_MirrorTtoB_OnFlipH::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a100                                  ; $5B86
     ld de, wPhotoImage + $f0                      ; $5B89
     ld bc, wPhotoImage + $dfe                     ; $5B8C
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5B8F
     ldh [hScratchA], a                            ; $5B91
 
+    ; 16 tiles in each row.
 jr_00a_5b93:
     ld a, $10                                     ; $5B93
     ldh [hScratchB], a                            ; $5B95
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5b97:
     ld a, $08                                     ; $5B97
     ldh [hScratchD], a                            ; $5B99
@@ -5075,6 +5176,8 @@ jr_00a_5b9b:
     ld l, a                                       ; $5BA8
     ld h, HIGH(Cam_BitReverseTbl)                 ; $5BA9
     ld a, [hl]                                    ; $5BAB
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     pop hl                                        ; $5BAC
     ld [de], a                                    ; $5BAD
     ld [bc], a                                    ; $5BAE
@@ -5092,11 +5195,14 @@ jr_00a_5b9b:
     jr z, jr_00a_5bc7                             ; $5BBD
 
     ldh [hScratchB], a                            ; $5BBF
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5BC1
     sub $20                                       ; $5BC2
     ld e, a                                       ; $5BC4
     jr jr_00a_5b97                                ; $5BC5
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5bc7:
     ldh a, [hScratchA]                            ; $5BC7
     dec a                                         ; $5BC9
@@ -5127,16 +5233,23 @@ jr_00a_5bc7:
 ; x 0-127, y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s)
 ; 25; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx25_StretchV2x_OnFlipH::
+    ; From the photo at $A400 (tile row 3, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a400                                  ; $5BD5
     ld de, wPhotoImage + $f0                      ; $5BD8
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5BDB
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5BDD
     ldh [hScratchA], a                            ; $5BDF
 
+    ; 16 tiles in each row.
 jr_00a_5be1:
     ld a, $10                                     ; $5BE1
     ldh [hScratchB], a                            ; $5BE3
 
+    ; 4 source lines a tile, each written to two lines: half a tile doubled in height.
 jr_00a_5be5:
     ld a, $04                                     ; $5BE5
     ldh [hScratchD], a                            ; $5BE7
@@ -5198,11 +5311,14 @@ jr_00a_5c09:
     jr z, jr_00a_5c2e                             ; $5C24
 
     ldh [hScratchB], a                            ; $5C26
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5C28
     sub $20                                       ; $5C29
     ld e, a                                       ; $5C2B
     jr jr_00a_5be5                                ; $5C2C
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5c2e:
     ldh a, [hScratchA]                            ; $5C2E
     dec a                                         ; $5C30
@@ -5232,15 +5348,20 @@ jr_00a_5c2e:
 ; reads x 32-95, y 0-111; grey levels: identity except 36 px that follow the wrong table byte 0A:774D (14336 px); BGB
 ; hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); ...
 Fx26_StretchH2x_OnFlipH::
+    ; From the photo at $A140 (tile row 0, column 4, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a140                                  ; $5C3A
     ld de, wPhotoImage + $f0                      ; $5C3D
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5C40
     ldh [hScratchA], a                            ; $5C42
 
+    ; 8 tiles in each row.
 jr_00a_5c44:
     ld a, $08                                     ; $5C44
     ldh [hScratchB], a                            ; $5C46
 
+    ; 16 bytes a tile (8 lines of 2 planes), each widened to two bytes: half a tile doubled in width.
 jr_00a_5c48:
     ld a, $10                                     ; $5C48
     ldh [hScratchD], a                            ; $5C4A
@@ -5248,12 +5369,16 @@ jr_00a_5c48:
 jr_00a_5c4c:
     ld a, [hl+]                                   ; $5C4C
     ld c, a                                       ; $5C4D
+
+    ; B on `Cam_ZoomX2Mirror_HiTbl`.
     ld b, HIGH(Cam_ZoomX2Mirror_HiTbl)            ; $5C4E
     ld a, [bc]                                    ; $5C50
     ld [de], a                                    ; $5C51
     ld a, e                                       ; $5C52
     sub $10                                       ; $5C53
     ld e, a                                       ; $5C55
+
+    ; B on `Cam_ZoomX2Mirror_LoTbl`.
     ld b, HIGH(Cam_ZoomX2Mirror_LoTbl)            ; $5C56
     ld a, [bc]                                    ; $5C58
     ld [de], a                                    ; $5C59
@@ -5275,6 +5400,7 @@ jr_00a_5c4c:
     ldh [hScratchB], a                            ; $5C6E
     jr jr_00a_5c48                                ; $5C70
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5c72:
     ldh a, [hScratchA]                            ; $5C72
     dec a                                         ; $5C74
@@ -5337,6 +5463,8 @@ Fx27_Zoom2x_OnFlipH_PassTop::
 ; C: group top of the zoom 2x on the flipped photo loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 Fx27_Zoom2x_OnFlipH_GroupTop::
+    ; Lines 0-3 of a source tile, each byte split mirrored (the Mirror tables): its left 4 pixels widened into one
+    ; tile, its right 4 into the tile beside it, each line written twice: half of a 2 x 2 block of tiles.
     ld a, $04                                     ; $5C8E
     ldh [hScratchD], a                            ; $5C90
 
@@ -5390,6 +5518,8 @@ jr_00a_5c92:
     ld a, e                                       ; $5CCA
     sub $10                                       ; $5CCB
     ld e, a                                       ; $5CCD
+
+    ; Lines 4-7 into the two tiles below (the next tile row of the buffer).
     ld a, $04                                     ; $5CCE
     ldh [hScratchD], a                            ; $5CD0
 
@@ -5439,6 +5569,7 @@ jr_00a_5cd2:
     ldh [hScratchD], a                            ; $5D05
     jr nz, jr_00a_5cd2                            ; $5D07
 
+    ; The next source tile (8 in a row): the block two tiles on, right to left.
     ldh a, [hScratchB]                            ; $5D09
     dec a                                         ; $5D0B
     jr z, jr_00a_5d18                             ; $5D0C
@@ -5451,6 +5582,7 @@ jr_00a_5cd2:
     jp Fx27_Zoom2x_OnFlipH_GroupTop               ; $5D15
 
 
+    ; The next source tile row (7 in all), two buffer tile rows down.
 jr_00a_5d18:
     ldh a, [hScratchA]                            ; $5D18
     dec a                                         ; $5D1A
@@ -5515,6 +5647,10 @@ Fx28_Reduce2xTile2x2_FlipH_PassTop::
 ; C: group top of the 2x reduction on the flipped photo loop: sets the column counter $FF8D = 4, then reads the next
 ; tile rows through the lookup table (branch target; code read 2026-10-19)
 Fx28_Reduce2xTile2x2_FlipH_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the
+    ; mirroring table (8 pixels to 4, left-right reversed), the left tile's into the low nibble, the right tile's into
+    ; the high: the pair mirrored. Each byte is written four times: here, 8 tiles to the right, 7 tile rows down, and
+    ; both (the picture tiled 2 x 2).
     ld a, $04                                     ; $5D37
     ldh [hScratchD], a                            ; $5D39
 
@@ -5600,6 +5736,8 @@ jr_00a_5d3b:
     ld a, l                                       ; $5D9D
     sub $10                                       ; $5D9E
     ld l, a                                       ; $5DA0
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $5DA1
     ldh [hScratchD], a                            ; $5DA3
 
@@ -5684,6 +5822,8 @@ jr_00a_5da5:
     ld a, e                                       ; $5E06
     sub $20                                       ; $5E07
     ld e, a                                       ; $5E09
+
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $5E0A
     dec a                                         ; $5E0C
     jr z, jr_00a_5e19                             ; $5E0D
@@ -5696,6 +5836,7 @@ jr_00a_5da5:
     jp Fx28_Reduce2xTile2x2_FlipH_GroupTop        ; $5E16
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_00a_5e19:
     ldh a, [hScratchA]                            ; $5E19
     dec a                                         ; $5E1B
@@ -5816,16 +5957,23 @@ Fx2C_Reduce2xQuadBR_FlipH::
 ; rest of the buffer is left alone); reads x 64-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 2D; scratch FF8A-FF8D loops; ...
 Fx2D_CopyLeftHalf_OnFlipH::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $70 (tile row 0, column 7, line 0).
     ld hl, $a180                                  ; $5E40
     ld de, wPhotoImage + $70                      ; $5E43
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5E46
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5E48
     ldh [hScratchA], a                            ; $5E4A
 
+    ; 8 tiles in each row.
 jr_00a_5e4c:
     ld a, $08                                     ; $5E4C
     ldh [hScratchB], a                            ; $5E4E
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5e50:
     ld a, $08                                     ; $5E50
     ldh [hScratchD], a                            ; $5E52
@@ -5851,11 +5999,14 @@ jr_00a_5e54:
     jr z, jr_00a_5e72                             ; $5E68
 
     ldh [hScratchB], a                            ; $5E6A
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5E6C
     sub $20                                       ; $5E6D
     ld e, a                                       ; $5E6F
     jr jr_00a_5e50                                ; $5E70
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5e72:
     ldh a, [hScratchA]                            ; $5E72
     dec a                                         ; $5E74
@@ -5886,16 +6037,23 @@ jr_00a_5e72:
 ; rest of the buffer is left alone); reads x 0-63, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 2E; scratch FF8A-FF8D loops; ...
 Fx2E_CopyRightHalf_OnFlipH::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a100                                  ; $5E7F
     ld de, wPhotoImage + $f0                      ; $5E82
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5E85
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $5E87
     ldh [hScratchA], a                            ; $5E89
 
+    ; 8 tiles in each row.
 jr_00a_5e8b:
     ld a, $08                                     ; $5E8B
     ldh [hScratchB], a                            ; $5E8D
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5e8f:
     ld a, $08                                     ; $5E8F
     ldh [hScratchD], a                            ; $5E91
@@ -5921,11 +6079,14 @@ jr_00a_5e93:
     jr z, jr_00a_5eb1                             ; $5EA7
 
     ldh [hScratchB], a                            ; $5EA9
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5EAB
     sub $20                                       ; $5EAC
     ld e, a                                       ; $5EAE
     jr jr_00a_5e8f                                ; $5EAF
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5eb1:
     ldh a, [hScratchA]                            ; $5EB1
     dec a                                         ; $5EB3
@@ -5958,16 +6119,23 @@ jr_00a_5eb1:
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 2F; scratch FF8A-FF8D loops;
 ; never ...
 Fx2F_CopyTopHalf_OnFlipH::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a100                                  ; $5EBF
     ld de, wPhotoImage + $f0                      ; $5EC2
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5EC5
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5EC7
     ldh [hScratchA], a                            ; $5EC9
 
+    ; 16 tiles in each row.
 jr_00a_5ecb:
     ld a, $10                                     ; $5ECB
     ldh [hScratchB], a                            ; $5ECD
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5ecf:
     ld a, $08                                     ; $5ECF
     ldh [hScratchD], a                            ; $5ED1
@@ -5993,11 +6161,14 @@ jr_00a_5ed3:
     jr z, jr_00a_5ef1                             ; $5EE7
 
     ldh [hScratchB], a                            ; $5EE9
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5EEB
     sub $20                                       ; $5EEC
     ld e, a                                       ; $5EEE
     jr jr_00a_5ecf                                ; $5EEF
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5ef1:
     ldh a, [hScratchA]                            ; $5EF1
     dec a                                         ; $5EF3
@@ -6027,16 +6198,23 @@ jr_00a_5ef1:
 ; rest of the buffer is left alone); reads x 0-127, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 30; scratch FF8A-FF8D loops; ...
 Fx30_CopyBottomHalf_OnFlipH::
+    ; From the photo at $A800 (tile row 7, column 0, line 0) to `wPhotoImage` + $7F0 (tile row 7, column 15, line 0).
     ld hl, $a800                                  ; $5EFC
     ld de, wPhotoImage + $7f0                     ; $5EFF
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5F02
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5F04
     ldh [hScratchA], a                            ; $5F06
 
+    ; 16 tiles in each row.
 jr_00a_5f08:
     ld a, $10                                     ; $5F08
     ldh [hScratchB], a                            ; $5F0A
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5f0c:
     ld a, $08                                     ; $5F0C
     ldh [hScratchD], a                            ; $5F0E
@@ -6062,11 +6240,14 @@ jr_00a_5f10:
     jr z, jr_00a_5f2e                             ; $5F24
 
     ldh [hScratchB], a                            ; $5F26
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5F28
     sub $20                                       ; $5F29
     ld e, a                                       ; $5F2B
     jr jr_00a_5f0c                                ; $5F2C
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5f2e:
     ldh a, [hScratchA]                            ; $5F2E
     dec a                                         ; $5F30
@@ -6096,16 +6277,23 @@ jr_00a_5f2e:
 ; rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 31; scratch FF8A-FF8D loops; ...
 Fx31_CopyQuads_TR_BL_OnFlipH::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a100                                  ; $5F39
     ld de, wPhotoImage + $f0                      ; $5F3C
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5F3F
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5F41
     ldh [hScratchA], a                            ; $5F43
 
+    ; 8 tiles in each row.
 jr_00a_5f45:
     ld a, $08                                     ; $5F45
     ldh [hScratchB], a                            ; $5F47
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5f49:
     ld a, $08                                     ; $5F49
     ldh [hScratchD], a                            ; $5F4B
@@ -6131,11 +6319,14 @@ jr_00a_5f4d:
     jr z, jr_00a_5f6b                             ; $5F61
 
     ldh [hScratchB], a                            ; $5F63
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5F65
     sub $20                                       ; $5F66
     ld e, a                                       ; $5F68
     jr jr_00a_5f49                                ; $5F69
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5f6b:
     ldh a, [hScratchA]                            ; $5F6B
     dec a                                         ; $5F6D
@@ -6219,16 +6410,23 @@ jr_00a_5fac:
 ; the rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 32; scratch FF8A-FF8D ...
 Fx32_CopyQuads_TR_BL_BR_OnFlipH::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a100                                  ; $5FB9
     ld de, wPhotoImage + $f0                      ; $5FBC
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $5FBF
+
+    ; 7 tile rows.
     ld a, $07                                     ; $5FC1
     ldh [hScratchA], a                            ; $5FC3
 
+    ; 8 tiles in each row.
 jr_00a_5fc5:
     ld a, $08                                     ; $5FC5
     ldh [hScratchB], a                            ; $5FC7
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_5fc9:
     ld a, $08                                     ; $5FC9
     ldh [hScratchD], a                            ; $5FCB
@@ -6254,11 +6452,14 @@ jr_00a_5fcd:
     jr z, jr_00a_5feb                             ; $5FE1
 
     ldh [hScratchB], a                            ; $5FE3
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $5FE5
     sub $20                                       ; $5FE6
     ld e, a                                       ; $5FE8
     jr jr_00a_5fc9                                ; $5FE9
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_5feb:
     ldh a, [hScratchA]                            ; $5FEB
     dec a                                         ; $5FED
@@ -6341,16 +6542,23 @@ jr_00a_602c:
 ; rest of the buffer is left alone); reads x 0-127, y 0-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 33; scratch FF8A-FF8D loops; ...
 Fx33_CopyTop10Rows_OnFlipH::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a100                                  ; $6037
     ld de, wPhotoImage + $f0                      ; $603A
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $603D
+
+    ; 10 tile rows.
     ld a, $0a                                     ; $603F
     ldh [hScratchA], a                            ; $6041
 
+    ; 16 tiles in each row.
 jr_00a_6043:
     ld a, $10                                     ; $6043
     ldh [hScratchB], a                            ; $6045
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6047:
     ld a, $08                                     ; $6047
     ldh [hScratchD], a                            ; $6049
@@ -6376,11 +6584,14 @@ jr_00a_604b:
     jr z, jr_00a_6069                             ; $605F
 
     ldh [hScratchB], a                            ; $6061
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $6063
     sub $20                                       ; $6064
     ld e, a                                       ; $6066
     jr jr_00a_6047                                ; $6067
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_6069:
     ldh a, [hScratchA]                            ; $6069
     dec a                                         ; $606B
@@ -6410,16 +6621,24 @@ jr_00a_6069:
 ; rest of the buffer is left alone); reads x 0-127, y 80-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 34; scratch FF8A-FF8D loops; ...
 Fx34_CopyBottom4Rows_OnFlipH::
+    ; From the photo at $AB00 (tile row 10, column 0, line 0) to `wPhotoImage` + $AF0 (tile row 10, column 15, line
+    ; 0).
     ld hl, $ab00                                  ; $6074
     ld de, wPhotoImage + $af0                     ; $6077
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $607A
+
+    ; 4 tile rows.
     ld a, $04                                     ; $607C
     ldh [hScratchA], a                            ; $607E
 
+    ; 16 tiles in each row.
 jr_00a_6080:
     ld a, $10                                     ; $6080
     ldh [hScratchB], a                            ; $6082
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6084:
     ld a, $08                                     ; $6084
     ldh [hScratchD], a                            ; $6086
@@ -6445,11 +6664,14 @@ jr_00a_6088:
     jr z, jr_00a_60a6                             ; $609C
 
     ldh [hScratchB], a                            ; $609E
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $60A0
     sub $20                                       ; $60A1
     ld e, a                                       ; $60A3
     jr jr_00a_6084                                ; $60A4
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_60a6:
     ldh a, [hScratchA]                            ; $60A6
     dec a                                         ; $60A8
@@ -6480,16 +6702,23 @@ jr_00a_60a6:
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 35; scratch FF8A-FF8D loops;
 ; never ...
 Fx35_CopyTop4Rows_OnFlipH::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a100                                  ; $60B1
     ld de, wPhotoImage + $f0                      ; $60B4
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $60B7
+
+    ; 4 tile rows.
     ld a, $04                                     ; $60B9
     ldh [hScratchA], a                            ; $60BB
 
+    ; 16 tiles in each row.
 jr_00a_60bd:
     ld a, $10                                     ; $60BD
     ldh [hScratchB], a                            ; $60BF
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_60c1:
     ld a, $08                                     ; $60C1
     ldh [hScratchD], a                            ; $60C3
@@ -6515,11 +6744,14 @@ jr_00a_60c5:
     jr z, jr_00a_60e3                             ; $60D9
 
     ldh [hScratchB], a                            ; $60DB
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $60DD
     sub $20                                       ; $60DE
     ld e, a                                       ; $60E0
     jr jr_00a_60c1                                ; $60E1
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_60e3:
     ldh a, [hScratchA]                            ; $60E3
     dec a                                         ; $60E5
@@ -6549,16 +6781,23 @@ jr_00a_60e3:
 ; the rest of the buffer is left alone); reads x 0-127, y 32-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 36; scratch FF8A-FF8D ...
 Fx36_CopyBottom10Rows_OnFlipH::
+    ; From the photo at $A500 (tile row 4, column 0, line 0) to `wPhotoImage` + $4F0 (tile row 4, column 15, line 0).
     ld hl, $a500                                  ; $60EE
     ld de, wPhotoImage + $4f0                     ; $60F1
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $60F4
+
+    ; 10 tile rows.
     ld a, $0a                                     ; $60F6
     ldh [hScratchA], a                            ; $60F8
 
+    ; 16 tiles in each row.
 jr_00a_60fa:
     ld a, $10                                     ; $60FA
     ldh [hScratchB], a                            ; $60FC
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_60fe:
     ld a, $08                                     ; $60FE
     ldh [hScratchD], a                            ; $6100
@@ -6584,11 +6823,14 @@ jr_00a_6102:
     jr z, jr_00a_6120                             ; $6116
 
     ldh [hScratchB], a                            ; $6118
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $611A
     sub $20                                       ; $611B
     ld e, a                                       ; $611D
     jr jr_00a_60fe                                ; $611E
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_6120:
     ldh a, [hScratchA]                            ; $6120
     dec a                                         ; $6122
@@ -6618,16 +6860,23 @@ jr_00a_6120:
 ; of the buffer is left alone); reads x 24-103, y 24-87; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 37; scratch FF8A-FF8D loops; ...
 Fx37_CopyWindow_OnFlipH::
+    ; From the photo at $A430 (tile row 3, column 3, line 0) to `wPhotoImage` + $3C0 (tile row 3, column 12, line 0).
     ld hl, $a430                                  ; $612B
     ld de, wPhotoImage + $3c0                     ; $612E
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6131
+
+    ; 8 tile rows.
     ld a, $08                                     ; $6133
     ldh [hScratchA], a                            ; $6135
 
+    ; 10 tiles in each row.
 jr_00a_6137:
     ld a, $0a                                     ; $6137
     ldh [hScratchB], a                            ; $6139
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_613b:
     ld a, $08                                     ; $613B
     ldh [hScratchD], a                            ; $613D
@@ -6653,11 +6902,14 @@ jr_00a_613f:
     jr z, jr_00a_615d                             ; $6153
 
     ldh [hScratchB], a                            ; $6155
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $6157
     sub $20                                       ; $6158
     ld e, a                                       ; $615A
     jr jr_00a_613b                                ; $615B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_615d:
     ldh a, [hScratchA]                            ; $615D
     dec a                                         ; $615F
@@ -6689,16 +6941,23 @@ jr_00a_615d:
 ; of the buffer is left alone); reads x 0-63, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 38; scratch FF8A-FF8D loops; ...
 Fx38_CopyQuadBR_OnFlipH::
+    ; From the photo at $A800 (tile row 7, column 0, line 0) to `wPhotoImage` + $7F0 (tile row 7, column 15, line 0).
     ld hl, $a800                                  ; $616B
     ld de, wPhotoImage + $7f0                     ; $616E
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6171
+
+    ; 7 tile rows.
     ld a, $07                                     ; $6173
     ldh [hScratchA], a                            ; $6175
 
+    ; 8 tiles in each row.
 jr_00a_6177:
     ld a, $08                                     ; $6177
     ldh [hScratchB], a                            ; $6179
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_617b:
     ld a, $08                                     ; $617B
     ldh [hScratchD], a                            ; $617D
@@ -6724,11 +6983,14 @@ jr_00a_617f:
     jr z, jr_00a_619d                             ; $6193
 
     ldh [hScratchB], a                            ; $6195
+
+    ; The next tile goes one column to the left: the row is written right to left.
     ld a, e                                       ; $6197
     sub $20                                       ; $6198
     ld e, a                                       ; $619A
     jr jr_00a_617b                                ; $619B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_619d:
     ldh a, [hScratchA]                            ; $619D
     dec a                                         ; $619F
@@ -6842,17 +7104,23 @@ Fx3F_Nop::
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 40; scratch FF8A-FF8D loops;
 ; selected by the game (06:60DB); was Fx40_Copy_A100toCD0E
 Fx40_FlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $61B2
     ld bc, wPhotoImage + $d0e                     ; $61B5
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $61B8
     ldh [hScratchA], a                            ; $61BA
 
+    ; 16 tiles in each row.
 jr_00a_61bc:
     ld a, $10                                     ; $61BC
     ldh [hScratchB], a                            ; $61BE
 
 jr_00a_61c0:
     ld a, [hl+]                                   ; $61C0
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $61C1
     inc c                                         ; $61C2
     ld a, [hl+]                                   ; $61C3
@@ -6926,6 +7194,7 @@ jr_00a_61c0:
     ld c, a                                       ; $620A
     jr jr_00a_61c0                                ; $620B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_620d:
     ldh a, [hScratchA]                            ; $620D
     dec a                                         ; $620F
@@ -6956,16 +7225,23 @@ jr_00a_620d:
 ; reads x 64-127, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
 ; slot(s) 41; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx41_MirrorRtoL_OnFlipV::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $D8E (tile row 13, column 8, line 7).
     ld hl, $a180                                  ; $621B
     ld de, wPhotoImage + $d8e                     ; $621E
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6221
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6223
     ldh [hScratchA], a                            ; $6225
 
+    ; 8 tiles in each row.
 jr_00a_6227:
     ld a, $08                                     ; $6227
     ldh [hScratchB], a                            ; $6229
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_622b:
     ld a, $08                                     ; $622B
     ldh [hScratchD], a                            ; $622D
@@ -6977,6 +7253,8 @@ jr_00a_622f:
     ld a, [bc]                                    ; $6232
     ld c, a                                       ; $6233
     ld a, e                                       ; $6234
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $6235
     ld e, a                                       ; $6237
     ld a, c                                       ; $6238
@@ -7009,6 +7287,7 @@ jr_00a_622f:
     ldh [hScratchB], a                            ; $6258
     jr jr_00a_622b                                ; $625A
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_625c:
     ldh a, [hScratchA]                            ; $625C
     dec a                                         ; $625E
@@ -7038,16 +7317,23 @@ jr_00a_625c:
 ; reads x 0-63, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
 ; slot(s) 42; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx42_MirrorLtoR_OnFlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $6269
     ld de, wPhotoImage + $d0e                     ; $626C
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
     ld b, HIGH(Cam_BitReverseTbl)                 ; $626F
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6271
     ldh [hScratchA], a                            ; $6273
 
+    ; 8 tiles in each row.
 jr_00a_6275:
     ld a, $08                                     ; $6275
     ldh [hScratchB], a                            ; $6277
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6279:
     ld a, $08                                     ; $6279
     ldh [hScratchD], a                            ; $627B
@@ -7059,6 +7345,8 @@ jr_00a_627d:
     ld a, [bc]                                    ; $6280
     ld c, a                                       ; $6281
     ld a, e                                       ; $6282
+
+    ; The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
     xor $f0                                       ; $6283
     ld e, a                                       ; $6285
     ld a, c                                       ; $6286
@@ -7091,6 +7379,7 @@ jr_00a_627d:
     ldh [hScratchB], a                            ; $62A6
     jr jr_00a_6279                                ; $62A8
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_62aa:
     ldh a, [hScratchA]                            ; $62AA
     dec a                                         ; $62AC
@@ -7121,15 +7410,20 @@ jr_00a_62aa:
 ; 0-127, y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 45;
 ; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx45_StretchV2x_FlipV::
+    ; From the photo at $A400 (tile row 3, column 0, line 0) to `wPhotoImage` + $D0C (tile row 13, column 0, line 6).
     ld hl, $a400                                  ; $62B8
     ld de, wPhotoImage + $d0c                     ; $62BB
+
+    ; 7 tile rows.
     ld a, $07                                     ; $62BE
     ldh [hScratchA], a                            ; $62C0
 
+    ; 16 tiles in each row.
 jr_00a_62c2:
     ld a, $10                                     ; $62C2
     ldh [hScratchB], a                            ; $62C4
 
+    ; 4 source lines a tile, each written to two lines: half a tile doubled in height.
 jr_00a_62c6:
     ld a, $04                                     ; $62C6
     ldh [hScratchD], a                            ; $62C8
@@ -7192,6 +7486,7 @@ jr_00a_62e9:
     inc d                                         ; $630A
     jr jr_00a_62c6                                ; $630B
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_630d:
     ldh a, [hScratchA]                            ; $630D
     dec a                                         ; $630F
@@ -7220,15 +7515,20 @@ jr_00a_630d:
 ; reads x 32-95, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
 ; slot(s) 46; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
 Fx46_StretchH2x_OnFlipV::
+    ; From the photo at $A140 (tile row 0, column 4, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a140                                  ; $6318
     ld de, wPhotoImage + $d0e                     ; $631B
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $631E
     ldh [hScratchA], a                            ; $6320
 
+    ; 8 tiles in each row.
 jr_00a_6322:
     ld a, $08                                     ; $6322
     ldh [hScratchB], a                            ; $6324
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6326:
     ld a, $08                                     ; $6326
     ldh [hScratchD], a                            ; $6328
@@ -7236,6 +7536,8 @@ jr_00a_6326:
 jr_00a_632a:
     ld a, [hl+]                                   ; $632A
     ld c, a                                       ; $632B
+
+    ; The zoom tables: the left 4 pixels of a byte widened to 8 (Hi), then the right 4 (Lo).
     ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $632C
     ld a, [bc]                                    ; $632E
     ld [de], a                                    ; $632F
@@ -7275,6 +7577,7 @@ jr_00a_632a:
     ldh [hScratchB], a                            ; $635A
     jr jr_00a_6326                                ; $635C
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_635e:
     ldh a, [hScratchA]                            ; $635E
     dec a                                         ; $6360
@@ -7336,6 +7639,8 @@ Fx47_Zoom2x_FlipV_PassTop::
 ; C: group top of the zoom 2x, flipped vertically loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 Fx47_Zoom2x_FlipV_GroupTop::
+    ; Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile
+    ; beside it, each line written twice: half of a 2 x 2 block of tiles.
     ld a, $04                                     ; $6378
     ldh [hScratchD], a                            ; $637A
 
@@ -7389,6 +7694,8 @@ jr_00a_637c:
     ld a, e                                       ; $63B4
     add $10                                       ; $63B5
     ld e, a                                       ; $63B7
+
+    ; Lines 4-7 into the two tiles above (the next tile row of the buffer).
     ld a, $04                                     ; $63B8
     ldh [hScratchD], a                            ; $63BA
 
@@ -7438,6 +7745,7 @@ jr_00a_63bc:
     ldh [hScratchD], a                            ; $63EF
     jr nz, jr_00a_63bc                            ; $63F1
 
+    ; The next source tile (8 in a row): the block two tiles on, left to right.
     ldh a, [hScratchB]                            ; $63F3
     dec a                                         ; $63F5
     jr z, jr_00a_6402                             ; $63F6
@@ -7450,6 +7758,7 @@ jr_00a_63bc:
     jp Fx47_Zoom2x_FlipV_GroupTop                 ; $63FF
 
 
+    ; The next source tile row (7 in all), two buffer tile rows up.
 jr_00a_6402:
     ldh a, [hScratchA]                            ; $6402
     dec a                                         ; $6404
@@ -7514,6 +7823,9 @@ Fx48_Reduce2xTile2x2_FlipV_PassTop::
 ; C: group top of the 2x reduction, flipped vertically loop: sets the column counter $FF8D = 4, then reads the next
 ; tile rows through the lookup table (branch target; code read 2026-10-19)
 Fx48_Reduce2xTile2x2_FlipV_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up. Each
+    ; byte is written four times: here, 8 tiles to the right, 7 tile rows down, and both (the picture tiled 2 x 2).
     ld a, $04                                     ; $6421
     ldh [hScratchD], a                            ; $6423
 
@@ -7601,6 +7913,8 @@ jr_00a_6425:
     ld a, l                                       ; $6489
     sub $10                                       ; $648A
     ld l, a                                       ; $648C
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $648D
     ldh [hScratchD], a                            ; $648F
 
@@ -7684,6 +7998,7 @@ jr_00a_6491:
     ldh [hScratchD], a                            ; $64F0
     jr nz, jr_00a_6491                            ; $64F2
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $64F4
     dec a                                         ; $64F6
     jr z, jr_00a_6507                             ; $64F7
@@ -7699,6 +8014,7 @@ jr_00a_6491:
     jp Fx48_Reduce2xTile2x2_FlipV_GroupTop        ; $6504
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_00a_6507:
     ldh a, [hScratchA]                            ; $6507
     dec a                                         ; $6509
@@ -7819,21 +8135,28 @@ Fx4C_Reduce2xQuadBR_FlipV::
 ; rest of the buffer is left alone); reads x 0-63, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 4D; scratch FF8A-FF8D loops; ...
 Fx4D_CopyLeftHalf_OnFlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $652E
     ld bc, wPhotoImage + $d0e                     ; $6531
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6534
     ldh [hScratchA], a                            ; $6536
 
+    ; 8 tiles in each row.
 jr_00a_6538:
     ld a, $08                                     ; $6538
     ldh [hScratchB], a                            ; $653A
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_653c:
     ld a, $08                                     ; $653C
     ldh [hScratchD], a                            ; $653E
 
 jr_00a_6540:
     ld a, [hl+]                                   ; $6540
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6541
     inc c                                         ; $6542
     ld a, [hl+]                                   ; $6543
@@ -7856,6 +8179,7 @@ jr_00a_6540:
     ld c, a                                       ; $6559
     jr jr_00a_653c                                ; $655A
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_655c:
     ldh a, [hScratchA]                            ; $655C
     dec a                                         ; $655E
@@ -7887,21 +8211,28 @@ jr_00a_655c:
 ; rest of the buffer is left alone); reads x 64-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 4E; scratch FF8A-FF8D loops; ...
 Fx4E_CopyRightHalf_OnFlipV::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $D8E (tile row 13, column 8, line 7).
     ld hl, $a180                                  ; $656A
     ld bc, wPhotoImage + $d8e                     ; $656D
+
+    ; 14 tile rows.
     ld a, $0e                                     ; $6570
     ldh [hScratchA], a                            ; $6572
 
+    ; 8 tiles in each row.
 jr_00a_6574:
     ld a, $08                                     ; $6574
     ldh [hScratchB], a                            ; $6576
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6578:
     ld a, $08                                     ; $6578
     ldh [hScratchD], a                            ; $657A
 
 jr_00a_657c:
     ld a, [hl+]                                   ; $657C
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $657D
     inc c                                         ; $657E
     ld a, [hl+]                                   ; $657F
@@ -7924,6 +8255,7 @@ jr_00a_657c:
     ld c, a                                       ; $6595
     jr jr_00a_6578                                ; $6596
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_6598:
     ldh a, [hScratchA]                            ; $6598
     dec a                                         ; $659A
@@ -7954,21 +8286,28 @@ jr_00a_6598:
 ; rest of the buffer is left alone); reads x 0-127, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 4F; scratch FF8A-FF8D loops; ...
 Fx4F_CopyTopHalf_OnFlipV::
+    ; From the photo at $A800 (tile row 7, column 0, line 0) to `wPhotoImage` + $60E (tile row 6, column 0, line 7).
     ld hl, $a800                                  ; $65A5
     ld bc, wPhotoImage + $60e                     ; $65A8
+
+    ; 7 tile rows.
     ld a, $07                                     ; $65AB
     ldh [hScratchA], a                            ; $65AD
 
+    ; 16 tiles in each row.
 jr_00a_65af:
     ld a, $10                                     ; $65AF
     ldh [hScratchB], a                            ; $65B1
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_65b3:
     ld a, $08                                     ; $65B3
     ldh [hScratchD], a                            ; $65B5
 
 jr_00a_65b7:
     ld a, [hl+]                                   ; $65B7
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $65B8
     inc c                                         ; $65B9
     ld a, [hl+]                                   ; $65BA
@@ -7991,6 +8330,7 @@ jr_00a_65b7:
     ld c, a                                       ; $65D0
     jr jr_00a_65b3                                ; $65D1
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_65d3:
     ldh a, [hScratchA]                            ; $65D3
     dec a                                         ; $65D5
@@ -8020,21 +8360,28 @@ jr_00a_65d3:
 ; rest of the buffer is left alone); reads x 0-127, y 0-55; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 50; scratch FF8A-FF8D loops; ...
 Fx50_CopyBottomHalf_OnFlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $65DE
     ld bc, wPhotoImage + $d0e                     ; $65E1
+
+    ; 7 tile rows.
     ld a, $07                                     ; $65E4
     ldh [hScratchA], a                            ; $65E6
 
+    ; 16 tiles in each row.
 jr_00a_65e8:
     ld a, $10                                     ; $65E8
     ldh [hScratchB], a                            ; $65EA
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_65ec:
     ld a, $08                                     ; $65EC
     ldh [hScratchD], a                            ; $65EE
 
 jr_00a_65f0:
     ld a, [hl+]                                   ; $65F0
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $65F1
     inc c                                         ; $65F2
     ld a, [hl+]                                   ; $65F3
@@ -8057,6 +8404,7 @@ jr_00a_65f0:
     ld c, a                                       ; $6609
     jr jr_00a_65ec                                ; $660A
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_660c:
     ldh a, [hScratchA]                            ; $660C
     dec a                                         ; $660E
@@ -8086,21 +8434,28 @@ jr_00a_660c:
 ; the rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 51; scratch FF8A-FF8D loops; ...
 Fx51_CopyQuads_TR_BL_OnFlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $6617
     ld bc, wPhotoImage + $d0e                     ; $661A
+
+    ; 7 tile rows.
     ld a, $07                                     ; $661D
     ldh [hScratchA], a                            ; $661F
 
+    ; 8 tiles in each row.
 jr_00a_6621:
     ld a, $08                                     ; $6621
     ldh [hScratchB], a                            ; $6623
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6625:
     ld a, $08                                     ; $6625
     ldh [hScratchD], a                            ; $6627
 
 jr_00a_6629:
     ld a, [hl+]                                   ; $6629
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $662A
     inc c                                         ; $662B
     ld a, [hl+]                                   ; $662C
@@ -8123,6 +8478,7 @@ jr_00a_6629:
     ld c, a                                       ; $6642
     jr jr_00a_6625                                ; $6643
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_6645:
     ldh a, [hScratchA]                            ; $6645
     dec a                                         ; $6647
@@ -8203,21 +8559,28 @@ jr_00a_6682:
 ; the rest of the buffer is left alone); reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 52; scratch FF8A-FF8D ...
 Fx52_CopyQuads_TR_BL_BR_OnFlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $668F
     ld bc, wPhotoImage + $d0e                     ; $6692
+
+    ; 7 tile rows.
     ld a, $07                                     ; $6695
     ldh [hScratchA], a                            ; $6697
 
+    ; 16 tiles in each row.
 jr_00a_6699:
     ld a, $10                                     ; $6699
     ldh [hScratchB], a                            ; $669B
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_669d:
     ld a, $08                                     ; $669D
     ldh [hScratchD], a                            ; $669F
 
 jr_00a_66a1:
     ld a, [hl+]                                   ; $66A1
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $66A2
     inc c                                         ; $66A3
     ld a, [hl+]                                   ; $66A4
@@ -8240,6 +8603,7 @@ jr_00a_66a1:
     ld c, a                                       ; $66BA
     jr jr_00a_669d                                ; $66BB
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_66bd:
     ldh a, [hScratchA]                            ; $66BD
     dec a                                         ; $66BF
@@ -8318,21 +8682,28 @@ jr_00a_66f7:
 ; rest of the buffer is left alone); reads x 0-127, y 32-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 53; scratch FF8A-FF8D loops; ...
 Fx53_CopyTop10Rows_OnFlipV::
+    ; From the photo at $A500 (tile row 4, column 0, line 0) to `wPhotoImage` + $90E (tile row 9, column 0, line 7).
     ld hl, $a500                                  ; $6704
     ld bc, wPhotoImage + $90e                     ; $6707
+
+    ; 10 tile rows.
     ld a, $0a                                     ; $670A
     ldh [hScratchA], a                            ; $670C
 
+    ; 16 tiles in each row.
 jr_00a_670e:
     ld a, $10                                     ; $670E
     ldh [hScratchB], a                            ; $6710
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6712:
     ld a, $08                                     ; $6712
     ldh [hScratchD], a                            ; $6714
 
 jr_00a_6716:
     ld a, [hl+]                                   ; $6716
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6717
     inc c                                         ; $6718
     ld a, [hl+]                                   ; $6719
@@ -8355,6 +8726,7 @@ jr_00a_6716:
     ld c, a                                       ; $672F
     jr jr_00a_6712                                ; $6730
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_6732:
     ldh a, [hScratchA]                            ; $6732
     dec a                                         ; $6734
@@ -8384,21 +8756,28 @@ jr_00a_6732:
 ; rest of the buffer is left alone); reads x 0-127, y 0-31; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 54; scratch FF8A-FF8D loops; ...
 Fx54_CopyBottom4Rows_OnFlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $673D
     ld bc, wPhotoImage + $d0e                     ; $6740
+
+    ; 4 tile rows.
     ld a, $04                                     ; $6743
     ldh [hScratchA], a                            ; $6745
 
+    ; 16 tiles in each row.
 jr_00a_6747:
     ld a, $10                                     ; $6747
     ldh [hScratchB], a                            ; $6749
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_674b:
     ld a, $08                                     ; $674B
     ldh [hScratchD], a                            ; $674D
 
 jr_00a_674f:
     ld a, [hl+]                                   ; $674F
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6750
     inc c                                         ; $6751
     ld a, [hl+]                                   ; $6752
@@ -8421,6 +8800,7 @@ jr_00a_674f:
     ld c, a                                       ; $6768
     jr jr_00a_674b                                ; $6769
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_676b:
     ldh a, [hScratchA]                            ; $676B
     dec a                                         ; $676D
@@ -8450,21 +8830,28 @@ jr_00a_676b:
 ; rest of the buffer is left alone); reads x 0-127, y 80-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 55; scratch FF8A-FF8D loops; ...
 Fx55_CopyTop4Rows_OnFlipV::
+    ; From the photo at $AB00 (tile row 10, column 0, line 0) to `wPhotoImage` + $30E (tile row 3, column 0, line 7).
     ld hl, $ab00                                  ; $6776
     ld bc, wPhotoImage + $30e                     ; $6779
+
+    ; 4 tile rows.
     ld a, $04                                     ; $677C
     ldh [hScratchA], a                            ; $677E
 
+    ; 16 tiles in each row.
 jr_00a_6780:
     ld a, $10                                     ; $6780
     ldh [hScratchB], a                            ; $6782
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6784:
     ld a, $08                                     ; $6784
     ldh [hScratchD], a                            ; $6786
 
 jr_00a_6788:
     ld a, [hl+]                                   ; $6788
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6789
     inc c                                         ; $678A
     ld a, [hl+]                                   ; $678B
@@ -8487,6 +8874,7 @@ jr_00a_6788:
     ld c, a                                       ; $67A1
     jr jr_00a_6784                                ; $67A2
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_67a4:
     ldh a, [hScratchA]                            ; $67A4
     dec a                                         ; $67A6
@@ -8516,21 +8904,28 @@ jr_00a_67a4:
 ; the rest of the buffer is left alone); reads x 0-127, y 0-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 56; scratch FF8A-FF8D loops; ...
 Fx56_CopyBottom10Rows_OnFlipV::
+    ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $67AF
     ld bc, wPhotoImage + $d0e                     ; $67B2
+
+    ; 10 tile rows.
     ld a, $0a                                     ; $67B5
     ldh [hScratchA], a                            ; $67B7
 
+    ; 16 tiles in each row.
 jr_00a_67b9:
     ld a, $10                                     ; $67B9
     ldh [hScratchB], a                            ; $67BB
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_67bd:
     ld a, $08                                     ; $67BD
     ldh [hScratchD], a                            ; $67BF
 
 jr_00a_67c1:
     ld a, [hl+]                                   ; $67C1
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $67C2
     inc c                                         ; $67C3
     ld a, [hl+]                                   ; $67C4
@@ -8553,6 +8948,7 @@ jr_00a_67c1:
     ld c, a                                       ; $67DA
     jr jr_00a_67bd                                ; $67DB
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_67dd:
     ldh a, [hScratchA]                            ; $67DD
     dec a                                         ; $67DF
@@ -8582,21 +8978,28 @@ jr_00a_67dd:
 ; of the buffer is left alone); reads x 24-103, y 24-87; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 57; scratch FF8A-FF8D loops; ...
 Fx57_CopyWindow_OnFlipV::
+    ; From the photo at $A430 (tile row 3, column 3, line 0) to `wPhotoImage` + $A3E (tile row 10, column 3, line 7).
     ld hl, $a430                                  ; $67E8
     ld bc, wPhotoImage + $a3e                     ; $67EB
+
+    ; 8 tile rows.
     ld a, $08                                     ; $67EE
     ldh [hScratchA], a                            ; $67F0
 
+    ; 10 tiles in each row.
 jr_00a_67f2:
     ld a, $0a                                     ; $67F2
     ldh [hScratchB], a                            ; $67F4
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_67f6:
     ld a, $08                                     ; $67F6
     ldh [hScratchD], a                            ; $67F8
 
 jr_00a_67fa:
     ld a, [hl+]                                   ; $67FA
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $67FB
     inc c                                         ; $67FC
     ld a, [hl+]                                   ; $67FD
@@ -8619,6 +9022,7 @@ jr_00a_67fa:
     ld c, a                                       ; $6813
     jr jr_00a_67f6                                ; $6814
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_6816:
     ldh a, [hScratchA]                            ; $6816
     dec a                                         ; $6818
@@ -8650,21 +9054,28 @@ jr_00a_6816:
 ; of the buffer is left alone); reads x 64-127, y 0-55; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 58; scratch FF8A-FF8D loops; ...
 Fx58_CopyQuadBR_OnFlipV::
+    ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $D8E (tile row 13, column 8, line 7).
     ld hl, $a180                                  ; $6824
     ld bc, wPhotoImage + $d8e                     ; $6827
+
+    ; 7 tile rows.
     ld a, $07                                     ; $682A
     ldh [hScratchA], a                            ; $682C
 
+    ; 8 tiles in each row.
 jr_00a_682e:
     ld a, $08                                     ; $682E
     ldh [hScratchB], a                            ; $6830
 
+    ; 8 lines of 2 bytes (the two bit planes) in each tile.
 jr_00a_6832:
     ld a, $08                                     ; $6832
     ldh [hScratchD], a                            ; $6834
 
 jr_00a_6836:
     ld a, [hl+]                                   ; $6836
+
+    ; Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down.
     ld [bc], a                                    ; $6837
     inc c                                         ; $6838
     ld a, [hl+]                                   ; $6839
@@ -8687,6 +9098,7 @@ jr_00a_6836:
     ld c, a                                       ; $684F
     jr jr_00a_6832                                ; $6850
 
+    ; End of a tile row: done after the last, otherwise the pointers to the next row.
 jr_00a_6852:
     ldh a, [hScratchA]                            ; $6852
     dec a                                         ; $6854
@@ -8829,6 +9241,8 @@ FxShared_ReduceBody_G0_PassTop::
 ; C: group top of the shared reduction body, group 0 loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G0_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low.
     ld a, $04                                     ; $6873
     ldh [hScratchD], a                            ; $6875
 
@@ -8876,6 +9290,8 @@ jr_00a_6877:
     ld a, l                                       ; $68AB
     sub $10                                       ; $68AC
     ld l, a                                       ; $68AE
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $68AF
     ldh [hScratchD], a                            ; $68B1
 
@@ -8919,6 +9335,7 @@ jr_00a_68b3:
     ldh [hScratchD], a                            ; $68E2
     jr nz, jr_00a_68b3                            ; $68E4
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $68E6
     dec a                                         ; $68E8
     jr z, jr_00a_68f5                             ; $68E9
@@ -8931,6 +9348,7 @@ jr_00a_68b3:
     jp FxShared_ReduceBody_G0_GroupTop            ; $68F2
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_00a_68f5:
     ldh a, [hScratchA]                            ; $68F5
     dec a                                         ; $68F7
@@ -8994,6 +9412,9 @@ FxShared_ReduceBody_G1_PassTop::
 ; C: group top of the shared reduction body, group 1 loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G1_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the
+    ; mirroring table (8 pixels to 4, left-right reversed), the left tile's into the low nibble, the right tile's into
+    ; the high: the pair mirrored.
     ld a, $04                                     ; $6913
     ldh [hScratchD], a                            ; $6915
 
@@ -9041,6 +9462,8 @@ jr_00a_6917:
     ld a, l                                       ; $694B
     sub $10                                       ; $694C
     ld l, a                                       ; $694E
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $694F
     ldh [hScratchD], a                            ; $6951
 
@@ -9087,6 +9510,8 @@ jr_00a_6953:
     ld a, e                                       ; $6986
     sub $20                                       ; $6987
     ld e, a                                       ; $6989
+
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $698A
     dec a                                         ; $698C
     jr z, jr_00a_6999                             ; $698D
@@ -9099,6 +9524,7 @@ jr_00a_6953:
     jp FxShared_ReduceBody_G1_GroupTop            ; $6996
 
 
+    ; The next pair of source tile rows (7 output tile rows).
 jr_00a_6999:
     ldh a, [hScratchA]                            ; $6999
     dec a                                         ; $699B
@@ -9162,6 +9588,8 @@ FxShared_ReduceBody_G2_PassTop::
 ; C: group top of the shared reduction body, group 2 loop: sets the column counter $FF8D = 4, then reads the next tile
 ; rows through the lookup table (branch target; code read 2026-10-19)
 FxShared_ReduceBody_G2_GroupTop::
+    ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
+    ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up.
     ld a, $04                                     ; $69B7
     ldh [hScratchD], a                            ; $69B9
 
@@ -9211,6 +9639,8 @@ jr_00a_69bb:
     ld a, l                                       ; $69F1
     sub $10                                       ; $69F2
     ld l, a                                       ; $69F4
+
+    ; Output lines 4-7 from the two tiles below (the next source tile row).
     ld a, $04                                     ; $69F5
     ldh [hScratchD], a                            ; $69F7
 
@@ -9256,6 +9686,7 @@ jr_00a_69f9:
     ldh [hScratchD], a                            ; $6A2A
     jr nz, jr_00a_69f9                            ; $6A2C
 
+    ; The next pair of source tiles (8 output tiles in a row).
     ldh a, [hScratchB]                            ; $6A2E
     dec a                                         ; $6A30
     jr z, FxShared_ReduceBody_G2_OuterLoopTail    ; $6A31
