@@ -169,8 +169,10 @@ Gfx_0D_4500_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4600_Mode03_ViewAlbum_State02
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode03_ViewAlbum_State02 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the first album menu item: $C0 bytes (12 tiles) copied to $9380 by
+; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
+; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
+; read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -197,9 +199,10 @@ Gfx_0D_4600_Mode03_ViewAlbum_State02::
 
 ; ================================================================================================================
 ; Gfx_0D_4700_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Named by the code of Album_LoadTilesBank0D (05:6EF2); read in the runs by
-; Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02 ; kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the second album menu item: $C0 bytes (12 tiles) copied to $9440 by
+; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
+; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
+; read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -227,9 +230,10 @@ Gfx_0D_4700_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4800_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Named by the code of Album_LoadTilesBank0D (05:6EFD); read in the runs by
-; Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02 ; kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the third album menu item: $C0 bytes (12 tiles) copied to $9500 by
+; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
+; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
+; read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -257,9 +261,10 @@ Gfx_0D_4800_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4900_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Named by the code of Album_LoadTilesBank0D (05:6F08); read in the runs by
-; Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02 ; kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the fourth album menu item: $C0 bytes (12 tiles) copied to $84C0 by
+; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
+; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
+; read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -287,9 +292,10 @@ Gfx_0D_4900_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4A00_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Named by the code of Album_LoadTilesBank0D (05:6F16); read in the runs by
-; Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02 ; kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the fifth album menu item: $C0 bytes (12 tiles) copied to $8580 by
+; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
+; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
+; read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -317,9 +323,10 @@ Gfx_0D_4A00_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4B00_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Named by the code of Album_LoadTilesBank0D (05:6F21); read in the runs by
-; Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02 ; kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the sixth album menu item: $C0 bytes (12 tiles) copied to $8640 by
+; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
+; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
+; read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -815,9 +822,9 @@ Gfx_0D_6000_Mode03_ViewAlbum_State0A::
 
 ; ================================================================================================================
 ; Gfx_0D_6400_Mode03_ViewAlbum_State0A
-; Hello Kitty Pocket Camera: Named by the code of Mode03_State0A, Print_LoadFrameGfx (05:6645 01:6986); read in
-; the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B ; kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The text editor's keyboard data for the odd-numbered photos: $460 bytes copied to
+; $C000 by `Print_LoadFrameGfx` (the even-numbered photos use $0D:6000, $400 bytes) when the album's text editor
+; opens (mode $03 state $0A).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

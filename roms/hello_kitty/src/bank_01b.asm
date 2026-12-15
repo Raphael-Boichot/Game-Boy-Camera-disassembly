@@ -93,8 +93,9 @@ Frame_1B_5180_WildFrameSides::
 
 ; ================================================================================================================
 ; Gfx_1B_5800_Mode0B_NameCardEdit_State04
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode0B_NameCardEdit_State04 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the name card editor's photos field: $E0 bytes (14 tiles) copied to $8800
+; when the field opens (`Mode0B_State03`), with its window map of bank $22; the last $20 bytes of the block are
+; not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State03
 ; ================================================================================================================
@@ -122,8 +123,9 @@ Gfx_1B_5800_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Gfx_1B_5900_Mode0B_NameCardEdit_State08
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode0B_NameCardEdit_State08 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the name card editor's name field: $E0 bytes (14 tiles) copied to $8800 when
+; the field opens (`Mode0B_State07`), with its window map of bank $22; the last $20 bytes of the block are not
+; read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State07
 ; ================================================================================================================
@@ -151,8 +153,9 @@ Gfx_1B_5900_Mode0B_NameCardEdit_State08::
 
 ; ================================================================================================================
 ; Gfx_1B_5A00_Mode0B_NameCardEdit_State0C
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode0B_NameCardEdit_State0C ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the name card editor's birthday field: $E0 bytes (14 tiles) copied to $8800
+; when the field opens (`Mode0B_State0B`), with its window map of bank $22; the last $20 bytes of the block are
+; not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State0B
 ; ================================================================================================================
@@ -180,8 +183,9 @@ Gfx_1B_5A00_Mode0B_NameCardEdit_State0C::
 
 ; ================================================================================================================
 ; Gfx_1B_5B00_Mode0B_NameCardEdit_State0A
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode0B_NameCardEdit_State0A ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the name card editor's blood type field: $E0 bytes (14 tiles) copied to
+; $8800 when the field opens (`Mode0B_State09`), with its window map of bank $22; the last $20 bytes of the block
+; are not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State09
 ; ================================================================================================================
@@ -209,8 +213,9 @@ Gfx_1B_5B00_Mode0B_NameCardEdit_State0A::
 
 ; ================================================================================================================
 ; Gfx_1B_5C00_Mode0B_NameCardEdit_State0E
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode0B_NameCardEdit_State0E ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the name card editor's boy / girl field: $E0 bytes (14 tiles) copied to
+; $8800 when the field opens (`Mode0B_State0D`), with its window map of bank $22; the last $20 bytes of the block
+; are not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State0D
 ; ================================================================================================================
@@ -238,8 +243,9 @@ Gfx_1B_5C00_Mode0B_NameCardEdit_State0E::
 
 ; ================================================================================================================
 ; Gfx_1B_5D00_Mode0B_NameCardEdit_State10
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode0B_NameCardEdit_State10 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The labels of the name card editor's menu items: one $240-byte set of tiles per item,
+; its address in the item records (`Mode14_StateTable` + 4, `Menu06_CursorUpdate_Tbl4781`), copied to $8500 by
+; `NameCardEdit_CursorPlace` when the cursor moves.
 ; -- cross-references, generated from the code --
 ; Listed in: Menu06_CursorUpdate_Tbl4781, Mode14_StateTable
 ; ================================================================================================================
@@ -691,8 +697,8 @@ Leftover_1B_7CA0::
 
 ; ================================================================================================================
 ; Gfx_1B_7EF0_Mode06_Printing_State0D
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State0D
-; ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Tiles of the print intensity screen: $F0 bytes (15 tiles) copied to $8EF0 by
+; `Mode06_State0C` (START held on a print frame); the last $20 bytes are not read here.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode06_State0C
 ; ================================================================================================================

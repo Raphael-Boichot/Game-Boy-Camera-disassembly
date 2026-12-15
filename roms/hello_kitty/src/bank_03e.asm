@@ -7,8 +7,10 @@ SECTION "ROM Bank $03e", ROMX[$4000], BANK[$3e]
 
 ; ================================================================================================================
 ; Gfx_3E_4000_Mode11_StrawberryChannel_State07
-; Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen
-; Mode11_StrawberryChannel_State07 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a
+; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables (the
+; data after the state words of `Mode13_StateTable`; `StrawberryCh_SetCornerTable` picks the channel's table) and
+; drawn by `FrameCorner_Draw` through `Copy_PictureHalfRows`.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================

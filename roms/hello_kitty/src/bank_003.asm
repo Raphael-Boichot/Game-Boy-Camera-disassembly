@@ -513,8 +513,9 @@ Leftover_03_73C4::
 
 ; ================================================================================================================
 ; OamList_03_7418_Mode06_Printing_State0A
-; Hello Kitty Pocket Camera: Read in the runs by Obj_DrawSprite; first read on the screen Mode06_Printing_State0A
-; ; kind OAM from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Meta-sprite lists of the objects: entries of 4 bytes {y, x, tile, attributes}, added
+; to the object's position and written to OAM by `Obj_DrawSprite`; a list ends at the entry whose attribute byte
+; has bit 0 set. $BE8 bytes of them (the runs read the first on the printing screen, mode $06 state $0A).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

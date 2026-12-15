@@ -18,9 +18,10 @@ Frame_35_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Gfx_35_6A00_Mode11_StrawberryChannel_State07
-; Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B, MapRows_Copy13, Map_Write5PlusA0Safe; first read
-; on the screen Mode11_StrawberryChannel_State07 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py; the
-; rest of Data_35_4000 after a leftover stretch.
+; Hello Kitty Pocket Camera: Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a
+; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables (the
+; data after the state words of `Mode13_StateTable`; `StrawberryCh_SetCornerTable` picks the channel's table) and
+; drawn by `FrameCorner_Draw` through `Copy_PictureHalfRows`.
 ; -- cross-references, generated from the code --
 ; Listed in: Mode13_StateTable
 ; ================================================================================================================

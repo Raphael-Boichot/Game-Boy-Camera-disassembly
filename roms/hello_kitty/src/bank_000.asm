@@ -2008,7 +2008,7 @@ FrameRec_LoadTiles::
     ld [$2100], a                                 ; $0790
     pop af                                        ; $0793
 
-    ; Frames $2C and $2F have their own path.
+    ; Frames $2C and $2F: two tiles of $23:7530 to $8FE0 instead of the record's tiles.
     cp $2c                                        ; $0794
     jr z, jr_000_079c                             ; $0796
 
@@ -2400,7 +2400,7 @@ FrameRec_LoadTilesScreenOff::
     ld [$2100], a                                 ; $0955
     pop af                                        ; $0958
 
-    ; Frames $2C and $2F have their own path.
+    ; Frames $2C and $2F: two tiles of $23:7530 to $8FE0 instead of the record's tiles.
     cp $2c                                        ; $0959
     jr z, jr_000_0961                             ; $095B
 

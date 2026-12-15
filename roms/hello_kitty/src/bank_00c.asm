@@ -39,8 +39,10 @@ Leftover_0C_7880::
 
 ; ================================================================================================================
 ; Gfx_0C_7920_Mode02_TakePhotos_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen
-; Mode02_TakePhotos_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Digit tiles. The first $20 bytes: the blank tall digit (2 tiles) that
+; `Bcd_DrawDigitTall` draws in place of a leading 0. From + $20 ($0C:7940): one tile per digit, indexed by the
+; digit x 16, the units of the photo number copied to $87D0 by `Photo_DrawNumber` (its tens come from $0C:7840 +
+; the digit x 16, to $87B0).
 ; -- cross-references, generated from the code --
 ; Address taken by: Bcd_DrawDigitTall, Photo_DrawNumber
 ; ================================================================================================================
