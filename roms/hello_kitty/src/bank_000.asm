@@ -7516,13 +7516,17 @@ ObjCmd_SetSprite::
 
 
 ; ================================================================================================================
-; ObjCmd_JumpIfBits
-; Hello Kitty Pocket Camera: {address, mask, target}: jumps when [address] & mask is not 0.
+; ObjCmd_WaitBitsSet
+; Hello Kitty Pocket Camera: Object-script command {address, mask}: while [address] & mask is 0 the script pointer
+; goes back to the command and the object waits one frame (BC = 1, no carry); once a bit is set the script goes on
+; after the 3 argument bytes.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: {address, mask, target}: jumps when [address] & mask is not 0
-ObjCmd_JumpIfBits::
+; C: object-script command {address, mask}: the script waits (one frame at a time, the command run again) until
+; [address] & mask is not 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfBits until
+; 2026-12-15, owner)
+ObjCmd_WaitBitsSet::
     ld a, [hl+]                                   ; $1F98
     ld c, a                                       ; $1F99
     ld a, [hl+]                                   ; $1F9A
@@ -7535,13 +7539,17 @@ ObjCmd_JumpIfBits::
 
 
 ; ================================================================================================================
-; ObjCmd_JumpIfNoBits
-; Hello Kitty Pocket Camera: {address, mask, target}: jumps when [address] & mask is 0.
+; ObjCmd_WaitBitsClear
+; Hello Kitty Pocket Camera: Object-script command {address, mask}: while [address] & mask is not 0 the script
+; pointer goes back to the command and the object waits one frame (BC = 1, no carry); once the bits are clear the
+; script goes on after the 3 argument bytes.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: {address, mask, target}: jumps when [address] & mask is 0
-ObjCmd_JumpIfNoBits::
+; C: object-script command {address, mask}: the script waits (one frame at a time, the command run again) until
+; [address] & mask is 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfNoBits until 2026-12-15,
+; owner)
+ObjCmd_WaitBitsClear::
     ld a, [hl+]                                   ; $1FA2
     ld c, a                                       ; $1FA3
     ld a, [hl+]                                   ; $1FA4

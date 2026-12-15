@@ -204,8 +204,8 @@ bank,addr,name,conf,note,source
 00,1F6D,ObjCmd_SetSpeed,C,hFFCB-hFFCC = the next word (speed),hand 2026-11-08
 00,1F75,ObjCmd_SetD8,C,hFFD8 = the next byte,hand 2026-11-08
 00,1F7F,ObjCmd_SetSprite,C,hFFCD-hFFCE = the next word (the sprite layout),hand 2026-11-08
-00,1F98,ObjCmd_JumpIfBits,C,"{address, mask, target}: jumps when [address] & mask is not 0",hand 2026-11-08
-00,1FA2,ObjCmd_JumpIfNoBits,C,"{address, mask, target}: jumps when [address] & mask is 0",hand 2026-11-08
+00,1F98,ObjCmd_WaitBitsSet,C,"object-script command {address, mask}: the script waits (one frame at a time, the command run again) until [address] & mask is not 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfBits until 2026-12-15, owner)",hand 2026-12-15
+00,1FA2,ObjCmd_WaitBitsClear,C,"object-script command {address, mask}: the script waits (one frame at a time, the command run again) until [address] & mask is 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfNoBits until 2026-12-15, owner)",hand 2026-12-15
 00,1FCC,ObjCmd_CopyAtLine20,C,"waits for line $20, then a copy from the record that follows; code read",hand 2026-11-08
 00,1FF8,ObjCmd_JumpRandom,C,"object script command {n, n words}: Rng_Scaled picks one of the n words and the script jumps there; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand 2026-11-08
 00,2009,ObjCmd_JumpByByte,C,reads the byte at the address of the next word and jumps through the word table that follows,hand 2026-11-08

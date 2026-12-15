@@ -203,8 +203,8 @@
 00:1f6d ObjCmd_SetSpeed
 00:1f75 ObjCmd_SetD8
 00:1f7f ObjCmd_SetSprite
-00:1f98 ObjCmd_JumpIfBits
-00:1fa2 ObjCmd_JumpIfNoBits
+00:1f98 ObjCmd_WaitBitsSet
+00:1fa2 ObjCmd_WaitBitsClear
 00:1fcc ObjCmd_CopyAtLine20
 00:1ff8 ObjCmd_JumpRandom
 00:2009 ObjCmd_JumpByByte

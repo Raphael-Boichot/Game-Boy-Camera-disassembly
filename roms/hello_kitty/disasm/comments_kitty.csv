@@ -765,8 +765,8 @@ bank,addr,place,label,tag,text
 00,1F6D,header,ObjCmd_SetSpeed,C,Hello Kitty Pocket Camera: HFFCB-hFFCC = the next word (speed).
 00,1F75,header,ObjCmd_SetD8,C,Hello Kitty Pocket Camera: HFFD8 = the next byte.
 00,1F7F,header,ObjCmd_SetSprite,C,Hello Kitty Pocket Camera: HFFCD-hFFCE = the next word (the sprite layout).
-00,1F98,header,ObjCmd_JumpIfBits,C,"Hello Kitty Pocket Camera: {address, mask, target}: jumps when [address] & mask is not 0."
-00,1FA2,header,ObjCmd_JumpIfNoBits,C,"Hello Kitty Pocket Camera: {address, mask, target}: jumps when [address] & mask is 0."
+00,1F98,header,ObjCmd_WaitBitsSet,C,"Hello Kitty Pocket Camera: Object-script command {address, mask}: while [address] & mask is 0 the script pointer goes back to the command and the object waits one frame (BC = 1, no carry); once a bit is set the script goes on after the 3 argument bytes."
+00,1FA2,header,ObjCmd_WaitBitsClear,C,"Hello Kitty Pocket Camera: Object-script command {address, mask}: while [address] & mask is not 0 the script pointer goes back to the command and the object waits one frame (BC = 1, no carry); once the bits are clear the script goes on after the 3 argument bytes."
 00,1FCC,header,ObjCmd_CopyAtLine20,C,"Hello Kitty Pocket Camera: Waits for line $20, then a copy from the record that follows."
 00,1FF8,header,ObjCmd_JumpRandom,C,"Hello Kitty Pocket Camera: Object script command {n, n words}: Rng_Scaled picks one of the n words and the script jumps there; first run in the core replays of tools/kitty_core_paths.py."
 00,2009,header,ObjCmd_JumpByByte,C,Hello Kitty Pocket Camera: Reads the byte at the address of the next word and jumps through the word table that follows.
