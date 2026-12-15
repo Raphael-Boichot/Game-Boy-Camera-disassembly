@@ -2130,7 +2130,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 32,7C80,Map_32_7C80_Mode09_ExchangeCommunicating_State03,C,data,none,,,
 32,7EC0,Gfx_32_7EC0_Mode02_TakePhotos_State08,C,data,none,,,
 33,4000,Frame_33_4000_Mode02_TakePhotos_State01,C,data,none,,,
-33,5CBA,Gfx_33_5CBA_Mode10_ScratchCard_State02,C,data,none,,,
+33,5C00,Gfx_33_5C00_ScratchCard_Art,C,hand 2026-12-15,none,,,
 33,6A00,Map_33_6A00_Mode14_MessageScreen_State00,C,data,none,,,
 33,6C40,Leftover_33_6C40_Tiles,I,hand 2026-11-22,none,,,
 33,6E50,Gfx_33_6E50_Mode0B_NameCardEdit_State0C,C,data,none,,,

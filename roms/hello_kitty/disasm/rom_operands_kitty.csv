@@ -524,6 +524,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 07,Mode0E_State00_Tbl668C,ptr,record,$637F,07:637F,KittHost_TextStep_Tbl637F,C: dereferenced at 07:659B (bank 07 mapped); the word was read by 07:6591,yes
 07,Mode0E_State00_Tbl668C,ptr,record,$63EE,07:63EE,KittHost_TextStep_Tbl63EE,C: dereferenced at 07:659B (bank 07 mapped); the word was read by 07:6591,yes
 07,Mode0E_State00_Tbl668C,ptr,record,$6423,07:6423,KittHost_TextStep_Tbl6423,C: dereferenced at 07:659B (bank 07 mapped); the word was read by 07:6591,yes
+07,Scratch_PrizeTable_Tbl5F21,ptr,record,$5C00,33:5C00,Gfx_33_5C00_ScratchCard_Art,C: dereferenced at 00:021C (bank 33 mapped); the word was read by 07:5F7C,yes
 07,StrawberryCh_ChannelPieceTbl,num,dw,$4AA3,,,I: word of a table that is not read as pointers and holds 6 plain numbers of the same range; the listing had the label StrawberryCh_PieceRecords,
 07,StrawberryCh_ChannelPieceTbl,?,dw,$4BB7,,,no reader that loads it as a word found,
 07,StrawberryCh_ChannelPieceTbl,?,dw,$4B4B,,,no reader that loads it as a word found,

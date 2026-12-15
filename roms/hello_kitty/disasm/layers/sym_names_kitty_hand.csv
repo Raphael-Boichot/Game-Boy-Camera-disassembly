@@ -1116,3 +1116,5 @@ bank,addr,name,conf,note,source
 39,6A00,Gfx_39_6A00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (39:6A00, 6D80, 7100, 7480); the run evidence started 8 bytes later (owner 2026-12-15)",hand 2026-12-15
 3A,5D12,-,C,"moved to 3A:5C00, where the piece records start (owner 2026-12-15)",hand 2026-12-15
 3A,5C00,Gfx_3A_5C00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (3A:5C00 to 7480); the run evidence started at 3A:5D12 (owner 2026-12-15)",hand 2026-12-15
+33,5CBA,-,C,"moved to 33:5C00, where the scratch card's first picture starts (Scratch_PickCardArt, owner 2026-12-15)",hand 2026-12-15
+33,5C00,Gfx_33_5C00_ScratchCard_Art,C,"the scratch card's six pictures, $230 bytes each at $5C00, $5E30, $6060, $6290, $64C0, $66F0 (Scratch_PickCardArt via Scratch_PrizeTable_Tbl5F21 + $40); the run evidence started at 33:5CBA (owner 2026-12-15)",hand 2026-12-15

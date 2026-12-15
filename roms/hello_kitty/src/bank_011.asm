@@ -7,8 +7,10 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 
 ; ================================================================================================================
 ; Gfx_11_4000_Mode0B_NameCardEdit_State08
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen
-; Mode0B_NameCardEdit_State08 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: A set of 8 x 16 glyphs, 32 bytes each: the tiles of stamp category 3
+; (`Stamp_CategoryRecords` record 3 names $11:4000; `Stamp_LoadPageTiles`) and one of the two glyph sets of the
+; message screen (code $FE selects $11:4000, $FD selects $12:6000; `Mode14_State01` copies a glyph inverted with
+; `Copy_FarInverted` into the next tile slot at $8B00).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

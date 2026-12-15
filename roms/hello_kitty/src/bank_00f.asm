@@ -5993,7 +5993,6 @@ Snd_Vib_Lookup::
 ; Calls: Snd_Vib_Lookup
 ; Reads: wSndCurTrack, wSndTmp
 ; Writes: wSndTmp
-; Takes the address of: hBoot_FFFE
 ; ================================================================================================================
 ; C: reads the channel record at HL + 6 into $D051 and updates the hardware channel by $D050; code read; runs from the
 ; first frame (the sound driver)
@@ -6048,7 +6047,7 @@ jr_00f_5693:
     jr jr_00f_56b0                                ; $56A9
 
 jr_00f_56ab:
-    ld hl, hBoot_FFFE                             ; $56AB
+    ld hl, $fffe                                  ; $56ab: $21 $fe $ff (a number, not a RAM address: ram_exclude)
     jr jr_00f_56cc                                ; $56AE
 
 jr_00f_56b0:
@@ -6090,8 +6089,9 @@ jr_00f_56cc:
 
 ; ================================================================================================================
 ; Snd_0F_56D5_Mode00_BootAndTitle_State00
-; Hello Kitty Pocket Camera: Read in the runs by Snd_Vib_Lookup; first read on the screen
-; Mode00_BootAndTitle_State00 ; kind SOUND from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The vibrato table: signed 4-bit frequency offsets, two per byte (an even step takes
+; the high nibble, an odd step the low one), read by `Snd_Vib_Lookup` at step / 2 and added to the channel's
+; frequency; $5A bytes.
 ; -- cross-references, generated from the code --
 ; Address taken by: Snd_Trk_UpdateChannel
 ; ================================================================================================================
@@ -6189,8 +6189,9 @@ Leftover_0F_7BB1::
 
 ; ================================================================================================================
 ; Snd_0F_7D71_Mode12_SlideShow_State01
-; Hello Kitty Pocket Camera: Read in the runs by Snd_Trk_FetchByte, Snd_Copy2, Snd_Trk_LoadFirstPattern; first
-; read on the screen Mode12_SlideShow_State01 ; kind SOUND from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Music data read by the sound driver (`Snd_Trk_LoadFirstPattern`, `Snd_Trk_FetchByte`,
+; `Snd_Copy2`): the patterns and track bytes of the music the runs first heard on the slide show (mode $12 state
+; $01); $28F bytes.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

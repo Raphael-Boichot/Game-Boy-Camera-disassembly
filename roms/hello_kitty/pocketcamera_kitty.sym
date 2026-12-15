@@ -2129,7 +2129,7 @@
 32:7c80 Map_32_7C80_Mode09_ExchangeCommunicating_State03
 32:7ec0 Gfx_32_7EC0_Mode02_TakePhotos_State08
 33:4000 Frame_33_4000_Mode02_TakePhotos_State01
-33:5cba Gfx_33_5CBA_Mode10_ScratchCard_State02
+33:5c00 Gfx_33_5C00_ScratchCard_Art
 33:6a00 Map_33_6A00_Mode14_MessageScreen_State00
 33:6c40 Leftover_33_6C40_Tiles
 33:6e50 Gfx_33_6E50_Mode0B_NameCardEdit_State0C

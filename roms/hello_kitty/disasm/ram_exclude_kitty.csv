@@ -16,3 +16,4 @@ bank,pc,value,reason
 06,47D3,fffa,"C (code read 2026-12-15): the 16-bit constant $FFFA is added to a register pair (`add hl`) as the negative offset -$6; not an HRAM address"
 06,505C,ffb8,"C (code read 2026-12-15): the 16-bit constant $FFB8 is added to a register pair (`add hl`) as the negative offset -$48; not an HRAM address"
 0F,4F76,fff3,"C (code read 2026-12-15): the 16-bit constant $FFF3 is added to a register pair (`add hl`) as the negative offset -$D; not an HRAM address"
+0F,56AB,fffe,"C (code read 2026-12-15): the 16-bit constant $FFFE is added to the frequency (`add hl, de`) as the negative offset -2; not an HRAM address"

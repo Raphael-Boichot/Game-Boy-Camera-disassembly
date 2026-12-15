@@ -7,8 +7,11 @@ SECTION "ROM Bank $031", ROMX[$4000], BANK[$31]
 
 ; ================================================================================================================
 ; Frame_31_4000_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B; first read on the screen
-; Mode02_TakePhotos_State01 ; kind T_FRM from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a
+; picture, 7 rows of 8 tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as
+; the piece table by `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
+; `Copy_PictureHalfRows`. This label holds $31:4000 and $4380; $4700 and $4A80 follow in
+; `Frame_31_4700_Mode02_TakePhotos_State01`.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -153,8 +156,11 @@ Frame_31_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Frame_31_4700_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Read in the runs by Copy_Unrolled_B; first read on the screen
-; Mode02_TakePhotos_State01 ; kind T_FRM from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a
+; picture, 7 rows of 8 tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as
+; the piece table by `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
+; `Copy_PictureHalfRows`. This label holds $31:4700 and $4A80, after $4000 and $4380 in
+; `Frame_31_4000_Mode02_TakePhotos_State01`.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

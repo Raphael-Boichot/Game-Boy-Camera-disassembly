@@ -6963,9 +6963,10 @@ Call_000_1dd8:
 
 ; ================================================================================================================
 ; Gfx_00_1DE8_SlideShow_ObjFollowD908
-; Hello Kitty Pocket Camera: Named by the code of SlideShow_ObjFollowD908 (00:1E15); read in the runs by
-; Copy_DEtoHL; first read on the screen Mode09_ExchangeCommunicating_State06 ; kind T_UI from the evidence of
-; tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Not tiles: an object script of 12 bytes (`ObjCmd_SetCallback` $1DF4,
+; `ObjCmd_SetSpeed` $0200, `ObjCmd_Jump` to `ObjScript_02_47EC_Mode09_ExchangeCommunicating_State07`), then the
+; callback itself, code at $1DF4-$1E03. The callback at $1E0C switches its object to this script (`ld de, $1DE8`)
+; when `$D9FE` changes.
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
 ; Writes: hCopyReqSrcDstCnt, wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -6991,8 +6992,9 @@ Gfx_00_1DE8_SlideShow_ObjFollowD908::
 
 ; ================================================================================================================
 ; Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A
-; Hello Kitty Pocket Camera: Read in the runs by Copy_DEtoHL; first read on the screen
-; Mode09_ExchangeCommunicating_State0A ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Not tiles: an object script of 8 bytes (`ObjCmd_SetPos` $30, $50, then `ObjCmd_Jump`
+; to $02:47CC), then its callback, code at $1E0C-$1E1A: it calls $1DD8 and, when `$D9FE` differs from the byte it
+; keeps, switches the object to the script at $1DE8.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_1dd8
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -10251,8 +10253,9 @@ Snd_Tick_Tramp::
 
 ; ================================================================================================================
 ; Src_00_2E00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Copy_DEtoHL, Snd_Tick_Tramp; first read on the screen
-; Mode05_StampWindow_State06.
+; Hello Kitty Pocket Camera: $8F1 bytes of $00 ($00:2E00-$36F0), read as a blank source by `Copy_DEtoHL` on the
+; stamp window; the last 15 bytes ($36F1-$36FF) are three rows of tile numbers, 01 01 02 / 10 11 11 12 / 20 21 21
+; 22. No code names the address directly (it is computed).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

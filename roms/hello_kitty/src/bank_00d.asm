@@ -7,8 +7,9 @@ SECTION "ROM Bank $00d", ROMX[$4000], BANK[$d]
 
 ; ================================================================================================================
 ; Gfx_0D_4000_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 2, all four variants: two blocks
+; of $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`)
+; and copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -34,8 +35,9 @@ Gfx_0D_4000_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4100_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 1, all four variants: two blocks
+; of $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`)
+; and copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -61,8 +63,9 @@ Gfx_0D_4100_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4200_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 0, all four variants: two blocks
+; of $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`)
+; and copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -88,8 +91,9 @@ Gfx_0D_4200_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4300_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 0: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -115,8 +119,9 @@ Gfx_0D_4300_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4400_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 4, variant 0: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -142,8 +147,9 @@ Gfx_0D_4400_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4500_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 0: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -354,8 +360,9 @@ Gfx_0D_4B00_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4C00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 0: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -381,8 +388,9 @@ Gfx_0D_4C00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4D00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 7, variants 0 and 2: two blocks of
+; $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -408,8 +416,9 @@ Gfx_0D_4D00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4E00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 2: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -435,8 +444,9 @@ Gfx_0D_4E00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4F00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 4, variant 2: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -462,8 +472,9 @@ Gfx_0D_4F00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5000_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 2: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -489,8 +500,9 @@ Gfx_0D_5000_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5100_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 2: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -516,8 +528,9 @@ Gfx_0D_5100_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5200_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 7, variants 1 and 3: two blocks of
+; $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -543,8 +556,9 @@ Gfx_0D_5200_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5300_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 1: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -729,8 +743,9 @@ Leftover_0D_54FF::
 
 ; ================================================================================================================
 ; Gfx_0D_5D00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 1: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -756,8 +771,9 @@ Gfx_0D_5D00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5E00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 1: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -783,8 +799,9 @@ Gfx_0D_5E00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5F00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 3: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -909,8 +926,9 @@ Gfx_0D_6400_Mode03_ViewAlbum_State0A::
 
 ; ================================================================================================================
 ; Gfx_0D_6900_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 4, variant 3: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -936,8 +954,9 @@ Gfx_0D_6900_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_6A00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 3: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -963,8 +982,9 @@ Gfx_0D_6A00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_6B00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: Read in the runs by Vram_CopyHBlank; first read on the screen
-; Mode05_StampWindow_State06 ; kind T_UI from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 3: two blocks of $60
+; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
+; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
