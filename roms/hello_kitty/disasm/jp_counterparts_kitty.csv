@@ -244,7 +244,7 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 00,2441,Mode1D_FillBlank,C,hand 2026-11-08,same,Mode1D_FillBlank,00:32DB,"code exact, 13 bytes"
 00,244E,Print_StreamFromD3F4,C,hand 2026-11-08,none,,,
 00,24A6,Photo_LoadEmptyPicture,C,hand 2026-11-08,none,,,
-00,24E0,Img_ExpandThumb,C,hand 2026-11-08,none,,,
+00,24E0,Img_ReduceHalf,C,hand 2026-12-15,none,,,
 00,256F,Photo_LoadEmptyThumb,C,hand 2026-11-08,none,,,
 00,25A1,Img_ReduceToThumbnail,C,hand 2026-11-08,same,Img_ReduceToThumbnail,00:2583,code similar 0.949
 00,264C,Img_PairLookup,C,port_jp,same,Img_PairLookup,00:261B,"code exact, 22 bytes"

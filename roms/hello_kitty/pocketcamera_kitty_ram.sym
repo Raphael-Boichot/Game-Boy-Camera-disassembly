@@ -76,7 +76,7 @@
 00:D8DB wKeysPrev
 00:D8DC wKeyRepeatCounter
 00:D8DF wMode06_State0A_D8DF
-00:D8E0 wMode07_StateTable_D8E0
+00:D8E0 wObjResult
 00:D8E1 wKeyPrompt_TickA_D8E1
 00:D8E2 wNameCard_MakeIdNumber_D8E2
 00:D8E3 wBoot_D8E3
@@ -102,7 +102,7 @@
 00:D8FA wMode08_State02_D8FA
 00:D8FB wMode12_State01_D8FB
 00:D8FC wMode02_State01_D8FC
-00:D8FD wTakePhotos_FrameCallback_D8FD
+00:D8FD wLensSel
 00:D8FE wTakePhotos_FrameCallback3_D8FE
 00:D8FF wFrameAnim_StepA_D8FF
 00:D900 wFrameAnim_StepB_D900
@@ -396,7 +396,7 @@
 00:DD5D wLnkCancelSent
 00:DFDF wMode11_State00_DFDF
 00:DFFF wBoot_DFFF
-00:FF88 hImg_ExpandThumb_FF88
+00:FF88 hImg_ReduceHalf_FF88
 00:FF8A hBankTmp
 00:FF8B hRomBankShadow
 00:FF8C hSram_Format_FF8C

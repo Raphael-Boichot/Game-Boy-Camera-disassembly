@@ -243,7 +243,7 @@
 00:2441 Mode1D_FillBlank
 00:244e Print_StreamFromD3F4
 00:24a6 Photo_LoadEmptyPicture
-00:24e0 Img_ExpandThumb
+00:24e0 Img_ReduceHalf
 00:256f Photo_LoadEmptyThumb
 00:25a1 Img_ReduceToThumbnail
 00:264c Img_PairLookup

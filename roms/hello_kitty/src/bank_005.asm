@@ -625,13 +625,13 @@ Jump_005_4357:
 ; (A), the main menu (mode $01 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Rng_Next
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Listed in: Mode00_StateTable
 ; ================================================================================================================
 ; C: handler of state $08 of mode $00 (word 8 of Mode00_StateTable)
 Mode00_State08::
     call Rng_Next                                 ; $4358
-    ld a, [wMode07_StateTable_D8E0]               ; $435B
+    ld a, [wObjResult]                            ; $435B
     bit 2, a                                      ; $435E
     jr z, jr_005_436a                             ; $4360
 
@@ -1215,19 +1215,19 @@ Mode01_State01::
 ; ================================================================================================================
 ; Mode01_State02
 ; Hello Kitty Pocket Camera: The main menu running; its object script moves the cursor. When the choice flag (bit
-; 0 of `wMode07_StateTable_D8E0`, set by the menu's object script with the target in `hMenuMode` / `hMenuState`)
-; is set: the cursor is remembered and the game fades to the chosen mode and state. Otherwise, while no fade runs:
-; Start, a sound and the option window (state 4); B, a sound and back to the title (mode $00 state 6).
+; 0 of `wObjResult`, set by the menu's object script with the target in `hMenuMode` / `hMenuState`) is set: the
+; cursor is remembered and the game fades to the chosen mode and state. Otherwise, while no fade runs: Start, a
+; sound and the option window (state 4); B, a sound and back to the title (mode $00 state 6).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, ModeState_Set
-; Reads: hMenuMode, hMenuState, wFadeRunning, wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0
+; Reads: hMenuMode, hMenuState, wFadeRunning, wKeysNew, wMenu07_CursorUpdate_D8F4, wObjResult
 ; Writes: wMode01_State02_D8F5, wSndSfx1, wSndSfx3
 ; Listed in: Mode01_StateTable
 ; ================================================================================================================
 ; C: handler of state $02 of mode $01 (word 2 of Mode01_StateTable)
 Mode01_State02::
     ; A choice made: remember the cursor, fade to the target.
-    ld a, [wMode07_StateTable_D8E0]               ; $4657
+    ld a, [wObjResult]                            ; $4657
     bit 0, a                                      ; $465A
     jr z, jr_005_466e                             ; $465C
 
@@ -1405,21 +1405,20 @@ Mode01_State04::
 
 ; ================================================================================================================
 ; Mode01_State05
-; Hello Kitty Pocket Camera: The option window running. When the choice flag (bit 0 of `wMode07_StateTable_D8E0`,
-; set by the menu's object script with the target in `hMenuMode` / `hMenuState`) is set: the cursor is remembered
-; and the game fades to the target, except NAME with no name card made yet (`wNameCardMade` 0), which goes to the
-; card editor (mode $0B state $0F). B (no fade running): a sound, the window's closing script, state 6.
+; Hello Kitty Pocket Camera: The option window running. When the choice flag (bit 0 of `wObjResult`, set by the
+; menu's object script with the target in `hMenuMode` / `hMenuState`) is set: the cursor is remembered and the
+; game fades to the target, except NAME with no name card made yet (`wNameCardMade` 0), which goes to the card
+; editor (mode $0B state $0F). B (no fade running): a sound, the window's closing script, state 6.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, ModeState_Set, Object_Create
-; Reads: hMenuMode, hMenuState, wFadeRunning, wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0,
-;     wNameCardMade
+; Reads: hMenuMode, hMenuState, wFadeRunning, wKeysNew, wMenu07_CursorUpdate_D8F4, wNameCardMade, wObjResult
 ; Writes: wMode01_State05_D8F6, wSndSfx3
 ; Listed in: Mode01_StateTable
 ; ================================================================================================================
 ; C: handler of state $05 of mode $01 (word 5 of Mode01_StateTable)
 Mode01_State05::
     ; A choice made: remember the cursor.
-    ld a, [wMode07_StateTable_D8E0]               ; $475E
+    ld a, [wObjResult]                            ; $475E
     bit 0, a                                      ; $4761
     jr z, jr_005_4788                             ; $4763
 
@@ -1485,20 +1484,20 @@ jr_005_47b0:
 ; and the mode and state are set directly to `hMenuMode` / `hMenuState`, with no fade (I: the closing script sets
 ; the main menu, state 1).
 ; -- cross-references, generated from the code --
-; Reads: hMenuMode, hMenuState, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0
-; Writes: hMode, hState, wMode01_State05_D8F6, wMode07_StateTable_D8E0
+; Reads: hMenuMode, hMenuState, wMenu07_CursorUpdate_D8F4, wObjResult
+; Writes: hMode, hState, wMode01_State05_D8F6, wObjResult
 ; Listed in: Mode01_StateTable
 ; ================================================================================================================
 ; C: handler of state $06 of mode $01 (word 6 of Mode01_StateTable)
 Mode01_State06::
-    ld a, [wMode07_StateTable_D8E0]               ; $47B1
+    ld a, [wObjResult]                            ; $47B1
     bit 0, a                                      ; $47B4
     jr z, jr_005_47cb                             ; $47B6
 
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $47B8
     ld [wMode01_State05_D8F6], a                  ; $47BB
     xor a                                         ; $47BE
-    ld [wMode07_StateTable_D8E0], a               ; $47BF
+    ld [wObjResult], a                            ; $47BF
     ldh a, [hMenuMode]                            ; $47C2
     ldh [hMode], a                                ; $47C4
     ldh a, [hMenuState]                           ; $47C6
@@ -1620,9 +1619,8 @@ Unused_TakePhotos_SetPlaneMasks::
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Keys_SetRepeatInline, Lcd_Off,
 ;     Lcd_SetupInline (+ 7 more)
 ; Reads: wCamGainSel, wMode06_State00_D931, wTakePhotos_FrameCallback2_DA1F
-; Writes: wMode02_State00_DA20, wMode02_State01_D8FC, wMode06_State00_D931, wSndMusicReq,
-;     wTakePhotos_FrameCallback2_DA1E, wTakePhotos_FrameCallback2_DA1F, wTakePhotos_FrameCallback3_D8FE,
-;     wTakePhotos_FrameCallback_D8FD
+; Writes: wLensSel, wMode02_State00_DA20, wMode02_State01_D8FC, wMode06_State00_D931, wSndMusicReq,
+;     wTakePhotos_FrameCallback2_DA1E, wTakePhotos_FrameCallback2_DA1F, wTakePhotos_FrameCallback3_D8FE
 ; Takes the address of: wLcdcShadow
 ; Listed in: Mode02_StateTable
 ; ================================================================================================================
@@ -1659,7 +1657,7 @@ Mode02_State00::
     ld a, $01                                     ; $49CF
     ld [wMode02_State00_DA20], a                  ; $49D1
     ld a, $08                                     ; $49D4
-    ld [wTakePhotos_FrameCallback_D8FD], a        ; $49D6
+    ld [wLensSel], a                              ; $49D6
     xor a                                         ; $49D9
     ld [wMode02_State01_D8FC], a                  ; $49DA
     ld [wTakePhotos_FrameCallback3_D8FE], a       ; $49DD
@@ -1756,18 +1754,18 @@ Bank05_FrameUpdate::
 ; Mode02_State01
 ; Hello Kitty Pocket Camera: The live view, one capture a frame. The brightness, contrast and dither mode of the
 ; overlay (`wTakePhotos_FrameCallback2_DA1E`, `wTakePhotos_FrameCallback2_DA1F`, `wMode02_State00_DA20`) go to the
-; camera; the effect of the lens at its step (`wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13: 8 the normal lens
-; ふつうのレンズ, 7 down to 0 the ghost lenses おばけレンズ ①-⑧, 9-$13 the fun lenses おもしろレンズ Ⓐ-Ⓚ; roms/hello_kitty/README.md,
-; Lenses) x 4 + `wTakePhotos_FrameCallback3_D8FE` (the lens's step, 0-3)) comes from `Mode02_State01_Tbl4C5F`
-; ($FF: none) and is applied (`Cam_ApplyEffectOrFrame`). The capture starts (SRAM bank $10, A000 bit 0), the last
-; picture is copied to VRAM ($C000 to $9000, $C800 to $8000) in HBlanks, the capture is awaited, then the exposure
+; camera; the effect of the lens at its step (`wLensSel` (the lens, 0-$13: 8 the normal lens ふつうのレンズ, 7 down to 0
+; the ghost lenses おばけレンズ ①-⑧, 9-$13 the fun lenses おもしろレンズ Ⓐ-Ⓚ; roms/hello_kitty/README.md, Lenses) x 4 +
+; `wTakePhotos_FrameCallback3_D8FE` (the lens's step, 0-3)) comes from `Mode02_State01_Tbl4C5F` ($FF: none) and is
+; applied (`Cam_ApplyEffectOrFrame`). The capture starts (SRAM bank $10, A000 bit 0), the last picture is copied
+; to VRAM ($C000 to $9000, $C800 to $8000) in HBlanks, the capture is awaited, then the exposure
 ; (`Cam_PopcountLevelByIndex`) and the dither matrix are recomputed. The keys are read by the frame callback
 ; (`TakePhotos_FrameCallback3`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State00
 ; Calls: Far_CallKeepA, Vram_CopyHBlank
-; Reads: wCamA000Shadow, wCamBrightnessSetpoint, wCamContrastRow, wCamGainSel, wMode02_State00_DA20,
-;     wMode02_State01_D8FC, wTakePhotos_FrameCallback2_DA1E, wTakePhotos_FrameCallback2_DA1F (+ 2 more)
+; Reads: wCamA000Shadow, wCamBrightnessSetpoint, wCamContrastRow, wCamGainSel, wLensSel, wMode02_State00_DA20,
+;     wMode02_State01_D8FC, wTakePhotos_FrameCallback2_DA1E (+ 2 more)
 ; Writes: hSram_Format_FF8C, wCamBrightnessSetpoint, wCamContrastRow, wCamDitherMode, wMode02_State01_D8FC
 ; Listed in: Mode02_StateTable
 ; ================================================================================================================
@@ -1780,7 +1778,7 @@ Mode02_State01::
     ld [wCamContrastRow], a                       ; $4A6A
     ld a, [wMode02_State00_DA20]                  ; $4A6D
     ld [wCamDitherMode], a                        ; $4A70
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $4A73
+    ld a, [wLensSel]                              ; $4A73
     sla a                                         ; $4A76
     sla a                                         ; $4A78
     ld c, a                                       ; $4A7A
@@ -2291,14 +2289,14 @@ TakePhotos_LoadFrameTiles_Tbl4D21::
 ; -- cross-references, generated from the code --
 ; Called by: Jump_005_5159, TakePhotos_FrameCallback
 ; Calls: Object_CreateWithParam, Vram_CopyHBlankFar
-; Reads: wTakePhotos_FrameCallback_D8FD
+; Reads: wLensSel
 ; ================================================================================================================
 ; C: the tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by
 ; A; first run in mode $02 state $01 (camera view); runs on its screen (02:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_LoadFrameTiles::
     push af                                       ; $4DC1
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $4DC2
+    ld a, [wLensSel]                              ; $4DC2
     ld c, a                                       ; $4DC5
     ld b, $00                                     ; $4DC6
     sla c                                         ; $4DC8
@@ -2383,13 +2381,13 @@ TakePhotos_PlaceFrameObjects_Tbl4E10::
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State04, TakePhotos_FrameCallback
 ; Calls: Object_CreateWithParam
-; Reads: wTakePhotos_FrameCallback_D8FD
+; Reads: wLensSel
 ; ================================================================================================================
 ; C: up to four objects (05:5F6B, 5F72, 5F79) at the positions of record 05:4E10 + 8 x [$D8FD] ($FF = none): the
 ; decorations of the frame; runs on its screen (02:01 02:05) in the core replays (port/entry_modes_kitty.csv); code
 ; read
 TakePhotos_PlaceFrameObjects::
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $4EB0
+    ld a, [wLensSel]                              ; $4EB0
     ld c, a                                       ; $4EB3
     ld b, $00                                     ; $4EB4
     sla c                                         ; $4EB6
@@ -2492,7 +2490,7 @@ TakePhotos_ResetFrameState::
 ; Hello Kitty Pocket Camera: Serial_SetFarCallback with 05:4F3F (inline argument).
 ; -- cross-references, generated from the code --
 ; Calls: FrameRec_LoadDefault, Serial_SetFarCallback
-; Reads: wTakePhotos_FrameCallback_D8FD
+; Reads: wLensSel
 ; Listed in: Jump_005_5159
 ; ================================================================================================================
 ; C: Serial_SetFarCallback with 05:4F3F (inline argument)
@@ -2501,7 +2499,7 @@ TakePhotos_SetFrameCallback::
 
     dwb TakePhotos_FrameCallback
 
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $4F34
+    ld a, [wLensSel]                              ; $4F34
     add $30                                       ; $4F37
     call FrameRec_LoadDefault                     ; $4F39
     jp Far_Return                                 ; $4F3C
@@ -2511,18 +2509,17 @@ TakePhotos_SetFrameCallback::
 ; ================================================================================================================
 ; TakePhotos_FrameCallback
 ; Hello Kitty Pocket Camera: The lens chooser's frame callback (おもしろレンズ: Up / Down in the live view): the objects,
-; then Up / Down (with repeat) step `wTakePhotos_FrameCallback_D8FD` (the lens, 0-$13: 8 the normal lens ふつうのレンズ,
-; 7 down to 0 the ghost lenses おばけレンズ ①-⑧, 9-$13 the fun lenses おもしろレンズ Ⓐ-Ⓚ; roms/hello_kitty/README.md, Lenses)
-; with a sound and load its preview (`FrameRec_LoadTilesAndMap` $30 + lens, `TakePhotos_LoadFrameTiles`). At lens
-; 0 Up and at lens $13 Down only reload the lens: the wrap code after them ($FF to $13, $14 to 0) is never
-; reached. A random number is drawn and then thrown away (`and $07`, `xor a`). A keeps the lens, B sets the normal
-; lens (8); both return to the live view (state 1) with the frame objects. BGB screen:
-; roms/hello_kitty/screens/extra_02_01_lens.png.
+; then Up / Down (with repeat) step `wLensSel` (the lens, 0-$13: 8 the normal lens ふつうのレンズ, 7 down to 0 the ghost
+; lenses おばけレンズ ①-⑧, 9-$13 the fun lenses おもしろレンズ Ⓐ-Ⓚ; roms/hello_kitty/README.md, Lenses) with a sound and load
+; its preview (`FrameRec_LoadTilesAndMap` $30 + lens, `TakePhotos_LoadFrameTiles`). At lens 0 Up and at lens $13
+; Down only reload the lens: the wrap code after them ($FF to $13, $14 to 0) is never reached. A random number is
+; drawn and then thrown away (`and $07`, `xor a`). A keeps the lens, B sets the normal lens (8); both return to
+; the live view (state 1) with the frame objects. BGB screen: roms/hello_kitty/screens/extra_02_01_lens.png.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, FrameRec_LoadDefault, FrameRec_LoadTilesAndMap, Rng_Next, Serial_SetFarCallback,
 ;     TakePhotos_LoadFrameTiles, TakePhotos_PlaceFrameObjects, TakePhotos_ResetFrameState
-; Reads: wKeysNew, wKeysNewRepeat, wMode06_State00_D931, wTakePhotos_FrameCallback_D8FD
-; Writes: hState, wSndMusicReq, wSndSfx1, wTakePhotos_FrameCallback3_D8FE, wTakePhotos_FrameCallback_D8FD,
+; Reads: wKeysNew, wKeysNewRepeat, wLensSel, wMode06_State00_D931
+; Writes: hState, wLensSel, wSndMusicReq, wSndSfx1, wTakePhotos_FrameCallback3_D8FE,
 ;     wTakePhotos_FrameCallback_D92F
 ; Listed in: TakePhotos_SetFrameCallback
 ; ================================================================================================================
@@ -2568,7 +2565,7 @@ jr_005_4f75:
     jr z, jr_005_4f83                             ; $4F7A
 
     ld a, $08                                     ; $4F7C
-    ld [wTakePhotos_FrameCallback_D8FD], a        ; $4F7E
+    ld [wLensSel], a                              ; $4F7E
     jr jr_005_4f55                                ; $4F81
 
 jr_005_4f83:
@@ -2582,7 +2579,7 @@ jr_005_4f83:
     ld a, SFX1_TAKE_PHOTOS_36                     ; $4F8B
     ld [wSndSfx1], a                              ; $4F8D
     pop af                                        ; $4F90
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $4F91
+    ld a, [wLensSel]                              ; $4F91
     and a                                         ; $4F94
     jr z, jr_005_4ff5                             ; $4F95
 
@@ -2593,7 +2590,7 @@ jr_005_4f83:
     ld a, $13                                     ; $4F9C
 
 jr_005_4f9e:
-    ld [wTakePhotos_FrameCallback_D8FD], a        ; $4F9E
+    ld [wLensSel], a                              ; $4F9E
     add $30                                       ; $4FA1
     call FrameRec_LoadTilesAndMap                 ; $4FA3
     call Rng_Next                                 ; $4FA6
@@ -2617,7 +2614,7 @@ jr_005_4fba:
     ld a, SFX1_TAKE_PHOTOS_36                     ; $4FC2
     ld [wSndSfx1], a                              ; $4FC4
     pop af                                        ; $4FC7
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $4FC8
+    ld a, [wLensSel]                              ; $4FC8
     cp $13                                        ; $4FCB
     jr z, jr_005_4ff5                             ; $4FCD
 
@@ -2628,7 +2625,7 @@ jr_005_4fba:
     ld a, $00                                     ; $4FD4
 
 jr_005_4fd6:
-    ld [wTakePhotos_FrameCallback_D8FD], a        ; $4FD6
+    ld [wLensSel], a                              ; $4FD6
     add $30                                       ; $4FD9
     call FrameRec_LoadTilesAndMap                 ; $4FDB
     call Rng_Next                                 ; $4FDE
@@ -2822,9 +2819,8 @@ jr_005_50b4:
 ; nothing. Start held: the exposure overlay (state 9).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, Serial_SetFarCallback
-; Reads: wFadeRunning, wKeysNew, wTakePhotos_FrameCallback3_D8FE, wTakePhotos_FrameCallback_D8FD
-; Writes: hState, wMode02_State01_D8FC, wSndSfx1, wSndSfx3, wTakePhotos_FrameCallback3_D8FE,
-;     wTakePhotos_FrameCallback_D8FD
+; Reads: wFadeRunning, wKeysNew, wLensSel, wTakePhotos_FrameCallback3_D8FE
+; Writes: hState, wLensSel, wMode02_State01_D8FC, wSndSfx1, wSndSfx3, wTakePhotos_FrameCallback3_D8FE
 ; Listed in: Mode02_State00, Mode02_State07, Mode02_State08, Mode02_State0B, TakePhotos_FrameCallback,
 ;     Unused_Mode02_State0C
 ; ================================================================================================================
@@ -2852,7 +2848,7 @@ jr_005_50c8:
     and a                                         ; $50D2
     jr nz, jr_005_50f3                            ; $50D3
 
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $50D5
+    ld a, [wLensSel]                              ; $50D5
     cp $08                                        ; $50D8
     jr nz, jr_005_5101                            ; $50DA
 
@@ -2882,7 +2878,7 @@ jr_005_50f3:
 
 jr_005_5101:
     ld a, $08                                     ; $5101
-    ld [wTakePhotos_FrameCallback_D8FD], a        ; $5103
+    ld [wLensSel], a                              ; $5103
     xor a                                         ; $5106
     ld [wTakePhotos_FrameCallback3_D8FE], a       ; $5107
     jp Far_Return                                 ; $510A
@@ -2905,7 +2901,7 @@ jr_005_510d:
     ld a, SFX1_28                                 ; $5121
     ld [wSndSfx1], a                              ; $5123
     pop af                                        ; $5126
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $5127
+    ld a, [wLensSel]                              ; $5127
     sla a                                         ; $512A
     sla a                                         ; $512C
     ld c, a                                       ; $512E
@@ -7874,11 +7870,11 @@ jr_005_7179:
 ; Mode03_State02
 ; Hello Kitty Pocket Camera: The album running; the icon column's object script moves the cursor over the icon
 ; column (a magnifier, a stamp, the Game Boy and printer, a speech-bubble frame, the trash can, two Kittys; cursor
-; `wMenu07_CursorUpdate_D8F4` 0-5). When the choice flag (bit 0 of `wMode07_StateTable_D8E0`, set by the icon
-; column's object script with the target in `hMenuMode` / `hMenuState`) is set: the cursor remembered and a fade
-; to the chosen screen. Otherwise, while no fade runs: with START held on a photo page, A on the trash can (icon
-; 4) erases the photo at once (`Album_SlotOp6D18`) and A on the two Kittys (icon 5) copies it at once
-; (`Album_StorePhoto6D60`; with 30 photos, message 0), both with no question and no animation, then state 1 (BGB,
+; `wMenu07_CursorUpdate_D8F4` 0-5). When the choice flag (bit 0 of `wObjResult`, set by the icon column's object
+; script with the target in `hMenuMode` / `hMenuState`) is set: the cursor remembered and a fade to the chosen
+; screen. Otherwise, while no fade runs: with START held on a photo page, A on the trash can (icon 4) erases the
+; photo at once (`Album_SlotOp6D18`) and A on the two Kittys (icon 5) copies it at once (`Album_StorePhoto6D60`;
+; with 30 photos, message 0), both with no question and no animation, then state 1 (BGB,
 ; docs/unused_and_trivia.md). B: the main menu. Left / Right (with repeat): the previous or next page, with a
 ; sound and a page-turn script (state 3); a page past either end gives the refusal sound.
 ; -- cross-references, generated from the code --
@@ -7892,7 +7888,7 @@ jr_005_7179:
 ; C: handler of state $02 of mode $03 (word 2 of Mode03_StateTable)
 Mode03_State02::
     ; An icon chosen: remember the cursor, fade to its screen.
-    ld a, [wMode07_StateTable_D8E0]               ; $71BC
+    ld a, [wObjResult]                            ; $71BC
     bit 0, a                                      ; $71BF
     jr z, jr_005_71d7                             ; $71C1
 
@@ -8459,13 +8455,13 @@ jr_005_74cd:
 ; `Mode03_State0E_Tbl74EE`), started with `ScriptSlots_Add`; state $0F.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Rng_Next
-; Writes: hState, wMode07_StateTable_D8E0
+; Writes: hState, wObjResult
 ; Listed in: Mode03_StateTable
 ; ================================================================================================================
 ; C: handler of state $0E of mode $03 (word 14 of Mode03_StateTable)
 Mode03_State0E::
     xor a                                         ; $74CE
-    ld [wMode07_StateTable_D8E0], a               ; $74CF
+    ld [wObjResult], a                            ; $74CF
     call Rng_Next                                 ; $74D2
     and $06                                       ; $74D5
     ld c, a                                       ; $74D7
@@ -8502,12 +8498,12 @@ Mode03_State0E_Tbl74EE::
 ; Hello Kitty Pocket Camera: Waits for the erase animation (the choice flag), then the album (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Listed in: Mode03_StateTable
 ; ================================================================================================================
 ; C: handler of state $0F of mode $03 (word 15 of Mode03_StateTable)
 Mode03_State0F::
-    ld a, [wMode07_StateTable_D8E0]               ; $74F6
+    ld a, [wObjResult]                            ; $74F6
     and a                                         ; $74F9
     ret z                                         ; $74FA
 
@@ -8666,13 +8662,13 @@ jr_005_75c0:
 ; Hello Kitty Pocket Camera: The copy animation: two object scripts; state $13.
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
-; Writes: hState, wMode07_StateTable_D8E0
+; Writes: hState, wObjResult
 ; Listed in: Mode03_StateTable
 ; ================================================================================================================
 ; C: handler of state $12 of mode $03 (word 18 of Mode03_StateTable)
 Mode03_State12::
     xor a                                         ; $75C1
-    ld [wMode07_StateTable_D8E0], a               ; $75C2
+    ld [wObjResult], a                            ; $75C2
     ld de, ObjScript_00_1BF5_Mode03_ViewAlbum_State13 + $32 ; $75C5
     call Object_Create                            ; $75C8
     ld de, ObjScript_00_1CAB_Mode03_ViewAlbum_State12; $75CB
@@ -8688,12 +8684,12 @@ Mode03_State12::
 ; Hello Kitty Pocket Camera: Waits for the copy animation (the choice flag), then the album (state 1).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Listed in: Mode03_StateTable
 ; ================================================================================================================
 ; C: handler of state $13 of mode $03 (word 19 of Mode03_StateTable)
 Mode03_State13::
-    ld a, [wMode07_StateTable_D8E0]               ; $75D6
+    ld a, [wObjResult]                            ; $75D6
     and a                                         ; $75D9
     ret z                                         ; $75DA
 

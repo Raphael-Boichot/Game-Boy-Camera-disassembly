@@ -1163,7 +1163,7 @@ ObjScript_02_4C4F_Mode02_TakePhotos_State06::
 ; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
 ;     wMenu07_CursorUpdate_D8F4
 ; Writes: hMenuMode, hMenuState, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wMenu07_CursorUpdate_D8F4,
-;     wMode07_StateTable_D8E0
+;     wObjResult
 ; Takes the address of: wObjCmd_SetDC61, wObjCmd_SetDC63
 ; ================================================================================================================
 ; C: menu cursor object of the Play menu: D-pad through the 8-byte item records (table 02:5AB7), A copies the target
@@ -1286,7 +1286,7 @@ jr_002_4d83:
     ld a, [hl+]                                   ; $4DA0
     ldh [hMenuState], a                           ; $4DA1
     ld a, $01                                     ; $4DA3
-    ld [wMode07_StateTable_D8E0], a               ; $4DA5
+    ld [wObjResult], a                            ; $4DA5
     call Obj_ClearCallback                        ; $4DA8
     ld hl, wObjCmd_SetDC63                        ; $4DAB
     call Obj_Sound                                ; $4DAE
@@ -1298,13 +1298,13 @@ jr_002_4d83:
 ; Obj_ClearD8E0
 ; Hello Kitty Pocket Camera: Object helper: clears $D8E0.
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 0
 Obj_ClearD8E0::
     xor a                                         ; $4DB2
-    ld [wMode07_StateTable_D8E0], a               ; $4DB3
+    ld [wObjResult], a                            ; $4DB3
     ret                                           ; $4DB6
 
 
@@ -1623,13 +1623,13 @@ Album_MenuItemGfx_Tbl4F7A::
 ; Obj_SetD8E0One
 ; Hello Kitty Pocket Camera: $D8E0 = 1 (script callback).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 1 (script callback)
 Obj_SetD8E0One::
     ld a, $01                                     ; $4F92
-    ld [wMode07_StateTable_D8E0], a               ; $4F94
+    ld [wObjResult], a                            ; $4F94
     scf                                           ; $4F97
     ret                                           ; $4F98
 
@@ -1900,7 +1900,7 @@ ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A::
 ; Hello Kitty Pocket Camera: Ends when $D8E0 bit 2 is set; animates on hFF9D bit 3.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
-; Reads: hFrameCounter, wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
+; Reads: hFrameCounter, wFadeRunning, wKeysNew, wObjResult
 ; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1908,7 +1908,7 @@ ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A::
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjTick::
     ; Ends when bit 2 of the choice flag is set; waits during a fade.
-    ld a, [wMode07_StateTable_D8E0]               ; $50CE
+    ld a, [wObjResult]                            ; $50CE
     bit 2, a                                      ; $50D1
     jp nz, Obj_End                                ; $50D3
 
@@ -1957,11 +1957,11 @@ jr_002_50f0:
 ; Jump_002_510d
 ; -- cross-references, generated from the code --
 ; Jumped to from: Puzzle15_ObjTick
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; ================================================================================================================
 Jump_002_510d:
     ld a, $02                                     ; $510D
-    ld [wMode07_StateTable_D8E0], a               ; $510F
+    ld [wObjResult], a                            ; $510F
     jp Obj_End                                    ; $5112
 
 
@@ -2610,13 +2610,13 @@ jr_002_5369:
 ; Obj_SetD8E0Four
 ; Hello Kitty Pocket Camera: $D8E0 = 4 (script callback).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 4 (script callback)
 Obj_SetD8E0Four::
     ld a, $04                                     ; $5374
-    ld [wMode07_StateTable_D8E0], a               ; $5376
+    ld [wObjResult], a                            ; $5376
     scf                                           ; $5379
     ret                                           ; $537A
 
@@ -2659,7 +2659,7 @@ ObjScript_02_5387_Mode0F_FifteenPuzzle_State05::
 ; Hello Kitty Pocket Camera: When hFFD2 reaches $CA: $D8E0 = 1 and the object stops.
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
-; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0
+; Writes: hCopyReqSrcDstCnt, wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: when hFFD2 reaches $CA: $D8E0 = 1 and the object stops
@@ -2669,7 +2669,7 @@ Puzzle15_ObjEndAtCA::
     ret nz                                        ; $5391
 
     ld a, $01                                     ; $5392
-    ld [wMode07_StateTable_D8E0], a               ; $5394
+    ld [wObjResult], a                            ; $5394
     xor a                                         ; $5397
     ldh [hCopyReqSrcDstCnt], a                    ; $5398
     ldh [hCopyReqSrcDstCnt + $1], a               ; $539A
@@ -2829,7 +2829,7 @@ jr_002_547f:
 ; Jumped to from: Scratch_CursorUpdate
 ; Calls: Call_000_2205, Far_Call, Obj_ClearCallback, Obj_Sound
 ; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
-; Writes: hMenuMode, hMenuState, wMode07_StateTable_D8E0, wScratch_CursorUpdate_D95F
+; Writes: hMenuMode, hMenuState, wObjResult, wScratch_CursorUpdate_D95F
 ; Takes the address of: wObjCmd_SetDC63, wScratch_CursorUpdate_D952, wScratch_CursorUpdate_D95E
 ; ================================================================================================================
 Jump_002_5480:
@@ -2865,7 +2865,7 @@ Jump_002_5480:
     ld a, [hl+]                                   ; $54B3
     ldh [hMenuState], a                           ; $54B4
     ld a, $01                                     ; $54B6
-    ld [wMode07_StateTable_D8E0], a               ; $54B8
+    ld [wObjResult], a                            ; $54B8
     ld de, $5052                                  ; $54BB
     ld b, BANK(ScriptSlots_Add)                   ; $54BE
     ld hl, ScriptSlots_Add                        ; $54C0
@@ -2889,11 +2889,11 @@ jr_002_54da:
 ; Jump_002_54db
 ; -- cross-references, generated from the code --
 ; Jumped to from: Scratch_CursorUpdate
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; ================================================================================================================
 Jump_002_54db:
     ld a, $02                                     ; $54DB
-    ld [wMode07_StateTable_D8E0], a               ; $54DD
+    ld [wObjResult], a                            ; $54DD
     jp Obj_End                                    ; $54E0
 
 
@@ -2915,13 +2915,13 @@ ObjScript_02_54E3_Scratch_CursorUpdate::
 ; Obj_SetD8E0Four_B
 ; Hello Kitty Pocket Camera: $D8E0 = 4 (script callback).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 4 (script callback)
 Obj_SetD8E0Four_B::
     ld a, $04                                     ; $5643
-    ld [wMode07_StateTable_D8E0], a               ; $5645
+    ld [wObjResult], a                            ; $5645
     scf                                           ; $5648
     ret                                           ; $5649
 
@@ -2971,14 +2971,14 @@ ObjScript_02_565E_Scratch_ObjTick::
 ; Hello Kitty Pocket Camera: Waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C).
 ; -- cross-references, generated from the code --
 ; Calls: Obj_SetCallback
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hExchange_ObjFollowD9FD_FFD8
 ; Address taken by: Scratch_ObjCountdown
 ; ================================================================================================================
 ; C: waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C); runs on its screen (10:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Scratch_ObjTick::
-    ld a, [wMode07_StateTable_D8E0]               ; $5662
+    ld a, [wObjResult]                            ; $5662
     bit 0, a                                      ; $5665
     jr nz, jr_002_566c                            ; $5667
 
@@ -3000,7 +3000,7 @@ jr_002_566c:
 ; Hello Kitty Pocket Camera: HFFD8 - 1; at 0 $D8E0 = 0 and back to 02:5662.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_SetCallback
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
 ; Address taken by: Scratch_ObjTick
 ; ================================================================================================================
@@ -3012,7 +3012,7 @@ Scratch_ObjCountdown::
     ret nz                                        ; $5680
 
     xor a                                         ; $5681
-    ld [wMode07_StateTable_D8E0], a               ; $5682
+    ld [wObjResult], a                            ; $5682
     ld de, Scratch_ObjTick                        ; $5685
     call Obj_SetCallback                          ; $5688
     ld de, ObjScript_02_7FBA_Puzzle15_ObjWaitMove ; $568B
@@ -3038,7 +3038,7 @@ ObjScript_02_5691_Mode10_ScratchCard_State03::
 ; Scratch_ObjEndCountdown
 ; Hello Kitty Pocket Camera: HFFD8 - 1; at 0 $D8E0 = 8.
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -3049,7 +3049,7 @@ Scratch_ObjEndCountdown::
     ret nz                                        ; $56A2
 
     ld a, $08                                     ; $56A3
-    ld [wMode07_StateTable_D8E0], a               ; $56A5
+    ld [wObjResult], a                            ; $56A5
     ret                                           ; $56A8
 
 
@@ -3169,7 +3169,7 @@ ObjScript_02_5736_Mode0E_KittGamesHost_State15::
 ; KittHost_ObjCountdown
 ; Hello Kitty Pocket Camera: HFFD8 - 1; at 0 $D8E0 = 1 and the object ends.
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
 ; Address taken by: Jump_002_57f2
 ; ================================================================================================================
@@ -3180,7 +3180,7 @@ KittHost_ObjCountdown::
     ret nz                                        ; $5740
 
     ld a, $01                                     ; $5741
-    ld [wMode07_StateTable_D8E0], a               ; $5743
+    ld [wObjResult], a                            ; $5743
     jp Obj_End                                    ; $5746
 
 
@@ -3330,8 +3330,7 @@ Jump_002_57e4:
 ; -- cross-references, generated from the code --
 ; Jumped to from: KittHost_YesNoCursor
 ; Calls: Call_000_2205, KittHost_ItemRecord, Obj_SetCallback, Obj_Sound
-; Writes: hExchange_ObjFollowD9FD_FFD8, hMenuMode, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4,
-;     wMode07_StateTable_D8E0
+; Writes: hExchange_ObjFollowD9FD_FFD8, hMenuMode, hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wObjResult
 ; Takes the address of: wObjCmd_SetDC65
 ; ================================================================================================================
 Jump_002_57f2:
@@ -3370,7 +3369,7 @@ jr_002_57f8:
     ld a, $58                                     ; $5825
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $5827
     ld a, $04                                     ; $5829
-    ld [wMode07_StateTable_D8E0], a               ; $582B
+    ld [wObjResult], a                            ; $582B
     ret                                           ; $582E
 
 
@@ -3437,12 +3436,12 @@ ObjScript_02_584A_KittHost_YesNoCursor::
 ; KittHost_ObjEndOnD8E0Bit2
 ; Hello Kitty Pocket Camera: Ends when $D8E0 bit 2 is set.
 ; -- cross-references, generated from the code --
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: ends when $D8E0 bit 2 is set
 KittHost_ObjEndOnD8E0Bit2::
-    ld a, [wMode07_StateTable_D8E0]               ; $5944
+    ld a, [wObjResult]                            ; $5944
     bit 2, a                                      ; $5947
     jp nz, Obj_End                                ; $5949
 
@@ -3494,13 +3493,13 @@ KittHost_ObjShowKitts::
 ; Obj_SetD8E0One_B
 ; Hello Kitty Pocket Camera: $D8E0 = 1 (script callback).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 1 (script callback)
 Obj_SetD8E0One_B::
     ld a, $01                                     ; $5984
-    ld [wMode07_StateTable_D8E0], a               ; $5986
+    ld [wObjResult], a                            ; $5986
     scf                                           ; $5989
     ret                                           ; $598A
 
@@ -3663,13 +3662,13 @@ ObjScript_02_5B67_Title_ObjKeys::
 ; Obj_SetD8E0Four_C
 ; Hello Kitty Pocket Camera: $D8E0 = 4 (script callback).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 4 (script callback)
 Obj_SetD8E0Four_C::
     ld a, $04                                     ; $5B77
-    ld [wMode07_StateTable_D8E0], a               ; $5B79
+    ld [wObjResult], a                            ; $5B79
     scf                                           ; $5B7C
     ret                                           ; $5B7D
 
@@ -3679,13 +3678,13 @@ Obj_SetD8E0Four_C::
 ; Obj_ClearD8E0_B
 ; Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a second copy).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 0
 Obj_ClearD8E0_B::
     xor a                                         ; $5B7E
-    ld [wMode07_StateTable_D8E0], a               ; $5B7F
+    ld [wObjResult], a                            ; $5B7F
     ret                                           ; $5B82
 
 
@@ -3907,7 +3906,7 @@ ObjScript_02_5CCE_MainMenu_ObjTickB::
 ; Obj_BlockKeys
 ; Hello Kitty Pocket Camera: $D8D4 = 1, $D8E0 = 0.
 ; -- cross-references, generated from the code --
-; Writes: wFadeRunning, wMode07_StateTable_D8E0
+; Writes: wFadeRunning, wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8D4 = 1, $D8E0 = 0
@@ -3915,7 +3914,7 @@ Obj_BlockKeys::
     ld a, $01                                     ; $5D73
     ld [wFadeRunning], a                          ; $5D75
     xor a                                         ; $5D78
-    ld [wMode07_StateTable_D8E0], a               ; $5D79
+    ld [wObjResult], a                            ; $5D79
     ret                                           ; $5D7C
 
 
@@ -3924,7 +3923,7 @@ Obj_BlockKeys::
 ; MainMenu_PickMode01
 ; Hello Kitty Pocket Camera: HFF95-hFF96 = mode $01 state $01, $D8E0 = 1.
 ; -- cross-references, generated from the code --
-; Writes: hMenuMode, hMenuState, wFadeRunning, wMode07_StateTable_D8E0
+; Writes: hMenuMode, hMenuState, wFadeRunning, wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: hFF95-hFF96 = mode $01 state $01, $D8E0 = 1
@@ -3934,7 +3933,7 @@ MainMenu_PickMode01::
     ld a, $01                                     ; $5D81
     ldh [hMenuState], a                           ; $5D83
     ld a, $01                                     ; $5D85
-    ld [wMode07_StateTable_D8E0], a               ; $5D87
+    ld [wObjResult], a                            ; $5D87
     xor a                                         ; $5D8A
     ld [wFadeRunning], a                          ; $5D8B
     scf                                           ; $5D8E
@@ -4210,15 +4209,14 @@ ObjScript_02_5F2E_Mode02_TakePhotos_State01::
 ; Hello Kitty Pocket Camera: Ends at frame $08 ($D8FD); follows $D8FE / $D8FC.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_HideSprite
-; Reads: wKeysHeld, wKeysNew, wMode02_State01_D8FC, wTakePhotos_FrameCallback3_D8FE,
-;     wTakePhotos_FrameCallback_D8FD
+; Reads: wKeysHeld, wKeysNew, wLensSel, wMode02_State01_D8FC, wTakePhotos_FrameCallback3_D8FE
 ; Writes: hObject_RunAll_FFC9, hObject_RunAll_FFCA
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: ends at frame $08 ($D8FD); follows $D8FE / $D8FC; runs on its screen (02:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_FrameCursorTick::
-    ld a, [wTakePhotos_FrameCallback_D8FD]        ; $5F3C
+    ld a, [wLensSel]                              ; $5F3C
     cp $08                                        ; $5F3F
     jp z, Obj_End                                 ; $5F41
 
@@ -5097,7 +5095,7 @@ jr_002_64b2:
 ; Obj_ShowBgClearD8E0
 ; Hello Kitty Pocket Camera: $D8D3 bit 6 cleared, $D8E0 = 0.
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; Takes the address of: wMode06_State0E_D8D3
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -5106,7 +5104,7 @@ Obj_ShowBgClearD8E0::
     ld hl, wMode06_State0E_D8D3                   ; $64C9
     res 6, [hl]                                   ; $64CC
     xor a                                         ; $64CE
-    ld [wMode07_StateTable_D8E0], a               ; $64CF
+    ld [wObjResult], a                            ; $64CF
     ret                                           ; $64D2
 
 
@@ -5115,7 +5113,7 @@ Obj_ShowBgClearD8E0::
 ; Printing_ObjToState05
 ; Hello Kitty Pocket Camera: State 5, $D8E0 = 2 (script callback).
 ; -- cross-references, generated from the code --
-; Writes: hState, wMode07_StateTable_D8E0
+; Writes: hState, wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: state 5, $D8E0 = 2 (script callback)
@@ -5123,7 +5121,7 @@ Printing_ObjToState05::
     ld a, $05                                     ; $64D3
     ldh [hState], a                               ; $64D5
     ld a, $02                                     ; $64D7
-    ld [wMode07_StateTable_D8E0], a               ; $64D9
+    ld [wObjResult], a                            ; $64D9
     scf                                           ; $64DC
     ret                                           ; $64DD
 
@@ -6497,7 +6495,7 @@ AppleGame_ObjSetD886::
 ; Hello Kitty Pocket Camera: By the frame hFFD2 ($C0, $C1, $C2 ...).
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
-; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0
+; Writes: hCopyReqSrcDstCnt, wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: by the frame hFFD2 ($C0, $C1, $C2 ...); runs on its screen (06:20) in the core replays
@@ -6518,7 +6516,7 @@ AppleGame_ObjFruitKind::
 
 jr_002_6fba:
     ld a, $04                                     ; $6FBA
-    ld [wMode07_StateTable_D8E0], a               ; $6FBC
+    ld [wObjResult], a                            ; $6FBC
     xor a                                         ; $6FBF
     ldh [hCopyReqSrcDstCnt], a                    ; $6FC0
     ldh [hCopyReqSrcDstCnt + $1], a               ; $6FC2
@@ -6536,7 +6534,7 @@ jr_002_6fc7:
 ; -- cross-references, generated from the code --
 ; Calls: AppleGame_ObjSetD886, Call_000_2205
 ; Reads: hCopyReqSrcDstCnt, hMode07_StateTable_FFD2, wKeysNew
-; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0, wSndSfx3
+; Writes: hCopyReqSrcDstCnt, wObjResult, wSndSfx3
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: A ($D8D9 bit 0): sound $03 on channel 2 ...; runs on its screen (06:1B) in the core replays
@@ -6568,7 +6566,7 @@ jr_002_6fdc:
 
 jr_002_6fe9:
     ld a, $08                                     ; $6FE9
-    ld [wMode07_StateTable_D8E0], a               ; $6FEB
+    ld [wObjResult], a                            ; $6FEB
     xor a                                         ; $6FEE
     ldh [hCopyReqSrcDstCnt], a                    ; $6FEF
     ldh [hCopyReqSrcDstCnt + $1], a               ; $6FF1
@@ -6583,7 +6581,7 @@ jr_002_6ff6:
     jr z, jr_002_701d                             ; $6FFB
 
     ld a, $02                                     ; $6FFD
-    ld [wMode07_StateTable_D8E0], a               ; $6FFF
+    ld [wObjResult], a                            ; $6FFF
     push af                                       ; $7002
     ld a, SFX3_09                                 ; $7003
     ld [wSndSfx3], a                              ; $7005
@@ -6609,13 +6607,13 @@ jr_002_701d:
 ; Obj_ClearD8E0_C
 ; Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a third copy).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 0
 Obj_ClearD8E0_C::
     xor a                                         ; $701E
-    ld [wMode07_StateTable_D8E0], a               ; $701F
+    ld [wObjResult], a                            ; $701F
     ret                                           ; $7022
 
 
@@ -6640,7 +6638,7 @@ ObjScript_02_7023_Mode06_Printing_State1F::
 ; -- cross-references, generated from the code --
 ; Calls: AppleGame_ObjSetD886
 ; Reads: hMode07_StateTable_FFD2
-; Writes: hCopyReqSrcDstCnt, wMode07_StateTable_D8E0
+; Writes: hCopyReqSrcDstCnt, wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: the falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core
@@ -6657,7 +6655,7 @@ PrintGame_ObjCheckLanded::
 
 jr_002_7036:
     ld a, $08                                     ; $7036
-    ld [wMode07_StateTable_D8E0], a               ; $7038
+    ld [wObjResult], a                            ; $7038
     xor a                                         ; $703B
     ldh [hCopyReqSrcDstCnt], a                    ; $703C
     ldh [hCopyReqSrcDstCnt + $1], a               ; $703E
@@ -6742,7 +6740,7 @@ Call_002_7066:
 ; Data: 54 bytes
 ; Address taken by: PrintGame_ObjFall
 ; ================================================================================================================
-; C: read in the runs by ObjCmd_JumpByByte, PrintGame_ObjCheckLanded, Img_ExpandThumb; first read on the screen
+; C: read in the runs by ObjCmd_JumpByByte, PrintGame_ObjCheckLanded, Img_ReduceHalf; first read on the screen
 ; Mode06_Printing_State24 (trace/read_screens_kitty*.npz)
 ObjScript_02_70A8_Mode06_Printing_State24::
     db $04, $04, $03, $03, $03, $02, $02, $02, $01, $01, $01, $01, $7e, $70, $7f, $1f
@@ -7669,7 +7667,7 @@ ObjScript_02_75F0_Mode06_Printing_State24::
 ; Data: 110 bytes
 ; Address taken by: PrintGame_ShowResult
 ; ================================================================================================================
-; C: named by the code of PrintGame_ShowResult (02:77CF); read in the runs by Object_RunAll, Img_ExpandThumb,
+; C: named by the code of PrintGame_ShowResult (02:77CF); read in the runs by Object_RunAll, Img_ReduceHalf,
 ; ObjCmd_Jump; first read on the screen Mode06_Printing_State2A (trace/read_screens_kitty*.npz)
 ObjScript_02_7725_PrintGame_ShowResult::
     db $08, $80, $1c, $63, $08, $80, $dc, $62, $08, $80, $1c, $63, $08, $80, $dc, $62
@@ -8521,13 +8519,13 @@ NameCardEdit_ObjPhotoCursor::
 ; Hello Kitty Pocket Camera: $D8E0 = 0, NameCardEdit_LoadFieldGlyphs.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = 0, NameCardEdit_LoadFieldGlyphs
 NameCardEdit_ObjLoadField::
     xor a                                         ; $7B6E
-    ld [wMode07_StateTable_D8E0], a               ; $7B6F
+    ld [wObjResult], a                            ; $7B6F
     ld b, BANK(NameCardEdit_LoadFieldGlyphs)      ; $7B72
     ld hl, NameCardEdit_LoadFieldGlyphs           ; $7B74
     call Far_Call                                 ; $7B77
@@ -8557,12 +8555,12 @@ ObjScript_02_7B7B_Mode0B_NameCardEdit_State10::
 ; Hello Kitty Pocket Camera: When $D8E0 bit 0 is set: hidden and the script 02:7FC0.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_ClearCallback
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: when $D8E0 bit 0 is set: hidden and the script 02:7FC0
 Obj_EndOnD8E0Bit0::
-    ld a, [wMode07_StateTable_D8E0]               ; $7BB1
+    ld a, [wObjResult]                            ; $7BB1
     bit 0, a                                      ; $7BB4
     jr z, jr_002_7bc1                             ; $7BB6
 
@@ -8650,7 +8648,7 @@ ObjScript_02_7BD4_Mode0B_NameCardEdit_State10::
 ; Reads: hExchange_ObjFollowD9FD_FFD8, hFrameCounter, hObjCmd_End_FFC3, hObjCmd_End_FFC4, hObjCmd_Loop_FFD7,
 ;     hScratch_CursorUpdate_FFD9, hState, wMode07_State02_D9FD
 ; Writes: hCopyReqSrcDstCnt, hExchange_ObjFollowD9FD_FFD8, hScratch_CursorUpdate_FFD9, hStamp_ObjSlideIn_FFD4,
-;     wMode07_StateTable_D8E0
+;     wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: next frame; follows $D9FD (the exchange direction); runs on its screen (07:02) in the core replays
@@ -8720,7 +8718,7 @@ jr_002_7c1f:
 
 jr_002_7c24:
     ld a, $04                                     ; $7C24
-    ld [wMode07_StateTable_D8E0], a               ; $7C26
+    ld [wObjResult], a                            ; $7C26
     ret                                           ; $7C29
 
 
@@ -8862,7 +8860,7 @@ jr_002_7def:
 ; Hello Kitty Pocket Camera: Read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Obj_SetD882Bit3; first read
 ; on the screen Mode08_ExchangePhotoTrain_State05.
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Obj_SetD882Bit3; first read on the screen
@@ -8874,7 +8872,7 @@ ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05::
     db $00, $08, $00, $20, $80, $cc, $68, $2b, $7e, $02, $1f
 
     ld a, $01                                     ; $7E2B
-    ld [wMode07_StateTable_D8E0], a               ; $7E2D
+    ld [wObjResult], a                            ; $7E2D
     scf                                           ; $7E30
     ret                                           ; $7E31
 

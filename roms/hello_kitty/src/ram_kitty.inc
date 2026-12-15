@@ -78,7 +78,7 @@ DEF wKeysNewRepeat             EQU $d8da ; C 1  the keys pressed this frame or r
 DEF wKeysPrev                  EQU $d8db ; C 1  the keys held the frame before: Joy_Read copies wKeysHeld here first ; named as the Japane
 DEF wKeyRepeatCounter          EQU $d8dc ; C 1  the frames left before the next repeat, counted down by Joy_Read while the same keys stay 
 DEF wMode06_State0A_D8DF       EQU $d8df ; I 1  touched by Mode06_State0A (3), Mode06_State0B (3), Mode02_State06 (3)
-DEF wMode07_StateTable_D8E0    EQU $d8e0 ; I 1  touched by Mode07_StateTable (3), Mode06_State21 (2), Puzzle15_ObjTick (2)
+DEF wObjResult                 EQU $d8e0 ; C 1  the byte that object scripts and object callbacks write for the screen's state handler to 
 DEF wKeyPrompt_TickA_D8E1      EQU $d8e1 ; I 1  touched by KeyPrompt_TickA (1), KeyPrompt_TickB (1), KeyPrompt_TickC (1)
 DEF wNameCard_MakeIdNumber_D8E2 EQU $d8e2 ; I 1  touched by NameCard_MakeIdNumber (1), Mode0B_State10 (1)
 DEF wBoot_D8E3                 EQU $d8e3 ; I 1  touched by Boot (1), Sgb_InitDataSnd (1), Sgb_FreezeScreen (1)
@@ -104,7 +104,7 @@ DEF wMode0B_State02_D8F9       EQU $d8f9 ; I 1  touched by Mode0B_State02 (2), M
 DEF wMode08_State02_D8FA       EQU $d8fa ; I 1  touched by Mode08_State02 (2), Mode07_State00 (1), Mode08_State00 (1)
 DEF wMode12_State01_D8FB       EQU $d8fb ; I 1  touched by Mode12_State01 (2), Mode12_State00 (1)
 DEF wMode02_State01_D8FC       EQU $d8fc ; I 1  touched by Mode02_State01 (2), TakePhotos_FrameCursorTick (1), Mode02_State00 (1)
-DEF wTakePhotos_FrameCallback_D8FD EQU $d8fd ; I 1  touched by TakePhotos_FrameCallback (5), TakePhotos_FrameCallback3 (3), TakePhotos_FrameCu
+DEF wLensSel                   EQU $d8fd ; C 1  the selected lens of the live view, 0-$13 (the 20 lenses of the README): Up / Down step it
 DEF wTakePhotos_FrameCallback3_D8FE EQU $d8fe ; I 1  touched by TakePhotos_FrameCallback3 (7), Mode02_State06 (3), TakePhotos_FrameCursorTick (
 DEF wFrameAnim_StepA_D8FF      EQU $d8ff ; I 1  touched by FrameAnim_StepA (3), TakePhotos_ResetFrameState (1), FrameAnim_KeyAddrA (1)
 DEF wFrameAnim_StepB_D900      EQU $d900 ; I 1  touched by FrameAnim_StepB (3), TakePhotos_ResetFrameState (1), FrameAnim_KeyAddrB (1)
@@ -398,7 +398,7 @@ DEF wLnkFlag55                 EQU $dd5c ; I 1  the Japanese wLnkFlag55, through
 DEF wLnkCancelSent             EQU $dd5d ; C 1  the Japanese wLnkCancelSent, through 4 paired access sites (00:13c0, 00:140d, 00:14f7, 00:
 DEF wMode11_State00_DFDF       EQU $dfdf ; I 32  touched by Mode11_State00 (1)
 DEF wBoot_DFFF                 EQU $dfff ; I 256  touched by Boot (2)
-DEF hImg_ExpandThumb_FF88      EQU $ff88 ; I 2  touched by Img_ExpandThumb (1)
+DEF hImg_ReduceHalf_FF88       EQU $ff88 ; I 2  touched by Img_ReduceHalf (1)
 DEF hBankTmp                   EQU $ff8a ; I 1  the Japanese hBankTmp, through 8 paired access sites (00:235c, 00:2361, 00:2383, 00:2388, 
 DEF hRomBankShadow             EQU $ff8b ; C 1  the Japanese hRomBankShadow, through 17 paired access sites (00:017f, 00:235e, 00:2363, 00
 DEF hSram_Format_FF8C          EQU $ff8c ; I 1  touched by Sram_Format (9), Cam_CalibVector_VerifyChecksum (7), Sram_VerifyPhotoInfo (4)

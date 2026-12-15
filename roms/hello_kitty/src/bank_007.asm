@@ -129,7 +129,7 @@ Mode1A_StateTable::
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow,
 ;     Object_Create (+ 1 more)
 ; Reads: wMode06_State23_D94F, wPrintGameRecord
-; Writes: wMode06_State10_D950, wMode06_State23_D94F, wMode07_StateTable_D8E0, wSndMusicReq
+; Writes: wMode06_State10_D950, wMode06_State23_D94F, wObjResult, wSndMusicReq
 ; Listed in: Mode1B_StateTable
 ; ================================================================================================================
 ; C: handler of state $00 of mode $1B (word 0 of Mode1B_StateTable)
@@ -146,7 +146,7 @@ Mode1B_State00::
     ld hl, ScriptSlots_Clear                      ; $4099
     call Far_Call                                 ; $409C
     xor a                                         ; $409F
-    ld [wMode07_StateTable_D8E0], a               ; $40A0
+    ld [wObjResult], a                            ; $40A0
     call Copy_FarInline                           ; $40A3
 
     db $00, $58, $18, $00, $80, $00, $18
@@ -207,12 +207,12 @@ Mode1B_State00::
 ; never added to the Kitts).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wKeysNew, wMode07_StateTable_D8E0
+; Reads: wKeysNew, wObjResult
 ; Listed in: Mode1B_StateTable
 ; ================================================================================================================
 ; C: handler of state $01 of mode $1B (word 1 of Mode1B_StateTable)
 Mode1B_State01::
-    ld a, [wMode07_StateTable_D8E0]               ; $4118
+    ld a, [wObjResult]                            ; $4118
     bit 1, a                                      ; $411B
     jr z, jr_007_4127                             ; $411D
 
@@ -1825,7 +1825,7 @@ jr_007_47fd:
 ; Jumped to from: Menu07_CursorUpdate
 ; Calls: Obj_ClearCallback, Obj_Sound
 ; Reads: wMenu07_CursorUpdate_D8F4
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; Takes the address of: wObjCmd_SetDC63
 ; ================================================================================================================
 Jump_007_47fe:
@@ -1834,7 +1834,7 @@ Jump_007_47fe:
     ret nz                                        ; $4802
 
     ld a, $01                                     ; $4803
-    ld [wMode07_StateTable_D8E0], a               ; $4805
+    ld [wObjResult], a                            ; $4805
     call Obj_ClearCallback                        ; $4808
     ld hl, wObjCmd_SetDC63                        ; $480B
     call Obj_Sound                                ; $480E
@@ -1919,7 +1919,7 @@ SlideShow_SetInterval_Tbl48A5::
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
 ;     Serial_SetFarCallback (+ 1 more)
 ; Reads: wMode12_State01_D8FB
-; Writes: wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0, wSndMusicReq
+; Writes: wMenu07_CursorUpdate_D8F4, wObjResult, wSndMusicReq
 ; Listed in: Mode12_StateTable
 ; ================================================================================================================
 ; C: handler of state $00 of mode $12 (word 0 of Mode12_StateTable)
@@ -1939,7 +1939,7 @@ Mode12_State00::
 
     call Stat_SetTileToggleEAt4F                  ; $48C7
     xor a                                         ; $48CA
-    ld [wMode07_StateTable_D8E0], a               ; $48CB
+    ld [wObjResult], a                            ; $48CB
     ld a, [wMode12_State01_D8FB]                  ; $48CE
     ld [wMenu07_CursorUpdate_D8F4], a             ; $48D1
     call Copy_FarInline                           ; $48D4
@@ -1983,13 +1983,13 @@ Mode12_State00::
 ; remembered, the play menu (mode $04 state 0).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wKeysNew, wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0
+; Reads: wKeysNew, wMenu07_CursorUpdate_D8F4, wObjResult
 ; Writes: wMode12_State01_D8FB, wSndSfx1
 ; Listed in: Mode12_StateTable
 ; ================================================================================================================
 ; C: handler of state $01 of mode $12 (word 1 of Mode12_StateTable)
 Mode12_State01::
-    ld a, [wMode07_StateTable_D8E0]               ; $4923
+    ld a, [wObjResult]                            ; $4923
     bit 0, a                                      ; $4926
     jr z, jr_007_4938                             ; $4928
 
@@ -2033,7 +2033,7 @@ jr_007_4954:
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline,
 ;     Mode12_State03 (+ 3 more)
 ; Reads: wAlbum_SlotOp6D18_D932, wSlotTagBorder
-; Writes: wMode07_StateTable_D8E0, wMode12_State03_D928, wSndMusicReq
+; Writes: wMode12_State03_D928, wObjResult, wSndMusicReq
 ; Listed in: Mode12_StateTable
 ; ================================================================================================================
 ; C: handler of state $02 of mode $12 (word 2 of Mode12_StateTable)
@@ -2060,7 +2060,7 @@ Mode12_State02::
     dec a                                         ; $4978
     ld [wMode12_State03_D928], a                  ; $4979
     xor a                                         ; $497C
-    ld [wMode07_StateTable_D8E0], a               ; $497D
+    ld [wObjResult], a                            ; $497D
     call Copy_FarInline                           ; $4980
 
     db $f0, $75, $31, $00, $98, $00, $04
@@ -2114,7 +2114,7 @@ jr_007_49c0:
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Serial_SetFarCallback
 ; Reads: wFadeRunning, wKeysNew
-; Writes: wMode07_StateTable_D8E0, wSndSfx1
+; Writes: wObjResult, wSndSfx1
 ; Listed in: Mode12_State02
 ; ================================================================================================================
 ; C: 00:1AC5 then B (sound $1A) leaves; frame callback set during the fade into the slide show; runs on its screen
@@ -2140,7 +2140,7 @@ SlideShow_FrameCallback::
     dwb Frame_UpdateAll
 
     ld a, $02                                     ; $49F3
-    ld [wMode07_StateTable_D8E0], a               ; $49F5
+    ld [wObjResult], a                            ; $49F5
     jp Far_Return                                 ; $49F8
 
 
@@ -2160,7 +2160,7 @@ jr_007_49fb:
 ; Called by: Mode12_State02
 ; Jumped to from: Mode12_State04
 ; Calls: Fade_GoToB, Far_Call, Far_CallKeepA, FrameRec_LoadDefault, Photo_LoadEmptyPicture, Rng_Scaled
-; Reads: wAlbum_SlotOp6D18_D932, wMenu07_CursorUpdate_D908, wMode07_StateTable_D8E0, wMode12_State03_D928
+; Reads: wAlbum_SlotOp6D18_D932, wMenu07_CursorUpdate_D908, wMode12_State03_D928, wObjResult
 ; Writes: hState, wMode12_State03_D928
 ; Takes the address of: wAlbum_SlotOp6D18_D932, wMode12_State03_D929
 ; Listed in: Mode12_StateTable
@@ -2220,7 +2220,7 @@ jr_007_4a42:
     call FrameRec_LoadDefault                     ; $4A49
 
 jr_007_4a4c:
-    ld a, [wMode07_StateTable_D8E0]               ; $4A4C
+    ld a, [wObjResult]                            ; $4A4C
     bit 1, a                                      ; $4A4F
     jr z, jr_007_4a5b                             ; $4A51
 
@@ -2243,13 +2243,13 @@ jr_007_4a5b:
 ; the interval `wSlideShow_SetInterval_D927` runs out, the next photo (`Mode12_State03`).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Takes the address of: wSlideShow_SetInterval_D927
 ; Listed in: Mode12_StateTable
 ; ================================================================================================================
 ; C: handler of state $04 of mode $12 (word 4 of Mode12_StateTable)
 Mode12_State04::
-    ld a, [wMode07_StateTable_D8E0]               ; $4A60
+    ld a, [wObjResult]                            ; $4A60
     bit 1, a                                      ; $4A63
     jr z, jr_007_4a6f                             ; $4A65
 
@@ -2857,8 +2857,8 @@ StrawberryCh_CheckAfford::
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, FrameRec_LoadDefault, Lcd_Off, Lcd_SetupInline, Mem_FillWord,
 ;     Mode11_State07 (+ 6 more)
-; Writes: wFrameAnim_StepA_D8FF, wFrameAnim_StepA_D903, wMode07_StateTable_D8E0, wSndMusicReq,
-;     wStrawberryCh_DotTick_D92C, wStrawberryCh_PickRandomPage_D92B
+; Writes: wFrameAnim_StepA_D8FF, wFrameAnim_StepA_D903, wObjResult, wSndMusicReq, wStrawberryCh_DotTick_D92C,
+;     wStrawberryCh_PickRandomPage_D92B
 ; Takes the address of: wMode11_State00_DFDF
 ; Listed in: Mode11_StateTable
 ; ================================================================================================================
@@ -2878,7 +2878,7 @@ Mode11_State00::
     dwb Frame_UpdateAll
 
     xor a                                         ; $4F7F
-    ld [wMode07_StateTable_D8E0], a               ; $4F80
+    ld [wObjResult], a                            ; $4F80
     ld [wStrawberryCh_PickRandomPage_D92B], a     ; $4F83
     ld [wStrawberryCh_DotTick_D92C], a            ; $4F86
     ld b, BANK(Counters_Load)                     ; $4F89
@@ -2951,7 +2951,7 @@ Mode11_State00::
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Serial_SetFarCallback
 ; Reads: wFadeRunning
-; Writes: hState, wMode07_StateTable_D8E0
+; Writes: hState, wObjResult
 ; Listed in: Mode11_StateTable
 ; ================================================================================================================
 ; C: handler of state $01 of mode $11 (word 1 of Mode11_StateTable)
@@ -2962,7 +2962,7 @@ Mode11_State01::
 
     di                                            ; $5018
     ld a, $ff                                     ; $5019
-    ld [wMode07_StateTable_D8E0], a               ; $501B
+    ld [wObjResult], a                            ; $501B
     ld b, BANK(StrawberryCh_CheckAfford)          ; $501E
     ld hl, StrawberryCh_CheckAfford               ; $5020
     call Far_Call                                 ; $5023
@@ -3004,13 +3004,13 @@ jr_007_503f:
 ; (`StrawberryCh_StartMusic`); state 7, the channel playing.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Object_Create
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState
 ; Listed in: Mode11_StateTable
 ; ================================================================================================================
 ; C: handler of state $02 of mode $11 (word 2 of Mode11_StateTable)
 Mode11_State02::
-    ld a, [wMode07_StateTable_D8E0]               ; $5056
+    ld a, [wObjResult]                            ; $5056
     and a                                         ; $5059
     ret nz                                        ; $505A
 
@@ -3033,13 +3033,13 @@ Mode11_State02::
 ; state 8, the snow (A shows the price).
 ; -- cross-references, generated from the code --
 ; Calls: Object_Create
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState, wSndMusicReq
 ; Listed in: Mode11_StateTable
 ; ================================================================================================================
 ; C: handler of state $03 of mode $11 (word 3 of Mode11_StateTable)
 Mode11_State03::
-    ld a, [wMode07_StateTable_D8E0]               ; $5074
+    ld a, [wObjResult]                            ; $5074
     and a                                         ; $5077
     ret nz                                        ; $5078
 
@@ -3245,14 +3245,14 @@ Mode11_State05::
 ; ($527C) and state 8.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Mode11_State07, Object_Create, Serial_SetFarCallback
-; Writes: hState, wFrameAnim_StepA_D8FF, wFrameAnim_StepA_D903, wMode07_StateTable_D8E0, wSndMusicReq
+; Writes: hState, wFrameAnim_StepA_D8FF, wFrameAnim_StepA_D903, wObjResult, wSndMusicReq
 ; Listed in: Mode11_StateTable
 ; ================================================================================================================
 ; C: handler of state $04 of mode $11 (word 4 of Mode11_StateTable)
 Mode11_State04::
     ; The choice flag $FF and the frame animation restarted; two objects.
     ld a, $ff                                     ; $5109
-    ld [wMode07_StateTable_D8E0], a               ; $510B
+    ld [wObjResult], a                            ; $510B
     ld a, $ff                                     ; $510E
     ld [wFrameAnim_StepA_D8FF], a                 ; $5110
     ld a, $01                                     ; $5113
@@ -3820,7 +3820,7 @@ Mode11_StateTable::
 ; Hello Kitty Pocket Camera: 00:1AC5, then the keys unless $D8E0 or $D8D4 is set (A, ...); mode $11 state $02.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Serial_SetFarCallback
-; Reads: wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
+; Reads: wFadeRunning, wKeysNew, wObjResult
 ; Writes: hState, wSndSfx1, wStrawberryCh_DotTick_D92C
 ; Listed in: Mode11_State01, Mode11_State04, Mode11_State05
 ; ================================================================================================================
@@ -3830,7 +3830,7 @@ StrawberryCh_FrameCallbackA::
     ld b, $00                                     ; $543D
     ld hl, Frame_UpdateAll                        ; $543F
     call Far_Call                                 ; $5442
-    ld a, [wMode07_StateTable_D8E0]               ; $5445
+    ld a, [wObjResult]                            ; $5445
     and a                                         ; $5448
     jp nz, Jump_007_5566                          ; $5449
 
@@ -3875,8 +3875,8 @@ Jump_007_5474:
 ; Kitts: the snow screen.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Serial_SetFarCallback
-; Reads: wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
-; Writes: wMode07_StateTable_D8E0, wSndSfx1
+; Reads: wFadeRunning, wKeysNew, wObjResult
+; Writes: wObjResult, wSndSfx1
 ; Listed in: Mode11_State01, Mode11_State04, StrawberryCh_LockedNoticeCallback
 ; ================================================================================================================
 ; C: frame callback of a channel the Kitts do not pay for (StrawberryCh_CheckAfford sets carry; mode $11 states $03 /
@@ -3885,7 +3885,7 @@ StrawberryCh_LockedCallback::
     ld b, $00                                     ; $5477
     ld hl, Frame_UpdateAll                        ; $5479
     call Far_Call                                 ; $547C
-    ld a, [wMode07_StateTable_D8E0]               ; $547F
+    ld a, [wObjResult]                            ; $547F
     and a                                         ; $5482
     jp nz, Jump_007_5566                          ; $5483
 
@@ -3902,7 +3902,7 @@ StrawberryCh_LockedCallback::
     ld [wSndSfx1], a                              ; $5498
     pop af                                        ; $549B
     ld a, $ff                                     ; $549C
-    ld [wMode07_StateTable_D8E0], a               ; $549E
+    ld [wObjResult], a                            ; $549E
     ld de, $5430                                  ; $54A1
     ld b, BANK(ScriptSlots_Add)                   ; $54A4
     ld hl, ScriptSlots_Add                        ; $54A6
@@ -3931,8 +3931,8 @@ Jump_007_54b5:
 ; Kitts"): a key goes back to StrawberryCh_LockedCallback; BGB 2026-11-08 with 0 Kitts.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Serial_SetFarCallback
-; Reads: wFadeRunning, wKeysNew, wMode07_StateTable_D8E0
-; Writes: wMode07_StateTable_D8E0, wSndSfx1
+; Reads: wFadeRunning, wKeysNew, wObjResult
+; Writes: wObjResult, wSndSfx1
 ; Listed in: StrawberryCh_LockedCallback
 ; ================================================================================================================
 ; C: frame callback while the notice is shown ("this channel can be watched with 50 Kitts"): a key goes back to
@@ -3941,7 +3941,7 @@ StrawberryCh_LockedNoticeCallback::
     ld b, $00                                     ; $54B8
     ld hl, Frame_UpdateAll                        ; $54BA
     call Far_Call                                 ; $54BD
-    ld a, [wMode07_StateTable_D8E0]               ; $54C0
+    ld a, [wObjResult]                            ; $54C0
     and a                                         ; $54C3
     jp nz, Jump_007_5566                          ; $54C4
 
@@ -3959,7 +3959,7 @@ StrawberryCh_LockedNoticeCallback::
     ld [wSndSfx1], a                              ; $54D9
     pop af                                        ; $54DC
     ld a, $ff                                     ; $54DD
-    ld [wMode07_StateTable_D8E0], a               ; $54DF
+    ld [wObjResult], a                            ; $54DF
     ld de, $527c                                  ; $54E2
     ld b, BANK(ScriptSlots_Add)                   ; $54E5
     ld hl, ScriptSlots_Add                        ; $54E7
@@ -4941,7 +4941,7 @@ Puzzle15_LoadGfx::
 ; Calls: Far_Call, JumpTable_Inline, Lcd_Off, Oam_ClearShadow, Object_CreateWithParam, Puzzle15_DispatchA,
 ;     Puzzle15_LoadGfx, Serial_SetFarCallback
 ; Reads: wPuzzleKind
-; Writes: wMode07_StateTable_D8E0, wMode0F_State0F_D93F, wMode10_State03_D940, wPuzzle15_ObjSetCC_D977,
+; Writes: wMode0F_State0F_D93F, wMode10_State03_D940, wObjResult, wPuzzle15_ObjSetCC_D977,
 ;     wPuzzle15_ObjSetCC_D978, wPuzzle15_SavePos_D972, wPuzzle15_SavePos_D973, wPuzzleEmptyX (+ 5 more)
 ; Listed in: Mode0F_StateTable
 ; ================================================================================================================
@@ -4963,7 +4963,7 @@ Mode0F_State00::
     dwb Frame_UpdateAll
 
     xor a                                         ; $5B21
-    ld [wMode07_StateTable_D8E0], a               ; $5B22
+    ld [wObjResult], a                            ; $5B22
     ld [wMode0F_State0F_D93F], a                  ; $5B25
     ld [wMode10_State03_D940], a                  ; $5B28
     ld a, $03                                     ; $5B2B
@@ -5066,7 +5066,7 @@ Puzzle15_FadeToState0C::
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, Far_Call, Lcd_Off, Oam_ClearShadow, Puzzle15_DispatchB, Puzzle15_LoadGfx,
 ;     Serial_SetFarCallback
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; Listed in: Mode0F_StateTable
 ; ================================================================================================================
 ; C: handler of state $01 of mode $0F (word 1 of Mode0F_StateTable)
@@ -5085,7 +5085,7 @@ Mode0F_State01::
     dwb Puzzle15_FrameCallback2
 
     xor a                                         ; $5BB8
-    ld [wMode07_StateTable_D8E0], a               ; $5BB9
+    ld [wObjResult], a                            ; $5BB9
     call Puzzle15_LoadGfx                         ; $5BBC
     ld b, BANK(Puzzle15_DrawBoard)                ; $5BBF
     ld hl, Puzzle15_DrawBoard                     ; $5BC1
@@ -5108,7 +5108,7 @@ Mode0F_State01::
 ; bit 2 is set.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Oam_HideUnused, Objects_DrawAll, Serial_SetFarCallback
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState, wPuzzle15_ObjSetCC_D977, wPuzzle15_ObjSetCC_D978
 ; Listed in: Puzzle15_FadeToState0C
 ; ================================================================================================================
@@ -5122,7 +5122,7 @@ Puzzle15_FrameCallback::
     call Far_Call                                 ; $5BE8
     call Objects_DrawAll                          ; $5BEB
     call Oam_HideUnused                           ; $5BEE
-    ld a, [wMode07_StateTable_D8E0]               ; $5BF1
+    ld a, [wObjResult]                            ; $5BF1
     bit 2, a                                      ; $5BF4
     jr z, jr_007_5c0f                             ; $5BF6
 
@@ -5149,13 +5149,13 @@ jr_007_5c0f:
 ; Hello Kitty Pocket Camera: The deal (the shuffle runs in the objects, `Puzzle15_Shuffle*`): when bit 2 of the
 ; choice flag is set, `wPuzzle15_ObjSetCC_D977` / `wPuzzle15_ObjSetCC_D978` = 4 / $FC; state 6.
 ; -- cross-references, generated from the code --
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState, wPuzzle15_ObjSetCC_D977, wPuzzle15_ObjSetCC_D978
 ; Listed in: Mode0F_StateTable
 ; ================================================================================================================
 ; C: handler of state $05 of mode $0F (word 5 of Mode0F_StateTable)
 Mode0F_State05::
-    ld a, [wMode07_StateTable_D8E0]               ; $5C12
+    ld a, [wObjResult]                            ; $5C12
     bit 2, a                                      ; $5C15
     jr z, jr_007_5c28                             ; $5C17
 
@@ -5200,13 +5200,13 @@ Mode0F_State06::
 ; Mode0F_State07
 ; Hello Kitty Pocket Camera: Waits for bit 0 of the choice flag; state 8.
 ; -- cross-references, generated from the code --
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState
 ; Listed in: Mode0F_StateTable
 ; ================================================================================================================
 ; C: handler of state $07 of mode $0F (word 7 of Mode0F_StateTable)
 Mode0F_State07::
-    ld a, [wMode07_StateTable_D8E0]               ; $5C45
+    ld a, [wObjResult]                            ; $5C45
     bit 0, a                                      ; $5C48
     jr z, jr_007_5c50                             ; $5C4A
 
@@ -5337,11 +5337,11 @@ Puzzle15_SetState0C::
 ; Puzzle15_FrameCallback2
 ; Hello Kitty Pocket Camera: The puzzle's frame callback: objects and scripts run and drawn; after the fade,
 ; unless a tile is still moving (bit 0 of `wPuzzle15_ObjWaitMove_D975`), a solved board plays a sound and goes to
-; state $0D; the give-up flag (bit 1 of `wMode07_StateTable_D8E0`) plays a sound and fades back to the Kitt host
-; with its line $2C.
+; state $0D; the give-up flag (bit 1 of `wObjResult`) plays a sound and fades back to the Kitt host with its line
+; $2C.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Far_Call, ModeState_Set, Oam_HideUnused, Objects_DrawAll, Serial_SetFarCallback
-; Reads: wFadeRunning, wMode07_StateTable_D8E0, wPuzzle15_ObjWaitMove_D975
+; Reads: wFadeRunning, wObjResult, wPuzzle15_ObjWaitMove_D975
 ; Writes: wMode0E_State1E_D943, wSndSfx1
 ; Listed in: Mode0F_State01, Mode0F_State08
 ; ================================================================================================================
@@ -5393,7 +5393,7 @@ jr_007_5cee:
 
     ; Given up: a sound, back to the host with line $2C.
 jr_007_5d16:
-    ld a, [wMode07_StateTable_D8E0]               ; $5D16
+    ld a, [wObjResult]                            ; $5D16
     bit 1, a                                      ; $5D19
     jr z, jr_007_5d39                             ; $5D1B
 
@@ -5560,12 +5560,12 @@ jr_007_5dd6:
 ; Hello Kitty Pocket Camera: Waits for bit 0 of the choice flag; state $0F.
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Listed in: Mode0F_StateTable
 ; ================================================================================================================
 ; C: handler of state $0E of mode $0F (word 14 of Mode0F_StateTable)
 Mode0F_State0E::
-    ld a, [wMode07_StateTable_D8E0]               ; $5DF5
+    ld a, [wObjResult]                            ; $5DF5
     bit 0, a                                      ; $5DF8
     jr z, jr_007_5e03                             ; $5DFA
 
@@ -6091,7 +6091,7 @@ jr_007_6036:
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
 ;     Serial_SetFarCallback
-; Writes: wMenu07_CursorUpdate_D8F4, wMode07_StateTable_D8E0, wMode0F_State0F_D93F, wMode10_State03_D940,
+; Writes: wMenu07_CursorUpdate_D8F4, wMode0F_State0F_D93F, wMode10_State03_D940, wObjResult,
 ;     wScratch_CursorUpdate_D95E, wSndMusicReq
 ; Listed in: Mode10_StateTable
 ; ================================================================================================================
@@ -6113,7 +6113,7 @@ Mode10_State00::
     dwb Frame_UpdateAll
 
     xor a                                         ; $6079
-    ld [wMode07_StateTable_D8E0], a               ; $607A
+    ld [wObjResult], a                            ; $607A
     ld [wScratch_CursorUpdate_D95E], a            ; $607D
     ld [wMode0F_State0F_D93F], a                  ; $6080
     ld [wMode10_State03_D940], a                  ; $6083
@@ -6184,7 +6184,7 @@ jr_007_60eb:
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarInline, Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_Create,
 ;     Serial_SetFarCallback
-; Writes: wMode07_StateTable_D8E0, wSndMusicReq
+; Writes: wObjResult, wSndMusicReq
 ; Listed in: Mode10_StateTable
 ; ================================================================================================================
 ; C: handler of state $01 of mode $10 (word 1 of Mode10_StateTable)
@@ -6205,7 +6205,7 @@ Mode10_State01::
     dwb Frame_UpdateAll
 
     xor a                                         ; $611C
-    ld [wMode07_StateTable_D8E0], a               ; $611D
+    ld [wObjResult], a                            ; $611D
 
     ; The card photos and the same art again; tiles and map.
     ld b, BANK(Sram_LoadCardPhotos)               ; $6120
@@ -6266,13 +6266,13 @@ jr_007_6178:
 ; (two spots scratched) goes to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState, wMode0E_State1E_D943, wSndSfx1
 ; Listed in: Mode10_StateTable
 ; ================================================================================================================
 ; C: handler of state $02 of mode $10 (word 2 of Mode10_StateTable)
 Mode10_State02::
-    ld a, [wMode07_StateTable_D8E0]               ; $618C
+    ld a, [wObjResult]                            ; $618C
     bit 1, a                                      ; $618F
     jr z, jr_007_61a7                             ; $6191
 
@@ -6289,7 +6289,7 @@ Mode10_State02::
 
 
 jr_007_61a7:
-    ld a, [wMode07_StateTable_D8E0]               ; $61A7
+    ld a, [wObjResult]                            ; $61A7
     bit 2, a                                      ; $61AA
     jr z, jr_007_61b2                             ; $61AC
 
@@ -6492,13 +6492,13 @@ Scratch_PrizeWord_Tbl626F::
 ; is $60, otherwise $14.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wMode07_StateTable_D8E0, wMode0F_State0F_D93F, wMode10_State03_D940
+; Reads: wMode0F_State0F_D93F, wMode10_State03_D940, wObjResult
 ; Writes: wMode0E_State1E_D943
 ; Listed in: Mode10_StateTable
 ; ================================================================================================================
 ; C: handler of state $04 of mode $10 (word 4 of Mode10_StateTable)
 Mode10_State04::
-    ld a, [wMode07_StateTable_D8E0]               ; $627B
+    ld a, [wObjResult]                            ; $627B
     bit 3, a                                      ; $627E
     jr z, jr_007_62a5                             ; $6280
 
@@ -6540,13 +6540,13 @@ jr_007_62a5:
 ; scratch card's three rare texts).
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: wMode0E_State1E_D943
 ; Listed in: Mode10_StateTable
 ; ================================================================================================================
 ; C: handler of state $05 of mode $10 (word 5 of Mode10_StateTable)
 Mode10_State05::
-    ld a, [wMode07_StateTable_D8E0]               ; $62A6
+    ld a, [wObjResult]                            ; $62A6
     bit 3, a                                      ; $62A9
     jr z, jr_007_62ba                             ; $62AB
 
@@ -6983,8 +6983,8 @@ Mode0E_State00_Tbl668C::
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State00, Mode0E_State01
 ; Calls: Copy_FarInline, Far_Call, Lcd_Off, Mem_FillWord, Oam_ClearShadow, Serial_SetFarCallback
-; Writes: wKittHost_TextStep_D946, wKittHost_TextStep_D947, wKittHost_TextStep_D948, wMode07_StateTable_D8E0,
-;     wMode14_State01_D8EF, wMode14_State01_D8F0, wMode14_State01_D8F1
+; Writes: wKittHost_TextStep_D946, wKittHost_TextStep_D947, wKittHost_TextStep_D948, wMode14_State01_D8EF,
+;     wMode14_State01_D8F0, wMode14_State01_D8F1, wObjResult
 ; ================================================================================================================
 ; C: screen off, objects and slots cleared, $D8E0 / $D946 / $D947 = 0, ...; mode $0E state $01; runs on its screen
 ; (0E:01) in the core replays (port/entry_modes_kitty.csv); code read
@@ -6999,7 +6999,7 @@ KittHost_InitScreen::
     ld hl, ScriptSlots_Clear                      ; $6739
     call Far_Call                                 ; $673C
     xor a                                         ; $673F
-    ld [wMode07_StateTable_D8E0], a               ; $6740
+    ld [wObjResult], a                            ; $6740
     ld [wKittHost_TextStep_D946], a               ; $6743
     ld [wKittHost_TextStep_D947], a               ; $6746
     ld [wKittHost_TextStep_D948], a               ; $6749
@@ -7238,12 +7238,12 @@ Mode0E_State06::
 ; to line $1C.
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_Inline
-; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Reads: hMenuMode, wObjResult
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $07 of mode $0E (word 7 of Mode0E_StateTable)
 Mode0E_State07::
-    ld a, [wMode07_StateTable_D8E0]               ; $6865
+    ld a, [wObjResult]                            ; $6865
     bit 0, a                                      ; $6868
     jr z, jr_007_68cd                             ; $686A
 
@@ -7346,13 +7346,13 @@ jr_007_68cd:
 ; Mode0E_State08
 ; Hello Kitty Pocket Camera: Waits for the payment's animation (bit 0 of the choice flag), then line 8; state 2.
 ; -- cross-references, generated from the code --
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState, wMode0E_State1E_D943
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $08 of mode $0E (word 8 of Mode0E_StateTable)
 Mode0E_State08::
-    ld a, [wMode07_StateTable_D8E0]               ; $68D1
+    ld a, [wObjResult]                            ; $68D1
     bit 0, a                                      ; $68D4
     jr z, jr_007_68e1                             ; $68D6
 
@@ -7432,13 +7432,13 @@ jr_007_6921:
 ; Hello Kitty Pocket Camera: The kind chosen: `wPuzzleKind` from `hMenuMode` (0 a drawing, 1 a photo, 2 the
 ; camera), line $0C; state 2.
 ; -- cross-references, generated from the code --
-; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Reads: hMenuMode, wObjResult
 ; Writes: hState, wMode0E_State1E_D943, wPuzzleKind
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $0A of mode $0E (word 10 of Mode0E_StateTable)
 Mode0E_State0A::
-    ld a, [wMode07_StateTable_D8E0]               ; $6934
+    ld a, [wObjResult]                            ; $6934
     bit 0, a                                      ; $6937
     jr z, jr_007_6949                             ; $6939
 
@@ -7533,12 +7533,12 @@ Mode0E_State10::
 ; game is left); no, back to the board (mode $0F state 1).
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_Inline
-; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Reads: hMenuMode, wObjResult
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $11 of mode $0E (word 17 of Mode0E_StateTable)
 Mode0E_State11::
-    ld a, [wMode07_StateTable_D8E0]               ; $6984
+    ld a, [wObjResult]                            ; $6984
     bit 0, a                                      ; $6987
     jr z, jr_007_69a6                             ; $6989
 
@@ -7669,14 +7669,14 @@ jr_007_69ee:
 ; drawings), otherwise line $1C; state 2.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
-; Reads: wMode07_StateTable_D8E0, wPuzzleDrawingsDone, wPuzzleKind
+; Reads: wObjResult, wPuzzleDrawingsDone, wPuzzleKind
 ; Writes: hState, wMode0E_State1E_D943, wPuzzleDrawingsDone
 ; Takes the address of: wMode06_State0A_D896
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $0F of mode $0E (word 15 of Mode0E_StateTable)
 Mode0E_State0F::
-    ld a, [wMode07_StateTable_D8E0]               ; $69EF
+    ld a, [wObjResult]                            ; $69EF
     bit 0, a                                      ; $69F2
     jr z, jr_007_6a3a                             ; $69F4
 
@@ -7754,12 +7754,12 @@ Mode0E_State12::
 ; `hMenuMode`: yes pays 10 Kitts (`KittHost_PayScratch`), no goes to line $10.
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_Inline
-; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Reads: hMenuMode, wObjResult
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $13 of mode $0E (word 19 of Mode0E_StateTable)
 Mode0E_State13::
-    ld a, [wMode07_StateTable_D8E0]               ; $6A56
+    ld a, [wObjResult]                            ; $6A56
     bit 0, a                                      ; $6A59
     jr z, jr_007_6abe                             ; $6A5B
 
@@ -7862,13 +7862,13 @@ jr_007_6abe:
 ; Mode0E_State14
 ; Hello Kitty Pocket Camera: Waits for the payment's animation, then line 8; state 2.
 ; -- cross-references, generated from the code --
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState, wMode0E_State1E_D943
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $14 of mode $0E (word 20 of Mode0E_StateTable)
 Mode0E_State14::
-    ld a, [wMode07_StateTable_D8E0]               ; $6AC2
+    ld a, [wObjResult]                            ; $6AC2
     bit 0, a                                      ; $6AC5
     jr z, jr_007_6ad2                             ; $6AC7
 
@@ -7961,12 +7961,12 @@ Mode0E_State1F::
 ; (the card is left); no, back to the card (`KittHost_StartScratch`).
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_Inline
-; Reads: hMenuMode, wMode07_StateTable_D8E0
+; Reads: hMenuMode, wObjResult
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $20 of mode $0E (word 32 of Mode0E_StateTable)
 Mode0E_State20::
-    ld a, [wMode07_StateTable_D8E0]               ; $6B15
+    ld a, [wObjResult]                            ; $6B15
     bit 0, a                                      ; $6B18
     jr z, jr_007_6b37                             ; $6B1A
 
@@ -8094,13 +8094,13 @@ jr_007_6b7f:
 ; Mode0E_State1A
 ; Hello Kitty Pocket Camera: After the prize's animation: line $18; state 2.
 ; -- cross-references, generated from the code --
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Writes: hState, wMode0E_State1E_D943
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: handler of state $1A of mode $0E (word 26 of Mode0E_StateTable)
 Mode0E_State1A::
-    ld a, [wMode07_StateTable_D8E0]               ; $6B80
+    ld a, [wObjResult]                            ; $6B80
     bit 0, a                                      ; $6B83
     jr z, jr_007_6b90                             ; $6B85
 
@@ -8304,20 +8304,19 @@ Mode04_State00::
 ; ================================================================================================================
 ; Mode04_State01
 ; Hello Kitty Pocket Camera: PLAY running; the menu's object script moves the cursor
-; (`wMenu07_CursorUpdate_D8F4`). When the choice flag (bit 0 of `wMode07_StateTable_D8E0`) is set: the cursor
-; remembered; the slide show (item 2) with no photo in the album (`wAlbum_SlotOp6D18_D932` 0) shows message 9 and
-; stays; otherwise `wMode0E_State1E_D943` cleared and a fade to the target in `hMenuMode` / `hMenuState`. B: a
-; sound, the cursor remembered, the main menu.
+; (`wMenu07_CursorUpdate_D8F4`). When the choice flag (bit 0 of `wObjResult`) is set: the cursor remembered; the
+; slide show (item 2) with no photo in the album (`wAlbum_SlotOp6D18_D932` 0) shows message 9 and stays; otherwise
+; `wMode0E_State1E_D943` cleared and a fade to the target in `hMenuMode` / `hMenuState`. B: a sound, the cursor
+; remembered, the main menu.
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoToB, Message_Show
-; Reads: hMenuMode, hMenuState, wAlbum_SlotOp6D18_D932, wKeysNew, wMenu07_CursorUpdate_D8F4,
-;     wMode07_StateTable_D8E0
+; Reads: hMenuMode, hMenuState, wAlbum_SlotOp6D18_D932, wKeysNew, wMenu07_CursorUpdate_D8F4, wObjResult
 ; Writes: hMode, hState, wMode04_State01_D8F8, wMode0E_State1E_D943, wSndSfx3
 ; Listed in: Mode04_StateTable
 ; ================================================================================================================
 ; C: handler of state $01 of mode $04 (word 1 of Mode04_StateTable)
 Mode04_State01::
-    ld a, [wMode07_StateTable_D8E0]               ; $6C7B
+    ld a, [wObjResult]                            ; $6C7B
     bit 0, a                                      ; $6C7E
     jr z, jr_007_6caa                             ; $6C80
 

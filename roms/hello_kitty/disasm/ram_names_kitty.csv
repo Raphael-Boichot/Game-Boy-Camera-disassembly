@@ -76,7 +76,7 @@ d8da,1,wKeysNewRepeat,*,C,"the keys pressed this frame or repeated: Joy_Read sto
 d8db,1,wKeysPrev,*,C,"the keys held the frame before: Joy_Read copies wKeysHeld here first ; named as the Japanese ROM names its keys (hKeysHeld, hKeysNew, hKeysNewRepeat, hKeyRepeatDelay, hKeyRepeatPeriod, hKeysPrev, hKeyRepeatCounter) (hand 2026-11-15)"
 d8dc,1,wKeyRepeatCounter,*,C,"the frames left before the next repeat, counted down by Joy_Read while the same keys stay held ; named as the Japanese ROM names its keys (hKeysHeld, hKeysNew, hKeysNewRepeat, hKeyRepeatDelay, hKeyRepeatPeriod, hKeysPrev, hKeyRepeatCounter) (hand 2026-11-15)"
 d8df,1,wMode06_State0A_D8DF,*,I,"touched by Mode06_State0A (3), Mode06_State0B (3), Mode02_State06 (3)"
-d8e0,1,wMode07_StateTable_D8E0,*,I,"touched by Mode07_StateTable (3), Mode06_State21 (2), Puzzle15_ObjTick (2)"
+d8e0,1,wObjResult,*,C,"the byte that object scripts and object callbacks write for the screen's state handler to read: a value or bit per screen (the fruit game's Kitty 8 / 2, the exchange object 4, the puzzle's give-up bit 1, the card editor's field bit 0, the Strawberry Channel $FF); about 225 sites in banks 0-2 and 5-7 (named wMode07_StateTable_D8E0 until 2026-12-15, owner)  (hand 2026-12-15)"
 d8e1,1,wKeyPrompt_TickA_D8E1,*,I,"touched by KeyPrompt_TickA (1), KeyPrompt_TickB (1), KeyPrompt_TickC (1)"
 d8e2,1,wNameCard_MakeIdNumber_D8E2,*,I,"touched by NameCard_MakeIdNumber (1), Mode0B_State10 (1)"
 d8e3,1,wBoot_D8E3,*,I,"touched by Boot (1), Sgb_InitDataSnd (1), Sgb_FreezeScreen (1)"
@@ -102,7 +102,7 @@ d8f9,1,wMode0B_State02_D8F9,*,I,"touched by Mode0B_State02 (2), Mode00_State04 (
 d8fa,1,wMode08_State02_D8FA,*,I,"touched by Mode08_State02 (2), Mode07_State00 (1), Mode08_State00 (1)"
 d8fb,1,wMode12_State01_D8FB,*,I,"touched by Mode12_State01 (2), Mode12_State00 (1)"
 d8fc,1,wMode02_State01_D8FC,*,I,"touched by Mode02_State01 (2), TakePhotos_FrameCursorTick (1), Mode02_State00 (1)"
-d8fd,1,wTakePhotos_FrameCallback_D8FD,*,I,"touched by TakePhotos_FrameCallback (5), TakePhotos_FrameCallback3 (3), TakePhotos_FrameCursorTick (1)"
+d8fd,1,wLensSel,*,C,"the selected lens of the live view, 0-$13 (the 20 lenses of the README): Up / Down step it in TakePhotos_FrameCallback, and TakePhotos_LoadFrameTiles / TakePhotos_PlaceFrameObjects index their tables with it (named wTakePhotos_FrameCallback_D8FD until 2026-12-15, owner)  (hand 2026-12-15)"
 d8fe,1,wTakePhotos_FrameCallback3_D8FE,*,I,"touched by TakePhotos_FrameCallback3 (7), Mode02_State06 (3), TakePhotos_FrameCursorTick (1)"
 d8ff,1,wFrameAnim_StepA_D8FF,*,I,"touched by FrameAnim_StepA (3), TakePhotos_ResetFrameState (1), FrameAnim_KeyAddrA (1)"
 d900,1,wFrameAnim_StepB_D900,*,I,"touched by FrameAnim_StepB (3), TakePhotos_ResetFrameState (1), FrameAnim_KeyAddrB (1)"
@@ -396,7 +396,7 @@ dd5c,1,wLnkFlag55,*,I,"the Japanese wLnkFlag55, through 3 paired access sites (0
 dd5d,1,wLnkCancelSent,*,C,"the Japanese wLnkCancelSent, through 4 paired access sites (00:13c0, 00:140d, 00:14f7, 00:158f); same code"
 dfdf,32,wMode11_State00_DFDF,*,I,touched by Mode11_State00 (1)
 dfff,256,wBoot_DFFF,*,I,touched by Boot (2)
-ff88,2,hImg_ExpandThumb_FF88,*,I,touched by Img_ExpandThumb (1)
+ff88,2,hImg_ReduceHalf_FF88,*,I,touched by Img_ReduceHalf (1)
 ff8a,1,hBankTmp,*,I,"the Japanese hBankTmp, through 8 paired access sites (00:235c, 00:2361, 00:2383, 00:2388, ...); same code; 1 other paired site point elsewhere"
 ff8b,1,hRomBankShadow,*,C,"the Japanese hRomBankShadow, through 17 paired access sites (00:017f, 00:235e, 00:2363, 00:2374, ...); same code"
 ff8c,1,hSram_Format_FF8C,*,I,"touched by Sram_Format (9), Cam_CalibVector_VerifyChecksum (7), Sram_VerifyPhotoInfo (4)"

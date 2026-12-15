@@ -6713,13 +6713,13 @@ Gfx_00_1C40_Mode03_ViewAlbum_State13::
 ; Script_SetD8E0FF
 ; Hello Kitty Pocket Camera: $D8E0 = $FF (script callback).
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = $FF (script callback)
 Script_SetD8E0FF::
     ld a, $ff                                     ; $1C8C
-    ld [wMode07_StateTable_D8E0], a               ; $1C8E
+    ld [wObjResult], a                            ; $1C8E
     scf                                           ; $1C91
     ret                                           ; $1C92
 
@@ -9083,13 +9083,15 @@ Photo_LoadEmptyPicture::
 
 
 ; ================================================================================================================
-; Img_ExpandThumb
+; Img_ReduceHalf
 ; Hello Kitty Pocket Camera: Expands a stored picture into the buffer at HL ($C000) (7 x 2 x 8 loops).
 ; -- cross-references, generated from the code --
 ; Called by: Photo_LoadEmptyThumb, Photo_LoadThumbToVram
 ; ================================================================================================================
-; C: expands a stored picture into the buffer at HL ($C000) (7 x 2 x 8 loops); code read
-Img_ExpandThumb::
+; C: halves a stored picture into the buffer at HL ($C000): every other pixel of each plane byte (bits 7, 5, 3, 1) and
+; one source row in two, 7 bands of 2 tile rows of 8 tiles, an 8 x 7-tile result; code read (named Img_ExpandThumb
+; until 2026-12-15, owner)
+Img_ReduceHalf::
     ; 7 bands of 2 tile rows of 8 tiles.
     ld c, $07                                     ; $24E0
 
@@ -9224,16 +9226,16 @@ jr_000_2524:
 
 ; ================================================================================================================
 ; Photo_LoadEmptyThumb
-; Hello Kitty Pocket Camera: The same record expanded by Img_ExpandThumb into $C000 and $380 bytes into $9000: the
+; Hello Kitty Pocket Camera: The same record expanded by Img_ReduceHalf into $C000 and $380 bytes into $9000: the
 ; thumbnail of a slot without a photo.
 ; -- cross-references, generated from the code --
 ; Called by: Album_ObjLoadSlot, Mode03_State00, Mode03_State01
-; Calls: Img_ExpandThumb, Vram_CopyHBlank
+; Calls: Img_ReduceHalf, Vram_CopyHBlank
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: the same record expanded by Img_ExpandThumb into $C000 and $380 bytes into $9000: the thumbnail of a slot without
-; a photo; code read
+; C: the same record halved by Img_ReduceHalf into $C000 and $380 bytes into $9000: the thumbnail of a slot without a
+; photo; code read
 Photo_LoadEmptyThumb::
     ld b, a                                       ; $256F
     ldh a, [hRomBankShadow]                       ; $2570
@@ -9253,7 +9255,7 @@ Photo_LoadEmptyThumb::
     ldh [hRomBankShadow], a                       ; $2583
     ld [$2100], a                                 ; $2585
     ld hl, $c000                                  ; $2588
-    call Img_ExpandThumb                          ; $258B
+    call Img_ReduceHalf                           ; $258B
     ld de, $c000                                  ; $258E
     ld hl, $9000                                  ; $2591
     ld bc, $0380                                  ; $2594

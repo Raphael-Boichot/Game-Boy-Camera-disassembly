@@ -1657,7 +1657,7 @@ Counters_Store::
 ; Hello Kitty Pocket Camera: Photo slot A decoded by 00:24E0 into $C000, $380 bytes into tiles $9000, its
 ; information into $DA52; runs in the album (mode $03).
 ; -- cross-references, generated from the code --
-; Calls: Copy_DEtoHL, Img_ExpandThumb, Sram_PhotoSlotAddr, Vram_CopyHBlank
+; Calls: Copy_DEtoHL, Img_ReduceHalf, Sram_PhotoSlotAddr, Vram_CopyHBlank
 ; Reads: hSram_Format_FF8C
 ; Writes: hSram_Format_FF8C
 ; Takes the address of: wSlotTagOwnerCopy
@@ -1677,7 +1677,7 @@ Photo_LoadThumbToVram::
     ld e, l                                       ; $4EF6
     ld d, h                                       ; $4EF7
     ld hl, $c000                                  ; $4EF8
-    call Img_ExpandThumb                          ; $4EFB
+    call Img_ReduceHalf                           ; $4EFB
     ld de, $c000                                  ; $4EFE
     ld hl, $9000                                  ; $4F01
     ld bc, $0380                                  ; $4F04
@@ -2083,13 +2083,13 @@ Script_01_5240_Mode0F_FifteenPuzzle_State08::
 ; Script_ClearD8E0
 ; Hello Kitty Pocket Camera: Script callback: $D8E0 = 0.
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: script callback: $D8E0 = 0
 Script_ClearD8E0::
     xor a                                         ; $5244
-    ld [wMode07_StateTable_D8E0], a               ; $5245
+    ld [wObjResult], a                            ; $5245
     scf                                           ; $5248
     ret                                           ; $5249
 
@@ -2855,13 +2855,13 @@ RecordBook_VinePrinted::
 ; ScriptCmd_SetD8E0FF
 ; Hello Kitty Pocket Camera: Script command: sets $D8E0 to $FF.
 ; -- cross-references, generated from the code --
-; Writes: wMode07_StateTable_D8E0
+; Writes: wObjResult
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: $D8E0 = $FF
 ScriptCmd_SetD8E0FF::
     ld a, $ff                                     ; $5802
-    ld [wMode07_StateTable_D8E0], a               ; $5804
+    ld [wObjResult], a                            ; $5804
     scf                                           ; $5807
     ret                                           ; $5808
 
@@ -5972,13 +5972,13 @@ jr_001_73cb:
 ; ================================================================================================================
 ; Mode06_State1F
 ; Hello Kitty Pocket Camera: Sends the band rendered at $D100 (`Prn_SendData`, with the last-band flag in
-; `wPrn_SendData_Abort_DD3C`). $FF: the print error. Busy ($F0): bit 2 of `wMode07_StateTable_D8E0`, set by the
-; screen's objects (B cancels, roms/hello_kitty/README.md), stops the printer and returns to the return point; bit
-; 1 sends it to state $20. Sent: the last band goes to state $21, otherwise back to the band state
+; `wPrn_SendData_Abort_DD3C`). $FF: the print error. Busy ($F0): bit 2 of `wObjResult`, set by the screen's
+; objects (B cancels, roms/hello_kitty/README.md), stops the printer and returns to the return point; bit 1 sends
+; it to state $20. Sent: the last band goes to state $21, otherwise back to the band state
 ; (`PrintScript_SameState`).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set, PrintScript_SameState, Prn_SendData
-; Reads: wFadeRunning, wMode07_StateTable_D8E0, wPrintLastBand
+; Reads: wFadeRunning, wObjResult, wPrintLastBand
 ; Writes: hState, wPrn_SendData_Abort_DD3C
 ; Listed in: Mode06_StateTable
 ; ================================================================================================================
@@ -5999,7 +5999,7 @@ Mode06_State1F::
     cp $f0                                        ; $73E8
     jr nz, jr_001_73f9                            ; $73EA
 
-    ld a, [wMode07_StateTable_D8E0]               ; $73EC
+    ld a, [wObjResult]                            ; $73EC
     bit 2, a                                      ; $73EF
     jp nz, Jump_001_68fd                          ; $73F1
 
@@ -6034,15 +6034,14 @@ jr_001_740b:
 
 ; ================================================================================================================
 ; Mode06_State20
-; Hello Kitty Pocket Camera: Waits: bit 2 of `wMode07_StateTable_D8E0` (B) stops the printer and returns to the
-; return point.
+; Hello Kitty Pocket Camera: Waits: bit 2 of `wObjResult` (B) stops the printer and returns to the return point.
 ; -- cross-references, generated from the code --
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Listed in: Mode06_StateTable
 ; ================================================================================================================
 ; C: handler of state $20 of mode $06 (word 32 of Mode06_StateTable)
 Mode06_State20::
-    ld a, [wMode07_StateTable_D8E0]               ; $7410
+    ld a, [wObjResult]                            ; $7410
     bit 2, a                                      ; $7413
     jp nz, Jump_001_68fd                          ; $7415
 
@@ -6052,21 +6051,20 @@ Mode06_State20::
 
 ; ================================================================================================================
 ; Mode06_State21
-; Hello Kitty Pocket Camera: The page sent (the car drives off, README): bit 2 of `wMode07_StateTable_D8E0` stops
-; the printer and returns; bit 3, set by the objects, moves on to the script's next state ($22, the print
-; command).
+; Hello Kitty Pocket Camera: The page sent (the car drives off, README): bit 2 of `wObjResult` stops the printer
+; and returns; bit 3, set by the objects, moves on to the script's next state ($22, the print command).
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set, PrintScript_NextState
-; Reads: wMode07_StateTable_D8E0
+; Reads: wObjResult
 ; Listed in: Mode06_StateTable
 ; ================================================================================================================
 ; C: handler of state $21 of mode $06 (word 33 of Mode06_StateTable)
 Mode06_State21::
-    ld a, [wMode07_StateTable_D8E0]               ; $7419
+    ld a, [wObjResult]                            ; $7419
     bit 2, a                                      ; $741C
     jp nz, Jump_001_68fd                          ; $741E
 
-    ld a, [wMode07_StateTable_D8E0]               ; $7421
+    ld a, [wObjResult]                            ; $7421
     bit 3, a                                      ; $7424
     jr z, jr_001_742f                             ; $7426
 

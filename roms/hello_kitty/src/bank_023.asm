@@ -33,7 +33,7 @@ Gfx_23_4E00_Mode10_ScratchCard_State02::
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: named by the code of Mode03_State0A (05:6639); read in the runs by Copy_DEtoHL, Img_ExpandThumb, Map_CopyRect;
+; C: named by the code of Mode03_State0A (05:6639); read in the runs by Copy_DEtoHL, Img_ReduceHalf, Map_CopyRect;
 ; read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: album_even); kind MAP from the evidence of
 ; tools/kitty_layout_kinds.py
 Map_23_5B50_Mode03_ViewAlbum_State0A::
