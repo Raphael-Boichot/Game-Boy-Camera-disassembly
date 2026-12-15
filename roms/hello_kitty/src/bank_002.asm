@@ -3056,8 +3056,16 @@ Scratch_ObjEndCountdown::
 
 ; ================================================================================================================
 ; ObjScript_02_56A9_Mode10_ScratchCard_State02
-; Hello Kitty Pocket Camera: Read in the runs by ObjCmd_CopyAtLine20, Object_CreateWithParam, Object_RunAll; first
-; read on the screen Mode10_ScratchCard_State02 ; kind OAM from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: Scratch card objects. Records: + 0 {script $5697 (`ObjCmd_SetD8` $78, `ObjCmd_Jump`
+; $4150), callback `Scratch_ObjEndCountdown`} and + $D {script $56AF, the same callback}, used by
+; `Mode10_State03`'s code (07:61E4-6220); + $2D {script $56BC, `Obj_NullCallback`}, the extra object when the card
+; holds prize 3 (`Mode10_State00`, `Mode10_State01`). Scripts: from $56AD `Obj_ClearD8E0` (clears `wObjResult`),
+; `ObjCmd_SetD8` $78, `ObjCmd_Jump` $415C; from $56BC a loop of two `ObjCmd_CopyAtLine20` ($34 bytes of $13:7C00,
+; then of $13:7D40, to $9900, 8 frames each: a blinking strip of the map); from $56DC a loop of three copies of
+; $1E0 bytes from WRAM ($C230, $C460, $C690) to $95D0, 8 frames each. (An object script is a list of words run by
+; `Object_RunAll`: a word with bit 7 clear calls that command, bank 2 mapped, with its arguments after it; a word
+; with bit 7 set waits that many frames showing the sprite layout of bank $03 in the next word. An object record
+; is the script and the per-frame callback, 4 bytes, copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode10_State00, Mode10_State01, Mode10_State03
 ; ================================================================================================================
@@ -8786,8 +8794,14 @@ Obj_SetD882Bit3::
 
 ; ================================================================================================================
 ; ObjScript_02_7C68_Mode07_Exchange_State02
-; Hello Kitty Pocket Camera: Read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_JumpByByte; first
-; read on the screen Mode07_Exchange_State02 ; kind OAM from the evidence of tools/kitty_layout_kinds.py.
+; Hello Kitty Pocket Camera: The exchange screen's objects. Scripts: + 0 and + $A (`ObjCmd_SetPos` $7C, $20 or
+; $90, $20; `Obj_CopyD4ToD7`; `ObjCmd_Jump` $46D4 / $46DC), and three that jump by the direction byte `$D9FD`
+; (`ObjCmd_JumpByByte`: + $14 to $7C2A / $7C53, + $22 to $7C3F / $7C68, + $30 to $7C49 / $7C72). Records, named by
+; `Mode07_State00` (06:6211-6226): + $1C, + $2A and + $38 {one of those scripts, callback
+; `Exchange_ObjFollowD9FD`}, + $3E {script $46E4, `Obj_NullCallback`}. (An object script is a list of words run by
+; `Object_RunAll`: a word with bit 7 clear calls that command, bank 2 mapped, with its arguments after it; a word
+; with bit 7 set waits that many frames showing the sprite layout of bank $03 in the next word. An object record
+; is the script and the per-frame callback, 4 bytes, copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Address taken by: Mode07_State00
@@ -8820,8 +8834,13 @@ Leftover_02_7CB5::
 
 ; ================================================================================================================
 ; ObjScript_02_7DC7_Mode08_ExchangePhotoTrain_State02
-; Hello Kitty Pocket Camera: Read in the runs by Obj_SetD882Bit3, Object_RunAll, ObjCmd_SetFrac; first read on the
-; screen Mode08_ExchangePhotoTrain_State02.
+; Hello Kitty Pocket Camera: An object script of the photo train (named by the record table at $02:7E32):
+; `ObjCmd_SetFrac` $2D, $63, the command at $7DD5 (code here: an object of bank 6 drawn through $015B),
+; `ObjCmd_SetCallback` $7CAC, `ObjCmd_Jump` `ObjScript_02_47B8_Mode08_ExchangePhotoTrain_State02`. The bytes after
+; it ($7DD5-$7DEF) are that command and the callback at $7DE1. (An object script is a list of words run by
+; `Object_RunAll`: a word with bit 7 clear calls that command, bank 2 mapped, with its arguments after it; a word
+; with bit 7 set waits that many frames showing the sprite layout of bank $03 in the next word. An object record
+; is the script and the per-frame callback, 4 bytes, copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Far_Call
 ; Reads: hExchange_ObjFollowD9FD_FFD8, hMode07_StateTable_FFD2
@@ -8857,11 +8876,18 @@ jr_002_7def:
 
 ; ================================================================================================================
 ; ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05
-; Hello Kitty Pocket Camera: Read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Obj_SetD882Bit3; first read
-; on the screen Mode08_ExchangePhotoTrain_State05.
+; Hello Kitty Pocket Camera: Three object scripts of the photo train. + 0 and + $C: `ObjCmd_SetCallback` $7DE1,
+; `ObjCmd_SetSpeed` $FE00 (left) or $0200 (right), `ObjCmd_Jump` $4790 / $47A4; bank 6 (06:651E / 06:6526) gives
+; one of them by the object's x ($50 or more: + $C). The callback at $7DE1 switches to the third, + $18, once x
+; reaches the target in `hExchange_ObjFollowD9FD_FFD8`: `Obj_NullCallback`, speed 0, three sprite layouts of bank
+; $03 (16, 12 and 32 frames) with `ObjCmd_CopyAtLine20` between them ($800 bytes of $C000 to $9000), the command
+; at $7E2B, `ObjCmd_End`. (An object script is a list of words run by `Object_RunAll`: a word with bit 7 clear
+; calls that command, bank 2 mapped, with its arguments after it; a word with bit 7 set waits that many frames
+; showing the sprite layout of bank $03 in the next word. An object record is the script and the per-frame
+; callback, 4 bytes, copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: Call_006_6443
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Obj_SetD882Bit3; first read on the screen
 ; Mode08_ExchangePhotoTrain_State05 (trace/read_screens_kitty*.npz)

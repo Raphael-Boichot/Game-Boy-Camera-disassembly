@@ -6014,12 +6014,12 @@ jr_006_64e0:
     cp $50                                        ; $651A
     jr c, jr_006_6526                             ; $651C
 
-    ld de, $7dfc                                  ; $651E
+    ld de, ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05 + $C ; $651E
     call Call_000_2205                            ; $6521
     jr jr_006_652c                                ; $6524
 
 jr_006_6526:
-    ld de, $7df0                                  ; $6526
+    ld de, ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05 ; $6526
     call Call_000_2205                            ; $6529
 
 jr_006_652c:

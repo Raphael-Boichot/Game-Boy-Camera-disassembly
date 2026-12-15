@@ -269,11 +269,11 @@ bank,site,kind,operand,value,target,expression,evidence,read
 05,05:6152,?,bc,$0200,,,the walk ends without a use,
 05,05:625D,ptr,bc,$6189,05:6189,Mode05_StateTable + $18,C: dereferenced at 05:6274 (bank 05 mapped); that instruction read the target block in the runs,yes
 05,05:62AC,ptr,hl,$617F,05:617F,Mode05_StateTable + $E,C: dereferenced at 05:62B0 (bank 05 mapped); that instruction read the target block in the runs,yes
-05,05:63FA,ptr,expr,NameCard_MakeIdNumber,,Font8x16Thin_Bank12,"C (code read 2026-11-22): Text_SmallGlyphAddr adds 32 (c - 1) to $4000 and Text_DrawSmallLine copies from bank $12 (ld a, $12 at 05:6415): the thin font 12:4000; the listing had NameCard_MakeIdNumber (bank 05), the wrong bank",
-05,05:6436,ptr,expr,NameCard_MakeIdNumber,,Font16x16_Bank09,"C (code read 2026-11-22): Text_BigGlyphAddr adds 64 (c - 1) to $4000 and Text_CopyBigLine copies from bank $09 (ld a, $09 at 05:645C): the 16x16 font 09:4000; the listing had NameCard_MakeIdNumber (bank 05), the wrong bank",
+05,05:63FA,ptr,expr,NameCard_MakeIdNumber,12:4000,Font8x16Thin_Bank12,"C (code read 2026-11-22): Text_SmallGlyphAddr adds 32 (c - 1) to $4000 and Text_DrawSmallLine copies from bank $12 (ld a, $12 at 05:6415): the thin font 12:4000; the listing had NameCard_MakeIdNumber (bank 05), the wrong bank",
+05,05:6436,ptr,expr,NameCard_MakeIdNumber,09:4000,Font16x16_Bank09,"C (code read 2026-11-22): Text_BigGlyphAddr adds 64 (c - 1) to $4000 and Text_CopyBigLine copies from bank $09 (ld a, $09 at 05:645C): the 16x16 font 09:4000; the listing had NameCard_MakeIdNumber (bank 05), the wrong bank",
 05,05:64EA,?,hl,$7B40,,,the walk ends without a use,
 05,05:6505,?,hl,$7B40,,,the walk ends without a use,
-05,05:652C,ptr,expr,NameCard_MakeIdNumber,,Font8x16Thin_Bank12,"C (code read 2026-11-22): Text_SmallGlyphAddrDA56 adds 32 (code - 1) to $4000, the same glyph address as Text_SmallGlyphAddr (bank $12, the thin font 12:4000); the listing had NameCard_MakeIdNumber (bank 05), the wrong bank",
+05,05:652C,ptr,expr,NameCard_MakeIdNumber,12:4000,Font8x16Thin_Bank12,"C (code read 2026-11-22): Text_SmallGlyphAddrDA56 adds 32 (code - 1) to $4000, the same glyph address as Text_SmallGlyphAddr (bank $12, the thin font 12:4000); the listing had NameCard_MakeIdNumber (bank 05), the wrong bank",
 05,05:6593,ptr,hl,$7AE0,0C:7AE0,Gfx_0C_7AE0_Mode03_ViewAlbum_State0B,C: dereferenced at 00:021C (bank 0C mapped); that instruction read the target block in the runs,yes
 05,05:65C1,ptr,hl,$7A40,0C:7A40,Gfx_0C_7A40_Mode03_ViewAlbum_State0B,C: dereferenced at 00:021C (bank 0C mapped); that instruction read the target block in the runs,yes
 05,05:65E0,?,bc,$0140,,,added to HL before the dereference: a bank-0 base or an offset,
@@ -344,7 +344,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 06,06:4F5D,ptr,de,$7FA0,30:7FA0,Gfx_30_7FA0_Mode02_TakePhotos_State08,C: dereferenced at 00:066F (bank 30 mapped); that instruction read the target block in the runs,yes
 06,06:4F6E,ptr,de,$7F40,1D:7F40,Gfx_1D_7F40_Mode0B_NameCardEdit_State0A,C: dereferenced at 00:066F (bank 1D mapped); that instruction read the target block in the runs,yes
 06,06:5124,num,expr,BANK(Mode06_State18),,$01,"C (code read 2026-12-14): Mode0B_State01 writes 1 to wFadeRunning while it redraws the menu (cleared again at its end); the value is not the bank of the menu map that follows (bank $22, 06:5132); the listing had BANK(Mode06_State18)",
-06,06:5129,ptr,expr,Mode06_State18 + $1A,,Map_22_7240_NameCardEdit_RedrawScreen,"C (code read 2026-12-14): Mode0B_State01 copies $160 bytes from bank $22 (ld a, $22 at 06:5132) to $9800 with Vram_CopyHBlankFar, the menu map 22:7240 that NameCardEdit_RedrawScreen also loads; the listing had Mode06_State18 + $1A (bank 01), the wrong bank",
+06,06:5129,ptr,expr,Mode06_State18 + $1A,22:7240,Map_22_7240_NameCardEdit_RedrawScreen,"C (code read 2026-12-14): Mode0B_State01 copies $160 bytes from bank $22 (ld a, $22 at 06:5132) to $9800 with Vram_CopyHBlankFar, the menu map 22:7240 that NameCardEdit_RedrawScreen also loads; the listing had Mode06_State18 + $1A (bank 01), the wrong bank",
 06,06:512F,?,bc,$0160,,,the walk ends without a use,
 06,06:513D,num,bc,$0230,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 06,06:526A,ptr,de,$7640,22:7640,Map_22_7640_Mode0B_NameCardEdit_State04,C: dereferenced at 00:066F (bank 22 mapped); that instruction read the target block in the runs,yes
@@ -397,8 +397,10 @@ bank,site,kind,operand,value,target,expression,evidence,read
 06,06:6171,num,bc,$0100,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 06,06:6223,num,bc,$580E,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 06,06:62E0,ptr,hl,$62E8,06:62E8,Mode07_State02_62E8,C: dereferenced at 06:62E4 (bank 06 mapped),yes
-06,06:651E,?,de,$7DFC,,,stored to hObject_RunAll_FFC5 for later use: not followed,
-06,06:6526,?,de,$7DF0,,,stored to hObject_RunAll_FFC5 for later use: not followed,
+06,06:651E,ptr,de,$7DFC,02:7DFC,ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05 + $C,"C (code read 2026-12-15): the script given to Call_000_2205 (an object's script replaced), read with bank 2 mapped as all object scripts are: the second script of ObjScript_02_7DF0 (SetCallback $7DE1, SetSpeed $0200, Jump $47A4)",no
+06,06:651E,ptr,expr,$7DFC,02:7DF0,ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05 + $C,"C (code read 2026-12-15): the script given to Call_000_2205 (an object's script replaced), read with bank 2 mapped as all object scripts are: the second script of ObjScript_02_7DF0 (SetCallback $7DE1, SetSpeed $0200, Jump $47A4)",
+06,06:6526,ptr,de,$7DF0,02:7DF0,ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05,"C (code read 2026-12-15): the script given to Call_000_2205 (an object's script replaced), read with bank 2 mapped as all object scripts are: the first script of ObjScript_02_7DF0 (SetCallback $7DE1, SetSpeed $FE00, Jump $4790)",no
+06,06:6526,ptr,expr,$7DF0,02:7DF0,ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05,"C (code read 2026-12-15): the script given to Call_000_2205 (an object's script replaced), read with bank 2 mapped as all object scripts are: the first script of ObjScript_02_7DF0 (SetCallback $7DE1, SetSpeed $FE00, Jump $4790)",
 06,06:6543,num,bc,$0100,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 06,06:654D,num,bc,$0100,,,"C: read as bytes (arithmetic, comparison) before any dereference",
 06,06:656C,?,de,$7CB5,,,stored to hObject_RunAll_FFC5 for later use: not followed,

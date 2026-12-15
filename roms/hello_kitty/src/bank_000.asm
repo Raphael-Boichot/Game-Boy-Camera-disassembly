@@ -6965,8 +6965,9 @@ Call_000_1dd8:
 ; Gfx_00_1DE8_SlideShow_ObjFollowD908
 ; Hello Kitty Pocket Camera: Not tiles: an object script of 12 bytes (`ObjCmd_SetCallback` $1DF4,
 ; `ObjCmd_SetSpeed` $0200, `ObjCmd_Jump` to `ObjScript_02_47EC_Mode09_ExchangeCommunicating_State07`), then the
-; callback itself, code at $1DF4-$1E03. The callback at $1E0C switches its object to this script (`ld de, $1DE8`)
-; when `$D9FE` changes.
+; callback itself, code at $1DF4-$1E03. The callback at $1E0C (record
+; `ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03`) switches its object to this script (`ld de, $1DE8`,
+; `Call_000_2205`) once `$D9FE` is $FF.
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
 ; Writes: hCopyReqSrcDstCnt, wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -6993,8 +6994,9 @@ Gfx_00_1DE8_SlideShow_ObjFollowD908::
 ; ================================================================================================================
 ; Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A
 ; Hello Kitty Pocket Camera: Not tiles: an object script of 8 bytes (`ObjCmd_SetPos` $30, $50, then `ObjCmd_Jump`
-; to $02:47CC), then its callback, code at $1E0C-$1E1A: it calls $1DD8 and, when `$D9FE` differs from the byte it
-; keeps, switches the object to the script at $1DE8.
+; to $02:47CC), then its callback, code at $1E0C-$1E1A: it calls $1DD8 and, once `$D9FE` is $FF, switches the
+; object to the script at $1DE8. Both are named by the record
+; `ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03`.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_1dd8
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -7017,9 +7019,14 @@ Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A::
 
 ; ================================================================================================================
 ; ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03
-; Hello Kitty Pocket Camera: Named by the code of Mode09_State03, Exchange_InitScreen (06:6898 06:6A41); read in
-; the runs by SlideShow_ObjFollowD908, Object_RunAll, Copy_DEtoHL; first read on the screen
-; Mode09_ExchangeCommunicating_State0F.
+; Hello Kitty Pocket Camera: An object record for `Object_Create` (`Mode09_State03`, `Exchange_InitScreen`):
+; script $1E04 (`ObjCmd_SetPos` $30, $50, `ObjCmd_Jump` $02:47CC) and callback $1E0C (to the script at $1DE8 once
+; `$D9FE` is $FF). Then the word $7FB9 (`Obj_NullCallback`) and, from $1E21, a script (`ObjCmd_SetCallback` $1DF4,
+; `ObjCmd_SetSpeed` $0200, `ObjCmd_Jump` $02:4810) that the callback at $1E35 gives its object once `$D9FE` is
+; $FF. (An object script is a list of words run by `Object_RunAll`: a word with bit 7 clear calls that command,
+; bank 2 mapped, with its arguments after it; a word with bit 7 set waits that many frames showing the sprite
+; layout of bank $03 in the next word. An object record is the script and the per-frame callback, 4 bytes, copied
+; by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_1dd8
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
@@ -7044,9 +7051,15 @@ ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03::
 
 ; ================================================================================================================
 ; ObjScript_00_1E44_Mode09_ExchangeCommunicating_State03
-; Hello Kitty Pocket Camera: Named by the code of Mode09_State03, Exchange_InitScreen (06:689E 06:6A47); read in
-; the runs by SlideShow_ObjFollowD908, Object_RunAll, Object_CreateWithParam; first read on the screen
-; Mode09_ExchangeCommunicating_State0A.
+; Hello Kitty Pocket Camera: An object record for `Object_Create` (`Mode09_State03`, `Exchange_InitScreen`):
+; script $1E2D (`ObjCmd_SetPos` $30, $50, `ObjCmd_Jump` $02:4810) and callback $1E35. Then the word $7FB9 and two
+; animation scripts, from $1E4A / $1E50 and from $1E66: `ObjCmd_SetPos` $30, $50, `Obj_CopyD4ToD7`, a callback
+; ($1E7C, $1E98), four sprite layouts of bank $03 shown for 3, 3, 3 and 80 frames, `ObjCmd_Halt`. Their callbacks,
+; code at $1E7C and $1E98, call $1DB1, end the object (script $7FBA) once `$D9FE` is $FF, and switch between the
+; two animations by `$D9FE` (0: $1E66, 1: $1E50). (An object script is a list of words run by `Object_RunAll`: a
+; word with bit 7 clear calls that command, bank 2 mapped, with its arguments after it; a word with bit 7 set
+; waits that many frames showing the sprite layout of bank $03 in the next word. An object record is the script
+; and the per-frame callback, 4 bytes, copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_1db1, Call_000_2205
 ; Reads: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE

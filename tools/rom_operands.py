@@ -842,7 +842,7 @@ def apply(out, sym, rom, cov=None, report=None, names=None, manual_csv=None, rea
         mv_ = mval if mval in it[2] else mval.lower()
         if not it or mv_ not in it[2]: stats['undecided'] += 1; continue
         edit(sb, it[0], mv_, mr['expr']); stats['ptr'] += 1
-        tbm = re.search(r'\((\w+)\)', mr['expr']); tbn = tbm.group(1) if tbm else None
+        tbm = re.search(r'\((\w+)\)', mr['expr']); tbn = tbm.group(1) if tbm else mr['expr'].split(' ')[0]   # `Label + $N` names its label too (2026-12-15)
         if mr['expr'].startswith('HIGH(') and tbn in labels: aligned_manual[tbn] = int(mr['bank'], 16)
         if mr['expr'].startswith('$'): stats['ptr'] -= 1; stats['num'] += 1; stats['label_to_num'] = stats.get('label_to_num', 0) + 1
         rows.append((sb, msite, 'num' if mr['expr'].startswith('$') else 'ptr', 'expr', mval, '%s:%04X' % (mr['bank'], addr[tbn][1]) if tbn in addr else '', mr['expr'], mr['evidence'], ''))
