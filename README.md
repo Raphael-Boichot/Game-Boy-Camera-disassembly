@@ -43,24 +43,18 @@ The work is produced by AI (Claude), from reading the code and running it in emu
 
 | Path | What it is |
 |---|---|
-| [`docs/rom_layout.md`](docs/rom_layout.md) | **ROM layout**: what each byte of each ROM is (the five layout maps, with one paragraph per ROM on what was done) |
-| [`docs/rom_coverage.md`](docs/rom_coverage.md) | **ROM coverage**: what the runs reached in each ROM (the five reachability maps) |
-| [`docs/unused_and_trivia.md`](docs/unused_and_trivia.md) | **Unused content and trivia**: per ROM, the sheet of the unused assets, the highlights, the hidden screens, button combinations and codes (Game Genie codes and hex patches) |
-| [`docs/screens_bgb.md`](docs/screens_bgb.md) | **Screens reached in BGB**: the screen trees, power-on to every screen, with the keys |
-| [`roms/jp_rev_a/`](roms/jp_rev_a/) | the Japanese Rev A disassembly: the symbol file `pocketcamera_jp.sym` (every byte typed and named), the RAM symbols, `disasm/` (the name, type, constant and charset tables the listing is built from, the rename log, the owner's answers), `wram/` (WRAM / HRAM map and the static trace), `assets/` (asset catalog, layout and reach tables), the two ROM maps |
-<!-- CLAUDE-FIXME: redunding with upper section -->
-| [`docs/`](docs/) | the project notes, one file per section (memory maps, SRAM, boot, sensor, link cable, printing, coverage, TCRF, menus and the international ROM, open questions); [`docs/index.md`](docs/index.md) maps every `§N.M` to its file; [`docs/19_sensor_guide.md`](docs/19_sensor_guide.md) is a readable guide to the sensor: registers, offset search, calibration vector, auto-exposure |
-| [`tools/`](tools/) | the pipeline: static tracer, symbol-file builder, listing post-processor (`sym_fix.py`: tables, RAM names, constants, charmap), RAM / constant / state / charmap generators, doubts list, consistency checker |
-| [`tcrf_check/`](tcrf_check/) | TCRF only: the checklist of what the TCRF pages document, the pictures that answer its rows, the picture-matching tools |
-| [`roms/jp_rev_a/experiments/`](roms/jp_rev_a/experiments/), [`tools/jp/`](tools/jp/) | the Japanese-ROM experiments (BGB harness and probes, printer and link runs, forced runs, display tracking) and their scripts |
-<!-- CLAUDE-FIXME: redunding with upper section -->
-| [`sensor/`](sensor/) | the sensor: real calibration saves, BGB sensor recordings, the owner's bus recordings of two real cameras with their raw logic-analyser captures (`recordings/`, Saleae `.sal`, read by `tools/sal_read.py`, checked by `tools/sensor_sal_check.py`, docs §18.16), checks |
-| [`coverage/`](coverage/) | the project's own emulator core, fuzzer and coverage results |
+| [`docs/`](docs/) | the project notes: the four pages of what each ROM holds (linked above), then one file per section (memory maps, SRAM, boot, sensor, link cable, printing, coverage, TCRF, menus and the international ROM), mapped by [`docs/index.md`](docs/index.md); [`docs/19_sensor_guide.md`](docs/19_sensor_guide.md) is a readable guide to the sensor |
+| [`docs/21_pandocs_crosscheck.md`](docs/21_pandocs_crosscheck.md) | **Discrepancies with Pan Docs (gbdev)**: every claim of the project checked against [Pan Docs](https://gbdev.io/pandocs/) (camera, printer, link): where they agree, what the project corrected, and where the project's evidence differs from Pan Docs |
+| `roms/<folder>/` (linked above) | one folder per ROM: the symbol file (every byte typed and named) and the RAM symbols; `src/`, the buildable source tree; `disasm/` (the name, type, constant, charset and comment tables the source is built from, the rename log); `trace/` (static trace, runs); `wram/`, `assets/`, the layout and reachability maps; for the Japanese ROM, `experiments/` (BGB and core experiments, with their scripts in [`tools/jp/`](tools/jp/)) |
+| [`tools/`](tools/) | the pipeline: static tracer, symbol-file builder, source generator, RAM / constant / state / charmap generators, comment layers, doubts list, consistency checker |
+| [`sensor/`](sensor/) | the sensor: calibration saves, BGB sensor recordings, the owner's bus recordings of two real cameras with their raw logic-analyser captures (`recordings/`, docs §18.16) |
 | [`link_protocol/`](link_protocol/) | the Game Link Cable: the owner's logic-analyser captures of real Game Boys (`real_datalogs/`: two cameras, a camera and a printer; docs §14.10, §17.11) and byte logs between two emulated cameras (`sniff_logs/`) |
-| [`source/`](source/) | the owner's material: source pack, Spriters Resource sheets, TCRF pages and pictures, the cameras' SRAM summary |
+| [`coverage/`](coverage/) | the project's own emulator core, fuzzer and coverage results |
+| [`tcrf_check/`](tcrf_check/) | the checklist of what the TCRF pages document, the pictures that answer its rows, the picture-matching tools |
+| [`source/`](source/) | the owner's material: source pack, Spriters Resource sheets, the cameras' SRAM summary |
 | [`research/`](research/) | side research beside the disassembly: [`Glitch_festival/`](research/Glitch_festival/) (glitches and crashes triggered by a save) and [`ROM_Chip_decapping/`](research/ROM_Chip_decapping/) (die photos of an MX23C8004 mask ROM, and the prototype ROM drawn on its cell layout) |
-| [`ROADMAP.md`](ROADMAP.md) | what is left for each level of each ROM, and the order of the work |
-| [`HOWTO_NEW_ROM.md`](HOWTO_NEW_ROM.md), [`skills/`](skills/) | the playbook (levels L0-L6) for the next ROM |
+| [`ROADMAP.md`](ROADMAP.md) | what is left for each ROM |
+| [`HOWTO_NEW_ROM.md`](HOWTO_NEW_ROM.md), [`skills/`](skills/) | the method (levels L0-L6) for the next ROM |
 | [`CLAUDE.md`](CLAUDE.md) | working rules for the AI sessions |
 
 ## Building
@@ -123,7 +117,7 @@ Every public source the project used since the start, in one place, grouped by a
 - Vas Crabb, MAME `src/devices/bus/gameboy/camera.cpp`: the MAC-GBD window and a simple sensor model (§9, §18.12).
 - Matt Currie, [mgbdis](https://github.com/mattcurrie/mgbdis) (commit 95d951a): the disassembler (§1.1).
 - beware, [BGB](https://bgb.bircd.org/) 1.5.x: the emulator behind every "BGB" check (§16.6, §17).
-- [Untoxa](https://github.com/untoxa), [gb-photo](https://github.com/untoxa/gb-photo): named only, to identify a third-party save (§3.8).
+- [Untoxa](https://github.com/untoxa), [gb-photo](https://github.com/untoxa/gb-photo), a homebrew camera program: one of the real camera saves studied (`2022-03-05`) was written by it, which explains its `SAVE` settings block and its photos without checksums (§3.8); nothing of gb-photo is used by the project.
 - Yuko Sasaki for help in Japanese cryptic pun translations
 
 **Nintendo and community references**
