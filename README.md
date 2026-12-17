@@ -28,7 +28,10 @@ So, here is the project. Like all my previous work, it will be improved step by 
 
 **The ROMs' hashes** (the files the trees rebuild byte-exact):
 
-* Pocket Camera (Japan) (Rev A) (SGB Enhanced): SHA-256 `b179a1db02e540547f0ac78b09ebc4085a84f806a97857bc863d5ac41f07a9a2`, md5 `fdcfe686cf4df461e870b6e53b2b5a8b`
+Pocket Camera (Japan) (Rev A) (SGB Enhanced): 
+- SHA-256 `b179a1db02e540547f0ac78b09ebc4085a84f806a97857bc863d5ac41f07a9a2`
+- md5 `fdcfe686cf4df461e870b6e53b2b5a8b`
+<!-- CLAUDE-FIXME: use this style for this list -->
 * Game Boy Camera (USA, Europe) (SGB Enhanced): SHA-256 `d4d4338bed6938a7aa3c1788bd8a870a954c3676fdc4829b8fb410f4e39ac900`, md5 `42d2f65e2549be9d1d126a6828b5d1c1`
 * Game Boy Camera Gold (USA) (SGB Enhanced): SHA-256 `b772951adf58dff025e05722c2aa179e0c874b7cb0b844c5cda44f6194df6299`, md5 `b2999cfb6dacb439f501a71f30f91762`
 * Pocket Camera (Hello Kitty) (prototype): SHA-256 `fa4253a45037bcf5d09fb9f99c432fd70dee6db9f9cb024dcd5bd36fcf3d1df3`, md5 `0a323bddc4f0159cea76cf44ed0c1a3c`
