@@ -1,4 +1,4 @@
-"""Where the tcrf_check tools find their inputs (roadmap step 6): the repository layout first, the old working tree second.
+"""Where the tcrf_check tools find their inputs: the repository layout first, the old working tree second.
 
 The tools were written for a working tree laid out as <ROOT>/{package/coverage/src, package/trace/trace_jp.json, saves, saves_unl}
 (CLAUDE.md). In the repository the core is coverage/src and the Japanese trace roms/jp_rev_a/trace/trace_jp.json; the saves are the

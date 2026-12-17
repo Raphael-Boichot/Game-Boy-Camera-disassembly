@@ -245,7 +245,7 @@ The names stand at **C 5,343 / I 68 (international)** and **C 5,317 / I 93 (Gold
 
 The core can also record the routine that queued a VBlank copy (`GBCAM_QPC`) and the reader's call chain (`GBCAM_RCHAIN`). `tools/port_queue_origin.py` replays a corpus with them. The VBlank queue turned out to copy none of the open blocks.
 
-Passes 4 and 5 now decide from the same base layers (pass 5 keeps pass 4's decisions) and key the listing's references by address, so a rerun after a rebuild gives the same names. They were rerun on these sites: the replay of the two international corpora, `q3_us_*.npz`, 18,294 entries. Four results of the earlier stale sites changed: the SGB border blocks lost their `module` rule, since a DMG run never reads them.
+Passes 4 and 5 now decide from the same base layers (pass 5 keeps pass 4's decisions) and key the listing's references by address, so a rerun after a rebuild gives the same names. They were rerun on these sites: the replay of the two international corpora, `q3_us_*.npz`, 18,294 entries. The SGB border blocks have no `module` rule, since a DMG run never reads them.
 
 What changed:
 * **SGB border blocks: C by code read.** `Sgb_SendVramTransfer` copies the $1000 bytes that follow each transfer packet to `$8800`, so the border tiles, map and palettes are the data after their CHR_TRN / PCT_TRN packets.

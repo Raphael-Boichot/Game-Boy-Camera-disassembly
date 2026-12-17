@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The SRAM map of Hello Kitty checked on saves the game writes itself (L4, roadmap step 11).
+"""The SRAM map of Hello Kitty checked on saves the game writes itself (L4).
 
   tools/kitty_sram_saves.py KITTY.gb [--check]
 

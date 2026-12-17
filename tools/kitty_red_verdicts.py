@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty Pocket Camera: a verdict on every never-run piece of trace/red_kitty.csv (roadmap step 9).
+"""Hello Kitty Pocket Camera: a verdict on every never-run piece of trace/red_kitty.csv.
 
   tools/kitty_red_verdicts.py [--check]          writes roms/hello_kitty/trace/red_verdicts_kitty.csv
 

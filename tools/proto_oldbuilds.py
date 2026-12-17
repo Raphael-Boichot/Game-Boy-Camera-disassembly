@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The bank-0 code of the prototype's older builds, named from their symbol tables (roadmap step 5):
+"""The bank-0 code of the prototype's older builds, named from their symbol tables:
 roms/prototype_debagame/disasm/oldbuilds_proto.csv.
 
   tools/proto_oldbuilds.py PROTO.gb [--out roms/prototype_debagame/disasm/oldbuilds_proto.csv]

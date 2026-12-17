@@ -288,7 +288,7 @@ if A.roundtrip and getattr(A, 'rom_gold', None) and os.path.isdir('roms/gold/src
         elif open(rp, 'rb').read() != rd('roms/gold/disasm/rom_operands_gold.csv').encode('utf-8'): bad('port', 'roms/gold/disasm/rom_operands_gold.csv is not fresh')
         else: ok('port', 'roms/gold/src/ fresh (%d files), builds md5 b2999cfb6dacb439f501a71f30f91762' % len(a_))
     shutil.rmtree(tmpg, ignore_errors=True)
-# ------------------------------------------------------------------ L4 / L5 of the prototype (roadmap step 7): RAM tables fresh, roms/prototype_debagame/src/ fresh and byte-exact
+# ------------------------------------------------------------------ L4 / L5 of the prototype: RAM tables fresh, roms/prototype_debagame/src/ fresh and byte-exact
 _PR = 'roms/prototype_debagame/'
 if getattr(A, 'rom_proto', None) and os.path.isdir(_PR + 'src'):
     _tmp = tempfile.mkdtemp(prefix='cons_proto_')
@@ -577,7 +577,7 @@ if A.rom_proto:
                '--names', j('na.csv'), '--symtab', j('st.csv')) if not p1.returncode else p1
     p2b = _runp('tools/proto_match_old.py', A.rom_proto, j('st.csv'), j('t.json'), j('mo.csv')) if not p2.returncode else p2      # L3
     p2l = _runp('tools/proto_printer_lib.py', A.rom_proto, A.rom or '/root/work/roms/pocketcamera_jp.gb', '--symtab', j('st.csv'), '--out', j('pl.csv'))     # the old builds' printer library
-    p2o = _runp('tools/proto_oldbuilds.py', A.rom_proto, '--symtab', j('st.csv'), '--printer-lib', j('pl.csv'), '--out', j('ob.csv'))     # the older builds' bank 0 (roadmap step 5)
+    p2o = _runp('tools/proto_oldbuilds.py', A.rom_proto, '--symtab', j('st.csv'), '--printer-lib', j('pl.csv'), '--out', j('ob.csv'))     # the older builds' bank 0
     p2c = _runp('tools/proto_names.py', '--auto', j('na.csv'), '--match', j('mo.csv'), '--symtab', j('st.csv'), '--symtab-mem', j('stm.csv'), '--printer-lib', j('pl.csv'), '--oldbuilds', j('ob.csv'), '--trace', j('t.json'),
                 '--types', j('ty.csv'), '--rom', A.rom_proto, '--out', j('nm.csv'), '--doubts', j('dq.md'), '--texts', j('tx.csv')) if not p2b.returncode else p2b
     if p2c.returncode: p2 = p2c

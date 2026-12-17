@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty: BGB read watchpoints on the first byte of data blocks read only in forced runs (roadmap step 12).
+"""Hello Kitty: BGB read watchpoints on the first byte of data blocks read only in forced runs.
 
   BGB_HF=-headless tools/kitty_bgb_reads.py KITTY.gb [--only NAME ...] [--work DIR]
 

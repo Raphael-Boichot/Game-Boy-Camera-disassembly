@@ -5,7 +5,7 @@
 | `wram_access_kitty.csv` | every proven access site to `$C000-$DFFF`, `$FF00-$FF7F`, `$FF80-$FFFE` (5798 rows; `tools/wram_db.py` on `trace/trace_kitty.json`; kinds R 2115, W 2911, P 772) |
 | `wram_summary_kitty.csv` | one row per address (704 addresses, 666 of them WRAM / HRAM): reads, writes, pointer loads, banks, routines, written constants |
 
-Written by `tools/kitty_l4.py` (roadmap step 11), with the names, the SRAM files and the constants; never edit these files by hand.
+Written by `tools/kitty_l4.py`, with the names, the SRAM files and the constants; never edit these files by hand.
 
 **Names** (`disasm/ram_names_kitty.csv`, 478 rows: WRAM 397, HRAM 81; tag C 151, I 327; `tools/kitty_ram_names.py`):
 

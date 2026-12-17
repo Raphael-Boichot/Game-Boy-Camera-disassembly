@@ -56,7 +56,7 @@ TREES['gold'] = dict(dir=_GO, rom='gbcam_gold.gb', sym=os.path.join(_GO, 'gbcam_
                      cov=os.path.join(_GO, 'port', 'cov_jp_in_gold.npz'), report=os.path.join(_GOD, 'rom_operands_gold.csv'),
                      manual=os.path.join(_GOD, 'rom_operands_manual_gold.csv'), readers='port', suffix='gold')
 TREES['us_eu']['suffix'] = 'us'
-_PR = os.path.join(REPO, 'roms', 'prototype_debagame'); _PRD = os.path.join(_PR, 'disasm')     # the prototype (L4 / L5, roadmap step 7)
+_PR = os.path.join(REPO, 'roms', 'prototype_debagame'); _PRD = os.path.join(_PR, 'disasm')     # the prototype (L4 / L5)
 TREES['prototype_debagame'] = dict(dir=_PR, rom='pocketcamera_proto.gb', sym=os.path.join(_PR, 'pocketcamera_proto.sym'), trace=os.path.join(_PR, 'trace', 'trace_proto.json'),
                      names=[os.path.join(_PRD, 'sym_names_proto.csv')], md5='19b50a5f67ef4f0d015e7d813370756e',
                      title='Pocket Camera Prototype (Japan) ("DEBAGAME")', nofix=True,      # the image as dumped: its header was never fixed, no rgbfix
@@ -66,7 +66,7 @@ TREES['prototype_debagame'] = dict(dir=_PR, rom='pocketcamera_proto.gb', sym=os.
                           '--const-tables', os.path.join(_PRD, 'const_tables_proto.csv'), '--const-sounds', os.path.join(_PRD, 'sound_names_proto.csv')],
                      cov=os.path.join(_PR, 'trace', 'cov_proto_runs.npz'), report=os.path.join(_PRD, 'rom_operands_proto.csv'),
                      manual=None, readers={}, suffix='proto')
-_HK = os.path.join(REPO, 'roms', 'hello_kitty'); _HKD = os.path.join(_HK, 'disasm')     # Hello Kitty (L5, roadmap step 11): its own trace, names and L4 tables
+_HK = os.path.join(REPO, 'roms', 'hello_kitty'); _HKD = os.path.join(_HK, 'disasm')     # Hello Kitty (L5): its own trace, names and L4 tables
 TREES['hello_kitty'] = dict(dir=_HK, rom='pocketcamera_kitty.gb', sym=os.path.join(_HK, 'pocketcamera_kitty.sym'), trace=os.path.join(_HK, 'trace', 'trace_kitty.json'),
                      names=[os.path.join(_HKD, 'sym_names_kitty.csv')], md5='0a323bddc4f0159cea76cf44ed0c1a3c', title='Pocket Camera Hello Kitty (Japan)',
                      fix=['--ram-names', os.path.join(_HKD, 'ram_names_kitty.csv'), '--ram-access', os.path.join(_HK, 'wram', 'wram_access_kitty.csv'),

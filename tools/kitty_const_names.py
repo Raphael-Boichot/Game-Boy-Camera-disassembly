@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Constants of Hello Kitty (L4, roadmap step 11): modes, states, key masks, palettes and sound ids.
+"""Constants of Hello Kitty (L4): modes, states, key masks, palettes and sound ids.
 
   tools/kitty_const_names.py KITTY.gb [--check]
 

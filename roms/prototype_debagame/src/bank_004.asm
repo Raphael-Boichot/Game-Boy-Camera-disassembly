@@ -72,8 +72,8 @@ BitReverse_Table::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 256-byte table: entry n is the high nibble of n with each bit doubled (n = $10 -> $03, $20 -> $0C ...; 4 pixels
-; -> 8), checked on all 256 bytes (roadmap step 12); read by ImageCopy_Mode06 with BitDouble_Table (the low nibble) in
-; the L2 runs: the 2x horizontal zoom (was Zoom_TableA)
+; -> 8), checked on all 256 bytes; read by ImageCopy_Mode06 with BitDouble_Table (the low nibble) in the L2 runs: the
+; 2x horizontal zoom (was Zoom_TableA)
 BitDoubleHigh_Table::
     INCBIN "data/bank_04/BitDoubleHigh_Table.bin" ; $4300, 256 bytes
 
@@ -92,14 +92,13 @@ BitDouble_Table::
 ; ================================================================================================================
 ; HalfBits_Table
 ; DEBAGAME prototype: 256-byte table: entry n packs bits 1, 3, 5 and 7 of n into bits 0-3 (00 00 01 01 00 00 01 01
-; 02 02 03 03 ...), checked on all 256 bytes (roadmap step 12); read by ImageCopy_Mode08 in the L2 runs: every
-; other pixel kept, a 1/2 reduction.
+; 02 02 03 03 ...), checked on all 256 bytes; read by ImageCopy_Mode08 in the L2 runs: every other pixel kept, a
+; 1/2 reduction.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 256-byte table: entry n packs bits 1, 3, 5 and 7 of n into bits 0-3 (00 00 01 01 00 00 01 01 02 02 03 03 ...),
-; checked on all 256 bytes (roadmap step 12); read by ImageCopy_Mode08 in the L2 runs: every other pixel kept, a 1/2
-; reduction
+; checked on all 256 bytes; read by ImageCopy_Mode08 in the L2 runs: every other pixel kept, a 1/2 reduction
 HalfBits_Table::
     db $00, $00, $01, $01, $00, $00, $01, $01, $02, $02, $03, $03, $02, $02, $03, $03
     db $00, $00, $01, $01, $00, $00, $01, $01, $02, $02, $03, $03, $02, $02, $03, $03

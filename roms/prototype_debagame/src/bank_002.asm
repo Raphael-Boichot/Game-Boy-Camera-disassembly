@@ -34,8 +34,8 @@ Gfx_02_4001_FNTOOE2::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: the arrow-on-a-string cursor, top row (tiles $2E-$2F
-; of the sheet Gfx_02_4001_FNTOOE2; bottom row at 02:43E1); exact match of the TCRF image; BGB (roadmap step 12,
-; tools/proto_bgb_tiles.py, trace/bgb_tiles_proto.csv): on every screen of ...
+; of the sheet Gfx_02_4001_FNTOOE2; bottom row at 02:43E1); exact match of the TCRF image; BGB
+; (tools/proto_bgb_tiles.py, trace/bgb_tiles_proto.csv): on every screen of ...
 Unused_TCRF_ArrowCursor_TopRow_Gfx::
     INCBIN "data/bank_02/Unused_TCRF_ArrowCursor_TopRow_Gfx.2bpp" ; $42E1, 32 bytes
 
@@ -57,8 +57,8 @@ Gfx_02_4301_FNTOOE2_Tiles30to3D::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester) unused graphic: the arrow-on-a-string cursor, bottom row (tiles
-; $3E-$3F of Gfx_02_4001_FNTOOE2; top row at 02:42E1); BGB (roadmap step 12, tools/proto_bgb_tiles.py,
-; trace/bgb_tiles_proto.csv): on every screen of screens/explore.csv the sheet puts these ...
+; $3E-$3F of Gfx_02_4001_FNTOOE2; top row at 02:42E1); BGB (tools/proto_bgb_tiles.py, trace/bgb_tiles_proto.csv): on
+; every screen of screens/explore.csv the sheet puts these tiles at ...
 Unused_TCRF_ArrowCursor_BottomRow_Gfx::
     INCBIN "data/bank_02/Unused_TCRF_ArrowCursor_BottomRow_Gfx.2bpp" ; $43E1, 32 bytes
 

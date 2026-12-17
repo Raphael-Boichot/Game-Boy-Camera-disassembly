@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RAM names of the prototype ("DEBAGAME"), L4 (roadmap step 7): roms/prototype_debagame/disasm/ram_names_proto.csv.
+"""RAM names of the prototype ("DEBAGAME"), L4: roms/prototype_debagame/disasm/ram_names_proto.csv.
 
   tools/proto_ram_names.py PROTO.gb [--out roms/prototype_debagame/disasm/ram_names_proto.csv]
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty Pocket Camera: forced runs on the gates of the never-run code (roadmap step 9).
+"""Hello Kitty Pocket Camera: forced runs on the gates of the never-run code.
 
   tools/kitty_forced_runs.py KITTY.gb [--out trace/forced_kitty_runs.npz] [--report trace/forced_runs_kitty.csv]
 

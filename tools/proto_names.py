@@ -58,7 +58,7 @@ for (nm, b, v), tabs in sorted(lab.items(), key=lambda k: (k[0][1], k[0][2])):
     old = names.get((b, v))     # Japanese naming (owner): the block's kind prefix and own address, the developers' name as suffix
     if old and re.match(r'(Gfx|Map)_[0-9A-F]{2}_[0-9A-F]{4}$', old[0]):
         put(b, v, '%s_%s' % (old[0], nm), 'C', '%s in both old symbol tables (same bank and address); this build copies the block here: %s' % (nm, old[2]), 'symtab_asset')
-    elif nm.startswith('BG_'):                    # every BG_ block that this build copies is a BG map (BG_BANK, BG_MOVIE, BG_CONF ...): roadmap step 5
+    elif nm.startswith('BG_'):                    # every BG_ block that this build copies is a BG map (BG_BANK, BG_MOVIE, BG_CONF ...):
         put(b, v, 'Map_%02X_%04X_%s' % (b, v, nm), 'I', '%s in %s old symbol table%s at this bank and address; this build neither copies nor reads it (L2 runs); a BG map by its name (every BG_ block this build copies is one) and its bytes (tile numbers, the common ones of the menu maps)' % (
             nm, 'both' if len(tabs) == 2 else 'one', 's' if len(tabs) == 2 else ''), 'symtab_asset')
     else: put(b, v, 'Data_%02X_%04X_%s' % (b, v, nm), 'I', '%s in %s old symbol table%s at this bank and address; this build neither copies nor reads it (L2 runs): kind not settled' % (

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty L4 (roadmap step 11): every RAM, SRAM and constant file of the ROM, in dependency order, with one command.
+"""Hello Kitty L4: every RAM, SRAM and constant file of the ROM, in dependency order, with one command.
 
   tools/kitty_l4.py KITTY.gb JP.gb [--check]
 
@@ -57,7 +57,7 @@ md = ['# wram/ - WRAM and HRAM of Pocket Camera Hello Kitty (Japan)', '',
       '| File | Content |', '|---|---|',
       '| `wram_access_kitty.csv` | every proven access site to `$C000-$DFFF`, `$FF00-$FF7F`, `$FF80-$FFFE` (%d rows; `tools/wram_db.py` on `trace/trace_kitty.json`; kinds R %d, W %d, P %d) |' % (len(acc), k['R'], k['W'], k['P']),
       '| `wram_summary_kitty.csv` | one row per address (%d addresses, %d of them WRAM / HRAM): reads, writes, pointer loads, banks, routines, written constants |' % (len(addrs), len(ram)), '',
-      'Written by `tools/kitty_l4.py` (roadmap step 11), with the names, the SRAM files and the constants; never edit these files by hand.', '',
+      'Written by `tools/kitty_l4.py`, with the names, the SRAM files and the constants; never edit these files by hand.', '',
       '**Names** (`disasm/ram_names_kitty.csv`, %d rows: WRAM %d, HRAM %d; tag C %d, I %d; `tools/kitty_ram_names.py`):' % (len(names), w, h, tag['C'], tag['I']), '',
       '* %d by hand (`disasm/layers/ram_names_kitty_hand.csv`, each with its evidence): the mode and state, the keys (named as the Japanese ROM names its own: `wKeysHeld`, `wKeysNew`, `wKeysNewRepeat`, `wKeyRepeatDelay` ...), the LCD shadows the VBlank handler copies (`wLcdcShadow` ... `wLycShadow`), the fade (`wPaletteTarget`, `wFadeLevel`), the OAM shadow and the VRAM queue, the 15 puzzle, the counters block that mirrors SRAM `$B000-$B011` (`wCountTaken` ... `wKitts`, `wPuzzleDrawingsDone`, `wNameCardMade`), the ID card, the name card photos and the photo tag (`wSlotTag*`, the offsets of the Japanese tag);' % src['hand'],
       '* %d from the Japanese ROM: an access site of this ROM pairs with a Japanese site of the same kind (`disasm/match_jp_kitty.csv`: same code; `disasm/similar_jp_kitty.csv`: an aligned copy) and the Japanese name of that address is taken, at the start most paired sites give; tag C when the code is the same, no other name shares the bytes and every paired site agrees (the sound engine, the printer and link drivers, the camera registers, the RNG);' % src['jp'],

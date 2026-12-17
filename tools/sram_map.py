@@ -4,7 +4,7 @@
   tools/sram_map.py --tag jp|us|gold|proto|kitty [--check]
 
 proto roms/prototype_debagame/sram/sram_map_proto.csv is a hand table of its own: checked and indexed as the Japanese one.
-kitty roms/hello_kitty/sram/sram_map_kitty.csv, a hand table of its own (roadmap step 11): checked and indexed the same way
+kitty roms/hello_kitty/sram/sram_map_kitty.csv, a hand table of its own: checked and indexed the same way
       (slots 2-30 through the rows of slot 1); tools/kitty_sram_saves.py checks it on the saves the game writes.
 
 jp    roms/jp_rev_a/sram/sram_map_jp.csv is the hand table (transcribed from docs §3 on; edit it with the notes). The script
@@ -58,9 +58,9 @@ md = ['# sram/ - cartridge RAM of %s' % TITLE[T], '',
       'The 128 KB cartridge RAM (RAM banks $00-$0F at `$A000-$BFFF`; flat offset = bank x $2000 + (address - $A000)). RAM bank $10 is the sensor register window, not memory (docs §18).', '',
       '| File | Content |', '|---|---|']
 if T == 'proto':
-    md += ['| `sram_map_proto.csv` | the map, one row per block (%d rows): flat range, RAM bank and CPU range, block, field, tag, routines, note. The hand table (roadmap step 7), from the access sites and the README (the tester: AGING, PROTECT, GALLERY); the layout is this build\'s own, not the Japanese one |' % len(rows)]
+    md += ['| `sram_map_proto.csv` | the map, one row per block (%d rows): flat range, RAM bank and CPU range, block, field, tag, routines, note. The hand table, from the access sites and the README (the tester: AGING, PROTECT, GALLERY); the layout is this build\'s own, not the Japanese one |' % len(rows)]
 elif T == 'kitty':
-    md += ['| `sram_map_kitty.csv` | the map, one row per block or field (%d rows): flat range, RAM bank and CPU range, block, field, tag C / I / N, routines, note. The hand table (roadmap step 11), from the code of bank $01 (`Sram_*`, `Photo_*`, `Counters_*`) and of the calibration (bank $04); the rows of photo slot 1 stand for the 30 slots. Shared with the Japanese layout: the photo slots, the photo vector, the ID card (the Japanese owner block), the RNG seed and the calibration record; its own: the counters block `$B000-$B016` (no checksum), the three name card photos `$B1FC-$B88B`, no settings block, no Game Face |' % len(rows),
+    md += ['| `sram_map_kitty.csv` | the map, one row per block or field (%d rows): flat range, RAM bank and CPU range, block, field, tag C / I / N, routines, note. The hand table, from the code of bank $01 (`Sram_*`, `Photo_*`, `Counters_*`) and of the calibration (bank $04); the rows of photo slot 1 stand for the 30 slots. Shared with the Japanese layout: the photo slots, the photo vector, the ID card (the Japanese owner block), the RNG seed and the calibration record; its own: the counters block `$B000-$B016` (no checksum), the three name card photos `$B1FC-$B88B`, no settings block, no Game Face |' % len(rows),
            '| `sram_saves_kitty.csv` | the map checked on six saves the game writes in the core (`tools/kitty_sram_saves.py`): formatted, factory-fresh ($AA), two photos, 999,999 Kitts, the erase screen answered B and A. Every byte written lies in a written row, every Magic, checksum and echo holds |']
 elif T == 'jp':
     md += ['| `sram_map_jp.csv` | the map, one row per block or field (%d rows): flat range, RAM bank and CPU range, block, field, tag C / I / B / F / N / ?, the routines that write or read it, note. The hand table: transcribed from docs §3, which keeps the full text, the save evidence (docs §11) and the checksum rules; edit both together |' % len(rows)]

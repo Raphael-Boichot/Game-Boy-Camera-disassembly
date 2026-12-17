@@ -15,7 +15,7 @@ same evidence, evidence()) are drawn UNCERTAIN by tools/rom_layout_map.py. This 
   2 tiles / map, C: a copy routine called with a constant source copies them to tile memory / to a BG map (assets/copy_sites_kitty.csv)
   3 sound, C: the first instruction that read them is in bank $0F, the sound driver (trace/cov_kitty_runs.npz, reader)
   4 sprite layouts and object scripts, I: the first instruction that read them is the object engine (00:1F00-00:2242)
-  7 loader tables, C (layout map only, roadmap step 10: the Src_ blocks followed into their buffers): the eight stamp
+  7 loader tables, C (layout map only, the Src_ blocks followed into their buffers): the eight stamp
     category records of 05:5425 read by Stamp_SelectCategory / Stamp_LoadGfx / Stamp_LoadMask / Stamp_LoadSmallTiles (per
     category: the graphics, bank rec[2] from rec[0-1], pages x [$D9D4] bytes, T_STP; the masks of each of the four variant
     records, bank [$D9E0] (not $00 / $FF), half that length, TBL as the Japanese StampCat masks: copied into $C5A0, inverted into
