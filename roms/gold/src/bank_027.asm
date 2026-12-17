@@ -49,7 +49,7 @@ Gfx_27_4C00_CreditsNishimuraDanceFrame02::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Album_ShowPageScreen, Album_ShowPageScreenB, Mode0A_State03_SliderBrowse,
 ; Album_LoadSliderScreen, Album_LoadBorderScreen, Mode0D_State06_PlayInit (roms/jp_rev_a/assets/catalog_jp.csv). L3
-; pass 2026-10-26: read in BGB in 71 replay(s) of the organic corpus, modes 09 0A ...
+; pass: read in BGB in 71 replay(s) of the organic corpus, modes 09 0A ...
 Map_27_5070_Mode21_State00_Init::
     INCBIN "data/bank_27/Map_27_5070_Mode21_State00_Init.tilemap" ; $5070, 2 bytes
 
@@ -60,8 +60,8 @@ Map_27_5070_Mode21_State00_Init::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1C_DrawOptionScreen, Mode1C_DrawPrintScreen (ld a,BANK; ld hl,ADDR; call banked
-; copy/far call). L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic corpus, modes 09 0A 1C
-; (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by Mode21_State00_Init ...
+; copy/far call). L3 pass: read in BGB in 71 replay(s) of the organic corpus, modes 09 0A 1C
+; (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by Mode21_State00_Init (coverage: 64 of ...
 Map_27_5072_Mode21_State00_Init::
     INCBIN "data/bank_27/Map_27_5072_Mode21_State00_Init.tilemap" ; $5072, 64 bytes
 
@@ -72,8 +72,8 @@ Map_27_5072_Mode21_State00_Init::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build, Mode0E_State04_PickDone,
-; Mode0E_State0D_PickSecond (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 71
-; replay(s), modes 09 0A 1C (states 09:01 0A:03 09:02 1C:03 0A:04), not only by ...
+; Mode0E_State0D_PickSecond (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 71 replay(s),
+; modes 09 0A 1C (states 09:01 0A:03 09:02 1C:03 0A:04), not only by the consumer ...
 Map_27_50B2_Mode21_State00_Init::
     INCBIN "data/bank_27/Map_27_50B2_Mode21_State00_Init.tilemap" ; $50B2, 81 bytes
 
@@ -174,7 +174,7 @@ Map_27_5490_Mode08_State13_CreditsPageA::
 ; ================================================================================================================
 ; I: eight blank rows ($FD) after the 22-row map copied from 27:44B2 and before the map copied from 27:4870; filler;
 ; L3 copy-descr: copied here by Mode08_State13_CreditsPageA; the descriptive name is kept; bytes equal to us_eu
-; 27:54D2; evidence I (2026-11-02): the name says it is unused / never loaded; ...
+; 27:54D2; evidence I: the name says it is unused / never loaded; that ...
 Map_27_54D2_BlankRows::
     INCBIN "data/bank_27/Map_27_54D2_BlankRows.tilemap" ; $54D2, 94 bytes
 
@@ -221,9 +221,9 @@ Map_27_55B0_Mode08_State14_CreditsSheriffHelp::
 ; Shown on: mode $08 state $15
 ; Address taken by: Credits_PageB_RowValue
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 37 replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by
-; Credits_PageB_RowValue (listing: the only routine that names it); the ...
+; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 37
+; replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by
+; Credits_PageB_RowValue (listing: the only routine that names it); the Japanese ...
 Map_27_55D0_Credits_PageB_RowValue::
     INCBIN "data/bank_27/Map_27_55D0_Credits_PageB_RowValue.tilemap" ; $55D0, 352 bytes
 
@@ -256,8 +256,8 @@ Map_27_57F0_Mode08_State15_CreditsSheriffBonus::
 ; Shown on: mode $10 state $03
 ; Listed in: Pen_Draw_Tbl65FC
 ; ================================================================================================================
-; C: small 2bpp tile set (round shapes, then $FF / $00 filler) read in part only by forced runs; it start. L3 pass
-; 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: small 2bpp tile set (round shapes, then $FF / $00 filler) read in part only by forced runs; it start. L3 pass:
+; read in BGB in 4 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 TileSet_27_5810::
     INCBIN "data/bank_27/TileSet_27_5810.bin" ; $5810, 512 bytes
 
@@ -271,8 +271,8 @@ TileSet_27_5810::
 ; Shown on: mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
-; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
-; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
+; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass:
+; read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
 Map_27_5A10_PhotoPicker_PageTransitionPrev::
     INCBIN "data/bank_27/Map_27_5A10_PhotoPicker_PageTransitionPrev.tilemap" ; $5A10, 512 bytes
 
@@ -286,8 +286,8 @@ Map_27_5A10_PhotoPicker_PageTransitionPrev::
 ; Shown on: mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
-; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
-; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
+; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass:
+; read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
 Map_27_5C10_PhotoPicker_PageTransitionPrev::
     INCBIN "data/bank_27/Map_27_5C10_PhotoPicker_PageTransitionPrev.tilemap" ; $5C10, 512 bytes
 
@@ -301,8 +301,8 @@ Map_27_5C10_PhotoPicker_PageTransitionPrev::
 ; Shown on: mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
-; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
-; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
+; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass:
+; read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
 Map_27_5E10_PhotoPicker_PageTransitionPrev::
     INCBIN "data/bank_27/Map_27_5E10_PhotoPicker_PageTransitionPrev.tilemap" ; $5E10, 512 bytes
 
@@ -316,8 +316,8 @@ Map_27_5E10_PhotoPicker_PageTransitionPrev::
 ; Shown on: mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
-; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
-; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
+; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass:
+; read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
 Map_27_6010_PhotoPicker_PageTransitionPrev::
     INCBIN "data/bank_27/Map_27_6010_PhotoPicker_PageTransitionPrev.tilemap" ; $6010, 512 bytes
 
@@ -342,8 +342,8 @@ Mask_27_6210_Img_AndMaskTiles_Oval::
 ; Shown on: mode $1F state $05
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State05_Performance (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224
-; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode ...
+; from the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the ...
 Map_27_63D0_Mode1F_State05_Performance::
     INCBIN "data/bank_27/Map_27_63D0_Mode1F_State05_Performance.tilemap" ; $63D0, 224 bytes
 
@@ -355,8 +355,8 @@ Map_27_63D0_Mode1F_State05_Performance::
 ; Shown on: mode $1F state $06
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State06_SavePanel (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224
-; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); ...
+; from the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the ...
 Map_27_64B0_Mode1F_State06_SavePanel::
     INCBIN "data/bank_27/Map_27_64B0_Mode1F_State06_SavePanel.tilemap" ; $64B0, 224 bytes
 
@@ -368,9 +368,9 @@ Map_27_64B0_Mode1F_State06_SavePanel::
 ; Shown on: mode $00 state $00, mode $00 state $01, mode $00 state $02, mode $00 state $03
 ; Listed in: MainMenu_SlideC_Tbl0
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 72 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; MainMenu_LoadBackground reads them in this build (coverage call site ...
+; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 72
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; MainMenu_LoadBackground reads them in this build (coverage call site or loader ...
 Map_27_6590_MainMenu_LoadBackground::
     INCBIN "data/bank_27/Map_27_6590_MainMenu_LoadBackground.tilemap" ; $6590, 448 bytes
 
@@ -381,9 +381,9 @@ Map_27_6590_MainMenu_LoadBackground::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 7 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 19 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3
-; entry: entry 7 of the pointer table ViewMenu_AnimateBackground_Map5368 here; the ...
+; C: target 7 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 19 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 7 of the
+; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6750_ViewMenu_AnimateBackground_7::
     INCBIN "data/bank_27/Src_27_6750_ViewMenu_AnimateBackground_7.bin" ; $6750, 384 bytes
 
@@ -394,9 +394,9 @@ Src_27_6750_ViewMenu_AnimateBackground_7::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 6 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 19 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3
-; entry: entry 6 of the pointer table ViewMenu_AnimateBackground_Map5368 here; the ...
+; C: target 6 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 19 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 6 of the
+; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_68D0_ViewMenu_AnimateBackground_6::
     INCBIN "data/bank_27/Src_27_68D0_ViewMenu_AnimateBackground_6.bin" ; $68D0, 384 bytes
 
@@ -407,9 +407,9 @@ Src_27_68D0_ViewMenu_AnimateBackground_6::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 1 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3
-; entry: entry 1 of the pointer table ViewMenu_AnimateBackground_Map5368 here; the ...
+; C: target 1 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 1 of the
+; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6A50_ViewMenu_AnimateBackground_1::
     INCBIN "data/bank_27/Src_27_6A50_ViewMenu_AnimateBackground_1.bin" ; $6A50, 384 bytes
 
@@ -420,9 +420,9 @@ Src_27_6A50_ViewMenu_AnimateBackground_1::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 2 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3
-; entry: entry 2 of the pointer table ViewMenu_AnimateBackground_Map5368 here; the ...
+; C: target 2 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 2 of the
+; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6BD0_ViewMenu_AnimateBackground_2::
     INCBIN "data/bank_27/Src_27_6BD0_ViewMenu_AnimateBackground_2.bin" ; $6BD0, 384 bytes
 
@@ -434,9 +434,9 @@ Src_27_6BD0_ViewMenu_AnimateBackground_2::
 ; Address taken by: SpaceFever_DrawBestHud, SpaceFever_DrawGameOverHud
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 5 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 02 07 (roms/jp_rev_a/experiments/l3_names/); L3
-; entry: entry 5 of the pointer table ViewMenu_AnimateBackground_Map5368 here; ...
+; C: target 5 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 31 replay(s) of the organic corpus, modes 02 07 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 5 of
+; the pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6D50_ViewMenu_AnimateBackground_5::
     INCBIN "data/bank_27/Src_27_6D50_ViewMenu_AnimateBackground_5.bin" ; $6D50, 1002 bytes
 
@@ -459,8 +459,8 @@ Src_27_713A_ViewMenu_AnimateBackground::
 ; Shown on: mode $12 state $1D
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; 288 from the nearby ld bc. L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode12_State1D_SortDialogOpen ...
 Map_27_7150_Mode12_State1D_SortDialogOpen::
     INCBIN "data/bank_27/Map_27_7150_Mode12_State1D_SortDialogOpen.tilemap" ; $7150, 288 bytes
 
@@ -472,8 +472,8 @@ Map_27_7150_Mode12_State1D_SortDialogOpen::
 ; Shown on: mode $12 state $17
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State17_ExitDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; 288 from the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode12_State17_ExitDialogOpen ...
 Map_27_7270_Mode12_State17_ExitDialogOpen::
     INCBIN "data/bank_27/Map_27_7270_Mode12_State17_ExitDialogOpen.tilemap" ; $7270, 288 bytes
 
@@ -484,8 +484,8 @@ Map_27_7270_Mode12_State17_ExitDialogOpen::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 36 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: target 36 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 11)
 Src_27_7390_Tbl539D_36::
     INCBIN "data/bank_27/Src_27_7390_Tbl539D_36.bin" ; $7390, 288 bytes
@@ -497,8 +497,8 @@ Src_27_7390_Tbl539D_36::
 ; Copied by: SaveDialog_Substate0_Init (to $9c00, $0120 bytes)
 ; ================================================================================================================
 ; C: far pointer loaded by SaveDialog_Substate0_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 288
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 10 11 1A
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; from the nearby ld bc. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes 10 11 1A
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but SaveDialog_Substate0_Init ...
 Map_27_74B0_SaveDialog_Substate0_Init::
     INCBIN "data/bank_27/Map_27_74B0_SaveDialog_Substate0_Init.tilemap" ; $74B0, 288 bytes
 
@@ -510,8 +510,8 @@ Map_27_74B0_SaveDialog_Substate0_Init::
 ; Shown on: mode $11 state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Stamp_ReloadTilemapIfDifferent (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 288 from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the
-; core emulator (coverage/results/merged_state/cov.npz, first read in mode ...
+; 288 from the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz, first read in mode 11)
 Map_27_75D0_Stamp_ReloadTilemapIfDifferent::
     INCBIN "data/bank_27/Map_27_75D0_Stamp_ReloadTilemapIfDifferent.tilemap" ; $75D0, 288 bytes
 
@@ -522,8 +522,8 @@ Map_27_75D0_Stamp_ReloadTilemapIfDifferent::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 34 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: target 34 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: read
+; in BGB in 2 replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
 Src_27_76F0_Tbl539D_34::
     INCBIN "data/bank_27/Src_27_76F0_Tbl539D_34.bin" ; $76F0, 288 bytes
 
@@ -534,9 +534,9 @@ Src_27_76F0_Tbl539D_34::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 37 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: target 37 of
-; the stamp-category table 04:539D (Stamp_CatMapSrcTbl)
+; C: target 37 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: no
+; organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: target 37 of the stamp-
+; category table 04:539D (Stamp_CatMapSrcTbl)
 Src_27_7810_Tbl539D_37::
     INCBIN "data/bank_27/Src_27_7810_Tbl539D_37.bin" ; $7810, 288 bytes
 
@@ -548,8 +548,8 @@ Src_27_7810_Tbl539D_37::
 ; Shown on: mode $12 state $14
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State14_SaveDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; 288 from the nearby ld bc. L3 pass: read in BGB in 5 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode12_State14_SaveDialogOpen ...
 Map_27_7930_Mode12_State14_SaveDialogOpen::
     INCBIN "data/bank_27/Map_27_7930_Mode12_State14_SaveDialogOpen.tilemap" ; $7930, 244 bytes
 
@@ -573,7 +573,7 @@ Map_27_7A24_Mode12_State14_SaveDialogOpen::
 ; Shown on: mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call);
-; length 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
+; length 288 from the nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_27_7A50_Mode1A_State09_ChangeOrDeleteDialog::
     INCBIN "data/bank_27/Map_27_7A50_Mode1A_State09_ChangeOrDeleteDialog.tilemap" ; $7A50, 128 bytes
@@ -586,8 +586,8 @@ Map_27_7A50_Mode1A_State09_ChangeOrDeleteDialog::
 ; Shown on: mode $1A state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceB (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/); L3 loader: HotSpotEd_DialogChoiceB loads it in ...
+; the nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 1A
+; (roms/jp_rev_a/experiments/l3_names/); L3 loader: HotSpotEd_DialogChoiceB loads it in this build ...
 Map_27_7AD0_HotSpotEd_DialogChoiceB::
     INCBIN "data/bank_27/Map_27_7AD0_HotSpotEd_DialogChoiceB.tilemap" ; $7AD0, 96 bytes
 
@@ -600,8 +600,8 @@ Map_27_7AD0_HotSpotEd_DialogChoiceB::
 ; Shown on: mode $1A state $09, mode $1A state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceB, Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call
-; banked copy/far call); length 64 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
-; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/); C: the bytes ...
+; banked copy/far call); length 64 from the nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus,
+; modes 1A (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
 Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog::
     INCBIN "data/bank_27/Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog.tilemap" ; $7B30, 64 bytes
 
@@ -613,7 +613,7 @@ Map_27_7B30_Mode1A_State09_ChangeOrDeleteDialog::
 ; Shown on: mode $1A state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State03_Browse (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 288 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
+; the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_27_7B70_Mode1A_State03_Browse::
     INCBIN "data/bank_27/Map_27_7B70_Mode1A_State03_Browse.tilemap" ; $7B70, 128 bytes
@@ -626,7 +626,7 @@ Map_27_7B70_Mode1A_State03_Browse::
 ; Shown on: mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceA (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
+; the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_27_7BF0_HotSpotEd_DialogChoiceA::
     INCBIN "data/bank_27/Map_27_7BF0_HotSpotEd_DialogChoiceA.tilemap" ; $7BF0, 96 bytes
@@ -639,7 +639,7 @@ Map_27_7BF0_HotSpotEd_DialogChoiceA::
 ; Shown on: mode $1A state $09
 ; ================================================================================================================
 ; C: far pointer loaded by HotSpotEd_DialogChoiceA (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
+; the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_27_7C50_HotSpotEd_DialogChoiceA::
     INCBIN "data/bank_27/Map_27_7C50_HotSpotEd_DialogChoiceA.tilemap" ; $7C50, 64 bytes
@@ -652,7 +652,7 @@ Map_27_7C50_HotSpotEd_DialogChoiceA::
 ; Shown on: mode $12 state $1A
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1A_ClearDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
+; 288 from the nearby ld bc. L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
 Map_27_7C90_Mode12_State1A_ClearDialogOpen::
     INCBIN "data/bank_27/Map_27_7C90_Mode12_State1A_ClearDialogOpen.tilemap" ; $7C90, 244 bytes
@@ -677,9 +677,9 @@ Map_27_7D84_Mode12_State1A_ClearDialogOpen::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the 192 bytes of the Japanese type row ...
+; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached
+; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 1F); C: the 192 bytes of the Japanese type row are equal ...
 Map_27_7DB0_Mode1F_State08_EditPagesSetup::
     db $60, $61, $62, $63, $64, $65, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
     db $66, $67, $68, $69, $6a, $6b, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff

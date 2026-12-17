@@ -20,7 +20,7 @@ Writes (both generated, never edit them; hand rows go in disasm/layers/sym_types
                         * copy sources with a constant bank, source and length: 2bpp tiles (`data,16`, note `Gfx: ...`) when the destination
                           is $8000-$97FF, tile-map rows (`data,32`, or `data,20` when the length is a multiple of 20 and not of 32)
                           when it is $9800-$9FFF (note `Map: ...`), plain `data` for WRAM / OAM / other destinations
-Copy routines (bank 0, read in the listing 2026-11-07):
+Copy routines (bank 0, read in the listing):
   $0726  A = bank, DE = source, HL = destination, BC = byte count (VRAM copy in H-blank steps through $066E)
   $066E  the same in the current bank;  $0260  A = bank, DE / HL / BC as above (plain copy through $021C);  $021C  current bank
   $0245  inline {source lo, hi, bank, destination lo, hi, count lo, hi};  $0206  inline {source, destination, count} (current bank)
@@ -168,7 +168,7 @@ for b, s, e, t, wd, note in obs_rows:
         obs_out.append(['%02X' % b, '%04X' % i, '%04X' % j, t, wd, note]); i = j
 out = obs_out + out
 # hand rows (disasm/layers/sym_types_kitty_hand.csv, each with its reason in the note), written last: never-read bytes whose kind is read
-# from their bytes, not from a traced copy (2026-11-22: the $FF rows of the stored maps, the leftover maps and tiles, the sine tables)
+# from their bytes, not from a traced copy (the $FF rows of the stored maps, the leftover maps and tiles, the sine tables)
 HAND = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'roms', 'hello_kitty', 'disasm', 'layers', 'sym_types_kitty_hand.csv')   # the repository's, wherever --types writes
 if os.path.exists(HAND):
     for r in csv.DictReader(open(HAND)):

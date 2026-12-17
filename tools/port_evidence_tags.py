@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evidence tags of another build follow the Japanese convention (owner 2026-11-02: "proceed by evidences").
+"""Evidence tags of another build follow the Japanese convention (owner: "proceed by evidences").
 
   tools/port_evidence_tags.py TREE SUFFIX [--dry]      (env ROM_US / ROM_GOLD / ROM_JP: the ROMs, default /root/work/roms)
 
@@ -9,13 +9,13 @@ build is set to I when
   - its Japanese counterpart (the same name, or the Japanese label at the same place through the byte map, bytes equal) is I there, or
   - its name says so: Unused_*, *_Dead, *_Unref*, TileGap_*, *_ExtraRow(s), *_HeadRows, *_BlankRows, *_FillRows*, *_Fill, *_ZeroTail, ZeroFill
     (except the padding names Bank*_ZeroFill / *_Padding*, which are typed by their bytes, as in the Japanese listing).
-Rows go to <TREE>/disasm/sym_names_<s>_hand.csv with source 'evidence 2026-11-02' (earlier evidence rows replaced; the hand layer is the last one).
+Rows go to <TREE>/disasm/sym_names_<s>_hand.csv with source 'evidence' (earlier evidence rows replaced; the hand layer is the last one).
 The other names keep their tag."""
 import sys, os, re, csv, bisect
 import numpy as np
 a = [x for x in sys.argv[1:] if x != '--dry']; dry = '--dry' in sys.argv; T, S = a[0].rstrip('/'), a[1]; D = T + '/disasm/'
 def flat(b, ad): return ad if b == 0 else b * 0x4000 + ad - 0x4000
-TAG = 'evidence 2026-11-02'
+TAG = 'evidence'
 names = {}
 for suf in ('', '_loaders', '_reads', '_checked', '_hand'):
     p = D + 'layers/sym_names_%s%s.csv' % (S, suf or '_port')
@@ -41,7 +41,7 @@ for (b, ad), r in sorted(names.items()):
     elif KW.search(n) and not PAD.match(n): why = 'the name says it is unused / never loaded'
     if why and r['conf'] != 'I':
         cnt[why.split(' (')[0][:40]] = cnt.get(why.split(' (')[0][:40], 0) + 1
-        out.append(['%02x' % b, '%04x' % ad, n, 'I', (r['note'] + '; ' if r['note'] else '') + 'evidence I (2026-11-02): ' + why + '; that something is never used rests on the absence of evidence (the Japanese convention)', TAG])
+        out.append(['%02x' % b, '%04x' % ad, n, 'I', (r['note'] + '; ' if r['note'] else '') + 'evidence I: ' + why + '; that something is never used rests on the absence of evidence (the Japanese convention)', TAG])
 print('%s: %d names to I' % (T, len(out)), {k[:24]: v for k, v in cnt.items() if v > 1})
 if dry:
     for x in out[:40]: print('  ', x[0] + ':' + x[1], x[2])

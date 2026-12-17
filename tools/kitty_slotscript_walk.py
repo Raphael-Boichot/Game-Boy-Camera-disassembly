@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty: walk the scripts of the script slots (bank $01) and write their pointer words as hand-read records (2026-12-17).
+"""Hello Kitty: walk the scripts of the script slots (bank $01) and write their pointer words as hand-read records.
 
   tools/kitty_slotscript_walk.py [ROM]            the walk; rewrites its rows of disasm/rom_operands_manual_kitty.csv
   tools/kitty_slotscript_walk.py --seeds [ROM]    first: the script positions the slots hold in the core's organic paths
@@ -83,7 +83,7 @@ def nargs(o, limit=60):
         i += OPL[c]
     return n, False
 
-# the commands of ScriptSlots_Run read by hand (2026-12-17): name -> (arguments, kind); c continue, j jump, x end, e SetE8, b JumpByByte
+# the commands of ScriptSlots_Run read by hand: name -> (arguments, kind); c continue, j jump, x end, e SetE8, b JumpByByte
 CMD = {0x58F7: ('Jump', 2, 'j'), 0x5901: ('Loop', 2, 'l'), 0x58DC: ('End', 0, 'x'), 0x58E3: ('Hold', 0, 'x'), 0x58E9: ('Wait', 2, 'c'),
        0x5957: ('JumpByByte', 2, 'b'), 0x58B2: ('Sound', 2, 'c'), 0x58EF: ('SetCallback', 2, 'k'), 0x5802: ('SetD8E0FF', 0, 'c'),
        0x5809: ('AddE3', 2, 'c'), 0x590C: ('SetE8', 1, 'e'), 0x5911: ('SetE3', 2, 'c'), 0x5919: ('SetE5', 1, 'c'), 0x591E: ('SetE1', 2, 'c'),
@@ -162,7 +162,7 @@ p = os.path.join(KD, 'disasm', 'rom_operands_manual_kitty.csv')
 L = [l for l in open(p, encoding='utf-8').read().split('\n') if 'the slot-script walk' not in l]
 open(p, 'w', encoding='utf-8').write('\n'.join(L))
 existing = {r['site'] for r in csv.DictReader(open(p, encoding='utf-8'))}
-rows = [['01:%04X' % a, '$%04X' % w(a), '%02X' % b, 'record', '', "C (decoded 2026-12-17, the slot-script walk from ScriptSlots_Add / ScriptSlot_StartScript): %s; written as a label so that the bank can move" % why]
+rows = [['01:%04X' % a, '$%04X' % w(a), '%02X' % b, 'record', '', "C (decoded, the slot-script walk from ScriptSlots_Add / ScriptSlot_StartScript): %s; written as a label so that the bank can move" % why]
         for a, (b, why) in sorted(words.items()) if '01:%04X' % a not in existing]
 with open(p, 'a', encoding='utf-8', newline='') as f: csv.writer(f, lineterminator='\n').writerows(rows)
 print('added', len(rows))

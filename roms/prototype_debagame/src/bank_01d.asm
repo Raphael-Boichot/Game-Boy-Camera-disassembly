@@ -24,7 +24,7 @@ BankNumber_1D_4000::
 ; ================================================================================================================
 ; I: leftover: an edited version of tile rows 2-3 of face photo 8 (512 bytes; 05:5001-5200): 75 % of the non-blank
 ; bytes equal (the hair), the rest redrawn; nothing in this build reads it
-; (assets/reconstructed/FacePhoto8_variant_1D.png; owner 2026-11-12)
+; (assets/reconstructed/FacePhoto8_variant_1D.png; owner)
 Leftover_1D_4001_Unused_TCRF_FacePhoto8_HOI_D_Gfx_VariantPart5001::
     INCBIN "data/bank_1d/Leftover_1D_4001_Unused_TCRF_FacePhoto8_HOI_D_Gfx_VariantPart5001.bin" ; $4001, 512 bytes
 

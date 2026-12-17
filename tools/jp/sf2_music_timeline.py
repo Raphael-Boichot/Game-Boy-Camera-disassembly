@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What music runs during each wave of Space Fever II: the key log of tools/jp/sf2_sound.py replayed in the core, the running song ($DD69)
-and the wave ($D863) read every frame (2026-11-29, owner: "go as you proposed"; docs §16.24, the owner's "main theme" of song $32).
+and the wave ($D863) read every frame (owner: "go as you proposed"; docs §16.24, the owner's "main theme" of song $32).
 
   tools/jp/sf2_music_timeline.py SAVE_DIR [--report roms/jp_rev_a/experiments/sf2/sf2_music_timeline.csv]      (GBCAM_ROM = the Japanese ROM)
 

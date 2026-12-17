@@ -3,7 +3,7 @@
 
   tools/coverage_compare.py TAG OLD.npz NEW.npz [--out roms/<folder>/trace/coverage_compare_<tag>.csv]
 
-OLD: the merged runs before 2026-11-29 (the old synthetic picture, each ROM's own recipe); NEW: the one recipe with the sensor model
+OLD: the merged runs before (the old synthetic picture, each ROM's own recipe); NEW: the one recipe with the sensor model
 (coverage/tools/rerun_rom.py + tools/sensor_model_scenarios.py). Counts the code bytes of the static trace executed by each (every run: key ex of OLD, fex of
 a recipe file of tools/coverage_publish.py; and, when both files have it, joypad and SRAM only: oex of OLD, ex of the recipe), and lists every label of disasm/sym_names_<tag>.csv whose code only one of them ran, with the bytes: the old-only labels are the
 conditions the new set is missing (coverage/save_conditions.md), or code that only the old synthetic picture reached.

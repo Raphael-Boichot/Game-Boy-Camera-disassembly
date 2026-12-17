@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Every ASCII string of the prototype's PC-memory leftovers (Leftover_*_PcRam: RAM of the development PC that the build tool wrote into
-unused ROM space; tools/proto_names.py step 5b), for the main README (owner 2026-11-23: "collect any ascii in these leftovers (like
+unused ROM space; tools/proto_names.py step 5b), for the main README (owner: "collect any ascii in these leftovers (like
 filenames) and list them in the main readme").
 
   tools/proto_pcram_strings.py PROTO.gb [--csv roms/prototype_debagame/assets/pcram_strings_proto.csv] [--readme docs/unused_and_trivia.md]
@@ -8,7 +8,7 @@ filenames) and list them in the main readme").
 A string: 6+ printable bytes ($20-$7E), at least half of them letters (shorter runs and runs of x86 code bytes are noise). The same string
 in several leftovers is one row with every address. Categories, by the string: file name or path (a drive letter path, or a name with a
 DOS / Windows extension), environment variable (NAME=value), symbol name (a name of the older builds' symbol tables,
-disasm/leftover_symtab_proto.csv), other. The block of docs/unused_and_trivia.md (the main README's until 2026-12-13) lies between <!-- pcram_strings:begin --> and <!-- pcram_strings:end -->.
+disasm/leftover_symtab_proto.csv), other. The block of docs/unused_and_trivia.md (the main README's ) lies between <!-- pcram_strings:begin --> and <!-- pcram_strings:end -->.
 No string is the developers' source text (those leftovers are _AsmSource / _SrcListing, measured only).
 """
 import argparse, csv, os, re, collections
@@ -43,10 +43,10 @@ with open(a.csv, 'w', newline='') as f:
 cnt = collections.Counter(c for c, _, _ in rows)
 def md(s): return '`' + s.replace('`', "'") + '`'
 L = ['<!-- pcram_strings:begin -->',
-     '*The development PC in the spare banks* (2026-11-23, `tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, %d labels), %d distinct strings: %d file names or paths, %d environment variables, %d symbol names, %d other (the addresses are in [`assets/pcram_strings_proto.csv`](%s)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\\DEBAGAME\\TOOL` and `C:\\DEBAGAME\\ISD`, Borland C++ (`D:\\BC5\\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed, what each program is is not checked.' % (
+     '*The development PC in the spare banks* (`tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, %d labels), %d distinct strings: %d file names or paths, %d environment variables, %d symbol names, %d other (the addresses are in [`assets/pcram_strings_proto.csv`](%s)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\\DEBAGAME\\TOOL` and `C:\\DEBAGAME\\ISD`, Borland C++ (`D:\\BC5\\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed, what each program is is not checked.' % (
          sum(1 for r in csv.DictReader(open(a.names)) if r['name'].endswith('_PcRam')), len(rows), cnt['file name or path'], cnt['environment variable'], cnt['symbol name'], cnt['other'], os.path.relpath(a.csv, os.path.dirname(os.path.abspath(a.readme))).replace(os.sep, '/')),
      '', '| Category | Strings (separated by ·) |', '|---|---|']
-for c in ('file name or path', 'environment variable', 'symbol name', 'other'):     # owner 2026-11-28: one line per category, a clear separator, no addresses
+for c in ('file name or path', 'environment variable', 'symbol name', 'other'):     # owner: one line per category, a clear separator, no addresses
     ss = [s for c2, s, _ in rows if c2 == c]
     if ss: L.append('| %s (%d) | %s |' % (c, len(ss), ' · '.join(md(s).replace('|', '\\|') for s in ss)))
 L.append('<!-- pcram_strings:end -->')

@@ -15,7 +15,7 @@ SECTION "ROM Bank $001", ROMX[$4000], BANK[$1]
 ; ================================================================================================================
 ; C: 249 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
 ; Oam_AddMeta_B01_4000 (00:24AF); C: an operand pointing here is paired by the port with a Japanese operand pointing
-; to the Japanese block; Gold: bytes equal to the international block 01:4000 (L3, ...
+; to the Japanese block; Gold: bytes equal to the international block 01:4000 (L3)
 OamPtrTbl_B01_4000::
     dw OamList_B01_4000_00
     dw OamList_B01_4000_01
@@ -16995,7 +16995,7 @@ OamList_B01_5D2B_F5::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 1,959 zero bytes after the last sprite list of bank 01, to the end of the bank; nothing in the code points to it
-; (no instruction operand with its address after a load of its bank, no table word, no copy whose range covers it;
-; 2026-11-02); read only by forced runs (out-of-range list numbers); ...
+; (no instruction operand with its address after a load of its bank, no table word, no copy whose range covers it);
+; read only by forced runs (out-of-range list numbers); evidence I: the ...
 OamList_B01_7859_ZeroTail::
     INCBIN "data/bank_01/OamList_B01_7859_ZeroTail.bin" ; $7859, 1959 bytes

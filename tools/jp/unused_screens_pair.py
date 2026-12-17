@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The unused full screens of the Japanese ROM beside the screen the game really shows (README, under the sheet of the never-reached
-assets; docs 16.24; owner 2026-11-28: "present side by side the two stand-by screens, used and unused, then the unused DEBA GAME screen").
+assets; docs 16.24; owner: "present side by side the two stand-by screens, used and unused, then the unused DEBA GAME screen").
 
   tools/jp/unused_screens_pair.py JP_ROM [OUT.png]   (default roms/jp_rev_a/experiments/unidentified/unused_screens_pair.png)
 
@@ -12,7 +12,7 @@ assets; docs 16.24; owner 2026-11-28: "present side by side the two stand-by scr
 3. The unused one-page main menu with the "DEBA GAME" logo, map 25:7820 with the tiles 17:5500 (25_7820_map_screen.png: BGB,
    patched-ROM capture).
 All 160 x 144 at 6x, grey palette; neither unused screen has a loader in either ROM. A red frame marks the unused screens.
-Below the DEBA GAME menu (owner 2026-12-02): the translation of its Japanese boxes, with the name of the same item in the shipped
+Below the DEBA GAME menu (owner): the translation of its Japanese boxes, with the name of the same item in the shipped
 Japanese menu and in the international ROM (docs §16.2, §16.25.4); the English plates (BASIC MODE, VIEW MODE, EDIT MODE, STATUS) as drawn. Below the two stand-by screens: the translation of their text.
 """
 import os, sys

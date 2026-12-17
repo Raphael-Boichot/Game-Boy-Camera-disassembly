@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Does editing a photo leave its F34-F35 (image checksum) stale? A core run of the Japanese ROM, keys only (docs/12, 2026-11-15).
+"""Does editing a photo leave its F34-F35 (image checksum) stale? A core run of the Japanese ROM, keys only (docs/12).
 
   tools/jp/f34_edit_check.py JP.gb [--out roms/jp_rev_a/experiments/f34_edit/f34_edit_check.json]
 

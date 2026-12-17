@@ -9,7 +9,7 @@ build tool reads:
 
   disasm/sym_names_<tag>.csv  bank,addr,name,conf,note,source: one row per labelled address, the row of the last layer that has it
                               (name `-` or empty removes the label, as in tools/sym_build.py), sorted by bank and address; the
-                              source column starts with the layer (`hand: evidence 2026-11-02`)
+                              source column starts with the layer (`hand: evidence`)
   disasm/sym_types_<tag>.csv  bank,start,end,type,width,note: the rows of the layers one after the other, in layer order (type rows
                               are applied in order and the last one wins, so they are not merged)
 

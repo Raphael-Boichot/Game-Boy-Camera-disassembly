@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The photo exchange of the three retail ROMs run in two instances of the link core (ROADMAP item 14, 2026-11-29; docs §14).
+"""The photo exchange of the three retail ROMs run in two instances of the link core (ROADMAP item 14; docs §14).
 
   tools/core_link_retail.py TAG ROM SAVEDIR [--out roms/<folder>/trace/cov_<tag>_link.npz] [--report roms/<folder>/trace/link_core_<tag>.csv]
   TAG = jp | us | gold;  SAVEDIR = the synthetic saves of tools/make_synthetic_seed_saves.py
@@ -20,10 +20,10 @@ Scenarios (each from power-on, both units):
   send_to_full    the initiator sends to a full album (CE10238211, 30 photos)
   cable_pulled    as send, the cable is taken out once the data transfer has started (no byte from then on)
   no_partner      the initiator presses A with nobody at the other end (every byte reads $FF: re-armed as responder, docs §14.2)
-  receive_scroll  (2026-12-05) as receive, from a full album (CE10238211, 30 photos): the receiver presses Right 30 times, page after
+  receive_scroll  as receive, from a full album (CE10238211, 30 photos): the receiver presses Right 30 times, page after
                   page to the last one (positions 30-31 blank), then A on a photo; the responder confirms with A
-  receive_cable_pulled  (2026-12-05) as receive, the cable taken out during the first thumbnail page (the 180-frame deadline runs out)
-  send_male_to_female, receive_male_from_female  (2026-12-05) as send / receive, the two owners given a sex first by the game's own
+  receive_cable_pulled  as receive, the cable taken out during the first thumbnail page (the 180-frame deadline runs out)
+  send_male_to_female, receive_male_from_female  as send / receive, the two owners given a sex first by the game's own
                   profile editor in the core (with_sex): the receiver's counters of photos received from boys / girls
                   (Counters_IncReceivedBySender, from the giver's byte $CFFF) and the tag's F12 / F13 (02:4660, the receiver's own sex)
 --sniff DIR also writes one byte log per scenario, DIR/<scenario>.csv (link_protocol/sniff_logs/, columns in link_protocol/README.md):
@@ -70,7 +70,7 @@ RECV = COMMON + [('Right', 8, 40), ('A', 8, 600), ('A', 8, 600)]
 WAIT = COMMON + [('-', 8, 600)]
 RESP_A = WAIT + taps('-', 1, 900) + taps('A', 12, 120)            # the responder presses A now and then (the confirmation dialog)
 RESP_B = WAIT + taps('-', 1, 900) + taps('B', 12, 120)
-# (2026-12-05) a giver with a sex in its owner profile ($DA56 / SRAM $AFC5: bit 0 male, bit 1 female), set by the game's own profile
+# a giver with a sex in its owner profile ($DA56 / SRAM $AFC5: bit 0 male, bit 1 female), set by the game's own profile
 # editor (mode $08) in the core, from power-on (650 frames): title A, Start, A (the owner card), A (name), Down x 4, Right x 16, A
 # (END of the name grid), Right (male) or Right x 2 (female), A, then Down, A twice more (date, blood type left unknown) and END.
 # The receiver's Counters_IncReceivedBySender (JP 07:4A17) reads the giver's byte from the link buffer ($CFFF).
@@ -92,11 +92,11 @@ SCEN = [  # name, initiator (save, keys), responder (save, keys), free frames, c
     ('send_to_full', ('CE10785322', SEND), ('CE10238211', WAIT), 2500, None),
     ('cable_pulled', ('CE10785322', SEND), ('CE10063189', WAIT), 2500, 'data'),
     ('no_partner', ('CE10785322', SEND), None, 1500, None),
-    # (2026-12-05, after the owner's capture of real Game Boys, docs §14.10) the receiver browses page after page with the D-pad
+    # (after the owner's capture of real Game Boys, docs §14.10) the receiver browses page after page with the D-pad
     ('receive_scroll', ('CE10063189', COMMON + [('Right', 8, 40), ('A', 8, 600)] + taps('Right', 30, 260) + [('A', 8, 600), ('A', 8, 600)]),
                        ('CE10238211', WAIT + taps('-', 1, 900) + taps('A', 40, 300)), 3000, None),
     ('receive_cable_pulled', ('CE10063189', RECV), ('CE10785322', RESP_A), 2500, 'data'),
-    # (2026-12-05) both owners have a sex in their profile: the receiver counts the photo as received from a boy / a girl (its own
+    # both owners have a sex in their profile: the receiver counts the photo as received from a boy / a girl (its own
     # counters, from the giver's byte $CFFF) and adds the hop to the photo's tag by its own sex (F12 male / F13 female, 02:4660)
     ('send_male_to_female', ('CE10785322+male', SEND), ('CE10063189+female', WAIT), 2500, None),
     ('receive_male_from_female', ('CE10063189+male', RECV), ('CE10785322+female', RESP_A), 2500, None),

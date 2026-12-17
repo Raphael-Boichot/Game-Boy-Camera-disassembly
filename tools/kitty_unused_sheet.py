@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The unused assets of the Hello Kitty ROM, one sheet in the style of the other ROMs (tools/asset_sheet.py, 2026-11-12):
+"""The unused assets of the Hello Kitty ROM, one sheet in the style of the other ROMs (tools/asset_sheet.py):
 roms/hello_kitty/assets/never_reached_kitty.png, the picture of assets/never_reached_kitty.csv (its unused items; the used ones of
 that table are not drawn).
 
@@ -27,7 +27,7 @@ own = [('picture never requested (left) / the one shown (right)', '11:6000, reco
        ('image-effect names, 8x16 sprite text, never read', '18:7000 (item 3)', tiles16(g(0x18, 0x7000, 0xC00), w=16)),
        ('a second, thinner 8x16 font', '12:4000 (item 19)', tiles16(g(0x12, 0x4000, 0x1FE0), w=32)),
        ('two 64 x 56 half pictures (Kitty faces)', '31:4380, 31:4A80 (item 20)', side(tiles(g(0x31, 0x4380, 0x380), w=8), tiles(g(0x31, 0x4A80, 0x380), w=8)))]
-# compact but aligned by category (owner 2026-12-02): one block per category
+# compact but aligned by category (owner): one block per category
 tcrf_g = [('Screens (BGB, mode forced)', tcrf)]
 own_g = [('Screens and maps (BGB)', [own[1], own[2]]), ('Pictures', [own[0], own[5]]), ('Text and fonts', [own[3], own[4]])]
 assert sum(len(x) for _, x in own_g) == len(own)

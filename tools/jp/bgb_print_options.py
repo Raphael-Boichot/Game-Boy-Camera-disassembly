@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The open print options of docs §17.9, printed in BGB with the printer helper, from a synthetic save (Japanese ROM; 2026-11-22).
+"""The open print options of docs §17.9, printed in BGB with the printer helper, from a synthetic save (Japanese ROM;).
 
   tools/jp/bgb_print_options.py JP.gb OUTDIR [--jobs dens00,dens7F,...] [--port 8800] [--tail 2400]
 
@@ -22,7 +22,7 @@ ap = argparse.ArgumentParser(); ap.add_argument('rom'); ap.add_argument('out')
 ap.add_argument('--jobs', default='dens00,dens7F,border2,wild1,feed0,feed9,bloodB,bloodO,bloodAB')
 ap.add_argument('--port', type=int, default=8800); ap.add_argument('--tail', type=int, default=2400); ap.add_argument('--one', help=argparse.SUPPRESS)
 a = ap.parse_args(); os.environ['GBCAM_ROM'] = os.path.abspath(a.rom); os.makedirs(a.out, exist_ok=True)
-os.environ.setdefault('BGB_HF', '-headless'); os.environ.setdefault('PRN_SYNC3_PERIOD', '0.002')   # sandbox of 2026-11-22: a linked run stalls after the handshake unless the helper sends sync3 packets itself (docs §17.1)
+os.environ.setdefault('BGB_HF', '-headless'); os.environ.setdefault('PRN_SYNC3_PERIOD', '0.002')   # sandbox of: a linked run stalls after the handshake unless the helper sends sync3 packets itself (docs §17.1)
 
 ALBUM = [('A', 4, 200), ('Left', 4, 60), ('A', 4, 200), ('A', 4, 120), ('A', 4, 120), ('A', 4, 120), ('Up', 4, 60), ('A', 4, 200)]   # main menu -> VIEW -> album -> photo 1 -> menu -> 1C:03
 MULTI = [('A', 4, 200), ('Select', 4, 120), ('Up', 4, 60), ('A', 4, 200), ('A', 4, 200), ('Right', 4, 40), ('A', 4, 200)]            # main menu -> lower page -> 06:01 -> 1B:01 -> OPTION 1E:01

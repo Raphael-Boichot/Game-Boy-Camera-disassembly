@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate every derived file of a ROM, in dependency order, with one command (2026-11-14, owner: "something fishy with updating").
+"""Regenerate every derived file of a ROM, in dependency order, with one command (owner: "something fishy with updating").
 
   tools/regen.py --kitty KITTY.gb --jp JP.gb [--from STEP] [--dry]
   tools/regen.py --proto PROTO.gb
@@ -40,7 +40,7 @@ def kitty_steps(K, J):
         ('sym', lambda: [PY, 'tools/sym_build.py', K, '--names', KD + 'disasm/sym_names_kitty.csv', '--types', KD + 'disasm/sym_types_kitty.csv', '--trace', KD + 'trace/trace_kitty.json',
                          '--out', KD + 'pocketcamera_kitty.sym', '--report']),
         ('doubts', lambda: [PY, 'tools/kitty_doubts.py']),
-        ('jp_counterparts', lambda: [PY, 'tools/kitty_jp_counterparts.py', K, J]),     # the Japanese counterpart of each name (owner's validation, 2026-11-22)
+        ('jp_counterparts', lambda: [PY, 'tools/kitty_jp_counterparts.py', K, J]),     # the Japanese counterpart of each name (owner's validation)
         ('l4', lambda: [PY, 'tools/kitty_l4.py', K, J]),                      # RAM / SRAM tables, RAM names, constants, the save checks
         ('red_classes', lambda: [PY, 'tools/kitty_red_classes.py', K]),
         ('red_classify', lambda: [PY, 'tools/red_classify.py', '--tag', 'kitty', K, '--out', KD + 'trace/red_kitty.csv']),
@@ -61,7 +61,7 @@ def proto_steps(Q):
     PD = 'roms/prototype_debagame/'
     J = a.jp or '/root/work/roms/pocketcamera_jp.gb'                            # the printer library is matched against the Japanese ROM
     D = PD + 'disasm/'
-    return [   # the chain of the checker (tools/check_repo_consistency.py, prototype), in its order (2026-11-15: regen had skipped the first steps)
+    return [   # the chain of the checker (tools/check_repo_consistency.py, prototype), in its order (regen had skipped the first steps)
         ('symtab', lambda: [PY, 'tools/proto_symtab.py', Q, '--out', D + 'leftover_symtab_proto.csv', '--out-mem', D + 'leftover_symtab_mem_proto.csv']),
         ('trace', lambda: [PY, 'tools/proto_trace.py', Q, PD + 'trace/trace_proto.json', '--roots', PD + 'trace/extra_roots_proto.json', '--report', PD + 'trace/trace_proto_unresolved.md']),
         ('types', lambda: [PY, 'tools/proto_types.py', Q, PD + 'trace/trace_proto.json', '--types', PD + 'disasm/sym_types_proto.csv', '--sites', PD + 'assets/copy_sites_proto.csv',
@@ -86,7 +86,7 @@ def proto_steps(Q):
     ]
 
 def map_steps():
-    """Every layout and reachability map of the ROMs given, drawn by the two shared tools (owner 2026-11-15: one set of rules for every map:
+    """Every layout and reachability map of the ROMs given, drawn by the two shared tools (owner: one set of rules for every map:
     the same kind has the same colour in every ROM, a kind with no byte in a ROM leaves its legend, a few bytes read <0.1 %, never 0.0 %)."""
     st = []
     if a.jp:
@@ -121,7 +121,7 @@ for name, cmd in steps:
     last = (r.stdout.strip().split('\n') or [''])[-1][:160]
     if r.returncode: sys.exit('regen: %s failed:\n%s' % (name, (r.stderr or r.stdout)[-800:]))
     print('        %.0f s  %s' % (time.time() - t, last), flush=True)
-if not a.dry:                                   # the tagged figures of the docs follow the files (tools/facts.py --fix, 2026-11-15)
+if not a.dry:                                   # the tagged figures of the docs follow the files (tools/facts.py --fix)
     docs = ['README.md', 'ROADMAP.md', 'docs/rom_layout.md', 'docs/rom_coverage.md', 'docs/screens_bgb.md', 'docs/unused_and_trivia.md'] + sorted(os.path.relpath(f, REPO) for f in glob.glob(os.path.join(REPO, 'roms', '*', 'README.md')))
     fx = [PY, 'tools/facts.py'] + (['--rom-kitty', a.kitty] if a.kitty else []) + (['--rom-proto', a.proto] if a.proto else []) + ['--fix'] + docs
     r = subprocess.run(fx, cwd=REPO, capture_output=True, text=True)

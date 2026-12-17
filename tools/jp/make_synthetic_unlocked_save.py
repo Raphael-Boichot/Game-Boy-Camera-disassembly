@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A synthetic stand-in for the owner's unlocked saves: a new camera, 30 photos, every counter at its maximum (Japanese ROM, core; 2026-11-22).
+"""A synthetic stand-in for the owner's unlocked saves: a new camera, 30 photos, every counter at its maximum (Japanese ROM, core;).
 
   tools/jp/make_synthetic_unlocked_save.py JP.gb OUT.sav [--photos 30]
 

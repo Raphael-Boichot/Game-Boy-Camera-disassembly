@@ -5,10 +5,10 @@
 
 Layers, lowest first (a later layer replaces the name at the same address; a name `-` deletes):
   1. auto   disasm/layers/sym_names_proto_auto.csv (tools/proto_types.py --names): Gfx_ / Map_ / Data_ / JumpTable_ BB_AAAA, tag C
-     (a run of bytes that no layer names and that the L2 runs never read nor execute becomes Leftover_BB_AAAA, tag I: owner rule 2026-11-11)
+     (a run of bytes that no layer names and that the L2 runs never read nor execute becomes Leftover_BB_AAAA, tag I: owner rule)
   2. assets the banked labels of the two leftover symbol tables (disasm/leftover_symtab_proto.csv, kind label, value $4000-$7FFF,
             byte2 = the bank): all 31 have the same bank and address in both tables. Named as the Japanese ROM names its assets, the
-            developers' name as suffix (owner, 2026-11-09): Gfx_BB_AAAA_NAME / Map_BB_AAAA_NAME, tag C, when this build copies a typed
+            developers' name as suffix (owner): Gfx_BB_AAAA_NAME / Map_BB_AAAA_NAME, tag C, when this build copies a typed
             block that starts there (layer 1 holds Gfx_ / Map_ at that address); Data_BB_AAAA_NAME, tag I, otherwise (an asset of the
             old builds that this build neither copies nor reads in the L2 runs: kind not settled).
   5. gaps   after the layers: Data_BB_AAAA, tag C, at the start of every run of bytes that no type row, traced instruction or inline
@@ -23,7 +23,7 @@ Layers, lowest first (a later layer replaces the name at the same address; a nam
             longest pattern, and is tagged ? when two names tie. Tag C at --min-port bytes or more, I below. The note gives the table,
             the old address, the length and the match kind.
   4. hand   disasm/layers/sym_names_proto_hand.csv (every row with its reason)
-  5d. leftovers  disasm/layers/sym_names_proto_leftovers.csv: the plain leftover runs read one by one (2026-11-29), applied where a gap label stands
+  5d. leftovers  disasm/layers/sym_names_proto_leftovers.csv: the plain leftover runs read one by one, applied where a gap label stands
   4b. copies  an exact copy (in bytes nothing identifies) of an identified block of 32+ bytes: Leftover_BB_AAAA_<block name>, tag I,
             with the block's type row (a copy of a routine is typed data). Padding-like runs inside a copy do not stop it.
   4c. text   every text type row: Leftover_BB_AAAA_AsmSource (assembler source in clear) or _SrcListing (file.dmg(line) : text lines), tag I.
@@ -55,7 +55,7 @@ lab = collections.defaultdict(set)
 for r in csv.DictReader(open(a.symtab)):
     if r['kind'] == 'label' and r['space'] == 'ROMX': lab[(r['name'], int(r['byte2']), int(r['value'], 16))].add(r['table'])
 for (nm, b, v), tabs in sorted(lab.items(), key=lambda k: (k[0][1], k[0][2])):
-    old = names.get((b, v))     # Japanese naming (owner, 2026-11-09): the block's kind prefix and own address, the developers' name as suffix
+    old = names.get((b, v))     # Japanese naming (owner): the block's kind prefix and own address, the developers' name as suffix
     if old and re.match(r'(Gfx|Map)_[0-9A-F]{2}_[0-9A-F]{4}$', old[0]):
         put(b, v, '%s_%s' % (old[0], nm), 'C', '%s in both old symbol tables (same bank and address); this build copies the block here: %s' % (nm, old[2]), 'symtab_asset')
     elif nm.startswith('BG_'):                    # every BG_ block that this build copies is a BG map (BG_BANK, BG_MOVIE, BG_CONF ...): roadmap step 5
@@ -112,11 +112,11 @@ while i < len(ROMB):                                   # padding: 16+ equal $00 
         for k in range(i, j): cov_[k] = 1
     i = j
 import bisect
-# 4a. the printer library of the older builds (owner 2026-11-12; tools/proto_printer_lib.py -> disasm/printer_lib_proto.csv): every routine
+# 4a. the printer library of the older builds (owner; tools/proto_printer_lib.py -> disasm/printer_lib_proto.csv): every routine
 #     and data block from SIOINT to STARTSTRINGTRANS in banks $2C / $37 (the bank 0 of the builds of tables $2A / $35: the address and the
 #     developers' name come from the table, tag C) and their copies in banks $1D / $20 (found by their bytes, tag I):
 #     Leftover_BB_AAAA_<developers' name>, code that this build never runs (typed data), with the Japanese Prn_* routine it matches.
-#     Step 5 of the roadmap (2026-11-12): the same for every other bank-0 label of the two tables (tools/proto_oldbuilds.py ->
+#     Step 5 of the roadmap: the same for every other bank-0 label of the two tables (tools/proto_oldbuilds.py ->
 #     disasm/oldbuilds_proto.csv: code or data, C at the table address, I for the copies of the code found in banks $1D / $20)
 LIBROWS = []; LIBTYPES = []      # (offset, bank, addr, developers' name, is data, tag, what, default size, tool)
 def _o(x): b_, a_ = int(x[:2], 16), int(x[3:], 16); return a_ if b_ == 0 else b_ * 0x4000 + a_ - 0x4000
@@ -129,7 +129,7 @@ if os.path.exists(a.printer_lib):
                 how = 'address and name from symbol table $%s' % ('2A' if col == 'b2C' else '35') if tg == 'C' else 'found by its bytes (16-bit operands masked) in the order of bank $2C'
                 LIBROWS.append((_o(r[col]), int(r[col][:2], 16), int(r[col][3:], 16), r['dev_name'], r['dev_name'].startswith(('PACKET', 'PREAMBLEDATA')), tg,
                                 'of the printer library of an older build%s; %s' % (jp, how), int(r['size']), 'tools/proto_printer_lib.py'))
-if os.path.exists(a.oldbuilds):                      # step 5 of the roadmap (2026-11-12): the rest of the older builds' bank 0
+if os.path.exists(a.oldbuilds):                      # step 5 of the roadmap: the rest of the older builds' bank 0
     for r in csv.DictReader(open(a.oldbuilds)):
         if r['kind'] == 'skipped': continue
         cols = [('addr', 'C')] + ([('copy_1D', 'I'), ('copy_20', 'I')] if r['kind'] == 'code' else [])
@@ -150,7 +150,7 @@ for k_, (o_, cb, ca, dn, isdata, tg, what, size, tool) in enumerate(LIBROWS):   
         nxt - o_, 'data' if isdata else 'code', dn, what, 'nothing in this build reads it' if isdata else 'code that this build never runs (typed data)'), 'oldlib')
     LIBTYPES.append(['%02X' % cb, '%04X' % ca, '%04X' % (ca + nxt - o_), 'data', '', 'older build: %s (%s; %s)' % (dn, 'data' if isdata else 'code never run here', tool)])
     for k in range(o_, nxt): cov_[k] = 1; idcov_[k] = 1
-# 4b. leftover copies (owner rule 2026-11-11): an exact copy of an identified block (a named asset, map, table or routine whose bytes are all
+# 4b. leftover copies (owner rule): an exact copy of an identified block (a named asset, map, table or routine whose bytes are all
 #     typed or traced, 32 bytes or more, not one repeated byte) that lies in bytes nothing identifies inherits the block: it is named
 #     Leftover_BB_AAAA_<name of the block>, tag I, and gets the block's type row (a copy of a routine is typed data: this build never runs it)
 def _flat(b, ad): return ad if b == 0 else b * 0x4000 + ad - 0x4000
@@ -179,7 +179,7 @@ def _copyrow(cb, ca, ln, k_, nm2, note2, src, sh=None):
     for k in range(f0, f0 + ln):
         cov_[k] = 1; idcov_[k] = 1
         if sh is not None: COPYSH[k] = (sh, nm, b, ad)
-# 4b-0. load-record chains first (owner 2026-11-22: "bank 29: the big uncertain chunk is part of the surrounding assets"): a run of 2+
+# 4b-0. load-record chains first (owner: "bank 29: the big uncertain chunk is part of the surrounding assets"): a run of 2+
 #     headers 01 BB LL LH NL NH (type 1, bank, load address, length up to $3FA) each followed by its payload and then the next header (the
 #     last one may run past the end of the bank) is a download stream of a build's image; the header names its payload's source. A payload
 #     equal byte for byte to this build's bytes at that address is a copy of the identified blocks there, placed by the header and split at
@@ -212,7 +212,7 @@ while o < _NB - 6:
         equal = ROMB[d0:d1] == ROMB[s0:s0 + (d1 - d0)] and not any(idcov_[d0:d1]) and s0 != d0
         small = d1 - d0 < 16 and not any(_SRCK.get(s0 + i) is not None for i in range(d1 - d0))
         if not equal and not small: continue           # a payload of another build: its header is left to step 5c (a 6-byte gap), its bytes to the other steps
-        put(cb, ca, 'Leftover_%02X_%04X_LoadRecord' % (cb, ca), 'I', 'leftover load-record header, 6 bytes%s: 01 %02X %02X %02X %02X %02X = type 1, bank $%02X, load address $%04X, $%04X (%d) data bytes after it (%s); a record of a build\'s image as a download stream, in a chain of %d records (owner 2026-11-22: part of the surrounding assets)' % (
+        put(cb, ca, 'Leftover_%02X_%04X_LoadRecord' % (cb, ca), 'I', 'leftover load-record header, 6 bytes%s: 01 %02X %02X %02X %02X %02X = type 1, bank $%02X, load address $%04X, $%04X (%d) data bytes after it (%s); a record of a build\'s image as a download stream, in a chain of %d records (owner: part of the surrounding assets)' % (
             (' and its payload, %d bytes' % (d1 - d0)) if small else '', sb_, sa_ & 0xFF, sa_ >> 8, n_ & 0xFF, n_ >> 8, sb_, sa_, n_, n_, 'equal to this build\'s bytes there' if equal else 'not equal to this build\'s bytes there', len(chain)), 'record')
         nrecc += 1
         if not equal or small: continue
@@ -242,7 +242,7 @@ for ln, b, ad, o0, o1, nm in sorted(_src, reverse=True):
             for k in range(i_, i_ + ln): cov_[k] = 1; idcov_[k] = 1; COPYSH[k] = (o0 - i_, nm, b, ad)
             ncopy += 1
         i_ = ROMB.find(blob, i_ + 1)
-# 4b-2. partial and misaligned copies, then variants (owner 2026-11-12: "pattern analysis from known assets", only this ROM's assets).
+# 4b-2. partial and misaligned copies, then variants (owner: "pattern analysis from known assets", only this ROM's assets).
 #     Partial: any run of 32+ bytes of bytes nothing identifies that equals a run of an identified block (any offset in either, so a copy
 #     cut at another address or shifted by some bytes is found): Leftover_BB_AAAA_<block>_PartAAAA (AAAA: the address in the block where
 #     the copied run starts), tag I, the block's type. Variant: a run of 128+ such bytes whose bytes equal those of one identified block at
@@ -318,7 +318,7 @@ for r0, r1 in runs_:
                          a1 - a0, nm, sb, sa, 100 * ratio), 'variant', sh=dl)
             nvar += 1; nxt += [(t0, a0), (a1, t1)]
         todo = nxt
-# 4b-3. seams (owner 2026-11-12: the glyphs of banks $02 / $3A that the copies left out): a run of 8 to 1,024 bytes that nothing identifies,
+# 4b-3. seams (owner: the glyphs of banks $02 / $3A that the copies left out): a run of 8 to 1,024 bytes that nothing identifies,
 #     right after a copy (whole, part or variant) of a block and right before bytes that continue the same block at the same shift (a copy
 #     of it at that shift give or take 8 bytes, as in bank $22 where 6-byte seams cut the copies, or bytes equal to it for 28 of 32), is
 #     the same block edited there: Leftover_BB_AAAA_<block>_VariantPartAAAA, tag I, the
@@ -341,7 +341,7 @@ while i_ < NR:
                          j_ - i_, nm, sb, sa, 100 * ratio), 'variant', sh=sh)
             nseam += 1
     i_ = j_
-# 4b-4. copies and variants of any named bytes (owner 2026-11-22, prototype option 2): what is left of the plain leftovers (Leftover_BB_AAAA
+# 4b-4. copies and variants of any named bytes (owner, prototype option 2): what is left of the plain leftovers (Leftover_BB_AAAA
 #     with no kind) is compared with every byte under a label whose kind is settled (an identified block, a named old-table block, a copy
 #     found above), not only with the blocks of step 4b, so a copy that runs across several blocks or of a block nothing reads is found.
 #     Seeds of 8 equal bytes vote for one shift; the bytes at that shift must be named ones for the whole stretch (a plain leftover never
@@ -450,7 +450,7 @@ with open(a.types, 'w', newline='') as f:     # the type table with the copies' 
     w_ = csv.writer(f, lineterminator='\n'); w_.writerow(['bank', 'start', 'end', 'type', 'width', 'note'])
     for r in TYPES: w_.writerow([r['bank'], r['start'], r['end'], r['type'], r['width'], r['note']])
     w_.writerows(copy_types + LIBTYPES)
-# 4c. leftover text (owner 2026-11-11): the text type rows (proto_types.py: printable ASCII / Shift-JIS) are pieces of the developers' PC files
+# 4c. leftover text (owner): the text type rows (proto_types.py: printable ASCII / Shift-JIS) are pieces of the developers' PC files
 #     that the build tool left in unused ROM space. Leftover_BB_AAAA_AsmSource: assembler source in clear (instructions, DEFB / DB, comments);
 #     Leftover_BB_AAAA_SrcListing: a listing of that source, one `file.dmg(line) : text` line per hit (a grep output). Tag I, final.
 #     A row that starts on the bank-number byte (BB:4000, read by the self-test) is labelled from BB:4001.
@@ -469,7 +469,7 @@ for r in TYPES:
     put(b, s0, 'Leftover_%02X_%04X_%s' % (b, s0, what), 'I', 'leftover text: %d bytes of %s (%d listing lines, %d assembler lines) that nothing in this build reads (never read nor run in the L2 runs)' % (
         e0 - s0, 'a listing of the developers\' source (file.dmg(line) : text)' if what == 'SrcListing' else 'the developers\' assembler source in clear', nl, na), 'text')
     TEXTROWS.append((b, s0, e0, what, nl, na))
-# 4c-2. the two listings TCRF shows (owner 2026-11-15; assets/tcrf_source_proto.csv, tools/proto_tcrf_source.py): a text row that lies in
+# 4c-2. the two listings TCRF shows (owner; assets/tcrf_source_proto.csv, tools/proto_tcrf_source.py): a text row that lies in
 #     the range of a listing's own place (kind tcrf) is Unused_TCRF_AsmSource<n>, its next pieces _Part2, _Part3 ... (the bank stamps and
 #     the PC-memory dwords at BB:4100 cut the listing), tag C: TCRF shows these bytes. A row in the range of a copy (another stage of the
 #     same file) keeps its Leftover_ name, with the copy in its note.
@@ -505,25 +505,25 @@ for o in range(len(ROMB)):
         if i_ < 0 or names[(b, lst[i_])][3] == 'gap': continue      # nothing before it in the bank, or a gap label already owns it
         e_ = o + 1
         while e_ < len(ROMB) and not cov_[e_] and (e_ & 0x3FFF): e_ += 1
-        if i_ + 1 < len(lst): e_ = min(e_, _flat(b, lst[i_ + 1]))        # up to the next label (a named table without a type row ends it: 2026-11-15)
+        if i_ + 1 < len(lst): e_ = min(e_, _flat(b, lst[i_ + 1]))        # up to the next label (a named table without a type row ends it:)
         if RUNX[o:e_].any():      # read or run in the L2 runs: something uses it, so the kind is still to settle (a placeholder)
             put(b, ad, 'Data_%02X_%04X' % (b, ad), 'C', 'start of bytes that nothing identifies yet (no type row, trace or name), read or run in the L2 runs: kind not settled', 'gap')
-        else:                     # owner rule 2026-11-11: bytes that nothing reads, runs or explains are leftovers, named Leftover_BB_AAAA, tag I
+        else:                     # owner rule: bytes that nothing reads, runs or explains are leftovers, named Leftover_BB_AAAA, tag I
             put(b, ad, 'Leftover_%02X_%04X' % (b, ad), 'I', 'leftover: %d bytes that nothing in this build reads, runs or explains (no type row, no traced instruction, no reader; never read nor run in the L2 runs)' % (e_ - o), 'gap')
         ngap += 1
         bisect.insort(lst, ad)
-# 5b. leftover PC memory (owner 2026-11-11): a leftover run whose bytes hold strings of the development PC's memory (Windows paths, the
+# 5b. leftover PC memory (owner): a leftover run whose bytes hold strings of the development PC's memory (Windows paths, the
 #     DOS environment, Windows module names) is a piece of that PC's RAM that the build tool wrote into unused ROM space:
-#     Leftover_BB_AAAA_PcRam, tag I, final. Since 2026-11-23 (owner) one sign makes the whole run PC memory (2026-11-15 to -22: only the
+#     Leftover_BB_AAAA_PcRam, tag I, final. (owner) one sign makes the whole run PC memory (2026-11-15 to -22: only the
 #     512-byte blocks of the run that held a proof); only the proofs are proven.
-#     Also (owner 2026-11-12) a run with 2+ x86 function prologues (55 8B EC) or 5+ in-memory symbol records (the linker's symbol list,
-#     tools/proto_symtab.py --out-mem): the memory of the PC that linked the ROM. And (2026-11-15) the 4-byte gap at BB:4100 that holds a
-#     4 KB-aligned address $C2xxx000 (the Windows 9x system arena; tools/proto_types.py keeps it out of the text). And (owner 2026-11-22)
+#     Also (owner) a run with 2+ x86 function prologues (55 8B EC) or 5+ in-memory symbol records (the linker's symbol list,
+#     tools/proto_symtab.py --out-mem): the memory of the PC that linked the ROM. And the 4-byte gap at BB:4100 that holds a
+#     4 KB-aligned address $C2xxx000 (the Windows 9x system arena; tools/proto_types.py keeps it out of the text). And (owner)
 #     a 512-byte block that reads as 16-bit x86 code: a linear decode (capstone, 16-bit mode) finds 8+ near calls (E8 rel16) and 4+
 #     RET / RETF in its bytes of the run, which no 512-byte block of the four retail ROMs does (0 of 8,192: Game Boy code and data).
 PCRE = re.compile(rb'[A-Z]:\\[A-Za-z]|WINDOWS VMM|[A-Z0-9]{3,8}\.(DLL|EXE|VXD|DRV)\b|COMSPEC=|winbootdir='
                   rb'|(?i:\b[A-Za-z_][A-Za-z0-9_~$-]{1,7}\.(dll|exe|vxd|drv|sys|com|bat|ini|txt|dmg|asm|inc|obj|lib|map|sym|lnk|bin|cpp|c|h))(?![A-Za-z0-9])')
-# (owner 2026-11-23) any sign of PC memory makes the whole leftover run PC memory: a DOS file name (8.3, the extensions of a DOS / Windows
+# (owner) any sign of PC memory makes the whole leftover run PC memory: a DOS file name (8.3, the extensions of a DOS / Windows
 # system and of the developers' tools: .dmg sources, .obj, .lib, .map ...) counts as a string of the PC's memory; one x86 prologue and one
 # in-memory symbol record count; and a run that shares a 16-byte piece (5+ distinct values) with PC memory elsewhere is PC memory too.
 X86RE = re.compile(rb'\x55\x8B\xEC')            # push bp / mov bp,sp: an x86 function prologue ($EC is no Game Boy opcode)
@@ -547,7 +547,7 @@ def x86_code(t):                                 # 16-bit x86 code: 8+ near call
         pos += i_.size
     return (calls, rets) if calls >= 8 and rets >= 4 else None
 _X86_32 = _cs.Cs(_cs.CS_ARCH_X86, _cs.CS_MODE_32)
-def x86_code32(t):                               # (owner 2026-11-23) 32-bit x86 code: 8+ near calls E8 rel32 whose displacement is under 256 KB
+def x86_code32(t):                               # (owner) 32-bit x86 code: 8+ near calls E8 rel32 whose displacement is under 256 KB
     if len(set(t)) < 8: return None              # in a linear decode (no 512-byte block of the four retail ROMs has more than 3: 0 of 8,192 reach 8)
     pos = calls = 0
     while pos < len(t):
@@ -556,14 +556,14 @@ def x86_code32(t):                               # (owner 2026-11-23) 32-bit x86
         if i_.bytes[0] == 0xE8 and i_.size == 5 and abs(int.from_bytes(i_.bytes[1:], 'little', signed=True)) < 0x40000: calls += 1
         pos += i_.size
     return calls if calls >= 8 else None
-SYMN = set()                                     # (owner 2026-11-23) the names of the old symbol tables: one of them as a length-prefixed string
+SYMN = set()                                     # (owner) the names of the old symbol tables: one of them as a length-prefixed string
 for r in csv.DictReader(open(a.symtab)):         # (the byte before it is its length) is a record of a symbol list held in the PC's memory
     if len(r['name']) >= 6: SYMN.add(r['name'].encode('latin1'))
 SYMRE = re.compile(rb'[A-Za-z_][A-Za-z0-9_]{5,31}')
 def sym_names(t):
     return [(m.start(), m.group().decode('latin1')) for m in SYMRE.finditer(t) if m.group() in SYMN and m.start() > 0 and t[m.start() - 1] == len(m.group())]
 npc = 0; PCRAM = []
-# The region: the whole leftover run (owner 2026-11-23: any sign of PC memory qualifies the run). From 2026-11-15 to 2026-11-22 only the
+# The region: the whole leftover run (owner: any sign of PC memory qualifies the run). From to only the
 # 512-byte blocks (aligned on the bank) that held a proof were PC memory, with 2+ prologues and 5+ symbol records; the 512-byte blocks
 # remain the unit of the x86 decode tests.
 BLK = 0x200
@@ -577,7 +577,7 @@ for i_, (b, ad) in enumerate(_all):
     hits = [m for m in PCRE.finditer(t)]
     xs = [m.start() for m in X86RE.finditer(t)]
     ms = [mo - ad for (mb, mo) in MEMSYM if mb == b and ad <= mo < end]
-    pagedw = ad == 0x4100 and end == 0x4104 and t[0] == 0 and t[1] & 0x0F == 0 and t[3] == 0xC2     # a 4 KB-aligned address $C2xxx000 (2026-11-15)
+    pagedw = ad == 0x4100 and end == 0x4104 and t[0] == 0 and t[1] & 0x0F == 0 and t[3] == 0xC2     # a 4 KB-aligned address $C2xxx000
     xc = {}; xc32 = {}                               # 512-byte block -> (near calls, returns) when its bytes of the run read as x86 code (16 / 32-bit)
     for blk in range(ad & ~(BLK - 1), end, BLK):
         r0, r1 = max(blk, ad), min(blk + BLK, end)
@@ -594,7 +594,7 @@ for i_, (b, ad) in enumerate(_all):
     for x in xs: proof[(ad + x) & ~(BLK - 1)].append(('x', x, x + 3))
     for x in ms: proof[(ad + x) & ~(BLK - 1)].append(('m', x, x + 1))
     if pagedw: proof[ad & ~(BLK - 1)].append(('p', 0, 4))
-    regions = [[ad, end]] if proof else []           # owner 2026-11-23: one sign makes the whole run PC memory (no longer the proof blocks only)
+    regions = [[ad, end]] if proof else []           # owner: one sign makes the whole run PC memory (no longer the proof blocks only)
     pieces = []                                      # the run cut into PC-memory regions and the plain leftover between them
     cur = ad
     for r0, r1 in regions:
@@ -628,10 +628,10 @@ for i_, (b, ad) in enumerate(_all):
         if sn: evs.append('%d names of the old symbol tables as length-prefixed strings (%s), records of a symbol list held in memory' % (len(sn), ' / '.join(x for _, x in sn[:4])))
         if pagedw: evs.append('the dword $%08X, a 4 KB-aligned address of the Windows 9x system arena ($C0000000 up), at offset $100 of the bank, as in the other banks that hold one' % int.from_bytes(t[:4], 'little'))
         if nm_: evs.append('%d records of the linker\'s symbol list as held in memory (disasm/leftover_symtab_mem_proto.csv; %d in the whole leftover run)' % (nm_, len(ms)))
-        put(b, p0, 'Leftover_%02X_%04X_PcRam' % (b, p0), 'I', 'leftover PC memory: %d bytes (%02X:%04X-%04X), a leftover run that holds %s; nothing in this build reads, runs or explains it; only those proofs are proven, the rest of the run is taken as the same memory (owner 2026-11-23: any sign of PC memory makes the run PC memory)' % (
+        put(b, p0, 'Leftover_%02X_%04X_PcRam' % (b, p0), 'I', 'leftover PC memory: %d bytes (%02X:%04X-%04X), a leftover run that holds %s; nothing in this build reads, runs or explains it; only those proofs are proven, the rest of the run is taken as the same memory (owner: any sign of PC memory makes the run PC memory)' % (
             p1 - p0, b, p0, p1 - 1, '; '.join(evs)), 'ram')
         PCRAM.append((b, p0, p1, allstr)); npc += 1
-# 5b-2. similarity (owner 2026-11-23): a plain leftover run that shares a 16-byte piece (5+ distinct values) with a run already taken as PC
+# 5b-2. similarity (owner): a plain leftover run that shares a 16-byte piece (5+ distinct values) with a run already taken as PC
 #     memory (above, or found by this step: repeated until nothing changes) is PC memory too
 nsim = 0
 while True:
@@ -658,14 +658,14 @@ while True:
             if sb == b and sa >= ad and sa < end: continue
             found.append((b, ad, end, k, sb, sa))
     for b, ad, end, k, sb, sa in found:
-        put(b, ad, 'Leftover_%02X_%04X_PcRam' % (b, ad), 'I', 'leftover PC memory: %d bytes (%02X:%04X-%04X), a leftover run that shares a 16-byte piece (at %02X:%04X) with the PC memory at %02X:%04X (%s); nothing in this build reads, runs or explains it (owner 2026-11-23: a similarity with PC memory elsewhere makes the run PC memory)' % (
+        put(b, ad, 'Leftover_%02X_%04X_PcRam' % (b, ad), 'I', 'leftover PC memory: %d bytes (%02X:%04X-%04X), a leftover run that shares a 16-byte piece (at %02X:%04X) with the PC memory at %02X:%04X (%s); nothing in this build reads, runs or explains it (owner: a similarity with PC memory elsewhere makes the run PC memory)' % (
             end - ad, b, ad, end - 1, b, ad + k, sb, sa, names[max(x for x in names if x[0] == sb and x[1] <= sa)][0]), 'ram')
         tt = ROMB[_flat(b, ad):_flat(b, end)]          # its strings for the text listing (as in 5b: 6+ printable bytes ending on a NUL, half letters)
         PCRAM.append((b, ad, end, [(ad + m.start(), m.group().decode('latin1')) for m in re.finditer(rb'[\x20-\x7e]{6,}(?=\x00)', tt)
                                    if sum(1 for ch in m.group() if 0x41 <= ch <= 0x5A or 0x61 <= ch <= 0x7A) * 2 >= len(m.group())])); npc += 1; nsim += 1
     if not found: break
 print('proto_names: step 5b-2: %d leftover runs taken as PC memory by a similarity' % nsim)
-# 5c. load records (2026-11-15): a 6-byte leftover gap 01 BB LL LH NL NH (type 1, bank, load address, length up to $3FA) whose payload
+# 5c. load records: a 6-byte leftover gap 01 BB LL LH NL NH (type 1, bank, load address, length up to $3FA) whose payload
 #     ends on the next such header (or runs past the end of the bank) is the header of a record of a download stream: an older build's
 #     image cut in 1 KB packets (6 + 1,018 bytes) for the development hardware, held in the PC's memory with its payload (the copies around it).
 #     Leftover_BB_AAAA_LoadRecord, tag I, final.
@@ -679,7 +679,7 @@ for (b, ad) in sorted(names):
     names[(b, ad)] = ['Leftover_%02X_%04X_LoadRecord' % (b, ad), 'I', 'leftover load-record header, 6 bytes: 01 %02X %02X %02X %02X %02X = type 1, bank $%02X, load address $%04X, $%04X (%d) data bytes after it (%s); a record of an older build\'s image as a download stream in the PC\'s memory, that nothing in this build reads' % (
         h[1], h[2], h[3], h[4], h[5], h[1], h[2] | h[3] << 8, ln, ln, 'the next header follows them' if nx < _flat(b, 0x8000) else 'they run past the end of the bank'), 'record']
     nrec += 1
-# 5d. the plain leftover runs read one by one (2026-11-29, owner: "go for the 76 leftovers runs"): disasm/layers/sym_names_proto_leftovers.csv
+# 5d. the plain leftover runs read one by one (owner: "go for the 76 leftovers runs"): disasm/layers/sym_names_proto_leftovers.csv
 #     names a leftover gap label at its own address (each row with its evidence: the two download streams of tools/proto_leftover_streams.py,
 #     the PC values at the bank heads, the 381-column array, short copies and variants, and bank 0's own unreached bytes); a row applies only
 #     where a plain gap label still stands, so it never claims bytes another step has identified.
@@ -722,7 +722,7 @@ with open(a.out, 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n'); w.writerow(['bank', 'addr', 'name', 'conf', 'note', 'source'])
     for (b, ad), (nm, c, note, src) in sorted(names.items()): w.writerow(['%02X' % b, '%04X' % ad, nm, c, note, src])
 tags = collections.Counter(v[1] for v in names.values())
-FINAL = ('gap', 'copy', 'variant', 'text', 'ram', 'oldlib', 'tiles', 'record', 'array')      # the leftovers: their I tag is final (owner rule 2026-11-11); array: owner 2026-11-23
+FINAL = ('gap', 'copy', 'variant', 'text', 'ram', 'oldlib', 'tiles', 'record', 'array')      # the leftovers: their I tag is final (owner rule); array: owner
 doubt = sorted((k, v) for k, v in names.items() if v[1] != 'C' and v[3] not in FINAL)
 settled = sorted((k, v) for k, v in names.items() if v[1] != 'C' and v[3] in FINAL)
 with open(os.path.join(os.path.dirname(a.doubts), 'sym_settled_unused_proto.csv'), 'w', newline='') as f:   # the Japanese columns
@@ -734,7 +734,7 @@ with open(os.path.join(os.path.dirname(a.doubts), 'sym_settled_unused_proto.csv'
                      'text': 'a text type row (printable ASCII / Shift-JIS) that no traced instruction reads', 'ram': 'strings or a 32-bit address of the PC memory, in bytes no type row, traced instruction or reader covers',
                      'tiles': 'a hand type row (2bpp tiles, disasm/layers/sym_types_proto_hand.csv) that no traced instruction or copy site reads',
                      'record': 'a download-stream record (type 1: 01 bank address length, whose length leads to the next header; type A0: A0 length D0 bank address ... checksum, the sum of the record $00; tools/proto_leftover_streams.py), in bytes no type row, traced instruction or reader covers',
-                     'array': 'a run of one of the two 381-column arrays (assets/grids_proto.csv, tools/proto_grids.py: its rows run through the bank boundaries) typed as data by a hand type row; what the array holds is not known (owner 2026-11-23: set aside as typed data of unknown kind)'}[src]])
+                     'array': 'a run of one of the two 381-column arrays (assets/grids_proto.csv, tools/proto_grids.py: its rows run through the bank boundaries) typed as data by a hand type row; what the array holds is not known (owner: set aside as typed data of unknown kind)'}[src]])
 with open(a.texts, 'w', newline='') as f:   # every text in clear of the image
     w = csv.writer(f, lineterminator='\n'); w.writerow(['bank', 'start', 'end', 'bytes', 'kind', 'label', 'lines', 'sample'])
     rows_ = []

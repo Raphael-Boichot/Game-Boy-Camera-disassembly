@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Japanese counterpart of every Hello Kitty name, for the owner's validation of names (owner, 2026-11-22: "for the names
+"""The Japanese counterpart of every Hello Kitty name, for the owner's validation of names (owner: "for the names
 waiting for my validation, check counterpart in japanese rom too").
 
   tools/kitty_jp_counterparts.py KITTY.gb JP.gb [--out roms/hello_kitty/disasm/jp_counterparts_kitty.csv]

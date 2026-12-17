@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Do the printing menus take camera captures? BGB with the Game Boy Printer helper attached (docs/12, 2026-11-15).
+"""Do the printing menus take camera captures? BGB with the Game Boy Printer helper attached (docs/12).
 
   tools/jp/print_capture_check.py JP.gb [--work DIR] [--out roms/jp_rev_a/experiments/print_captures/print_captures.csv]
 

@@ -960,7 +960,7 @@ CommentEditor_CtrlRight::
 ; Writes: wCmtCursor
 ; ================================================================================================================
 ; C: moves the text cursor $DA91 one place right (limit $1A, sfx $21); the second half of CommentEditor_CtrlRight,
-; also reached after a character was typed (branch target; code read 2026-10-19)
+; also reached after a character was typed (branch target; code read)
 CommentEditor_StepCursorRight::
     ld a, [wCmtCursor]                            ; $4442
     cp $1a                                        ; $4445
@@ -1028,7 +1028,7 @@ CommentEditor_DrawTextCursor::
 ; Calls: Oam_AddMeta_B02_52BD
 ; Reads: hFrameCounter, wCmtCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 CommentEditor_DrawCaret::
     ld a, [wCmtCursor]                            ; $4478
@@ -1131,9 +1131,8 @@ jr_009_44c3:
 ; Data: 26 bytes
 ; Address taken by: CommentEditor_DrawGridCursor
 ; ================================================================================================================
-; C: auto: 26 bytes, bytes; referenced by CommentEditor_DrawGridCursor. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 0A)
+; C: auto: 26 bytes, bytes; referenced by CommentEditor_DrawGridCursor. L3 pass: not reached by the 206 BGB replays;
+; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0A)
 CommentEditor_DrawGridCursor_Tbl44DF::
     db $57, $87, $67, $87, $77, $87, $5c, $0f, $5c, $27, $5c, $3f, $5c, $57, $5c, $6f
     db $75, $0f, $75, $27, $75, $3f, $75, $57, $75, $6f
@@ -1838,7 +1837,7 @@ jr_009_47c2:
 ; Calls: CommentCard_DrawHalfByte
 ; ================================================================================================================
 ; C: taken when some byte of the number is non-zero: draws the B bytes at HL one after the other with
-; CommentCard_DrawHalfByte (branch target; code read 2026-10-19)
+; CommentCard_DrawHalfByte (branch target; code read)
 CommentCard_DrawNumber_NonZero::
     ld a, [hl+]                                   ; $47D5
     call CommentCard_DrawHalfByte                 ; $47D6
@@ -1857,7 +1856,7 @@ CommentCard_DrawNumber_NonZero::
 ; Called by: CommentCard_DrawNumber_NonZero
 ; Calls: CommentCard_DrawNibble
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 CommentCard_DrawHalfByte::
     push bc                                       ; $47DD
@@ -1883,7 +1882,7 @@ CommentCard_DrawHalfByte::
 ; Called by: CommentCard_DrawHalfByte
 ; Calls: Vram_CopyFromBankAuto
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 CommentCard_DrawNibble::
     and a                                         ; $47F0
@@ -2263,8 +2262,8 @@ jr_009_49c4:
 ; Shown on: mode $08 state $02 (USER - planet open)
 ; Address taken by: Mode08_State02_PlanetOpen
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by Mode08_State02_PlanetOpen. L3 pass 2026-10-26: read in BGB in 14 replay(s) of
-; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by Mode08_State02_PlanetOpen. L3 pass: read in BGB in 14 replay(s) of the
+; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Mode08_State02_PlanetOpen_Tbl49D1::
     db $03, $0c, $0f, $12
 
@@ -2355,8 +2354,7 @@ Mode08_State04_CardShow::
 ; Calls: Vram_CopyFromBank
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_BlinkTitle::
     ldh a, [hFrameCounter]                        ; $4A80
     and $07                                       ; $4A82
@@ -2773,8 +2771,7 @@ jr_009_4d0e:
 ; Calls: Lcd_On, Mem_CopyFromBank, Pal_AllWhite, Pal_FadeIn
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCredAnimPhase, wCredFrameTimer, wCredStepCounter, wPaletteTarget
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Mode08_CreditsReal::
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4D86
     ldh [hLcdcShadow], a                          ; $4D88
@@ -2923,7 +2920,7 @@ Credits_PageA_FadeIn::
 ; Mode08_State14_CreditsSheriffHelp
 ; Game Boy Camera (international ROM), code not carried from the Japanese layer: Credits state $14, new in this
 ; build (the Japanese table has 25 states, this one 26): the first scene of Nintendo's arcade game Sheriff,
-; "HELP!" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730; BGB 2026-10-31. TCRF Regional
+; "HELP!" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730; BGB. TCRF Regional
 ; Differences: the credits intro was changed to scenes from Sheriff.
 ; -- cross-references, generated from the code --
 ; Calls: Credits_PageB_FadeIn, Credits_PageB_FadeOut, Vram_CopyFromBank
@@ -2934,7 +2931,7 @@ Credits_PageA_FadeIn::
 ; ================================================================================================================
 ; C: credits state $14, new in this build (the Japanese table has 25 states, this one 26): the first scene of
 ; Nintendo's arcade game Sheriff, "HELP!" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730;
-; BGB 2026-10-31 (roms/jp_rev_a/experiments/credits_intl/, 540 frames after A on ...
+; BGB (roms/jp_rev_a/experiments/credits_intl/, 540 frames after A on CREDITS). ...
 Mode08_State14_CreditsSheriffHelp::
     ; B: the credits end.
     ldh a, [hKeysNew]                             ; $4E9F
@@ -3080,7 +3077,7 @@ Credits_PageB_FadeIn::
 ; ================================================================================================================
 ; C: credits state $15: the Japanese state $14 routine (the "Dub up to the Future / One Love" page,
 ; Credits_DrawJitterSprites) at its new place, with new tiles at the same addresses 20:4000 and 20:4800: the second
-; Sheriff scene, a heart of small hearts over the couple and "BONUS !!" (BGB 2026-10-31, 900 ...
+; Sheriff scene, a heart of small hearts over the couple and "BONUS !!" (BGB, 900 frames ...
 Mode08_State15_CreditsSheriffBonus::
     ldh a, [hKeysNew]                             ; $4FBE
     bit PADB_B, a                                 ; $4FC0
@@ -3194,7 +3191,7 @@ jr_009_5014:
 ; ================================================================================================================
 ; C: from B: (~(B >> 3) + 10) nibble-swapped into a row offset, then copies one 32-byte row of the map 27:55D0 to
 ; $9840 + offset; called by Mode08_State15_CreditsSheriffBonus (the Japanese state $14 routine at its new place); code
-; read 2026-11-01
+; read
 Credits_PageB_RowValue::
     ld a, b                                       ; $509D
     srl a                                         ; $509E
@@ -3348,8 +3345,8 @@ jr_009_5126:
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Address taken by: Mode08_State16_CreditsScroll
 ; ================================================================================================================
-; C: 2 bytes: OAM tile-number offset of the dancer sprite, indexed by the buffer toggle $C005. L3 pass 2026-10-26:
-; read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: 2 bytes: OAM tile-number offset of the dancer sprite, indexed by the buffer toggle $C005. L3 pass: read in BGB in
+; 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Credits_ScrollSpriteTileTbl::
     dw $5000
 
@@ -3764,8 +3761,7 @@ jr_009_5324:
 ; Shown on: mode $08 state $01 (USER - planet map)
 ; Address taken by: UserMap_AnimateDecoSprites
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 15 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 UserMap_DecoLimitTbl::
     db $0d, $10, $07, $17
 
@@ -3823,8 +3819,8 @@ UserMap_CursorPosTbl::
 ; Shown on: mode $08 state $01 (USER - planet map)
 ; Address taken by: UserMap_DrawCursor
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by UserMap_DrawCursor. L3 pass 2026-10-26: read in BGB in 15 replay(s) of
-; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by UserMap_DrawCursor. L3 pass: read in BGB in 15 replay(s) of the organic
+; corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 UserMap_DrawCursor_PtrTbl538E::
     dw $6f6f
     dw $716f
@@ -3931,8 +3927,8 @@ jr_009_53e4:
 ; -- cross-references, generated from the code --
 ; Called by: UserMap_ScrollStep
 ; ================================================================================================================
-; C: busy loop of 8 iterations used by the statistics screen. L3 pass 2026-10-26: executed in BGB in 26 replay(s) of
-; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: busy loop of 8 iterations used by the statistics screen. L3 pass: executed in BGB in 26 replay(s) of the organic
+; corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Record_Delay8::
     ld a, $08                                     ; $53FB
 
@@ -4502,8 +4498,8 @@ OwnerCard_DrawGender::
 ; Shown on: mode $08 state $03 (USER - card init)
 ; Address taken by: OwnerCard_DrawGender
 ; ================================================================================================================
-; C: auto: 3 bytes, tile map; referenced by OwnerCard_DrawGender. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
-; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, tile map; referenced by OwnerCard_DrawGender. L3 pass: read in BGB in 1 replay(s) of the organic
+; corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawGender_Map55E8::
     db $aa, $a6, $a8
 
@@ -4684,7 +4680,7 @@ jr_009_567c:
 ; ================================================================================================================
 ; I: leftover: the Japanese OwnerCard_DrawBloodType (JP 09:55AE) reassembled here, called by nothing: the English
 ; owner card has no blood-type field (after the birth date the keyboard goes to saving,
-; Kb_Page2_PressBirthDate_ToSave). Dead root; L3 2026-11-01: all 16 instructions pair with the Japanese ...
+; Kb_Page2_PressBirthDate_ToSave). Dead root; L3: all 16 instructions pair with the Japanese routine ...
 Unused_OwnerCard_DrawBloodType::
     ld a, [wOwnerGenderBlood]                     ; $568D
     srl a                                         ; $5690
@@ -4711,8 +4707,8 @@ Unused_OwnerCard_DrawBloodType::
 ; Data: 10 bytes
 ; Address taken by: Unused_OwnerCard_DrawBloodType
 ; ================================================================================================================
-; C: auto: 10 bytes, tile map; referenced by OwnerCard_DrawBloodType. L3 pass 2026-10-26: read in BGB in 1 replay(s)
-; of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 10 bytes, tile map; referenced by OwnerCard_DrawBloodType. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodType_Map56AC::
     db $ff, $af, $ff, $ac, $ff, $ad, $ff, $ae, $ac, $ad
 
@@ -4757,7 +4753,7 @@ OwnerCard_LoadBloodTiles::
 ; Calls: OwnerCard_LoadDigitPairTiles
 ; ================================================================================================================
 ; C: non-zero number: loops B bytes at HL through OwnerCard_LoadDigitPairTiles (the all-zero case draws the
-; placeholder) (branch target; code read 2026-10-19)
+; placeholder) (branch target; code read)
 OwnerCard_LoadBirthNumberTiles_NonZero::
     ld a, [hl+]                                   ; $56DC
     call OwnerCard_LoadDigitPairTiles             ; $56DD
@@ -4771,14 +4767,12 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
 ; ================================================================================================================
 ; OwnerCard_LoadDigitPairTiles
 ; Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called
-; for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, owner 2026-12-06: nothing of the blood
-; type).
+; for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, owner: nothing of the blood type).
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
 ; Calls: OwnerCard_LoadDigitTiles
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_LoadDigitPairTiles::
     push bc                                       ; $56E4
     push hl                                       ; $56E5
@@ -4803,8 +4797,7 @@ OwnerCard_LoadDigitPairTiles::
 ; Called by: OwnerCard_LoadDigitPairTiles
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_LoadDigitTiles::
     and a                                         ; $56F7
     jr z, jr_009_56fb                             ; $56F8
@@ -4835,7 +4828,7 @@ jr_009_56fb:
 ; Calls: OwnerCard_DrawDigitPair
 ; ================================================================================================================
 ; C: non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber (5555): loops B bytes at HL
-; through OwnerCard_DrawDigitPair (branch target; code read 2026-10-19)
+; through OwnerCard_DrawDigitPair (branch target; code read)
 OwnerCard_DrawNumber_NonZero::
     ld a, [hl+]                                   ; $5711
     call OwnerCard_DrawDigitPair                  ; $5712
@@ -4853,8 +4846,7 @@ OwnerCard_DrawNumber_NonZero::
 ; Called by: OwnerCard_DrawNumber_NonZero
 ; Calls: OwnerCard_DrawDigit
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawDigitPair::
     push bc                                       ; $5719
     push hl                                       ; $571A
@@ -4879,8 +4871,7 @@ OwnerCard_DrawDigitPair::
 ; Called by: OwnerCard_DrawDigitPair
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawDigit::
     ld h, d                                       ; $572C
     ld l, e                                       ; $572D
@@ -4913,8 +4904,8 @@ jr_009_5732:
 ; Data: 11 bytes
 ; Address taken by: OwnerCard_DrawDigit
 ; ================================================================================================================
-; C: auto: 11 bytes, bytes; referenced by OwnerCard_DrawDigit. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
-; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 11 bytes, bytes; referenced by OwnerCard_DrawDigit. L3 pass: read in BGB in 1 replay(s) of the organic
+; corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawDigit_Tbl5749::
     db $92, $94, $96, $98, $9a, $9c, $9e, $a0, $a2, $a4, $aa
 
@@ -5817,7 +5808,7 @@ Kb_Page0_Press_PtrTbl5CC5::
 ; Writes: wKbCursor
 ; ================================================================================================================
 ; C: keys $3E-$40 of the name page: name cursor $DA3B + 1 (sfx $21); at the ninth place the page changes
-; (Kb_Page0_Press_ToPage1) (branch target; code read 2026-10-19)
+; (Kb_Page0_Press_ToPage1) (branch target; code read)
 Kb_Page0_Press_CursorRight::
     ld a, [wKbCursor]                             ; $5CCB
     cp $08                                        ; $5CCE
@@ -5839,7 +5830,7 @@ Kb_Page0_Press_CursorRight::
 ; Reads: wKbCursor
 ; Writes: wKbCursor
 ; ================================================================================================================
-; C: keys $41-$43 of the name page: name cursor $DA3B - 1 (sfx 4), nothing at 0 (branch target; code read 2026-10-19)
+; C: keys $41-$43 of the name page: name cursor $DA3B - 1 (sfx 4), nothing at 0 (branch target; code read)
 Kb_Page0_Press_CursorLeft::
     ld a, [wKbCursor]                             ; $5CDF
     and a                                         ; $5CE2
@@ -5861,7 +5852,7 @@ Kb_Page0_Press_CursorLeft::
 ; Calls: Kb_LoadGlyphSetA
 ; Writes: wKbPage, wKbTabFrame
 ; ================================================================================================================
-; C: keys $44-$46: glyph set A ($DA41 = 1, $DA3D = 0, Kb_LoadGlyphSetA, sfx $38) (branch target; code read 2026-10-19)
+; C: keys $44-$46: glyph set A ($DA41 = 1, $DA3D = 0, Kb_LoadGlyphSetA, sfx $38) (branch target; code read)
 Kb_Page0_Press_GlyphSetA::
     ld a, $01                                     ; $5CF0
     ld [wKbTabFrame + $2], a                      ; $5CF2
@@ -5882,7 +5873,7 @@ Kb_Page0_Press_GlyphSetA::
 ; Calls: Kb_LoadGlyphSetB
 ; Writes: wKbPage, wKbTabFrame
 ; ================================================================================================================
-; C: keys $47-$49: glyph set B ($DA42 = 1, $DA3D = 1, Kb_LoadGlyphSetB, sfx $38) (branch target; code read 2026-10-19)
+; C: keys $47-$49: glyph set B ($DA42 = 1, $DA3D = 1, Kb_LoadGlyphSetB, sfx $38) (branch target; code read)
 Kb_Page0_Press_GlyphSetB::
     ld a, $01                                     ; $5D04
     ld [wKbTabFrame + $2], a                      ; $5D06
@@ -5919,8 +5910,8 @@ Kb_Page0_Press_GlyphSetSelect::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover: the Japanese dakuten key handler (JP 09:5C77: ld hl, Kb_DakutenMapTbl / jp Kb_ApplyMarkTable)
-; reassembled here, called by nothing: the English keyboard has no voiced-mark keys. Dead root; L3 2026-11-01: all 2
-; instructions pair with the Japanese routine (code_map same / operand) and no ...
+; reassembled here, called by nothing: the English keyboard has no voiced-mark keys. Dead root; L3: all 2 instructions
+; pair with the Japanese routine (code_map same / operand) and no routine of ...
 Unused_Kb_Page0_Press_Dakuten::
     ld hl, Kb_DakutenMapTbl                       ; $5D21
     jp Unused_Kb_ApplyMarkTable                   ; $5D24
@@ -5954,9 +5945,9 @@ Kb_DakutenMapTbl::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: the Japanese handakuten key handler (JP 09:5C8D) reassembled here, called by nothing. Dead root; L3
-; 2026-11-01: all 2 instructions pair with the Japanese routine (code_map same / operand) and no routine of this build
-; names it, except other unused ones; evidence I (2026-11-02): the name ...
+; I: leftover: the Japanese handakuten key handler (JP 09:5C8D) reassembled here, called by nothing. Dead root; L3:
+; all 2 instructions pair with the Japanese routine (code_map same / operand) and no routine of this build names it,
+; except other unused ones; evidence I: the name says it is unused / never ...
 Unused_Kb_Page0_Press_Handakuten::
     ld hl, Kb_HandakutenMapTbl                    ; $5D37
     jp Unused_Kb_ApplyMarkTable                   ; $5D3A
@@ -5993,8 +5984,8 @@ Kb_HandakutenMapTbl::
 ; Takes the address of: wOwnerName
 ; ================================================================================================================
 ; I: leftover: the Japanese Kb_ApplyMarkTable (JP 09:5C9A; adds a dakuten / handakuten to the last typed kana)
-; reassembled here, reached only from the two dead key handlers above. Dead root; L3 2026-11-01: all 47 instructions
-; pair with the Japanese routine (code_map same / operand) and no routine of ...
+; reassembled here, reached only from the two dead key handlers above. Dead root; L3: all 47 instructions pair with
+; the Japanese routine (code_map same / operand) and no routine of this build ...
 Unused_Kb_ApplyMarkTable::
     push hl                                       ; $5D44
 
@@ -6076,7 +6067,7 @@ jr_009_5d82:
 ; Writes: wKbCursor, wKbKey, wKbPage
 ; ================================================================================================================
 ; C: keys $4D and up, or the cursor past the ninth place: loads the sex page (map 23:7620 to $98C0, tiles 20:64C0 to
-; $8800), cursor 0, sfx $16, state + 1 (branch target; code read 2026-10-19)
+; $8800), cursor 0, sfx $16, state + 1 (branch target; code read)
 Kb_Page0_Press_ToPage1::
     farcopy Vram_CopyFromBank, Map_23_7620_Kb_Page0_Press, $98c0, $0140 ; $5D8A
     farcopy Vram_CopyFromBank, Gfx_20_64C0_OwnerCard_LoadGenderTiles, $8800, $0300 ; $5D98
@@ -6153,7 +6144,7 @@ Kb_Page1_PressSex::
 ; Takes the address of: wState
 ; ================================================================================================================
 ; C: key 4 of the sex page: back to the name page (Kb_LoadGlyphSetA, map 23:74A0 to $98C0, key $41, sfx 4) (branch
-; target; code read 2026-10-19)
+; target; code read)
 Kb_Page1_PressSex_ToPage0::
     call Kb_LoadGlyphSetA                         ; $5DFC
     farcopy Vram_CopyFromBank, Map_23_74A0_Kb_Page1_PressSex, $98c0, $0140 ; $5DFF
@@ -6180,7 +6171,7 @@ Kb_Page1_PressSex_ToPage0::
 ; Writes: wKbCursor, wKbKey, wKbPage
 ; ================================================================================================================
 ; C: keys 3 and 5 and up of the sex page: loads the birth-date page (map 24:5DC0 to $98C0), key $0C when it was key 3,
-; else 0 (branch target; code read 2026-10-19)
+; else 0 (branch target; code read)
 Kb_Page1_PressSex_ToPage2::
     farcopy Vram_CopyFromBank, Map_24_5DC0_Kb_Page1_PressSex, $98c0, $0140 ; $5E25
     xor a                                         ; $5E33
@@ -6303,7 +6294,7 @@ jr_009_5eab:
 ; Writes: wKbCursor
 ; ================================================================================================================
 ; C: keys $0C-$0E: date cursor $DA3B + 1 (sfx $21); past the eighth place goes to the blood-type page (branch target;
-; code read 2026-10-19); C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
+; code read); C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
 ; instructions are unpaired
 Kb_Page2_PressBirthDate_CursorRight::
     ld a, [wKbCursor]                             ; $5EC0
@@ -6328,7 +6319,7 @@ Kb_Page2_PressBirthDate_CursorRight::
 ; Writes: wKbCursor, wKbKey, wKbPage
 ; Takes the address of: wState
 ; ================================================================================================================
-; C: key $0F: date cursor $DA3B - 1 (sfx 4), at 0 leaves the page (branch target; code read 2026-10-19)
+; C: key $0F: date cursor $DA3B - 1 (sfx 4), at 0 leaves the page (branch target; code read)
 Kb_Page2_PressBirthDate_CursorLeft::
     ld a, [wKbCursor]                             ; $5ED2
     and a                                         ; $5ED5
@@ -6422,7 +6413,7 @@ Kb_Page3_PressBloodType::
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page3_PressBloodType
 ; ================================================================================================================
-; C: RET: keys 6-10 of the blood-type page do nothing (branch target; code read 2026-10-19)
+; C: RET: keys 6-10 of the blood-type page do nothing (branch target; code read)
 Kb_Page3_PressBloodType_Ret::
     ret                                           ; $5F52
 
@@ -6438,7 +6429,7 @@ Kb_Page3_PressBloodType_Ret::
 ; Writes: wKbCursor, wKbKey, wKbPage
 ; Takes the address of: wState
 ; ================================================================================================================
-; C: key $0B: back to the birth-date page (map 24:5DC0, key $0F, set 4, sfx 4) (branch target; code read 2026-10-19)
+; C: key $0B: back to the birth-date page (map 24:5DC0, key $0F, set 4, sfx 4) (branch target; code read)
 Kb_Page3_PressBloodType_ToPage2::
     farcopy Vram_CopyFromBank, Map_24_5DC0_Kb_Page1_PressSex, $98c0, $0140 ; $5F53
     xor a                                         ; $5F61
@@ -6462,7 +6453,7 @@ Kb_Page3_PressBloodType_ToPage2::
 ; Jumped to from: Kb_Page3_PressBloodType
 ; Calls: Wait_Frames
 ; ================================================================================================================
-; C: keys $0C and up: sfx $16, 10-frame wait, state + 1 (the owner form is done) (branch target; code read 2026-10-19)
+; C: keys $0C and up: sfx $16, 10-frame wait, state + 1 (the owner form is done) (branch target; code read)
 Kb_Page3_PressBloodType_Confirm::
     play_sfx1 SFX1_OPTION_CHANGE                  ; $5F7B
     ld bc, $000a                                  ; $5F82
@@ -6638,7 +6629,7 @@ jr_009_6050:
 ; ================================================================================================================
 ; C: end of the erase prompt (and the path without prompt): far-calls 02:442C Sram_ValidateAll_Far and 02:4466
 ; Photo_RenumberVector, then Far_Call_Return (the source shows `CommentEditor_DrawTextCursor` for 02:4466 only because
-; bank 9 has that name at the same address) (branch target; code read ...
+; bank 9 has that name at the same address) (branch target; code read)
 Boot_EraseAllPrompt_Far_Validate::
     ldh [hFarcallAArg], a                         ; $6056
     farcall Sram_ValidateAll_Far                  ; $6058
@@ -7153,7 +7144,7 @@ Run_PlaceRunner3::
 ;     wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerStepSize (+ 2 more)
 ; Listed in: Mode21_StateTable
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Mode21_State05_ReadySteadyGo::
     ; The runners and the banner, every frame.
@@ -7828,7 +7819,7 @@ jr_009_671d:
 ; Run_FlagHeight pins it with noise request $11 once A presses have hoisted it) and the y byte of all 10 confetti
 ; records ($D054, step 6) is 0: once the flag is up, Run_ConfettiRespawn retires each piece that falls off the
 ; screen (y = dy = 0) instead of respawning it at the top; Mode21_State0C_ResultScreen draws the confetti while NZ
-; and the celebration + crown when Z. BGB 2026-10-25 (race 1, A every 2nd frame,
+; and the celebration + crown when Z. BGB (race 1, A every 2nd frame,
 ; roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-
 ; zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158
 ; hits, all in 21:0C. Was Run_FlagLanded (the reading 'flag at its lowest' was backwards: $D048 is a y coordinate,
@@ -9220,8 +9211,8 @@ jr_009_6d7e:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED: 16-bit subtraction helper; evidence I (2026-11-02): the name says it is unused / never loaded; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; I: UNREFERENCED: 16-bit subtraction helper; evidence I: the name says it is unused / never loaded; that something is
+; never used rests on the absence of evidence (the Japanese convention)
 Unused_Run_Sub16::
     ld a, [de]                                    ; $6D83
     sub [hl]                                      ; $6D84
@@ -10351,9 +10342,8 @@ Run_LoadCharacterGraphicsC::
 ; Writes: hFarcallAArg
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED: twin of 09:7206; L3 unref: no routine of this build names it; evidence I (2026-11-02): the name
-; says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
-; convention)
+; I: UNREFERENCED: twin of 09:7206; L3 unref: no routine of this build names it; evidence I: the name says it is
+; unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Run_LoadCharacterGraphicsD::
     call Run_CharacterToGfxIndex                  ; $7288
     ldh [hFarcallAArg], a                         ; $728B
@@ -10610,8 +10600,8 @@ ResultScreen_PictureTbl::
 ; Data: 8 bytes
 ; Address taken by: ResultScreen_Substate0_Init
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by ResultScreen_Substate0_Init. L3 pass 2026-10-26: read in BGB in 31 replay(s)
-; of the organic corpus, modes 01 14 17 1D (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, bytes; referenced by ResultScreen_Substate0_Init. L3 pass: read in BGB in 31 replay(s) of the
+; organic corpus, modes 01 14 17 1D (roms/jp_rev_a/experiments/l3_names/)
 ResultScreen_Substate0_Init_Tbl73A7::
     db MUSIC_WHO_ARE_YOU_RUNNING_FROM_1, SNDCH_MUSIC  ; #1
     db MUSIC_TOTAKA_TUNE, SNDCH_MUSIC  ; #2

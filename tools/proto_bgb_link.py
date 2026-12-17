@@ -3,7 +3,7 @@
 
   tools/proto_bgb_link.py PROTO_BGB.gb OUTPREFIX SEQ_1 SEQ_2 [--frames N]
 
-PROTO_BGB.gb is the header-patched copy (md5 1d8097de...; BGB only, owner's rule 2026-11-08). Instance 1 listens, instance 2 connects
+PROTO_BGB.gb is the header-patched copy (md5 1d8097de...; BGB only, owner's rule). Instance 1 listens, instance 2 connects
 (127.0.0.1:8766), both from 128 KiB of $00, both headless (`-headless`: linked runs stall with `-hf`, SETUP.md). SEQ_1 / SEQ_2 are key
 lists in the format of tools/jp/bgb_run.py (`KEYS:hold:wait,...`, played after the 250-frame boot hold and 400 free frames);
 each demo is padded with empty frames to --frames so that both instances run the same length. At the end, for each instance:

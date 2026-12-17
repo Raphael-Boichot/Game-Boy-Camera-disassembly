@@ -35,9 +35,9 @@ Gfx_1E_4E00_ResultPic0_StarFace_Tune28::
 ; Copied by: Mode17_State00_Init (to $9000, $0300 bytes)
 ; Shown on: mode $17 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode17_State00_Init reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode17_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_1E_5C00_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_5C00_Mode17_State00_Init.2bpp" ; $5C00, 768 bytes
 
@@ -48,9 +48,9 @@ Gfx_1E_5C00_Mode17_State00_Init::
 ; Copied by: Mode17_State00_Init (to $8a80, $0580 bytes)
 ; Shown on: mode $17 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode17_State00_Init reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode17_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_1E_5F00_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_5F00_Mode17_State00_Init.2bpp" ; $5F00, 1408 bytes
 
@@ -61,8 +61,8 @@ Gfx_1E_5F00_Mode17_State00_Init::
 ; Copied by: Mode17_State00_Init (to $8000, $0030 bytes)
 ; Shown on: mode $17 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6480_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6480_Mode17_State00_Init.2bpp" ; $6480, 48 bytes
 
@@ -99,8 +99,8 @@ Gfx_1E_64D0_Compose_DrawPhotoNumber_Digits::
 ; Copied by: Mode17_State00_Init (to $80f0, $0010 bytes)
 ; Shown on: mode $17 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6570_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6570_Mode17_State00_Init.2bpp" ; $6570, 16 bytes
 
@@ -111,8 +111,8 @@ Gfx_1E_6570_Mode17_State00_Init::
 ; Copied by: Mode17_State00_Init (to $8040, $0010 bytes)
 ; Shown on: mode $17 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6580_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6580_Mode17_State00_Init.2bpp" ; $6580, 16 bytes
 
@@ -135,8 +135,8 @@ Gfx_1E_6590_Mode17_State00_Init_LowerHalves::
 ; picture" (prohibition sign + the two lines of Japanese text): exact match of the TCRF image, 56 of 56 tiles (the
 ; first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never on screen in any replay and never read in an
 ; organic run (README 16.24); C: the 848 bytes of the Japanese type row are equal here (the change is after the
-; block); evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests
-; on the absence of evidence (the Japanese convention). (I)
+; block); evidence I: the name says it is unused / never loaded; that something is never used rests on the absence
+; of evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -217,7 +217,7 @@ Unused_TCRF_CannotCombineSamePicture_Gfx::
 ; ================================================================================================================
 ; C: result / error picture 1 of ResultScreen_PictureTbl (09:739B); in this build a face with wavy lines drawn on the
 ; forehead, the second error face TCRF lists as changed (the Japanese picture here is the bald man); Gold: bytes equal
-; to the international block 1E:6A00 (L3, 2026-11-02)
+; to the international block 1E:6A00 (L3)
 Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka::
     INCBIN "data/bank_1e/Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka.2bpp" ; $6A00, 3584 bytes
 
@@ -230,7 +230,7 @@ Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 1264 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
+; 1264 from the nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
 Gfx_1E_7800_SaveDialog_Substate3_ExitInit::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -330,15 +330,15 @@ Gfx_1E_7CF0_ResultScreen_Substate0_Init::
 ; ================================================================================================================
 ; Gfx_1E_7D00_Unref
 ; Game Boy Camera Gold, code not carried from the Japanese layer: Tile data that no code points to directly. Drawn
-; from the bytes: the tops of a circled A and a circled B, and two other round glyphs. Evidence I (2026-11-02):
-; the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the
-; Japanese convention). (I)
+; from the bytes: the tops of a circled A and a circled B, and two other round glyphs. Evidence I: the name says
+; it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
+; convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page, 2026-10-13): graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never
-; loaded; that something is never used rests on the absence of evidence (the ...
+; Owner (review page): graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is
+; never used rests on the absence of evidence (the Japanese convention)
 Gfx_1E_7D00_Unref::
     db $00, $00, $00, $00, $00, $00, $00, $01, $00, $02, $00, $02, $00, $04, $00, $04
     db $00, $1f, $00, $60, $04, $8e, $1f, $0e, $0a, $1b, $3b, $11, $11, $31, $60, $3f
@@ -367,7 +367,7 @@ Gfx_1E_7D00_Unref::
 ; Shown on: mode $0F state $02, mode $0F state $03, mode $0F state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
-; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
-; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
+; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass:
+; read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
 Map_1E_7E00_PhotoPicker_PageTransitionPrev::
     INCBIN "data/bank_1e/Map_1E_7E00_PhotoPicker_PageTransitionPrev.tilemap" ; $7E00, 512 bytes

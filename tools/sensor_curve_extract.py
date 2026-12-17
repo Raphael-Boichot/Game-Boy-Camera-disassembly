@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The light response of the M64283FP, read from its Japanese datasheet (owner, 2026-11-22: "a sensor with a very similar light behaviour
+"""The light response of the M64283FP, read from its Japanese datasheet (owner: "a sensor with a very similar light behaviour
 as the M64282FP; the datasheet contains exposure in lumens examples").
 
   tools/sensor_curve_extract.py "Mitsubishi Integrated Circuit M64283FP Image Sensor (Original in Japanese).pdf" [--out sensor/m64283fp_sensitivity_curve.csv]

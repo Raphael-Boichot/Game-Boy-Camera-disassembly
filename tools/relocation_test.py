@@ -22,7 +22,7 @@ ap.add_argument('--banks', default='03,04,06,07,08,09,27'); ap.add_argument('--s
 ap.add_argument('--corpus', default='/home/claude/gbcam_jp/unlock_runs/f1_organic/corpus.jsonl')
 ap.add_argument('--saves', default='/home/claude/gbcam_jp/saves_unl,/home/claude/gbcam_jp/saves')
 ap.add_argument('--limit', type=int, default=0); ap.add_argument('--entries', default='', help='only these corpus entries (comma separated)'); ap.add_argument('--no-md5', action='store_true', help='the tree is a modified one (an experiment): do not require the original md5'); ap.add_argument('--rgbds', default=os.environ.get('RGBDS'))
-ap.add_argument('--tree', default='jp_rev_a', help='the tree preset of tools/make_source.py (jp_rev_a, us_eu, gold, ...): its md5 and fix step (2026-11-29)')
+ap.add_argument('--tree', default='jp_rev_a', help='the tree preset of tools/make_source.py (jp_rev_a, us_eu, gold, ...): its md5 and fix step')
 ap.add_argument('--src'); ap.add_argument('--out')
 ap.add_argument('--worker', nargs=3, metavar=('ROM', 'OUT', 'BANK'), help=argparse.SUPPRESS)   # one replay per process: the core keeps state between ROMs
 a = ap.parse_args()

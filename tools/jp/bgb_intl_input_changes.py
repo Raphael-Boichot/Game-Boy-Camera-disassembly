@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two live-input changes of the international build, checked in BGB on both ROMs (docs §16.38, 2026-12-13).
+"""Two live-input changes of the international build, checked in BGB on both ROMs (docs §16.38).
 
   tools/jp/bgb_intl_input_changes.py JP.gb US.gb [--out roms/jp_rev_a/experiments/intl_compare]
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty: relocation check of roms/hello_kitty/src/ in the core (2026-12-15; the Japanese tree has tools/relocation_test.py).
+"""Hello Kitty: relocation check of roms/hello_kitty/src/ in the core (the Japanese tree has tools/relocation_test.py).
 
   tools/kitty_relocation_check.py [--banks 02,06 | --banks all] [--path NAME]
 

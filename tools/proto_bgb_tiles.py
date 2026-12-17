@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The prototype: which VRAM tiles each screen draws, in BGB (roadmap step 12, 2026-11-15).
+"""The prototype: which VRAM tiles each screen draws, in BGB (roadmap step 12).
 
   tools/proto_bgb_tiles.py PROTO_BGB.gb [--work DIR]
 

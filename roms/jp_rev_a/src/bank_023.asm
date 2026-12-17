@@ -24,8 +24,8 @@ Gfx_23_4000_CreditsGirlFrame09::
 ; Copied by: Mode06_State00_Init (to $9800, $0400 bytes)
 ; Shown on: mode $06 state $00 (ACCESS - init)
 ; ================================================================================================================
-; C: far pointer loaded by Mode06_State00_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26:
-; read in BGB in 10 replay(s) of the organic corpus, modes 06 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode06_State00_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 10 replay(s) of the organic corpus, modes 06 08 (roms/jp_rev_a/experiments/l3_names/)
 Map_23_44C0_Mode06_State00_Init::
     INCBIN "data/bank_23/Map_23_44C0_Mode06_State00_Init.tilemap" ; $44C0, 64 bytes
 
@@ -35,8 +35,8 @@ Map_23_44C0_Mode06_State00_Init::
 ; Data: tile map, 30 rows of 32 (960 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by HotSpotEd_SoundList (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by HotSpotEd_SoundList (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
 Map_23_44C0_HotSpotEd_SoundList_Part4500::
     INCBIN "data/bank_23/Map_23_44C0_HotSpotEd_SoundList_Part4500.tilemap" ; $4500, 960 bytes
 
@@ -47,9 +47,9 @@ Map_23_44C0_HotSpotEd_SoundList_Part4500::
 ; Copied by: Mode13_State00_Init (to $9800, $0240 bytes)
 ; Shown on: mode $13 state $00 (Plays the show - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 13)
+; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 13)
 Map_23_48C0_Mode13_State00_Init::
     INCBIN "data/bank_23/Map_23_48C0_Mode13_State00_Init.tilemap" ; $48C0, 288 bytes
 
@@ -60,8 +60,8 @@ Map_23_48C0_Mode13_State00_Init::
 ; Copied by: Mode13_State02_Start (to $9920, $0060 bytes)
 ; Shown on: mode $13 state $02 (Plays the show - start)
 ; ================================================================================================================
-; C: far pointer loaded by Mode13_State02_Start (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: far pointer loaded by Mode13_State02_Start (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 13)
 Map_23_49E0_Mode13_State02_Start::
     INCBIN "data/bank_23/Map_23_49E0_Mode13_State02_Start.tilemap" ; $49E0, 288 bytes
@@ -74,7 +74,7 @@ Map_23_49E0_Mode13_State02_Start::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode13_State02_Start (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 96 from the
-; nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 13)
 Map_23_4B00_Mode13_State02_Start::
     db $91, $91, $91, $35, $34, $33, $32, $31, $30, $b2, $b3, $b4, $2c, $2b, $2a, $29, $03, $02, $01, $69, $ba, $ba, $ba, $ba, $ba, $ba, $ba, $ba, $ba, $ba, $ba, $ba
@@ -92,8 +92,8 @@ Map_23_4B00_Mode13_State02_Start::
 ; Copied by: Mode20_State09_ResultInit (to $9800, $0400 bytes)
 ; Shown on: mode $20 state $09 (BALL - result init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode20_State09_ResultInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 1 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode20_State09_ResultInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 1
+; replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Map_23_4CC0_Mode20_State09_ResultInit::
     INCBIN "data/bank_23/Map_23_4CC0_Mode20_State09_ResultInit.tilemap" ; $4CC0, 1024 bytes
 
@@ -104,9 +104,9 @@ Map_23_4CC0_Mode20_State09_ResultInit::
 ; Copied by: Mode16_State08_StartShoot (to $8900, $0290 bytes)
 ; Shown on: mode $16 state $08 (SHUTTERBUG menu - start shoot)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State08_StartShoot (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
-; reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 14)
+; C: copied to VRAM/WRAM by Mode16_State08_StartShoot (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by
+; the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 14)
 Gfx_23_50C0_Mode16_State08_StartShoot::
     INCBIN "data/bank_23/Gfx_23_50C0_Mode16_State08_StartShoot.2bpp" ; $50C0, 656 bytes
 
@@ -116,9 +116,9 @@ Gfx_23_50C0_Mode16_State08_StartShoot::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State08_StartShoot (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
-; reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 14)
+; C: copied to VRAM/WRAM by Mode16_State08_StartShoot (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by
+; the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 14)
 Gfx_23_5350_Mode16_State08_StartShoot::
     db $00, $00, $03, $03, $0f, $0f, $1f, $1e, $3e, $3f, $3e, $3d, $7d, $7b, $7d, $7b
     db $00, $00, $e0, $e0, $f8, $f8, $7c, $bc, $be, $7e, $be, $de, $df, $ef, $df, $ef
@@ -152,8 +152,8 @@ Gfx_23_5350_Mode16_State08_StartShoot::
 ; Copied by: Mode0F_State05_ConfirmInit (to $9800, $0400 bytes)
 ; Shown on: mode $0F state $05 (Delete which photo? - confirm init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
 Map_23_54C0_Mode0F_State05_ConfirmInit::
     INCBIN "data/bank_23/Map_23_54C0_Mode0F_State05_ConfirmInit.tilemap" ; $54C0, 1024 bytes
 
@@ -189,7 +189,7 @@ Map_23_5CC0_Mode0E_ExchangeAlt_Unref::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call);
-; length 1024 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1A
+; length 1024 from the nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog::
     db $ff, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
@@ -264,8 +264,8 @@ Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog::
 ; Copied by: Mode03_State00_Init (to $9800, $0240 bytes)
 ; Shown on: mode $03 state $00 (Special menu - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 23 replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 23
+; replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/)
 Map_23_64C0_Mode03_State00_Init::
     INCBIN "data/bank_23/Map_23_64C0_Mode03_State00_Init.tilemap" ; $64C0, 32 bytes
 
@@ -277,8 +277,8 @@ Map_23_64C0_Mode03_State00_Init::
 ; Shown on: mode $03 state $00 (Special menu - init), mode $03 state $01 (Special menu - choose), mode $03 state
 ;     $02 (Special menu - leave)
 ; ================================================================================================================
-; C: far pointer loaded by SpecialMenu_DrawCursor (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 03 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by SpecialMenu_DrawCursor (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 23 replay(s) of the organic corpus, modes 03 1A (roms/jp_rev_a/experiments/l3_names/)
 Map_23_64E0_SpecialMenu_DrawCursor::
     INCBIN "data/bank_23/Map_23_64E0_SpecialMenu_DrawCursor.tilemap" ; $64E0, 544 bytes
 
@@ -291,7 +291,7 @@ Map_23_64E0_SpecialMenu_DrawCursor::
 ;     $02 (Special menu - leave)
 ; ================================================================================================================
 ; C: far pointer loaded by SpecialMenu_DrawCursor (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 20 replay(s) of the organic corpus, modes 03 17
+; the nearby ld bc. L3 pass: read in BGB in 20 replay(s) of the organic corpus, modes 03 17
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_23_6700_SpecialMenu_DrawCursor::
     INCBIN "data/bank_23/Map_23_6700_SpecialMenu_DrawCursor.tilemap" ; $6700, 224 bytes
@@ -305,7 +305,7 @@ Map_23_6700_SpecialMenu_DrawCursor::
 ;     $02 (Special menu - leave)
 ; ================================================================================================================
 ; C: far pointer loaded by SpecialMenu_DrawCursor (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 224 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 03 17 1A
+; the nearby ld bc. L3 pass: read in BGB in 23 replay(s) of the organic corpus, modes 03 17 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_23_67E0_SpecialMenu_DrawCursor::
     INCBIN "data/bank_23/Map_23_67E0_SpecialMenu_DrawCursor.tilemap" ; $67E0, 224 bytes
@@ -317,9 +317,9 @@ Map_23_67E0_SpecialMenu_DrawCursor::
 ; Copied by: Mode1F_State08_EditPagesSetup (to $9800, $02c0 bytes)
 ; Shown on: mode $1F state $08 (D.J. - edit pages setup)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached
+; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 1F)
 Map_23_68C0_Mode1F_State08_EditPagesSetup::
     INCBIN "data/bank_23/Map_23_68C0_Mode1F_State08_EditPagesSetup.tilemap" ; $68C0, 64 bytes
 
@@ -330,8 +330,8 @@ Map_23_68C0_Mode1F_State08_EditPagesSetup::
 ; Copied by: Mode1F_State0B_PageNoise (to $9840, $0080 bytes)
 ; Shown on: mode $1F state $0B (D.J. - page noise)
 ; ================================================================================================================
-; C: far pointer loaded by Mode1F_State0B_PageNoise (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: far pointer loaded by Mode1F_State0B_PageNoise (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F)
 Map_23_6900_Mode1F_State0B_PageNoise::
     INCBIN "data/bank_23/Map_23_6900_Mode1F_State0B_PageNoise.tilemap" ; $6900, 512 bytes
@@ -343,8 +343,8 @@ Map_23_6900_Mode1F_State0B_PageNoise::
 ; Copied by: Mode1F_State09_PageSound1 (to $9840, $0080 bytes)
 ; Shown on: mode $1F state $09 (D.J. - page sound1)
 ; ================================================================================================================
-; C: far pointer loaded by Mode1F_State09_PageSound1 (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: far pointer loaded by Mode1F_State09_PageSound1 (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F)
 Map_23_6B00_Mode1F_State09_PageSound1::
     INCBIN "data/bank_23/Map_23_6B00_Mode1F_State09_PageSound1.tilemap" ; $6B00, 128 bytes
@@ -357,8 +357,8 @@ Map_23_6B00_Mode1F_State09_PageSound1::
 ; Shown on: mode $1F state $0A (D.J. - page sound2)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State0A_PageSound2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise
-; 1F:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; from the nearby ld bc. L3 pass: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Map_23_6B80_Mode1F_State0A_PageSound2::
     INCBIN "data/bank_23/Map_23_6B80_Mode1F_State0A_PageSound2.tilemap" ; $6B80, 128 bytes
 
@@ -370,8 +370,8 @@ Map_23_6B80_Mode1F_State0A_PageSound2::
 ; Shown on: mode $1F state $0A (D.J. - page sound2)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State0A_PageSound2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise
-; 1F:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; from the nearby ld bc. L3 pass: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Map_23_6C00_Mode1F_State0A_PageSound2::
     INCBIN "data/bank_23/Map_23_6C00_Mode1F_State0A_PageSound2.tilemap" ; $6C00, 128 bytes
 
@@ -422,8 +422,8 @@ Map_23_7280_Parlor_Page1_AltTopRows::
 ; Copied by: Mode08_State06_EditorInit (to $9800, $0240 bytes)
 ; Shown on: mode $08 state $06 (USER - editor init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 4
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Map_23_73E0_Mode08_State06_EditorInit::
     INCBIN "data/bank_23/Map_23_73E0_Mode08_State06_EditorInit.tilemap" ; $73E0, 192 bytes
 
@@ -434,8 +434,8 @@ Map_23_73E0_Mode08_State06_EditorInit::
 ; Copied by: Kb_Page1_PressSex_ToPage0 (to $98c0, $0140 bytes)
 ; Shown on: mode $08 state $08 (USER - edit sex)
 ; ================================================================================================================
-; C: far pointer loaded by Kb_Page1_PressSex (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26:
-; read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Kb_Page1_PressSex (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB
+; in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Map_23_74A0_Kb_Page1_PressSex::
     INCBIN "data/bank_23/Map_23_74A0_Kb_Page1_PressSex.tilemap" ; $74A0, 384 bytes
 
@@ -448,7 +448,7 @@ Map_23_74A0_Kb_Page1_PressSex::
 ; Shown on: mode $08 state $07 (USER - edit name), mode $08 state $09 (USER - edit birth date)
 ; ================================================================================================================
 ; C: far pointer loaded by Kb_Page0_Press, Kb_Page2_PressBirthDate (ld a,BANK; ld hl,ADDR; call banked copy/far call);
-; length 320 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 08
+; length 320 from the nearby ld bc. L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_23_7620_Kb_Page0_Press::
     INCBIN "data/bank_23/Map_23_7620_Kb_Page0_Press.tilemap" ; $7620, 320 bytes
@@ -471,8 +471,8 @@ Map_23_7760_Kb_Page0_Press_ExtraRow::
 ; Copied by: Mode0E_State00_Init (to $9800, $0240 bytes)
 ; Shown on: mode $0E state $00 (Link-cable exchange - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 2 replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2
+; replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
 Map_23_7780_Mode0E_State00_Init::
     INCBIN "data/bank_23/Map_23_7780_Mode0E_State00_Init.tilemap" ; $7780, 32 bytes
 
@@ -485,8 +485,8 @@ Map_23_7780_Mode0E_State00_Init::
 ; Shown on: mode $0E state $00 (Link-cable exchange - init), mode $0E state $01 (Link-cable exchange - handshake)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State00_Init, Link_DrawPressAText, Link_AnimateStep3, Link_ChooseSendReceive (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic
-; corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
+; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 0E
+; (roms/jp_rev_a/experiments/l3_names/)
 Map_23_77A0_Mode0E_State00_Init::
     INCBIN "data/bank_23/Map_23_77A0_Mode0E_State00_Init.tilemap" ; $77A0, 544 bytes
 
@@ -499,8 +499,8 @@ Map_23_77A0_Mode0E_State00_Init::
 ; Shown on: mode $0E state $00 (Link-cable exchange - init), mode $0E state $01 (Link-cable exchange - handshake)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State00_Init, Link_DrawPressAText, Link_AnimateStep3, Link_ChooseSendReceive (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call); length 160 from the nearby ld bc. L3 pass 2026-10-26: not reached by
-; the 206 BGB replays; read in the organic runs of the core emulator ...
+; a,BANK; ld hl,ADDR; call banked copy/far call); length 160 from the nearby ld bc. L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator ...
 Map_23_79C0_Mode0E_State00_Init::
     INCBIN "data/bank_23/Map_23_79C0_Mode0E_State00_Init.tilemap" ; $79C0, 160 bytes
 
@@ -512,7 +512,7 @@ Map_23_79C0_Mode0E_State00_Init::
 ; Shown on: mode $0E state $01 (Link-cable exchange - handshake)
 ; ================================================================================================================
 ; C: far pointer loaded by Link_AnimateStep3, Link_DrawPressAText (ld a,BANK; ld hl,ADDR; call banked copy/far call);
-; length 160 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 0E
+; length 160 from the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 0E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_23_7A60_Link_DrawPressAText::
     INCBIN "data/bank_23/Map_23_7A60_Link_DrawPressAText.tilemap" ; $7A60, 160 bytes
@@ -524,9 +524,9 @@ Map_23_7A60_Link_DrawPressAText::
 ; Copied by: Mode0B_State00_Init (to $9800, $0240 bytes)
 ; Shown on: mode $0B state $00 (SLIDE SHOW / ANIMATION / HOT-SPOT - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 0B)
+; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0B)
 Map_23_7B00_Mode0B_State00_Init::
     INCBIN "data/bank_23/Map_23_7B00_Mode0B_State00_Init.tilemap" ; $7B00, 256 bytes
 
@@ -538,8 +538,8 @@ Map_23_7B00_Mode0B_State00_Init::
 ;     ANIMATION / HOT-SPOT - dispatch)
 ; Address taken by: ShowMenu_LoadNormalTiles
 ; ================================================================================================================
-; C: far pointer loaded by ShowMenu_LoadNormalTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: far pointer loaded by ShowMenu_LoadNormalTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 01 03 0B)
 Map_23_7C00_ShowMenu_LoadNormalTiles::
     INCBIN "data/bank_23/Map_23_7C00_ShowMenu_LoadNormalTiles.tilemap" ; $7C00, 352 bytes
@@ -588,7 +588,7 @@ Map_23_7E20_ShowMenu_LoadHighlightTiles_Item2::
 ; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
-; C: target 3 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
+; C: target 3 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 Src_23_7E80_Tbl53A6_3::
     INCBIN "data/bank_23/Src_23_7E80_Tbl53A6_3.bin" ; $7E80, 384 bytes

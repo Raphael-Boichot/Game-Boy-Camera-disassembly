@@ -312,7 +312,7 @@ Gfx_0E_7B80_Head::
 ;     (Select photo / edit the five hot spots - exit dialog)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State04_PlaceOrDelete, Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR;
-; call banked copy/far call); length 288 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the
-; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; call banked copy/far call); length 288 from the nearby ld bc. L3 pass: read in BGB in 6 replay(s) of the organic
+; corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 Map_0E_7F00_Mode1A_State04_PlaceOrDelete::
     INCBIN "data/bank_0e/Map_0E_7F00_Mode1A_State04_PlaceOrDelete.tilemap" ; $7F00, 256 bytes

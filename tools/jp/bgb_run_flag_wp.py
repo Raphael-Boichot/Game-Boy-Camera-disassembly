@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Watchpoint run of the RUN! RUN! RUN! flag hoist in BGB (2026-10-25): the corpus path of entry 649 (coverage/v8/unlock_fuzz/f1_organic) replayed from
+"""Watchpoint run of the RUN! RUN! RUN! flag hoist in BGB: the corpus path of entry 649 (coverage/v8/unlock_fuzz/f1_organic) replayed from
 saves_unl/unl_CE10238211.sav, then a key variant of roms/jp_rev_a/experiments/run_race/race_paths.json; logs the ret of Run_FlagUpConfettiDone (A, $D048), the clamp of
 Run_FlagHeight, Run_Celebration, Run_DrawCrown and the state writes.  usage: bgb_run_flag_wp.py 'VARIANT' OUTPREFIX   (BGB folder /home/claude/bgbflag, copy of /home/claude/bgbx)"""
 import sys, os, json, collections, shutil

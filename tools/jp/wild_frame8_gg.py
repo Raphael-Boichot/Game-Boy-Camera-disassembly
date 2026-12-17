@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A Game Genie code that puts the unused 8th wild frame back in the picker (international and Gold ROMs; owner's note, 2026-11-29).
+"""A Game Genie code that puts the unused 8th wild frame back in the picker (international and Gold ROMs; owner's note).
 
   tools/jp/wild_frame8_gg.py ROM [--shot OUT.png]
 
@@ -60,7 +60,7 @@ def run(patched):
 for patched in (False, True):
     pages, read7, shot = run(patched)
     print('%-9s pages after each Right: %s; bytes of page 7 (33:6800) read: %d' % ('patched' if patched else 'unpatched', ' '.join(map(str, pages)), read7))
-    if patched and a.shot:                    # the picture from BGB (2026-11-30: the core's picture lacked the STAT split of the picker, docs §2)
+    if patched and a.shot:                    # the picture from BGB (the core's picture lacked the STAT split of the picker, docs §2)
         import bgb_run, menu_screen_gif as M
         from PIL import Image
         d = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'wild8_bgb'); os.makedirs(d, exist_ok=True)

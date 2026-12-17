@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The prototype's four face drawings (Unused_TCRF_FaceDrawing1-4_FACE5-8, bank $06) against the View menu animation of the
-retail ROMs (2026-11-30): roms/prototype_debagame/assets/face_frames_vs_retail.png.
+retail ROMs: roms/prototype_debagame/assets/face_frames_vs_retail.png.
 
   tools/proto_face_frames.py PROTO.gb JP.gb [--us US.gb --gold GOLD.gb] [--out PNG]
 

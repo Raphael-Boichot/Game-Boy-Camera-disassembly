@@ -12,8 +12,8 @@ SECTION "ROM Bank $021", ROMX[$4000], BANK[$21]
 ; Copied by: Mode07_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $07 state $00 (Space Fever II - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode07_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode07_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 13
+; replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_4000_Mode07_State00_Init::
     INCBIN "data/bank_21/Gfx_21_4000_Mode07_State00_Init.2bpp" ; $4000, 1872 bytes
 
@@ -24,8 +24,8 @@ Gfx_21_4000_Mode07_State00_Init::
 ; Copied by: SpaceFever_LoadHudTiles (to $9750, $0060 bytes)
 ; Shown on: mode $07 state $01 (Space Fever II - start)
 ; ================================================================================================================
-; C: far pointer loaded by SpaceFever_LoadHudTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by SpaceFever_LoadHudTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_4750_SpaceFever_LoadHudTiles::
     INCBIN "data/bank_21/Gfx_21_4750_SpaceFever_LoadHudTiles.2bpp" ; $4750, 176 bytes
 
@@ -36,8 +36,8 @@ Gfx_21_4750_SpaceFever_LoadHudTiles::
 ; Copied by: Mode07_State00_Init (to $8800, $0400 bytes)
 ; Shown on: mode $07 state $00 (Space Fever II - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode07_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode07_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 13
+; replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_4800_Mode07_State00_Init::
     INCBIN "data/bank_21/Gfx_21_4800_Mode07_State00_Init.2bpp" ; $4800, 80 bytes
 
@@ -48,8 +48,8 @@ Gfx_21_4800_Mode07_State00_Init::
 ; Copied by: SpaceFever_LoadHudTiles (to $8850, $0060 bytes)
 ; Shown on: mode $07 state $01 (Space Fever II - start)
 ; ================================================================================================================
-; C: far pointer loaded by SpaceFever_LoadHudTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by SpaceFever_LoadHudTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_4850_SpaceFever_LoadHudTiles::
     INCBIN "data/bank_21/Gfx_21_4850_SpaceFever_LoadHudTiles.2bpp" ; $4850, 944 bytes
 
@@ -60,8 +60,8 @@ Gfx_21_4850_SpaceFever_LoadHudTiles::
 ; Copied by: SpaceFever_DrawBestHud (to $9750, $0060 bytes)
 ; Shown on: mode $07 state $02 (Space Fever II - play)
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Minigames - Space Fever II", 157 tiles. L3 pass 2026-10-26: read in BGB in 11 replay(s)
-; of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: Spriter's Resource sheet "Minigames - Space Fever II", 157 tiles. L3 pass: read in BGB in 11 replay(s) of the
+; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MinigamesSpaceFeverIi_21_49FC_Part4C00::
     INCBIN "data/bank_21/Sheet_MinigamesSpaceFeverIi_21_49FC_Part4C00.2bpp" ; $4C00, 96 bytes
 
@@ -72,8 +72,8 @@ Sheet_MinigamesSpaceFeverIi_21_49FC_Part4C00::
 ; Copied by: SpaceFever_DrawBestHud (to $8850, $0060 bytes)
 ; Shown on: mode $07 state $02 (Space Fever II - play)
 ; ================================================================================================================
-; C: far pointer loaded by SpaceFever_DrawBestHud (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 11 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by SpaceFever_DrawBestHud (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 11 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_4C60_SpaceFever_DrawBestHud::
     INCBIN "data/bank_21/Gfx_21_4C60_SpaceFever_DrawBestHud.2bpp" ; $4C60, 160 bytes
 
@@ -110,8 +110,8 @@ Gfx_21_4E00_CommentCard_DrawPhotoNumber_Ones::
 ; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawDigit, CommentCard_DrawDigitB, CommentCard_DrawTotal_Far
 ; ================================================================================================================
-; C: far pointer loaded by CommentCard_DrawDigit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by CommentCard_DrawDigit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_5080_CommentCard_DrawDigit::
     INCBIN "data/bank_21/Gfx_21_5080_CommentCard_DrawDigit.2bpp" ; $5080, 1120 bytes
 
@@ -122,8 +122,8 @@ Gfx_21_5080_CommentCard_DrawDigit::
 ; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawBlood_Far
 ; ================================================================================================================
-; C: far pointer loaded by CommentCard_DrawBlood_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by CommentCard_DrawBlood_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_54E0_CommentCard_DrawBlood_Far::
     INCBIN "data/bank_21/Gfx_21_54E0_CommentCard_DrawBlood_Far.2bpp" ; $54E0, 320 bytes
 
@@ -133,8 +133,8 @@ Gfx_21_54E0_CommentCard_DrawBlood_Far::
 ; Data: binary (160 bytes, INCBIN)
 ; Address taken by: CommentCard_DrawNibble
 ; ================================================================================================================
-; C: far pointer loaded by CommentCard_DrawNibble (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: far pointer loaded by CommentCard_DrawNibble (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 09 0A)
 Src_21_5620_CommentCard_DrawNibble::
     INCBIN "data/bank_21/Src_21_5620_CommentCard_DrawNibble.bin" ; $5620, 160 bytes
@@ -146,8 +146,8 @@ Src_21_5620_CommentCard_DrawNibble::
 ; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawNumber
 ; ================================================================================================================
-; C: far pointer loaded by CommentCard_DrawNumber (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by CommentCard_DrawNumber (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_56C0_CommentCard_DrawNumber::
     INCBIN "data/bank_21/Gfx_21_56C0_CommentCard_DrawNumber.2bpp" ; $56C0, 16 bytes
 
@@ -158,8 +158,8 @@ Gfx_21_56C0_CommentCard_DrawNumber::
 ; Shown on: mode $1C state $08 (Print one photo - print job)
 ; Address taken by: CommentCard_DrawGender_Far
 ; ================================================================================================================
-; C: far pointer loaded by CommentCard_DrawGender_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by CommentCard_DrawGender_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_56D0_CommentCard_DrawGender_Far::
     INCBIN "data/bank_21/Gfx_21_56D0_CommentCard_DrawGender_Far.2bpp" ; $56D0, 192 bytes
 
@@ -171,7 +171,7 @@ Gfx_21_56D0_CommentCard_DrawGender_Far::
 ; Shown on: mode $1C state $08 (Print one photo - print job)
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawCopyBadge_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 224 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 09 0A
+; 224 from the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 09 0A
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_5790_CommentCard_DrawCopyBadge_Far::
     INCBIN "data/bank_21/Gfx_21_5790_CommentCard_DrawCopyBadge_Far.2bpp" ; $5790, 224 bytes
@@ -184,8 +184,8 @@ Gfx_21_5790_CommentCard_DrawCopyBadge_Far::
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawCopyBadge_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 224 from the nearby ld bc. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
-; runs); C from the code: badge tiles loaded by ...
+; 224 from the nearby ld bc. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C
+; from the code: badge tiles loaded by CommentCard_DrawCopyBadge_Far (09:4755)
 Gfx_21_5870_CommentCard_DrawCopyBadge_Far::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -214,7 +214,7 @@ Gfx_21_5870_CommentCard_DrawCopyBadge_Far::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: Spriter's Resource sheet "Menus - Shoot Menu", 51 tiles | also inside record 1 of page 2 of Parlor_PageTbl
-; (21:5A00 +$0800 -> $9000, C). L3 pass 2026-10-26: read in BGB in 28 replay(s) of the organic corpus, modes 01
+; (21:5A00 +$0800 -> $9000, C). L3 pass: read in BGB in 28 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MenusShootMenu_21_5A10::
     INCBIN "data/bank_21/Sheet_MenusShootMenu_21_5A10.bin" ; $5A10, 545 bytes
@@ -239,7 +239,7 @@ Gfx_21_5C31_Parlor_Page2::
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: Spriter's Resource sheet "Menus - Shoot Menu", 90 tiles | also inside record 1 of page 2 of Parlor_PageTbl
-; (21:5A00 +$0800 -> $9000, C). L3 pass 2026-10-26: read in BGB in 28 replay(s) of the organic corpus, modes 01
+; (21:5A00 +$0800 -> $9000, C). L3 pass: read in BGB in 28 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MenusShootMenu_21_5FD0::
     db $3f, $87, $30, $88, $30, $88, $30, $88, $30, $88, $30, $88, $30, $88, $30, $88
@@ -363,8 +363,8 @@ Gfx_21_6566_Parlor_Page2::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by SaveDialog_Substate0_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264
-; from the nearby ld bc | also inside record 2 of page 2 of Parlor_PageTbl (21:6200 +$0800 -> $8800, C). L3 pass
-; 2026-10-26: read in BGB in 32 replay(s) of the organic corpus, modes 01 10 ...
+; from the nearby ld bc | also inside record 2 of page 2 of Parlor_PageTbl (21:6200 +$0800 -> $8800, C). L3 pass: read
+; in BGB in 32 replay(s) of the organic corpus, modes 01 10 11 1A ...
 Gfx_21_65C0_SaveDialog_Substate0_Init::
     db $30, $20, $30, $20, $30, $20, $00, $30, $38, $1f, $08, $07, $00, $00, $00, $00
     db $e8, $47, $80, $40, $00, $00, $20, $00, $c0, $e0, $c0, $00, $00, $00, $00, $00
@@ -451,12 +451,12 @@ Gfx_21_65C0_SaveDialog_Substate0_Init::
 ; ================================================================================================================
 ; Gfx_21_6AC7_Unref
 ; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page, 2026-10-13): graphic, by eye.
+; Owner (review page): graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page, 2026-10-13): graphic, by eye.
+; Owner (review page): graphic, by eye.
 Gfx_21_6AC7_Unref::
     db $01, $00, $02, $00, $02, $00, $04, $00, $04, $00, $1f, $00, $60, $04, $8e, $1f
     db $0e, $0a, $1b, $3b, $11, $11, $31, $60, $3f, $00, $00, $00, $c0, $00, $20, $00
@@ -481,7 +481,7 @@ Gfx_21_6AC7_Unref::
 ; Data: binary (47 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: small unread block of 47 bytes (was Data_21_6B91). Owner (review page, 2026-10-13): graphic, by eye.
+; C: small unread block of 47 bytes (was Data_21_6B91). Owner (review page): graphic, by eye.
 Gfx_21_6B91_Unref::
     INCBIN "data/bank_21/Gfx_21_6B91_Unref.bin" ; $6B91, 47 bytes
 
@@ -493,7 +493,7 @@ Gfx_21_6B91_Unref::
 ; Shown on: mode $19 state $00 (Copyright; title scene - copyright screens)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode19_State00_CopyrightScreens (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 1536 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 136 replay(s) of the organic corpus, modes 19
+; 1536 from the nearby ld bc. L3 pass: read in BGB in 136 replay(s) of the organic corpus, modes 19
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_6BC0_Mode19_State00_CopyrightScreens::
     INCBIN "data/bank_21/Gfx_21_6BC0_Mode19_State00_CopyrightScreens.2bpp" ; $6BC0, 1536 bytes
@@ -505,8 +505,8 @@ Gfx_21_6BC0_Mode19_State00_CopyrightScreens::
 ; Copied by: Mode19_State00_CopyrightScreens (to $9000, $0600 bytes)
 ; Shown on: mode $19 state $00 (Copyright; title scene - copyright screens)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in 205 replay(s) of the organic corpus, modes 19 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in
+; BGB in 205 replay(s) of the organic corpus, modes 19 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_71C0_Mode19_State00_CopyrightScreens::
     INCBIN "data/bank_21/Gfx_21_71C0_Mode19_State00_CopyrightScreens.2bpp" ; $71C0, 1536 bytes
 
@@ -518,8 +518,8 @@ Gfx_21_71C0_Mode19_State00_CopyrightScreens::
 ;     bytes)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by BorderPicker_Substate0_Init, WildFramePicker_Substate0_Init
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 12 replay(s) of the organic corpus, modes
-; 09 0A 12 1C (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 12 replay(s) of the organic corpus, modes 09 0A 12 1C
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_21_77C0_BorderPicker_Substate0_Init::
     INCBIN "data/bank_21/Gfx_21_77C0_BorderPicker_Substate0_Init.2bpp" ; $77C0, 1008 bytes
 
@@ -531,7 +531,8 @@ Gfx_21_77C0_BorderPicker_Substate0_Init::
 ; ================================================================================================================
 ; C: far pointer loaded by BorderPicker_AnimateIcon, WildFramePicker_AnimateIcon (ld a,BANK; ld hl,ADDR; call banked
 ; copy/far call) | frame 0 of the 5-frame icon animation: frames 1-4 are
-; Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the organic ...
+; Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4. L3 pass: read in BGB in 12 replay(s) of the organic corpus, modes
+; ...
 Src_21_7BB0_BorderPicker_AnimateIcon::
     INCBIN "data/bank_21/Src_21_7BB0_BorderPicker_AnimateIcon.bin" ; $7BB0, 16 bytes
 
@@ -563,8 +564,8 @@ Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4::
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: CommentEditor_Sub0_Init (to $9800, $0240 bytes)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2
+; replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Map_21_7CC0_CommentEditor_Sub0_Init::
     INCBIN "data/bank_21/Map_21_7CC0_CommentEditor_Sub0_Init.tilemap" ; $7CC0, 576 bytes
 
@@ -574,7 +575,7 @@ Map_21_7CC0_CommentEditor_Sub0_Init::
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
 ; Copied by: CommentEditor_Sub0_Init (to $9c00, $0100 bytes)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2
+; replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Map_21_7F00_CommentEditor_Sub0_Init::
     INCBIN "data/bank_21/Map_21_7F00_CommentEditor_Sub0_Init.tilemap" ; $7F00, 256 bytes

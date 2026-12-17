@@ -41,5 +41,5 @@ while stack:
     if n % 500 == 0: print(n, 'entries, %.0fs' % (time.time() - t0), int((g.qsite(0) != 0).sum()), 'bytes with an origin', flush=True)
     if lim and n >= lim: break
 np.savez_compressed(out, qsite=np.array(g.qsite(0)), qsite2=np.array(g.qsite(1)), qsite3=np.array(g.qsite(2)),
-                    site=np.array(g.site()), site2=np.array(g.site2()), dr=(np.array(g.cov_dread()) != 0).astype(np.uint8), rdr=np.array(g.cov_reader()))     # with GBCAM_SITE_ALL=1: read sites, interrupt-safe (gbcov.c 2026-11-02)
+                    site=np.array(g.site()), site2=np.array(g.site2()), dr=(np.array(g.cov_dread()) != 0).astype(np.uint8), rdr=np.array(g.cov_reader()))     # with GBCAM_SITE_ALL=1: read sites, interrupt-safe (gbcov.c)
 print(n, 'entries replayed;', int((g.qsite(0) != 0).sum()), 'ROM bytes with a queue origin ->', out)

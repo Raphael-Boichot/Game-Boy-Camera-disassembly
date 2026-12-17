@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The bank-0 code of the prototype's older builds, named from their symbol tables (2026-11-12, roadmap step 5):
+"""The bank-0 code of the prototype's older builds, named from their symbol tables (roadmap step 5):
 roms/prototype_debagame/disasm/oldbuilds_proto.csv.
 
   tools/proto_oldbuilds.py PROTO.gb [--out roms/prototype_debagame/disasm/oldbuilds_proto.csv]
@@ -69,7 +69,7 @@ def overwritten(o):
 CODE0 = set()
 for r in csv.DictReader(open(os.path.join(PD, 'trace', 'rom_map_proto.csv'))):
     if r['class'] == 'C': o_ = int(r['bank'], 16) * 0x4000 + int(r['start'], 16) - (0x4000 if r['bank'] != '00' else 0); CODE0.update(range(o_, o_ + int(r['length'])))
-# this build's own routines that nothing calls (disasm/layers/sym_names_proto_leftovers.csv, tag C, 2026-11-29: BGP_CHG, LINE_CHECK) are code
+# this build's own routines that nothing calls (disasm/layers/sym_names_proto_leftovers.csv, tag C,: BGP_CHG, LINE_CHECK) are code
 # though the trace never reaches them: they keep the old builds' copies as code
 _LO = os.path.join(PD, 'disasm', 'layers', 'sym_names_proto_leftovers.csv')
 UNCALLED = {r['name'] for r in csv.DictReader(open(_LO)) if r['conf'] == 'C' and 'nothing in this build calls it' in r['note']} if os.path.exists(_LO) else set()

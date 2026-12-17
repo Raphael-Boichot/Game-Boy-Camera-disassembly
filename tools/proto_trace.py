@@ -3,11 +3,11 @@
 
   tools/proto_trace.py PROTO.gb OUT.json [--roots roms/prototype_debagame/trace/extra_roots_proto.json] [--report OUT.md]
 
-PROTO.gb is the image as dumped (md5 19b50a5f67ef4f0d015e7d813370756e, owner's rule 2026-11-08). Goal (HOWTO_NEW_ROM.md Stage B):
+PROTO.gb is the image as dumped (md5 19b50a5f67ef4f0d015e7d813370756e, owner's rule). Goal (HOWTO_NEW_ROM.md Stage B):
 separate proven code from everything else, with an explicit list of what is not resolved. A byte is code only if it lies on a
 decoded path from a root. The decoder core is the one of tools/kitty_trace.py; the engine conventions differ.
 
-Engine conventions taught to the tracer (read in the no-symbol listing, 2026-11-08; addresses are bank 0):
+Engine conventions taught to the tracer (read in the no-symbol listing; addresses are bank 0):
   * No banked-call helper. Every bank switch is written inline: `ldh a,[$FFFD]; push af` (save BANK_BUF), `ld a,N; ldh [$FFFD],a;
     ld [$2100],a` (select bank N), the work, then `pop af; ldh [$FFFD],a; ld [$2100],a` (restore). A path carries a BANK CONTEXT: the
     bank of the last write of a constant A to $2000-$3FFF on that path (None after any other write, e.g. the restore).

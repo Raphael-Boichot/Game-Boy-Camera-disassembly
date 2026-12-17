@@ -413,8 +413,8 @@ jr_003_4260:
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: animated hand sprite beside the speed digits. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic
-; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: animated hand sprite beside the speed digits. L3 pass: executed in BGB in 9 replay(s) of the organic corpus,
+; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpeedHand::
     ld a, [wSpriteAnimFrame + $4]                 ; $4266
     sla a                                         ; $4269
@@ -463,8 +463,8 @@ jr_003_4295:
 ; Shown on: mode $12 state $03 (Slide-show / animation editor - edit speed)
 ; Address taken by: AnimEd_DrawSpeedHand
 ; ================================================================================================================
-; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawSpeedHand. L3 pass 2026-10-26: read in BGB in 9 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawSpeedHand. L3 pass: read in BGB in 9 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpeedHand_Gfx429D::
     db $6e, $04, $6f, $04, $70, $07, $ff, $0a
 
@@ -605,8 +605,8 @@ jr_003_4357:
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: animated hand sprite beside the loop indicator. L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic
-; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: animated hand sprite beside the loop indicator. L3 pass: executed in BGB in 4 replay(s) of the organic corpus,
+; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawLoopHand::
     ld a, [wSpriteAnimFrame + $5]                 ; $435D
     sla a                                         ; $4360
@@ -655,8 +655,8 @@ jr_003_438c:
 ; Shown on: mode $12 state $04 (Slide-show / animation editor - toggle loop)
 ; Address taken by: AnimEd_DrawLoopHand
 ; ================================================================================================================
-; C: auto: 8 bytes, tile map; referenced by AnimEd_DrawLoopHand. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, tile map; referenced by AnimEd_DrawLoopHand. L3 pass: read in BGB in 4 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawLoopHand_Map4394::
     db $71, $04, $72, $04, $73, $07, $ff, $0a
 
@@ -904,8 +904,8 @@ jr_003_44b8:
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: hScyShadow, wEditorMenuOption, wSpriteAnimFrame
 ; ================================================================================================================
-; C: draws the tool menu cursor sprite. L3 pass 2026-10-26: executed in BGB in 20 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: draws the tool menu cursor sprite. L3 pass: executed in BGB in 20 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ToolsMenuCursor::
     ld a, [wEditorMenuOption]                     ; $44C3
     ld c, a                                       ; $44C6
@@ -930,8 +930,8 @@ AnimEd_ToolsMenuCursor::
 ; Shown on: mode $12 state $08 (Slide-show / animation editor - tools menu)
 ; Address taken by: AnimEd_ToolsMenuCursor
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by AnimEd_ToolsMenuCursor. L3 pass 2026-10-26: read in BGB in 20 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 5 bytes, bytes; referenced by AnimEd_ToolsMenuCursor. L3 pass: read in BGB in 20 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ToolsMenuCursor_Tbl44DB::
     db $08, $28, $48, $68, $88
 
@@ -1095,7 +1095,7 @@ jr_003_45a6:
 ; Takes the address of: wAnimList
 ; Listed in: Mode12_StateTable
 ; ================================================================================================================
-; C: animated start of a range. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12
+; C: animated start of a range. L3 pass: executed in BGB in 12 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mode12_State0A_RangeAnim::
     ; Arrow 0's script restarted, the arrow over the anchor (x = column x 8 + $10, y = row x 16 + $5A).
@@ -1290,8 +1290,8 @@ jr_003_468b:
 ; Calls: Oam_AddMeta_B01_4000
 ; Takes the address of: wRangeCursorXy, wSpriteAnimFrame
 ; ================================================================================================================
-; C: draws a range-edit arrow sprite. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes
-; 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: draws a range-edit arrow sprite. L3 pass: executed in BGB in 12 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawRangeArrow::
     push bc                                       ; $46F6
     push de                                       ; $46F7
@@ -1336,8 +1336,8 @@ jr_003_471d:
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Takes the address of: wRangeAnimDone, wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: advances the range arrow animation. L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: advances the range arrow animation. L3 pass: executed in BGB in 12 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_StepRangeAnim::
     ; The current record's tick count (record = frame x 4 + DE).
     push bc                                       ; $4720
@@ -1447,8 +1447,8 @@ jr_003_4784:
 ;     animation editor - range select)
 ; Address taken by: AnimEd_StepRangeAnim
 ; ================================================================================================================
-; C: the range arrows' scripts (with the next table, 167 bytes); referenced by AnimEd_StepRangeAnim. L3 pass
-; 2026-10-26: read in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: the range arrows' scripts (with the next table, 167 bytes); referenced by AnimEd_StepRangeAnim. L3 pass: read in
+; BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_StepRangeAnim_Tbl478D::
     db $02, $00, $02
 
@@ -1462,8 +1462,8 @@ AnimEd_StepRangeAnim_Tbl478D::
 ;     animation editor - range select)
 ; Address taken by: AnimEd_DrawRangeArrow
 ; ================================================================================================================
-; C: the same scripts from byte 3 (the sprite lists); referenced by AnimEd_DrawRangeArrow. L3 pass 2026-10-26: read in
-; BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: the same scripts from byte 3 (the sprite lists); referenced by AnimEd_DrawRangeArrow. L3 pass: read in BGB in 12
+; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawRangeArrow_Tbl4790::
     db $63, $02, $00, $02, $63, $05, $00, $00, $63, $01, $fe, $00, $63, $03, $02, $00
     db $63, $01, $02, $00, $63, $02, $fe, $00, $63, $01, $00, $01, $63, $14, $00, $00
@@ -1601,8 +1601,7 @@ jr_003_48b5:
 ; Reads: wRangeDirection
 ; Takes the address of: wRangeCursorXy
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 12 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawRangeEndCursor::
     ld a, [wRangeDirection]                       ; $48C1
     and a                                         ; $48C4
@@ -1831,8 +1830,8 @@ jr_003_499d:
 ; Reads: wRangeAnimDone, wRangeDirection, wRangeMovingEnd
 ; Writes: wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: confirm animation of the range arrows. L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: confirm animation of the range arrows. L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_RangeConfirmAnim::
     xor a                                         ; $49D2
     ld [wSpriteAnimFrame + $8], a                 ; $49D3
@@ -2027,8 +2026,8 @@ jr_003_4aae:
 ; Reads: wRangeAnchor, wSpriteAnimTick
 ; Takes the address of: wBlinkCounter, wRangeMovingEnd
 ; ================================================================================================================
-; C: blinking digits of the loop count. L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: blinking digits of the loop count. L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawLoopCountSprite::
     ld hl, wBlinkCounter                          ; $4AE1
     inc [hl]                                      ; $4AE4
@@ -3106,7 +3105,7 @@ jr_003_50af:
 ; Takes the address of: wSpriteAnimFrame
 ; Address taken by: Mode12_State1D_SortDialogOpen, Mode12_State1F_SortDialogClose
 ; ================================================================================================================
-; C: draws the sort dialog cursor. L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 12
+; C: draws the sort dialog cursor. L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_SortChoiceCursor::
     ld a, [wAutofillMode]                         ; $50BA
@@ -3166,8 +3165,8 @@ jr_003_50ea:
 ;     close)
 ; Address taken by: AnimEd_SortChoiceCursor
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass: read in BGB in 3 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_SortChoiceCursor_Tbl5101::
     db $9c, $98, $9a
 
@@ -3181,8 +3180,8 @@ AnimEd_SortChoiceCursor_Tbl5101::
 ;     close)
 ; Address taken by: AnimEd_SortChoiceCursor
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by AnimEd_SortChoiceCursor. L3 pass: read in BGB in 3 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_SortChoiceCursor_Tbl5104::
     db $97, $99, $9b
 
@@ -3402,8 +3401,8 @@ jr_003_523d:
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: animated hand beside the border digits. L3 pass 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: animated hand beside the border digits. L3 pass: executed in BGB in 7 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawBorderHand::
     ld a, [wSpriteAnimFrame + $4]                 ; $5243
     sla a                                         ; $5246
@@ -3452,8 +3451,8 @@ jr_003_5272:
 ; Shown on: mode $12 state $20 (Slide-show / animation editor - border row)
 ; Address taken by: AnimEd_DrawBorderHand
 ; ================================================================================================================
-; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawBorderHand. L3 pass 2026-10-26: read in BGB in 7 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, tile data; referenced by AnimEd_DrawBorderHand. L3 pass: read in BGB in 7 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawBorderHand_Gfx527A::
     db $6e, $04, $6f, $04, $70, $07, $ff, $0a
 
@@ -3752,8 +3751,8 @@ jr_003_53e3:
 ;     editor - range browse), mode $12 state $0A (Slide-show / animation editor - range anim) (+ 2 more)
 ; Address taken by: AnimEd_DrawEntryCursor
 ; ================================================================================================================
-; C: auto: 18 bytes, bytes; referenced by AnimEd_DrawEntryCursor. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 18 bytes, bytes; referenced by AnimEd_DrawEntryCursor. L3 pass: read in BGB in 22 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawEntryCursor_Tbl53EB::
     db $50, $04, $51, $04, $52, $07, $53, $04, $54, $04, $55, $07, $7a, $04, $7a, $04
     db $7a, $07
@@ -3768,8 +3767,8 @@ AnimEd_DrawEntryCursor_Tbl53EB::
 ; Reads: wCurEntryIndex, wEditorRangeMode, wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: animated pointer sprite (position from the table at 5466). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: animated pointer sprite (position from the table at 5466). L3 pass: executed in BGB in 22 replay(s) of the
+; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite::
     ld a, [wCurEntryIndex]                        ; $53FD
     and $7f                                       ; $5400
@@ -3863,8 +3862,8 @@ jr_003_545e:
 ;     animation editor - entry released), mode $12 state $09 (Slide-show / animation editor - range browse)
 ; Address taken by: AnimEd_DrawHandSprite
 ; ================================================================================================================
-; C: auto: 94 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 94 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass: read in BGB in 22 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite_Tbl5466::
     db $60, $18, $60, $20, $60, $28, $60, $30, $60, $38, $60, $40, $60, $48, $60, $50
     db $60, $58, $60, $60, $60, $68, $60, $70, $60, $78, $60, $80, $60, $88, $70, $10
@@ -3882,8 +3881,8 @@ AnimEd_DrawHandSprite_Tbl5466::
 ;     animation editor - entry released), mode $12 state $09 (Slide-show / animation editor - range browse)
 ; Address taken by: AnimEd_DrawHandSprite
 ; ================================================================================================================
-; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 22 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass: read in BGB in 22 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite_Tbl54C4::
     db $91, $04, $92, $04, $93, $07, $8e, $04, $8f, $04, $90, $07, $94, $04, $95, $04
     db $96, $07, $74, $04, $74, $04, $74, $04
@@ -3897,8 +3896,8 @@ AnimEd_DrawHandSprite_Tbl54C4::
 ;     animation editor - entry released), mode $12 state $09 (Slide-show / animation editor - range browse)
 ; Address taken by: AnimEd_DrawHandSprite
 ; ================================================================================================================
-; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass 2026-10-26: read in BGB in 19 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 24 bytes, bytes; referenced by AnimEd_DrawHandSprite. L3 pass: read in BGB in 19 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawHandSprite_Tbl54DC::
     db $88, $07, $89, $04, $8a, $04, $60, $07, $61, $04, $62, $04, $8b, $07, $8c, $04
     db $8d, $04, $74, $04, $74, $04, $74, $04
@@ -4053,8 +4052,8 @@ jr_003_5563:
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_StepPhotoValue, AnimEd_StepStockValue
 ; ================================================================================================================
-; C: Left / Right repeat -> -1 / +1 with a blip. L3 pass 2026-10-26: executed in BGB in 20 replay(s) of the organic
-; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: Left / Right repeat -> -1 / +1 with a blip. L3 pass: executed in BGB in 20 replay(s) of the organic corpus, modes
+; 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ReadStepKeys::
     bit 5, b                                      ; $5580
     jr z, jr_003_558d                             ; $5582
@@ -4146,8 +4145,7 @@ jr_003_55b8:
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_MoveEntryCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CursorLeftRight::
     bit 5, b                                      ; $55DA
     jr z, jr_003_55e7                             ; $55DC
@@ -4173,8 +4171,8 @@ jr_003_55e7:
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_MoveEntryCursor
 ; ================================================================================================================
-; C: moves by 16 entries (one row). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes
-; 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: moves by 16 entries (one row). L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CursorUpDown::
     bit 6, b                                      ; $55F3
     jr z, jr_003_5604                             ; $55F5
@@ -4337,8 +4335,8 @@ AnimEd_Decor_CtxEntryTbl::
 ; Address taken by: AnimEd_StartDecorations
 ; Listed in: AnimEd_Decor_CtxEntryTbl
 ; ================================================================================================================
-; C: context 0 of the opening: builds the grid cell by cell. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: context 0 of the opening: builds the grid cell by cell. L3 pass: executed in BGB in 22 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx0_Decor::
     ; With the loop flag: its tiles.
     ld a, [wAnimLoopFlag]                         ; $5691
@@ -4365,7 +4363,7 @@ jr_003_56b3:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: row loop top (3 rows) of the grid built by context 0: two map cells per row from the table at DE, then 16 columns
-; with a sprite sweep (branch target; code read 2026-10-19)
+; with a sprite sweep (branch target; code read)
 AnimEd_Ctx0_Decor_RowLoop::
     ; The sprite's y; the right edge's two cells (`AnimEd_Ctx0_Decor_Map57A6`).
     push af                                       ; $56BE
@@ -4515,8 +4513,8 @@ jr_003_5742:
 ;     mode $12 state $22 (Slide-show / animation editor - border picker return)
 ; Address taken by: AnimEd_Ctx0_Decor
 ; ================================================================================================================
-; C: auto: 24 bytes, tile map; referenced by AnimEd_Ctx0_Decor. L3 pass 2026-10-26: read in BGB in 22 replay(s) of the
-; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 24 bytes, tile map; referenced by AnimEd_Ctx0_Decor. L3 pass: read in BGB in 22 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx0_Decor_Map57A6::
     db $77, $7d, $79, $7c, $78, $88, $8a, $fe, $7a, $fe, $79, $86, $78, $88, $8a, $fe
     db $7a, $fe, $79, $86, $78, $88, $fe, $fe
@@ -4530,8 +4528,8 @@ AnimEd_Ctx0_Decor_Map57A6::
 ; Address taken by: AnimEd_StartDecorations
 ; Listed in: AnimEd_Decor_CtxEntryTbl
 ; ================================================================================================================
-; C: context 1: border animation (sprites and tiles). L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the
-; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: context 1: border animation (sprites and tiles). L3 pass: executed in BGB in 22 replay(s) of the organic corpus,
+; modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx1_Decor::
     ; 10 frames of the border sprite alone.
     ld bc, $1e0a                                  ; $57BE
@@ -4599,8 +4597,7 @@ jr_003_581a:
 ; Called by: AnimEd_Ctx1_Decor
 ; Calls: Oam_AddMeta_B01_4000
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx1_BorderSprite::
     push bc                                       ; $5827
     push hl                                       ; $5828
@@ -4630,8 +4627,8 @@ AnimEd_Ctx1_BorderSprite::
 ;     mode $12 state $22 (Slide-show / animation editor - border picker return)
 ; Address taken by: AnimEd_Ctx1_BorderSprite
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx1_BorderSprite. L3 pass 2026-10-26: read in BGB in 22
-; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx1_BorderSprite. L3 pass: read in BGB in 22 replay(s) of the
+; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx1_BorderSprite_PtrTbl583F::
     dw $4342
     dw $4544
@@ -4647,8 +4644,8 @@ AnimEd_Ctx1_BorderSprite_PtrTbl583F::
 ; Address taken by: AnimEd_StartDecorations
 ; Listed in: AnimEd_Decor_CtxEntryTbl
 ; ================================================================================================================
-; C: context 2: second border animation. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: context 2: second border animation. L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_Decor::
     ; 10 frames of the border sprite alone.
     ld bc, $1e0a                                  ; $5847
@@ -4742,8 +4739,8 @@ jr_003_58c1:
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_Ctx2_Decor
 ; ================================================================================================================
-; C: carry if the tile column is within the inner range. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the
-; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: carry if the tile column is within the inner range. L3 pass: executed in BGB in 22 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_InRange::
     push af                                       ; $58CE
     ld a, l                                       ; $58CF
@@ -4773,8 +4770,7 @@ jr_003_58dd:
 ; Called by: AnimEd_Ctx2_Decor
 ; Calls: Oam_AddMeta_B01_4000
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_BorderSprite::
     push bc                                       ; $58E0
     push hl                                       ; $58E1
@@ -4804,8 +4800,8 @@ AnimEd_Ctx2_BorderSprite::
 ;     mode $12 state $22 (Slide-show / animation editor - border picker return)
 ; Address taken by: AnimEd_Ctx2_BorderSprite
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx2_BorderSprite. L3 pass 2026-10-26: read in BGB in 22
-; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, word table; referenced by AnimEd_Ctx2_BorderSprite. L3 pass: read in BGB in 22 replay(s) of the
+; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_Ctx2_BorderSprite_PtrTbl58F8::
     dw $4a49
     dw $4c4b
@@ -4822,8 +4818,8 @@ AnimEd_Ctx2_BorderSprite_PtrTbl58F8::
 ; Calls: AnimEd_ExitCtx0, Oam_AddMeta_B01_4000, Oam_HideUnused, Vram_CopyFromBank, Vram_WriteByteSafe
 ; Writes: wCoroIndex, wCtx0Ret, wCtx1Ret, wCtx2Ret, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: sets the three exit contexts and draws the transition tiles. L3 pass 2026-10-26: executed in BGB in 2 replay(s)
-; of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: sets the three exit contexts and draws the transition tiles. L3 pass: executed in BGB in 2 replay(s) of the
+; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_StartExitTransition::
     ; Two sprite animations reset; the contexts' return addresses.
     ld a, $80                                     ; $5900
@@ -4909,8 +4905,8 @@ AnimEd_StartExitTransition::
 ; Writes: wCoroIndex
 ; Takes the address of: wCoroContext, wCtx0Pad
 ; ================================================================================================================
-; C: same switch as 5649 for the exit contexts. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic
-; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: same switch as 5649 for the exit contexts. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes
+; 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CoroYield_B::
     push af                                       ; $59AF
     push bc                                       ; $59B0
@@ -4996,7 +4992,7 @@ AnimEd_Exit_CtxEntryTbl::
 ; Address taken by: AnimEd_StartExitTransition
 ; Listed in: AnimEd_Exit_CtxEntryTbl
 ; ================================================================================================================
-; C: exit context 0. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
+; C: exit context 0. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx0::
     ld hl, $99c0                                  ; $59F7
@@ -5013,7 +5009,7 @@ AnimEd_ExitCtx0::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: row loop top (3 rows) of the exit sweep of context 0: blanks two cells per row ($FE) and sweeps 16 columns with a
-; sprite (branch target; code read 2026-10-19)
+; sprite (branch target; code read)
 AnimEd_ExitCtx0_RowLoop::
     ; The sprite's y; the left edge's two cells blanked ($FE).
     push af                                       ; $59FC
@@ -5114,7 +5110,7 @@ jr_003_5a74:
 ; Address taken by: AnimEd_StartExitTransition
 ; Listed in: AnimEd_Exit_CtxEntryTbl
 ; ================================================================================================================
-; C: exit context 1. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
+; C: exit context 1. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx1::
     ; 15 frames of the sprite.
@@ -5182,8 +5178,7 @@ jr_003_5ad8:
 ; Called by: AnimEd_ExitCtx1
 ; Calls: Oam_AddMeta_B01_4000
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx1_Sprite::
     push bc                                       ; $5AE0
     push hl                                       ; $5AE1
@@ -5211,8 +5206,8 @@ AnimEd_ExitCtx1_Sprite::
 ;     editor - test start)
 ; Address taken by: AnimEd_ExitCtx1_Sprite
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx1_Sprite. L3 pass 2026-10-26: read in BGB in 2 replay(s)
-; of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx1_Sprite. L3 pass: read in BGB in 2 replay(s) of the
+; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx1_Sprite_PtrTbl5AF8::
     dw $4342
     dw $4544
@@ -5230,7 +5225,7 @@ AnimEd_ExitCtx1_Sprite_PtrTbl5AF8::
 ; Address taken by: AnimEd_StartExitTransition
 ; Listed in: AnimEd_Exit_CtxEntryTbl
 ; ================================================================================================================
-; C: exit context 2. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
+; C: exit context 2. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2::
     ; 15 frames of the sprite.
@@ -5325,8 +5320,7 @@ jr_003_5b7e:
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_ExitCtx2
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2_InRange::
     push af                                       ; $5B86
     ld a, l                                       ; $5B87
@@ -5356,8 +5350,7 @@ jr_003_5b95:
 ; Called by: AnimEd_ExitCtx2
 ; Calls: Oam_AddMeta_B01_4000
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2_Sprite::
     push bc                                       ; $5B98
     push hl                                       ; $5B99
@@ -5385,8 +5378,8 @@ AnimEd_ExitCtx2_Sprite::
 ;     editor - test start)
 ; Address taken by: AnimEd_ExitCtx2_Sprite
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx2_Sprite. L3 pass 2026-10-26: read in BGB in 2 replay(s)
-; of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, word table; referenced by AnimEd_ExitCtx2_Sprite. L3 pass: read in BGB in 2 replay(s) of the
+; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_ExitCtx2_Sprite_PtrTbl5BB0::
     dw $4a49
     dw $4c4b
@@ -5401,8 +5394,8 @@ AnimEd_ExitCtx2_Sprite_PtrTbl5BB0::
 ; Called by: Mode12_State0F_ClearAll, Mode12_State10_Pack
 ; Calls: Oam_AddMeta_B01_4000
 ; ================================================================================================================
-; C: two fixed sprites of the editor frame. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus,
-; modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: two fixed sprites of the editor frame. L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawFrameSprites::
     ld a, $49                                     ; $5BB8
     ld bc, $020d                                  ; $5BBA
@@ -5817,8 +5810,8 @@ jr_003_5db8:
 ; Calls: Vram_CopyFromBank
 ; Reads: wEditorMenuOption
 ; ================================================================================================================
-; C: tiles for the highlighted tool menu entry. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic
-; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: tiles for the highlighted tool menu entry. L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes
+; 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_LoadMenuTiles::
     ld a, [wEditorMenuOption]                     ; $5DCE
     sla a                                         ; $5DD1
@@ -6071,8 +6064,7 @@ jr_003_5edc:
 ; Calls: Oam_AddMeta_B01_4000
 ; Takes the address of: wSparkLife, wSparkX, wSparkY
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpark::
     ld hl, wSparkLife                             ; $5EEA
     add hl, de                                    ; $5EED
@@ -6120,8 +6112,8 @@ AnimEd_DrawSpark::
 ;     editor - border row)
 ; Address taken by: AnimEd_DrawSpark
 ; ================================================================================================================
-; C: auto: 16 bytes, bytes; referenced by AnimEd_DrawSpark. L3 pass 2026-10-26: read in BGB in 20 replay(s) of the
-; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 16 bytes, bytes; referenced by AnimEd_DrawSpark. L3 pass: read in BGB in 20 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_DrawSpark_Tbl5F1B::
     db $00, $fc, $f9, $f6, $f4, $f2, $f1, $f0, $f0, $f1, $f2, $f4, $f6, $f9, $fc, $00
 
@@ -6133,8 +6125,8 @@ AnimEd_DrawSpark_Tbl5F1B::
 ; Called by: AnimEd_ShowBorderDigits, AnimEd_ShowEntryIndex, AnimEd_ShowEntryValue, AnimEd_ShowSpeed
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: copies a digit glyph from bank 0C to VRAM. L3 pass 2026-10-26: executed in BGB in 22 replay(s) of the organic
-; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: copies a digit glyph from bank 0C to VRAM. L3 pass: executed in BGB in 22 replay(s) of the organic corpus, modes
+; 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_CopyDigitTile::
     swap a                                        ; $5F2B
     ld c, a                                       ; $5F2D
@@ -6180,8 +6172,8 @@ jr_003_5f46:
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================
-; C: moves the window up with the table 00:2FE5 and runs the contexts. L3 pass 2026-10-26: executed in BGB in 6
-; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: moves the window up with the table 00:2FE5 and runs the contexts. L3 pass: executed in BGB in 6 replay(s) of the
+; organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideIn::
     play_sfx1 SFX1_PANEL_OPEN                     ; $5F4E
     ld hl, Slide_WyDeltaTbl                       ; $5F55
@@ -6209,8 +6201,7 @@ jr_003_5f5a:
 ; Calls: Oam_HideUnused
 ; Address taken by: AnimEd_WindowSlideIn
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideIn_Resume::
     call Oam_HideUnused                           ; $5F69
     rst Rst08_WaitVBlank                          ; $5F6C
@@ -6236,7 +6227,7 @@ AnimEd_WindowSlideIn_Resume::
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================
-; C: reverse slide. L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 12
+; C: reverse slide. L3 pass: executed in BGB in 10 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideOut::
     play_sfx1 SFX1_PANEL_CLOSE                    ; $5F77
@@ -6265,8 +6256,7 @@ jr_003_5f83:
 ; Calls: Oam_HideUnused
 ; Address taken by: AnimEd_WindowSlideOut
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 10 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 AnimEd_WindowSlideOut_Resume::
     call Oam_HideUnused                           ; $5F92
     rst Rst08_WaitVBlank                          ; $5F95
@@ -6435,8 +6425,8 @@ jr_003_6062:
 ; Called by: Mode13_State00_Init, Mode13_State01_MusicSelect
 ; Calls: Player_CopyDigitTile
 ; ================================================================================================================
-; C: two digit tiles of the music number. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: two digit tiles of the music number. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of
+; the core emulator (coverage/results/merged_state/cov.npz)
 Player_ShowMusicNumber::
     inc a                                         ; $6089
     ld c, $00                                     ; $608A
@@ -6464,8 +6454,8 @@ jr_003_6095:
 ; Called by: Player_ShowMusicNumber
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: copies a digit glyph from bank 17 to VRAM. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: copies a digit glyph from bank 17 to VRAM. L3 pass: not reached by the 206 BGB replays; executed in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz)
 Player_CopyDigitTile::
     swap a                                        ; $609E
     ld c, a                                       ; $60A0
@@ -6646,7 +6636,7 @@ jr_003_6162:
 ; Address taken by: Mode13_State00_Init, Mode13_State01_MusicSelect, Mode13_State03_PlayPrepare
 ; ================================================================================================================
 ; C: auto: 64 bytes, bytes; referenced by Mode13_State00_Init, Mode13_State01_MusicSelect, Mode13_State03_PlayPrepare.
-; L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 13)
 Mode13_State00_Init_Tbl61FD::
     db MUSIC_SLIDESHOW_TUNE_01, SNDCH_MUSIC  ; #1
@@ -6810,7 +6800,7 @@ jr_003_62c4:
 ; Writes: wPlayerPause
 ; ================================================================================================================
 ; C: key poll of the playback: bit 1 of $FFA8 (B) goes to the next state, bit 3 (Start) toggles the pause flag $D7BD
-; (branch target; code read 2026-10-19)
+; (branch target; code read)
 Mode13_State04_PlayRun_Keys::
     ldh a, [hKeysNewSticky]                       ; $62C8
     bit PADB_B, a                                 ; $62CA
@@ -7131,8 +7121,8 @@ jr_003_6476:
 ; Reads: wSpriteAnimFrame
 ; Writes: wSpriteAnimFrame
 ; ================================================================================================================
-; C: runs the pointer animation until frame E. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: runs the pointer animation until frame E. L3 pass: not reached by the 206 BGB replays; executed in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz)
 HotSpot_PointerAnimWait::
     push bc                                       ; $6482
 
@@ -7219,8 +7209,8 @@ jr_003_64d1:
 ;     (Photo grid then the photo with the pointer hand - activate)
 ; Address taken by: HotSpot_DrawPointer
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by HotSpot_DrawPointer. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0C)
+; C: auto: 8 bytes, bytes; referenced by HotSpot_DrawPointer. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0C)
 HotSpot_DrawPointer_Tbl64DE::
     db $a0, $06, $a1, $06, $9f, $06, $9f, $ff
 
@@ -7254,7 +7244,7 @@ HotSpot_PointerMove::
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerMove
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 HotSpot_PointerMoveX::
     bit 5, b                                      ; $64FC
@@ -7285,7 +7275,7 @@ jr_003_6504:
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerMove
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 HotSpot_PointerMoveY::
     bit 6, b                                      ; $650C
@@ -7319,9 +7309,9 @@ jr_003_6514:
 ; Calls: Snd_PlayFromList
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
-; C: plays the sound list of the hot spot. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios,
-; core organic runs); C from the code: plays the sound of a hot spot (byte $0F of its record in wHotspotBlock, $FF =
-; none) through HotSpotEd_SoundList
+; C: plays the sound list of the hot spot. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core
+; organic runs); C from the code: plays the sound of a hot spot (byte $0F of its record in wHotspotBlock, $FF = none)
+; through HotSpotEd_SoundList
 HotSpot_PlayJingle::
     ld hl, wHotspotBlock + $f                     ; $651C
     add hl, bc                                    ; $651F
@@ -7399,8 +7389,8 @@ HotSpot_RunEffect::
 ; -- cross-references, generated from the code --
 ; Address taken by: HotSpot_RunEffect
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; pop bc / ret tail of HotSpot_RunEffect
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: pop bc / ret
+; tail of HotSpot_RunEffect
 HotSpot_RunEffect_Return::
     pop bc                                        ; $655B
     ret                                           ; $655C
@@ -7442,8 +7432,8 @@ HotSpot_EffectTbl::
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_00_Checkerboard
 ; ================================================================================================================
-; C: rst 08 keeping BC / DE / HL. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core
-; organic runs); C from the code: waits one VBlank keeping BC, DE, HL (hot-spot tile effects)
+; C: rst 08 keeping BC / DE / HL. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs);
+; C from the code: waits one VBlank keeping BC, DE, HL (hot-spot tile effects)
 HotSpot_WaitFrame::
     push bc                                       ; $657F
     push de                                       ; $6580
@@ -7467,9 +7457,9 @@ HotSpot_WaitFrame::
 ; Calls: Vram_CopyFromBank
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
-; C: A = tile number: copies the 16-byte tile of the working buffer to VRAM. L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: copies tile A of the photo
-; (wPhotoImage) to its own VRAM slot ($8000 / $9000 by bit 7), used by the spiral steps of ...
+; C: A = tile number: copies the 16-byte tile of the working buffer to VRAM. L3 pass: no organic run reached it (BGB
+; replays, BGB scenarios, core organic runs); C from the code: copies tile A of the photo (wPhotoImage) to its own
+; VRAM slot ($8000 / $9000 by bit 7), used by the spiral steps of the ...
 HotSpot_CopyTile::
     push bc                                       ; $6587
     push de                                       ; $6588
@@ -7515,8 +7505,8 @@ jr_003_6596:
 ; Calls: Vram_CopyFromBank
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
-; C: A = destination tile. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
-; runs); C from the code: copies photo tile C to the VRAM slot of tile A (hot-spot effects)
+; C: A = destination tile. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
+; the code: copies photo tile C to the VRAM slot of tile A (hot-spot effects)
 HotSpot_CopyTileFrom::
     push de                                       ; $65B3
     push hl                                       ; $65B4
@@ -7567,8 +7557,8 @@ jr_003_65c1:
 ; Called by: HotSpotFx_MoveColumn14
 ; Calls: Vram_CopyFromBank_4
 ; ================================================================================================================
-; C: A = destination tile. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
-; runs); C from the code: copies VRAM tile C to the slot of tile A (hot-spot effects)
+; C: A = destination tile. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
+; the code: copies VRAM tile C to the slot of tile A (hot-spot effects)
 HotSpot_MoveTileInVram::
     push de                                       ; $65E8
     push hl                                       ; $65E9
@@ -7742,7 +7732,7 @@ jr_003_668a:
 ; ================================================================================================================
 ; C: 16 tile-index offsets $1F,$1D,...,$11,$0E,$0C,...,$00 (not tile graphics): the 16 cells of a checkerboard over
 ; two tile rows (row 1 odd columns, row 0 even columns); HotSpotFx_00_Checkerboard adds the band base (E or D) to each
-; and copies that tile with HotSpot_CopyTile. Code read 2026-10-18
+; and copies that tile with HotSpot_CopyTile. Code read
 HotSpotFx_00_Checkerboard_CellTbl::
     db $1f, $1d, $1b, $19, $17, $15, $13, $11, $0e, $0c, $0a, $08, $06, $04, $02, $00
 
@@ -8091,13 +8081,13 @@ jr_003_685b:
 ; HotSpotFx_MirrorColumnsDE
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): D ^= $0F, E ^= $0F: mirrors the column (low nibble) of the
 ; two tile indices D and E (tile index = row x 16 + column, HotSpot_CopyTile: offset = index x 16 from $9000 /
-; $8000); used by HotSpotFx_05_ColumnShear between its column passes. Code read 2026-10-18.
+; $8000); used by HotSpotFx_05_ColumnShear between its column passes. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_05_ColumnShear
 ; ================================================================================================================
 ; C: D ^= $0F, E ^= $0F: mirrors the column (low nibble) of the two tile indices D and E (tile index = row x 16 +
 ; column, HotSpot_CopyTile: offset = index x 16 from $9000 / $8000); used by HotSpotFx_05_ColumnShear between its
-; column passes. Code read 2026-10-18
+; column passes. Code read
 HotSpotFx_MirrorColumnsDE::
     ld a, d                                       ; $6872
     xor $0f                                       ; $6873
@@ -8112,13 +8102,13 @@ HotSpotFx_MirrorColumnsDE::
 ; ================================================================================================================
 ; HotSpotFx_MoveColumn14
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Moves the 14 tiles of a column inside VRAM:
-; HotSpot_MoveTileInVram(tile D -> tile E), then D += $10, E += $10, 14 times. Code read 2026-10-18.
+; HotSpot_MoveTileInVram(tile D -> tile E), then D += $10, E += $10, 14 times. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_05_ColumnShear
 ; Calls: HotSpot_MoveTileInVram
 ; ================================================================================================================
 ; C: moves the 14 tiles of a column inside VRAM: HotSpot_MoveTileInVram(tile D -> tile E), then D += $10, E += $10, 14
-; times. Code read 2026-10-18
+; times. Code read
 HotSpotFx_MoveColumn14::
     push de                                       ; $687B
     ld c, $0e                                     ; $687C
@@ -8146,13 +8136,12 @@ jr_003_687e:
 ; ================================================================================================================
 ; HotSpotFx_CopyColumn14
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies the 14 tiles of column E from the work buffer to
-; VRAM: HotSpot_CopyTile(E), E += $10, 14 times. Code read 2026-10-18.
+; VRAM: HotSpot_CopyTile(E), E += $10, 14 times. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_05_ColumnShear
 ; Calls: HotSpot_CopyTile
 ; ================================================================================================================
 ; C: copies the 14 tiles of column E from the work buffer to VRAM: HotSpot_CopyTile(E), E += $10, 14 times. Code read
-; 2026-10-18
 HotSpotFx_CopyColumn14::
     push de                                       ; $6892
     ld c, $0e                                     ; $6893
@@ -8210,14 +8199,14 @@ jr_003_68a9:
 ; HotSpotFx_SpiralStepLeft
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E
 ; -= 1 (tile index = row x 16 + column). The old name said Up; the four steps of HotSpotFx_06_CentreWindow (left,
-; up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read 2026-10-18.
+; up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
 ; ================================================================================================================
 ; C: copies D tiles walking left: HotSpot_CopyTile(E), delay, E -= 1 (tile index = row x 16 + column). The old name
 ; said Up; the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with the lengths 3, 1, 4, 2, ...) draw a
-; clockwise spiral out of tile $79. Code read 2026-10-18
+; clockwise spiral out of tile $79. Code read
 HotSpotFx_SpiralStepLeft::
     ld a, e                                       ; $68C3
     call HotSpot_CopyTile                         ; $68C4
@@ -8233,12 +8222,12 @@ HotSpotFx_SpiralStepLeft::
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepRight
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking right: HotSpot_CopyTile(E), delay, E
-; += 1. Code read 2026-10-18.
+; += 1. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
 ; ================================================================================================================
-; C: copies D tiles walking right: HotSpot_CopyTile(E), delay, E += 1. Code read 2026-10-18
+; C: copies D tiles walking right: HotSpot_CopyTile(E), delay, E += 1. Code read
 HotSpotFx_SpiralStepRight::
     ld a, e                                       ; $68CF
     call HotSpot_CopyTile                         ; $68D0
@@ -8254,13 +8243,13 @@ HotSpotFx_SpiralStepRight::
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepUp
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -=
-; $10 (one tile row up). The old name said Down. Code read 2026-10-18.
+; $10 (one tile row up). The old name said Down. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
 ; ================================================================================================================
 ; C: copies D tiles walking up: HotSpot_CopyTile(E), delay, E -= $10 (one tile row up). The old name said Down. Code
-; read 2026-10-18
+; read
 HotSpotFx_SpiralStepUp::
     ld a, e                                       ; $68DB
     call HotSpot_CopyTile                         ; $68DC
@@ -8278,13 +8267,13 @@ HotSpotFx_SpiralStepUp::
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepDown
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E
-; += $10 (one tile row down). The old name said Left. Code read 2026-10-18.
+; += $10 (one tile row down). The old name said Left. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
 ; ================================================================================================================
 ; C: copies D tiles walking down: HotSpot_CopyTile(E), delay, E += $10 (one tile row down). The old name said Left.
-; Code read 2026-10-18
+; Code read
 HotSpotFx_SpiralStepDown::
     ld a, e                                       ; $68EA
     call HotSpot_CopyTile                         ; $68EB
@@ -8302,11 +8291,11 @@ HotSpotFx_SpiralStepDown::
 ; ================================================================================================================
 ; HotSpotFx_Delay
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait: 255 passes of dec b / jr nz (about 1,000 cycles)
-; between two tiles of the spiral. Code read 2026-10-18.
+; between two tiles of the spiral. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_SpiralStepDown, HotSpotFx_SpiralStepLeft, HotSpotFx_SpiralStepRight, HotSpotFx_SpiralStepUp
 ; ================================================================================================================
-; C: busy wait: 255 passes of dec b / jr nz (about 1,000 cycles) between two tiles of the spiral. Code read 2026-10-18
+; C: busy wait: 255 passes of dec b / jr nz (about 1,000 cycles) between two tiles of the spiral. Code read
 HotSpotFx_Delay::
     push bc                                       ; $68F9
     ld b, $ff                                     ; $68FA
@@ -8419,7 +8408,7 @@ jr_003_6928:
 ; Address taken by: HotSpotFx_07_Wave
 ; ================================================================================================================
 ; C: SCY offsets of HotSpotFx_07_Wave: 1,2,3,4,5,6,7,7,7,7,6,5,4,3,2,1 twice (read with ld a,[hl+] on the 16-line
-; bands at LY = B and C). Code read 2026-10-18
+; bands at LY = B and C). Code read
 HotSpotFx_WaveTbl::
     db $01, $02, $03, $04, $05, $06, $07, $07, $07, $07, $06, $05, $04, $03, $02, $01
     db $01, $02, $03, $04, $05, $06, $07, $07, $07, $07, $06, $05, $04, $03, $02, $01
@@ -8428,11 +8417,11 @@ HotSpotFx_WaveTbl::
 ; ================================================================================================================
 ; HotSpotFx_Delay2
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait of 4 passes (dec a / jr nz) between two scanlines
-; of the wave. Code read 2026-10-18.
+; of the wave. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_07_Wave
 ; ================================================================================================================
-; C: busy wait of 4 passes (dec a / jr nz) between two scanlines of the wave. Code read 2026-10-18
+; C: busy wait of 4 passes (dec a / jr nz) between two scanlines of the wave. Code read
 HotSpotFx_Delay2::
     ld a, $04                                     ; $697D
 
@@ -8473,13 +8462,13 @@ HotSpotFx_08_to_0F_PageFlip::
 ; HotSpotFx_PageFlipRamp
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Raster effect of HotSpotFx_08_to_0F_PageFlip: for c = 1..7,
 ; on every scanline LY from $0F to $7E, SCY = b - LY with b += 1 every c scanlines, SCY back to 0 afterwards. Code
-; read 2026-10-18.
+; read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_08_to_0F_PageFlip
 ; Calls: HotSpotFx_Delay3
 ; ================================================================================================================
 ; C: raster effect of HotSpotFx_08_to_0F_PageFlip: for c = 1..7, on every scanline LY from $0F to $7E, SCY = b - LY
-; with b += 1 every c scanlines, SCY back to 0 afterwards. Code read 2026-10-18
+; with b += 1 every c scanlines, SCY back to 0 afterwards. Code read
 HotSpotFx_PageFlipRamp::
     ; Seven passes, c = 1 to 7.
     ld c, $01                                     ; $69A3
@@ -8554,7 +8543,6 @@ jr_003_69d6:
 ; ================================================================================================================
 ; C: 8 zero bytes that nothing reads: HotSpotFx_PageFlipRamp loads HL with this address (03:69A7) and never uses HL
 ; again (its loop uses B, C, D, E only), and no other instruction of the ROM holds the address $69E7. Code read
-; 2026-10-18
 Unused_HotSpotFx_PageFlipTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00
 
@@ -8562,12 +8550,12 @@ Unused_HotSpotFx_PageFlipTbl::
 ; ================================================================================================================
 ; HotSpotFx_Delay3
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait of 4 passes (dec a / jr nz), the same code as
-; HotSpotFx_Delay2, between two scanlines of the page flip. Code read 2026-10-18.
+; HotSpotFx_Delay2, between two scanlines of the page flip. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_PageFlipRamp
 ; ================================================================================================================
 ; C: busy wait of 4 passes (dec a / jr nz), the same code as HotSpotFx_Delay2, between two scanlines of the page flip.
-; Code read 2026-10-18
+; Code read
 HotSpotFx_Delay3::
     ld a, $04                                     ; $69EF
 
@@ -8950,8 +8938,8 @@ HotSpotEd_LoadSpotFields::
 ; Takes the address of: wHotspotBlock, wSpriteAnimFrame, wState
 ; Listed in: Mode1A_StateTable
 ; ================================================================================================================
-; C: A opens the sound picker; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 04 (6412 hits in 16 runs:
-; 1A:04 x6412; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: A opens the sound picker; BGB watchpoint pass: ran only in mode 1A and state 04 (6412 hits in 16 runs: 1A:04
+; x6412; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State04_PlaceOrDelete::
     call HotSpotEd_MoveSpot                       ; $6C2D
     call HotSpotEd_DrawSlots                      ; $6C30
@@ -9207,8 +9195,8 @@ jr_003_6d9c:
 ; Takes the address of: wState
 ; Listed in: Mode1A_StateTable
 ; ================================================================================================================
-; C: A confirms with the button animation; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 08 (1120 hits
-; in 5 runs: 1A:08 x1120; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: A confirms with the button animation; BGB watchpoint pass: ran only in mode 1A and state 08 (1120 hits in 5 runs:
+; 1A:08 x1120; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State08_PickConfirm::
     call HotSpotEd_DrawSoundIcon                  ; $6DAD
     call HotSpotEd_DrawEffectIcon                 ; $6DB0
@@ -9259,10 +9247,10 @@ jr_003_6def:
 ; ================================================================================================================
 ; Mode1A_State09_ChangeOrDeleteDialog
 ; Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」
-; (delete) under a signpost and a bin (BGB, 2026-12-06; the old name said exit, but leaving goes through the save
-; dialog of state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the
-; spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no)
-; and slides up (state $0A); B: back to state 3.
+; (delete) under a signpost and a bin (BGB; the old name said exit, but leaving goes through the save dialog of
+; state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count
+; as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up
+; (state $0A); B: back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceA, HotSpotEd_DialogSlideIn, HotSpotEd_DialogSlideOut, HotSpotEd_PickerSlideIn,
 ;     Vram_CopyFromBank
@@ -9270,8 +9258,8 @@ jr_003_6def:
 ; Writes: wDialogChoice, wDirtyFlag
 ; Listed in: Mode1A_StateTable
 ; ================================================================================================================
-; C: keep / discard dialog; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 09 (1368 hits in 2 runs:
-; 1A:09 x1368; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: keep / discard dialog; BGB watchpoint pass: ran only in mode 1A and state 09 (1368 hits in 2 runs: 1A:09 x1368;
+; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State09_ChangeOrDeleteDialog::
     call HotSpotEd_DialogChoiceA                  ; $6E04
     ldh a, [hKeysNew]                             ; $6E07
@@ -9314,7 +9302,7 @@ jr_003_6e5d:
 ; Jumped to from: Mode1A_State09_ChangeOrDeleteDialog
 ; Calls: HotSpotEd_DialogSlideOut
 ; ================================================================================================================
-; C: bit 1 of $FFA2 (B): slides the dialog out and returns to state 3 (branch target; code read 2026-10-19)
+; C: bit 1 of $FFA2 (B): slides the dialog out and returns to state 3 (branch target; code read)
 Mode1A_State09_ChangeOrDeleteDialog_Cancel::
     bit 1, a                                      ; $6E98
     ret z                                         ; $6E9A
@@ -9335,8 +9323,8 @@ Mode1A_State09_ChangeOrDeleteDialog_Cancel::
 ; Reads: hKeysNew
 ; Takes the address of: wDialogChoice
 ; ================================================================================================================
-; C: Left / Right toggles dialog_choice and swaps the dialog tiles. L3 pass 2026-10-26: executed in BGB in 2 replay(s)
-; of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: Left / Right toggles dialog_choice and swaps the dialog tiles. L3 pass: executed in BGB in 2 replay(s) of the
+; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogChoiceA::
     ldh a, [hKeysNew]                             ; $6EA4
     ld b, a                                       ; $6EA6
@@ -9384,8 +9372,8 @@ jr_003_6ed2:
 ; Takes the address of: wHotspotBlock, wSpriteAnimFrame
 ; Listed in: Mode1A_StateTable
 ; ================================================================================================================
-; C: delete this hot spot? dialog; BGB watchpoint pass 2026-10-25: ran only in mode 1A and state 0A (252 hits in 1
-; runs: 1A:0A x252; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: delete this hot spot? dialog; BGB watchpoint pass: ran only in mode 1A and state 0A (252 hits in 1 runs: 1A:0A
+; x252; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1A_State0A_DeleteDialog::
     call HotSpotEd_DialogChoiceB                  ; $6EE1
     ldh a, [hKeysNew]                             ; $6EE4
@@ -9444,7 +9432,7 @@ jr_003_6f28:
 ; Reads: hKeysNew
 ; Takes the address of: wDialogChoice
 ; ================================================================================================================
-; C: same for the delete dialog. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1A
+; C: same for the delete dialog. L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogChoiceB::
     ldh a, [hKeysNew]                             ; $6F3E
@@ -9603,7 +9591,7 @@ jr_003_6fcb:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: per-slot loop top (B counts the slots, C the slot number): draws the slot when it is the selected one, the others
-; on alternate frames (branch target; code read 2026-10-19)
+; on alternate frames (branch target; code read)
 HotSpotEd_DrawSlots_SlotLoop::
     ; Not the selected slot: drawn only on alternate frames (frame counter XOR slot number).
     push bc                                       ; $6FCE
@@ -9707,8 +9695,8 @@ jr_003_703a:
 ; Called by: HotSpotEd_DrawSlots_SlotLoop
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
-; C: E = bit mask of the fields (sound / effect / jump) that are set. L3 pass 2026-10-26: executed in BGB in 8
-; replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: E = bit mask of the fields (sound / effect / jump) that are set. L3 pass: executed in BGB in 8 replay(s) of the
+; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotIconFlags::
     ld hl, wHotspotBlock + $f                     ; $7040
     add hl, bc                                    ; $7043
@@ -9749,8 +9737,8 @@ jr_003_7061:
 ; Called by: HotSpotEd_DrawSlots_SlotLoop
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
-; C: B / C = screen position of slot C. L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus,
-; modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: B / C = screen position of slot C. L3 pass: executed in BGB in 10 replay(s) of the organic corpus, modes 1A
+; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotXY::
     ld hl, wHotspotBlock                          ; $7062
     add hl, bc                                    ; $7065
@@ -9796,8 +9784,8 @@ jr_003_7087:
 ; Data: 128 bytes
 ; Address taken by: HotSpotEd_DrawSlots_SlotLoop
 ; ================================================================================================================
-; C: sprite animation lists per slot state. L3 pass 2026-10-26: read in BGB in 10 replay(s) of the organic corpus,
-; modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: sprite animation lists per slot state. L3 pass: read in BGB in 10 replay(s) of the organic corpus, modes 1A
+; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotAnimTbl::
     db $08, $0a, $14, $1e, $28, $36, $4c, $62, $c4, $06, $ff, $be, $06, $c6, $06, $c7
     db $06, $c6, $06, $c7, $06, $ff, $c4, $06, $c5, $06, $c4, $06, $be, $06, $be, $06
@@ -9871,8 +9859,8 @@ jr_003_714d:
 ; Shown on: mode $1A state $03 (Select photo / edit the five hot spots - browse)
 ; Address taken by: HotSpotEd_DrawPointer
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawPointer. L3 pass 2026-10-26: read in BGB in 9 replay(s) of the
-; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawPointer. L3 pass: read in BGB in 9 replay(s) of the organic
+; corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawPointer_Tbl715A::
     db $a0, $06, $a1, $06, $9f, $06, $9f, $ff
 
@@ -9937,8 +9925,8 @@ jr_003_7192:
 ; Shown on: mode $1A state $03 (Select photo / edit the five hot spots - browse)
 ; Address taken by: HotSpotEd_DrawSlotPointer
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawSlotPointer. L3 pass 2026-10-26: read in BGB in 10 replay(s) of
-; the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, bytes; referenced by HotSpotEd_DrawSlotPointer. L3 pass: read in BGB in 10 replay(s) of the
+; organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawSlotPointer_Tbl719F::
     db $bc, $06, $bd, $06, $bb, $06, $bb, $ff
 
@@ -9993,8 +9981,7 @@ jr_003_71d4:
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PointerMove
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 9 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_PointerMoveX::
     bit 5, b                                      ; $71D9
     jr z, jr_003_71e8                             ; $71DB
@@ -10027,8 +10014,7 @@ jr_003_71e8:
 ; Called by: HotSpotEd_PointerMove
 ; Writes: wHsCursorMode
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 9 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_PointerMoveY::
     bit 6, b                                      ; $71F7
     jr z, jr_003_7206                             ; $71F9
@@ -10102,8 +10088,7 @@ HotSpotEd_SlotMove::
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_SlotMove
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 10 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotMoveX::
     bit 5, b                                      ; $7248
     jr z, jr_003_7257                             ; $724A
@@ -10136,8 +10121,7 @@ jr_003_7257:
 ; Called by: HotSpotEd_SlotMove
 ; Writes: wHsCursorMode
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 10 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_SlotMoveUp::
     bit 6, b                                      ; $7266
     ret z                                         ; $7268
@@ -10185,8 +10169,7 @@ HotSpotEd_MoveSpot::
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_MoveSpot
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_MoveSpotX::
     bit 5, b                                      ; $7291
     jr z, jr_003_72a0                             ; $7293
@@ -10218,8 +10201,7 @@ jr_003_72a0:
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_MoveSpot
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_MoveSpotY::
     bit 6, b                                      ; $72AF
     jr z, jr_003_72be                             ; $72B1
@@ -10393,7 +10375,7 @@ jr_003_7346:
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================
-; C: slides a dialog out. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1A
+; C: slides a dialog out. L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogSlideOut::
     play_sfx1 SFX1_PANEL_OPEN                     ; $7370
@@ -10425,7 +10407,7 @@ jr_003_737c:
 ; Reads: hWyShadow
 ; Writes: hWyShadow
 ; ================================================================================================================
-; C: slides a dialog in. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 1A
+; C: slides a dialog in. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DialogSlideIn::
     play_sfx1 SFX1_PANEL_CLOSE                    ; $738B
@@ -10460,8 +10442,7 @@ jr_003_7398:
 ; Reads: hWyShadow, wHsSelected
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawSoundIcon::
     ld a, [wHsSelected]                           ; $73A7
     ld c, a                                       ; $73AA
@@ -10503,8 +10484,7 @@ jr_003_73bf:
 ; Reads: hWyShadow, wHsSelected
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawEffectIcon::
     ld a, [wHsSelected]                           ; $73CB
     ld c, a                                       ; $73CE
@@ -10539,8 +10519,7 @@ jr_003_73dd:
 ; Reads: hWyShadow, wHsSelected
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawJumpIcon::
     ld a, [wHsSelected]                           ; $73E9
     ld c, a                                       ; $73EC
@@ -10574,8 +10553,7 @@ jr_003_73fb:
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: hFrameCounter, hWyShadow, wPickerButtonAnim
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_DrawButtonIcon::
     ld b, $82                                     ; $7407
     ldh a, [hWyShadow]                            ; $7409
@@ -10723,7 +10701,7 @@ jr_003_749d:
 ; Calls: HotSpotEd_CopyNumberTile
 ; Reads: wPickerScrollPhase
 ; ================================================================================================================
-; C: two digit tiles from bank 1C. L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 1A
+; C: two digit tiles from bank 1C. L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_ShowNumber::
     push af                                       ; $74A0
@@ -10769,8 +10747,7 @@ jr_003_74c1:
 ; Called by: HotSpotEd_ShowNumber
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_CopyNumberTile::
     swap a                                        ; $74C7
     add b                                         ; $74C9
@@ -10796,7 +10773,7 @@ HotSpotEd_CopyNumberTile::
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
 ; C: copies the 64-byte effect thumbnail of the current slot ($5760 + 64 x effect id, bank $1C) to $8CF0 (branch
-; target; code read 2026-10-19)
+; target; code read)
 HotSpotEd_ShowEffect_CopyThumb::
     ld a, [wHsSelected]                           ; $74DA
     ld c, a                                       ; $74DD
@@ -10834,7 +10811,7 @@ HotSpotEd_ShowEffect_CopyThumb::
 ; Writes: hFarcallAArg
 ; Takes the address of: wHotspotBlock
 ; ================================================================================================================
-; C: thumbnail of the jump target. L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
+; C: thumbnail of the jump target. L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
 ; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_ShowJumpThumb::
     ld a, [wHsSelected]                           ; $7505
@@ -10966,8 +10943,7 @@ jr_003_75ad:
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerScroll
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 1A (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_PickerScrollStep::
     bit 7, b                                      ; $75B0
     jr z, jr_003_75bb                             ; $75B2
@@ -11035,8 +11011,8 @@ jr_003_75d5:
 ; Called by: HotSpotEd_PickerSlideOut, Mode1A_State02_Setup
 ; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: zeroes the pointer animation state. L3 pass 2026-10-26: executed in BGB in 10 replay(s) of the organic corpus,
-; modes 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: zeroes the pointer animation state. L3 pass: executed in BGB in 10 replay(s) of the organic corpus, modes 1A
+; (roms/jp_rev_a/experiments/l3_names/)
 HotSpotEd_ClearAnim::
     ld hl, wSpriteAnimFrame                       ; $75D9
     ld de, wSpriteAnimTick                        ; $75DC
@@ -11303,8 +11279,8 @@ Mode06_State01_Choose::
 ; Writes: hWyShadow, wSpriteAnimFrame, wSpriteAnimTick
 ; Takes the address of: wSpriteAnimTick
 ; ================================================================================================================
-; C: moves the window Y following the table at 779E. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic
-; corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
+; C: moves the window Y following the table at 779E. L3 pass: executed in BGB in 9 replay(s) of the organic corpus,
+; modes 06 (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_AnimateWindow::
     ld a, [wSpriteAnimFrame]                      ; $7774
     sla a                                         ; $7777
@@ -11344,7 +11320,7 @@ jr_003_7799:
 ; Shown on: mode $06 state $01 (ACCESS - choose)
 ; Address taken by: LinkMenu_AnimateWindow
 ; ================================================================================================================
-; C: pairs {wy. L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06
+; C: pairs {wy. L3 pass: read in BGB in 9 replay(s) of the organic corpus, modes 06
 ; (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_WindowAnimTbl::
     db $16, $05, $17, $06, $18, $08, $19, $09, $1a, $0d, $19, $09, $18, $08, $17, $06
@@ -11451,7 +11427,7 @@ LinkMenu_TargetModeTbl::
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: wLinkMenuCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
+; C: L3 pass: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
 ; (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_DrawCursor::
     ld bc, $4a36                                  ; $7838
@@ -11522,7 +11498,7 @@ jr_003_7870:
 ; Reads: hFrameCounter
 ; Takes the address of: wSweepPos16
 ; ================================================================================================================
-; C: sweeping spark sprite. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
+; C: sweeping spark sprite. L3 pass: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
 ; (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_DrawSpark::
     ld hl, wSweepPos16                            ; $787A
@@ -11558,8 +11534,8 @@ LinkMenu_DrawSpark::
 ; Calls: Vram_CopyFromBank
 ; Reads: wLinkMenuCursor
 ; ================================================================================================================
-; C: highlight tiles of the selected item. L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus,
-; modes 06 0E 1B (roms/jp_rev_a/experiments/l3_names/)
+; C: highlight tiles of the selected item. L3 pass: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E
+; 1B (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_LoadTilesSelected::
     push af                                       ; $789B
     ld a, [wLinkMenuCursor]                       ; $789C
@@ -11586,7 +11562,7 @@ jr_003_78c0:
 ; Calls: Vram_CopyFromBank
 ; Reads: wLinkMenuCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
+; C: L3 pass: executed in BGB in 9 replay(s) of the organic corpus, modes 06 0E 1B
 ; (roms/jp_rev_a/experiments/l3_names/)
 LinkMenu_LoadTilesDeselected::
     push af                                       ; $78C2
@@ -11797,7 +11773,7 @@ ShowMenu_TargetModeTbl::
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; Takes the address of: wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 ShowMenu_DrawCursor::
     ld a, [wShowMenuCursor]                       ; $79E3
@@ -11852,8 +11828,8 @@ jr_003_7a1c:
 ;     ANIMATION / HOT-SPOT - dispatch)
 ; Address taken by: ShowMenu_DrawCursor
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0B)
+; C: auto: 3 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0B)
 ShowMenu_DrawCursor_Tbl7A21::
     db $4c, $64, $7c
 
@@ -11866,8 +11842,8 @@ ShowMenu_DrawCursor_Tbl7A21::
 ;     ANIMATION / HOT-SPOT - dispatch)
 ; Address taken by: ShowMenu_DrawCursor
 ; ================================================================================================================
-; C: auto: 11 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0B)
+; C: auto: 11 bytes, bytes; referenced by ShowMenu_DrawCursor. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0B)
 ShowMenu_DrawCursor_Tbl7A24::
     db $d7, $04, $d8, $04, $d9, $05, $da, $04, $db, $03, $ff
 
@@ -11925,7 +11901,7 @@ jr_003_7a53:
 ; Calls: Vram_CopyFromBank
 ; Reads: wShowMenuCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 ShowMenu_LoadHighlightTiles::
     push af                                       ; $7A62
@@ -11959,7 +11935,7 @@ ShowMenu_LoadHighlightTiles::
 ; Calls: Vram_CopyFromBank
 ; Reads: wShowMenuCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 ShowMenu_LoadNormalTiles::
     push af                                       ; $7A85
@@ -12162,8 +12138,7 @@ DoodleMenu_TargetModeTbl::
 ; Reads: hFrameCounter, wBlinkHold, wDoodleMenuCursor
 ; Writes: wBlinkHold
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 35 replay(s) of the organic corpus, modes 04
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 35 replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
 DoodleMenu_DrawCursor::
     ld a, [wBlinkHold]                            ; $7B90
     and a                                         ; $7B93
@@ -12242,8 +12217,7 @@ jr_003_7bd7:
 ; Calls: Oam_AddMeta_B01_4000
 ; Reads: hFrameCounter, wDoodleMenuCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 35 replay(s) of the organic corpus, modes 04
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 35 replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
 DoodleMenu_DrawBlinker::
     ldh a, [hFrameCounter]                        ; $7BE0
     bit 4, a                                      ; $7BE2
@@ -12480,7 +12454,7 @@ EditMenu_TargetModeTbl::
 ; Calls: Oam_AddMeta_B01_4000
 ; Takes the address of: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 30 replay(s) of the organic corpus, modes 05 0F 12
+; C: L3 pass: executed in BGB in 30 replay(s) of the organic corpus, modes 05 0F 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_AnimateIcons::
     ; For each of the three icons: its frame and tick.
@@ -12567,8 +12541,8 @@ jr_003_7d59:
 ; Shown on: mode $05 state $01 (ALBUM / ANIMATION - choose), mode $05 state $02 (ALBUM / ANIMATION - dispatch)
 ; Address taken by: EditMenu_AnimateIcons
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass 2026-10-26: read in BGB in 30 replay(s) of the
-; organic corpus, modes 05 0F 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass: read in BGB in 30 replay(s) of the organic
+; corpus, modes 05 0F 12 (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_AnimateIcons_Tbl7D6E::
     db $0b, $67, $6e, $08, $19, $36
 
@@ -12580,8 +12554,8 @@ EditMenu_AnimateIcons_Tbl7D6E::
 ; Shown on: mode $05 state $01 (ALBUM / ANIMATION - choose), mode $05 state $02 (ALBUM / ANIMATION - dispatch)
 ; Address taken by: EditMenu_AnimateIcons
 ; ================================================================================================================
-; C: auto: 43 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass 2026-10-26: read in BGB in 30 replay(s) of
-; the organic corpus, modes 05 0F 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 43 bytes, bytes; referenced by EditMenu_AnimateIcons. L3 pass: read in BGB in 30 replay(s) of the organic
+; corpus, modes 05 0F 12 (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_AnimateIcons_Tbl7D74::
     db $03, $10, $1d, $e3, $04, $ff, $00, $e4, $04, $ff, $02, $e3, $04, $e4, $04, $ff
     db $04, $e5, $04, $ff, $00, $e6, $04, $ff, $02, $e5, $04, $e6, $04, $ff, $04, $00
@@ -12597,7 +12571,7 @@ EditMenu_AnimateIcons_Tbl7D74::
 ; Reads: hFrameCounter
 ; Takes the address of: wSpriteXCounter
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 30 replay(s) of the organic corpus, modes 05 0F 12
+; C: L3 pass: executed in BGB in 30 replay(s) of the organic corpus, modes 05 0F 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_DrawBlinker::
     ld hl, wSpriteXCounter                        ; $7D9F
@@ -12666,8 +12640,7 @@ jr_003_7ddd:
 ; Called by: Mode05_State00_Init
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 30 replay(s) of the organic corpus, modes 05
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 30 replay(s) of the organic corpus, modes 05 (roms/jp_rev_a/experiments/l3_names/)
 EditMenu_ResetIconAnim::
     and a                                         ; $7DE0
     jr nz, jr_003_7df3                            ; $7DE1

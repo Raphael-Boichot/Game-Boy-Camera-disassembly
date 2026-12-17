@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty Pocket Camera: every never-run piece against the same code in the Japanese ROM (2026-11-13).
+"""Hello Kitty Pocket Camera: every never-run piece against the same code in the Japanese ROM.
 
   tools/kitty_jp_crosscheck.py [--check]          writes roms/hello_kitty/trace/jp_crosscheck_kitty.csv
 

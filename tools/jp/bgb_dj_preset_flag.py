@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""D.J.: does loading a preset tune change `wSavedTunePresent` ($D9D2)? (ROADMAP item 16, 2026-12-07)
+"""D.J.: does loading a preset tune change `wSavedTunePresent` ($D9D2)? (ROADMAP item 16)
 usage: bgb_dj_preset_flag.py ROM OUTDIR      (BGB under wine through tools/jp/bgb_run.py; BGB_DIR points to BGB)
 A copy of the ROM with the seven entries of MainMenu_ItemModeTbl (07:7804) set to $1F (D.J.) opens D.J. from the main menu; the copy is
 written in OUTDIR and not kept. From a blank save: factory song 1, an edit (SOUND I, A held + Down), B, B, the save panel (A), the quit
 panel (A); then on the title (a saved tune: flag 1, source 2), factory song 1 again; then B back to the title. Prints the flag and the
 byte at $C059 (the byte after the 89-byte preset copy at $C000) at each stop.
-Result 2026-12-07: 01 on the title, 00 after the preset load (= $C059), 01 again on the title: the slip is real and harmless."""
+Result: 01 on the title, 00 after the preset load (= $C059), 01 again on the title: the slip is real and harmless."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bgb_run
 rom_in, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)

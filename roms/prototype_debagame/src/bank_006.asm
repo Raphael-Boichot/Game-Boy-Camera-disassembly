@@ -299,9 +299,9 @@ Unused_TCRF_FaceDrawing4_FACE8_Gfx::
 ; Data: binary (1535 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 1535 bytes, an unidentified repeating pattern (owner, 2026-11-29: settled as such): the 8 bytes FF FF
-; FF FF F1 00 00 00 192 times to the bank-number byte (as 2bpp, 96 tiles of one striped pattern; as 32-bit words, the
-; pairs $FFFFFFFF, $000000F1), after the four face drawings of bank $06 ...
+; I: leftover: 1535 bytes, an unidentified repeating pattern (owner: settled as such): the 8 bytes FF FF FF FF F1 00
+; 00 00 192 times to the bank-number byte (as 2bpp, 96 tiles of one striped pattern; as 32-bit words, the pairs
+; $FFFFFFFF, $000000F1), after the four face drawings of bank $06 ...
 Leftover_06_7A00_RepeatingPattern::
     INCBIN "data/bank_06/Leftover_06_7A00_RepeatingPattern.bin" ; $7A00, 1535 bytes
 

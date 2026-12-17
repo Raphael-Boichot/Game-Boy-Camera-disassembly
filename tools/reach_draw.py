@@ -55,7 +55,7 @@ def _font(sz, bold=True):
 
 
 def pct(v, n):
-    """The one percentage format of every map (owner 2026-11-15): a category that holds bytes never reads 0.0 %."""
+    """The one percentage format of every map (owner): a category that holds bytes never reads 0.0 %."""
     x = 100.0 * v / n
     return '<0.1 %' if 0 < x < 0.05 else '%.1f %%' % x
 
@@ -72,7 +72,7 @@ def order(cat):
 
 def draw(rom, cat, title, sub, items, note, out):
     """rom: uint8 array; cat: uint8 array of categories (0-9) per byte; items: [(category, legend text)]; writes the PNG to out.
-    The common rules of every map (owner 2026-11-15): a category with no byte in this ROM leaves the legend, and {ORDER} in the note
+    The common rules of every map (owner): a category with no byte in this ROM leaves the legend, and {ORDER} in the note
     becomes the worst-of-two-bytes order of the colours this map holds."""
     have = set(np.unique(cat).tolist())
     items = [(c, t) for c, t in items if c in have]

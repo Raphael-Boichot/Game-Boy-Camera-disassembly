@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty ROM: every sliding puzzle played to the end, in the core and in BGB (owner, 2026-11-14).
+"""Hello Kitty ROM: every sliding puzzle played to the end, in the core and in BGB (owner).
 
   tools/kitty_puzzle.py ROM --core      writes roms/hello_kitty/trace/cov_kitty_puzzle.npz and trace/puzzle_core_kitty.csv
   tools/kitty_puzzle.py ROM --bgb       writes trace/puzzle_bgb_kitty.csv and the screenshots screens/puzzle_*.png

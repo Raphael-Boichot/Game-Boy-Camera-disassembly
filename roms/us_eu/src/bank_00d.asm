@@ -12,9 +12,9 @@ SECTION "ROM Bank $00d", ROMX[$4000], BANK[$d]
 ; Copied by: Mode16_State00_Init (to $9000, $0800 bytes), Mode16_State01_Redraw (to $9000, $0800 bytes)
 ; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3
-; same: the readers here (Mode16_State00_Init, Mode16_State01_Redraw) are ...
+; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3 same: the
+; readers here (Mode16_State00_Init, Mode16_State01_Redraw) are the readers ...
 Gfx_0D_4000_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_4000_Mode16_State00_Init.2bpp" ; $4000, 2048 bytes
 
@@ -25,9 +25,9 @@ Gfx_0D_4000_Mode16_State00_Init::
 ; Copied by: Mode16_State00_Init (to $8800, $0800 bytes), Mode16_State01_Redraw (to $8800, $0800 bytes)
 ; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3
-; same: the readers here (Mode16_State00_Init, Mode16_State01_Redraw) are ...
+; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3 same: the
+; readers here (Mode16_State00_Init, Mode16_State01_Redraw) are the readers ...
 Gfx_0D_4800_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_4800_Mode16_State00_Init.2bpp" ; $4800, 2048 bytes
 
@@ -38,9 +38,9 @@ Gfx_0D_4800_Mode16_State00_Init::
 ; Copied by: Mode16_State00_Init (to $8000, $0300 bytes), Mode16_State01_Redraw (to $8000, $0300 bytes)
 ; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3
-; same: the readers here (Mode16_State00_Init, Mode16_State01_Redraw) are ...
+; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/); L3 same: the
+; readers here (Mode16_State00_Init, Mode16_State01_Redraw) are the readers ...
 Gfx_0D_5000_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_5000_Mode16_State00_Init.2bpp" ; $5000, 768 bytes
 
@@ -348,9 +348,9 @@ Gfx_0D_6F00_Icon06_4786::
 ; Data: 2bpp tiles, 102 tiles (1632 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: byte-equal to the Japanese block; drawn 2026-11-02: 80 grey dot-fill tiles, 37 cross-hatch tiles, a crosshair and
-; three tiles of Japanese glyph pieces (white on dark grey / black), so the name holds (C, by eye). No loader here
-; either: Shoot_LoadTimerScreen, which the coverage replay records as its ...
+; I: byte-equal to the Japanese block; drawn: 80 grey dot-fill tiles, 37 cross-hatch tiles, a crosshair and three
+; tiles of Japanese glyph pieces (white on dark grey / black), so the name holds (C, by eye). No loader here either:
+; Shoot_LoadTimerScreen, which the coverage replay records as its reader, ...
 Gfx_0D_7000_FillPatternTiles::
     INCBIN "data/bank_0d/Gfx_0D_7000_FillPatternTiles.2bpp" ; $7000, 1632 bytes
 
@@ -361,8 +361,8 @@ Gfx_0D_7000_FillPatternTiles::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: TCRF unused graphic: the four kanji 中 前 後 持 as one strip of 16 tiles; pixel match against the TCRF image (15 of
-; 16 unique); never on screen (README 16.24); L3 unref: no routine of this build names it; evidence I (2026-11-02):
-; the Japanese label Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx (0D:7660) ...
+; 16 unique); never on screen (README 16.24); L3 unref: no routine of this build names it; evidence I: the Japanese
+; label Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx (0D:7660) is I; that ...
 Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx::
     INCBIN "data/bank_0d/Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx.2bpp" ; $7660, 384 bytes
 
@@ -372,9 +372,9 @@ Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx::
 ; Data: 2bpp tiles, 18 tiles (288 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: byte-equal to the Japanese block; drawn 2026-11-02: two corner tiles and more grey dot-fill tiles, the end of the
-; same span as Gfx_0D_7000_FillPatternTiles (C, by eye); no loader here either; evidence I (2026-11-02): the Japanese
-; label Gfx_0D_77E0_FillPatternTiles_Cont (0D:77E0) is I; that ...
+; I: byte-equal to the Japanese block; drawn: two corner tiles and more grey dot-fill tiles, the end of the same span
+; as Gfx_0D_7000_FillPatternTiles (C, by eye); no loader here either; evidence I: the Japanese label
+; Gfx_0D_77E0_FillPatternTiles_Cont (0D:77E0) is I; that something is never used rests on ...
 Gfx_0D_77E0_FillPatternTiles_Cont::
     INCBIN "data/bank_0d/Gfx_0D_77E0_FillPatternTiles_Cont.2bpp" ; $77E0, 288 bytes
 
@@ -385,7 +385,7 @@ Gfx_0D_77E0_FillPatternTiles_Cont::
 ; Copied by: Mode0F_State05_ConfirmInit (to $8900, $0700 bytes)
 ; Shown on: mode $0F state $05 (Delete which photo? - confirm init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0D_7900_Mode0F_State05_ConfirmInit::
     INCBIN "data/bank_0d/Gfx_0D_7900_Mode0F_State05_ConfirmInit.2bpp" ; $7900, 1792 bytes

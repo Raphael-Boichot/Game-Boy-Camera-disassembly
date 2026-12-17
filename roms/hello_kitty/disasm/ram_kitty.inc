@@ -51,11 +51,11 @@ DEF wOamUsedEnd                EQU $d880 ; C 1  the low byte of the first free e
 DEF wVramQueueCount            EQU $d881 ; C 1  the end offset of wVramQueue read by VramQueue_Run; the three stores to it store 0 (00:17C
 DEF wLcdcShadow                EQU $d882 ; C 1  LCDC as Lcd_SetupInline / Lcd_SetupInlineNoIE set it (first byte of their inline record), 
 DEF wBgpShadow                 EQU $d883 ; C 1  BGP, copied to rBGP by the VBlank handler; Fade_StepIn / Fade_StepOut write it from wPalet
-DEF wObp0Shadow                EQU $d884 ; C 1  OBP0, copied to rOBP0 by the VBlank handler, faded like wBgpShadow (hand 2026-11-15)
-DEF wObp1Shadow                EQU $d885 ; C 1  OBP1, copied to rOBP1 by the VBlank handler, faded like wBgpShadow (hand 2026-11-15)
+DEF wObp0Shadow                EQU $d884 ; C 1  OBP0, copied to rOBP0 by the VBlank handler, faded like wBgpShadow (hand)
+DEF wObp1Shadow                EQU $d885 ; C 1  OBP1, copied to rOBP1 by the VBlank handler, faded like wBgpShadow (hand)
 DEF wScxShadow                 EQU $d886 ; C 1  the fifth byte of the inline record of Lcd_SetupInline; the LCD interrupt code copies it t
 DEF wScyShadow                 EQU $d887 ; C 1  SCY, sixth byte of the inline record of Lcd_SetupInline, copied to rSCY by the VBlank hand
-DEF wWxShadow                  EQU $d888 ; C 1  WX - 7, seventh byte of the inline record, the VBlank handler adds 7 and writes rWX (hand 
+DEF wWxShadow                  EQU $d888 ; C 1  WX - 7, seventh byte of the inline record, the VBlank handler adds 7 and writes rWX (hand)
 DEF wWyShadow                  EQU $d889 ; C 1  WY, eighth byte of the inline record, copied to rWY by the VBlank handler; the album text 
 DEF wLycShadow                 EQU $d88a ; C 1  the line of the first mid-frame split: the VBlank handler copies it to rLYC and hSplit1Lat
 DEF wStatShadow                EQU $d88b ; C 1  STAT as Lcd_SetupInline sets it (tenth byte of its inline record), written to rSTAT  (hand
@@ -94,7 +94,7 @@ DEF wMode14_State01_D8EF       EQU $d8ef ; I 1  touched by Mode14_State01 (3), K
 DEF wMode14_State01_D8F0       EQU $d8f0 ; I 1  touched by Mode14_State01 (3), KittHost_TextStep (3), Mode14_State00 (1)
 DEF wMode14_State01_D8F1       EQU $d8f1 ; I 1  touched by Mode14_State01 (3), KittHost_TextStep (3), Mode14_State00 (1)
 DEF wReturnModeB               EQU $d8f2 ; C 1  a mode saved by Mode_SaveReturnD8F2 (b), the mode the print error screen $14 goes back to 
-DEF wReturnStateB              EQU $d8f3 ; C 1  its state, saved by Mode_SaveReturnD8F2 (c)  (hand 2026-11-15)
+DEF wReturnStateB              EQU $d8f3 ; C 1  its state, saved by Mode_SaveReturnD8F2 (c)  (hand)
 DEF wMenu07_CursorUpdate_D8F4  EQU $d8f4 ; I 1  touched by Menu07_CursorUpdate (6), Scratch_CursorUpdate (5), Mode07_StateTable (5)
 DEF wMode01_State02_D8F5       EQU $d8f5 ; I 1  touched by Mode01_State02 (3), Mode00_State04 (1), Mode01_State00 (1)
 DEF wMode01_State05_D8F6       EQU $d8f6 ; I 1  touched by Mode01_State05 (2), Mode00_State04 (1), Mode01_State03 (1)
@@ -138,8 +138,8 @@ DEF wMode06_State1A_D939       EQU $d939 ; I 1  touched by Mode06_State1A (1), P
 DEF wMode06_State1A_D93A       EQU $d93a ; I 1  touched by Mode06_State1A (1), Printing_ObjSpeedFromD939 (1)
 DEF wPrintScript_NextState_D93B EQU $d93b ; I 1  touched by PrintScript_NextState (2), PrintScript_SameState (2), Mode06_State1A (2)
 DEF wPrintScript_NextState_D93C EQU $d93c ; I 1  touched by PrintScript_NextState (2), PrintScript_SameState (2), Mode06_State1A (2)
-DEF wReturnMode                EQU $d93d ; C 1  a mode saved by Mode_SaveReturnD93D (b) for a later Fade_GoToB  (hand 2026-11-15)
-DEF wReturnState               EQU $d93e ; C 1  its state, saved by Mode_SaveReturnD93D (c)  (hand 2026-11-15)
+DEF wReturnMode                EQU $d93d ; C 1  a mode saved by Mode_SaveReturnD93D (b) for a later Fade_GoToB  (hand)
+DEF wReturnState               EQU $d93e ; C 1  its state, saved by Mode_SaveReturnD93D (c)  (hand)
 DEF wMode0F_State0F_D93F       EQU $d93f ; I 1  touched by Mode0F_State0F (2), Mode10_State03 (2), KittHost_TextStep (2)
 DEF wMode10_State03_D940       EQU $d940 ; I 1  touched by Mode10_State03 (2), KittHost_TextStep (2), Mode0F_State00 (1)
 DEF wKittHost_SetTextPtr_D941  EQU $d941 ; I 1  touched by KittHost_SetTextPtr (1), KittHost_NextTextByte (1)
@@ -167,8 +167,8 @@ DEF wScratch_PickCardArt_D95D  EQU $d95d ; I 1  touched by Scratch_PickCardArt (
 DEF wScratch_CursorUpdate_D95E EQU $d95e ; I 1  touched by Scratch_CursorUpdate (1), Mode10_State00 (1)
 DEF wScratch_CursorUpdate_D95F EQU $d95f ; I 1  touched by Scratch_CursorUpdate (1), Scratch_DrawSpots (1)
 DEF wPuzzleBoard               EQU $d960 ; C 16  the 15 puzzle's board, row by row: the piece in each cell (0-14), 15 the empty cell; solve
-DEF wPuzzleEmptyX              EQU $d970 ; C 1  the column of the empty cell (0-3), moved by the slides (core, 2026-11-14)  (hand 2026-11-
-DEF wPuzzleEmptyY              EQU $d971 ; C 1  the row of the empty cell (0-3)  (hand 2026-11-15)
+DEF wPuzzleEmptyX              EQU $d970 ; C 1  the column of the empty cell (0-3), moved by the slides (core)  (hand)
+DEF wPuzzleEmptyY              EQU $d971 ; C 1  the row of the empty cell (0-3)  (hand)
 DEF wPuzzle15_SavePos_D972     EQU $d972 ; I 1  touched by Puzzle15_SavePos (1), Puzzle15_CellAddrPrev (1), Puzzle15_ScreenPosAddrPrev (1)
 DEF wPuzzle15_SavePos_D973     EQU $d973 ; I 1  touched by Puzzle15_SavePos (1), Puzzle15_CellAddrPrev (1), Puzzle15_ScreenPosAddrPrev (1)
 DEF wPuzzleKind                EQU $d974 ; C 1  the puzzle's picture: 0 a drawing, 1 a photo of the album, 2 the live camera (chosen on th
@@ -299,7 +299,7 @@ DEF wCamBootV                  EQU $da45 ; C 5  the Japanese wCamBootV, through 
 DEF wCamBootO                  EQU $da4a ; C 5  the Japanese wCamBootO, through 14 paired access sites (04:4b1e, 04:4b5d, 04:4b9c, 04:4be0
 DEF wCamBootMatrixRef          EQU $da4f ; I 3  the Japanese wCamBootMatrixRef, through 7 paired access sites (04:518a, 04:51d5, 04:520c, 
 DEF wSlotTagOwnerCopy          EQU $da52 ; C 18  the tag of the photo being loaded or stored, first part: Photo_Store copies $DA52-$DAA6 ($
-DEF wSlotTagRecvCounters       EQU $da64 ; I 3  tag offset $F12-$F14, the Japanese reception counters; CardStats_IncDA64 adds to it (hand 
+DEF wSlotTagRecvCounters       EQU $da64 ; I 3  tag offset $F12-$F14, the Japanese reception counters; CardStats_IncDA64 adds to it (hand)
 DEF wSlotTagComment            EQU $da67 ; C 27  tag offset $F15-$F2F: the comment, 3 lines of 9 cells, typed and drawn by AlbumText_Cursor
 DEF wSlotTagCopyFlag           EQU $da85 ; I 1  tag offset $F33 (the Japanese copy flag); Photo_MakeThumbnail / Mode03_State11 write it (h
 DEF wTagImageCheck             EQU $da86 ; I 2  the Japanese wTagImageCheck, through 2 paired access sites (01:479a, 01:47c6); edited copi
@@ -307,9 +307,9 @@ DEF wSlotTagHotspotFields      EQU $da88 ; I 30  tag offset $F36-$F53 (the Japan
 DEF wSlotTagBorder             EQU $daa6 ; I 1  tag offset $F54 (the Japanese border number); read by the album objects (Album_ObjLoadSlot
 DEF wPhotoVectorRam            EQU $daa9 ; C 30  the Japanese wPhotoVectorRam, through 1 paired access site (01:4d86); same code
 DEF wCountTaken                EQU $dac9 ; C 2  photos taken, 4 BCD digits (Counters_AddTaken); the counters block $DAC9-$DADA is loaded f
-DEF wCountErased               EQU $dacb ; C 2  photos thrown away, BCD (Counters_AddErased)  (hand 2026-11-15)
-DEF wCountExchanged            EQU $dacd ; C 2  photos exchanged, BCD (Counters_AddExchanged)  (hand 2026-11-15)
-DEF wCountPrinted              EQU $dacf ; C 2  photos printed, BCD (Counters_AddPrinted)  (hand 2026-11-15)
+DEF wCountErased               EQU $dacb ; C 2  photos thrown away, BCD (Counters_AddErased)  (hand)
+DEF wCountExchanged            EQU $dacd ; C 2  photos exchanged, BCD (Counters_AddExchanged)  (hand)
+DEF wCountPrinted              EQU $dacf ; C 2  photos printed, BCD (Counters_AddPrinted)  (hand)
 DEF wCountReceivedBoy          EQU $dad1 ; C 1  photos received from a boy's camera, BCD up to 99 (Counters_AddReceived, bit 0 of [$CFFF])
 DEF wCountReceivedGirl         EQU $dad2 ; C 1  photos received from a girl's camera, BCD up to 99 (Counters_AddReceived, bit 1 of [$CFFF]
 DEF wKitts                     EQU $dad3 ; C 3  the Kitt counter, 6 BCD digits low byte first (SRAM $100A-$100C): Kitts_Add / Kitts_Subtra
@@ -402,12 +402,12 @@ DEF hImg_ReduceHalf_FF88       EQU $ff88 ; I 2  touched by Img_ReduceHalf (1)
 DEF hBankTmp                   EQU $ff8a ; I 1  the Japanese hBankTmp, through 8 paired access sites (00:235c, 00:2361, 00:2383, 00:2388, 
 DEF hRomBankShadow             EQU $ff8b ; C 1  the Japanese hRomBankShadow, through 17 paired access sites (00:017f, 00:235e, 00:2363, 00
 DEF hSram_Format_FF8C          EQU $ff8c ; I 1  touched by Sram_Format (9), Cam_CalibVector_VerifyChecksum (7), Sram_VerifyPhotoInfo (4)
-DEF hMode                      EQU $ff8d ; C 1  the mode, set by Mode_Set; the main loop dispatches on it (README, mode table)  (hand 2026
-DEF hState                     EQU $ff8e ; C 1  the state of the mode, set by State_Set and by each state  (hand 2026-11-15)
+DEF hMode                      EQU $ff8d ; C 1  the mode, set by Mode_Set; the main loop dispatches on it (README, mode table)  (hand)
+DEF hState                     EQU $ff8e ; C 1  the state of the mode, set by State_Set and by each state  (hand)
 DEF hMode_Set_FF8F             EQU $ff8f ; I 1  touched by Mode_Set (1)
 DEF hMode06_State03_FF90       EQU $ff90 ; I 1  touched by Mode06_State03 (2), State_Set (1), Mode06_State02 (1)
 DEF hMenuMode                  EQU $ff95 ; I 1  the mode a menu item names: the menu cursor objects store it from their 8-byte item record
-DEF hMenuState                 EQU $ff96 ; I 1  the state a menu item names, stored with hMenuMode  (hand 2026-11-15)
+DEF hMenuState                 EQU $ff96 ; I 1  the state a menu item names, stored with hMenuMode  (hand)
 DEF hSerial_SetFarCallback_FF97 EQU $ff97 ; I 1  touched by Serial_SetFarCallback (1), Frame_UpdateAll (1)
 DEF hSerial_SetFarCallback_FF98 EQU $ff98 ; I 1  touched by Serial_SetFarCallback (1), Frame_UpdateAll (1)
 DEF hSerial_SetFarCallback_FF99 EQU $ff99 ; I 1  touched by Serial_SetFarCallback (1), Frame_UpdateAll (1)

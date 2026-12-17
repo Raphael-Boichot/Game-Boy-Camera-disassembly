@@ -15,7 +15,7 @@ same evidence, evidence()) are drawn UNCERTAIN by tools/rom_layout_map.py. This 
   2 tiles / map, C: a copy routine called with a constant source copies them to tile memory / to a BG map (assets/copy_sites_kitty.csv)
   3 sound, C: the first instruction that read them is in bank $0F, the sound driver (trace/cov_kitty_runs.npz, reader)
   4 sprite layouts and object scripts, I: the first instruction that read them is the object engine (00:1F00-00:2242)
-  7 loader tables, C (layout map only, 2026-11-13, roadmap step 10: the Src_ blocks followed into their buffers): the eight stamp
+  7 loader tables, C (layout map only, roadmap step 10: the Src_ blocks followed into their buffers): the eight stamp
     category records of 05:5425 read by Stamp_SelectCategory / Stamp_LoadGfx / Stamp_LoadMask / Stamp_LoadSmallTiles (per
     category: the graphics, bank rec[2] from rec[0-1], pages x [$D9D4] bytes, T_STP; the masks of each of the four variant
     records, bank [$D9E0] (not $00 / $FF), half that length, TBL as the Japanese StampCat masks: copied into $C5A0, inverted into
@@ -24,7 +24,7 @@ same evidence, evidence()) are drawn UNCERTAIN by tools/rom_layout_map.py. This 
     each map, 136 bytes, written into the BG map with $A0 added by Map_Write5PlusA0Safe, MAP)
   8 hand reading, I: assets/leftover_kinds_kitty.csv, one kind per label still left (format of the bytes, the neighbours, the
     Japanese copies; OTHER is code that nothing references)
-  6 owner, I: the kind the owner gives a bank range by eye (assets/layout_kind_owner_kitty.csv, 2026-11-12), for the bytes no rule above
+  6 owner, I: the kind the owner gives a bank range by eye (assets/layout_kind_owner_kitty.csv), for the bytes no rule above
     types; for the layout map only (the names of tools/kitty_data_names.py keep rules 0-4)
 One row per run of equal kind inside one block: bank, start, end (exclusive), kind (T_UI / MAP / SOUND / OAM), ev, label, basis.
 The rest of each block stays UNCERTAIN. Prints the bytes per kind and per evidence (the Kitty README quotes them).
@@ -98,7 +98,7 @@ if __name__ == '__main__':
             for t in R7[B5 + nav + 8 * i_ + 2:B5 + nav + 8 * i_ + 6]:
                 if 2 <= t < 0xF0 and t not in seen: seen.add(t); todo.append(t)
         vis = len({R7[B5 + nav + 8 * i_ + 1] for i_ in seen})       # rows of stamps on screen: the last scroll row shows vis - 1 more
-        n7 = (rec[3] + vis - 1) * d4                                  # (every one of them selected: tools/kitty_stamp_sweep.py, 2026-11-22)
+        n7 = (rec[3] + vis - 1) * d4                                  # (every one of them selected: tools/kitty_stamp_sweep.py)
         put7(off(rec[2], rec[0] | rec[1] << 8), n7, 8)
         for j in range(4):
             q = R7[B5 + p2 + 8 * j:B5 + p2 + 8 * j + 8]
@@ -138,7 +138,7 @@ if __name__ == '__main__':
     EVT = {1: ('C', 'seen in VRAM %s while the core corpora were replayed (tools/kitty_display_track.py)'), 2: ('C', 'copied to %s by a copy routine with a constant source (assets/copy_sites_kitty.csv)'),
            3: ('C', 'first read by the sound driver (bank $0F) in the core runs'), 4: ('I', 'first read by the object engine (00:1F00-00:2242) in the core runs'),
            5: ('C', 'role from its loader: print frame (table 01:687D), camera-frame picture (table 07:41CE) or Super Game Boy transfer (bank $08)'),
-           6: ('I', 'owner, by eye (2026-11-12): the kind of this bank range in assets/layout_kind_owner_kitty.csv'),
+           6: ('I', 'owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv'),
            7: ('C', 'loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)'),
            8: ('I', 'hand reading of the bytes (assets/leftover_kinds_kitty.csv)')}
     rows = []; tot = collections.Counter()

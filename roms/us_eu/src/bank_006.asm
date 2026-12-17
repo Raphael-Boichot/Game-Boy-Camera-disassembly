@@ -573,8 +573,8 @@ jr_006_4367:
 ; Reads: hKeysHeld
 ; Takes the address of: hFrameCounter
 ; ================================================================================================================
-; C: Left / Right arrow sprites; BGB watchpoint pass 2026-10-25: ran only in mode 15 (5632 hits in 16 runs: 15:02
-; x3263 15:06 x1118 15:07 x1251; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: Left / Right arrow sprites; BGB watchpoint pass: ran only in mode 15 (5632 hits in 16 runs: 15:02 x3263 15:06
+; x1118 15:07 x1251; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawArrows::
     ldh a, [hKeysHeld]                            ; $4377
     bit PADB_LEFT, a                              ; $4379
@@ -617,7 +617,7 @@ jr_006_4393:
 ; Called by: Mode15_State02_TimerChoose, Mode15_State06_IntervalChoose
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (8762 hits in 16 runs: 15:02 x6526 15:06 x2236;
+; C: BGB watchpoint pass: ran only in mode 15 (8762 hits in 16 runs: 15:02 x6526 15:06 x2236;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawSecondsSprite::
     cpl                                           ; $439C
@@ -636,7 +636,7 @@ Mode15_DrawSecondsSprite::
 ; Called by: Mode15_State03_TimerConfirm, Mode15_State07_ShotsChoose, Mode15_State08_IntervalConfirm
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (6912 hits in 12 runs: 15:03 x3162 15:07 x2502 15:08 x1248;
+; C: BGB watchpoint pass: ran only in mode 15 (6912 hits in 12 runs: 15:03 x3162 15:07 x2502 15:08 x1248;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawOkSprite::
     ld a, $4d                                     ; $43A6
@@ -653,7 +653,7 @@ Mode15_DrawOkSprite::
 ; Calls: Oam_AddMeta_B01_5D2B
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (2205 hits in 12 runs: 15:03 x1581 15:08 x624;
+; C: BGB watchpoint pass: ran only in mode 15 (2205 hits in 12 runs: 15:03 x1581 15:08 x624;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawBlinkSprite::
     ldh a, [hFrameCounter]                        ; $43AC
@@ -723,8 +723,7 @@ jr_006_43c7:
 ; Called by: Mode15_State05_IntervalInit
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 15 (14 hits in 6 runs: 15:05 x14;
-; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: BGB watchpoint pass: ran only in mode 15 (14 hits in 6 runs: 15:05 x14; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawTwoDigitsInterval::
     ld c, $00                                     ; $43F3
 
@@ -766,8 +765,8 @@ jr_006_43fe:
 ; Called by: Mode15_State05_IntervalInit, Mode15_State06_IntervalChoose
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: interval text in tile writes; BGB watchpoint pass 2026-10-25: ran only in mode 15 (18 hits in 6 runs: 15:05 x14
-; 15:06 x4; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: interval text in tile writes; BGB watchpoint pass: ran only in mode 15 (18 hits in 6 runs: 15:05 x14 15:06 x4;
+; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawIntervalText::
     and a                                         ; $4422
     jr nz, jr_006_4456                            ; $4423
@@ -1017,7 +1016,7 @@ Mode16_State01_Redraw::
 ; Address taken by: Mode16_State01_Redraw
 ; ================================================================================================================
 ; C: 4 bytes: menu item (wOptMenuCursor) -> state that Mode16_State01_Redraw (06:45F7) resumes after rebuilding the
-; screen: 03 TRICK LENSES, 04 MONTAGE, 05 PANORAMA, 06 GAME FACE (read 2026-10-25)
+; screen: 03 TRICK LENSES, 04 MONTAGE, 05 PANORAMA, 06 GAME FACE (read)
 Mode16_RedrawStateTbl::
     db $03, $04, $05, $06
 
@@ -1085,7 +1084,7 @@ jr_006_4640:
 ; Address taken by: Mode16_State02_MainMenu
 ; ================================================================================================================
 ; C: 4 bytes: menu item -> state of its sub-screen when A is pressed (03-06), read by Mode16_State02_MainMenu
-; (06:4631); a value of $22 or more would be refused with sound $0B, none is (read 2026-10-25)
+; (06:4631); a value of $22 or more would be refused with sound $0B, none is (read)
 Mode16_ItemStateTbl::
     db $03, $04, $05, $06
 
@@ -1098,7 +1097,7 @@ Mode16_ItemStateTbl::
 ; Address taken by: Mode16_State02_MainMenu
 ; ================================================================================================================
 ; C: 4 x {y; x} of the cursor of the four MAGIC items: y = $4C / $5C / $6C / $7C, x = $30; Mode16_DrawCursorFromTable
-; (06:4A70) from Mode16_State02_MainMenu (read 2026-10-25)
+; (06:4A70) from Mode16_State02_MainMenu (read)
 Mode16_MenuCursorPosTbl::
     db $4c, $30, $5c, $30, $6c, $30, $7c, $30
 
@@ -1114,8 +1113,8 @@ Mode16_MenuCursorPosTbl::
 ; Takes the address of: wOpt1Row, wOpt1Value
 ; Listed in: Mode16_StateTable
 ; ================================================================================================================
-; C: option 1 (opt1_row / opt1_value); BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 03 (6460 hits in
-; 14 runs: 16:03 x6460; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: option 1 (opt1_row / opt1_value); BGB watchpoint pass: ran only in mode 16 and state 03 (6460 hits in 14 runs:
+; 16:03 x6460; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State03_TrickLensesMenu::
     call Mode16_DrawCaptionBlink                  ; $465C
     ld hl, wOpt1Row                               ; $465F
@@ -1176,8 +1175,8 @@ jr_006_46ac:
 ; Address taken by: Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the TRICK LENSES sub-screen (y = $60 / $68 / $70, x = $37); only entry 0 is read
-; because the row wOpt1Row never leaves 0 (Mode16_StepRow with C = 0) (read 2026-10-25); L3 same: the readers here
-; (Mode16_State03_TrickLensesMenu) are the readers of the same name in the ...
+; because the row wOpt1Row never leaves 0 (Mode16_StepRow with C = 0) (read); L3 same: the readers here
+; (Mode16_State03_TrickLensesMenu) are the readers of the same name in the Japanese ...
 Mode16_TrickLensRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
@@ -1190,8 +1189,8 @@ Mode16_TrickLensRowPosTbl::
 ; Address taken by: Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
 ; C: 9 x {OAM list id; OAM list id or $FF} drawn at (x, y) = ($60, $60) by Mode16_DrawIcon (06:4AA3) for wOpt1Value
-; 0-8, $FF = no second list (read 2026-10-25); L3 same: the readers here (Mode16_State03_TrickLensesMenu) are the
-; readers of the same name in the Japanese listing
+; 0-8, $FF = no second list (read); L3 same: the readers here (Mode16_State03_TrickLensesMenu) are the readers of the
+; same name in the Japanese listing
 Mode16_TrickLensIconTbl::
     db $35, $ff, $36, $ff, $37, $ff, $38, $ff, $39, $ff, $3a, $ff, $3b, $ff, $3c, $ff
     db $3d, $ff
@@ -1206,7 +1205,7 @@ Mode16_TrickLensIconTbl::
 ; Address taken by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
 ; C: 9 x {lo; hi; bank} = 0D:6000 6100 6300 6200 6400 6500 6600 6700 6800 (the Gfx_0D_*_Icon06_46EF rows):
-; Mode16_LoadIconTiles (06:4B23) copies $100 B of the entry wOpt1Value to $9300; one table of 27 B (read 2026-10-25)
+; Mode16_LoadIconTiles (06:4B23) copies $100 B of the entry wOpt1Value to $9300; one table of 27 B (read)
 Mode16_TrickLensIconSrcTbl::
     dwb Gfx_0D_6000_Icon06_46E6
     dwb Gfx_0D_6100_Icon06_46E6
@@ -1230,8 +1229,8 @@ Mode16_TrickLensIconSrcTbl::
 ; Takes the address of: wOpt2Row, wOpt2Value
 ; Listed in: Mode16_StateTable
 ; ================================================================================================================
-; C: option 2 (opt2_row / opt2_value); BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 04 (1914 hits in
-; 4 runs: 16:04 x1914; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: option 2 (opt2_row / opt2_value); BGB watchpoint pass: ran only in mode 16 and state 04 (1914 hits in 4 runs:
+; 16:04 x1914; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State04_MontageMenu::
     call Mode16_DrawCaptionBlink                  ; $4701
     ld hl, wOpt2Row                               ; $4704
@@ -1290,8 +1289,8 @@ jr_006_4750:
 ; Address taken by: Mode16_State04_MontageMenu
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the MONTAGE sub-screen (same bytes as Mode16_TrickLensRowPosTbl); only entry 0 is
-; read, wOpt2Row never leaves 0 (read 2026-10-25); L3 same: the readers here (Mode16_State04_MontageMenu) are the
-; readers of the same name in the Japanese listing
+; read, wOpt2Row never leaves 0 (read); L3 same: the readers here (Mode16_State04_MontageMenu) are the readers of the
+; same name in the Japanese listing
 Mode16_MontageRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
@@ -1303,8 +1302,8 @@ Mode16_MontageRowPosTbl::
 ; Shown on: mode $16 state $04 (SHUTTERBUG menu - montage menu)
 ; Address taken by: Mode16_State04_MontageMenu
 ; ================================================================================================================
-; C: 7 x {OAM list id; OAM list id or $FF} drawn by Mode16_DrawIcon for wOpt2Value 0-6 (read 2026-10-25); L3 same: the
-; readers here (Mode16_State04_MontageMenu) are the readers of the same name in the Japanese listing
+; C: 7 x {OAM list id; OAM list id or $FF} drawn by Mode16_DrawIcon for wOpt2Value 0-6 (read); L3 same: the readers
+; here (Mode16_State04_MontageMenu) are the readers of the same name in the Japanese listing
 Mode16_MontageIconTbl::
     db $35, $ff, $36, $ff, $37, $ff, $38, $ff, $39, $ff, $3a, $ff, $3b, $ff
 
@@ -1318,7 +1317,7 @@ Mode16_MontageIconTbl::
 ; Address taken by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State04_MontageMenu
 ; ================================================================================================================
 ; C: 7 x {lo; hi; bank} = 0D:6900-6F00 (the Gfx_0D_*_Icon06_478F rows): Mode16_LoadIconTiles copies $100 B of the
-; entry wOpt2Value to $9400 (read 2026-10-25)
+; entry wOpt2Value to $9400 (read)
 Mode16_MontageIconSrcTbl::
     dwb Gfx_0D_6900_Icon06_4786
     dwb Gfx_0D_6A00_Icon06_4786
@@ -1342,8 +1341,8 @@ Mode16_MontageIconSrcTbl::
 ; Takes the address of: wOpt3Cursor, wOpt3ToggleA
 ; Listed in: Mode16_StateTable
 ; ================================================================================================================
-; C: option 3 (two toggles); BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 05 (22910 hits in 13 runs:
-; 16:05 x22910; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: option 3 (two toggles); BGB watchpoint pass: ran only in mode 16 and state 05 (22910 hits in 13 runs: 16:05
+; x22910; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State05_PanoramaMenu::
     call Mode16_DrawPanoramaHint                  ; $479B
     ld hl, wOpt3Cursor                            ; $479E
@@ -1400,7 +1399,7 @@ jr_006_47e0:
 ; Calls: Oam_AddMeta_B02_52BD
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
+; C: BGB watchpoint pass: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawPanoramaHint::
     ldh a, [hFrameCounter]                        ; $4802
@@ -1437,7 +1436,7 @@ jr_006_4819:
 ; Reads: hFrameCounter, wOpt3Cursor, wOpt3ToggleA, wOpt3ToggleB
 ; Takes the address of: wOpt3ToggleA
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
+; C: BGB watchpoint pass: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode16_DrawPanoramaToggles::
@@ -1486,8 +1485,8 @@ jr_006_4860:
 ; Address taken by: Mode16_State05_PanoramaMenu
 ; ================================================================================================================
 ; C: 4 x {y; x} of the row cursor of the PANORAMA sub-screen (y = $60 / $68 / $70 / $78, x = $37);
-; Mode16_State05_PanoramaMenu (06:47C1) limits the row $D5E8 to 0-1, so entries 2-3 are not read by it (read
-; 2026-10-25); L3 same: the readers here (Mode16_State05_PanoramaMenu) are the readers of the same ...
+; Mode16_State05_PanoramaMenu (06:47C1) limits the row $D5E8 to 0-1, so entries 2-3 are not read by it (read); L3
+; same: the readers here (Mode16_State05_PanoramaMenu) are the readers of the same name in the ...
 Mode16_PanoramaRowPosTbl::
     db $60, $36, $68, $36, $70, $36, $78, $36
 
@@ -1505,9 +1504,9 @@ Mode16_PanoramaRowPosTbl::
 ; Takes the address of: wOpt4Cursor
 ; Listed in: Mode16_StateTable
 ; ================================================================================================================
-; C: option 4: game or Game Face editor; BGB watchpoint pass 2026-10-25: ran only in mode 16 and state 06 (6704 hits
-; in 7 runs: 16:06 x6704; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's
-; coverage run and at most a quarter of its Japanese instructions are unpaired
+; C: option 4: game or Game Face editor; BGB watchpoint pass: ran only in mode 16 and state 06 (6704 hits in 7 runs:
+; 16:06 x6704; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and
+; at most a quarter of its Japanese instructions are unpaired
 Mode16_State06_GameFaceMenu::
     ld hl, wOpt4Cursor                            ; $4871
     ld c, $02                                     ; $4874
@@ -1593,8 +1592,8 @@ jr_006_48eb:
 ; Address taken by: Mode16_State06_GameFaceMenu
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the GAME FACE page; row 2 (the hidden third choice) is reachable only while
-; Select is held (06:487A, README 16.15) (read 2026-10-25); L3 same: the readers here (Mode16_State06_GameFaceMenu)
-; are the readers of the same name in the Japanese listing
+; Select is held (06:487A, README 16.15) (read); L3 same: the readers here (Mode16_State06_GameFaceMenu) are the
+; readers of the same name in the Japanese listing
 Mode16_GameFaceRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
@@ -1832,7 +1831,7 @@ jr_006_4a85:
 ; Address taken by: Mode16_DrawCursorFromTable
 ; ================================================================================================================
 ; C: 4 x {OAM list id; ticks} = $30, $31, $32, $31, 9 ticks each: the animated cursor of Mode16_DrawCursorFromTable,
-; frame wCursorAnimFrame and 3, tick wCursorAnimTick (read 2026-10-25)
+; frame wCursorAnimFrame and 3, tick wCursorAnimTick (read)
 Mode16_CursorAnimTbl::
     db $30, $09, $31, $09, $32, $09, $31, $09
 
@@ -1844,7 +1843,7 @@ Mode16_CursorAnimTbl::
 ; Called by: Mode16_State03_TrickLensesMenu, Mode16_State04_MontageMenu
 ; Calls: Oam_AddMeta_B02_52BD
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (8374 hits in 17 runs: 16:03 x6460 16:04 x1914;
+; C: BGB watchpoint pass: ran only in mode 16 (8374 hits in 17 runs: 16:03 x6460 16:04 x1914;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawIcon::
     sla a                                         ; $4A92
@@ -1954,7 +1953,7 @@ jr_006_4adc:
 ; ================================================================================================================
 ; I: leftover: the Japanese Mode16_LoadPageTiles (JP 06:4AF8) reassembled here (address operands moved, other bytes
 ; equal), and nothing in this build calls it; the SHUTTERBUG menu of this build loads its pages otherwise. Dead root,
-; assembled as code tagged unused; L3 2026-11-01: all 19 instructions pair ...
+; assembled as code tagged unused; L3: all 19 instructions pair with the ...
 Unused_Mode16_LoadPageTiles::
     ld a, [wOptMenuCursor]                        ; $4AE7
     ld c, a                                       ; $4AEA
@@ -1985,7 +1984,7 @@ Unused_Mode16_LoadPageTiles::
 ; Address taken by: Unused_Mode16_LoadPageTiles
 ; ================================================================================================================
 ; C: 4 x {lo; hi; bank} = 0D:5A80 5800 5580 5300 (the Gfx_0D_*_Strip06_4B17 rows): Mode16_LoadPageTiles (06:4AF8)
-; copies $280 B of the entry wOptMenuCursor to $9000 (read 2026-10-25)
+; copies $280 B of the entry wOptMenuCursor to $9000 (read)
 Mode16_PageTilesSrcTbl::
     dwb Gfx_0D_5A80_Strip06_4B06
     dwb Gfx_0D_5800_Strip06_4B06
@@ -2001,8 +2000,8 @@ Mode16_PageTilesSrcTbl::
 ;     Mode16_State04_MontageMenu
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (172 hits in 24 runs: 16:00 x100 16:01 x56 16:03 x10 16:04
-; x6; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: BGB watchpoint pass: ran only in mode 16 (172 hits in 24 runs: 16:00 x100 16:01 x56 16:03 x10 16:04 x6;
+; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_LoadIconTiles::
     ld c, a                                       ; $4B12
     sla a                                         ; $4B13
@@ -2072,8 +2071,8 @@ Mode16_BuildOptionList::
 ; Address taken by: Mode16_BuildOptionList
 ; ================================================================================================================
 ; C: 4 x {lo; hi; bank} = 25:71A0, 25:50C0, 24:63A0, 25:5360 (Map_*_Mode16_OptionPage0-3): Mode16_BuildOptionList
-; (06:4B43) copies $200 B of the entry wOptMenuCursor to $9840; far pointers to maps, not a map (read 2026-10-25); L3
-; same: the readers here (Mode16_BuildOptionList) are the readers of the ...
+; (06:4B43) copies $200 B of the entry wOptMenuCursor to $9840; far pointers to maps, not a map (read); L3 same: the
+; readers here (Mode16_BuildOptionList) are the readers of the same name in ...
 Mode16_OptionMapSrcTbl::
     dw Map_25_6F20_Mode16_OptionPage0_HeadRows + $20
     db BANK(Map_25_6F20_Mode16_OptionPage0_HeadRows)
@@ -2120,7 +2119,7 @@ Mode16_BuildList0::
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Listed in: Mode16_BuilderTbl
 ; ================================================================================================================
-; C: two rows; BGB watchpoint pass 2026-10-25: ran only in mode 16 (8 hits in 4 runs: 16:04 x8;
+; C: two rows; BGB watchpoint pass: ran only in mode 16 (8 hits in 4 runs: 16:04 x8;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_BuildList2::
     ld bc, $0002                                  ; $4B6B
@@ -2196,7 +2195,7 @@ jr_006_4bad:
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Listed in: Mode16_BuilderTbl
 ; ================================================================================================================
-; C: four rows; BGB watchpoint pass 2026-10-25: ran only in mode 16 (34 hits in 13 runs: 16:01 x8 16:05 x26;
+; C: four rows; BGB watchpoint pass: ran only in mode 16 (34 hits in 13 runs: 16:01 x8 16:05 x26;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_BuildList4::
     ld bc, $0002                                  ; $4BBF
@@ -2272,7 +2271,7 @@ jr_006_4c01:
 ; Calls: Vram_CopyFromBank, Wait_Frames
 ; Listed in: Mode16_BuilderTbl
 ; ================================================================================================================
-; C: six rows; BGB watchpoint pass 2026-10-25: ran only in mode 16 (38 hits in 7 runs: 16:01 x8 16:06 x30;
+; C: six rows; BGB watchpoint pass: ran only in mode 16 (38 hits in 7 runs: 16:01 x8 16:06 x30;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_BuildList6::
     ld bc, $0002                                  ; $4C13
@@ -2359,7 +2358,7 @@ jr_006_4c64:
 ; Calls: Oam_AddMeta_B02_52BD
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 16 (4187 hits in 17 runs: 16:03 x3230 16:04 x957;
+; C: BGB watchpoint pass: ran only in mode 16 (4187 hits in 17 runs: 16:03 x3230 16:04 x957;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawCaptionBlink::
     ldh a, [hFrameCounter]                        ; $4C76
@@ -2646,8 +2645,7 @@ jr_006_4e21:
 ; Called by: Mode17_State01_LayoutChoose
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_DrawLayoutBlink::
     ldh a, [hFrameCounter]                        ; $4E2F
     bit 4, a                                      ; $4E31
@@ -2693,8 +2691,8 @@ Compose_DrawLayoutCursor::
 ;     split pick4), mode $17 state $07 (COMPOSE - split confirm) (+ 4 more)
 ; Address taken by: Compose_DrawLayoutCursor
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Compose_DrawLayoutCursor. L3 pass 2026-10-26: read in BGB in 19 replay(s) of
-; the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by Compose_DrawLayoutCursor. L3 pass: read in BGB in 19 replay(s) of the organic
+; corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_DrawLayoutCursor_Tbl4E4B::
     db $10, $10, $4c, $10, $60, $4d
 
@@ -2783,8 +2781,8 @@ jr_006_4eb8:
 ; Shown on: mode $17 state $02 (COMPOSE - split cursor)
 ; Address taken by: Mode17_State02_Split_Cursor
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by Mode17_State02_Split_Cursor. L3 pass 2026-10-26: read in BGB in 16 replay(s)
-; of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by Mode17_State02_Split_Cursor. L3 pass: read in BGB in 16 replay(s) of the
+; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State02_Split_Cursor_Tbl4EC8::
     db $03, $04, $05, $06
 
@@ -2888,8 +2886,8 @@ Compose_Split_DrawCursor::
 ; Shown on: mode $17 state $02 (COMPOSE - split cursor)
 ; Address taken by: Compose_Split_DrawCursor
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by Compose_Split_DrawCursor. L3 pass 2026-10-26: read in BGB in 18 replay(s) of
-; the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, bytes; referenced by Compose_Split_DrawCursor. L3 pass: read in BGB in 18 replay(s) of the organic
+; corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_Split_DrawCursor_Tbl4F3A::
     db $28, $08, $50, $08, $28, $78, $50, $78
 
@@ -2942,8 +2940,8 @@ jr_006_4f5b:
 ; Shown on: mode $17 state $03 (COMPOSE - split pick1)
 ; Address taken by: Mode17_State03_Split_Pick1
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Mode17_State03_Split_Pick1. L3 pass 2026-10-26: read in BGB in 16
-; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by Mode17_State03_Split_Pick1. L3 pass: read in BGB in 16 replay(s) of the
+; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State03_Split_Pick1_PtrTbl4F79::
     dw $4a49
     dw $4a4b
@@ -2995,8 +2993,8 @@ jr_006_4f96:
 ; Shown on: mode $17 state $04 (COMPOSE - split pick2)
 ; Address taken by: Mode17_State04_Split_Pick2
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Mode17_State04_Split_Pick2. L3 pass 2026-10-26: read in BGB in 2
-; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by Mode17_State04_Split_Pick2. L3 pass: read in BGB in 2 replay(s) of the
+; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State04_Split_Pick2_PtrTbl4FB4::
     dw $4a49
     dw $4a4b
@@ -3048,8 +3046,8 @@ jr_006_4fd1:
 ; Shown on: mode $17 state $05 (COMPOSE - split pick3)
 ; Address taken by: Mode17_State05_Split_Pick3
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Mode17_State05_Split_Pick3. L3 pass 2026-10-26: read in BGB in 1
-; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by Mode17_State05_Split_Pick3. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State05_Split_Pick3_PtrTbl4FEF::
     dw $504f
     dw $5051
@@ -3101,8 +3099,8 @@ jr_006_500c:
 ; Shown on: mode $17 state $06 (COMPOSE - split pick4)
 ; Address taken by: Mode17_State06_Split_Pick4
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Mode17_State06_Split_Pick4. L3 pass 2026-10-26: read in BGB in 1
-; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by Mode17_State06_Split_Pick4. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State06_Split_Pick4_PtrTbl502A::
     dw $504f
     dw $5051
@@ -3166,8 +3164,7 @@ jr_006_5065:
 ; Calls: Oam_AddMeta_B02_52BD
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_Split_DrawMakeBlink::
     ldh a, [hFrameCounter]                        ; $5075
     bit 4, a                                      ; $5077
@@ -3355,8 +3352,8 @@ jr_006_51ba:
 ; Shown on: mode $17 state $0A (COMPOSE - fusion cursor)
 ; Address taken by: Mode17_State0A_Fusion_Cursor
 ; ================================================================================================================
-; C: auto: 2 bytes, bytes; referenced by Mode17_State0A_Fusion_Cursor. L3 pass 2026-10-26: read in BGB in 1 replay(s)
-; of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 2 bytes, bytes; referenced by Mode17_State0A_Fusion_Cursor. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State0A_Fusion_Cursor_Tbl51CA::
     dw $0c0b
 
@@ -3437,8 +3434,8 @@ Compose_Fusion_DrawCursor::
 ; Shown on: mode $17 state $0A (COMPOSE - fusion cursor)
 ; Address taken by: Compose_Fusion_DrawCursor
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by Compose_Fusion_DrawCursor. L3 pass 2026-10-26: read in BGB in 4 replay(s) of
-; the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by Compose_Fusion_DrawCursor. L3 pass: read in BGB in 4 replay(s) of the organic
+; corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_Fusion_DrawCursor_Tbl5216::
     db $28, $08, $28, $78
 
@@ -3489,8 +3486,8 @@ jr_006_5233:
 ; Shown on: mode $17 state $0B (COMPOSE - fusion pick1)
 ; Address taken by: Mode17_State0B_Fusion_Pick1
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Mode17_State0B_Fusion_Pick1. L3 pass 2026-10-26: read in BGB in 1
-; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by Mode17_State0B_Fusion_Pick1. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Mode17_State0B_Fusion_Pick1_PtrTbl5251::
     dw $4a49
     dw $4a4b
@@ -3542,9 +3539,9 @@ jr_006_526e:
 ; Shown on: mode $17 state $0C (COMPOSE - fusion pick2)
 ; Address taken by: Mode17_State0C_Fusion_Pick2
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Mode17_State0C_Fusion_Pick2. L3 pass 2026-10-26: not reached by the 206
-; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
-; mode 17)
+; C: auto: 4 bytes, word table; referenced by Mode17_State0C_Fusion_Pick2. L3 pass: not reached by the 206 BGB
+; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
+; 17)
 Mode17_State0C_Fusion_Pick2_PtrTbl528C::
     dw $504f
     dw $5051
@@ -3607,8 +3604,7 @@ jr_006_52c7:
 ; Calls: Oam_AddMeta_B02_52BD
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_Fusion_DrawMakeBlink::
     ldh a, [hFrameCounter]                        ; $52D7
     bit 4, a                                      ; $52D9
@@ -4107,8 +4103,7 @@ jr_006_5630:
 ; Called by: Compose_LoadFusionPreview1
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_WriteLineSkipLine::
     ld a, [de]                                    ; $5637
     call Vram_WriteByteSafe                       ; $5638
@@ -4180,8 +4175,7 @@ jr_006_5677:
 ; Called by: Compose_LoadFusionPreview2
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_WriteLineSkipLineB::
     ld a, [de]                                    ; $567E
     call Vram_WriteByteSafe                       ; $567F
@@ -4404,8 +4398,7 @@ jr_006_575a:
 ; Calls: Oam_AddMeta_B02_52BD
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 16 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 16 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Compose_DrawPhotoCursor::
     ldh a, [hFrameCounter]                        ; $576B
     srl a                                         ; $576D
@@ -4466,8 +4459,8 @@ jr_006_577f:
 ; Shown on: mode $17 state $0E (COMPOSE - fusion build)
 ; Address taken by: Compose_BuildFusion
 ; ================================================================================================================
-; C: auto: 14 bytes, bytes; referenced by Compose_BuildFusion. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 17)
+; C: auto: 14 bytes, bytes; referenced by Compose_BuildFusion. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 17)
 Compose_BuildFusion_Tbl57A4::
     db $90, $91, $92, $93, $94, $95, $96, $97, $88, $80, $81, $82, $83, $84
 
@@ -4483,7 +4476,7 @@ Compose_BuildFusion_Tbl57A4::
 ; Writes: hFarcallAArg
 ; Takes the address of: wBlendRows
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_FusionLoadRows::
     push hl                                       ; $57B2
@@ -4520,8 +4513,8 @@ Compose_FusionLoadRows::
 ; Writes: hScratchA, hScratchB
 ; Takes the address of: wBlendRows
 ; ================================================================================================================
-; C: 2:1 reduction of the rows (mask $55 / $80). L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: 2:1 reduction of the rows (mask $55 / $80). L3 pass: not reached by the 206 BGB replays; executed in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz)
 Compose_FusionMerge::
     ld hl, wBlendRows                             ; $57E5
     ld de, wBlendRows + $100                      ; $57E8
@@ -4674,7 +4667,7 @@ Compose_BuildSplit::
 ; Writes: hFarcallAArg
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_SplitQuadrant::
     push hl                                       ; $58AF
@@ -4726,8 +4719,8 @@ jr_006_58da:
 ; Calls: Vram_CopyFromBank
 ; Reads: wPhotoCount
 ; ================================================================================================================
-; C: photo_count + 1 as digits. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs
-; of the core emulator (coverage/results/merged_state/cov.npz)
+; C: photo_count + 1 as digits. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz)
 Compose_DrawFreeCount::
     ld c, $00                                     ; $58E0
     ld a, [wPhotoCount]                           ; $58E2
@@ -4779,7 +4772,7 @@ jr_006_58ef:
 ; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
 ; Writes: wJitterX, wJitterY
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_DrawJitter::
     ; Every other frame two new random numbers.
@@ -5063,8 +5056,7 @@ jr_006_5a99:
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52BD
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (56 hits in 3 runs: 18:03 x56;
-; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: BGB watchpoint pass: ran only in mode 18 (56 hits in 3 runs: 18:03 x56; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawPrintLabel::
     ld bc, $1662                                  ; $5ABD
     ld a, $5c                                     ; $5AC0
@@ -5080,8 +5072,7 @@ Mode18_DrawPrintLabel::
 ; Called by: Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52BD
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (50 hits in 4 runs: 18:03 x50;
-; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: BGB watchpoint pass: ran only in mode 18 (50 hits in 4 runs: 18:03 x50; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawCancelLabel::
     ld bc, $1673                                  ; $5AC6
     ld a, $5d                                     ; $5AC9
@@ -5213,7 +5204,7 @@ jr_006_5b3d:
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
+; C: BGB watchpoint pass: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_H_MoveSlot::
     bit 5, b                                      ; $5B45
@@ -5247,7 +5238,7 @@ jr_006_5b54:
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick1_Input
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
+; C: BGB watchpoint pass: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_H_ChangePhoto::
     bit 7, b                                      ; $5B63
@@ -5324,7 +5315,7 @@ jr_006_5ba6:
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
+; C: BGB watchpoint pass: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_V_MoveSlot::
     bit 6, b                                      ; $5BAE
@@ -5357,7 +5348,7 @@ jr_006_5bbd:
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_Pick2_Input
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
+; C: BGB watchpoint pass: ran only in mode 18 (13800 hits in 3 runs: 18:02 x13800;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_V_ChangePhoto::
     bit 5, b                                      ; $5BCC
@@ -5396,7 +5387,7 @@ jr_006_5bde:
 ; Reads: wSelCursorFrame, wSelCursorTick, wSelSlot
 ; Writes: wSelCursorFrame, wSelCursorTick
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (1048 hits in 8 runs: 18:01 x1048;
+; C: BGB watchpoint pass: ran only in mode 18 (1048 hits in 8 runs: 18:01 x1048;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick1_DrawCursor::
     ld a, [wSelSlot]                              ; $5BEE
@@ -5447,7 +5438,7 @@ jr_006_5c20:
 ; Address taken by: Mode18_Pick1_DrawCursor
 ; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the first panorama pick: one row, y = $18, x = $10 / $30 / $50 / $70, indexed by
-; wSelSlot in Mode18_Pick1_DrawCursor (06:5C07) (read 2026-10-25)
+; wSelSlot in Mode18_Pick1_DrawCursor (06:5C07) (read)
 Mode18_Pick1_SlotPosTbl::
     db $18, $10, $18, $30, $18, $50, $18, $70
 
@@ -5460,7 +5451,7 @@ Mode18_Pick1_SlotPosTbl::
 ; Address taken by: Mode18_Pick1_DrawCursor
 ; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $54, $55, $56, 5 ticks each, then $FF (loop to frame 0): frame wSelCursorFrame, tick
-; wSelCursorTick (06:5C16) (read 2026-10-25)
+; wSelCursorTick (06:5C16) (read)
 Mode18_Pick1_CursorAnimTbl::
     db $54, $05, $55, $05, $56, $05, $ff
 
@@ -5474,7 +5465,7 @@ Mode18_Pick1_CursorAnimTbl::
 ; Reads: wSelCursorFrame, wSelCursorTick, wSelSlot
 ; Writes: wSelCursorFrame, wSelCursorTick
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (6900 hits in 3 runs: 18:02 x6900;
+; C: BGB watchpoint pass: ran only in mode 18 (6900 hits in 3 runs: 18:02 x6900;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick2_DrawCursor::
     ld a, [wSelSlot]                              ; $5C34
@@ -5525,7 +5516,7 @@ jr_006_5c66:
 ; Address taken by: Mode18_Pick2_DrawCursor
 ; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the second panorama pick: one column, x = $70, y = $18 / $34 / $50 / $6C,
-; indexed by wSelSlot in Mode18_Pick2_DrawCursor (06:5C4D); byte pairs, not words (read 2026-10-25)
+; indexed by wSelSlot in Mode18_Pick2_DrawCursor (06:5C4D); byte pairs, not words (read)
 Mode18_Pick2_SlotPosTbl::
     dw $7018
     dw $7034
@@ -5541,7 +5532,7 @@ Mode18_Pick2_SlotPosTbl::
 ; Address taken by: Mode18_Pick2_DrawCursor
 ; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $57, $58, $59, 5 ticks each, then $FF (loop): read by Mode18_Pick2_DrawCursor
-; (06:5C5C) (read 2026-10-25)
+; (06:5C5C) (read)
 Mode18_Pick2_CursorAnimTbl::
     db $57, $05, $58, $05, $59, $05, $ff
 
@@ -5553,8 +5544,8 @@ Mode18_Pick2_CursorAnimTbl::
 ; Called by: Mode18_State00_Init, Mode18_State01_Horizontal, Mode18_State02_Vertical, Mode18_State03_PrintOrCancel
 ; Calls: Oam_AddMeta_B02_52BD
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (16140 hits in 9 runs: 18:00 x28 18:01 x2096 18:02 x13800
-; 18:03 x216; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: BGB watchpoint pass: ran only in mode 18 (16140 hits in 9 runs: 18:00 x28 18:01 x2096 18:02 x13800 18:03 x216;
+; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawArrows::
     ld bc, $7034                                  ; $5C7A
     ld a, $5a                                     ; $5C7D
@@ -5574,8 +5565,7 @@ Mode18_DrawArrows::
 ; Calls: Mode18_LoadThumb
 ; Takes the address of: wBurstPhotos
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (28 hits in 9 runs: 18:00 x28;
-; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: BGB watchpoint pass: ran only in mode 18 (28 hits in 9 runs: 18:00 x28; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_LoadAllThumbs::
     ld hl, wBurstPhotos                           ; $5C8B
     ld c, $00                                     ; $5C8E
@@ -5743,7 +5733,7 @@ jr_006_5d2b:
 ; Address taken by: Mode18_LoadThumb
 ; ================================================================================================================
 ; C: 2 sets x 4 words ([$D5EA] x 8 + 2 x thumbnail): the VRAM destination of each thumbnail, $9200 $9300 $9400 $9500 /
-; $9500 $8D00 $9600 $8E00; the sources are the records of Mode18_LoadThumb_Tbl5D54 (read 2026-10-19)
+; $9500 $8D00 $9600 $8E00; the sources are the records of Mode18_LoadThumb_Tbl5D54 (read)
 Mode18_LoadThumb_Tbl5D33::
     dw $9200
     dw $9300
@@ -5784,7 +5774,7 @@ Mode18_LoadThumb_Tbl5D43::
 ; Called by: Mode18_Pick1_Input, Mode18_Pick2_Input, Mode18_State00_Init
 ; Calls: Mode18_LoadTileIndexed, Vram_CopyFromBank
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (44 hits in 9 runs: 18:00 x28 18:01 x16;
+; C: BGB watchpoint pass: ran only in mode 18 (44 hits in 9 runs: 18:00 x28 18:01 x16;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawSlotNumber::
     push af                                       ; $5D5B
@@ -5850,7 +5840,7 @@ jr_006_5da4:
 ; Called by: Mode18_DrawSlotNumber
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 18 (78 hits in 3 runs: 18:00 x30 18:01 x48;
+; C: BGB watchpoint pass: ran only in mode 18 (78 hits in 3 runs: 18:00 x30 18:01 x48;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_LoadTileIndexed::
     swap a                                        ; $5DC6
@@ -6277,8 +6267,7 @@ jr_006_60c0:
 ; Jumped to from: Mode14_State01_LiveView
 ; Calls: Shoot_DrawOptionPanel
 ; ================================================================================================================
-; C: bit 2 of $FFA8: sfx 6, draws the option panel and goes to state 4 (the options page) (branch target; code read
-; 2026-10-19)
+; C: bit 2 of $FFA8: sfx 6, draws the option panel and goes to state 4 (the options page) (branch target; code read)
 Mode14_State01_LiveView_OptionKey::
     bit 2, a                                      ; $60CB
     ret z                                         ; $60CD
@@ -6298,8 +6287,8 @@ Mode14_State01_LiveView_OptionKey::
 ;     option palette), mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_CallVariantHandler, Shoot_SetupCapture
 ; ================================================================================================================
-; C: auto: 88 bytes, bytes; referenced by Shoot_CallVariantHandler, Shoot_SetupCapture. L3 pass 2026-10-26: read in
-; BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 88 bytes, bytes; referenced by Shoot_CallVariantHandler, Shoot_SetupCapture. L3 pass: read in BGB in 71
+; replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_CallVariantHandler_Tbl60DE::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $01, $01, $01, $01
     db $02, $02, $02, $02, $03, $03, $03, $03, $04, $04, $04, $04, $05, $05, $05, $05
@@ -6452,8 +6441,7 @@ jr_006_61a8:
 ; Called by: Mode14_State01_LiveView_OptionKey
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawOptionPanel::
     call Oam_ClearShadow                          ; $61DA
     rst Rst08_WaitVBlank                          ; $61DD
@@ -6530,8 +6518,8 @@ Shoot_DrawBrightnessMark::
 ; Reads: wCamContrastRow
 ; ================================================================================================================
 ; C: draws the CONTRAST mark at X = ((row - 1) x 200 + 16) / 32 + $25 from wCamContrastRow (renamed from
-; Shoot_BrightnessMarkAddr, owner 2026-12-13); called by Mode14_State01_LiveView; 18 of its 19 instructions are the
-; Japanese ones (code_map same / operand)
+; Shoot_BrightnessMarkAddr, owner); called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones
+; (code_map same / operand)
 Shoot_DrawContrastMark::
     ld a, [wCamContrastRow]                       ; $6275
     dec a                                         ; $6278
@@ -6601,8 +6589,7 @@ Shoot_DrawVariantIcon::
 ; Called by: Shoot_DrawVariantIcon
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawIconBits::
     push bc                                       ; $62C6
     ld a, d                                       ; $62C7
@@ -6631,8 +6618,8 @@ jr_006_62d5:
 ; Shown on: mode $14 state $01 (Live view and shutter - live view)
 ; Address taken by: Shoot_DrawVariantIcon
 ; ================================================================================================================
-; C: auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass: read in BGB in 4 replay(s) of the organic
+; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawVariantIcon_Tbl62D9::
     db $03, $00, $34, $4f, $46, $57, $01, $00, $34, $4f, $00, $00, $02, $00, $46, $57
     db $00, $00, $03, $00, $34, $4f, $46, $57, $03, $00, $34, $4f, $46, $57, $02, $00
@@ -6649,8 +6636,7 @@ Shoot_DrawVariantIcon_Tbl62D9::
 ; Calls: Oam_AddMeta_B01_5D2B
 ; Reads: wShootVariant
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawBurstIcon::
     ld a, [wShootVariant]                         ; $631B
     cp $13                                        ; $631E
@@ -6683,7 +6669,7 @@ jr_006_6330:
 ; saves it through Mode14_State02_SaveQuestion_JumpTbl6388 (Japanese ROM) by variant (up to $12 `Shoot_SavePhoto`,
 ; a photo; $13 / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B
 ; drops it (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from
-; Mode14_State02_Shutter, owner 2026-12-07).
+; Mode14_State02_Shutter, owner).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_DrawSaveQuestionJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant
@@ -6749,9 +6735,9 @@ jr_006_6383:
 ; Shown on: mode $14 state $02 (Live view and shutter - shutter)
 ; Address taken by: Mode14_State02_SaveQuestion
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by Mode14_State02_SaveQuestion. L3 pass 2026-10-26: not reached by the 206
-; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
-; mode 14); C: the Japanese bytes with relocated pointers only (every ...
+; C: auto: 8 bytes, word table; referenced by Mode14_State02_SaveQuestion. L3 pass: not reached by the 206 BGB
+; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
+; 14); C: the Japanese bytes with relocated pointers only (every differing byte ...
 Mode14_State02_SaveQuestion_JumpTbl638C::
     dw Shoot_SavePhoto
     dw Shoot_SavePanoramaShotA
@@ -6769,7 +6755,7 @@ Mode14_State02_SaveQuestion_JumpTbl638C::
 ; Writes: hFarcallAArg, wTimerLastVbl, wTimerRunning
 ; Listed in: Mode14_State02_SaveQuestion_JumpTbl638C
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_SavePhoto::
     ldh [hFarcallAArg], a                         ; $6394
@@ -6805,7 +6791,7 @@ jr_006_63b7:
 ; Takes the address of: wBurstPhotos
 ; Listed in: Mode14_State02_SaveQuestion_JumpTbl638C
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_SavePanoramaShotA::
     ldh [hFarcallAArg], a                         ; $63C0
@@ -6850,7 +6836,7 @@ jr_006_63f8:
 ; Takes the address of: wBurstPhotos
 ; Listed in: Mode14_State02_SaveQuestion_JumpTbl638C
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_SavePanoramaShotB::
     ldh [hFarcallAArg], a                         ; $63FE
@@ -6894,7 +6880,7 @@ jr_006_6436:
 ; Writes: hFarcallAArg
 ; Listed in: Mode14_State02_SaveQuestion_JumpTbl638C
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_SaveGameFace::
     ldh [hFarcallAArg], a                         ; $643C
@@ -6915,8 +6901,7 @@ Shoot_SaveGameFace::
 ; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
 ; Writes: wJitterX, wJitterY
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawSaveQuestionJitter::
     ; Every other frame two new random numbers.
     ldh a, [hFrameCounter]                        ; $644C
@@ -7064,8 +7049,7 @@ jr_006_650b:
 ; Reads: hFrameCounter, wJitterX, wJitterY, wShootVariant
 ; Writes: wJitterX, wJitterY
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawShotJitter::
     ldh a, [hFrameCounter]                        ; $6514
     and $01                                       ; $6516
@@ -7350,7 +7334,7 @@ jr_006_672f:
 ; Writes: hFarcallAArg, wCamDitherMode
 ; Takes the address of: wArrowAnimFrame, wShootRampSel
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowA::
     ld hl, wArrowAnimFrame                        ; $6738
@@ -7392,7 +7376,7 @@ jr_006_6740:
 ; Reads: hKeysNewRepeat, wChoiceCursorA, wShootVariant
 ; Takes the address of: wChoiceCursorA
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Shoot_Options_ReadKeysA::
@@ -7446,7 +7430,7 @@ jr_006_6792:
 ; Writes: wArrowAnimTick
 ; Takes the address of: wArrowAnimFrame, wArrowAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_DrawCursorA::
     ld a, [wChoiceCursorA]                        ; $679C
@@ -7500,9 +7484,9 @@ jr_006_67d0:
 ; Shown on: mode $14 state $05 (Live view and shutter - option dither)
 ; Address taken by: Shoot_Options_DrawCursorA
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 14); L3 owner: named after its reader Shoot_Options_DrawCursorA, which ...
+; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass: not reached by the 206 BGB replays; read
+; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14); L3 owner:
+; named after its reader Shoot_Options_DrawCursorA, which reads it here
 Shoot_Options_DrawCursorA_Tbl67DA::
     db $20, $10, $68, $10, $68, $10
 
@@ -7514,9 +7498,8 @@ Shoot_Options_DrawCursorA_Tbl67DA::
 ; Shown on: mode $14 state $05 (Live view and shutter - option dither)
 ; Address taken by: Shoot_Options_DrawCursorA
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 14)
+; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorA. L3 pass: not reached by the 206 BGB replays; read
+; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
 Shoot_Options_DrawCursorA_Tbl67E0::
     db $bc, $10, $bd, $0b, $bd, $ff
 
@@ -7592,7 +7575,7 @@ jr_006_6822:
 ; Reads: wArrowAnimFrame, wChoiceCursorA
 ; Takes the address of: wArrowAnimFrame, wShutterSound
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowB::
     ld hl, wArrowAnimFrame                        ; $682B
@@ -7627,8 +7610,7 @@ jr_006_6833:
 ; Reads: hKeysNewRepeat, wChoiceCursorA
 ; Writes: wChoiceCursorA
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_ReadKeysB::
     ldh a, [hKeysNewRepeat]                       ; $684B
     ld b, a                                       ; $684D
@@ -7668,8 +7650,7 @@ jr_006_6861:
 ; Writes: wArrowAnimTick
 ; Takes the address of: wArrowAnimFrame, wArrowAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorB::
     ld a, [wChoiceCursorA]                        ; $6868
     sla a                                         ; $686B
@@ -7722,8 +7703,8 @@ jr_006_689c:
 ; Shown on: mode $14 state $06 (Live view and shutter - option shutter sound)
 ; Address taken by: Shoot_Options_DrawCursorB
 ; ================================================================================================================
-; C: auto: 10 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
-; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 10 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass: read in BGB in 3 replay(s) of the
+; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorB_Tbl68A6::
     db $18, $90, $30, $90, $48, $90, $60, $90, $78, $90
 
@@ -7735,8 +7716,8 @@ Shoot_Options_DrawCursorB_Tbl68A6::
 ; Shown on: mode $14 state $06 (Live view and shutter - option shutter sound)
 ; Address taken by: Shoot_Options_DrawCursorB
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass 2026-10-26: read in BGB in 3 replay(s) of
-; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorB. L3 pass: read in BGB in 3 replay(s) of the organic
+; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorB_Tbl68B0::
     db $a0, $10, $a1, $0b, $a1, $ff
 
@@ -7807,7 +7788,7 @@ jr_006_68f0:
 ; Reads: wArrowAnimFrame, wChoiceCursorA
 ; Takes the address of: wArrowAnimFrame, wShootCaptureSel
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowC::
     ld hl, wArrowAnimFrame                        ; $68F9
@@ -7843,8 +7824,7 @@ jr_006_6901:
 ; Writes: wChoiceCursorA
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_ReadKeysC::
     ldh a, [hKeysNewRepeat]                       ; $6919
     ld b, a                                       ; $691B
@@ -7904,8 +7884,7 @@ jr_006_692f:
 ; Writes: wArrowAnimTick
 ; Takes the address of: wArrowAnimFrame, wArrowAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorC::
     ld a, [wChoiceCursorA]                        ; $696E
     sla a                                         ; $6971
@@ -7958,8 +7937,8 @@ jr_006_69a2:
 ; Shown on: mode $14 state $07 (Live view and shutter - option palette)
 ; Address taken by: Shoot_Options_DrawCursorC
 ; ================================================================================================================
-; C: auto: 6 bytes, tile data; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s)
-; of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, tile data; referenced by Shoot_Options_DrawCursorC. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorC_Gfx69AC::
     db $10, $28, $10, $50, $10, $78
 
@@ -7971,8 +7950,8 @@ Shoot_Options_DrawCursorC_Gfx69AC::
 ; Shown on: mode $14 state $07 (Live view and shutter - option palette)
 ; Address taken by: Shoot_Options_DrawCursorC
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorC. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
-; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorC. L3 pass: read in BGB in 1 replay(s) of the organic
+; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorC_Tbl69B2::
     db $a0, $10, $a1, $0b, $a1, $ff
 
@@ -8076,7 +8055,7 @@ jr_006_6a30:
 ; Reads: wArrowAnimFrame, wChoiceCursorA
 ; Takes the address of: wArrowAnimFrame, wShootEffectSel
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowD::
     ld hl, wArrowAnimFrame                        ; $6A39
@@ -8113,8 +8092,7 @@ jr_006_6a41:
 ; Writes: wChoiceCursorA
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_ReadKeysD::
     ldh a, [hKeysNewRepeat]                       ; $6A59
     ld b, a                                       ; $6A5B
@@ -8175,8 +8153,7 @@ jr_006_6a6f:
 ; Writes: wArrowAnimTick
 ; Takes the address of: wArrowAnimFrame, wArrowAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorD::
     ld a, [wChoiceCursorA]                        ; $6AB1
     sla a                                         ; $6AB4
@@ -8229,8 +8206,8 @@ jr_006_6ae5:
 ; Shown on: mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_Options_DrawCursorD
 ; ================================================================================================================
-; C: auto: 52 bytes, tile data; referenced by Shoot_Options_DrawCursorD. L3 pass 2026-10-26: read in BGB in 1
-; replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 52 bytes, tile data; referenced by Shoot_Options_DrawCursorD. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorD_Gfx6AEF::
     db $80, $10, $80, $28, $80, $48, $80, $60, $80, $78, $80, $90, $80, $48, $80, $60
     db $80, $78, $80, $90, $80, $48, $80, $60, $80, $78, $80, $90, $80, $48, $80, $60
@@ -8245,8 +8222,8 @@ Shoot_Options_DrawCursorD_Gfx6AEF::
 ; Shown on: mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_Options_DrawCursorD
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorD. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
-; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by Shoot_Options_DrawCursorD. L3 pass: read in BGB in 1 replay(s) of the organic
+; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorD_Tbl6B23::
     db $bc, $10, $bd, $0b, $bd, $ff
 
@@ -8286,8 +8263,8 @@ Mode14_State09_LeaveByVariant::
 ; Shown on: mode $14 state $09 (Live view and shutter - leave by variant)
 ; Address taken by: Mode14_State09_LeaveByVariant
 ; ================================================================================================================
-; C: auto: 44 bytes, bytes; referenced by Mode14_State09_LeaveByVariant. L3 pass 2026-10-26: read in BGB in 62
-; replay(s) of the organic corpus, modes 01 14 15 16 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 44 bytes, bytes; referenced by Mode14_State09_LeaveByVariant. L3 pass: read in BGB in 62 replay(s) of the
+; organic corpus, modes 01 14 15 16 (roms/jp_rev_a/experiments/l3_names/)
 Mode14_State09_LeaveByVariant_Tbl6B4E::
     db MODE_SHOOT_PARLOR, STATE_01_INTRO, MODE_SELF_TIMER_INTERVAL, STATE_15_TIMER_INIT, MODE_SELF_TIMER_INTERVAL, STATE_15_INTERVAL_INIT, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW
     db MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW, MODE_SHUTTERBUG_MAGIC, STATE_16_REDRAW
@@ -8358,8 +8335,7 @@ jr_006_6c1c:
 ; Called by: Mode14_State00_Init, Mode14_State0C_Reinit
 ; Reads: wShootEffectSel
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_LoadEffectGfx::
     ld a, [wShootEffectSel]                       ; $6C55
 
@@ -8371,8 +8347,7 @@ Shoot_LoadEffectGfx::
 ; Called by: Mode14_State08_OptionPalette, Shoot_Options_ReadKeysD
 ; Takes the address of: wShootFxVector
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_LoadEffectGfxA::
     ld c, a                                       ; $6C58
     sla a                                         ; $6C59
@@ -8409,8 +8384,8 @@ Shoot_LoadEffectGfxA::
 ; Shown on: mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_LoadEffectGfxA
 ; ================================================================================================================
-; C: auto: 120 bytes, bytes; referenced by Shoot_LoadEffectGfxA. L3 pass 2026-10-26: read in BGB in 72 replay(s) of
-; the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 120 bytes, bytes; referenced by Shoot_LoadEffectGfxA. L3 pass: read in BGB in 72 replay(s) of the organic
+; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_LoadEffectGfxA_Tbl6C78::
     db $00, $00, $00, $00, $00, $ff, $ff, $00, $00, $00, $ff, $ff, $00, $00, $ff, $00
     db $00, $00, $00, $ff, $00, $00, $00, $ff, $00, $00, $ff, $00, $ff, $00, $00, $ff
@@ -8429,8 +8404,7 @@ Shoot_LoadEffectGfxA_Tbl6C78::
 ; Called by: Mode14_State00_Init, Mode14_State0C_Reinit, Shoot_RestoreViewScreen
 ; Calls: Shoot_ClearVram8900
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearEffectTiles::
     call Shoot_ClearVram8900                      ; $6CF0
 
@@ -8502,7 +8476,7 @@ jr_006_6d2f:
 ; Called by: Shoot_ClearEffectTiles
 ; Calls: Vram_FillFFSafe
 ; ================================================================================================================
-; C: $F0 tiles of $FF. L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
+; C: $F0 tiles of $FF. L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearVram8900::
     ld hl, $ff40                                  ; $6D38
@@ -8540,8 +8514,7 @@ jr_006_6d4e:
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Vram_FillFFSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearVram8900Small::
     ld hl, $ff40                                  ; $6D5A
     bit 7, [hl]                                   ; $6D5D
@@ -8589,8 +8562,7 @@ jr_006_6d78:
 ; Called by: Shoot_LoadVariantScreen
 ; Calls: Vram_FillFFSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_ClearVram8B00::
     ld hl, $ff40                                  ; $6D8F
     bit 7, [hl]                                   ; $6D92
@@ -8630,7 +8602,7 @@ jr_006_6da5:
 ; Writes: hFarcallAArg
 ; Takes the address of: wBurstPhotos
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_LoadBurstPhoto::
     ld a, [wBurstCount]                           ; $6DB1
@@ -8662,7 +8634,7 @@ Shoot_LoadBurstPhoto::
 ; Writes: hFarcallAArg
 ; Takes the address of: wBurstPhotos
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_LoadBurstPhotoB::
     ld a, [wBurstCount]                           ; $6DD7
@@ -8826,8 +8798,7 @@ Shoot_LoadTimerScreen_Tbl6E36::
 ; Calls: Shoot_DrawTwoDigitsAt
 ; Reads: wPhotoCount
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawPhotosLeft::
     ld a, [wPhotoCount]                           ; $70B6
     cpl                                           ; $70B9
@@ -8857,8 +8828,7 @@ jr_006_70c7:
 ; Calls: Shoot_DrawTwoDigitsAt, Vram_CopyFromBankAuto
 ; Reads: wTimerMinutes, wTimerSeconds
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 21 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 21 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawTimerMinutes::
     ld a, [wTimerMinutes]                         ; $70CE
     and a                                         ; $70D1
@@ -8898,8 +8868,7 @@ jr_006_7103:
 ; Calls: Shoot_DrawTwoDigitsAt
 ; Reads: wShotsLeft
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawShotsLeftTimer::
     ld a, [wShotsLeft]                            ; $710A
     ld c, $00                                     ; $710D
@@ -8926,8 +8895,7 @@ jr_006_7118:
 ; Called by: Shoot_DrawPhotosLeft, Shoot_DrawShotsLeftTimer, Shoot_DrawTimerMinutes
 ; Calls: Shoot_DrawDigitAt
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawTwoDigitsAt::
     push af                                       ; $711F
     ld a, c                                       ; $7120
@@ -8945,8 +8913,7 @@ Shoot_DrawTwoDigitsAt::
 ; Called by: Shoot_DrawTwoDigitsAt
 ; Calls: Shoot_CopyTileSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawDigitAt::
     ld c, a                                       ; $7129
     ld b, $00                                     ; $712A
@@ -8976,8 +8943,8 @@ Shoot_DrawDigitAt::
 ; Called by: Shoot_DrawDigitAt
 ; Calls: Mem_CopyFromBank, Vram_CopyFromBank
 ; ================================================================================================================
-; C: copies when the LCD is on; safe copy otherwise. L3 pass 2026-10-26: executed in BGB in 72 replay(s) of the
-; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: copies when the LCD is on; safe copy otherwise. L3 pass: executed in BGB in 72 replay(s) of the organic corpus,
+; modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_CopyTileSafe::
     push hl                                       ; $714B
     ld hl, $ff40                                  ; $714C
@@ -9059,8 +9026,8 @@ jr_006_7199:
 ;     shutter), mode $14 state $03 (Live view and shutter - shot)
 ; Address taken by: Shoot_ResetTimer
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by Shoot_ResetTimer. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
+; C: auto: 5 bytes, bytes; referenced by Shoot_ResetTimer. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
 Shoot_ResetTimer_Tbl719D::
     db $05, $0a, $0f, $1e, $3c
 
@@ -9072,8 +9039,7 @@ Shoot_ResetTimer_Tbl719D::
 ; Called by: Mode14_State01_LiveView
 ; Reads: wShootVariant
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_SetCaptureMode::
     ld a, [wShootVariant]                         ; $71A2
     ld c, $01                                     ; $71A5
@@ -9120,9 +9086,8 @@ Shoot_SetCaptureMode::
 ; Takes the address of: wTimerLastVbl
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label
-; Unused_Shoot_TimerKeys (06:71CC) is I; that something is never used rests on the absence of evidence (the Japanese
-; convention)
+; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Shoot_TimerKeys
+; (06:71CC) is I; that something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Shoot_TimerKeys::
     ldh a, [hVblankCounter]                       ; $71D0
     ld hl, wTimerLastVbl                          ; $71D2
@@ -10305,8 +10270,8 @@ jr_006_76b7:
 ; Reads: hScratchA, hScratchB, wShootFxVector
 ; Writes: hScratchA, hScratchB
 ; ================================================================================================================
-; C: masked variant for the single tile region. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: masked variant for the single tile region. L3 pass: not reached by the 206 BGB replays; executed in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz)
 Shoot_FxMaskBlockBody::
     ldh [hScratchA], a                            ; $76C4
     ld a, [wShootFxVector]                        ; $76C6
@@ -10704,9 +10669,9 @@ Shoot_PlayShutterSound::
 ; -- cross-references, generated from the code --
 ; Address taken by: Shoot_PlayShutterSound
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by Shoot_PlayShutterSound. L3 pass 2026-10-26: read in BGB in 8 replay(s) of the
-; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/); C: the 8 bytes of the Japanese type row are equal
-; here (the change is after the block)
+; C: auto: 8 bytes, bytes; referenced by Shoot_PlayShutterSound. L3 pass: read in BGB in 8 replay(s) of the organic
+; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/); C: the 8 bytes of the Japanese type row are equal here (the
+; change is after the block)
 Shoot_PlayShutterSound_Tbl7849::
     db SFX1_SHUTTER_SOUND_1, SNDCH_SFX1  ; #1
     db SFX3_SHUTTER_SOUND_2, SNDCH_SFX3  ; #2

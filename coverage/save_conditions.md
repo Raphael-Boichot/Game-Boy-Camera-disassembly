@@ -1,6 +1,6 @@
 # What a save must hold for each part of the coverage tree
 
-Owner, 2026-11-29: "for the coverage tree, keep the necessary conditions required for a synthetic save in order to not ask me old saves".
+Owner, "for the coverage tree, keep the necessary conditions required for a synthetic save in order to not ask me old saves".
 The real saves that seeded the first runs (docs §11.9, §13) are the owner's and are not in the repository. Every state of the SRAM that a
 part of the code needs is listed here, with the code that tests it and the synthetic save that provides it. The saves are built by
 `tools/make_synthetic_seed_saves.py JP.gb INTL.gb OUTDIR` (the game itself writes them, in the project's core with the sensor model),

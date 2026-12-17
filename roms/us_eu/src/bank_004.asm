@@ -265,8 +265,8 @@ jr_004_412f:
 ; Reads: hFrameCounter, wScrollWobblePhase
 ; Writes: hScxShadow, hScyShadow, wScrollWobblePhase
 ; ================================================================================================================
-; C: background scroll wobble from the table at 417D. L3 pass 2026-10-26: executed in BGB in 81 replay(s) of the
-; organic corpus, modes 0A 0F 11 1A 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: background scroll wobble from the table at 417D. L3 pass: executed in BGB in 81 replay(s) of the organic corpus,
+; modes 0A 0F 11 1A 1C (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_Wobble::
     ldh a, [hFrameCounter]                        ; $415C
     bit 1, a                                      ; $415E
@@ -303,7 +303,7 @@ jr_004_416f:
 ;     photo? - copy browse)
 ; Address taken by: PhotoPicker_Wobble
 ; ================================================================================================================
-; C: 16 {scx. L3 pass 2026-10-26: read in BGB in 81 replay(s) of the organic corpus, modes 0A 0F 11 1A 1C
+; C: 16 {scx. L3 pass: read in BGB in 81 replay(s) of the organic corpus, modes 0A 0F 11 1A 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_WobbleTbl::
     db $00, $00, $00, $00, $01, $00, $01, $00, $00, $00, $00, $00, $01, $00, $01, $00
@@ -356,7 +356,7 @@ jr_004_41a6:
 ;     photo? - copy browse) (+ 1 more)
 ; Address taken by: PhotoPicker_DrawCursor
 ; ================================================================================================================
-; C: 8 {y. L3 pass 2026-10-26: read in BGB in 81 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
+; C: 8 {y. L3 pass: read in BGB in 81 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_CursorPosTbl::
     db $48, $18, $70, $18, $20, $40, $48, $40, $70, $40, $20, $68, $48, $68, $70, $68
@@ -607,8 +607,8 @@ jr_004_43c9:
 ; Reads: wPhotoIndex
 ; Writes: hFarcallAArg
 ; ================================================================================================================
-; C: loads the 16-tile thumbnail to $8700. L3 pass 2026-10-26: executed in BGB in 76 replay(s) of the organic corpus,
-; modes 0A 0F 10 11 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: loads the 16-tile thumbnail to $8700. L3 pass: executed in BGB in 76 replay(s) of the organic corpus, modes 0A 0F
+; 10 11 1A (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_LoadBigThumb::
     ld a, [wPhotoIndex]                           ; $43D8
     ldh [hFarcallAArg], a                         ; $43DB
@@ -631,8 +631,8 @@ PhotoPicker_LoadBigThumb::
 ; Calls: Vram_ClearSafe
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: clears the tile slot of the current photo. L3 pass 2026-10-26: executed in BGB in 76 replay(s) of the organic
-; corpus, modes 0A 0F 10 11 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: clears the tile slot of the current photo. L3 pass: executed in BGB in 76 replay(s) of the organic corpus, modes
+; 0A 0F 10 11 1A (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_ClearThumbSlot::
     ld a, [wPhotoIndex]                           ; $43F3
     cp $1e                                        ; $43F6
@@ -864,8 +864,8 @@ PhotoPicker_IconTbl::
 ;     PhotoPicker_MoveCursor
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: page tab tiles of the current photo. L3 pass 2026-10-26: executed in BGB in 81 replay(s) of the organic corpus,
-; modes 0A 0F 10 11 1A 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: page tab tiles of the current photo. L3 pass: executed in BGB in 81 replay(s) of the organic corpus, modes 0A 0F
+; 10 11 1A 1C (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_LoadPageTabs::
     ld a, [wPhotoIndex]                           ; $44F1
 
@@ -878,8 +878,8 @@ PhotoPicker_LoadPageTabs::
 ; Called by: PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: same for the photo in A. L3 pass 2026-10-26: executed in BGB in 81 replay(s) of the organic corpus, modes 0A 0F
-; 10 11 1A 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: same for the photo in A. L3 pass: executed in BGB in 81 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
+; (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_LoadPageTabsFor::
     cp $1e                                        ; $44F4
     jr c, jr_004_44fa                             ; $44F6
@@ -921,8 +921,7 @@ jr_004_44fa:
 ; Called by: PhotoPicker_PageTransitionPrev
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 0F
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_LoadPageTabs2::
     ld a, [wPhotoIndex]                           ; $4529
 
@@ -934,8 +933,7 @@ PhotoPicker_LoadPageTabs2::
 ; Called by: PhotoPicker_PageTransitionNext
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 29 replay(s) of the organic corpus, modes 0F 11
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 29 replay(s) of the organic corpus, modes 0F 11 (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_LoadPageTabs2For::
     cp $1e                                        ; $452C
     jr c, jr_004_4532                             ; $452E
@@ -979,8 +977,8 @@ jr_004_4532:
 ; Calls: PhotoPicker_LoadPageTabs2For, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageThumbs, Vram_CopyFromBank
 ; Reads: wPickerCursorTarget
 ; ================================================================================================================
-; C: tile-map transition to the next page. L3 pass 2026-10-26: executed in BGB in 29 replay(s) of the organic corpus,
-; modes 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: tile-map transition to the next page. L3 pass: executed in BGB in 29 replay(s) of the organic corpus, modes 11
+; (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_PageTransitionNext::
     ld a, [wPickerCursorTarget]                   ; $4561
     call PhotoPicker_LoadPageTabs2For             ; $4564
@@ -1013,8 +1011,8 @@ PhotoPicker_PageTransitionNext::
 ; Calls: PhotoPicker_LoadPageTabs2, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageThumbs, Vram_CopyFromBank
 ; Reads: wPickerCursorTarget
 ; ================================================================================================================
-; C: tile-map transition to the previous page. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic
-; corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
+; C: tile-map transition to the previous page. L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 0F
+; (roms/jp_rev_a/experiments/l3_names/)
 PhotoPicker_PageTransitionPrev::
     ld a, [wPickerCursorTarget]                   ; $45CF
     call PhotoPicker_LoadPageTabs2                ; $45D2
@@ -2662,7 +2660,7 @@ jr_004_4ff0:
 ; ================================================================================================================
 ; C: 8 x {x; y} of the copied-marker sprite (wCopiedMarkerXy): Mode0F_DrawCopyCount (04:4FF7) indexes it by
 ; (wPhotoIndex, +2 from photo 30) and 7, x 2; three rows x = $23 / $4B / $73, y = $0B / $33 / $5B, the first slot of
-; the top row not used (read 2026-10-25)
+; the top row not used (read)
 Mode0F_CopiedMarkerPosTbl::
     db $4b, $0b, $73, $0b, $23, $33, $4b, $33, $73, $33, $23, $5b, $4b, $5b, $73, $5b
 
@@ -2727,8 +2725,8 @@ jr_004_5036:
 ; Called by: Mode0F_State07_ConfirmApply
 ; Calls: Mode0F_CopyPieceToVram
 ; ================================================================================================================
-; C: plays sound $45 and builds four quadrant tiles of the erase animation; BGB watchpoint pass 2026-10-25: ran only
-; in mode 0F (18 hits in 9 runs: 0F:07 x18; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: plays sound $45 and builds four quadrant tiles of the erase animation; BGB watchpoint pass: ran only in mode 0F
+; (18 hits in 9 runs: 0F:07 x18; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0F_EraseJingleTiles::
     play_music MUSIC_ERASE_JINGLE                 ; $5044
     ld de, $c0c0                                  ; $504b: $11 $c0 $c0 (a number, not a RAM address: ram_exclude)
@@ -2813,7 +2811,7 @@ jr_004_508d:
 ; Shown on: mode $0F state $07 (Delete which photo? - confirm apply)
 ; Address taken by: Mode0F_EraseJingleTiles
 ; ================================================================================================================
-; C: table read by 5044; BGB watchpoint pass 2026-10-25: ran only in mode 0F (144 hits in 1 runs: 0F:07 x144;
+; C: table read by 5044; BGB watchpoint pass: ran only in mode 0F (144 hits in 1 runs: 0F:07 x144;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0F_EraseTileTbl::
     db $1f, $1d, $1b, $19, $17, $15, $13, $11, $0e, $0c, $0a, $08, $06, $04, $02, $00
@@ -2826,8 +2824,8 @@ Mode0F_EraseTileTbl::
 ; Called by: Mode0F_EraseJingleTiles
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: copies one tile piece from a bank to VRAM (A bit 7 selects $9000 or $8800); BGB watchpoint pass 2026-10-25: ran
-; only in mode 0F (3806 hits in 9 runs: 0F:07 x3806; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: copies one tile piece from a bank to VRAM (A bit 7 selects $9000 or $8800); BGB watchpoint pass: ran only in mode
+; 0F (3806 hits in 9 runs: 0F:07 x3806; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode0F_CopyPieceToVram::
     push bc                                       ; $50AF
     push de                                       ; $50B0
@@ -3042,9 +3040,9 @@ jr_004_518c:
 ;     all)
 ; Address taken by: EraseAnim_Run
 ; ================================================================================================================
-; C: the centres (y, x) of the 8 photo positions (8 words, then 32 bytes never read). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 01 0F 15)
+; C: the centres (y, x) of the 8 photo positions (8 words, then 32 bytes never read). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 01 0F 15)
 EraseAnim_CentreTbl::
     db $28, $58, $28, $80, $50, $30, $50, $58, $50, $80, $78, $30, $78, $58, $78, $80
     db $00, $00, $00, $08, $00, $10, $00, $18, $08, $00, $08, $08, $08, $10, $08, $18
@@ -3059,8 +3057,8 @@ EraseAnim_CentreTbl::
 ;     all)
 ; Address taken by: EraseAnim_Run
 ; ================================================================================================================
-; C: 96 bytes: angles, radii, velocities and accelerations of the 16 shards; referenced by EraseAnim_Run. L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: 96 bytes: angles, radii, velocities and accelerations of the 16 shards; referenced by EraseAnim_Run. L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0F)
 EraseAnim_ParticleInitTbl::
     db $a0
@@ -3686,9 +3684,9 @@ Stamp_IconSrcMaskTbl::
 ;     (STAMP tool - save result)
 ; Address taken by: Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer
 ; ================================================================================================================
-; C: auto: 11 bytes, bytes; referenced by Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer. L3 pass 2026-10-26: read in
-; BGB in 33 replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its
-; reader Stamp_BuildGraphicsLayer, which reads it here
+; C: auto: 11 bytes, bytes; referenced by Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer. L3 pass: read in BGB in 33
+; replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader
+; Stamp_BuildGraphicsLayer, which reads it here
 Stamp_BuildGraphicsLayer_Tbl54AE::
     db $04
     db $02
@@ -3729,8 +3727,8 @@ Stamp_BuildGraphicsLayer_Tbl54AE::
 ; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_DrawPaletteCursor
 ; ================================================================================================================
-; C: auto: 96 bytes, word table; referenced by Stamp_DrawPaletteCursor. L3 pass 2026-10-26: read in BGB in 2 replay(s)
-; of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader
+; C: auto: 96 bytes, word table; referenced by Stamp_DrawPaletteCursor. L3 pass: read in BGB in 2 replay(s) of the
+; organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader
 ; Stamp_DrawPaletteCursor, which reads it here
 Stamp_DrawPaletteCursor_PtrTbl54CC::
     dw Stamp_DrawPaletteCursor_PtrTbl54CC + $1E
@@ -3840,9 +3838,9 @@ Stamp_CategoryPosInitTbl::
 ; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_PaletteInput
 ; ================================================================================================================
-; C: auto: 118 bytes, bytes; referenced by Stamp_PaletteInput. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the
-; organic corpus, modes 11 19 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader
-; Stamp_PaletteInput, which reads it here
+; C: auto: 118 bytes, bytes; referenced by Stamp_PaletteInput. L3 pass: read in BGB in 203 replay(s) of the organic
+; corpus, modes 11 19 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Stamp_PaletteInput,
+; which reads it here
 Stamp_PaletteInput_Tbl5546::
     dw Stamp_PaletteInput_Tbl5546 + $1E
     dw Stamp_PaletteInput_Tbl5546 + $5E
@@ -3875,9 +3873,9 @@ Stamp_PaletteInput_Tbl5546::
 ; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_PaletteInput
 ; ================================================================================================================
-; C: auto: 17 bytes, bytes; referenced by Stamp_PaletteInput. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
-; organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Stamp_PaletteInput,
-; which reads it here
+; C: auto: 17 bytes, bytes; referenced by Stamp_PaletteInput. L3 pass: read in BGB in 1 replay(s) of the organic
+; corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Stamp_PaletteInput, which
+; reads it here
 Stamp_PaletteInput_Tbl55B8::
     db $13
 
@@ -4012,8 +4010,8 @@ Stamp_PaletteCursorTbl::
 ; Address taken by: Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer, Stamp_MirrorSpriteTiles
 ; ================================================================================================================
 ; C: auto: 17 bytes, tile data; referenced by Stamp_MirrorSpriteTiles, Stamp_MirrorGfxBuffer, Stamp_MirrorMaskBuffer.
-; L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; table read by Stamp_MirrorSpriteTiles / Stamp_MirrorGfxBuffer / ...
+; L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: table read by
+; Stamp_MirrorSpriteTiles / Stamp_MirrorGfxBuffer / ...
 Stamp_WidthTbl::
     db $04
     db $04
@@ -4039,9 +4037,8 @@ Stamp_WidthTbl::
 ; Shown on: mode $11 state $04 (STAMP tool - place)
 ; Address taken by: Stamp_Commit
 ; ================================================================================================================
-; C: auto: 92 bytes, bytes; referenced by Stamp_Commit. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic
-; corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Stamp_Commit, which reads
-; it here
+; C: auto: 92 bytes, bytes; referenced by Stamp_Commit. L3 pass: read in BGB in 3 replay(s) of the organic corpus,
+; modes 11 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Stamp_Commit, which reads it here
 Stamp_Commit_Tbl564B::
     dw Stamp_Commit_Tbl564B + $1E
     dw Stamp_Commit_Tbl564B + $40
@@ -6622,8 +6619,7 @@ jr_004_62eb:
 ;     state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_DrawCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 10
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 PenMenu_CursorPosTbl::
     db $03, $02, $09, $5b, $14, $5b, $2d, $5b, $45, $5b, $5e, $58, $1d, $58, $3b, $58
     db $5e
@@ -6637,8 +6633,8 @@ PenMenu_CursorPosTbl::
 ;     state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_DrawCursor
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by PenMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the
-; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by PenMenu_DrawCursor. L3 pass: read in BGB in 3 replay(s) of the organic
+; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 PenMenu_DrawCursor_Tbl630F::
     db $23, $23, $29
 
@@ -6774,8 +6770,8 @@ jr_004_6399:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: dead code: copies the tilemap 24:7120 to $9800 (UNREFERENCED, README 16.15); L3 unref: no routine of this build
-; names it; evidence I (2026-11-02): the Japanese label Unused_LoadTilemap24_7120 (04:6403) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; names it; evidence I: the Japanese label Unused_LoadTilemap24_7120 (04:6403) is I; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Unused_LoadTilemap24_7120::
     farcopy Vram_CopyFromBank, Map_24_7120_Mode10_State02_Setup, $9800, $02c0 ; $63AD
     ret                                           ; $63BB
@@ -6791,8 +6787,8 @@ Unused_LoadTilemap24_7120::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: dead code: copies the tilemap 25:4B00 to $9800 (UNREFERENCED, README 16.15); L3 unref: no routine of this build
-; names it; evidence I (2026-11-02): the Japanese label Unused_LoadTilemap25_4B00 (04:6412) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; names it; evidence I: the Japanese label Unused_LoadTilemap25_4B00 (04:6412) is I; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Unused_LoadTilemap25_4B00::
     farcopy Vram_CopyFromBank, BgMap_25_4B00, $9800, $02c0 ; $63BC
     ret                                           ; $63CA
@@ -6843,8 +6839,7 @@ Pen_DrawCursor::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_DrawCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 10
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Pen_CursorSpriteTbl::
     db $2b, $2c, $2d, $2e, $2f, $30, $31, $32
 
@@ -7122,8 +7117,8 @@ jr_004_651a:
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Update
 ; ================================================================================================================
-; C: auto: 16 bytes, bytes; referenced by Pen_Update. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
-; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 16 bytes, bytes; referenced by Pen_Update. L3 pass: read in BGB in 5 replay(s) of the organic corpus, modes
+; 10 (roms/jp_rev_a/experiments/l3_names/)
 Pen_Update_Tbl6528::
     db $ff, $81, $ff, $71, $ff, $81, $ff, $71, $fd, $82, $fd, $72, $fc, $84, $fc, $74
 
@@ -7135,8 +7130,8 @@ Pen_Update_Tbl6528::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Update
 ; ================================================================================================================
-; C: auto: 114 bytes, bytes; referenced by Pen_Update. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
-; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 114 bytes, bytes; referenced by Pen_Update. L3 pass: read in BGB in 5 replay(s) of the organic corpus,
+; modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Pen_Update_Tbl6538::
     db $ff, $ff, $bc, $bf, $ab, $af, $9f, $a4, $95, $9a, $8d, $93, $86, $8c, $80, $86
     db $7a, $80, $74, $7b, $6f, $77, $6b, $72, $67, $6e, $62, $6a, $5e, $66, $5b, $63
@@ -7213,8 +7208,8 @@ jr_004_65bc:
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Draw
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by Pen_Draw. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic
-; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, bytes; referenced by Pen_Draw. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes 10
+; (roms/jp_rev_a/experiments/l3_names/)
 Pen_Draw_Tbl65F4::
     db $00, $00, $00, $00, $fe, $fe, $fc, $fc
 
@@ -7226,9 +7221,8 @@ Pen_Draw_Tbl65F4::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Address taken by: Pen_Draw
 ; ================================================================================================================
-; C: auto: 108 bytes, bytes; referenced by Pen_Draw. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic
-; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Pen_Draw, which reads it
-; here
+; C: auto: 108 bytes, bytes; referenced by Pen_Draw. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes
+; 10 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Pen_Draw, which reads it here
 Pen_Draw_Tbl65FC::
     db $10, $14, $18, $1c, $23, $27, $2b, $2f, $36, $3a, $3e, $42, $49, $4d, $51, $55
     db $88, $08
@@ -7433,8 +7427,8 @@ PenMenu_BuildSize::
 ;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_BuildSize
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by PenMenu_BuildSize. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, word table; referenced by PenMenu_BuildSize. L3 pass: read in BGB in 4 replay(s) of the organic
+; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 PenMenu_BuildSize_PtrTbl6751::
     dw Map_24_4B20_PenMenuSizePanel0
     dw Map_24_4C00_PenMenuSizePanel1
@@ -7484,8 +7478,8 @@ PenMenu_BuildPattern::
 ;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_BuildPattern
 ; ================================================================================================================
-; C: auto: 8 bytes, word table; referenced by PenMenu_BuildPattern. L3 pass 2026-10-26: read in BGB in 2 replay(s) of
-; the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, word table; referenced by PenMenu_BuildPattern. L3 pass: read in BGB in 2 replay(s) of the organic
+; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 PenMenu_BuildPattern_PtrTbl679B::
     dw Map_24_4E60_PenMenuPatternPanel0
     dw Map_24_4F40_PenMenuPatternPanel1
@@ -7535,8 +7529,8 @@ PenMenu_BuildSpeed::
 ;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; Address taken by: PenMenu_BuildSpeed
 ; ================================================================================================================
-; C: auto: 6 bytes, word table; referenced by PenMenu_BuildSpeed. L3 pass 2026-10-26: read in BGB in 1 replay(s) of
-; the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, word table; referenced by PenMenu_BuildSpeed. L3 pass: read in BGB in 1 replay(s) of the organic
+; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 PenMenu_BuildSpeed_PtrTbl67E5::
     dw Map_24_76C0_PenMenuSpeedPanel0
     dw Map_24_77A0_PenMenuSpeedPanel1
@@ -7951,7 +7945,7 @@ jr_004_6aaf:
 ; Writes: hScxShadow, wAbResult, wCallerCode, wDoodleFromShutterbug, wMode, wPhotoIndex
 ; ================================================================================================================
 ; C: tail of the page-left key: clears the OAM shadow and slides the page with the 16-step table Tbl2FB5 (rSCX -
-; table), then state 2 or the fade-out (branch target; code read 2026-10-19)
+; table), then state 2 or the fade-out (branch target; code read)
 Mode09_State03_PageLeft_SlideOut::
     call Oam_ClearShadow                          ; $6ABD
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $6AC0
@@ -8504,7 +8498,7 @@ Album_ShowPageScreen::
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
 ; Writes: hObp0Shadow, hObp1Shadow
 ; ================================================================================================================
-; C: same with other palettes. L3 pass 2026-10-26: executed in BGB in 41 replay(s) of the organic corpus, modes 09
+; C: same with other palettes. L3 pass: executed in BGB in 41 replay(s) of the organic corpus, modes 09
 ; (roms/jp_rev_a/experiments/l3_names/); C: the routine is executed in this build's coverage run and at most a quarter
 ; of its Japanese instructions are unpaired
 Album_ShowPageScreenB::
@@ -8625,7 +8619,7 @@ jr_004_6e97:
 ; Called by: Mode09_State01_SliderBrowse
 ; Calls: Oam_AddMeta_B01_4000
 ; ================================================================================================================
-; C: metasprite $0D at (0. L3 pass 2026-10-26: executed in BGB in 42 replay(s) of the organic corpus, modes 09
+; C: metasprite $0D at (0. L3 pass: executed in BGB in 42 replay(s) of the organic corpus, modes 09
 ; (roms/jp_rev_a/experiments/l3_names/)
 Slider_DrawBar::
     ld bc, $0800                                  ; $6EA0
@@ -8895,7 +8889,7 @@ Mode01_State01_MenuPageA::
 ; ================================================================================================================
 ; C: 5 x {y; x} of the cursor sprite $DC of parlor page A, indexed by wMode1CursorA: Parlor_DrawCursor (04:7279) loads
 ; C = y, B = x for Oam_AddMeta_B01_4000; items 0-2 (SHOOT / ITEMS / MAGIC) at x = $09, items 3-4 (CHECK / RUN) at x =
-; $41 (read 2026-10-25); L3 same: the readers here ...
+; $41 (read); L3 same: the readers here (Mode01_State01_MenuPageA) are ...
 Parlor_PageA_CursorPosTbl::
     db $65, $09, $71, $09, $7d, $09, $65, $42, $71, $42
 
@@ -8963,7 +8957,7 @@ jr_004_700c:
 ; ================================================================================================================
 ; C: 5 x {mode; state} of parlor page A (SHOOT / ITEMS / MAGIC / CHECK / RUN): $15:00, $01:06, $16:00, $09:00, $01:09;
 ; Mode01_State02_ApplyPageA (04:706B) writes them to wMode / wState when the choice is A (also in const_tables_jp.csv)
-; (read 2026-10-25)
+; (read)
 Parlor_PageA_TargetTbl::
     db MODE_SELF_TIMER_INTERVAL, STATE_15_RETURN_TO_SHOOT, MODE_SHOOT_PARLOR, STATE_01_INTRO_PAGE_C, MODE_SHUTTERBUG_MAGIC, STATE_16_INIT, MODE_ALBUM_EDIT, STATE_09_INIT, MODE_SHOOT_PARLOR, STATE_01_RUN_INIT
 
@@ -9036,8 +9030,8 @@ Mode01_State04_MenuPageB::
 ; Address taken by: Mode01_State04_MenuPageB
 ; ================================================================================================================
 ; C: 5 x {y; x} of the cursor sprite $DF of parlor page B (same bytes as Parlor_PageA_CursorPosTbl), read by
-; Parlor_DrawCursor from Mode01_State04_MenuPageB (read 2026-10-25); L3 same: the readers here
-; (Mode01_State04_MenuPageB) are the readers of the same name in the Japanese listing
+; Parlor_DrawCursor from Mode01_State04_MenuPageB (read); L3 same: the readers here (Mode01_State04_MenuPageB) are the
+; readers of the same name in the Japanese listing
 Parlor_PageB_CursorPosTbl::
     db $65, $09, $71, $09, $7d, $09, $65, $42, $71, $42
 
@@ -9100,8 +9094,7 @@ jr_004_70b3:
 ; Shown on: mode $01 state $05 (SHOOT parlor - apply page b)
 ; Address taken by: Mode01_State05_ApplyPageB
 ; ================================================================================================================
-; C: 5 x {mode; state} of parlor page B, the same five targets as page A; Mode01_State05_ApplyPageB (04:7112) (read
-; 2026-10-25)
+; C: 5 x {mode; state} of parlor page B, the same five targets as page A; Mode01_State05_ApplyPageB (04:7112) (read)
 Parlor_PageB_TargetTbl::
     db MODE_SELF_TIMER_INTERVAL, STATE_15_RETURN_TO_SHOOT, MODE_SHOOT_PARLOR, STATE_01_INTRO_PAGE_C, MODE_SHUTTERBUG_MAGIC, STATE_16_INIT, MODE_ALBUM_EDIT, STATE_09_INIT, MODE_SHOOT_PARLOR, STATE_01_RUN_INIT
 
@@ -9174,8 +9167,8 @@ Mode01_State07_MenuPageC::
 ; Address taken by: Mode01_State07_MenuPageC
 ; ================================================================================================================
 ; C: 2 x {y; x} of the cursor sprite $DF of parlor page C (the ITEMS sub-menu, cursor $D5E1): y = $6A / $79, x = $09;
-; read by Parlor_DrawCursor from Mode01_State07_MenuPageC (read 2026-10-25); L3 same: the readers here
-; (Mode01_State07_MenuPageC) are the readers of the same name in the Japanese listing
+; read by Parlor_DrawCursor from Mode01_State07_MenuPageC (read); L3 same: the readers here (Mode01_State07_MenuPageC)
+; are the readers of the same name in the Japanese listing
 Parlor_PageC_CursorPosTbl::
     db $6a, $0a, $78, $0a
 
@@ -9225,7 +9218,7 @@ jr_004_7142:
 ; Address taken by: Mode01_State08_ApplyPageC
 ; ================================================================================================================
 ; C: 2 x {mode; state} of the ITEMS sub-menu: $15:01 (self-timer, Mode15_State01_TimerInit) and $15:05 (interval,
-; Mode15_State05_IntervalInit); Mode01_State08_ApplyPageC (04:71A4) (read 2026-10-25)
+; Mode15_State05_IntervalInit); Mode01_State08_ApplyPageC (04:71A4) (read)
 Parlor_PageC_TargetTbl::
     db MODE_SELF_TIMER_INTERVAL, STATE_15_TIMER_INIT, MODE_SELF_TIMER_INTERVAL, STATE_15_INTERVAL_INIT
 
@@ -9415,7 +9408,7 @@ Parlor_PageAB_NavTbl::
 ; Address taken by: Mode01_State07_MenuPageC
 ; ================================================================================================================
 ; C: cursor graph of parlor page C for Parlor_MenuInput (same format as Parlor_PageAB_NavTbl): 2 items, Down 0 -> 1,
-; Up 1 -> 0; 8 B (read 2026-10-25)
+; Up 1 -> 0; 8 B (read)
 Parlor_PageC_NavTbl::
     db $02, $04, $80, $01, $00, $40, $00, $00
 
@@ -9589,8 +9582,8 @@ jr_004_72c8:
 ; Shown on: mode $01 state $01 (SHOOT parlor - menu page a)
 ; Address taken by: Parlor_AnimQueenSprite
 ; ================================================================================================================
-; C: auto: 31 bytes, bytes; referenced by Parlor_AnimQueenSprite. L3 pass 2026-10-26: read in BGB in 88 replay(s) of
-; the organic corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 31 bytes, bytes; referenced by Parlor_AnimQueenSprite. L3 pass: read in BGB in 88 replay(s) of the organic
+; corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
 Parlor_AnimQueenSprite_Tbl72CD::
     db $31, $51, $62, $51, $12, $32, $51, $61, $51, $0c, $31, $51, $62, $51, $0a, $32
     db $51, $61, $51, $0c, $31, $51, $62, $51, $0a, $32, $51, $61, $51, $0e, $ff
@@ -9605,8 +9598,7 @@ Parlor_AnimQueenSprite_Tbl72CD::
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 24 replay(s) of the organic corpus, modes 01
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 24 replay(s) of the organic corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
 Parlor_AnimateB::
     ld a, [wSpriteAnimTick]                       ; $72EC
     inc a                                         ; $72EF
@@ -9662,8 +9654,7 @@ Parlor_AnimateB_PtrTbl731E::
 ; Reads: wSpriteAnimFrame, wSpriteAnimTick
 ; Writes: wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 27 replay(s) of the organic corpus, modes 01
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 27 replay(s) of the organic corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
 Parlor_AnimateC::
     ld a, [wSpriteAnimFrame]                      ; $7322
     sla a                                         ; $7325
@@ -9705,8 +9696,8 @@ jr_004_7349:
 ; Shown on: mode $01 state $07 (SHOOT parlor - menu page c)
 ; Address taken by: Parlor_AnimateC
 ; ================================================================================================================
-; C: auto: 9 bytes, bytes; referenced by Parlor_AnimateC. L3 pass 2026-10-26: read in BGB in 27 replay(s) of the
-; organic corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 9 bytes, bytes; referenced by Parlor_AnimateC. L3 pass: read in BGB in 27 replay(s) of the organic corpus,
+; modes 01 (roms/jp_rev_a/experiments/l3_names/)
 Parlor_AnimateC_Tbl734E::
     db $e0, $04, $e1, $04, $e2, $04, $00, $08, $ff
 
@@ -9718,7 +9709,7 @@ Parlor_AnimateC_Tbl734E::
 ; Called by: Mode01_State00_Intro
 ; Calls: Oam_AddMeta_B01_4000
 ; ================================================================================================================
-; C: metasprites $DD / $DE. L3 pass 2026-10-26: executed in BGB in 88 replay(s) of the organic corpus, modes 01
+; C: metasprites $DD / $DE. L3 pass: executed in BGB in 88 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Parlor_DrawPortraits::
     ld bc, $3151                                  ; $7357
@@ -10378,8 +10369,7 @@ jr_004_7754:
 ; Reads: hScxShadow, wChoiceCursorA, wCopyPhotoIdxA
 ; Writes: hScxShadow, wAbResult, wCallerCode, wDoodleFromShutterbug, wMode, wPhotoIndex
 ; ================================================================================================================
-; C: same tail as Mode09_State03_PageLeft_SlideOut in mode $0A (shares the table Tbl2FB5) (branch target; code read
-; 2026-10-19)
+; C: same tail as Mode09_State03_PageLeft_SlideOut in mode $0A (shares the table Tbl2FB5) (branch target; code read)
 Mode0A_State05_PageLeft_SlideOut::
     call Oam_ClearShadow                          ; $7762
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $7765
@@ -10528,8 +10518,7 @@ jr_004_7811:
 ;     page left)
 ; Address taken by: AlbumPage_DrawChoiceA
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 09 0A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 9 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 AlbumPage_ChoiceAPosTbl::
     db $17, $10, $57, $10
 
@@ -10542,8 +10531,7 @@ AlbumPage_ChoiceAPosTbl::
 ;     page left)
 ; Address taken by: AlbumPage_DrawChoiceA
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 09 0A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 9 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 AlbumPage_ArrowAnimTbl::
     db $bc, $10, $bd, $0b, $bd, $ff
 
@@ -10750,8 +10738,8 @@ jr_004_78f6:
 ;     page right)
 ; Address taken by: AlbumPage_DrawChoiceB
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by AlbumPage_DrawChoiceB. L3 pass 2026-10-26: read in BGB in 43 replay(s) of the
-; organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by AlbumPage_DrawChoiceB. L3 pass: read in BGB in 43 replay(s) of the organic
+; corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 AlbumPage_DrawChoiceB_Tbl7900::
     db $19, $90, $59, $90
 
@@ -10764,8 +10752,8 @@ AlbumPage_DrawChoiceB_Tbl7900::
 ;     page right)
 ; Address taken by: AlbumPage_DrawChoiceB
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawChoiceB. L3 pass 2026-10-26: read in BGB in 43 replay(s) of the
-; organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawChoiceB. L3 pass: read in BGB in 43 replay(s) of the organic
+; corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 AlbumPage_DrawChoiceB_Tbl7904::
     db $a0, $10, $a1, $0b, $a1, $ff
 
@@ -10932,8 +10920,8 @@ jr_004_79d0:
 ;     up)
 ; Address taken by: AlbumPage_DrawUp
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawUp. L3 pass 2026-10-26: read in BGB in 63 replay(s) of the
-; organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawUp. L3 pass: read in BGB in 63 replay(s) of the organic corpus,
+; modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 AlbumPage_DrawUp_Tbl79DA::
     db $a0, $10, $a1, $0b, $a1, $ff
 
@@ -11099,8 +11087,8 @@ jr_004_7aa6:
 ;     page down)
 ; Address taken by: AlbumPage_DrawDown
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawDown. L3 pass 2026-10-26: read in BGB in 35 replay(s) of the
-; organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by AlbumPage_DrawDown. L3 pass: read in BGB in 35 replay(s) of the organic
+; corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 AlbumPage_DrawDown_Tbl7AB0::
     db $bc, $10, $bd, $0b, $bd, $ff
 
@@ -11370,8 +11358,8 @@ jr_004_7c33:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: Left / Right steps copy_photo_idx_a with wrap in 0..29 / 30..59; L3 unref: no routine of this build
-; names it; evidence I (2026-11-02): the Japanese label Unused_Mode0A_PhotoStepWrap (04:7C9D) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; names it; evidence I: the Japanese label Unused_Mode0A_PhotoStepWrap (04:7C9D) is I; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Unused_Mode0A_PhotoStepWrap::
     ld hl, hKeysRepeatSticky                      ; $7C49
     ld a, [wCopyPhotoIdxA]                        ; $7C4C

@@ -2074,7 +2074,7 @@ Menu07_CursorUpdate_Tbl4812::
 ; Data: 107 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names (owner rule)
 Leftover_07_4829::
     db $00, $21, $09, $d9, $3e, $ff, $0e, $1e, $22, $0d, $20, $fc, $c3, $73, $01, $fa
     db $08, $d9, $a7, $20, $12, $21, $09, $d9, $fa, $32, $d9, $3c, $4f, $3e, $01, $22
@@ -2573,7 +2573,7 @@ Mode13_StateTable::
 ; Listed in: StrawberryCh_ChannelPieceTbl
 ; ================================================================================================================
 ; C: 3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by
-; FrameCorner_Draw; split from Mode13_StateTable (owner 2026-12-15)
+; FrameCorner_Draw; split from Mode13_StateTable (owner)
 StrawberryCh_PieceRecords::
     dwb Gfx_39_6A00_StrawberryCh_Pieces
     db $80, $6d, $39
@@ -2899,7 +2899,7 @@ StrawberryCh_PieceRecords::
 ; Address taken by: StrawberryCh_SetCornerTable
 ; ================================================================================================================
 ; C: one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from
-; Mode13_StateTable (owner 2026-12-15)
+; Mode13_StateTable (owner)
 StrawberryCh_ChannelPieceTbl::
     dw StrawberryCh_PieceRecords + $114
     dw StrawberryCh_PieceRecords + $A8
@@ -4143,8 +4143,8 @@ Jump_007_5474:
 ; ================================================================================================================
 ; StrawberryCh_LockedCallback
 ; Hello Kitty Pocket Camera: Frame callback of a channel the Kitts do not pay for (StrawberryCh_CheckAfford sets
-; carry; mode $11 states $03 / $08): A shows the notice (StrawberryCh_LockedNoticeCallback); BGB 2026-11-08 with 0
-; Kitts: the snow screen.
+; carry; mode $11 states $03 / $08): A shows the notice (StrawberryCh_LockedNoticeCallback); BGB with 0 Kitts: the
+; snow screen.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Serial_SetFarCallback
 ; Reads: wFadeRunning, wKeysNew, wObjResult
@@ -4152,7 +4152,7 @@ Jump_007_5474:
 ; Listed in: Mode11_State01, Mode11_State04, StrawberryCh_LockedNoticeCallback
 ; ================================================================================================================
 ; C: frame callback of a channel the Kitts do not pay for (StrawberryCh_CheckAfford sets carry; mode $11 states $03 /
-; $08): A shows the notice (StrawberryCh_LockedNoticeCallback); BGB 2026-11-08 with 0 Kitts: the snow screen
+; $08): A shows the notice (StrawberryCh_LockedNoticeCallback); BGB with 0 Kitts: the snow screen
 StrawberryCh_LockedCallback::
     ld b, $00                                     ; $5477
     ld hl, Frame_UpdateAll                        ; $5479
@@ -4200,7 +4200,7 @@ Jump_007_54b5:
 ; ================================================================================================================
 ; StrawberryCh_LockedNoticeCallback
 ; Hello Kitty Pocket Camera: Frame callback while the notice is shown ("this channel can be watched with 50
-; Kitts"): a key goes back to StrawberryCh_LockedCallback; BGB 2026-11-08 with 0 Kitts.
+; Kitts"): a key goes back to StrawberryCh_LockedCallback; BGB with 0 Kitts.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Serial_SetFarCallback
 ; Reads: wFadeRunning, wKeysNew, wObjResult
@@ -4208,7 +4208,7 @@ Jump_007_54b5:
 ; Listed in: StrawberryCh_LockedCallback
 ; ================================================================================================================
 ; C: frame callback while the notice is shown ("this channel can be watched with 50 Kitts"): a key goes back to
-; StrawberryCh_LockedCallback; BGB 2026-11-08 with 0 Kitts
+; StrawberryCh_LockedCallback; BGB with 0 Kitts
 StrawberryCh_LockedNoticeCallback::
     ld b, $00                                     ; $54B8
     ld hl, Frame_UpdateAll                        ; $54BA
@@ -4533,7 +4533,7 @@ Puzzle15_DrawCell_Tbl55FB::
 ; Data: 32 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names (owner rule)
 Leftover_07_57DB::
     db $c0, $cb, $c0, $cc, $d0, $cb, $d0, $cc, $e0, $cb, $e0, $cc, $f0, $cb, $f0, $cc
     db $c0, $cd, $00, $cf, $d0, $cd, $10, $cf, $e0, $cd, $30, $cf, $f0, $cd, $80, $cf
@@ -4939,7 +4939,7 @@ Puzzle15_ScriptedKey_Tbl59AF::
 ; Data: 49 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names (owner rule)
 Leftover_07_59BE::
     db $00, $10, $10, $10, $80, $20, $20, $20, $80, $10, $10, $10, $80, $20, $20, $20
     db $00, $80, $80, $80, $10, $10, $10, $40, $40, $40, $20, $20, $80, $80, $10, $40
@@ -6899,7 +6899,7 @@ Mode10_StateTable::
 ; Listed in: Mode0E_State00_Tbl668C
 ; ================================================================================================================
 ; C: a text script of the Kitt host, read by KittHost_TextStep (a word of Mode0E_State00_Tbl668C points to it); kept
-; as a label since the puzzle runs of 2026-11-14 joined the read spans 07:62C6-6476 into one block
+; as a label since the puzzle runs joined the read spans 07:62C6-6476 into one block
 KittHost_TextStep_Tbl637F::
     db $fd, $0e, $2b, $38, $4c, $00, $86, $1e, $0f, $06, $12, $17, $27, $86, $86, $fd
     db $96, $56, $96, $56, $7b, $ff
@@ -6912,8 +6912,7 @@ KittHost_TextStep_Tbl637F::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: the 15 puzzle's text script of the Kitt host (the word at 07:669C of Mode0E_State00_Tbl668C), read by
-; KittHost_TextStep since the puzzle runs of 2026-11-14 (tools/kitty_puzzle.py); was Mode0E_State00_Tbl668C_Entry6395,
-; never read
+; KittHost_TextStep since the puzzle runs (tools/kitty_puzzle.py); was Mode0E_State00_Tbl668C_Entry6395, never read
 KittHost_TextStep_Tbl6395::
     db $fd, $04, $21, $3f, $13, $02, $7b, $7b, $86, $86, $86, $86, $86, $86, $86, $fd
     db $fa, $f9, $f8, $b4, $d0, $db, $db, $86, $9d, $80, $8f, $84, $68, $7b, $ff, $fd
@@ -6930,8 +6929,8 @@ KittHost_TextStep_Tbl6395::
 ; Shown on: mode $0E state $00
 ; Listed in: Mode0E_State00_Tbl668C
 ; ================================================================================================================
-; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs of 2026-11-14
-; joined the read spans
+; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs joined the read
+; spans
 KittHost_TextStep_Tbl63EE::
     db $fd, $1e, $3c, $86, $13, $10, $4d, $02, $3c, $08, $40, $86, $86, $86, $86, $fd
     db $23, $21, $10, $4c, $02, $18, $7c, $ff, $fd, $9d, $7e, $84, $68, $0b, $0f, $29
@@ -6946,8 +6945,8 @@ KittHost_TextStep_Tbl63EE::
 ; Shown on: mode $0E state $00
 ; Listed in: Mode0E_State00_Tbl668C
 ; ================================================================================================================
-; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs of 2026-11-14
-; joined the read spans
+; C: a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs joined the read
+; spans
 KittHost_TextStep_Tbl6423::
     INCBIN "data/bank_07/KittHost_TextStep_Tbl6423.bin" ; $6423, 344 bytes
 

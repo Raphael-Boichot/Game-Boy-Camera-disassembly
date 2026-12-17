@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L3 data names of the Hello Kitty ROM (layer 3b of tools/kitty_names.py, 2026-11-12): every placeholder data label
+"""L3 data names of the Hello Kitty ROM (layer 3b of tools/kitty_names.py): every placeholder data label
 (`Data_BB_AAAA`, `Gfx_BB_AAAA`, `Map_BB_AAAA`, `JumpTable_BB_AAAA` from tools/kitty_types.py) gets a name by kind and consumer, in the
 Japanese ROM's convention:
   * Gfx_BB_AAAA_<context> / Map_BB_AAAA_<context>  tiles / a BG map (the kind from the display tracker or the copy that reads it);
@@ -12,7 +12,7 @@ Japanese ROM's convention:
   * Src_BB_AAAA_<context>                           copied by a copy routine, the destination not seen (kind not settled);
   * <Consumer>_Tbl<AAAA>, <Consumer>_JumpTbl<AAAA> a table read by one routine / an inline jump table after its call;
   * the Japanese name, own address, when the block is a unique exact copy of a named Japanese block (16 bytes or more);
-  * Leftover_BB_AAAA (owner rule 2026-11-11, tag I, final): never-read stretches (32 bytes or more, not padding) cut out of a block,
+  * Leftover_BB_AAAA (owner rule, tag I, final): never-read stretches (32 bytes or more, not padding) cut out of a block,
     and blocks nothing reads; the read bytes after such a stretch get `<name of the block>_PartAAAA`.
 The context, in this order: the routine whose code names the address (`ld rr,nn` / `ld a,[nn]` / an inline argument; the bank from
 the routine's own bank or a constant bank load just before), the screen the bytes are first read on (trace/read_screens_kitty.npz,
@@ -35,7 +35,7 @@ def run(names, D, rom, jp, T, put):
     def load(f):
         z = np.load(tr + f); return z['ex'] > 0, z['dr'] > 0, (z['rdr'] if 'rdr' in z.files else np.zeros(N, np.uint32))
     org = np.zeros(N, bool); frc = np.zeros(N, bool); rdr = np.zeros(N, np.uint32)
-    import glob                                                   # every organic run file (the puzzle runs of 2026-11-14 were missing: 2026-11-15)
+    import glob                                                   # every organic run file (the puzzle runs of were missing:)
     first = ['cov_kitty_runs.npz', 'cov_kitty_paths.npz', 'cov_kitty_bgb.npz']
     rest = sorted(os.path.basename(x) for x in glob.glob(tr + 'cov_kitty_*.npz') + glob.glob(tr + 'wp_exec_kitty.npz') if os.path.basename(x) not in first)
     for f in first + rest:
@@ -45,7 +45,7 @@ def run(names, D, rom, jp, T, put):
     for f in ffirst + sorted(os.path.basename(x) for x in glob.glob(tr + 'forced_*.npz') if os.path.basename(x) not in ffirst):
         if os.path.exists(tr + f):
             ex, dr, rd = load(f); frc |= dr | ex; m = (rdr == 0) & (rd > 0); rdr[m] = rd[m]
-    bgbr = {}                                                     # BGB read watchpoints (tools/kitty_bgb_reads.py, 2026-11-15): a byte BGB read in an organic run
+    bgbr = {}                                                     # BGB read watchpoints (tools/kitty_bgb_reads.py): a byte BGB read in an organic run
     if os.path.exists(tr + 'bgb_reads_kitty.csv'):
         for r in csv.DictReader(open(tr + 'bgb_reads_kitty.csv', encoding='utf-8')):
             if r['kind'] == 'r' and int(r['hits']) > 0:
@@ -53,7 +53,7 @@ def run(names, D, rom, jp, T, put):
                 for x_ in range(o_, e_ + 1): org[x_] = True; bgbr[x_] = r['scenario']
     read = org | frc
     disp = np.load(tr + 'display_kitty.npz'); dt, dm = disp['tiles'] > 0, disp['map'] > 0
-    rs = None                                       # the first-read screens: the novelty search first, then the targeted runs (2026-11-22: the linked
+    rs = None                                       # the first-read screens: the novelty search first, then the targeted runs (the linked
     for f_ in [tr + 'read_screens_kitty.npz'] + sorted(glob.glob(tr + 'read_screens_kitty_*.npz')):   # cores, the rare runs); the first file with a value wins
         if not os.path.exists(f_): continue
         z_ = np.load(f_)
@@ -142,7 +142,7 @@ def run(names, D, rom, jp, T, put):
                 lefts.append((s0, e0))
             i = j
         for s0, e0 in lefts:
-            put(*key(s0), 'Leftover_%02X_%04X' % key(s0), 'I', 'leftover: %d bytes (%s-%04X) that no run reads or executes and that no code names (owner rule 2026-11-11)' % (
+            put(*key(s0), 'Leftover_%02X_%04X' % key(s0), 'I', 'leftover: %d bytes (%s-%04X) that no run reads or executes and that no code names (owner rule)' % (
                 e0 - s0, hx(s0), ((e0 - 1) & 0x3FFF) | (0x4000 if s0 >= 0x4000 else 0)), 'data_left'); st['leftover'] += 1
             k0 = e0
             while k0 < e and not (read[k0] or expl[k0]): k0 += 1

@@ -3,7 +3,7 @@
 `capture` replays, in BGB, the cheapest entry of the organic corpus for every (mode, state) signature it holds, and saves the state, the LCD picture and the interrupt registers at the end of the replay
 (HRAM FFC5 = handler index, FFAF / FFB5 = split line, FFAB = LCDC shadow, FFAC bit 6 = STAT interrupt wanted, IE bit 1 = STAT interrupt enabled).
 `report` classifies the end screens: the split runs only where FFAC bit 6 and IE bit 1 are set, whatever FFC5 says; for the screens with handler 1 it renders the state with gb_screen.py without and with the flip at every
-scanline and prints the range of lines that reproduces the BGB picture to the pixel.  Window screens (LCDC bit 5) are rendered with the window layer of gb_screen (WX / WY from the saved state; since 2026-11-29).
+scanline and prints the range of lines that reproduces the BGB picture to the pixel.  Window screens (LCDC bit 5) are rendered with the window layer of gb_screen (WX / WY from the saved state; ).
 usage: stat_split_census.py capture ROM CORPUS OUTDIR [--worker I --workers N]    (saves: saves_unl / saves / saves_pseudo of /home/claude/gbcam_jp)
        stat_split_census.py report ROM OUTDIR OUT.csv"""
 import sys, os, json, csv
@@ -66,7 +66,7 @@ def report(rom_path, out, csv_path):
         row = dict(screen='%02X:%02X' % (m, s), mode=mode_names.get(m, ''), handler=r['ffc5'], line=r['ffaf'], stat_irq='on' if irq else 'off', lcdc='%02X' % r['ffab'], window='yes' if r['ffab'] & 0x20 else '', exact_lines='', px_unsplit='', px_split='')
         if irq and r['ffc5'] == 1:
             st = bgb_run.read_state(pre + '.sna'); ref = M.shot(pre + '.bmp'); a = (st['SCX'][0], st['SCY'][0], st['BGP'][0], st['OBP'][0], st['OBP'][1])
-            win = dict(wx=st['WINX'][0], wy=st['WINY'][0]) if r['ffab'] & 0x20 else {}       # the window layer (gb_screen, 2026-11-29)
+            win = dict(wx=st['WINX'][0], wy=st['WINY'][0]) if r['ffab'] & 0x20 else {}       # the window layer (gb_screen)
             top = gb_screen.render(st['VRAM'], st['OAM'], r['ffab'], *a, **win)
             d = [int((gb_screen.render_split(st['VRAM'], st['OAM'], r['ffab'], l, *a, **win) != ref).sum()) for l in range(145)]
             ok = [l for l in range(145) if d[l] == 0]

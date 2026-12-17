@@ -2123,7 +2123,7 @@ Script_01_510A_Mode0F_FifteenPuzzle_State0A::
 ; Shown on: mode $0F state $08
 ; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
-; I: leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names (owner rule)
 Leftover_01_5198::
     dw Script_SetD97C
     db $08, $00
@@ -4270,7 +4270,7 @@ Number_DrawDigit::
 ; PrintGame_DrawAppleCount
 ; Hello Kitty Pocket Camera: [$D94F], the apples caught in the printing game, as three tall digits (hundreds /
 ; tens / units) of 0C:7E40 into $8400; runs in mode $06 state $23, when the game starts while the printer works
-; (BGB 2026-11-08, print with the printer helper on the link); state $23 also draws [$D94F] and [$DAD8] with
+; (BGB, print with the printer helper on the link); state $23 also draws [$D94F] and [$DAD8] with
 ; Number_DrawTwoDigits and, when [$D951] is set, adds [$D94F] to the Kitts (Kitts_Add).
 ; -- cross-references, generated from the code --
 ; Calls: Bin_ToBcd, Number_DrawTallDigit
@@ -4278,8 +4278,8 @@ Number_DrawDigit::
 ; Address taken by: Mode06_State23
 ; ================================================================================================================
 ; C: [$D94F], the apples caught in the printing game, as three tall digits (hundreds / tens / units) of 0C:7E40 into
-; $8400; runs in mode $06 state $23, when the game starts while the printer works (BGB 2026-11-08, print with the
-; printer helper on the link); state $23 also draws [$D94F] and [$DAD8] with ...
+; $8400; runs in mode $06 state $23, when the game starts while the printer works (BGB, print with the printer helper
+; on the link); state $23 also draws [$D94F] and [$DAD8] with ...
 PrintGame_DrawAppleCount::
     ld a, [wMode06_State23_D94F]                  ; $680C
     call Bin_ToBcd                                ; $680F
@@ -4560,8 +4560,8 @@ jr_001_6938:
 ; Reads: wMode03_State02_D933
 ; Writes: wPrint_SetFrameSide_D3F6, wPrint_StreamFromD3F4, wPrint_StreamFromD3F4_D3F5
 ; ================================================================================================================
-; C: by [$D933] odd or even: the print stream pointer $D3F4-$D3F6; runs in mode $06 state $15 (BGB 2026-11-08: album
-; print with START, the second page with the comment lines, the ID card fields and Kitty)
+; C: by [$D933] odd or even: the print stream pointer $D3F4-$D3F6; runs in mode $06 state $15 (BGB: album print with
+; START, the second page with the comment lines, the ID card fields and Kitty)
 Print_SetFrameSide::
     ld a, [wMode03_State02_D933]                  ; $6941
     and $01                                       ; $6944
@@ -4591,14 +4591,14 @@ jr_001_6968:
 ; ================================================================================================================
 ; Print_LoadFrameGfx
 ; Hello Kitty Pocket Camera: Copy_FarInline from 26:5C00 and from 0D:6000 or 0D:6400 by [$D933] parity; runs in
-; mode $06 states $15 and $1C (BGB 2026-11-08: album print with START).
+; mode $06 states $15 and $1C (BGB: album print with START).
 ; -- cross-references, generated from the code --
 ; Called by: Mode06_State15, Mode06_State1C
 ; Calls: Copy_FarInline
 ; Reads: wMode03_State02_D933
 ; ================================================================================================================
 ; C: Copy_FarInline from 26:5C00 and from 0D:6000 or 0D:6400 by [$D933] parity; runs in mode $06 states $15 and $1C
-; (BGB 2026-11-08: album print with START)
+; (BGB: album print with START)
 Print_LoadFrameGfx::
     call Copy_FarInline                           ; $6969
 

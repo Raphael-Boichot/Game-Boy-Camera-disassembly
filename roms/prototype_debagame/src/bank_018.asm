@@ -101,9 +101,9 @@ Leftover_18_4104_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part7104::
 ; Data: binary (1459 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover array: 1459 bytes; structured array of unknown kind (owner, 2026-11-23): the second 381-column array
-; (banks $11-$19, tools/proto_grids.py) runs on here, the digits $31, $33, $37, as the array that follows at 18:47B3,
-; and four $07 and one $17; the grid tool takes only runs of bytes $30-$3F, ...
+; I: leftover array: 1459 bytes; structured array of unknown kind (owner): the second 381-column array (banks $11-$19,
+; tools/proto_grids.py) runs on here, the digits $31, $33, $37, as the array that follows at 18:47B3, and four $07 and
+; one $17; the grid tool takes only runs of bytes $30-$3F, so these ...
 Leftover_18_4200_Grid381Digits::
     INCBIN "data/bank_18/Leftover_18_4200_Grid381Digits.bin" ; $4200, 1459 bytes
 
@@ -113,9 +113,9 @@ Leftover_18_4200_Grid381Digits::
 ; Data: binary (14412 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 14412 bytes: structured array of unknown kind (owner, 2026-11-23: set aside as typed data of unknown kind): part
-; of the second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
-; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two ...
+; I: 14412 bytes: structured array of unknown kind (owner: set aside as typed data of unknown kind): part of the
+; second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
+; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two arrays); ...
 Leftover_18_47B3_Grid381Digits::
     INCBIN "data/bank_18/Leftover_18_47B3_Grid381Digits.bin" ; $47B3, 14412 bytes
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """L2 of a ROM with its own trace (Hello Kitty, the prototype): classify the red bytes of the reachability map, the proven code that no run
-executed (2026-11-12, roadmap item 4).
+executed (roadmap item 4).
 
   tools/red_classify.py --tag kitty|proto ROM [--out roms/<folder>/trace/red_<tag>.csv]
 
@@ -146,7 +146,7 @@ for j, (s, e, ways) in enumerate(rows):
     out.append(['%02X' % ((s >> 14) if s >= 0x4000 else 0), key(s)[3:], key(e)[3:], n, owner(s), c, g, gi, go,
                 '; '.join('%s<-%s %s' % (key(k), key(src) if src is not None else '-', kd) for k, src, kd in ways[:6])])
 HDR = ['bank', 'start', 'end', 'bytes', 'owner', 'class', 'gate', 'gate_insn', 'gate_owner', 'ways']
-RV = os.path.join(D, 'trace', 'red_verdicts_%s.csv' % T)          # hand verdicts (prototype, 2026-11-13): one per piece, by its start
+RV = os.path.join(D, 'trace', 'red_verdicts_%s.csv' % T)          # hand verdicts (prototype): one per piece, by its start
 if os.path.exists(RV):
     V = {(r['bank'], r['start']): r['class'] for r in csv.DictReader(open(RV))}
     HDR.append('verdict'); out = [o + [V.get((o[0], o[1]), '')] for o in out]

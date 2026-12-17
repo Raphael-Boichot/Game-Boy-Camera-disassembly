@@ -7,7 +7,7 @@ usage: bgb_span_read_probe.py OUT.csv CORPUS [--workers 2] [--entries ID,ID,...]
 Every watchpoint logs `<tag>_<pc>_<mode>_<state>` (BGB stops before the instruction, so pc is the reader); the control `CTL` is a read watchpoint on Mode_Table
 (00:2F3F-2FA2), which the main loop reads every frame, so a span count of 0 in an entry whose CTL count is above 0 means "not read in that replay".
 OUT.csv: entry, sig, end, tag, name, pc, mode, state, hits (one row per distinct watchpoint message).  Environment as wram_probe.py (GBCAM_ROOT, GBCAM_ROM).
-Example (2026-10-26): the 14 rows of the doubtful list over the 206 signatures of unlock_runs/f1_organic/corpus.jsonl -> roms/jp_rev_a/experiments/span_reads/span_reads.csv"""
+Example: the 14 rows of the doubtful list over the 206 signatures of unlock_runs/f1_organic/corpus.jsonl -> roms/jp_rev_a/experiments/span_reads/span_reads.csv"""
 import sys, os, csv, re, subprocess, json, threading, queue
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE))
 args = sys.argv[1:]

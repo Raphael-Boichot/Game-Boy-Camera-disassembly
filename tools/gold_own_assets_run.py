@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gold L6 (2026-11-22): the Gold edition's own assets read and shown in play, by key presses only (no poke, no forced state).
+"""Gold L6: the Gold edition's own assets read and shown in play, by key presses only (no poke, no forced state).
 
   GBCOV_LIB=.../libgbcov_display.so tools/gold_own_assets_run.py GOLD.gb SAVE.sav [--out roms/gold/assets/gold_own_organic.csv]
 

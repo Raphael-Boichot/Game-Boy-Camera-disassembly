@@ -116,9 +116,9 @@ Gfx_10_5880_Head::
 ; Copied by: Mode1F_State00_TitleInit (to $8000, $1800 bytes)
 ; Shown on: mode $1F state $00 (D.J. - title init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
-; reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by
+; the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 1F)
 Gfx_10_5C00_Mode1F_State00_TitleInit::
     INCBIN "data/bank_10/Gfx_10_5C00_Mode1F_State00_TitleInit.2bpp" ; $5C00, 6144 bytes
 
@@ -391,7 +391,7 @@ Gfx_10_7BF8_DjPrintFont_Tiles5Fto75::
 ; ================================================================================================================
 ; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides) | inside the printer text font:
 ; slots 75-75 (Gfx_10_7600_DjPrintFont_Tiles00to2A and the neighbours); the glyph is addressable by
-; Gfx_Copy16FromBank10 but no copy read these bytes in the replays. L3 pass 2026-10-26: no ...
+; Gfx_Copy16FromBank10 but no copy read these bytes in the replays. L3 pass: no organic run ...
 DjPrintFont_10_7D51_Slot75::
     INCBIN "data/bank_10/DjPrintFont_10_7D51_Slot75.bin" ; $7D51, 1 bytes
 

@@ -53,8 +53,8 @@ Gfx_11_4A00_MainMenu_IconStripB_F6::
 ; Shown on: mode $00 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_LoadBaseTiles, MainMenu_DrawUpperItem0 (roms/jp_rev_a/assets/catalog_jp.csv). L3
-; pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/);
-; C: the bytes changed but MainMenu_LoadBaseTiles reads them in this ...
+; pass: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the
+; bytes changed but MainMenu_LoadBaseTiles reads them in this build ...
 Gfx_11_4F00_MainMenu_LoadBaseTiles::
     INCBIN "data/bank_11/Gfx_11_4F00_MainMenu_LoadBaseTiles.2bpp" ; $4F00, 256 bytes
 
@@ -64,9 +64,9 @@ Gfx_11_4F00_MainMenu_LoadBaseTiles::
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by MainMenu_DrawUpperItem1 (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); L3
-; relabel: loaded here by MainMenu_LoadBaseTiles (coverage: 512 of 512 read ...
+; C: far pointer loaded by MainMenu_DrawUpperItem1 (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded
+; here by MainMenu_LoadBaseTiles (coverage: 512 of 512 read bytes); the ...
 Gfx_11_5000_MainMenu_LoadBaseTiles::
     INCBIN "data/bank_11/Gfx_11_5000_MainMenu_LoadBaseTiles.2bpp" ; $5000, 512 bytes
 
@@ -78,8 +78,8 @@ Gfx_11_5000_MainMenu_LoadBaseTiles::
 ; Shown on: mode $00 state $00
 ; ================================================================================================================
 ; C: far pointer loaded by MainMenu_DrawUpperItem0 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00
-; (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by Mode00_State00_Init ...
+; the nearby ld bc. L3 pass: read in BGB in 203 replay(s) of the organic corpus, modes 00
+; (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by Mode00_State00_Init (listing: ...
 Gfx_11_5200_Mode00_State00_Init::
     INCBIN "data/bank_11/Gfx_11_5200_Mode00_State00_Init.2bpp" ; $5200, 256 bytes
 
@@ -136,10 +136,10 @@ Gfx_11_5600_MainMenu_LoadBaseTiles::
 ; attr $10, tile T of slot j = 11:5800+$200*j+16*(T-$50)); frames 0 1 3 7 8 equal the TCRF picture pixel for
 ; pixel, frames 5 and 6 within 3 px (frame 2 has an extra top row there, frame 4 is clipped and lacks its bottom
 ; tile row), and every non-blank cell of that picture is a tile of this span; read only in forced runs; no code
-; that draws list $BA or loads these slots was found (2026-10-13); owner: yes (2026-10-13, confirmed 2026-10-25:
-; "11:5700 is exactly the TCRF image with the tiles reorganised"; the picture is a hand-made assembly of these
-; tiles, README 16.24); evidence I (2026-11-02): the name says it is unused / never loaded; that something is
-; never used rests on the absence of evidence (the Japanese convention). (I)
+; that draws list $BA or loads these slots was found; owner: yes (confirmed: "11:5700 is exactly the TCRF image
+; with the tiles reorganised"; the picture is a hand-made assembly of these tiles, README 16.24); evidence I: the
+; name says it is unused / never loaded; that something is never used rests on the absence of evidence (the
+; Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -435,9 +435,9 @@ Unused_TCRF_HandNewspaperFrames_Gfx::
 ; Copied by: Mode18_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $18 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode18_State00_Init reads them in this build (coverage call site or loader ...
+; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode18_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_11_7000_Mode18_State00_Init::
     INCBIN "data/bank_11/Gfx_11_7000_Mode18_State00_Init.2bpp" ; $7000, 512 bytes
 
@@ -502,8 +502,8 @@ Gfx_11_7600_Icon06_5D43::
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Compose_DrawJitter (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by
+; C: copied to VRAM/WRAM by Compose_DrawJitter (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); L3 relabel: loaded here by
 ; Mode18_State00_Init (coverage: 256 of 256 read bytes); the Japanese name ...
 Gfx_11_7000_Mode18_State00_Init_Part7700::
     INCBIN "data/bank_11/Gfx_11_7000_Mode18_State00_Init_Part7700.2bpp" ; $7700, 256 bytes
@@ -516,9 +516,9 @@ Gfx_11_7000_Mode18_State00_Init_Part7700::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Address taken by: Mode18_DrawSlotNumber, Mode18_LoadTileIndexed
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode18_State00_Init reads them in this build (coverage call site or loader ...
+; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode18_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_11_7800_Mode18_State00_Init::
     INCBIN "data/bank_11/Gfx_11_7800_Mode18_State00_Init.2bpp" ; $7800, 1088 bytes
 
@@ -531,8 +531,8 @@ Gfx_11_7800_Mode18_State00_Init::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Address taken by: Mode18_DrawSlotNumber
 ; ================================================================================================================
-; C: far pointer loaded by Mode18_DrawSlotNumber (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode18_DrawSlotNumber (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_11_7C40_Mode18_DrawThumbFrame::
     INCBIN "data/bank_11/Gfx_11_7C40_Mode18_DrawThumbFrame.2bpp" ; $7C40, 192 bytes
 
@@ -564,7 +564,7 @@ Gfx_11_7E00_Icon06_5D43::
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Compose_DrawJitter (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Compose_DrawJitter (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_11_7800_Compose_DrawJitter_Part7F00::
     INCBIN "data/bank_11/Gfx_11_7800_Compose_DrawJitter_Part7F00.2bpp" ; $7F00, 256 bytes

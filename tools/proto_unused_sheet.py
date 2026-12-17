@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The unused assets of the prototype ("DEBAGAME"), one sheet in the style of the Japanese one (2026-11-12):
+"""The unused assets of the prototype ("DEBAGAME"), one sheet in the style of the Japanese one:
 roms/prototype_debagame/assets/unused_sheet_proto.png.
 
   tools/proto_unused_sheet.py PROTO.gb [--check]
@@ -12,7 +12,7 @@ Two parts, as the categories of assets/unused_proto.csv (tools/unused_table.py):
   not documented by TCRF: the edited rows of photo 8 (bank $1D) and of photo 10 (bank $1C), the PROGRAM tiles, the settings-font
     glyph of bank $3A (反転 where bank $03 has パレット), the edited glyphs of the font copies (02:6EA1, 02:6F93 against FNTOOE1).
 Every picture is drawn from the ROM bytes (white / light grey / dark grey / black), x2, with its address, size and label; one row per category
-(owner 2026-12-02), in the order photos 1-5, photos 6-10, drawings, interface; edited rows, tiles and glyphs.
+(owner), in the order photos 1-5, photos 6-10, drawings, interface; edited rows, tiles and glyphs.
 """
 import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import asset_sheet as A_

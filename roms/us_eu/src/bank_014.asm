@@ -23,10 +23,10 @@ Gfx_14_4000_Mode0E_ExchangeAlt_Tiles::
 ; 258 of the same unreferenced screen (tile set 14:4000, map 23:5CC0). Only reader seen: the thumbnail reducer
 ; (nibble expander 00:289C) from the stray pointer 14:4554 (bytes 54 45 54 at 02:527B = AlbumB_SlotTbl[33], past
 ; its 30 entries; bank $54 = $14 on the 6-bit mapper), which is why the read starts 4 bytes into a tile; the
-; display tracker sees the bytes reach the screen only as that reducer's thumbnail. Re-checked 2026-10-18: the
-; visible 20 x 18 cells of map 23:5CC0 use 160 distinct ids from 85 to 244 (270 cells), all inside this span (tile
-; 85 starts at 14:4550), so the span is the tail of the 14:4000 tile set that the map indexes (I, like 14:4000;
-; the screen itself was identified by eye).; read in the organic runs of the core emulator.
+; display tracker sees the bytes reach the screen only as that reducer's thumbnail. Re-checked: the visible 20 x
+; 18 cells of map 23:5CC0 use 160 distinct ids from 85 to 244 (270 cells), all inside this span (tile 85 starts at
+; 14:4550), so the span is the tail of the 14:4000 tile set that the map indexes (I, like 14:4000; the screen
+; itself was identified by eye).; read in the organic runs of the core emulator.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -220,9 +220,9 @@ Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr::
 ; Copied by: Mode0D_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 0D); C: the bytes changed but Mode0D_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0D); C: the bytes changed but Mode0D_State00_Init reads them in ...
 Gfx_14_5800_Mode0D_State00_Init::
     INCBIN "data/bank_14/Gfx_14_5800_Mode0D_State00_Init.bin" ; $5800, 1313 bytes
 
@@ -244,9 +244,9 @@ Gfx_14_5D21_Mode0D_State00::
 ; Copied by: Mode0D_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 0D); C: the bytes changed but Mode0D_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0D); C: the bytes changed but Mode0D_State00_Init reads them in ...
 Gfx_14_6000_Mode0D_State00_Init::
     INCBIN "data/bank_14/Gfx_14_6000_Mode0D_State00_Init.2bpp" ; $6000, 2048 bytes
 
@@ -257,9 +257,9 @@ Gfx_14_6000_Mode0D_State00_Init::
 ; Copied by: Mode0D_State00_Init (to $8000, $0800 bytes)
 ; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 0D)
+; C: copied to VRAM/WRAM by Mode0D_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0D)
 Gfx_14_6800_Mode0D_State00_Init::
     INCBIN "data/bank_14/Gfx_14_6800_Mode0D_State00_Init.2bpp" ; $6800, 2048 bytes
 
@@ -272,8 +272,8 @@ Gfx_14_6800_Mode0D_State00_Init::
 ;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1072 from the
-; nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but PenMenu_Build reads them in this ...
+; nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 10
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but PenMenu_Build reads them in this build ...
 Gfx_14_7000_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_7000_PenMenu_Build.2bpp" ; $7000, 1072 bytes
 
@@ -285,7 +285,7 @@ Gfx_14_7000_PenMenu_Build::
 ; Shown on: mode $10 state $02 (PAINT tool - setup), mode $10 state $0A (PAINT tool - save result)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode10_State02_Setup, Mode10_State0A_SaveResult (roms/jp_rev_a/assets/catalog_jp.csv). L3
-; pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; pass: read in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7430_Mode10_State02_Setup::
     INCBIN "data/bank_14/Gfx_14_7430_Mode10_State02_Setup.2bpp" ; $7430, 432 bytes
 
@@ -297,8 +297,8 @@ Gfx_14_7430_Mode10_State02_Setup::
 ; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
 ;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
-; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read
-; in BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 7
+; replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_75E0_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_75E0_PenMenu_Build.2bpp" ; $75E0, 32 bytes
 
@@ -311,8 +311,8 @@ Gfx_14_75E0_PenMenu_Build::
 ;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
 ; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the
-; nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 10
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but PenMenu_Build reads them in this ...
+; nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 10
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but PenMenu_Build reads them in this build ...
 Gfx_14_7600_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_7600_PenMenu_Build.2bpp" ; $7600, 176 bytes
 
@@ -322,8 +322,8 @@ Gfx_14_7600_PenMenu_Build::
 ; Data: 2bpp tiles, 53 tiles (848 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Doodle Rips", 70 tiles. L3 pass 2026-10-26: read in BGB in 2 replay(s)
-; of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: Spriter's Resource sheet "Miscellaneous - Doodle Rips", 70 tiles. L3 pass: read in BGB in 2 replay(s) of the
+; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousDoodleRips_14_76B0::
     INCBIN "data/bank_14/Sheet_MiscellaneousDoodleRips_14_76B0.2bpp" ; $76B0, 848 bytes
 
@@ -335,9 +335,9 @@ Sheet_MiscellaneousDoodleRips_14_76B0::
 ; Shown on: mode $10 state $03 (PAINT tool - draw), mode $10 state $04 (PAINT tool - menu size), mode $10 state
 ;     $05 (PAINT tool - menu pattern), mode $10 state $06 (PAINT tool - menu speed)
 ; ================================================================================================================
-; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read
-; in BGB in 4 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
-; but PenMenu_Build reads them in this build (coverage call site or loader ...
+; C: far pointer loaded by PenMenu_Build (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 4
+; replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; PenMenu_Build reads them in this build (coverage call site or loader layer): ...
 Gfx_14_7A00_PenMenu_Build::
     INCBIN "data/bank_14/Gfx_14_7A00_PenMenu_Build.2bpp" ; $7A00, 128 bytes
 
@@ -347,8 +347,8 @@ Gfx_14_7A00_PenMenu_Build::
 ; Data: 2bpp tiles, 59 tiles (944 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Doodle Rips", 63 tiles. L3 pass 2026-10-26: read in BGB in 4 replay(s)
-; of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: Spriter's Resource sheet "Miscellaneous - Doodle Rips", 63 tiles. L3 pass: read in BGB in 4 replay(s) of the
+; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousDoodleRips_14_7A80::
     INCBIN "data/bank_14/Sheet_MiscellaneousDoodleRips_14_7A80.2bpp" ; $7A80, 944 bytes
 
@@ -359,9 +359,9 @@ Sheet_MiscellaneousDoodleRips_14_7A80::
 ; Copied by: Mode10_State02_Setup (to $8900, $00d0 bytes)
 ; Shown on: mode $10 state $02 (PAINT tool - setup)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode10_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode10_State02_Setup reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode10_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 7
+; replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode10_State02_Setup reads them in this build (coverage call site or loader layer): ...
 Gfx_14_7E30_Mode10_State02_Setup::
     INCBIN "data/bank_14/Gfx_14_7E30_Mode10_State02_Setup.2bpp" ; $7E30, 208 bytes
 
@@ -372,8 +372,8 @@ Gfx_14_7E30_Mode10_State02_Setup::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode10_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 7 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode10_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 7
+; replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_14_7F00_Mode10_State02_Setup::
     db $00, $00, $fc, $fc, $84, $84, $bc, $bc, $a0, $a0, $a0, $a0, $e0, $e0, $00, $00
     db $3c, $3c, $42, $42, $81, $81, $81, $81, $81, $81, $81, $81, $42, $42, $3c, $3c

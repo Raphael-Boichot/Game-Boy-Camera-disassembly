@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The two download streams in the prototype's leftovers, and what each of the last plain leftover runs is made of (2026-11-29; owner:
+"""The two download streams in the prototype's leftovers, and what each of the last plain leftover runs is made of (owner:
 "go for the 76 leftovers runs from the prototype").
 
   tools/proto_leftover_streams.py PROTO.gb [--csv roms/prototype_debagame/assets/download_streams_proto.csv] [--runs]

@@ -3250,7 +3250,7 @@ Mode02_StateTable::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and
-; copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable (owner 2026-12-15)
+; copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable (owner)
 Stamp_CursorTbls::
     dw Stamp_CursorUpdate_Tbl5A14 + $A
     dw Map_23_6B50_Mode05_StampWindow_State00
@@ -3281,7 +3281,7 @@ Stamp_CursorTbls::
 ; ================================================================================================================
 ; C: 8-byte variant records, four per category ($20 apart): the mask's address and bank and the two small-tile blocks
 ; of bank $0D, named by bytes 6-7 of a category record and copied to $D9DE by Stamp_SelectCategory; split from
-; Mode02_StateTable (owner 2026-12-15)
+; Mode02_StateTable (owner)
 Stamp_VariantTbls::
     INCBIN "data/bank_05/Stamp_VariantTbls.bin" ; $5325, 256 bytes
 
@@ -3297,7 +3297,7 @@ Stamp_VariantTbls::
 ; Address taken by: Stamp_SelectCategory
 ; ================================================================================================================
 ; C: the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by
-; Stamp_SelectCategory with the category x 8; split from Mode02_StateTable (owner 2026-12-15)
+; Stamp_SelectCategory with the category x 8; split from Mode02_StateTable (owner)
 Stamp_CategoryRecords::
     db $00, $40, $0c, $0f, $d5, $52, $25, $53
     db $00, $40, $0b, $15, $e5, $52, $45, $53
@@ -3708,7 +3708,7 @@ jr_005_563a:
 ; Writes: hScratchA
 ; ================================================================================================================
 ; C: copies the stamp tiles of $C3C0 into the work buffer $C000, [$D9DA] x [$D9DB] tiles, rows interleaved; mode $05
-; (stamp window) setup; the Japanese name (04:5AAD, the same code), owner 2026-11-23; was Stamp_ArrangeGfx
+; (stamp window) setup; the Japanese name (04:5AAD, the same code), owner; was Stamp_ArrangeGfx
 Stamp_BuildGraphicsLayer::
     ld a, [wStamp_SelectCategory_D9DA]            ; $564E
     ld c, a                                       ; $5651
@@ -3792,7 +3792,7 @@ jr_005_5691:
 ; Writes: hScratchA
 ; ================================================================================================================
 ; C: the same for the mask: $C5A0 into $C1E0, every byte complemented (cpl); the Japanese name (04:5AFB, the same
-; code), owner 2026-11-23; was Stamp_ArrangeMaskInverted
+; code), owner; was Stamp_ArrangeMaskInverted
 Stamp_BuildMaskLayer::
     ld a, [wStamp_SelectCategory_D9DA]            ; $5695
     ld c, a                                       ; $5698
@@ -3912,7 +3912,7 @@ Stamp_MirrorIfFlagged::
 ; Writes: hScratchA
 ; ================================================================================================================
 ; C: horizontal mirror of a buffer [$D9DA] tiles wide: each byte bit-reversed and swapped with its mirror position;
-; the Japanese name (04:5E85, the same code), owner 2026-11-23; was Stamp_MirrorGfx
+; the Japanese name (04:5E85, the same code), owner; was Stamp_MirrorGfx
 Stamp_MirrorSpriteTiles::
     ; w from the category; DE = the last column (HL + (w - 1) x 32); (w + 1) / 2 swaps.
     push hl                                       ; $56FF
@@ -4019,7 +4019,7 @@ jr_005_5762:
 ; ================================================================================================================
 ; C: mirror of $C3C0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on
 ; its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the same
-; code), owner 2026-11-23; was Stamp_MirrorSrcGfx
+; code), owner; was Stamp_MirrorSrcGfx
 Stamp_MirrorGfxBuffer::
     ; w; DE = the row's last tile; the row length w x 16; (w + 1) / 2 swaps.
     push hl                                       ; $5768
@@ -4126,7 +4126,7 @@ jr_005_57cb:
 ; ================================================================================================================
 ; C: mirror of $C5A0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on
 ; its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the same
-; code), owner 2026-11-23; was Stamp_MirrorSrcMask
+; code), owner; was Stamp_MirrorSrcMask
 Stamp_MirrorMaskBuffer::
     ; w; DE = the row's last tile; the row length w x 8; (w + 1) / 2 swaps.
     push hl                                       ; $57D1
@@ -6841,7 +6841,7 @@ Src_05_68D7_Mode02_TakePhotos_State01::
 ; Data: 48 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 48 bytes (05:6A7D-6AAC) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 48 bytes (05:6A7D-6AAC) that no run reads or executes and that no code names (owner rule)
 Leftover_05_6A7D::
     dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
     db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)

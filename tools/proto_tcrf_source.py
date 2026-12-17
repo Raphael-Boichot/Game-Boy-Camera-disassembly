@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The prototype: where the two assembly listings that TCRF shows lie in the ROM, and the other copies of them (2026-11-15, owner:
+"""The prototype: where the two assembly listings that TCRF shows lie in the ROM, and the other copies of them (owner:
 "make a special category for the assembly code sections in clear identified by TCRF and search for potential other remaining sections").
 
   tools/proto_tcrf_source.py PROTO.gb LISTING1.txt LISTING2.txt [--out roms/prototype_debagame/assets/tcrf_source_proto.csv]
 
 LISTING1 / LISTING2: the two listings of TCRF, Proto:Game Boy Camera, section Source Code (https://tcrf.net/Proto:Game_Boy_Camera),
 as text files (UTF-8). The repository keeps no copy of them (owner rule: no TCRF content, only links); the owner's copies were
-source/Unused_graphics_TCRF/TCRF_Prototype_{first,second}_big_chunk_assembly_code.txt, removed 2026-11-14 (git history).
+source/Unused_graphics_TCRF/TCRF_Prototype_{first,second}_big_chunk_assembly_code.txt, removed (git history).
 Each listing line is encoded in Shift-JIS and looked for in the ROM in order, from every place of every 25th line (a copy may lack the start) (each next line within 3,000 bytes of the previous one,
 across bank boundaries: the listings run on over them); a line that holds a character the transcription garbled is skipped.
 The place where the most lines are found in order is the listing's own place (kind tcrf: C, its byte range is what TCRF shows);

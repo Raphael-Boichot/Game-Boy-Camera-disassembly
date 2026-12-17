@@ -12,9 +12,9 @@ SECTION "ROM Bank $016", ROMX[$4000], BANK[$16]
 ; Copied by: Mode0B_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $0B state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 0B); C: the bytes changed but Mode0B_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0B); C: the bytes changed but Mode0B_State00_Init reads them in ...
 Gfx_16_4000_Mode0B_State00_Init::
     INCBIN "data/bank_16/Gfx_16_4000_Mode0B_State00_Init.2bpp" ; $4000, 2048 bytes
 
@@ -25,9 +25,9 @@ Gfx_16_4000_Mode0B_State00_Init::
 ; Copied by: Mode0B_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $0B state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 0B)
+; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0B)
 Gfx_16_4800_Mode0B_State00_Init::
     INCBIN "data/bank_16/Gfx_16_4800_Mode0B_State00_Init.2bpp" ; $4800, 2048 bytes
 
@@ -38,9 +38,9 @@ Gfx_16_4800_Mode0B_State00_Init::
 ; Copied by: Mode0B_State00_Init (to $8000, $0800 bytes)
 ; Shown on: mode $0B state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 0B)
+; C: copied to VRAM/WRAM by Mode0B_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0B)
 Gfx_16_5000_Mode0B_State00_Init::
     INCBIN "data/bank_16/Gfx_16_5000_Mode0B_State00_Init.2bpp" ; $5000, 1408 bytes
 
@@ -172,8 +172,8 @@ Gfx_16_7180_MainMenu_BallHeadAnim_F4::
 ; Listed in: MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 5 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl3 step 4 only. Owner (2026-10-14): assets of the camera
-; ball head animation that plays when Up / Down is pressed on the main ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl3 step 4 only. Owner: assets of the camera ball head
+; animation that plays when Up / Down is pressed on the main camera menu ...
 Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref::
     INCBIN "data/bank_16/Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref.2bpp" ; $7380, 512 bytes
 
@@ -184,8 +184,8 @@ Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref::
 ; Listed in: MainMenu_SlideA_Tbl2, MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 6 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 1 and Tbl3 step 3. Owner (2026-10-14): assets of
-; the camera ball head animation that plays when Up / Down is pressed on ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 1 and Tbl3 step 3. Owner: assets of the camera
+; ball head animation that plays when Up / Down is pressed on the main ...
 Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref::
     INCBIN "data/bank_16/Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref.2bpp" ; $7580, 512 bytes
 
@@ -196,8 +196,8 @@ Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref::
 ; Listed in: MainMenu_SlideA_Tbl2, MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 7 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 2 and Tbl3 step 2. Owner (2026-10-14): assets of
-; the camera ball head animation that plays when Up / Down is pressed on ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 2 and Tbl3 step 2. Owner: assets of the camera
+; ball head animation that plays when Up / Down is pressed on the main ...
 Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref::
     INCBIN "data/bank_16/Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref.2bpp" ; $7780, 512 bytes
 
@@ -208,8 +208,8 @@ Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref::
 ; Listed in: MainMenu_SlideA_Tbl2, MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 8 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 3 and Tbl3 step 1. Owner (2026-10-14): assets of
-; the camera ball head animation that plays when Up / Down is pressed on ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 3 and Tbl3 step 1. Owner: assets of the camera
+; ball head animation that plays when Up / Down is pressed on the main ...
 Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref::
     INCBIN "data/bank_16/Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref.2bpp" ; $7980, 512 bytes
 
@@ -234,9 +234,9 @@ Gfx_16_7B80_MainMenu_BallHeadAnim_F9::
 ; Copied by: Mode18_State00_Init (to $9800, $0240 bytes)
 ; Shown on: mode $18 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode18_State00_Init reads them in this build (coverage call site or loader ...
+; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode18_State00_Init reads them in this build (coverage call site or loader layer): ...
 Map_16_7D80_Mode18_State00_Init::
     INCBIN "data/bank_16/Map_16_7D80_Mode18_State00_Init.tilemap" ; $7D80, 576 bytes
 
@@ -247,8 +247,8 @@ Map_16_7D80_Mode18_State00_Init::
 ; Copied by: Mode18_State00_Init (to $9800, $0040 bytes)
 ; Shown on: mode $18 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 3 replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode18_State00_Init reads them in this build (coverage call site or loader ...
+; C: copied to VRAM/WRAM by Mode18_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 3
+; replay(s) of the organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode18_State00_Init reads them in this build (coverage call site or loader layer): ...
 Map_16_7FC0_Mode18_State00_Init::
     INCBIN "data/bank_16/Map_16_7FC0_Mode18_State00_Init.tilemap" ; $7FC0, 64 bytes

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""International L6 (2026-11-22): do the Japanese leftover blocks of the international ROM reach the screen?
+"""International L6: do the Japanese leftover blocks of the international ROM reach the screen?
 
   tools/intl_display_check.py US.npz JP.npz [--out roms/us_eu/assets/display_check_us.csv]
 

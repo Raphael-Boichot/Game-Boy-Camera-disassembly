@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Each Game Genie code of the README as a hex-editor patch: file offset, old byte, new byte (2026-11-30, owner: a Game Boy Camera cannot be
+"""Each Game Genie code of the README as a hex-editor patch: file offset, old byte, new byte (owner: a Game Boy Camera cannot be
 plugged into a Game Genie; give the patch for a flashable camera).
 
   tools/gg_hex_patches.py --jp JP.gb --us US.gb --gold GOLD.gb --kitty KITTY.gb

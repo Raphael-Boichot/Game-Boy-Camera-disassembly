@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can a camera ROM write the factory $AA fill or the `1B 13` tolerances itself? (2026-11-22)
+"""Can a camera ROM write the factory $AA fill or the `1B 13` tolerances itself?
 
   tools/rom_aa_fill_scan.py ROM [SYM] [ROM [SYM] ...]
 

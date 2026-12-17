@@ -12,8 +12,8 @@ SECTION "ROM Bank $019", ROMX[$4000], BANK[$19]
 ; Copied by: Mode0E_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $0E state $00 (Link-cable exchange - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 2 replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2
+; replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
 Gfx_19_4000_Mode0E_State00_Init::
     INCBIN "data/bank_19/Gfx_19_4000_Mode0E_State00_Init.2bpp" ; $4000, 2048 bytes
 
@@ -24,8 +24,8 @@ Gfx_19_4000_Mode0E_State00_Init::
 ; Copied by: Mode0E_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $0E state $00 (Link-cable exchange - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 2 replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2
+; replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
 Gfx_19_4800_Mode0E_State00_Init::
     INCBIN "data/bank_19/Gfx_19_4800_Mode0E_State00_Init.2bpp" ; $4800, 2048 bytes
 
@@ -36,8 +36,8 @@ Gfx_19_4800_Mode0E_State00_Init::
 ; Copied by: Mode0E_State00_Init (to $8000, $0800 bytes)
 ; Shown on: mode $0E state $00 (Link-cable exchange - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 2 replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode0E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2
+; replay(s) of the organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
 Gfx_19_5000_Mode0E_State00_Init::
     INCBIN "data/bank_19/Gfx_19_5000_Mode0E_State00_Init.2bpp" ; $5000, 608 bytes
 
@@ -48,8 +48,8 @@ Gfx_19_5000_Mode0E_State00_Init::
 ; Copied by: Mode08_State13_CreditsPageA (to $9000, $0800 bytes)
 ; Shown on: mode $08 state $13 (USER - credits page a)
 ; ================================================================================================================
-; C: far pointer loaded by Mode08_State13_CreditsPageA (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 6 replay(s) of the organic corpus, modes 08 0E (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode08_State13_CreditsPageA (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 6 replay(s) of the organic corpus, modes 08 0E (roms/jp_rev_a/experiments/l3_names/)
 Gfx_19_5260_Mode08_State13_CreditsPageA::
     INCBIN "data/bank_19/Gfx_19_5260_Mode08_State13_CreditsPageA.2bpp" ; $5260, 1440 bytes
 
@@ -59,8 +59,8 @@ Gfx_19_5260_Mode08_State13_CreditsPageA::
 ; Data: 2bpp tiles, 38 tiles (608 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_19_5260_Mode08_State13_CreditsPageA_Part5800::
     INCBIN "data/bank_19/Gfx_19_5260_Mode08_State13_CreditsPageA_Part5800.2bpp" ; $5800, 608 bytes
 
@@ -71,8 +71,8 @@ Gfx_19_5260_Mode08_State13_CreditsPageA_Part5800::
 ; Copied by: Mode08_State13_CreditsPageA (to $8800, $0800 bytes)
 ; Shown on: mode $08 state $13 (USER - credits page a)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_19_5A60_Mode08_State13_CreditsPageA::
     INCBIN "data/bank_19/Gfx_19_5A60_Mode08_State13_CreditsPageA.2bpp" ; $5A60, 2048 bytes
 
@@ -83,8 +83,8 @@ Gfx_19_5A60_Mode08_State13_CreditsPageA::
 ; Copied by: Mode08_State13_CreditsPageA (to $8000, $0200 bytes)
 ; Shown on: mode $08 state $13 (USER - credits page a)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_State13_CreditsPageA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_19_6260_Mode08_State13_CreditsPageA::
     INCBIN "data/bank_19/Gfx_19_6260_Mode08_State13_CreditsPageA.2bpp" ; $6260, 512 bytes
 
@@ -95,8 +95,8 @@ Gfx_19_6260_Mode08_State13_CreditsPageA::
 ; Copied by: Mode21_State0B_ResultSetup (to $9700, $0100 bytes)
 ; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
+; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_6460_Mode21_State0B_ResultSetup::
     INCBIN "data/bank_19/Gfx_19_6460_Mode21_State0B_ResultSetup.2bpp" ; $6460, 256 bytes
@@ -108,8 +108,8 @@ Gfx_19_6460_Mode21_State0B_ResultSetup::
 ; Copied by: Mode21_State0B_ResultSetup (to $8800, $0800 bytes)
 ; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
+; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_6560_Mode21_State0B_ResultSetup::
     INCBIN "data/bank_19/Gfx_19_6560_Mode21_State0B_ResultSetup.2bpp" ; $6560, 2048 bytes
@@ -121,8 +121,8 @@ Gfx_19_6560_Mode21_State0B_ResultSetup::
 ; Copied by: Mode21_State0B_ResultSetup (to $8000, $0400 bytes)
 ; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
+; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_6D60_Mode21_State0B_ResultSetup::
     INCBIN "data/bank_19/Gfx_19_6D60_Mode21_State0B_ResultSetup.2bpp" ; $6D60, 1024 bytes
@@ -134,9 +134,9 @@ Gfx_19_6D60_Mode21_State0B_ResultSetup::
 ; Copied by: Run_PodiumSetup (to $8a40, $01b0 bytes)
 ; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: $1B0 bytes copied by Run_PodiumSetup
-; (09:6549) when wRunState+$1F = 1
+; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
+; (BGB replays, BGB scenarios, core organic runs); C from the code: $1B0 bytes copied by Run_PodiumSetup (09:6549)
+; when wRunState+$1F = 1
 Gfx_19_7160_Run_PodiumSetup::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup.bin" ; $7160, 13 bytes
 
@@ -146,8 +146,8 @@ Gfx_19_7160_Run_PodiumSetup::
 ; Data: binary (4 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
+; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass: no organic run reached it
+; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
 ; Run_PodiumSetup (09:6549); not a gap
 Gfx_19_7160_Run_PodiumSetup_Part716D::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part716D.bin" ; $716D, 4 bytes
@@ -158,8 +158,8 @@ Gfx_19_7160_Run_PodiumSetup_Part716D::
 ; Data: binary (149 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
+; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
+; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
 ; Run_PodiumSetup (09:6549)
 Gfx_19_7160_Run_PodiumSetup_Part7171::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part7171.bin" ; $7171, 149 bytes
@@ -170,8 +170,8 @@ Gfx_19_7160_Run_PodiumSetup_Part7171::
 ; Data: binary (1 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
+; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass: no organic run reached it
+; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
 ; Run_PodiumSetup (09:6549); not a gap
 Gfx_19_7160_Run_PodiumSetup_Part7206::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part7206.bin" ; $7206, 1 bytes
@@ -182,8 +182,8 @@ Gfx_19_7160_Run_PodiumSetup_Part7206::
 ; Data: binary (265 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
+; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
+; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
 ; Run_PodiumSetup (09:6549)
 Gfx_19_7160_Run_PodiumSetup_Part7207::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part7207.bin" ; $7207, 265 bytes
@@ -195,8 +195,8 @@ Gfx_19_7160_Run_PodiumSetup_Part7207::
 ; Copied by: Run_PodiumSetup (to $8a40, $01b0 bytes)
 ; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in
-; the scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in the
+; scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_7310_Run_PodiumSetup::
     INCBIN "data/bank_19/Gfx_19_7310_Run_PodiumSetup.bin" ; $7310, 4 bytes
 
@@ -206,8 +206,8 @@ Gfx_19_7310_Run_PodiumSetup::
 ; Data: binary (3 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass 2026-10-26: read in BGB in
-; the scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass: read in BGB in the
+; scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_7310_Run_PodiumSetup_Part7314::
     INCBIN "data/bank_19/Gfx_19_7310_Run_PodiumSetup_Part7314.bin" ; $7314, 3 bytes
 
@@ -217,8 +217,8 @@ Gfx_19_7310_Run_PodiumSetup_Part7314::
 ; Data: binary (33 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in
-; the scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in the
+; scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_7310_Run_PodiumSetup_Part7317::
     INCBIN "data/bank_19/Gfx_19_7310_Run_PodiumSetup_Part7317.bin" ; $7317, 33 bytes
 
@@ -228,8 +228,8 @@ Gfx_19_7310_Run_PodiumSetup_Part7317::
 ; Data: binary (8 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass 2026-10-26: read in BGB in
-; the scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass: read in BGB in the
+; scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_7310_Run_PodiumSetup_Part7338::
     INCBIN "data/bank_19/Gfx_19_7310_Run_PodiumSetup_Part7338.bin" ; $7338, 8 bytes
 
@@ -239,8 +239,8 @@ Gfx_19_7310_Run_PodiumSetup_Part7338::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in
-; the scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in the
+; scenarios run_race_slow 21:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_19_7310_Run_PodiumSetup_Part7340::
     db $87, $fc, $87, $fc, $8f, $f8, $8f, $fb, $9d, $f6, $9f, $f4, $be, $e9, $b4, $fb
     db $e6, $1d, $fb, $07, $ff, $7e, $ff, $80, $ff, $00, $83, $7c, $00, $ff, $7c, $ff
@@ -279,8 +279,8 @@ Gfx_19_7310_Run_PodiumSetup_Part7340::
 ; Shown on: mode $0F state $0A (Delete which photo? - erase all)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640 from
-; the nearby ld bc. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C
-; from the code: tiles loaded by Mode0F_State0A_EraseAll (04:4D3C)
+; the nearby ld bc. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the
+; code: tiles loaded by Mode0F_State0A_EraseAll (04:4D3C)
 Gfx_19_7560_Mode0F_State0A_EraseAll::
     INCBIN "data/bank_19/Gfx_19_7560_Mode0F_State0A_EraseAll.2bpp" ; $7560, 640 bytes
 
@@ -292,8 +292,8 @@ Gfx_19_7560_Mode0F_State0A_EraseAll::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1536
-; from the nearby ld bc. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
-; runs); C from the code: tiles loaded by Mode0F_State0A_EraseAll (04:4D4A)
+; from the nearby ld bc. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
+; the code: tiles loaded by Mode0F_State0A_EraseAll (04:4D4A)
 Gfx_19_77E0_Mode0F_State0A_EraseAll::
     db $00, $00, $00, $00, $00, $00, $01, $01, $07, $07, $0f, $0f, $0f, $0f, $1f, $1f
     db $1f, $1f, $3e, $3f, $3f, $3e, $3f, $3e, $3d, $3e, $3f, $3c, $3f, $3c, $3b, $3c
@@ -402,8 +402,8 @@ Gfx_19_77E0_Mode0F_State0A_EraseAll::
 ; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map53A6
 ; ================================================================================================================
-; C: target 4 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
+; C: target 4 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 Src_19_7E60_Tbl53A6_4::
     INCBIN "data/bank_19/Src_19_7E60_Tbl53A6_4.bin" ; $7E60, 384 bytes
 

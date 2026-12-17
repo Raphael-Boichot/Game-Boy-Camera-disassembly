@@ -123,7 +123,7 @@ Map_26_7840_Mode0F_FifteenPuzzle_State00::
 ; Data: binary (448 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 448 bytes (26:7A60-7C1F) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 448 bytes (26:7A60-7C1F) that no run reads or executes and that no code names (owner rule)
 Leftover_26_7A60::
     INCBIN "data/bank_26/Leftover_26_7A60.bin" ; $7A60, 448 bytes
 

@@ -6,7 +6,7 @@
 Goal (HOWTO_NEW_ROM.md Stage B): separate proven code from everything else, with an explicit list of what is not resolved.
 A byte is code only if it lies on a decoded path from a root.
 
-Engine conventions taught to the tracer (read in the Kitty listing, 2026-11-07; addresses are bank 0):
+Engine conventions taught to the tracer (read in the Kitty listing; addresses are bank 0):
   * ROM bank register $2100 (shadow hFF8B), SRAM bank register $4000 (shadow hFF8C).
   * $0150 `jp hl` (call to HL), $0151 `push bc; ret` (to BC), $0153 `push de; ret` (to DE): computed calls, unresolved unless the
     register is a constant on the straight line before the call.
@@ -37,7 +37,7 @@ a = ap.parse_args()
 ROM = open(a.rom, 'rb').read()
 FAR, FARA, FARJ, RET0, RET1, JT, JTI, FJT = 0x015B, 0x0165, 0x0155, 0x0173, 0x017A, 0x0189, 0x0194, 0x01A0
 CALLHL, CALLBC, CALLDE = 0x0150, 0x0151, 0x0153
-# (bank, routine) -> inline argument bytes, counted on each routine's `ld a,[hl+]` reads (2026-11-07)
+# (bank, routine) -> inline argument bytes, counted on each routine's `ld a,[hl+]` reads
 INLINE_ARGS = {(0, 0x01D1): 2, (0, 0x01DB): 4, (0, 0x01F2): 4, (0, 0x0206): 6, (0, 0x0245): 7, (0, 0x02F9): 11, (0, 0x032D): 10,
                (0, 0x035E): 2, (0, 0x1680): 2, (0, 0x1AB7): 3, (8, 0x6A92): 3, (8, 0x6AE4): 3}
 # $1AB7's three bytes are a far callback {lo, hi, bank} stored in hFF97-99 and called through $015B at 00:1B75 (serial / timer path)

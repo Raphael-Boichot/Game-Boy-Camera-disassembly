@@ -60,7 +60,7 @@ def cls(o):
     if (o - s) > 3: return 'NEW'
     if j in jdead: return 'JP_DEAD'
     return 'JP_RAN' if jex[j] else 'JP_NOT_RUN'
-# JP_EQUIV (credit by equivalence, owner 2026-11-01): a JP_RAN instruction is credited when its whole basic block is paired with Japanese code that ran,
+# JP_EQUIV (credit by equivalence, owner): a JP_RAN instruction is credited when its whole basic block is paired with Japanese code that ran,
 # byte-identical or differing only in relocated address operands (code_map kind 'same' / 'operand', never 'imm'), and every static way into the block
 # (a jump / call / jr source, or the instruction falling through into it) is paired the same way.  Such code is the Japanese code, reached the same way:
 # the Japanese run is its witness.  It is a separate class: nothing here claims that this build's runs executed it.

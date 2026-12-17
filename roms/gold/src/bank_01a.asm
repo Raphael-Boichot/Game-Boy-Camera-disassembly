@@ -12,8 +12,8 @@ SECTION "ROM Bank $01a", ROMX[$4000], BANK[$1a]
 ; Copied by: Mode1F_State04_PerformanceSetup (to $8000, $0d80 bytes)
 ; Shown on: mode $1F state $04
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1F_State04_PerformanceSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: copied to VRAM/WRAM by Mode1F_State04_PerformanceSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the bytes changed but ...
 Gfx_1A_4000_Mode1F_State04_PerformanceSetup::
     INCBIN "data/bank_1a/Gfx_1A_4000_Mode1F_State04_PerformanceSetup.2bpp" ; $4000, 3424 bytes
@@ -38,8 +38,8 @@ Gfx_1A_4D60_DjPerf_DrawTempo::
 ; Shown on: mode $1F state $05
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State05_Performance (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 672
-; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode ...
+; from the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the ...
 Gfx_1A_4E00_Mode1F_State05_Performance::
     INCBIN "data/bank_1a/Gfx_1A_4E00_Mode1F_State05_Performance.2bpp" ; $4E00, 672 bytes
 
@@ -50,8 +50,8 @@ Gfx_1A_4E00_Mode1F_State05_Performance::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State06_SavePanel (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 192
-; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); ...
+; from the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1F); L3 ...
 Gfx_1A_50A0_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_50A0_Mode20_State00_MenuInit.2bpp" ; $50A0, 192 bytes
 
@@ -63,21 +63,21 @@ Gfx_1A_50A0_Mode20_State00_MenuInit::
 ; ================================================================================================================
 ; I: 34 bytes of tile pieces (by eye) after the block 1A:50A0 that Mode1F_State06_SavePanel copies and before 1A:5182;
 ; bytes equal to the Japanese ones; nothing in the code points to it (no instruction operand with its address after a
-; load of its bank, no table word, no copy whose range covers it; ...
+; load of its bank, no table word, no copy whose range covers it); ...
 TileGap_1A_5160::
     INCBIN "data/bank_1a/TileGap_1A_5160.bin" ; $5160, 34 bytes
 
 ; ================================================================================================================
 ; Gfx_1A_5182_Unref
 ; Game Boy Camera Gold, code not carried from the Japanese layer: Tile data that no code points to directly.
-; Evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests on the
-; absence of evidence (the Japanese convention). (I)
+; Evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of
+; evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page, 2026-10-13): graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never
-; loaded; that something is never used rests on the absence of evidence (the ...
+; Owner (review page): graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is
+; never used rests on the absence of evidence (the Japanese convention)
 Gfx_1A_5182_Unref::
     db $06, $0f, $07, $0f, $1b, $0c, $18, $0c, $0c, $18, $00, $00, $00, $00, $20, $70
     db $60, $f0, $f8, $f0, $b8, $70, $18, $30, $10, $38, $00, $00, $00, $00, $00, $00
@@ -97,9 +97,9 @@ Gfx_1A_5182_Unref::
 ; Copied by: Mode08_State03_CardInit (to $9000, $0800 bytes)
 ; Shown on: mode $08 state $03
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode08_State03_CardInit reads them in this build (coverage call site ...
+; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 1
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode08_State03_CardInit reads them in this build (coverage call site or loader ...
 Gfx_1A_5200_Mode08_State03_CardInit::
     INCBIN "data/bank_1a/Gfx_1A_5200_Mode08_State03_CardInit.2bpp" ; $5200, 2048 bytes
 
@@ -110,9 +110,9 @@ Gfx_1A_5200_Mode08_State03_CardInit::
 ; Copied by: Mode08_State03_CardInit (to $8800, $0800 bytes)
 ; Shown on: mode $08 state $03
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode08_State03_CardInit reads them in this build (coverage call site ...
+; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 1
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode08_State03_CardInit reads them in this build (coverage call site or loader ...
 Gfx_1A_5A00_Mode08_State03_CardInit::
     INCBIN "data/bank_1a/Gfx_1A_5A00_Mode08_State03_CardInit.2bpp" ; $5A00, 2048 bytes
 
@@ -123,8 +123,8 @@ Gfx_1A_5A00_Mode08_State03_CardInit::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_State03_CardInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 1
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1A_6200_Mode08_State03_CardInit::
     db $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff
     db $07, $fe, $0f, $fe, $1f, $fc, $1f, $f8, $3f, $f0, $7f, $e0, $ff, $c0, $ff, $80
@@ -160,8 +160,8 @@ Gfx_1A_6200_Mode08_State03_CardInit::
 ; Copied by: Mode20_State00_MenuInit (to $9000, $0800 bytes)
 ; Shown on: mode $20 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 6
+; replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1A_6400_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_6400_Mode20_State00_MenuInit.2bpp" ; $6400, 2048 bytes
 
@@ -172,9 +172,9 @@ Gfx_1A_6400_Mode20_State00_MenuInit::
 ; Copied by: Mode20_State00_MenuInit (to $8800, $0800 bytes)
 ; Shown on: mode $20 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode20_State00_MenuInit reads them in this build (coverage call site ...
+; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 6
+; replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode20_State00_MenuInit reads them in this build (coverage call site or loader ...
 Gfx_1A_6C00_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_6C00_Mode20_State00_MenuInit.2bpp" ; $6C00, 2048 bytes
 
@@ -185,9 +185,9 @@ Gfx_1A_6C00_Mode20_State00_MenuInit::
 ; Copied by: Mode20_State00_MenuInit (to $8000, $0200 bytes)
 ; Shown on: mode $20 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode20_State00_MenuInit reads them in this build (coverage call site ...
+; C: copied to VRAM/WRAM by Mode20_State00_MenuInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 6
+; replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode20_State00_MenuInit reads them in this build (coverage call site or loader ...
 Gfx_1A_7400_Mode20_State00_MenuInit::
     INCBIN "data/bank_1a/Gfx_1A_7400_Mode20_State00_MenuInit.2bpp" ; $7400, 512 bytes
 
@@ -199,8 +199,8 @@ Gfx_1A_7400_Mode20_State00_MenuInit::
 ; Shown on: mode $09 state $01, mode $0A state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Album_LoadBorderScreen, Album_ShowPageScreenB (ld a,BANK; ld hl,ADDR; call banked copy/far
-; call); length 1792 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic corpus,
-; modes 09 0A (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed ...
+; call); length 1792 from the nearby ld bc. L3 pass: read in BGB in 71 replay(s) of the organic corpus, modes 09 0A
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
 Gfx_1A_7600_Album_ShowPageScreenB::
     INCBIN "data/bank_1a/Gfx_1A_7600_Album_ShowPageScreenB.2bpp" ; $7600, 1680 bytes
 
@@ -222,8 +222,8 @@ Gfx_1A_7C90_Album_ShowPageScreenB_ArrowGlyph::
 ; Data: 2bpp tiles, 13 tiles (208 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: continues Gfx_1A_7600_Album_ShowPageScreenB (after the arrow glyph at 1A:7C90). L3 pass 2026-10-26: read in BGB
-; in 71 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: continues Gfx_1A_7600_Album_ShowPageScreenB (after the arrow glyph at 1A:7C90). L3 pass: read in BGB in 71
+; replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1A_7600_Album_ShowPageScreenB_Cont::
     INCBIN "data/bank_1a/Gfx_1A_7600_Album_ShowPageScreenB_Cont.2bpp" ; $7CB0, 208 bytes
 
@@ -231,14 +231,14 @@ Gfx_1A_7600_Album_ShowPageScreenB_Cont::
 ; Unused_TCRF_PhotoOption_BCancel_Gfx
 ; Game Boy Camera Gold, code not carried from the Japanese layer: TCRF unused graphic "B CANCEL" (circled B + the
 ; word CANCEL, 6 tiles): exact match of the TCRF image (2x upscale, 0 differing pixels of 384); never on screen in
-; any replay and never read in an organic run (README 16.24); evidence I (2026-11-02): the name says it is unused
-; / never loaded; that something is never used rests on the absence of evidence (the Japanese convention). (I)
+; any replay and never read in an organic run (README 16.24); evidence I: the name says it is unused / never
+; loaded; that something is never used rests on the absence of evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: TCRF unused graphic "B CANCEL" (circled B + the word CANCEL, 6 tiles): exact match of the TCRF image (2x upscale,
 ; 0 differing pixels of 384); never on screen in any replay and never read in an organic run (README 16.24); evidence
-; I (2026-11-02): the name says it is unused / never loaded; that ...
+; I: the name says it is unused / never loaded; that something is never ...
 Unused_TCRF_PhotoOption_BCancel_Gfx::
     db $20, $1f, $40, $23, $80, $6d, $80, $63, $80, $6d, $80, $63, $00, $7f, $3f, $3f
     db $00, $00, $00, $87, $40, $c6, $40, $c6, $40, $c6, $40, $c6, $80, $86, $00, $07
@@ -254,14 +254,14 @@ Unused_TCRF_PhotoOption_BCancel_Gfx::
 ; ================================================================================================================
 ; Gfx_1A_7E00_Unref
 ; Game Boy Camera Gold, code not carried from the Japanese layer: Tile data that no code points to directly.
-; Evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests on the
-; absence of evidence (the Japanese convention). (I)
+; Evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of
+; evidence (the Japanese convention). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page, 2026-10-13): graphic, by eye.; evidence I (2026-11-02): the name says it is unused / never
-; loaded; that something is never used rests on the absence of evidence (the ...
+; Owner (review page): graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is
+; never used rests on the absence of evidence (the Japanese convention)
 Gfx_1A_7E00_Unref::
     db $cf, $cf, $cf, $cf, $cf, $cf, $c1, $c0, $c1, $c0, $cf, $cf, $cf, $cf, $cf, $cf
     db $ff, $ff, $ff, $ff, $ff, $ff, $7f, $03, $7f, $03, $ff, $ff, $ff, $ff, $ff, $ff

@@ -18,7 +18,7 @@ def build(ROM, MAP, ASSETS, WIT, REACH, UNUSED, REPO):
     while i < N:
         j = i
         while j < N and rb[j] == rb[i]: j += 1
-        if j - i >= 16 and rb[i] in (0, 255): (pad if rb[i] == 0 else fill)[i:j] = True       # padding is $00 only (owner rule 2026-10-31): $FF runs are 'fill', never padding
+        if j - i >= 16 and rb[i] in (0, 255): (pad if rb[i] == 0 else fill)[i:j] = True       # padding is $00 only (owner rule): $FF runs are 'fill', never padding
         i = j
     C = lambda ch: cls == ord(ch)
     wit = np.zeros(N, bool)         # class N bytes that a later targeted run executed (roms/jp_rev_a/assets/witness_jp.csv)

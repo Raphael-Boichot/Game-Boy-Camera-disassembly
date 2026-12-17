@@ -129,8 +129,8 @@ jr_002_4037:
 ; Called by: Sram_ValidateTagSlot
 ; Calls: Sram_CompareMagicAt
 ; ================================================================================================================
-; C: Z if one of the two copies (AF55 / AFB1) of the tag block carries Magic. L3 pass 2026-10-26: executed in BGB in
-; 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: Z if one of the two copies (AF55 / AFB1) of the tag block carries Magic. L3 pass: executed in BGB in 203
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckTagMagic::
     ld hl, $af55                                  ; $405E
     call Sram_CompareMagicAt                      ; $4061
@@ -145,8 +145,8 @@ Sram_CheckTagMagic::
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckTagMagic
 ; ================================================================================================================
-; C: compares 5 bytes at HL+DE with the Magic string. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the
-; organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: compares 5 bytes at HL+DE with the Magic string. L3 pass: executed in BGB in 203 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagicAt::
     push de                                       ; $4068
     add hl, de                                    ; $4069
@@ -176,8 +176,8 @@ jr_002_4078:
 ; Called by: Sram_ValidateSettings
 ; Calls: Sram_CompareMagic
 ; ================================================================================================================
-; C: Z if one of the two copies (B0D2 / B1AB) carries Magic. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of
-; the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: Z if one of the two copies (B0D2 / B1AB) carries Magic. L3 pass: executed in BGB in 203 replay(s) of the organic
+; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckSettingsMagic::
     ld hl, $b0d2                                  ; $407A
     call Sram_CompareMagic                        ; $407D
@@ -192,8 +192,8 @@ Sram_CheckSettingsMagic::
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckSettingsMagic
 ; ================================================================================================================
-; C: compares 5 bytes at HL with the Magic string. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: compares 5 bytes at HL with the Magic string. L3 pass: executed in BGB in 203 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagic::
     ld de, Sram_MagicString                       ; $4084
     ld c, $05                                     ; $4087
@@ -220,8 +220,8 @@ jr_002_4092:
 ; Called by: Sram_ValidateVector
 ; Calls: Sram_CompareMagic_B
 ; ================================================================================================================
-; C: Z if one of the two copies (B1D0 / B1F5) carries Magic. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of
-; the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: Z if one of the two copies (B1D0 / B1F5) carries Magic. L3 pass: executed in BGB in 203 replay(s) of the organic
+; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckVectorMagic::
     ld hl, $b1d0                                  ; $4093
     call Sram_CompareMagic_B                      ; $4096
@@ -236,7 +236,7 @@ Sram_CheckVectorMagic::
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckVectorMagic
 ; ================================================================================================================
-; C: same compare (second copy). L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
+; C: same compare (second copy). L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagic_B::
     ld de, Sram_MagicString                       ; $409D
@@ -264,8 +264,8 @@ jr_002_40ab:
 ; Called by: Sram_ValidateOwner
 ; Calls: Sram_CompareMagic_C
 ; ================================================================================================================
-; C: Z if one of the two copies (AFCA / AFE3) carries Magic. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of
-; the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: Z if one of the two copies (AFCA / AFE3) carries Magic. L3 pass: executed in BGB in 203 replay(s) of the organic
+; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_CheckOwnerMagic::
     ld hl, $afca                                  ; $40AC
     call Sram_CompareMagic_C                      ; $40AF
@@ -280,7 +280,7 @@ Sram_CheckOwnerMagic::
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckOwnerMagic
 ; ================================================================================================================
-; C: same compare (third copy). L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
+; C: same compare (third copy). L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 Sram_CompareMagic_C::
     ld de, Sram_MagicString                       ; $40B6
@@ -656,8 +656,8 @@ jr_002_41d9:
 ; Data: 90 bytes
 ; Address taken by: Sram_FormatSettingsBlocks
 ; ================================================================================================================
-; C: auto: 90 bytes, bytes; referenced by Sram_FormatSettingsBlocks. L3 pass 2026-10-26: read in BGB in 69 replay(s)
-; of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 90 bytes, bytes; referenced by Sram_FormatSettingsBlocks. L3 pass: read in BGB in 69 replay(s) of the
+; organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Sram_FormatSettingsBlocks_Tbl41F3::
     db $09, $8f, $00, $00, $0d, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $55, $55, $55, $55, $00, $00, $00, $00, $ff, $ff, $ff, $ff
@@ -783,7 +783,7 @@ jr_002_429e:
 ; Jumped to from: Sram_ValidateTagSlot
 ; ================================================================================================================
 ; C: copies the echo tag block ($AF5C + DE) over the main one ($AF00 + DE), $5C bytes; taken when the echo checksum is
-; good (branch target; code read 2026-10-19)
+; good (branch target; code read)
 Sram_RepairTag_EchoToMain::
     push de                                       ; $42B8
     ld hl, $af00                                  ; $42B9
@@ -803,7 +803,7 @@ Sram_RepairTag_EchoToMain::
 ; Jumped to from: Sram_ValidateTagSlot
 ; ================================================================================================================
 ; C: copies the main tag block ($AF00 + DE) over the echo ($AF5C + DE), $5C bytes; taken when the echo checksum fails
-; (branch target; code read 2026-10-19)
+; (branch target; code read)
 Sram_RepairTag_MainToEcho::
     push de                                       ; $42C5
     ld hl, $af5c                                  ; $42C6
@@ -834,7 +834,7 @@ jr_002_42d2:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateSettings
 ; ================================================================================================================
-; C: copies the settings echo $B0D9 over $B000 ($D9 bytes) (branch target; code read 2026-10-19)
+; C: copies the settings echo $B0D9 over $B000 ($D9 bytes) (branch target; code read)
 Sram_RepairSettings_EchoToMain::
     ld hl, $b0d9                                  ; $42DA
     ld de, $b000                                  ; $42DD
@@ -847,7 +847,7 @@ Sram_RepairSettings_EchoToMain::
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateSettings
 ; ================================================================================================================
-; C: copies the settings block $B000 over its echo $B0D9 ($D9 bytes) (branch target; code read 2026-10-19)
+; C: copies the settings block $B000 over its echo $B0D9 ($D9 bytes) (branch target; code read)
 Sram_RepairSettings_MainToEcho::
     ld hl, $b000                                  ; $42E2
     ld de, $b0d9                                  ; $42E5
@@ -872,7 +872,7 @@ jr_002_42ea:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateVector
 ; ================================================================================================================
-; C: copies the vector echo $B1D7 over $B1B2 ($25 bytes) (branch target; code read 2026-10-19)
+; C: copies the vector echo $B1D7 over $B1B2 ($25 bytes) (branch target; code read)
 Sram_RepairVector_EchoToMain::
     ld hl, $b1d7                                  ; $42F1
     ld de, $b1b2                                  ; $42F4
@@ -885,7 +885,7 @@ Sram_RepairVector_EchoToMain::
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateVector
 ; ================================================================================================================
-; C: copies the photo vector $B1B2 over its echo $B1D7 ($25 bytes) (branch target; code read 2026-10-19)
+; C: copies the photo vector $B1B2 over its echo $B1D7 ($25 bytes) (branch target; code read)
 Sram_RepairVector_MainToEcho::
     ld hl, $b1b2                                  ; $42F9
     ld de, $b1d7                                  ; $42FC
@@ -910,7 +910,7 @@ jr_002_4301:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateOwner
 ; ================================================================================================================
-; C: copies the owner echo $AFD1 over $AFB8 ($19 bytes) (branch target; code read 2026-10-19)
+; C: copies the owner echo $AFD1 over $AFB8 ($19 bytes) (branch target; code read)
 Sram_RepairOwner_EchoToMain::
     ld hl, $afd1                                  ; $4308
     ld de, $afb8                                  ; $430B
@@ -923,7 +923,7 @@ Sram_RepairOwner_EchoToMain::
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sram_ValidateOwner
 ; ================================================================================================================
-; C: copies the owner block $AFB8 over its echo $AFD1 ($19 bytes) (branch target; code read 2026-10-19)
+; C: copies the owner block $AFB8 over its echo $AFD1 ($19 bytes) (branch target; code read)
 Sram_RepairOwner_MainToEcho::
     ld hl, $afb8                                  ; $4310
     ld de, $afd1                                  ; $4313
@@ -1463,9 +1463,8 @@ Photo_Erase_Far::
 ; Writes: hFarcallAArg, hScratchA, hScratchB
 ; Takes the address of: wAnimList, wHotspotBlock
 ; ================================================================================================================
-; C: erases a photo then removes every reference to it from the hot spots and the animation list. L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; executed in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz)
+; C: erases a photo then removes every reference to it from the hot spots and the animation list. L3 pass: not reached
+; by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Photo_Erase_UnlinkAll_Far::
     ldh [hFarcallAArg], a                         ; $452A
     farcall Photo_FindSlot_Far                    ; $452C
@@ -1551,8 +1550,8 @@ jr_002_4590:
 ; Writes: hFarcallAArg, wSlotTagCopyFlag, wSlotTagEchoCopyFlag
 ; Takes the address of: wPhotoImage, wPhotoVectorRam, wSlotTagEcho, wSlotTagOwnerCopy, wThumbnail
 ; ================================================================================================================
-; C: saves the working image into a free slot with the copy flag set (copy badge); needs photo_count < 30. L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: saves the working image into a free slot with the copy flag set (copy badge); needs photo_count < 30. L3 pass:
+; not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Photo_SaveCopy_Far::
     ld c, a                                       ; $45A1
@@ -1811,8 +1810,8 @@ Unused_Photo_SaveReceived_Far_Stray46E6::
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveReceived_Far
 ; ================================================================================================================
-; C: zeroes C bytes at HL. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
-; runs); C from the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on its jr_002_4684 path)
+; C: zeroes C bytes at HL. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
+; the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on its jr_002_4684 path)
 Sram_ZeroTagBytes::
     xor a                                         ; $46E9
 
@@ -1963,8 +1962,8 @@ jr_002_479a:
 ;     shot), mode $17 state $09 (COMPOSE - split result), mode $17 state $0F (COMPOSE - fusion result)
 ; Address taken by: Photo_SaveShot_Far
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by Photo_SaveShot_Far. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
-; organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by Photo_SaveShot_Far. L3 pass: read in BGB in 2 replay(s) of the organic
+; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Photo_SaveShot_Far_Tbl47B3::
     db $00, $c0, $00
 
@@ -1975,7 +1974,7 @@ Photo_SaveShot_Far_Tbl47B3::
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far
 ; ================================================================================================================
-; C: copies C bytes from DE to HL. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
+; C: copies C bytes from DE to HL. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mem_CopyShort::
     ld a, [de]                                    ; $47B6
@@ -1994,7 +1993,7 @@ Mem_CopyShort::
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far
 ; ================================================================================================================
-; C: writes C zero bytes at HL. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 14
+; C: writes C zero bytes at HL. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Mem_ZeroShort::
     xor a                                         ; $47BD
@@ -2022,8 +2021,8 @@ jr_002_47be:
 ; Writes: hFarcallAArg
 ; Takes the address of: wPhotoImage, wThumbnail
 ; ================================================================================================================
-; C: rewrites the image + thumbnail of an existing slot. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the
-; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: rewrites the image + thumbnail of an existing slot. L3 pass: executed in BGB in 1 replay(s) of the organic
+; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Photo_StoreImage_Far::
     cp $1e                                        ; $47C4
     jp nc, Far_Call_Return                        ; $47C6
@@ -2095,8 +2094,8 @@ jr_002_481b:
 ; Data: 3 bytes
 ; Address taken by: Photo_StoreImage_Far
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by Photo_StoreImage_Far. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the
-; organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by Photo_StoreImage_Far. L3 pass: read in BGB in 1 replay(s) of the organic
+; corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 Photo_StoreImage_Far_Tbl482F::
     db $00, $c0, $00
 
@@ -2633,7 +2632,7 @@ Dj_StoreTune_Far::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: per-tune loop top: packs duty / length, envelope, modulation, notes and stereo codes of one tune from the editor
-; shadows into the SRAM image (branch target; code read 2026-10-19)
+; shadows into the SRAM image (branch target; code read)
 Dj_StoreTune_Far_TuneLoop::
     ; SOUND I fields, then SOUND II.
     push bc                                       ; $4A7B
@@ -2733,9 +2732,9 @@ jr_002_4b11:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
-; C: packs duty (2 bits) and length (4 bits) into one byte. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: packs (duty & 3) << 4 | (length & $0F) into one byte,
-; called by Dj_StoreTune_Far_TuneLoop (storing a D.J. tune to SRAM)
+; C: packs duty (2 bits) and length (4 bits) into one byte. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: packs (duty & 3) << 4 | (length & $0F) into one byte, called by
+; Dj_StoreTune_Far_TuneLoop (storing a D.J. tune to SRAM)
 Dj_PackDutyLength::
     ld a, [de]                                    ; $4B1E
     inc de                                        ; $4B1F
@@ -2757,9 +2756,9 @@ Dj_PackDutyLength::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
-; C: packs direction / period / initial volume. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB
-; scenarios, core organic runs); C from the code: packs envelope direction (bit 7), step (bits 6-4) and volume (bits
-; 3-0) into one byte, called by Dj_StoreTune_Far_TuneLoop
+; C: packs direction / period / initial volume. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core
+; organic runs); C from the code: packs envelope direction (bit 7), step (bits 6-4) and volume (bits 3-0) into one
+; byte, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackEnvelope::
     ld a, [de]                                    ; $4B2B
     inc de                                        ; $4B2C
@@ -2787,8 +2786,8 @@ Dj_PackEnvelope::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
-; C: packs modulation depth and flags. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core
-; organic runs); C from the code: packs the modulation fields into one byte, called by Dj_StoreTune_Far_TuneLoop
+; C: packs modulation depth and flags. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic
+; runs); C from the code: packs the modulation fields into one byte, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackModulation::
     ld a, [de]                                    ; $4B40
     inc de                                        ; $4B41
@@ -2819,8 +2818,8 @@ Dj_PackModulation::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
-; C: copies 16 note bytes. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic
-; runs); C from the code: copies the 16 note bytes, called by Dj_StoreTune_Far_TuneLoop
+; C: copies 16 note bytes. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
+; the code: copies the 16 note bytes, called by Dj_StoreTune_Far_TuneLoop
 Dj_CopyNotes::
     ld b, $10                                     ; $4B5B
 
@@ -2841,8 +2840,8 @@ jr_002_4b5d:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
-; C: packs four 2-bit stereo codes per byte. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB
-; scenarios, core organic runs); C from the code: packs the stereo codes, called by Dj_StoreTune_Far_TuneLoop
+; C: packs four 2-bit stereo codes per byte. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core
+; organic runs); C from the code: packs the stereo codes, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackStereoCodes::
     ld b, $04                                     ; $4B64
 
@@ -2884,8 +2883,8 @@ jr_002_4b66:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
-; C: packs 32 wave nibbles into 16 bytes. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios,
-; core organic runs); C from the code: packs 32 wave nibbles into 16 bytes, called by Dj_StoreTune_Far_TuneLoop
+; C: packs 32 wave nibbles into 16 bytes. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic
+; runs); C from the code: packs 32 wave nibbles into 16 bytes, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackWave::
     ld b, $10                                     ; $4B8B
 
@@ -2914,8 +2913,8 @@ jr_002_4b8d:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_StoreTune_Far_TuneLoop
 ; ================================================================================================================
-; C: packs the noise pattern bits. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core
-; organic runs); C from the code: packs 2 x 8 noise flags into 2 bytes, called by Dj_StoreTune_Far_TuneLoop
+; C: packs the noise pattern bits. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs);
+; C from the code: packs 2 x 8 noise flags into 2 bytes, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackNoiseBits::
     ld b, $02                                     ; $4B9E
 
@@ -3354,8 +3353,8 @@ jr_002_4d70:
 ;     $04 (Photo grid then the photo with the pointer hand - activate) (+ 41 more)
 ; Address taken by: AlbumB_CheckGate
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by AlbumB_CheckGate. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the
-; organic corpus, modes 18 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, bytes; referenced by AlbumB_CheckGate. L3 pass: read in BGB in 6 replay(s) of the organic corpus,
+; modes 18 (roms/jp_rev_a/experiments/l3_names/)
 AlbumB_CheckGate_Tbl4D80::
     db $01, $02, $04, $08, $10, $20, $40, $80
 
@@ -3704,8 +3703,8 @@ jr_002_4f0b:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadPresetTune
 ; ================================================================================================================
-; C: HL = DE then loads the D.J. tune. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic
-; runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: HL = DE then loads the D.J. tune. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of
+; the core emulator (coverage/results/merged_state/cov.npz)
 Dj_LoadTune_FromDE_Far::
     ld h, d                                       ; $4F27
     ld l, e                                       ; $4F28
@@ -3717,10 +3716,9 @@ Dj_LoadTune_FromDE_Far::
 ; Unpacks the D.J. tune record (layout in `Dj_StoreTune_Far`) from SRAM bank 0 at $B061 (or from HL, entry
 ; `Dj_LoadTune_FromDE_Far`) into the editor's variables; the loop lengths and the NOISE loop come back + 1, the
 ; tempo to `wTempo`, the record's last byte to `wSavedTunePresent`. A preset tune is only $59 bytes (copied to
-; `wSettingsPreset`, $C000), so its load takes that flag from $C059, the byte after the copy: checked in BGB
-; (2026-12-07), with a tune saved the flag is 1 on the title, 0 after loading factory song 1 ($C059 = 0 then), and
-; 1 again on the title, which reloads the saved tune; nothing reads the flag in between, so the slip has no
-; effect.
+; `wSettingsPreset`, $C000), so its load takes that flag from $C059, the byte after the copy: checked in BGB, with
+; a tune saved the flag is 1 on the title, 0 after loading factory song 1 ($C059 = 0 then), and 1 again on the
+; title, which reloads the saved tune; nothing reads the flag in between, so the slip has no effect.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State00_TitleInit, Mode1F_State03_MenuPerformer
 ; Calls: Dj_CopyNotesOut, Dj_UnpackDutyLength, Dj_UnpackEnvelope, Dj_UnpackModulation, Dj_UnpackNoiseBits,
@@ -3810,8 +3808,8 @@ jr_002_4f32:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B1E. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz)
+; C: inverse of 4B1E. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 Dj_UnpackDutyLength::
     ld a, [hl]                                    ; $4FB0
     and $30                                       ; $4FB1
@@ -3831,8 +3829,8 @@ Dj_UnpackDutyLength::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B2B. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz)
+; C: inverse of 4B2B. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 Dj_UnpackEnvelope::
     ld a, [hl]                                    ; $4FBC
     and $80                                       ; $4FBD
@@ -3857,8 +3855,8 @@ Dj_UnpackEnvelope::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B40. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz)
+; C: inverse of 4B40. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 Dj_UnpackModulation::
     ld a, [hl+]                                   ; $4FCF
     and $7f                                       ; $4FD0
@@ -3888,8 +3886,8 @@ Dj_UnpackModulation::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: copies 16 note bytes. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the
-; core emulator (coverage/results/merged_state/cov.npz)
+; C: copies 16 note bytes. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz)
 Dj_CopyNotesOut::
     ld b, $10                                     ; $4FE9
 
@@ -3910,8 +3908,8 @@ jr_002_4feb:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B64. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz)
+; C: inverse of 4B64. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 Dj_UnpackStereoCodes::
     ld b, $04                                     ; $4FF2
 
@@ -3950,8 +3948,8 @@ jr_002_4ff4:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B8B. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz)
+; C: inverse of 4B8B. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 Dj_UnpackWave::
     ld b, $10                                     ; $5016
 
@@ -3978,8 +3976,8 @@ jr_002_5018:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B9E. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz)
+; C: inverse of 4B9E. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 Dj_UnpackNoiseBits::
     ld b, $02                                     ; $5028
 
@@ -4138,8 +4136,8 @@ GameFace_LoadTiles_Far::
 ; -- cross-references, generated from the code --
 ; Called by: GameFace_LoadTiles_Far
 ; ================================================================================================================
-; C: copies 7 rows of 128 bytes with a 128 byte skip. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed
-; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: copies 7 rows of 128 bytes with a 128 byte skip. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 GameFace_CopyChunk::
     ld b, $07                                     ; $50B8
 
@@ -4179,8 +4177,8 @@ jr_002_50c9:
 ; Writes: hFarcallAArg
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
-; C: loads the eight thumbnails of a page (AE00 area of the slots). L3 pass 2026-10-26: executed in BGB in the
-; scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: loads the eight thumbnails of a page (AE00 area of the slots). L3 pass: executed in BGB in the scenarios
+; link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Album_LoadThumbPage_Far::
     and $18                                       ; $50CD
     ld c, a                                       ; $50CF

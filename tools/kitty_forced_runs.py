@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty Pocket Camera: forced runs on the gates of the never-run code (roadmap step 9, 2026-11-13).
+"""Hello Kitty Pocket Camera: forced runs on the gates of the never-run code (roadmap step 9).
 
   tools/kitty_forced_runs.py KITTY.gb [--out trace/forced_kitty_runs.npz] [--report trace/forced_runs_kitty.csv]
 
@@ -15,7 +15,7 @@ Batches:
   state   the 65 (mode, state) pairs that own a never-run piece of trace/red_kitty.csv (TABLE, GATE or BEHIND; listed below): the mode reached by the first organic path of trace/paths_kitty.csv that enters it, then the state
           byte hMODE_STATE ($FF8E) poked 150 frames after the path entered that mode (a mode that no path of the list
           enters is poked itself from the main menu: $FF8D = mode, $FF8E = 0, 150 frames); 600 frames with A, B, Start, the arrows tapped.
-  sensor  the auto-exposure driven by a fake light (owner, 2026-11-13): in the live view, the live view with fun lens A, and
+  sensor  the auto-exposure driven by a fake light (owner): in the live view, the live view with fun lens A, and
           the Strawberry Channel camera, the sensor's picture buffer (SRAM bank 0 $A100-$AEFF) overwritten every frame with a
           plane of one byte ($FF dark, $00 bright, $55, $AA, ramps both ways, a flicker), 1,200 frames, then A (a shot) and
           300 frames more; and the first boot (128 KiB of $00, the sensor calibration) under the same planes.
@@ -25,7 +25,7 @@ Batches:
           a save of 128 KiB of $AA (blank vector: the factory calibration, mode $0D state 3) and every key but B held at
           power-on (combo $FD: the quick factory check, mode $0D state 0), each under a byte plane written every frame over
           SRAM bank 0 $A000-$A0FF (where Cam_PixelTestHelper reads its 12 pixels): $FF, and $FF then $00 from frame 1,100
-          (the threshold scan has to see the test pass and then fail); 4,000 frames (cross-check of 2026-11-13,
+          (the threshold scan has to see the test pass and then fail); 4,000 frames (cross-check of,
           trace/jp_crosscheck_kitty.csv).
   printer the Japanese printer_dc0b recipe (docs §16.21): an album print from the camera ('A A A Start') with the
           compression switch $DD0A (the Japanese $DC0B; read at 00:0EAB / 00:0F1E, written nowhere in the ROM) poked to 1
@@ -69,7 +69,7 @@ for req, ids, frames, what in ((0xD068, range(0x01, 0x30), 300, 'song'), (0xD060
         acc(); rows.append(['sound', '%s_%02X' % (what, i), '%s: $%04X = $%02X' % (where, req, i), ms()])
 # state: the never-run state handlers of the mode tables
 import re, collections
-# the (mode, state) of the never-run pieces of trace/red_kitty.csv before these forced runs (2026-11-13; frozen: the table
+# the (mode, state) of the never-run pieces of trace/red_kitty.csv before these forced runs (frozen: the table
 # shrinks once this file's npz is read)
 PAIRS = [(0x06, 0x04), (0x06, 0x13), (0x06, 0x18), (0x06, 0x19), (0x06, 0x27), (0x00, 0x07), (0x0D, 0x01), (0x0D, 0x02), (0x0D, 0x05), (0x02, 0x02), (0x02, 0x04),
          (0x02, 0x06), (0x02, 0x0A), (0x02, 0x0D), (0x02, 0x0E), (0x05, 0x00), (0x05, 0x01), (0x03, 0x0A), (0x03, 0x06), (0x03, 0x00), (0x03, 0x01), (0x03, 0x02),
@@ -77,7 +77,7 @@ PAIRS = [(0x06, 0x04), (0x06, 0x13), (0x06, 0x18), (0x06, 0x19), (0x06, 0x27), (
          (0x08, 0x02), (0x08, 0x04), (0x08, 0x05), (0x09, 0x01), (0x09, 0x02), (0x09, 0x03), (0x09, 0x05), (0x09, 0x06), (0x09, 0x08), (0x09, 0x0A), (0x09, 0x0C),
          (0x09, 0x0E), (0x09, 0x0F), (0x09, 0x07), (0x12, 0x02), (0x12, 0x03), (0x11, 0x0A), (0x11, 0x0C), (0x11, 0x0D), (0x11, 0x0E), (0x0F, 0x02), (0x0F, 0x04),
          (0x0F, 0x0C), (0x10, 0x00), (0x10, 0x01), (0x10, 0x04), (0x0E, 0x09), (0x0E, 0x0D), (0x0E, 0x1E)]
-PAIRS += [(0x08, 0x03), (0x0F, 0x0D), (0x0E, 0x0F)]       # the states that the first pass revealed (2026-11-13, second pass)
+PAIRS += [(0x08, 0x03), (0x0F, 0x0D), (0x0E, 0x0F)]       # the states that the first pass revealed (second pass)
 want = collections.OrderedDict((k, 0) for k in PAIRS)
 paths = [r for r in csv.DictReader(open(os.path.join(KD, 'trace', 'paths_kitty.csv'))) if r['kind'] == 'organic' and not r['keys'].startswith(('hold:', 'wait:'))]
 snap = {}
@@ -102,7 +102,7 @@ for (m, st), n in want.items():
     G.restore(snap[m][0]); G.L.gb_cov_clear(); G.poke(0xFF8E, st)
     for kk in [0] * 120 + PRESS + [0] * 300: G.keys(kk); G.run(1)
     G.keys(0); acc(); rows.append(['state', 'mode%02X_state%02X' % (m, st), '%s, 150 frames into mode $%02X: $FF8E = $%02X' % (snap[m][1], m, st), ms()])
-# sensor: the camera's picture buffer replaced by a plane of one byte value, every frame (owner, 2026-11-13: no need for real
+# sensor: the camera's picture buffer replaced by a plane of one byte value, every frame (owner: no need for real
 # pictures, a byte plane is enough to drive the auto-exposure); bank 0 $A100-$AEFF of SRAM, where the sensor's capture lands
 SEQS = [('dark', [0xFF]), ('bright', [0x00]), ('grey55', [0x55]), ('greyAA', [0xAA]), ('dark_to_bright', [0xFF, 0xAA, 0x55, 0x00]),
         ('bright_to_dark', [0x00, 0x55, 0xAA, 0xFF]), ('flicker', [0x00, 0xFF] * 4)]
@@ -129,7 +129,7 @@ for nm, vals in SEQS:                              # the first boot (all-$00 SRA
     for v in vals:
         for _ in range(1200 // len(vals)): G.run(1); sr[0x000:0xF00] = v
     acc(); rows.append(['sensor', 'first_boot_%s' % nm, 'first boot from 128 KiB of $00: SRAM $A100-$AEFF = %s every frame' % '/'.join('$%02X' % v for v in vals), ms()])
-# gain: the auto-exposure's gain band $DA08 poked in the live view (0-11), under a dark and a bright plane (2026-11-13: the fake
+# gain: the auto-exposure's gain band $DA08 poked in the live view (0-11), under a dark and a bright plane (the fake
 # light alone leaves it at 5; with it poked, Cam_MainDispatch runs Band1-4)
 G.restore(menu)
 for kk in taps('A') + [0] * 120: G.keys(kk); G.run(1)
@@ -139,7 +139,7 @@ for band in range(12):
         G.restore(s0); G.L.gb_cov_clear(); sr = G.sram(); G.poke(0xDA08, band)
         for _ in range(600): G.run(1); sr[0x000:0xF00] = v
         acc(); rows.append(['gain', 'band%02X_plane%02X' % (band, v), 'live view: $DA08 = $%02X, SRAM $A000-$AEFF = $%02X every frame' % (band, v), ms()])
-# calib: the Japanese boot routes into the calibration, with the owner's byte plane over the 12 test pixels (2026-11-13)
+# calib: the Japanese boot routes into the calibration, with the owner's byte plane over the 12 test pixels
 for route, sram, hold in (('factory_calibration', b'\xaa' * 0x20000, 0), ('quick_check', bytes(0x20000), core_mask(0xFF & ~BIT['B']))):
     for nm, plane in (('plane_FF', lambda f: 0xFF), ('plane_FF_then_00', lambda f: 0xFF if f < 1100 else 0x00)):
         G.load_rom(a.rom); G.reset(sram); G.L.gb_cov_clear(); G.L.gb_attach_printer(1)

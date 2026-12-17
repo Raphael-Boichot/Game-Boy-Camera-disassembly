@@ -1,4 +1,4 @@
-# Calibration example saves (camera `CE10245109`, owner 2026-11-02)
+# Calibration example saves (camera `CE10245109`, owner)
 
 128 KB SRAM images of one camera (international ROM), each made by a **factory calibration** started from a save filled with `$AA` (docs §8), then a power cycle (the camera formatted every slot). They hold **no photo**: the 30 slots are empty and RAM bank 0 holds only the last raw capture of the calibration (a binarized frame of sensor noise). Kept as examples by the owner's decision; every other camera save stays out of git.
 

@@ -23,7 +23,7 @@ for i,(b,a) in enumerate(_k):
     if i+1<len(_k) and _k[i+1][0]==b: e=_k[i+1][1]
     nxt[('%02X'%b,'%04X'%a)]=blk.get(('%02X'%b,'%04X'%a),e-a)
 G=[ # group, regex on name, best guess, why doubtful, what settles it
- ('SFX tag','^Sfx\\d','sound-engine label of bank 1F that is not the handler of a named id (the handlers carry the caller name of their id, C)','no reader found','a BGB read watchpoint on the byte; sounds themselves are tagged by function / caller, never by ear (owner rule 2026-10-26)'),
+ ('SFX tag','^Sfx\\d','sound-engine label of bank 1F that is not the handler of a named id (the handlers carry the caller name of their id, C)','no reader found','a BGB read watchpoint on the byte; sounds themselves are tagged by function / caller, never by ear (owner rule)'),
  ('dead code','^Unused_','code or data that no trace path and no table reaches (left over from earlier versions)','never executed in the static trace; purpose read from the instructions only','TCRF note, or a debugger test with a forced jump'),
  ('effect slot','^(Fx\\w*|HotSpotFx\\w*|FxShared\\w*)','effect routine of the bank-0A effect table (96 slots, docs §16.28) or helper of a bank-03 hot-spot effect','slot roles inferred from the first instructions, not from the visible screen effect','run each effect id in an emulator and look at the screen'),
  ('mode state','^Mode(01|0E|0F|15|16|18|1A|1C|1D|1F)_','state handler or helper of a screen mode','state purpose read from the data it writes; screen function partly guessed','play the screen in an emulator; match with the TCRF / Funtography screen name'),
@@ -32,7 +32,7 @@ G=[ # group, regex on name, best guess, why doubtful, what settles it
  ('main-menu slide','^MainMenu_Slide','slide animation between main-menu pages','slide A/B split by code layout only','watch the menu transition frame by frame'),
  ('Run minigame','^Run_','Run (marathon) mini-game routine or table','role of several state variables guessed','play the game with a watch on the named variables'),
  ('song','^Song','music data of the sound engine','titles come from the TCRF / music lists; which byte is the tempo or the loop point is unchecked','compare with the TCRF sound test'),
- ('inferred','.','name inferred from the code or the loader','not seen at work in BGB or the core organic runs, and the code does not fix the role on its own (L3 pass 2026-10-26)','a BGB run that executes / reads it, or proof that nothing uses it'),
+ ('inferred','.','name inferred from the code or the loader','not seen at work in BGB or the core organic runs, and the code does not fix the role on its own (L3 pass)','a BGB run that executes / reads it, or proof that nothing uses it'),
 ]
 out=[]
 def add(r,group,guess,why,settle):
@@ -96,7 +96,7 @@ ASK={'inferred':'nothing: a BGB run or a proof of non-use','visually identified 
 'hand name, unconfirmed':'a check of the guess',
 'mode state':'the screen / state names seen in the real game (compare with TCRF or Funtography)',
 'effect slot':'which visible effect each slot gives',
-'SFX tag':'nothing from the owner: sounds are tagged by caller (2026-10-26)',
+'SFX tag':'nothing from the owner: sounds are tagged by caller',
 'Run minigame':'variable roles during play',
 'keyboard / glyph':'which glyph page each loader fills',
 'main-menu slide':'which transition each slide is',

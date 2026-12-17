@@ -3,7 +3,7 @@
 
   tools/proto_bgb_replay.py PROTO_BGB.gb COV_DIR [COV_DIR ...] --out OUT_DIR [--save NAME=SAVE.sav ...] [--csv roms/prototype_debagame/trace/bgb_game_seq_proto.csv]
 
-PROTO_BGB.gb is the header-patched BGB copy (md5 1d8097de3497db8b182bcd2a984b6063; owner's rule 2026-11-08: BGB only, BGB
+PROTO_BGB.gb is the header-patched BGB copy (md5 1d8097de3497db8b182bcd2a984b6063; owner's rule: BGB only, BGB
 refuses the image as dumped). COV_DIR is an output folder of tools/proto_coverage.py (modes.csv); its start save is given by --save
 DIRNAME=FILE (default: 128 KiB of $00, written to OUT_DIR). For every GAME_SEQ value ($C0A0) the key history that first reached it
 in the core is replayed: that history (from a cold boot, direction keys in the low nibble) becomes a BGB demo

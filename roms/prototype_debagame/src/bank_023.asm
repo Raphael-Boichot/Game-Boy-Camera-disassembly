@@ -81,7 +81,7 @@ Leftover_23_4315_Unused_TCRF_FacePhoto9_HOI_L_Gfx_Part60E1::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 3B 5E FA 03 = type 1, bank $03, load address $5E3B, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_4365_LoadRecord::
     db $01, $03
 
@@ -119,7 +119,7 @@ Leftover_23_436B_Gfx_03_5A41_CONF2_Part5E3B::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 35 62 FA 03 = type 1, bank $03, load address $6235, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_4765_LoadRecord::
     db $01, $03, $35, $62, $fa, $03
 
@@ -144,7 +144,7 @@ Leftover_23_476B_Gfx_03_5A41_CONF2_Part6235::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 2F 66 FA 03 = type 1, bank $03, load address $662F, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_4B65_LoadRecord::
     db $01, $03, $2f, $66, $fa, $03
 
@@ -169,7 +169,7 @@ Leftover_23_4B6B_Gfx_03_5A41_CONF2_Part662F::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 29 6A FA 03 = type 1, bank $03, load address $6A29, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_4F65_LoadRecord::
     db $01, $03, $29, $6a, $fa, $03
 
@@ -194,7 +194,7 @@ Leftover_23_4F6B_Gfx_03_5A41_CONF2_Part6A29::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 23 6E FA 03 = type 1, bank $03, load address $6E23, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_5365_LoadRecord::
     db $01, $03, $23, $6e, $fa, $03
 
@@ -215,13 +215,13 @@ Leftover_23_536B_Gfx_03_5A41_CONF2_Part6E23::
 ; Leftover_23_5765_LoadRecord
 ; DEBAGAME prototype: Leftover load-record header, 6 bytes: 01 03 1D 72 24 00 = type 1, bank $03, load address
 ; $721D, $0024 (36) data bytes after it (equal to this build's bytes there); a record of a build's image as a
-; download stream, in a chain of 22 records (owner 2026-11-22: part of the surrounding assets). (I)
+; download stream, in a chain of 22 records (owner: part of the surrounding assets). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 1D 72 24 00 = type 1, bank $03, load address $721D, $0024 (36) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_5765_LoadRecord::
     db $01, $03, $1d, $72, $24
 
@@ -252,7 +252,7 @@ Leftover_23_576B_Gfx_03_5A41_CONF2_Part721D::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 41 72 40 02 = type 1, bank $03, load address $7241, $0240 (576) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_578F_LoadRecord::
     db $01, $03, $41, $72, $40, $02
 
@@ -276,7 +276,7 @@ Leftover_23_5795_Map_03_7241_BG_CONF::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 81 74 40 02 = type 1, bank $03, load address $7481, $0240 (576) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_59D5_LoadRecord::
     INCBIN "data/bank_23/Leftover_23_59D5_LoadRecord.bin" ; $59D5, 582 bytes
 
@@ -288,7 +288,7 @@ Leftover_23_59D5_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 C1 76 FA 03 = type 1, bank $03, load address $76C1, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_5C1B_LoadRecord::
     INCBIN "data/bank_23/Leftover_23_5C1B_LoadRecord.bin" ; $5C1B, 1024 bytes
 
@@ -300,7 +300,7 @@ Leftover_23_5C1B_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes and its payload, 6 bytes: 01 03 BB 7A 06 00 = type 1, bank $03, load address
 ; $7ABB, $0006 (6) data bytes after it (equal to this build's bytes there); a record of a build's image as a download
-; stream, in a chain of 22 records (owner 2026-11-22: part of the ...
+; stream, in a chain of 22 records (owner: part of the surrounding ...
 Leftover_23_601B_LoadRecord::
     db $01, $03, $bb, $7a, $06, $00, $aa, $aa, $aa, $aa, $aa, $aa
 
@@ -313,7 +313,7 @@ Leftover_23_601B_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 03 C1 7A A0 00 = type 1, bank $03, load address $7AC1, $00A0 (160) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 22 records (owner 2026-11-22: part of the surrounding assets)
+; 22 records (owner: part of the surrounding assets)
 Leftover_23_6027_LoadRecord::
     db $01, $03, $c1, $7a, $a0, $00, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac
     db $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac, $ac
@@ -336,7 +336,7 @@ Leftover_23_6027_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes and its payload, 1 bytes: 01 03 FF 7F 01 00 = type 1, bank $03, load address
 ; $7FFF, $0001 (1) data bytes after it (equal to this build's bytes there); a record of a build's image as a download
-; stream, in a chain of 22 records (owner 2026-11-22: part of the ...
+; stream, in a chain of 22 records (owner: part of the surrounding ...
 Leftover_23_60CD_LoadRecord::
     db $01, $03, $ff, $7f, $01, $00, $03
 
@@ -349,7 +349,7 @@ Leftover_23_60CD_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes and its payload, 1 bytes: 01 04 00 40 01 00 = type 1, bank $04, load address
 ; $4000, $0001 (1) data bytes after it (equal to this build's bytes there); a record of a build's image as a download
-; stream, in a chain of 22 records (owner 2026-11-22: part of the ...
+; stream, in a chain of 22 records (owner: part of the surrounding ...
 Leftover_23_60D4_LoadRecord::
     db $01, $04, $00, $40, $01, $00, $04, $01, $04, $01, $40, $fa, $03
 

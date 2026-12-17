@@ -5233,7 +5233,7 @@ jr_006_5fef:
 ; KeyPrompt_LoadSoundsB
 ; Hello Kitty Pocket Camera: KeyPrompt_LoadSounds again (the same code), called only from Mode09_State0C with A =
 ; $0A (06:6B76): the giving unit asked for a photo by a leading receiver; run in the linked cores
-; (tools/kitty_core_link.py, recv_leads, 2026-11-22).
+; (tools/kitty_core_link.py, recv_leads).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Object_CreateWithParam
 ; Writes: hFrame_UpdateAll_FF9A, wKeyPrompt_TickA_D8E1, wKeysNew, wMode06_State0A_D8DF
@@ -5241,8 +5241,7 @@ jr_006_5fef:
 ; Address taken by: Mode09_State0C
 ; ================================================================================================================
 ; C: KeyPrompt_LoadSounds again (the same code), called only from Mode09_State0C with A = $0A (06:6B76): the giving
-; unit asked for a photo by a leading receiver; run in the linked cores (tools/kitty_core_link.py, recv_leads,
-; 2026-11-22)
+; unit asked for a photo by a leading receiver; run in the linked cores (tools/kitty_core_link.py, recv_leads)
 KeyPrompt_LoadSoundsB::
     sla a                                         ; $5FF8
     ld c, a                                       ; $5FFA
@@ -5344,7 +5343,7 @@ jr_006_6052:
 ; Takes the address of: wPhotoImage
 ; ================================================================================================================
 ; C: same code as the Japanese Unused_Link_SumSlotBuffer (07:4BEA, 30 bytes); here it runs: mode $09 state $01 on the
-; giving unit of the linked exchange (BGB 2026-11-08)
+; giving unit of the linked exchange (BGB)
 Link_SumSlotBuffer::
     ld hl, wPhotoImage                            ; $605B
     ld bc, $1000                                  ; $605E
@@ -5447,9 +5446,9 @@ jr_006_60ae:
 ; ================================================================================================================
 ; Exchange_RequestPage
 ; Hello Kitty Pocket Camera: Gets one page of 8 thumbnails for the photo train (mode $08 state $01 in the linked
-; exchange, BGB 2026-11-08, two units). Direction 0: the own album's page (`Photos_LoadPage8`). Otherwise the page
-; is asked over the cable and awaited for at most $B4 frames (carry on a timeout); the slots past the other
-; album's last photo are then filled with the empty picture (17:7800, $100 bytes each, from the end of $C000).
+; exchange, BGB, two units). Direction 0: the own album's page (`Photos_LoadPage8`). Otherwise the page is asked
+; over the cable and awaited for at most $B4 frames (carry on a timeout); the slots past the other album's last
+; photo are then filled with the empty picture (17:7800, $100 bytes each, from the end of $C000).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL, Far_CallKeepA, Link_CountdownDA00, Link_QueuePageRequest
 ; Reads: wExchange_RequestPage_D9FF, wLnkHalfDone, wMode07_State02_D9FD
@@ -5457,7 +5456,7 @@ jr_006_60ae:
 ; Takes the address of: wMode07_StateTable_D9FC
 ; Address taken by: Mode08_State01, Mode08_State03
 ; ================================================================================================================
-; C: runs in mode $08 state $01 in the linked exchange (BGB 2026-11-08, two units)
+; C: runs in mode $08 state $01 in the linked exchange (BGB, two units)
 Exchange_RequestPage::
     push af                                       ; $60B8
 
@@ -5570,13 +5569,13 @@ PhotoTrain_LoadPageMap_Tbl6129::
 ; ================================================================================================================
 ; PhotoTrain_LoadPageMap
 ; Hello Kitty Pocket Camera: The map of page A (pointer table 06:6129, bank $16) into HL ($9800 in mode $08 state
-; $00); runs in the linked exchange (BGB 2026-11-08).
+; $00); runs in the linked exchange (BGB).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL
 ; Address taken by: Mode08_State00
 ; ================================================================================================================
 ; C: the map of page A (pointer table 06:6129, bank $16) into HL ($9800 in mode $08 state $00); runs in the linked
-; exchange (BGB 2026-11-08)
+; exchange (BGB)
 PhotoTrain_LoadPageMap::
     push de                                       ; $6134
     sla a                                         ; $6135
@@ -5602,13 +5601,13 @@ PhotoTrain_LoadPageMap::
 ; ================================================================================================================
 ; PhotoTrain_FillEmptyTiles
 ; Hello Kitty Pocket Camera: 8 x the same 256 bytes of 17:7800 (the empty-slot picture) into $9000-$97FF; mode $08
-; state $00, runs in the linked exchange (BGB 2026-11-08).
+; state $00, runs in the linked exchange (BGB).
 ; -- cross-references, generated from the code --
 ; Calls: Copy_FarDEtoHL
 ; Address taken by: Mode08_State00
 ; ================================================================================================================
 ; C: 8 x the same 256 bytes of 17:7800 (the empty-slot picture) into $9000-$97FF; mode $08 state $00, runs in the
-; linked exchange (BGB 2026-11-08)
+; linked exchange (BGB)
 PhotoTrain_FillEmptyTiles::
     ld hl, $9000                                  ; $6168
     ld b, $08                                     ; $616B
@@ -7108,15 +7107,14 @@ jr_006_69cd:
 
 ; ================================================================================================================
 ; Exchange_InitScreen
-; Hello Kitty Pocket Camera: Runs in mode $09 state $08 on the receiving unit of the linked exchange (BGB
-; 2026-11-08).
+; Hello Kitty Pocket Camera: Runs in mode $09 state $08 on the receiving unit of the linked exchange (BGB).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State08, Mode09_State09
 ; Calls: Copy_FarInline, Far_Call, Lcd_SetupInlineNoIE, Oam_ClearShadow, Object_Create, Serial_SetFarCallback
 ; Writes: wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE, wSndMusicReq
 ; Takes the address of: wLcdcShadow, wStatShadow
 ; ================================================================================================================
-; C: runs in mode $09 state $08 on the receiving unit of the linked exchange (BGB 2026-11-08)
+; C: runs in mode $09 state $08 on the receiving unit of the linked exchange (BGB)
 Exchange_InitScreen::
     ld hl, wStatShadow                            ; $69D5
     res 6, [hl]                                   ; $69D8
@@ -7653,8 +7651,8 @@ jr_006_6cba:
 ; ================================================================================================================
 ; CardStats_IncDA64
 ; Hello Kitty Pocket Camera: $DA64 / $DA65 + 1 (at most 99) by the bits 0 / 1 of $DAE8, then $DA66 + 1; called by
-; the receiving branch of mode $09 states $06 / $0F; the receiving unit of the linked BGB exchange (2026-11-08)
-; ran state $0F and got the photo.
+; the receiving branch of mode $09 states $06 / $0F; the receiving unit of the linked BGB exchange ran state $0F
+; and got the photo.
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State06, Mode09_State0F
 ; Calls: Call_000_01fe
@@ -7662,7 +7660,7 @@ jr_006_6cba:
 ; Takes the address of: wSlotTagHotspotFields, wSlotTagRecvCounters
 ; ================================================================================================================
 ; C: $DA64 / $DA65 + 1 (at most 99) by the bits 0 / 1 of $DAE8, then $DA66 + 1; called by the receiving branch of mode
-; $09 states $06 / $0F; the receiving unit of the linked BGB exchange (2026-11-08) ran state $0F and got the photo
+; $09 states $06 / $0F; the receiving unit of the linked BGB exchange ran state $0F and got the photo
 CardStats_IncDA64::
     ld hl, wSlotTagRecvCounters                   ; $6CBB
     ld a, [wIdCard + $d]                          ; $6CBE

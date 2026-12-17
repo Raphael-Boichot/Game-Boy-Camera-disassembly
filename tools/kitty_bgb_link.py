@@ -24,7 +24,7 @@ ap.add_argument('--give', default='A A A A B B B Start Up A Left A - A - A - A -
 ap.add_argument('--take', default='A Start Up A Right A - A - A - A - A - A - A - A - A')
 ap.add_argument('--frames-after', type=int, default=2400); ap.add_argument('--boot', type=int, default=700)
 ap.add_argument('--save', default=None, help='start from this SRAM image (e.g. the Hello Kitty unlocking save of tools/make_unlocked_saves.py --hello-kitty) instead of the core-formatted one')
-ap.add_argument('--save-take', default=None, help='the receiver starts from this SRAM image instead (e.g. a full album, 2026-11-15)')
+ap.add_argument('--save-take', default=None, help='the receiver starts from this SRAM image instead (e.g. a full album)')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 import gbcov as G
 G.load_rom(a.rom); G.reset(bytes(0x20000)); G.run(600); sav = bytearray(bytes(G.sram())); sav[0x100A:0x100D] = b'\x99\x99\x99'

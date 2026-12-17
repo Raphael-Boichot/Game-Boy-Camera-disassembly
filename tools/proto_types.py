@@ -14,7 +14,7 @@ sym_types_proto.csv after the generated rows (a later row wins in sym_build.py),
      1. text   runs of 32 or more bytes that are printable ASCII (with tab, CR, LF) or Shift-JIS pairs (lead $81-$9F / $E0-$EF, trail
                $40-$7E / $80-$FC), lie outside the code, tables and copy sources, hold at least one CR LF line end and at least 8
                distinct byte values: the developers' leftover text (source lines, assembler listings). Typed by the bytes only.
-               Single bytes $A1-$DF are text too (the half-width katakana of Shift-JIS, as in 00､01､10､11: 2026-11-15); the dword at
+               Single bytes $A1-$DF are text too (the half-width katakana of Shift-JIS, as in 00､01､10､11:); the dword at
                BB:4100 of 49 banks, a 4 KB-aligned address $C2xxx000 (the Windows 9x system arena), is kept out of the text (PC memory).
                Runs without a line end stay data: byte tables of bank 0 (00:17A1, 00:1904) and tile-like patterns (04:4340) are
                printable too, and short NUL-separated strings (the DOS environment) are under 32 bytes or have no line end.
@@ -24,11 +24,11 @@ sym_types_proto.csv after the generated rows (a later row wins in sym_build.py),
      5. data   the OAM DMA stub 00:0317-0320, copied to HRAM $FFB6 at boot by 00:01A1 (it runs from HRAM, never from ROM).
      6. copy sources with a constant bank, source and length: 2bpp tiles (`data,16`, note `Gfx: ...`) when the destination is
         $8000-$97FF, tile-map rows (`data,32`, note `Map: ...`) when it is $9800-$9FFF, plain `data` otherwise.
-  --names    one label per typed block, with the Japanese ROM's prefixes (owner, 2026-11-09): Text_BB_AAAA (kind 1), OldSymbolTable_BB_AAAA (2),
+  --names    one label per typed block, with the Japanese ROM's prefixes (owner): Text_BB_AAAA (kind 1), OldSymbolTable_BB_AAAA (2),
              BankNumber_BB_4000 / _7FFF (3), JumpTable_BB_AAAA (4), Data_00_0317 (5), Gfx_BB_AAAA / Map_BB_AAAA / Data_BB_AAAA (6); tag C:
              the kind is what the bytes are or what the traced code does with them. tools/proto_names.py adds the developers' names as suffixes.
   --rommap   the byte classes of the trace (bank,start,length,class: C code, T inline table, R the rest) for tools/status_maps.py.
-Copy routines (bank 0, read in the listing 2026-11-08):
+Copy routines (bank 0, read in the listing):
   $02B9  HL = source, DE = destination, BC = byte count, in the bank mapped at the call (`ld a,[hl+]; ld [de],a; inc de; dec bc`)
   $2EF5  HL = source, DE = destination, B = number of 256-byte pages (unrolled `ld a,[hl+]; ld [de],a; inc e` x 256, then
          `inc d; dec b; jp nz,$2EF5`); all its traced callers enter at $2EF5
@@ -116,7 +116,7 @@ for s in sites:
             srcs[(b, st)].append((ln, s['dst_kind'], '%s:%s' % (s['bank'], s['site'])))
             for k in range(ln): taken.add(off(b, st + k))
 
-PAGEDW = []                                # the dword at BB:4100 that holds a 4 KB-aligned address $C2xxx000 (2026-11-15): PC memory, not text
+PAGEDW = []                                # the dword at BB:4100 that holds a 4 KB-aligned address $C2xxx000: PC memory, not text
 for b in range(1, 64):
     o_ = off(b, 0x4100); d_ = ROM[o_:o_ + 4]
     if d_[0] == 0 and d_[1] & 0x0F == 0 and d_[3] == 0xC2 and not any(o_ + k in taken for k in range(4)):
@@ -131,7 +131,7 @@ add(0, 0x0104, 0x0150, 'data', None, 'cartridge header: Nintendo logo, title, co
 def textlen(i):
     """length of the text unit at file offset i (1 ASCII, 2 Shift-JIS pair), 0 if not text"""
     c = ROM[i]
-    if 0x20 <= c < 0x7F or c in (0x09, 0x0A, 0x0D) or 0xA1 <= c <= 0xDF: return 1     # with the half-width katakana of Shift-JIS (2026-11-15)
+    if 0x20 <= c < 0x7F or c in (0x09, 0x0A, 0x0D) or 0xA1 <= c <= 0xDF: return 1     # with the half-width katakana of Shift-JIS
     if (0x81 <= c <= 0x9F or 0xE0 <= c <= 0xEF) and i + 1 < len(ROM) and (0x40 <= ROM[i + 1] <= 0x7E or 0x80 <= ROM[i + 1] <= 0xFC): return 2
     return 0
 ntext = 0
@@ -144,7 +144,7 @@ for b in range(64):
             L = textlen(j)
             if not L or j + L > end or (L == 2 and j + 1 in taken): break
             j += L
-        m_ = DIGITRUN.search(ROM, i, j)                 # 2026-11-22: a run of 64+ bytes $30-$3F (one digit per byte, no line end) is not text:
+        m_ = DIGITRUN.search(ROM, i, j)                 #: a run of 64+ bytes $30-$3F (one digit per byte, no line end) is not text:
         if m_ and m_.start() == i: i = m_.end(); continue   # the 381-byte grids written as digits that follow the source in banks $13-$17
         if m_: j = m_.start()                           # (README, L1)
         if j - i >= 32 and b'\r\n' in ROM[i:j] and len(set(ROM[i:j])) >= 8:

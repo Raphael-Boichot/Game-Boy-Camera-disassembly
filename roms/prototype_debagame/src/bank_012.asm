@@ -59,9 +59,9 @@ Leftover_12_4104_AsmSource::
 ; Data: binary (1464 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover array: 1464 bytes; structured array of unknown kind (owner, 2026-11-23): the second 381-column array
-; (banks $11-$19, tools/proto_grids.py) runs on here, the digit $30 with single bytes $00 / $40, mostly 380-381 bytes
-; apart (one a row); the grid tool takes only runs of bytes $30-$3F, so ...
+; I: leftover array: 1464 bytes; structured array of unknown kind (owner): the second 381-column array (banks $11-$19,
+; tools/proto_grids.py) runs on here, the digit $30 with single bytes $00 / $40, mostly 380-381 bytes apart (one a
+; row); the grid tool takes only runs of bytes $30-$3F, so these bytes ...
 Leftover_12_4200_Grid381Digits::
     INCBIN "data/bank_12/Leftover_12_4200_Grid381Digits.bin" ; $4200, 1464 bytes
 
@@ -71,9 +71,9 @@ Leftover_12_4200_Grid381Digits::
 ; Data: binary (6011 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 6011 bytes: structured array of unknown kind (owner, 2026-11-23: set aside as typed data of unknown kind): part
-; of the second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
-; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two ...
+; I: 6011 bytes: structured array of unknown kind (owner: set aside as typed data of unknown kind): part of the second
+; of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code $30-$3F a
+; byte, the value 0-15; tools/proto_grids.py, README, the two arrays); ...
 Leftover_12_47B8_Grid381Digits::
     INCBIN "data/bank_12/Leftover_12_47B8_Grid381Digits.bin" ; $47B8, 6011 bytes
 
@@ -83,9 +83,9 @@ Leftover_12_47B8_Grid381Digits::
 ; Data: 84 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover array: 84 bytes; structured array of unknown kind (owner, 2026-11-23): the second 381-column array
-; (banks $11-$19, tools/proto_grids.py) runs on here, the digit $30 between a $00 and a $40; the grid tool takes only
-; runs of bytes $30-$3F, so these bytes stayed out of its runs; neither run ...
+; I: leftover array: 84 bytes; structured array of unknown kind (owner): the second 381-column array (banks $11-$19,
+; tools/proto_grids.py) runs on here, the digit $30 between a $00 and a $40; the grid tool takes only runs of bytes
+; $30-$3F, so these bytes stayed out of its runs; neither run nor read by ...
 Leftover_12_5F33_Grid381Digits::
     db $00, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30
     db $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30
@@ -101,9 +101,9 @@ Leftover_12_5F33_Grid381Digits::
 ; Data: binary (8312 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 8312 bytes: structured array of unknown kind (owner, 2026-11-23: set aside as typed data of unknown kind): part
-; of the second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
-; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two ...
+; I: 8312 bytes: structured array of unknown kind (owner: set aside as typed data of unknown kind): part of the second
+; of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code $30-$3F a
+; byte, the value 0-15; tools/proto_grids.py, README, the two arrays); ...
 Leftover_12_5F87_Grid381Digits::
     INCBIN "data/bank_12/Leftover_12_5F87_Grid381Digits.bin" ; $5F87, 8312 bytes
 

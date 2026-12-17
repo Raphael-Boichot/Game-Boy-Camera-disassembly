@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read the owner's Saleae Logic 2 captures (.sal) without the Saleae software (2026-12-05).
+"""Read the owner's Saleae Logic 2 captures (.sal) without the Saleae software.
 
   tools/sal_read.py CAPTURE.sal                 a summary: channel names, sample rate, transitions per channel
   tools/sal_read.py CAPTURE.sal --csv OUT.csv   every transition: time_s, then the level of each channel after it

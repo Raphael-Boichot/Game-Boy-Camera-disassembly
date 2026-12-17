@@ -3,10 +3,10 @@
 
   tools/rom_intake.py ROM --out DIR [--ref NAME=ROM ...] [--exclusive A,B ...] [--mgbdis /home/claude/tc/mgbdis/mgbdis.py] [--no-roundtrip]
 
-The Hello Kitty run (2026-11-07):
+The Hello Kitty run:
   tools/rom_intake.py $R/pocketcamera_kitty.gb --out roms/hello_kitty/intake --ref jp=$R/pocketcamera_jp.gb --ref proto=$R/pocketcamera_proto.gb \
       --ref us=$R/gbcam_us.gb --ref gold=$R/gbcam_gold.gb --exclusive jp,us --exclusive jp,proto
-The prototype run (2026-11-08, image as dumped):
+The prototype run (image as dumped):
   tools/rom_intake.py $R/pocketcamera_proto.gb --out roms/prototype_debagame/intake --ref jp=$R/pocketcamera_jp.gb --ref us=$R/gbcam_us.gb \
       --ref gold=$R/gbcam_gold.gb --ref kitty=$R/pocketcamera_kitty.gb --exclusive jp,kitty --no-rgbfix
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The comment layer of a source tree (ROADMAP item 16, the commenting pass; 2026-12-06).
+"""The comment layer of a source tree (ROADMAP item 16, the commenting pass;).
 
 The comments live in one CSV per ROM, `roms/<folder>/disasm/comments_<tag>.csv`, so that a regeneration of src/ keeps them;
 tools/make_source.py merges them as its last step (`apply`). The label notes of sym_names_*.csv stay above each label as the
@@ -63,7 +63,7 @@ def _ram_names(out):
 
 
 def xref(out, screens=None):
-    """the cross-references of every global label of the tree, read from its bank files (2026-12-06, the lighter level of item 16):
+    """the cross-references of every global label of the tree, read from its bank files (the lighter level of item 16):
     -> {label: [lines]}. Code: who calls / jumps to it, what it calls, the RAM it reads and writes; data: format and size, who
     copies it (farcopy), who takes its address, the tables that list it."""
     banks = {}

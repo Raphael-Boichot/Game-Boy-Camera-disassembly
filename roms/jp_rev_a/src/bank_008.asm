@@ -454,8 +454,8 @@ jr_008_4257:
 ; Writes: wAbResult, wPrintExtraFlag
 ; Listed in: Mode1C_StateTable
 ; ================================================================================================================
-; C: Select = option page; Start = toggle extra copy; A/B = leave; BGB watchpoint pass 2026-10-25: ran only in mode 1C
-; and state 03 (21106 hits in 22 runs: 1C:03 x21106; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: Select = option page; Start = toggle extra copy; A/B = leave; BGB watchpoint pass: ran only in mode 1C and state
+; 03 (21106 hits in 22 runs: 1C:03 x21106; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State03_PrintMain::
     call Mode1C_DrawJitterSprite                  ; $4291
     ldh a, [hKeysHeld]                            ; $4294
@@ -514,8 +514,8 @@ jr_008_42c5:
 ; Reads: hFrameCounter, wJitterX, wJitterY, wPrintExtraFlag
 ; Writes: wJitterX, wJitterY
 ; ================================================================================================================
-; C: random 1-px jitter of sprite $79/$7A; BGB watchpoint pass 2026-10-25: ran only in mode 1C (10553 hits in 22 runs:
-; 1C:03 x10553; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: random 1-px jitter of sprite $79/$7A; BGB watchpoint pass: ran only in mode 1C (10553 hits in 22 runs: 1C:03
+; x10553; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawJitterSprite::
     ldh a, [hFrameCounter]                        ; $42E3
     and $01                                       ; $42E5
@@ -567,8 +567,8 @@ jr_008_42f5:
 ; Takes the address of: wState
 ; Listed in: Mode1C_StateTable
 ; ================================================================================================================
-; C: Up -> density; Down -> second option; B/Select back; BGB watchpoint pass 2026-10-25: ran only in mode 1C and
-; state 04 (5627 hits in 13 runs: 1C:04 x5627; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: Up -> density; Down -> second option; B/Select back; BGB watchpoint pass: ran only in mode 1C and state 04 (5627
+; hits in 13 runs: 1C:04 x5627; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State04_OptionsMenu::
     ; The two arrows, shown 16 frames out of 32.
     ld a, [wBlinkCounter]                         ; $4329
@@ -839,8 +839,8 @@ jr_008_4485:
 ; Takes the address of: wArrowAnimFrame
 ; Listed in: Mode1C_StateTable
 ; ================================================================================================================
-; C: Left/Right toggles D674; two tile variants; BGB watchpoint pass 2026-10-25: ran only in mode 1C and state 06
-; (3256 hits in 10 runs: 1C:06 x3256; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: Left/Right toggles D674; two tile variants; BGB watchpoint pass: ran only in mode 1C and state 06 (3256 hits in
+; 10 runs: 1C:06 x3256; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State06_OptionToggle::
     ; Left / Right, the arrow; then A, B or Up, each with its sound.
     call Mode1C_ReadToggleKeys                    ; $4489
@@ -939,8 +939,7 @@ jr_008_4502:
 ; Calls: Vram_CopyFromBank
 ; Reads: wChoiceCursorA
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (7 hits in 7 runs: 1C:06 x7;
-; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: BGB watchpoint pass: ran only in mode 1C (7 hits in 7 runs: 1C:06 x7; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_LoadToggleTiles::
     ld a, [wChoiceCursorA]                        ; $4508
     and a                                         ; $450B
@@ -997,7 +996,7 @@ jr_008_453a:
 ; Writes: wArrowAnimTick
 ; Takes the address of: wArrowAnimFrame, wArrowAnimTick
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (1712 hits in 10 runs: 1C:06 x1712;
+; C: BGB watchpoint pass: ran only in mode 1C (1712 hits in 10 runs: 1C:06 x1712;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawToggleArrow::
     ld a, [wChoiceCursorA]                        ; $4545
@@ -1052,7 +1051,7 @@ jr_008_4579:
 ; Shown on: mode $1C state $06 (Print one photo - option toggle)
 ; Address taken by: Mode1C_DrawToggleArrow
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (710 hits in 2 runs: 1C:06 x710;
+; C: BGB watchpoint pass: ran only in mode 1C (710 hits in 2 runs: 1C:06 x710;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_ToggleArrowPosTbl::
     db $80, $28, $80, $78
@@ -1067,7 +1066,7 @@ Mode1C_ToggleArrowPosTbl::
 ; ================================================================================================================
 ; C: 3 x {OAM list id; ticks}: frame 0 = $BC (resting, no tick), frame 1 = $BD for $0B ticks, frame 2 = $BD, $FF;
 ; frame wArrowAnimFrame, tick $D51F; Mode1C_DrawToggleArrow (08:4560); the A-press loop of Mode1C_State06_OptionToggle
-; (08:44B4) runs frames 1 to 2 (read 2026-10-25)
+; (08:44B4) runs frames 1 to 2 (read)
 Mode1C_ToggleArrowAnimTbl::
     db $bc, $10, $bd, $0b, $bd, $ff
 
@@ -1262,7 +1261,7 @@ jr_008_4698:
 ; Takes the address of: wPrintJobIndex, wPrintReadback
 ; ================================================================================================================
 ; C: branch taken when $D806 bit 0 is set: the comment-card print job (08:46A3-4777; card layout routines in bank 9)
-; (branch target; code read 2026-10-19)
+; (branch target; code read)
 Mode1C_State08_PrintJob_CommentCard::
     ; The photo's tag fields.
     ld hl, wPrintJobIndex                         ; $46A3
@@ -1449,8 +1448,8 @@ Mode1C_State0E_AfterWildFrame::
 ; Reads: wBorderNormalised, wBorderNumber, wCopyPhotoIdxB, wPrintLayoutFlag
 ; Writes: hFarcallAArg, wBorderNormalised, wBorderNumber
 ; ================================================================================================================
-; C: tilemap 27:4472 and border tiles; BGB watchpoint pass 2026-10-25: ran only in mode 1C (4 hits in 2 runs: 1C:05
-; x4; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: tilemap 27:4472 and border tiles; BGB watchpoint pass: ran only in mode 1C (4 hits in 2 runs: 1C:05 x4;
+; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawPrintScreen::
     call Oam_ClearShadow                          ; $47ED
     farcopy Vram_CopyFromBank, Map_27_4472_Mode1C_DrawOptionScreen, $9800, $02c0 ; $47F0
@@ -1497,7 +1496,7 @@ jr_008_4840:
 ; Called by: Mode1C_State03_PrintMain
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 1C (30 hits in 13 runs: 1C:03 x30;
+; C: BGB watchpoint pass: ran only in mode 1C (30 hits in 13 runs: 1C:03 x30;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawOptionScreen::
     call Oam_ClearShadow                          ; $484B
@@ -1837,7 +1836,7 @@ jr_008_4a24:
 ; Takes the address of: wState
 ; Listed in: Mode1E_StateTable
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Mode1E_State03_Page3Confirm::
     call Print_IdleThumbnailRefresh               ; $4A38
@@ -2042,8 +2041,7 @@ Print_BitMaskTbl::
 ;     Mode1E_State03_Page3Confirm
 ; Calls: Oam_AddMeta_B02_5272
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawPageArrow::
     ld bc, $1c40                                  ; $4B50
     ld a, $ac                                     ; $4B53
@@ -2061,8 +2059,7 @@ Print_DrawPageArrow::
 ;     Mode1E_State03_Page3Confirm
 ; Calls: Oam_AddMeta_B02_5272
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawPageIcon::
     ld bc, $5046                                  ; $4B5A
     ld a, $af                                     ; $4B5D
@@ -2121,7 +2118,7 @@ jr_008_4b6c:
 ;     select photos), mode $1E state $03 (Multi-photo print - page3 confirm)
 ; Address taken by: Print_DrawBlinkingCursor
 ; ================================================================================================================
-; C: 3 x (x; y; sprite). L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E
+; C: 3 x (x; y; sprite). L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 1E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Print_CursorSpriteTbl::
     db $40, $19, $b0, $60, $1a, $b0, $74, $65, $b1
@@ -2135,8 +2132,8 @@ Print_CursorSpriteTbl::
 ; Jumped to from: Print_DrawMarginDigit, Print_DrawSelectedCount
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: A = digit; copies 2 tiles from 20:7180. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus,
-; modes 1E (roms/jp_rev_a/experiments/l3_names/)
+; C: A = digit; copies 2 tiles from 20:7180. L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
+; (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawDigitTiles::
     swap a                                        ; $4B8D
     ld c, a                                       ; $4B8F
@@ -2275,8 +2272,7 @@ jr_008_4bf4:
 ; Calls: Print_DrawSelectionMarks
 ; Reads: wPrintCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawPageNumbers::
     ld c, $00                                     ; $4BFA
     ld a, [wPrintCursor]                          ; $4BFC
@@ -2313,8 +2309,7 @@ jr_008_4c07:
 ; Writes: hScratchA
 ; Takes the address of: wPrintSelectBitmap
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawSelectionMarks::
     ldh [hScratchA], a                            ; $4C12
 
@@ -2392,8 +2387,7 @@ jr_008_4c53:
 ;     photos)
 ; Address taken by: Print_DrawSelectionMarks
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 1E
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_SelectMarkTbl::
     db $c0, $c0, $30, $30, $0c, $0c, $03, $03
 
@@ -2408,8 +2402,8 @@ Print_SelectMarkTbl::
 ;     photos)
 ; Address taken by: Print_DrawSelectionMarks
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by Print_DrawSelectionMarks. L3 pass 2026-10-26: read in BGB in 1 replay(s)
-; of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by Print_DrawSelectionMarks. L3 pass: read in BGB in 1 replay(s) of the
+; organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawSelectionMarks_PtrTbl4C6F::
     dw $5256
     dw $5450
@@ -2505,8 +2499,8 @@ jr_008_4cb9:
 ; Shown on: mode $1E state $05 (Multi-photo print - print job)
 ; Address taken by: Print_TestSelectBit
 ; ================================================================================================================
-; C: $7F $3F .. $00. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode 1E)
+; C: $7F $3F .. $00. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1E)
 Print_ShiftMaskTbl::
     db $7f, $3f, $1f, $0f, $07, $03, $01, $00
 
@@ -2653,8 +2647,7 @@ jr_008_4d5b:
 ; Reads: wPrintCursor
 ; Writes: wPrintMarkerBlinkA, wPrintMarkerBlinkB
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_LoadSelectedDigit::
     xor a                                         ; $4D6A
     ld [wPrintMarkerBlinkA], a                    ; $4D6B
@@ -2692,8 +2685,7 @@ jr_008_4d86:
 ; Called by: Print_LoadSelectedDigit
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1E
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_LoadDigitTile::
     swap a                                        ; $4D8F
     ld c, a                                       ; $4D91
@@ -3117,7 +3109,7 @@ jr_008_4f71:
 ; Reads: hLcdcShadow, wBorderNumber
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wBorderNumber
 ; ================================================================================================================
-; C: page slide. L3 pass 2026-10-26: executed in BGB in 3 replay(s) of the organic corpus, modes 0A 12
+; C: page slide. L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 0A 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 BorderPicker_SlideToPrevious::
     push af                                       ; $4F75
@@ -3171,8 +3163,7 @@ jr_008_4fa6:
 ; Data: 21 bytes
 ; Address taken by: BorderPicker_SlideToPrevious
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 0A 12
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 0A 12 (roms/jp_rev_a/experiments/l3_names/)
 BorderPicker_SlideTblA::
     db $a8, $00, $3f, $78, $00, $6f, $50, $00, $97, $30, $20, $00, $18, $00, $00, $08
     db $00, $00, $00, $00, $00
@@ -3189,8 +3180,8 @@ BorderPicker_SlideTblA::
 ; Reads: hLcdcShadow
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wBorderNumber
 ; ================================================================================================================
-; C: page slide. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz)
+; C: page slide. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 BorderPicker_SlideToNext::
     push af                                       ; $4FD9
     call Border_LoadMapRect                       ; $4FDA
@@ -3244,8 +3235,8 @@ jr_008_4fe5:
 ; Address taken by: BorderPicker_SlideToNext
 ; ================================================================================================================
 ; C: 24 bytes = 8 records of 3 bytes (38 00 00 / 68 20 7F / 90 00 57 / B0 00 37 / C8 00 1F / D8 00 17 / E0 00 07 / 00
-; 20 00); the last record was cut off by a false label at 5033 (`ld bc,$5033`, a sprite position). L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; read in the organic runs of the ...
+; 20 00); the last record was cut off by a false label at 5033 (`ld bc,$5033`, a sprite position). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core ...
 BorderPicker_SlideTblB::
     db $38, $00, $00, $68, $20, $7f
     db $90, $00, $57, $b0, $00, $37
@@ -3615,7 +3606,7 @@ WildFramePicker_Substate0_Init::
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_Substate0_Init
 ; ================================================================================================================
-; C: fills 4*B bytes with A. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 1C
+; C: fills 4*B bytes with A. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 Wild_FillBytes4::
     ld [hl+], a                                   ; $5229
@@ -3830,7 +3821,7 @@ jr_008_5311:
 ; Reads: hLcdcShadow
 ; Writes: hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wPageIndex8
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 WildFramePicker_SlideRight::
     ld [wPageIndex8], a                           ; $5315
@@ -3873,7 +3864,7 @@ jr_008_5320:
 ; Data: 30 bytes
 ; Address taken by: WildFramePicker_SlideRight
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1C)
 WildFramePicker_SlideTblA::
     db $00, $68, $57, $00, $00, $9f, $a8, $48, $5f, $a8, $00, $5f, $78, $00, $8f, $50
@@ -3890,7 +3881,7 @@ WildFramePicker_SlideTblA::
 ; Reads: hLcdcShadow
 ; Writes: hLcdcShadow, hScxShadow, hWxShadow, hWyShadow, wPageIndex8
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 WildFramePicker_SlideLeft::
     ld [wPageIndex8], a                           ; $5365
@@ -3933,7 +3924,7 @@ jr_008_5370:
 ; Data: 30 bytes
 ; Address taken by: WildFramePicker_SlideLeft
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1C)
 WildFramePicker_SlideTblB::
     db $50, $20, $57, $98, $00, $0f, $00, $68, $07, $00, $00, $07, $00, $20, $7f, $00
@@ -3946,8 +3937,8 @@ WildFramePicker_SlideTblB::
 ; -- cross-references, generated from the code --
 ; Called by: WildFramePicker_SlideLeft, WildFramePicker_SlideRight
 ; ================================================================================================================
-; C: waits for LY >= $39. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the
-; core emulator (coverage/results/merged_state/cov.npz)
+; C: waits for LY >= $39. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz)
 Wild_WaitLY39::
     ldh a, [rLY]                                  ; $53B5
     cp $39                                        ; $53B7
@@ -4009,8 +4000,8 @@ WildFramePicker_LoadPage::
 ; Called by: WildFramePicker_LoadPage
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: Vram_CopyFromBank then bank++ on address wrap. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic
-; corpus, modes 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: Vram_CopyFromBank then bank++ on address wrap. L3 pass: executed in BGB in 2 replay(s) of the organic corpus,
+; modes 1C (roms/jp_rev_a/experiments/l3_names/)
 Wild_CopyBlockAdvance::
     push af                                       ; $53FF
     call Vram_CopyFromBank                        ; $5400
@@ -4034,8 +4025,8 @@ Wild_CopyBlockAdvance::
 ; Reads: wPageIndex8
 ; Takes the address of: wPrintSrcTable
 ; ================================================================================================================
-; C: far: called from the print job (08:4675). L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic
-; corpus, modes 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: far: called from the print job (08:4675). L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1C
+; (roms/jp_rev_a/experiments/l3_names/)
 WildFrame_LoadForPrintJob::
     ld a, [wPageIndex8]                           ; $540D
     ld c, a                                       ; $5410
@@ -4085,8 +4076,8 @@ jr_008_5436:
 ; Calls: Mem_CopyFromBank, Wild_MemCopyAdvance
 ; Reads: wPageIndex8
 ; ================================================================================================================
-; C: far: called from state 2 (08:4254). L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus,
-; modes 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: far: called from state 2 (08:4254). L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1C
+; (roms/jp_rev_a/experiments/l3_names/)
 WildFrame_LoadForPrintScreen::
     ld a, [wPageIndex8]                           ; $543C
     ld c, a                                       ; $543F
@@ -4120,8 +4111,7 @@ WildFrame_LoadForPrintScreen::
 ; Called by: WildFrame_LoadForPrintScreen
 ; Calls: Mem_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 1C
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1C (roms/jp_rev_a/experiments/l3_names/)
 Wild_MemCopyAdvance::
     push af                                       ; $5473
     call Mem_CopyFromBank                         ; $5474
@@ -4144,8 +4134,8 @@ Wild_MemCopyAdvance::
 ; Calls: Vram_CopyFromBank, Wild_VramCopyAdvance
 ; Reads: wPageIndex8
 ; ================================================================================================================
-; C: far: called from 08:4847. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
-; the core emulator (coverage/results/merged_state/cov.npz)
+; C: far: called from 08:4847. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz)
 WildFrame_LoadForOptionScreen::
     ld a, [wPageIndex8]                           ; $5481
     ld c, a                                       ; $5484
@@ -4179,7 +4169,7 @@ WildFrame_LoadForOptionScreen::
 ; Called by: WildFrame_LoadForOptionScreen
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Wild_VramCopyAdvance::
     push af                                       ; $54B8
@@ -4775,7 +4765,7 @@ Title_LoadScene::
 ;     - title from menu), mode $19 state $03 (Copyright; title scene - title wait)
 ; Address taken by: Title_LoadScene
 ; ================================================================================================================
-; C: 3-byte {lo;hi;bank}: 3E:4000. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes 19
+; C: 3-byte {lo;hi;bank}: 3E:4000. L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes 19
 ; (roms/jp_rev_a/experiments/l3_names/)
 Title_SceneTbl::
     dwb Gfx_3E_4000_TitleScene

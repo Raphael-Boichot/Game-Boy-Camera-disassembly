@@ -3,7 +3,7 @@
 the debug-message file of that instance (BGB writes one line per hit and goes on).  The sender and the receiver get private BGB folders (debugmsg.txt is per folder).
 usage: bgb_link_wp.py ROM SAV_SENDER SAV_RECEIVER OUTPREFIX WATCHPOINTS [WAIT_FRAMES_AFTER_CONFIRM]   (env WPS_SENDER: the same kind of list for the sender; the logs stay in /home/claude/bgbl_{sender,receiver}/debugmsg.txt)
   WATCHPOINTS  BGB -wp list of the receiver, e.g. '02:46E3//x/JP,02:46E6-02:46E8//r/T46E6' (ADDRESS[-ADDRESS]//drwx/NAME; see bgb_wp_probe.py)
-Example (L3 pass of 2026-10-14, saves link_protocol/saves/flow1_A_sender_before.sav and flow1_B_receiver_before.sav): the receiver executes the jp at 02:46E3 of
+Example (L3 pass of, saves link_protocol/saves/flow1_A_sender_before.sav and flow1_B_receiver_before.sav): the receiver executes the jp at 02:46E3 of
 Photo_SaveReceived_Far and never reads 02:46E6-46E8 (3 bytes 00 C0 00)."""
 import sys, os, subprocess, time, shutil, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

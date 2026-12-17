@@ -12,7 +12,7 @@ repairs the cases that can be told from the code (every decision uses the instru
   1. `ld [Label], a`  (opcode EA, operand < $8000)  -> `ld [$xxxx], a`      MBC register write (RAM enable, ROM bank, RAM bank, mode): never a label
   2. `ld bc, Label`  (opcode 01)                    -> `ld bc, $xxxx`       BC holds a byte count unless the value is above $2000, the code is in bank $1F (sound),
                                                                            or a [bc] access follows before BC is reloaded; a value above $2000 is also a number when the next call
-                                                                           is Oam_AddMeta* / Run_DrawMeta / HotSpotEd_DrawArrows (BC = a sprite position, B = x and C = y offset: L3 pass 2026-10-14)
+                                                                           is Oam_AddMeta* / Run_DrawMeta / HotSpotEd_DrawArrows (BC = a sprite position, B = x and C = y offset: L3 pass)
   3. `ld hl|de, Label` whose pointer feeds a banked helper (the banked copy and call helpers 00:0450, 00:0479, 00:0586, 00:05F8, 00:069F, 00:08BB, 00:08C1) with `ld a, BANK` -> the label of that
                                                                            bank at that address, or the plain number when the target has no label
   4. `--tables`: a `.data:LEN:2` block (word table) is written as `dw Label` / `dw $xxxx` instead of `db $lo, $hi` (the label is used only when a
@@ -350,7 +350,7 @@ for fn in sorted(glob.glob(os.path.join(a.dir, 'bank_*.asm'))):
                 if r2 is not None: new = r2
             if new != ins and len(new) != len(ins): pad = ' ' * max(1, len(ins) + len(pad) - len(new))      # keep the comment column
             line = ind + new + (pad + cm if not a.strip_hex else '') if new != ins or a.strip_hex else line
-            if RAMR is not None and (bank, ad) in RAM_EXCL and not a.strip_hex: line = line.rstrip() + ' (a number, not a RAM address: ram_exclude)'     # L4: the operand that looks like RAM is a constant or an offset (2026-11-02)
+            if RAMR is not None and (bank, ad) in RAM_EXCL and not a.strip_hex: line = line.rstrip() + ' (a number, not a RAM address: ram_exclude)'     # L4: the operand that looks like RAM is a constant or an offset
             out.append(line); continue
         s = line.strip()
         ml = re.match(r'^([A-Za-z_]\w*)::?$', s)

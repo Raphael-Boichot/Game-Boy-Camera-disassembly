@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The camera's printer timing against the printer firmware's limits (docs §17.10; owner 2026-11-23: "for the printer timing questions,
+"""The camera's printer timing against the printer firmware's limits (docs §17.10; owner: "for the printer timing questions,
 look here: github.com/Raphael-Boichot/Game-Boy-Printer-disassembly").
 
   tools/printer_timing_check.py KITTY.gb [--out roms/hello_kitty/trace/printer_timing_kitty.txt]

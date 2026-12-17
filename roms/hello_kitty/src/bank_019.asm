@@ -20,15 +20,15 @@ Frame_19_4000_Mode06_Printing_State07::
 ; ================================================================================================================
 ; Frame_19_5180_WildFrameSides
 ; Hello Kitty Pocket Camera: The last $380 bytes (56 tiles) of print frame block 4 of table 01:687D: the left and
-; right borders of a wild frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks
-; filled with $FF, each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles
-; copies the first $1180 bytes only.
+; right borders of a wild frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF,
+; each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles copies the first
+; $1180 bytes only.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: the last $380 bytes (56 tiles) of print frame block 4 of table 01:687D: the left and right borders of a wild
-; frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks filled with $FF, each of the six
-; wild frames prints black side borders beside the photo); ...
+; frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF, each of the six wild frames
+; prints black side borders beside the photo); PrintFrame_LoadTiles copies ...
 Frame_19_5180_WildFrameSides::
     db $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80
     db $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01, $01
@@ -106,15 +106,15 @@ Frame_19_5800_Mode06_Printing_State07::
 ; ================================================================================================================
 ; Frame_19_6980_WildFrameSides
 ; Hello Kitty Pocket Camera: The last $380 bytes (56 tiles) of print frame block 3 of table 01:687D: the left and
-; right borders of a wild frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks
-; filled with $FF, each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles
-; copies the first $1180 bytes only.
+; right borders of a wild frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF,
+; each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles copies the first
+; $1180 bytes only.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: the last $380 bytes (56 tiles) of print frame block 3 of table 01:687D: the left and right borders of a wild
-; frame, read only when a wild frame is printed (BGB 2026-11-12: with the six blocks filled with $FF, each of the six
-; wild frames prints black side borders beside the photo); ...
+; frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF, each of the six wild frames
+; prints black side borders beside the photo); PrintFrame_LoadTiles copies ...
 Frame_19_6980_WildFrameSides::
     db $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80, $80
     db $05, $05, $05, $05, $05, $05, $05, $05, $05, $05, $05, $05, $05, $05, $05, $05

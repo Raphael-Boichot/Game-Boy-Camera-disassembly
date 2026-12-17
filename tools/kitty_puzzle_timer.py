@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty ROM: the 15 puzzle's time bar and its prize, measured in the core (2026-12-15).
+"""Hello Kitty ROM: the 15 puzzle's time bar and its prize, measured in the core.
 
   tools/kitty_puzzle_timer.py ROM [--out roms/hello_kitty/trace/puzzle_timer_kitty.csv]
 

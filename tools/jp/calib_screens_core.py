@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The fast calibration sanity check with real values (owner 2026-11-28: "use the real CHECK values taken from the factory saves"): the
+"""The fast calibration sanity check with real values (owner: "use the real CHECK values taken from the factory saves"): the
 check screen of the Japanese ROM run in the project's core with its sensor model, lens covered (the check is made in the dark, owner
 2026-11-23), from a factory-fresh save (docs §11: the tolerance bytes 1B 13 and the factory vector, as the camera left the factory).
 

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Which scene brightness selects each dither table of bank $0A: the live view at a sweep of lights in the core's sensor model (2026-11-29,
-owner: "you can test that"; docs §7, §18 table of the dither sources).
+"""Which scene brightness selects each dither table of bank $0A: the live view at a sweep of lights in the core's sensor model (owner: "you can test that"; docs §7, §18 table of the dither sources).
 
   tools/jp/dither_table_lux.py [--report sensor/dither_table_lux.csv]      (GBCAM_ROM = the Japanese ROM)
 

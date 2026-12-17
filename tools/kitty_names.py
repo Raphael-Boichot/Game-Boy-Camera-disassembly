@@ -17,7 +17,7 @@ Layers, lowest first (a later layer replaces the name at the same address; a nam
             gets the first); the tag of the mode name, C for the state handlers (read from the trace's tables).
   4. hand   disasm/layers/sym_names_kitty_hand.csv
   5. data   tools/kitty_data_names.py: every placeholder data label named by kind and consumer, never-read stretches Leftover_BB_AAAA
-            (owner rule 2026-11-11), labels on inline arguments dropped (needs --rom, and --jp for the exact Japanese copies)
+            (owner rule), labels on inline arguments dropped (needs --rom, and --jp for the exact Japanese copies)
 Checks: one name per address, one address per name (a clash aborts), names are valid rgbasm labels.
 """
 import csv, json, re, sys, argparse, collections

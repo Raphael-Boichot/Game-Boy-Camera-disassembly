@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty: find the addresses that do not move with their bank (2026-12-17; the check itself is tools/kitty_relocation_check.py).
+"""Hello Kitty: find the addresses that do not move with their bank (the check itself is tools/kitty_relocation_check.py).
 
   tools/kitty_reloc_trace.py BANK PATH [PATH ...]
 

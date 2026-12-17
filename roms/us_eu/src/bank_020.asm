@@ -37,8 +37,9 @@ Gfx_20_4800_CreditsSheriffBonus::
 ; Shown on: mode $08 state $0C (USER - record init), mode $08 state $0F (USER - hi score init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes
-; 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode08_State0C_RecordInit reads them in ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 08
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode08_State0C_RecordInit reads them in this build
+; ...
 Gfx_20_4E00_Mode08_State0C_RecordInit::
     INCBIN "data/bank_20/Gfx_20_4E00_Mode08_State0C_RecordInit.2bpp" ; $4E00, 2048 bytes
 
@@ -50,8 +51,9 @@ Gfx_20_4E00_Mode08_State0C_RecordInit::
 ; Shown on: mode $08 state $0C (USER - record init), mode $08 state $0F (USER - hi score init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit, Mode08_State0F_HiScoreInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes
-; 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode08_State0C_RecordInit reads them in ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 08
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode08_State0C_RecordInit reads them in this build
+; ...
 Gfx_20_5600_Mode08_State0C_RecordInit::
     INCBIN "data/bank_20/Gfx_20_5600_Mode08_State0C_RecordInit.2bpp" ; $5600, 1280 bytes
 
@@ -62,9 +64,9 @@ Gfx_20_5600_Mode08_State0C_RecordInit::
 ; Copied by: Mode08_State06_EditorInit (to $9000, $0580 bytes)
 ; Shown on: mode $08 state $06 (USER - editor init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
-; but Mode08_State06_EditorInit reads them in this build (coverage call ...
+; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 4
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode08_State06_EditorInit reads them in this build (coverage call site or ...
 Gfx_20_5B00_Mode08_State06_EditorInit::
     INCBIN "data/bank_20/Gfx_20_5B00_Mode08_State06_EditorInit.2bpp" ; $5B00, 1408 bytes
 
@@ -75,9 +77,9 @@ Gfx_20_5B00_Mode08_State06_EditorInit::
 ; Copied by: Mode08_State06_EditorInit (to $8000, $0440 bytes)
 ; Shown on: mode $08 state $06 (USER - editor init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
-; but Mode08_State06_EditorInit reads them in this build (coverage call ...
+; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 4
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode08_State06_EditorInit reads them in this build (coverage call site or ...
 Gfx_20_6080_Mode08_State06_EditorInit::
     INCBIN "data/bank_20/Gfx_20_6080_Mode08_State06_EditorInit.2bpp" ; $6080, 1088 bytes
 
@@ -91,8 +93,8 @@ Gfx_20_6080_Mode08_State06_EditorInit::
 ; Address taken by: OwnerCard_LoadGenderTiles
 ; ================================================================================================================
 ; C: far pointer loaded by Kb_Page0_Press, OwnerCard_LoadGenderTiles (ld a,BANK; ld hl,ADDR; call banked copy/far
-; call); length 32 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes
-; 08 (roms/jp_rev_a/experiments/l3_names/)
+; call); length 32 from the nearby ld bc. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes 08
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_20_64C0_OwnerCard_LoadGenderTiles::
     INCBIN "data/bank_20/Gfx_20_64C0_OwnerCard_LoadGenderTiles.2bpp" ; $64C0, 96 bytes
 
@@ -103,7 +105,7 @@ Gfx_20_64C0_OwnerCard_LoadGenderTiles::
 ; Address taken by: OwnerCard_LoadDigitTiles
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_LoadDigitTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 32 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 08
+; the nearby ld bc. L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 08
 ; (roms/jp_rev_a/experiments/l3_names/)
 Src_20_6520_OwnerCard_LoadDigitTiles::
     INCBIN "data/bank_20/Src_20_6520_OwnerCard_LoadDigitTiles.bin" ; $6520, 4 bytes
@@ -114,8 +116,8 @@ Src_20_6520_OwnerCard_LoadDigitTiles::
 ; Data: binary (316 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 58 tiles. L3 pass 2026-10-26: read in BGB in 3 replay(s)
-; of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 58 tiles. L3 pass: read in BGB in 3 replay(s) of the
+; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousStampsJpn_20_6524::
     INCBIN "data/bank_20/Sheet_MiscellaneousStampsJpn_20_6524.bin" ; $6524, 316 bytes
 
@@ -126,8 +128,8 @@ Sheet_MiscellaneousStampsJpn_20_6524::
 ; Shown on: mode $08 state $06 (USER - editor init), mode $08 state $09 (USER - edit birth date)
 ; Address taken by: OwnerCard_LoadBirthNumberTiles
 ; ================================================================================================================
-; C: far pointer loaded by OwnerCard_LoadBirthNumberTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by OwnerCard_LoadBirthNumberTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Src_20_6660_OwnerCard_LoadBirthNumberTiles::
     INCBIN "data/bank_20/Src_20_6660_OwnerCard_LoadBirthNumberTiles.bin" ; $6660, 32 bytes
 
@@ -139,8 +141,8 @@ Src_20_6660_OwnerCard_LoadBirthNumberTiles::
 ; Address taken by: OwnerCard_LoadBloodTiles
 ; ================================================================================================================
 ; C: far pointer loaded by OwnerCard_LoadBloodTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 08
-; (roms/jp_rev_a/experiments/l3_names/); C: an operand pointing here is paired by the port ...
+; the nearby ld bc. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes 08
+; (roms/jp_rev_a/experiments/l3_names/); C: an operand pointing here is paired by the port with a ...
 Gfx_20_6680_OwnerCard_LoadBloodTiles::
     INCBIN "data/bank_20/Gfx_20_6680_OwnerCard_LoadBloodTiles.bin" ; $6680, 42 bytes
 
@@ -174,8 +176,8 @@ Gfx_20_66C0_Kb_Page0_Press_ToPage1::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 4 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_State06_EditorInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 4
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_20_67C0_Mode08_State06_EditorInit::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $7c, $7c, $82, $c6, $fe, $fe
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $fe, $fe, $00, $00, $00, $00
@@ -192,8 +194,9 @@ Gfx_20_67C0_Mode08_State06_EditorInit::
 ; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
-; 15 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 25 replay(s) of the organic corpus, modes 15
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in this build
+; ...
 Gfx_20_6800_Mode15_State01_TimerInit::
     INCBIN "data/bank_20/Gfx_20_6800_Mode15_State01_TimerInit.2bpp" ; $6800, 1600 bytes
 
@@ -205,8 +208,9 @@ Gfx_20_6800_Mode15_State01_TimerInit::
 ; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
-; 15 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 25 replay(s) of the organic corpus, modes 15
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in this build
+; ...
 Gfx_20_6E40_Mode15_State01_TimerInit::
     INCBIN "data/bank_20/Gfx_20_6E40_Mode15_State01_TimerInit.2bpp" ; $6E40, 128 bytes
 
@@ -218,8 +222,8 @@ Gfx_20_6E40_Mode15_State01_TimerInit::
 ; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
-; 15 (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 25 replay(s) of the organic corpus, modes 15
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_20_6EC0_Mode15_State01_TimerInit::
     INCBIN "data/bank_20/Gfx_20_6EC0_Mode15_State01_TimerInit.2bpp" ; $6EC0, 96 bytes
 
@@ -231,8 +235,9 @@ Gfx_20_6EC0_Mode15_State01_TimerInit::
 ; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
-; 15 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 25 replay(s) of the organic corpus, modes 15
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in this build
+; ...
 Gfx_20_6F20_Mode15_State01_TimerInit::
     INCBIN "data/bank_20/Gfx_20_6F20_Mode15_State01_TimerInit.2bpp" ; $6F20, 448 bytes
 
@@ -271,8 +276,9 @@ Gfx_20_7180_Mode15_DrawTwoDigits::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
-; 15 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 25 replay(s) of the organic corpus, modes 15
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode15_State01_TimerInit reads them in this build
+; ...
 Gfx_20_72C0_Mode15_State01_TimerInit::
     db $07, $07, $19, $1e, $24, $3b, $48, $77, $40, $7f, $90, $ef, $90, $ef, $80, $ff
     db $e0, $e0, $f8, $f8, $fc, $1c, $fe, $8e, $fe, $46, $ff, $a7, $ff, $a7, $ff, $47
@@ -316,8 +322,8 @@ Gfx_20_72C0_Mode15_State01_TimerInit::
 ; Shown on: mode $15 state $01 (Self-timer - timer init), mode $15 state $05 (Self-timer - interval init)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode15_State01_TimerInit, Mode15_State05_IntervalInit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 25 replay(s) of the organic corpus, modes
-; 15 (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 25 replay(s) of the organic corpus, modes 15
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_20_74F0_Mode15_State01_TimerInit::
     INCBIN "data/bank_20/Gfx_20_74F0_Mode15_State01_TimerInit.2bpp" ; $74F0, 16 bytes
 

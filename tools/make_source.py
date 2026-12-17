@@ -42,7 +42,7 @@ TREES = {
                   cov=os.path.join(_US, 'port', 'cov_jp_in_us.npz'), report=os.path.join(_USD, 'rom_operands_us.csv'),
                   manual=os.path.join(_USD, 'rom_operands_manual_us.csv'), readers='port'),
 }
-_GO = os.path.join(REPO, 'roms', 'gold'); _GOD = os.path.join(_GO, 'disasm')     # the Gold edition: the same preset as the international one, on the Gold tables (L5, 2026-11-02)
+_GO = os.path.join(REPO, 'roms', 'gold'); _GOD = os.path.join(_GO, 'disasm')     # the Gold edition: the same preset as the international one, on the Gold tables (L5)
 TREES['gold'] = dict(dir=_GO, rom='gbcam_gold.gb', sym=os.path.join(_GO, 'gbcam_gold.sym'), trace=os.path.join(_GO, 'trace', 'trace_gold.json'),
                      names=[os.path.join(_GOD, 'sym_names_gold.csv')],
                      md5='b2999cfb6dacb439f501a71f30f91762', title='Game Boy Camera Gold (USA)',
@@ -56,7 +56,7 @@ TREES['gold'] = dict(dir=_GO, rom='gbcam_gold.gb', sym=os.path.join(_GO, 'gbcam_
                      cov=os.path.join(_GO, 'port', 'cov_jp_in_gold.npz'), report=os.path.join(_GOD, 'rom_operands_gold.csv'),
                      manual=os.path.join(_GOD, 'rom_operands_manual_gold.csv'), readers='port', suffix='gold')
 TREES['us_eu']['suffix'] = 'us'
-_PR = os.path.join(REPO, 'roms', 'prototype_debagame'); _PRD = os.path.join(_PR, 'disasm')     # the prototype (L4 / L5, 2026-11-12, roadmap step 7)
+_PR = os.path.join(REPO, 'roms', 'prototype_debagame'); _PRD = os.path.join(_PR, 'disasm')     # the prototype (L4 / L5, roadmap step 7)
 TREES['prototype_debagame'] = dict(dir=_PR, rom='pocketcamera_proto.gb', sym=os.path.join(_PR, 'pocketcamera_proto.sym'), trace=os.path.join(_PR, 'trace', 'trace_proto.json'),
                      names=[os.path.join(_PRD, 'sym_names_proto.csv')], md5='19b50a5f67ef4f0d015e7d813370756e',
                      title='Pocket Camera Prototype (Japan) ("DEBAGAME")', nofix=True,      # the image as dumped: its header was never fixed, no rgbfix
@@ -66,7 +66,7 @@ TREES['prototype_debagame'] = dict(dir=_PR, rom='pocketcamera_proto.gb', sym=os.
                           '--const-tables', os.path.join(_PRD, 'const_tables_proto.csv'), '--const-sounds', os.path.join(_PRD, 'sound_names_proto.csv')],
                      cov=os.path.join(_PR, 'trace', 'cov_proto_runs.npz'), report=os.path.join(_PRD, 'rom_operands_proto.csv'),
                      manual=None, readers={}, suffix='proto')
-_HK = os.path.join(REPO, 'roms', 'hello_kitty'); _HKD = os.path.join(_HK, 'disasm')     # Hello Kitty (L5, 2026-11-15, roadmap step 11): its own trace, names and L4 tables
+_HK = os.path.join(REPO, 'roms', 'hello_kitty'); _HKD = os.path.join(_HK, 'disasm')     # Hello Kitty (L5, roadmap step 11): its own trace, names and L4 tables
 TREES['hello_kitty'] = dict(dir=_HK, rom='pocketcamera_kitty.gb', sym=os.path.join(_HK, 'pocketcamera_kitty.sym'), trace=os.path.join(_HK, 'trace', 'trace_kitty.json'),
                      names=[os.path.join(_HKD, 'sym_names_kitty.csv')], md5='0a323bddc4f0159cea76cf44ed0c1a3c', title='Pocket Camera Hello Kitty (Japan)',
                      fix=['--ram-names', os.path.join(_HKD, 'ram_names_kitty.csv'), '--ram-access', os.path.join(_HK, 'wram', 'wram_access_kitty.csv'),
@@ -113,7 +113,7 @@ def gfx_list(src):
 
 _HAND_REC = None
 def hand_record_in(bank, ad, n):
-    """True when a hand-read record word (rom_operands_manual_<tag>.csv, bank_site record / far record) lies in bank:ad..ad+n (2026-12-15)"""
+    """True when a hand-read record word (rom_operands_manual_<tag>.csv, bank_site record / far record) lies in bank:ad..ad+n"""
     global _HAND_REC
     if _HAND_REC is None:
         _HAND_REC = set()
@@ -181,7 +181,7 @@ def far_labels(out):
 def far_labels_spec(out):
     """A bank and an address handed together to a banked routine: write `BANK(Label)` / `Label` when a label of the tree sits at that
     bank:address. Same bytes; the data or code can then move and the call follows it. The routines and their registers come from the
-    tree's `far` spec, (routine, bank register `a` / `b` or a fixed bank `=BB`, pointer register `hl` / `de`) (Hello Kitty, 2026-11-15;
+    tree's `far` spec, (routine, bank register `a` / `b` or a fixed bank `=BB`, pointer register `hl` / `de`) (Hello Kitty;
     the other trees keep far_labels). An operand that mgbdis already wrote as a label of the current bank (a wrong-bank
     label) is replaced the same way."""
     spec = T['far']
@@ -390,7 +390,7 @@ SYMBANK = {}
 def mode_consts(out):
     """`ld b, $MM` / `ld c, $SS` before a call that takes a mode in B and a state in C (the tree's `mode_calls`), and the inline
     `dw $SSMM` after ModeState_SetInline: written with the MODE_ / STATE_ constants of the tree (disasm/const_names_TAG.csv,
-    state_names_TAG.csv). Same bytes (Hello Kitty, 2026-11-15)."""
+    state_names_TAG.csv). Same bytes (Hello Kitty)."""
     D = os.path.join(T['dir'], 'disasm'); tag = T['suffix']
     MODE = {int(r['value'], 16): r['name'] for r in csv.DictReader(open(os.path.join(D, 'const_names_%s.csv' % tag), encoding='utf-8')) if r['group'] == 'mode'}
     STATE = {(int(r['group'][6:], 16), int(r['value'], 16)): r['name'] for r in csv.DictReader(open(os.path.join(D, 'state_names_%s.csv' % tag), encoding='utf-8'))}
@@ -547,7 +547,7 @@ def main():
                             nbytes += len(ops)
                         elif s and not s.startswith(';'): ok = False; break
                         j += 1
-                    if ok and r and nbytes and (name.startswith(ASSET) or kind(name) != 'bin' or nbytes >= BIG) and not name.startswith('ObjScript_') and not hand_record_in(bank, int(r['addr'], 16), nbytes):   # object scripts and blocks holding hand-read record words stay db: their pointer words become labels (rom_operands.py, records; 2026-12-15)
+                    if ok and r and nbytes and (name.startswith(ASSET) or kind(name) != 'bin' or nbytes >= BIG) and not name.startswith('ObjScript_') and not hand_record_in(bank, int(r['addr'], 16), nbytes):   # object scripts and blocks holding hand-read record words stay db: their pointer words become labels (rom_operands.py, records;)
                         ad = int(r['addr'], 16); off = ad if bank == 0 else bank * 0x4000 + ad - 0x4000
                         blob = rom[off:off + nbytes]
                         want = bytes(int(x.strip()[1:], 16) for s2 in L[i + 1:j] if s2.strip().startswith('db ') for x in s2.strip()[3:].split(','))

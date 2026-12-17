@@ -11,7 +11,7 @@ usage: bgb_wp_probe.py CORPUS ENTRY WATCHPOINTS OUTPREFIX [--rom ROM] [--saves D
                or BB:AAAA//x/NAME for an execution; use a CONTROL watchpoint on bytes that the replay certainly reads (a table the code indexes), so that a count
                of 0 on the real target means "not read" and not "watchpoint broken"
 Environment: BGB_DIR (a private copy of the BGB folder is made at /home/claude/bgbp_wp if it does not exist: debugmsg.txt lives there).
-Example (L3 pass of 2026-10-14, entry 783 = erase one photo, ends in mode 0F state 02 after Mode0F_State09_EraseOne ran twice):
+Example (L3 pass of, entry 783 = erase one photo, ends in mode 0F state 02 after Mode0F_State09_EraseOne ran twice):
   bgb_wp_probe.py merged_corpus_v3/corpus.jsonl 783 '04:4493-04:44B0//r/CTL,04:4D09-04:4D1A//r/T4D09,04:4C8D//x/S09ENTRY,04:4D08//x/S09RET' out/e783
   -> {'CTL': 12, 'S09ENTRY': 2, 'S09RET': 2}   (the 18 bytes 04:4D09-4D1A were never read)"""
 import sys, os, json, shutil, collections

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The current figures of every ROM, computed from the repository's own files and tools (2026-11-14, owner: "enforce consistency").
+"""The current figures of every ROM, computed from the repository's own files and tools (owner: "enforce consistency").
 
   tools/facts.py [--rom-jp ROM] [--rom-us ROM] [--rom-gold ROM] [--rom-kitty ROM] [--rom-proto ROM] [--json]
   tools/facts.py --check FILE...     every number tagged <!--f:KEY--> (the tag right before the number) equals the fact KEY
@@ -41,7 +41,7 @@ DIRS = {'jp': 'jp_rev_a', 'us': 'us_eu', 'gold': 'gold', 'kitty': 'hello_kitty',
 ap = argparse.ArgumentParser()
 for t in DIRS: ap.add_argument('--rom-' + t)
 ap.add_argument('--json', action='store_true'); ap.add_argument('--check', nargs='+')
-ap.add_argument('--fix', nargs='+', help='rewrite every tagged figure of these files with the value the files give today (2026-11-15)')
+ap.add_argument('--fix', nargs='+', help='rewrite every tagged figure of these files with the value the files give today')
 a = ap.parse_args()
 
 def facts():
@@ -132,7 +132,7 @@ def facts():
         HN = {x['name'] for x in csv.DictReader(open(os.path.join(REPO, 'roms', 'hello_kitty', 'disasm', 'layers', 'ram_names_kitty_hand.csv'), encoding='utf-8'))}
         c = collections.Counter('hand' if x['name'] in HN else ('jp' if x['desc'].startswith('the Japanese') else 'auto') for x in csv.DictReader(open(p, encoding='utf-8')))
         for k, v in c.items(): F['kitty.ram.%s' % k] = v
-    KD = os.path.join(REPO, 'roms', 'hello_kitty')                  # the counts of the Kitty L1 / L2 bullets (2026-11-15: they had to be retyped)
+    KD = os.path.join(REPO, 'roms', 'hello_kitty')                  # the counts of the Kitty L1 / L2 bullets (they had to be retyped)
     p = os.path.join(KD, 'trace', 'trace_kitty.json')
     if os.path.exists(p):
         import json; import numpy as np; from glob import glob as _glob

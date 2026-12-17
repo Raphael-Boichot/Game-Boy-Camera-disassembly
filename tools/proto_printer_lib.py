@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The printer library left in the prototype ("DEBAGAME") by its older builds (2026-11-12): roms/prototype_debagame/disasm/printer_lib_proto.csv.
+"""The printer library left in the prototype ("DEBAGAME") by its older builds: roms/prototype_debagame/disasm/printer_lib_proto.csv.
 
   tools/proto_printer_lib.py PROTO.gb JP.gb [--out roms/prototype_debagame/disasm/printer_lib_proto.csv]
 

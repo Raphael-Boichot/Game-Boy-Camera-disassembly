@@ -201,7 +201,7 @@ Gfx_16_5800_Mode04_PlayMenu_State00::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7000-73FF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
+; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
 Leftover_16_7000_Map::
     INCBIN "data/bank_16/Leftover_16_7000_Map.tilemap" ; $7000, 1024 bytes
 
@@ -212,7 +212,7 @@ Leftover_16_7000_Map::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7400-77FF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
+; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
 Leftover_16_7400_Map::
     INCBIN "data/bank_16/Leftover_16_7400_Map.tilemap" ; $7400, 1024 bytes
 
@@ -223,7 +223,7 @@ Leftover_16_7400_Map::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7800-7BFF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
+; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
 Leftover_16_7800_Map::
     INCBIN "data/bank_16/Leftover_16_7800_Map.tilemap" ; $7800, 1024 bytes
 
@@ -234,6 +234,6 @@ Leftover_16_7800_Map::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover: 1024 bytes (16:7C00-7FFF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner 2026-11-22); no run reads it and no code names it
+; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
 Leftover_16_7C00_Map::
     INCBIN "data/bank_16/Leftover_16_7C00_Map.tilemap" ; $7C00, 1024 bytes

@@ -2,14 +2,14 @@
 """Run a key sequence in the real BGB (Windows exe under wine, headless) and report the game's (mode,state), a screenshot and a few WRAM bytes.
 Library + CLI.  CLI: bgb_run.py ROM SAV OUTPREFIX 'Right:8:5,A:8:30,...' [--combo N] [--free F] [--br ADDR[,ADDR]]
 Sequence items are KEYS:hold:wait, KEYS joined with '+' (Right Left Up Down A B Select Start), frames at 59.7 Hz.
-Environment: BGB_DIR (the BGB folder), BGB_WP (a -wp list: every run() then logs the hits of those watchpoints to BGB_DIR/debugmsg.txt), BGB_HF = the headless flags (default -hf; in the sandbox of 2026-10-11 a run with -demoplay and the printer link (-connect) hung at the link handshake with -hf,
+Environment: BGB_DIR (the BGB folder), BGB_WP (a -wp list: every run() then logs the hits of those watchpoints to BGB_DIR/debugmsg.txt), BGB_HF = the headless flags (default -hf; in the sandbox of a run with -demoplay and the printer link (-connect) hung at the link handshake with -hf,
 `BGB_HF=-headless` works: it is not run-fast, but a linked BGB runs at about 50-60 frames per second anyway).
-BGB's demo player takes one demo byte per frame it shows: while the LCD is off it does not advance (measured 2026-11-21 on corpus path 1E:01:
+BGB's demo player takes one demo byte per frame it shows: while the LCD is off it does not advance (measured on corpus path 1E:01:
 the gap between two presses grew by exactly the LCD-off time, 5.6 and 9.3 frames), whereas the core (coverage/src/gbcov.c) counts a frame
 every 70,224 cycles with the LCD off. A sequence timed on the core therefore lands later in BGB after every LCD-off stretch (the boot, screen
 loads). core_demo() builds the demo by stepping the core and giving BGB one byte per V-Blank start of the core (coverage/src/gbcov.c gb_vblanks), so both see the same keys at the
 same game moment; run(..., demo=bytes) plays it instead of make_demo(seq).
-BGB takes the first demo byte at power-on, before the first V-Blank (2026-11-22): the V-Blank handler of V-Blank n (the camera reads the
+BGB takes the first demo byte at power-on, before the first V-Blank: the V-Blank handler of V-Blank n (the camera reads the
 joypad there, Joy_Read 00:0A10) sees byte n, whereas the core's list gives byte n-1 to that V-Blank. core_demo therefore starts with one
 lead byte (the key held at power-on; BGB_DEMO_LEAD=0 restores the old demos): without it BGB saw every key one V-Blank early, the "one
 frame of lag of BGB's main menu" of docs §16.6 row 1 (on corpus path 0B:01: no lead byte, BGB 07:02; one lead byte, BGB 0B:01 = the core;

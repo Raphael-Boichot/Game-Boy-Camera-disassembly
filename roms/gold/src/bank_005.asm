@@ -222,7 +222,7 @@ DjTitle_DrawMenu1::
 ; Reads: hFrameCounter
 ; Takes the address of: wStartTuneSource
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjTitle_DrawSourceSprite::
@@ -318,9 +318,9 @@ jr_005_4154:
 ; Calls: Oam_AddMeta_B02_6F2D
 ; Reads: wStartPerformerSet
 ; ================================================================================================================
-; C: performer sprite from start_menu_performer_character. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz); C: the routine is
-; executed in this build's coverage run and at most a quarter of its Japanese ...
+; C: performer sprite from start_menu_performer_character. L3 pass: not reached by the 206 BGB replays; executed in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz); C: the routine is executed in this
+; build's coverage run and at most a quarter of its Japanese instructions ...
 DjTitle_DrawPerformer::
     ld a, [wStartPerformerSet]                    ; $4162
     add $60                                       ; $4165
@@ -430,9 +430,9 @@ DjTitle_DrawMenu2::
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F2D
 ; ================================================================================================================
-; C: two sprites $6E / $6F. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
-; the core emulator (coverage/results/merged_state/cov.npz); C: called from an instruction that the port pairs with a
-; Japanese call to the Japanese routine (same callee, same context)
+; C: two sprites $6E / $6F. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz); C: called from an instruction that the port pairs with a Japanese
+; call to the Japanese routine (same callee, same context)
 DjTitle_DrawFrame2::
     ld a, $6b                                     ; $41C9
     ld bc, $4658                                  ; $41CB
@@ -510,7 +510,7 @@ DjTitle_DrawArrowDown2::
 ; Calls: Oam_AddMeta_B02_6F2D
 ; Reads: wStartTuneSource
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjTitle_DrawSourceSprite2::
@@ -531,7 +531,7 @@ DjTitle_DrawSourceSprite2::
 ; Calls: Oam_AddMeta_B02_6F2D
 ; Reads: wStartPerformerSet
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjTitle_DrawPerformer2::
@@ -751,7 +751,7 @@ DjTitle_DrawMenu3::
 ; Calls: Oam_AddMeta_B02_6F2D
 ; Reads: wStartTuneSource
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjTitle_DrawSourceSprite3::
@@ -774,7 +774,7 @@ DjTitle_DrawSourceSprite3::
 ; Reads: hFrameCounter
 ; Takes the address of: wStartPerformerSet
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjTitle_DrawPerformerBlink::
@@ -862,7 +862,7 @@ DjTitle_DrawArrowRight3::
 ; Calls: Oam_AddMeta_B02_6F2D
 ; Reads: wStartTuneSource
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjTitle_DrawFrame3::
@@ -1032,9 +1032,9 @@ jr_005_446d:
 ; Writes: hFarcallAArg
 ; Listed in: Mode1F_StateTable
 ; ================================================================================================================
-; C: A: stores the tune (02:4A6B); slides the panel away; BGB watchpoint pass 2026-10-25: ran only in mode 1F and
-; state 06 (5044 hits in 2 runs: 1F:06 x5044; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in
-; this build's coverage run and at most a quarter of its Japanese ...
+; C: A: stores the tune (02:4A6B); slides the panel away; BGB watchpoint pass: ran only in mode 1F and state 06 (5044
+; hits in 2 runs: 1F:06 x5044; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's
+; coverage run and at most a quarter of its Japanese instructions are ...
 Mode1F_State06_SavePanel::
     call DjPerf_UpdatePerformerTiles              ; $44A8
     ldh a, [hKeysNew]                             ; $44AB
@@ -1078,9 +1078,9 @@ jr_005_44ce:
 ; Reads: hKeysNew
 ; Listed in: Mode1F_StateTable
 ; ================================================================================================================
-; C: A: back to the title; B: back to the performance; BGB watchpoint pass 2026-10-25: ran only in mode 1F and state
-; 07 (4322 hits in 1 runs: 1F:07 x4322; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this
-; build's coverage run and at most a quarter of its Japanese instructions ...
+; C: A: back to the title; B: back to the performance; BGB watchpoint pass: ran only in mode 1F and state 07 (4322
+; hits in 1 runs: 1F:07 x4322; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's
+; coverage run and at most a quarter of its Japanese instructions are ...
 Mode1F_State07_QuitPanel::
     call DjPerf_UpdatePerformerTiles              ; $44FA
     ldh a, [hKeysNew]                             ; $44FD
@@ -1560,9 +1560,8 @@ jr_005_48be:
 ; Called by: Mode1F_State0A_PageSound2, Mode1F_State0B_PageNoise
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: tab sprite $A6. L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0A,
-; dj_perf_start_noise 1F:0B, dj_print_noise 1F:0A, dj_print_noise 1F:0B
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: tab sprite $A6. L3 pass: executed in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_perf_start_noise 1F:0B,
+; dj_print_noise 1F:0A, dj_print_noise 1F:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjEd_DrawPageTabNoise::
     ld bc, $062f                                  ; $48C7
     ld a, $a6                                     ; $48CA
@@ -2043,8 +2042,8 @@ DjEd_DrawNoteStepCursor::
 ; Called by: DjEd_DrawNoteCursorBlink, DjEd_DrawNoteStepCursor
 ; Takes the address of: hScxBand1
 ; ================================================================================================================
-; C: tests whether a column is inside the scrolled window. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: tests whether a column is inside the scrolled window. L3 pass: not reached by the 206 BGB replays; executed in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 DjEd_ColumnVisible::
     ld a, [hl]                                    ; $4A9E
     ld b, a                                       ; $4A9F
@@ -2105,7 +2104,7 @@ jr_005_4ac7:
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field05_DrawCursor, DjS1_Field09_DrawCursor, DjS2_Field07_DrawCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjEd_DrawNoteMarker::
     push af                                       ; $4ACE
@@ -2161,7 +2160,7 @@ DjEd_DrawNoteCursorBlink::
 ; ================================================================================================================
 ; C: shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B84 by the phase
 ; $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893 (branch
-; target; code read 2026-10-19)
+; target; code read)
 DjEd_DrawNoteCursor_BlinkTail::
     push de                                       ; $4AF9
     ld a, [wSndNoteBlinkPhase]                    ; $4AFA
@@ -2214,9 +2213,8 @@ jr_005_4b29:
 ; Data: 8 bytes
 ; Address taken by: DjEd_DrawNoteCursor_BlinkTail
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by DjEd_DrawNoteCursorBlink. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 8 bytes, bytes; referenced by DjEd_DrawNoteCursorBlink. L3 pass: not reached by the 206 BGB replays; read
+; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjEd_DrawNoteCursorBlink_Tbl4B2E::
     db $8c, $15, $8d, $04, $8c, $05, $8d, $02
 
@@ -2275,9 +2273,8 @@ jr_005_4b50:
 ; Data: 102 bytes
 ; Address taken by: DjEd_DrawNoteColumn
 ; ================================================================================================================
-; C: auto: 102 bytes, bytes; referenced by DjEd_DrawNoteColumn. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 102 bytes, bytes; referenced by DjEd_DrawNoteColumn. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjEd_DrawNoteColumn_Tbl4B5C::
     db $06, $15, $24, $33, $42, $51, $80, $86, $74, $75, $78, $86, $6e, $6e, $92, $86
     db $71, $71, $84, $7d, $00, $af, $84, $86, $74, $75, $78, $86, $6e, $6e, $92, $86
@@ -2295,8 +2292,8 @@ DjEd_DrawNoteColumn_Tbl4B5C::
 ; Called by: DjNs_Field05_DrawCursor, DjNs_Field06_DrawCursor, DjNs_Field07_DrawCursor
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: NOISE width flag sprite. L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0B,
-; dj_print_noise 1F:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: NOISE width flag sprite. L3 pass: executed in BGB in the scenarios dj_perf_start_noise 1F:0B, dj_print_noise
+; 1F:0B (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjEd_DrawWidthFlag::
     ld c, a                                       ; $4BC2
     ld b, $00                                     ; $4BC3
@@ -2343,8 +2340,8 @@ DjEd_DrawLoopBar::
 ; Called by: DjNs_DrawPlayCursor, DjNs_Field04_LoopLength
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the loop bar sprite of the NOISE page (meta $74 at $8073)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; loop bar sprite of the NOISE page (meta $74 at $8073)
 DjEd_DrawLoopBarNoise::
     ld bc, $8073                                  ; $4BEF
     ld a, $74                                     ; $4BF2
@@ -2359,9 +2356,8 @@ DjEd_DrawLoopBarNoise::
 ; Data: 1 bytes
 ; Address taken by: DjEd_DrawNoteStepCursor
 ; ================================================================================================================
-; C: auto: 1 bytes, bytes; referenced by DjEd_DrawNoteStepCursor. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 1 bytes, bytes; referenced by DjEd_DrawNoteStepCursor. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjEd_DrawNoteStepCursor_Tbl4BF8::
     db $77
 
@@ -2372,9 +2368,8 @@ DjEd_DrawNoteStepCursor_Tbl4BF8::
 ; Data: 113 bytes
 ; Address taken by: DjEd_DrawNoteCursorBlink
 ; ================================================================================================================
-; C: auto: 113 bytes, bytes; referenced by DjEd_DrawNoteCursorBlink. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 113 bytes, bytes; referenced by DjEd_DrawNoteCursorBlink. L3 pass: not reached by the 206 BGB replays; read
+; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjEd_DrawNoteCursorBlink_Tbl4BF9::
     db $80, $10, $77, $80, $1e, $76, $72, $24, $77, $80, $29, $76, $72, $2e, $77, $80
     db $33, $77, $80, $3d, $76, $72, $42, $77, $80, $47, $76, $72, $4c, $77, $80, $51
@@ -2516,8 +2511,8 @@ jr_005_4cd4:
 ; Data: 7 bytes
 ; Address taken by: DjEd_DrawFieldCursor
 ; ================================================================================================================
-; C: auto: 7 bytes, bytes; referenced by DjEd_DrawFieldCursor. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: auto: 7 bytes, bytes; referenced by DjEd_DrawFieldCursor. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjEd_DrawFieldCursor_Tbl4CE5::
     db $00, $01, $01, $02, $02, $01, $02
 
@@ -2688,9 +2683,8 @@ jr_005_4dbf:
 ; Shown on: mode $1F state $05, mode $1F state $06, mode $1F state $07
 ; Address taken by: DjPerf_AnimateControlCursor
 ; ================================================================================================================
-; C: auto: 45 bytes, bytes; referenced by DjPerf_AnimateControlCursor. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 45 bytes, bytes; referenced by DjPerf_AnimateControlCursor. L3 pass: not reached by the 206 BGB replays;
+; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_AnimateControlCursor_Tbl4DCA::
     db $05, $09, $12, $1b, $24, $0e, $13, $01, $90, $02, $13, $16, $29, $90, $02, $16
     db $19, $21, $90, $02, $13, $16, $49, $90, $02, $16, $19, $41, $90, $02, $13, $16
@@ -2708,7 +2702,7 @@ DjPerf_AnimateControlCursor_Tbl4DCA::
 ; Writes: wPerformerPose
 ; Takes the address of: wPerformerBeatAcc
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_UpdatePose::
     ld a, [wPerformerTilesShown]                  ; $4DF7
@@ -2756,8 +2750,8 @@ jr_005_4e12:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_UpdatePose
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by DjPerf_UpdatePose. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: auto: 4 bytes, bytes; referenced by DjPerf_UpdatePose. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_UpdatePose_Tbl4E2A::
     db $00, $01, $02, $01
 
@@ -2771,7 +2765,7 @@ DjPerf_UpdatePose_Tbl4E2A::
 ; Reads: wPerformerPose
 ; Writes: hScxBand1, hScyBand2
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_ScrollPerformer::
     ld a, [wPerformerPose]                        ; $4E2E
@@ -2795,9 +2789,8 @@ DjPerf_ScrollPerformer::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_ScrollPerformer
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by DjPerf_ScrollPerformer. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 6 bytes, bytes; referenced by DjPerf_ScrollPerformer. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_ScrollPerformer_Tbl4E41::
     db $08, $88, $00, $30, $f8, $70
 
@@ -2814,7 +2807,7 @@ DjPerf_ScrollPerformer_Tbl4E41::
 ; Writes: wPerformerBeatPhase, wPerformerBounceCounter, wPerformerFrameGroup
 ; Takes the address of: wNoiseNotes
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_StepBeatPhase::
     ld a, [wPerformerPose]                        ; $4E47
@@ -2890,8 +2883,8 @@ jr_005_4e80:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_StepBeatPhase
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: auto: 3 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_StepBeatPhase_Tbl4E9F::
     db $01, $04, $01
 
@@ -2903,9 +2896,8 @@ DjPerf_StepBeatPhase_Tbl4E9F::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_StepBeatPhase
 ; ================================================================================================================
-; C: auto: 12 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 12 bytes, bytes; referenced by DjPerf_StepBeatPhase. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_StepBeatPhase_Tbl4EA2::
     db $00, $01, $01, $02, $02, $00, $01, $00, $02, $01, $00, $02
 
@@ -2919,7 +2911,7 @@ DjPerf_StepBeatPhase_Tbl4EA2::
 ; Reads: wPerformerBounceCounter, wPerformerFrameGroup
 ; Writes: hScyBand1
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_BounceOffset::
     ld a, [wPerformerFrameGroup]                  ; $4EAE
@@ -2941,8 +2933,8 @@ DjPerf_BounceOffset::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_BounceOffset
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by DjPerf_BounceOffset. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: auto: 3 bytes, bytes; referenced by DjPerf_BounceOffset. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_BounceOffset_Tbl4EBF::
     db $00, $48, $90
 
@@ -3069,9 +3061,8 @@ jr_005_4f2a:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript
 ; ================================================================================================================
-; C: auto: 78 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F
-; 20)
+; C: auto: 78 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20)
 DjPerf_PerformerScript_Tbl4F48::
     db $06, $02, $02, $02, $02, $06, $06, $00, $06, $06, $00, $06, $08, $02, $08, $08
     db $02, $08, $04, $0a, $0a, $0a, $0a, $04, $04, $06, $04, $04, $06, $04, $02, $00
@@ -3091,7 +3082,7 @@ DjPerf_PerformerScript_Tbl4F48::
 ; Writes: wAnimSlotDone, wPerformerScriptId
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: case 1 of the performer script dispatch (script id in $D897 = 1) (branch target; code read 2026-10-19)
+; C: case 1 of the performer script dispatch (script id in $D897 = 1) (branch target; code read)
 DjPerf_PerformerScript_Id1::
     ld a, [wAnimSlotDone + $3]                    ; $4F96
     and a                                         ; $4F99
@@ -3119,9 +3110,8 @@ jr_005_4fa4:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id1
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_PerformerScript_Tbl4FB0::
     db $19, $1c, $50, $60, $03
 
@@ -3137,7 +3127,7 @@ DjPerf_PerformerScript_Tbl4FB0::
 ; Writes: wAnimSlotDone, wPerformerScriptId
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: case 2 of the performer script dispatch (script id in $D897 = 2) (branch target; code read 2026-10-19)
+; C: case 2 of the performer script dispatch (script id in $D897 = 2) (branch target; code read)
 DjPerf_PerformerScript_Id2::
     ld a, [wAnimSlotDone + $3]                    ; $4FB5
     and a                                         ; $4FB8
@@ -3165,9 +3155,9 @@ jr_005_4fc3:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id2
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 3, same layout as the
-; scripts BGB ran (Tbl5006, Tbl50D3)
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: frame list of performer script 3, same layout as the scripts BGB ran
+; (Tbl5006, Tbl50D3)
 DjPerf_PerformerScript_Tbl4FCF::
     db $22, $25, $50, $60, $03
 
@@ -3183,7 +3173,7 @@ DjPerf_PerformerScript_Tbl4FCF::
 ; Writes: wAnimSlotDone, wPerformerScriptId
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: case 3 of the performer script dispatch (script id in $D897 = 3) (branch target; code read 2026-10-19)
+; C: case 3 of the performer script dispatch (script id in $D897 = 3) (branch target; code read)
 DjPerf_PerformerScript_Id3::
     ld a, [wAnimSlotDone + $3]                    ; $4FD4
     and a                                         ; $4FD7
@@ -3213,7 +3203,7 @@ jr_005_4fe2:
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_PerformerScript | 5 bytes 22 25 50 60 03 (the last one was cut off by
 ; a false label at 5048 = `ld bc,$5048` in Ball_DrawPauseText, a sprite position); the code of DjPerf_PerformerScript
-; starts at 5049. L3 pass 2026-10-26: no organic run reached it (BGB ...
+; starts at 5049. L3 pass: no organic run reached it (BGB replays, BGB ...
 DjPerf_PerformerScript_Tbl4FEE::
     db $22, $25, $50, $60, $03
 
@@ -3229,7 +3219,7 @@ DjPerf_PerformerScript_Tbl4FEE::
 ; Writes: wAnimSlotDone, wPerformerScriptId
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: case 4 of the performer script dispatch (script id in $D897 = 4) (branch target; code read 2026-10-19)
+; C: case 4 of the performer script dispatch (script id in $D897 = 4) (branch target; code read)
 DjPerf_PerformerScript_Id4::
     ld a, [wAnimSlotDone + $3]                    ; $4FF3
     and a                                         ; $4FF6
@@ -3257,9 +3247,8 @@ jr_005_5001:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id4
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 5, same layout as the
-; scripts BGB ran
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: frame list of performer script 5, same layout as the scripts BGB ran
 DjPerf_PerformerScript_Tbl500D::
     db $22, $25, $50, $60, $03
 
@@ -3275,7 +3264,7 @@ DjPerf_PerformerScript_Tbl500D::
 ; Writes: wAnimSlotDone, wPerformerScriptId
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: case 5 of the performer script dispatch (script id in $D897 = 5) (branch target; code read 2026-10-19)
+; C: case 5 of the performer script dispatch (script id in $D897 = 5) (branch target; code read)
 DjPerf_PerformerScript_Id5::
     ld a, [wAnimSlotDone + $3]                    ; $5012
     and a                                         ; $5015
@@ -3303,9 +3292,8 @@ jr_005_5020:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id5
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 6, same layout as the
-; scripts BGB ran
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: frame list of performer script 6, same layout as the scripts BGB ran
 DjPerf_PerformerScript_Tbl502C::
     db $25, $28, $50, $60, $03
 
@@ -3322,7 +3310,7 @@ DjPerf_PerformerScript_Tbl502C::
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
 ; C: case 6 of the performer script dispatch (script id in $D897 = 6): sets $D8B8 = 1 and runs the longer step with
-; the $D8A6 counter (branch target; code read 2026-10-19)
+; the $D8A6 counter (branch target; code read)
 DjPerf_PerformerScript_Id6::
     ld a, $01                                     ; $5031
     ld [wPerformerSpeakingIcon], a                ; $5033
@@ -3380,9 +3368,8 @@ jr_005_5071:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id6
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_PerformerScript_Tbl507D::
     db $1c, $20, $50, $60, $03
 
@@ -3394,8 +3381,8 @@ DjPerf_PerformerScript_Tbl507D::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id6
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: read in BGB in the scenarios dj_editor
+; 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_PerformerScript_Tbl5082::
     db $20, $22, $50, $60, $03
@@ -3412,7 +3399,7 @@ DjPerf_PerformerScript_Tbl5082::
 ; Writes: wAnimSlotDone, wPerformerScriptId, wPerfPausedIcon
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: case 7 of the performer script dispatch (script id in $D897 = 7) (branch target; code read 2026-10-19)
+; C: case 7 of the performer script dispatch (script id in $D897 = 7) (branch target; code read)
 DjPerf_PerformerScript_Id7::
     ld a, [wAnimSlotDone + $3]                    ; $5087
     and a                                         ; $508A
@@ -3442,9 +3429,8 @@ jr_005_509b:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id7
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: frame list of performer script 7, same layout as the
-; scripts BGB ran
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: frame list of performer script 7, same layout as the scripts BGB ran
 DjPerf_PerformerScript_Tbl50A7::
     db $28, $2b, $50, $60, $03
 
@@ -3460,7 +3446,7 @@ DjPerf_PerformerScript_Tbl50A7::
 ; Writes: wAnimSlotDone, wPerformerScriptId
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: case 8 of the performer script dispatch (script id in $D897 = 8) (branch target; code read 2026-10-19)
+; C: case 8 of the performer script dispatch (script id in $D897 = 8) (branch target; code read)
 DjPerf_PerformerScript_Id8::
     ld a, [wAnimSlotDone + $3]                    ; $50AC
     and a                                         ; $50AF
@@ -3489,9 +3475,8 @@ jr_005_50be:
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_PerformerScript_Id8
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 5 bytes, bytes; referenced by DjPerf_PerformerScript. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_PerformerScript_Tbl50CA::
     db $2b, $2e, $50, $60, $03
 
@@ -3570,7 +3555,7 @@ jr_005_510b:
 ; Writes: wAnimSlotFrame
 ; Takes the address of: wAnimSlotFrame
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_AnimateSpeakerBlink::
     ldh a, [rNR52]                                ; $5121
@@ -3622,8 +3607,8 @@ jr_005_5153:
 ; Shown on: mode $1F state $05, mode $1F state $06, mode $1F state $07
 ; Address taken by: DjPerf_AnimateSpeakerBlink
 ; ================================================================================================================
-; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
+; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass: read in BGB in the scenarios dj_editor
+; 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_AnimateSpeakerBlink_Tbl515F::
     db $2e, $37, $78, $73, $00, $09, $0e, $80, $7a, $01
@@ -3636,9 +3621,8 @@ DjPerf_AnimateSpeakerBlink_Tbl515F::
 ; Shown on: mode $1F state $05, mode $1F state $06, mode $1F state $07
 ; Address taken by: DjPerf_AnimateSpeakerBlink
 ; ================================================================================================================
-; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 10 bytes, bytes; referenced by DjPerf_AnimateSpeakerBlink. L3 pass: not reached by the 206 BGB replays;
+; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_AnimateSpeakerBlink_Tbl5169::
     db $00, $09, $78, $73, $00, $09, $0e, $80, $7a, $01
 
@@ -3758,7 +3742,7 @@ jr_005_5202:
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Equaliser
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_CopyEqualiserRow::
     REPT 4                                        ; $5211
@@ -3777,9 +3761,8 @@ DjPerf_CopyEqualiserRow::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F)
+; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_Equaliser_PtrTbl521E::
     dw $4140
     dw $4342
@@ -3792,8 +3775,8 @@ DjPerf_Equaliser_PtrTbl521E::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
+; C: auto: 4 bytes, word table; referenced by DjPerf_Equaliser. L3 pass: read in BGB in the scenarios dj_editor 1F:05,
+; dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_Equaliser_PtrTbl5222::
     dw $5150
@@ -3807,8 +3790,8 @@ DjPerf_Equaliser_PtrTbl5222::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
-; 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
+; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass: read in BGB in the scenarios dj_editor 1F:05,
+; dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_Equaliser_Tbl5226::
     db $50, $51, $52, $20
@@ -3821,8 +3804,8 @@ DjPerf_Equaliser_Tbl5226::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
-; 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
+; C: auto: 4 bytes, bytes; referenced by DjPerf_Equaliser. L3 pass: read in BGB in the scenarios dj_editor 1F:05,
+; dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_Equaliser_Tbl522A::
     db $1c, $1d, $24, $2d
@@ -3835,8 +3818,8 @@ DjPerf_Equaliser_Tbl522A::
 ; Shown on: mode $1F state $05
 ; Address taken by: DjPerf_Equaliser
 ; ================================================================================================================
-; C: auto: 4 bytes, tile map; referenced by DjPerf_Equaliser. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_editor 1F:05, dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
+; C: auto: 4 bytes, tile map; referenced by DjPerf_Equaliser. L3 pass: read in BGB in the scenarios dj_editor 1F:05,
+; dj_editor_sound2 1F:05, dj_perf_start 1F:05, dj_perf_start_noise 1F:05
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPerf_Equaliser_Map522E::
     db $14, $15, $6e, $6e
@@ -3919,7 +3902,7 @@ DjPerf_DrawTempoNeedle::
 ; Calls: Oam_AddMeta_B01_5D2B
 ; Reads: wPerformerSpeakingIcon
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_DrawSpeakingIcon::
     ld a, [wPerformerSpeakingIcon]                ; $527F
@@ -4114,9 +4097,8 @@ jr_005_5324:
 ; Data: 110 bytes
 ; Address taken by: DjPerf_AnimatorDraw
 ; ================================================================================================================
-; C: auto: 110 bytes, bytes; referenced by DjPerf_AnimatorDraw. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F
-; 20)
+; C: auto: 110 bytes, bytes; referenced by DjPerf_AnimatorDraw. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20)
 DjPerf_AnimatorDraw_Tbl532B::
     db $c9, $0a, $ca, $08, $cb, $08, $cc, $0a, $cd, $0a, $ce, $08, $cf, $08, $d0, $0a
     db $ff, $00, $d3, $0a, $d4, $08, $d3, $08, $d4, $0a, $ff, $09, $da, $0a, $db, $0a
@@ -4402,9 +4384,9 @@ jr_005_54df:
 ; Takes the address of: wDirtyFlag, wPerfTempoAtRelease, wTempo
 ; Address taken by: DjPerf_Input
 ; ================================================================================================================
-; C: auto: 18 bytes, bytes; referenced by DjPerf_Input. L3 pass 2026-10-26: not reached by the 206 BGB replays; read
-; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20); C: the
-; Japanese bytes with relocated pointers only (every differing byte is in ...
+; C: auto: 18 bytes, bytes; referenced by DjPerf_Input. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20); C: the Japanese
+; bytes with relocated pointers only (every differing byte is in a word that ...
 DjPerf_Input_Tbl54F7::
     db SFX1_DJ_PERFORM_SE_1, SNDCH_SFX1  ; #1
     db SFX1_DJ_PERFORM_SE_2, SNDCH_SFX1  ; #2
@@ -4472,7 +4454,7 @@ jr_005_5526:
 ; Takes the address of: wPerfChannelState
 ; ================================================================================================================
 ; C: selector $D8B3 = 1: Up / Down held ($FFA3 and $C0) step channel 1 ($D8B4) and redraw its state; restarts the
-; performer script when idle (branch target; code read 2026-10-19)
+; performer script when idle (branch target; code read)
 DjPerf_Input_Channel1Keys::
     ldh a, [hKeysNewRepeat]                       ; $5548
     and PADF_UP | PADF_DOWN                       ; $554A
@@ -4510,7 +4492,7 @@ DjPerf_Input_Channel1Keys::
 ; Writes: wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId
 ; Takes the address of: wPerfChannelState
 ; ================================================================================================================
-; C: selector $D8B3 = 2: Up / Down step channel 2 ($D8B5) (branch target; code read 2026-10-19)
+; C: selector $D8B3 = 2: Up / Down step channel 2 ($D8B5) (branch target; code read)
 DjPerf_Input_Channel2Keys::
     ldh a, [hKeysNewRepeat]                       ; $5570
     and PADF_UP | PADF_DOWN                       ; $5572
@@ -4548,7 +4530,7 @@ DjPerf_Input_Channel2Keys::
 ; Writes: wAnimSlotFrame, wAnimSlotTimer, wPerformerScriptId
 ; Takes the address of: wPerfChannelState
 ; ================================================================================================================
-; C: selector $D8B3 = 3: Up / Down step channel 3 ($D8B6) (branch target; code read 2026-10-19)
+; C: selector $D8B3 = 3: Up / Down step channel 3 ($D8B6) (branch target; code read)
 DjPerf_Input_Channel3Keys::
     ldh a, [hKeysNewRepeat]                       ; $5598
     and PADF_UP | PADF_DOWN                       ; $559A
@@ -4589,7 +4571,7 @@ DjPerf_Input_Channel3Keys::
 ; Takes the address of: wPerfLevel, wPerfLevelAtRelease
 ; ================================================================================================================
 ; C: any other selector value: Up / Down step the level $D8B7 (DjEd_StepDownUp, 8 steps) and redraw the level digit
-; (branch target; code read 2026-10-19)
+; (branch target; code read)
 DjPerf_Input_LevelKeys::
     ldh a, [hKeysNewRepeat]                       ; $55C0
     and PADF_UP | PADF_DOWN                       ; $55C2
@@ -4640,8 +4622,8 @@ jr_005_55d9:
 ; Called by: DjPerf_Input_Channel1Keys, DjPerf_Input_Channel2Keys, DjPerf_Input_Channel3Keys
 ; Takes the address of: hKeysNew, wPerfPaused
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; Up / Down step the channel state 0-3 on the performance screen (paused: A / B shortcuts to 3 / 2)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: Up / Down
+; step the channel state 0-3 on the performance screen (paused: A / B shortcuts to 3 / 2)
 DjPerf_ChannelToggleKeys::
     ld hl, wPerfPaused                            ; $55FB
     bit 0, [hl]                                   ; $55FE
@@ -4886,7 +4868,7 @@ jr_005_56b6:
 ; Reads: hScratchA
 ; Writes: hScratchA
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_ToggleBlink::
     ldh [hScratchA], a                            ; $56F6
@@ -4926,8 +4908,8 @@ jr_005_5709:
 ; Shown on: mode $1F state $04, mode $1F state $05
 ; Address taken by: DjPerf_ToggleBlink
 ; ================================================================================================================
-; C: auto: 15 bytes, bytes; referenced by DjPerf_ToggleBlink. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: auto: 15 bytes, bytes; referenced by DjPerf_ToggleBlink. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjPerf_ToggleBlink_Tbl5715::
     db $7a, $7c, $7c, $7e, $7a, $7b, $75, $76, $77, $7e, $78, $79, $7e, $7e, $7e
 
@@ -4939,7 +4921,7 @@ DjPerf_ToggleBlink_Tbl5715::
 ; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_Write3Bytes::
     ld a, [de]                                    ; $5724
@@ -5236,8 +5218,8 @@ jr_005_5827:
 ; -- cross-references, generated from the code --
 ; Called by: DjPanel_SlideIn, DjPanel_SlideOut, Mode1F_State05_Performance, Mode1F_State06_SavePanel
 ; ================================================================================================================
-; C: waits for LY to pass the window line. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: waits for LY to pass the window line. L3 pass: not reached by the 206 BGB replays; executed in the organic runs
+; of the core emulator (coverage/results/merged_state/cov.npz)
 DjPanel_HideSpritesUnderWindow::
     ldh a, [rWY]                                  ; $5839
     dec a                                         ; $583B
@@ -5475,7 +5457,7 @@ jr_005_58e8:
 ; ================================================================================================================
 ; C: the TRIPY-H score print job (reached by A on Start-held in the editor, 05:4758): DjPrint_BeginSerial, INIT, bands
 ; of 9 rows (DjPrint_RowDispatch, DjPrint_SendBand), PRINT, wait, repeated until row $27 or B; ends with
-; DjPrint_EndSerial (branch target; code read 2026-10-19)
+; DjPrint_EndSerial (branch target; code read)
 DjPrint_Job::
     xor a                                         ; $5903
     ldh [rNR51], a                                ; $5904
@@ -5837,8 +5819,8 @@ DjPrint_RowTbl::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line of the score sheet (rows 0 / 4). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print
-; 1F:09, err_dj_dataFF 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: fixed text line of the score sheet (rows 0 / 4). L3 pass: executed in BGB in the scenarios dj_print 1F:09,
+; err_dj_dataFF 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text0::
     ld hl, DjPrintRow_Text0_Tbl5A6F               ; $5A69
     jp DjPrint_RenderTextRow                      ; $5A6C
@@ -5862,7 +5844,7 @@ DjPrintRow_Text0_Tbl5A6F::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line (rows 1 / 3). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: fixed text line (rows 1 / 3). L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text1::
     ld hl, DjPrintRow_Text1_Tbl5A89               ; $5A83
@@ -5888,7 +5870,7 @@ DjPrintRow_Text1_Tbl5A89::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line (row 2). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: fixed text line (row 2). L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text2::
     ld hl, DjPrintRow_Text2_Tbl5AA3               ; $5A9D
@@ -5902,9 +5884,9 @@ DjPrintRow_Text2::
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Text2
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text2. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); L3 owner: named after its reader DjPrintRow_Text2, which
-; reads it here; bytes equal to us_eu 05:5AA3
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text2. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); L3 owner: named after its reader DjPrintRow_Text2, which reads
+; it here; bytes equal to us_eu 05:5AA3
 DjPrintRow_Text2_Tbl5AA3::
     db $8b, $9f, $9f, $9f, $9f, $9f, $83, $81, $68, $6f, $6f, $88, $4d, $67, $9f, $9f
     db $9f, $9f, $9f, $8b
@@ -5916,7 +5898,7 @@ DjPrintRow_Text2_Tbl5AA3::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line (row 6). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: fixed text line (row 6). L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text3::
     ld hl, DjPrintRow_Text3_Tbl5ABD               ; $5AB7
@@ -5930,8 +5912,8 @@ DjPrintRow_Text3::
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Text3
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text3. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text3. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text3_Tbl5ABD::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $00, $01, $02, $03, $04, $07, $4d, $4d, $4d
     db $4d, $4d, $4d, $4d
@@ -5943,7 +5925,7 @@ DjPrintRow_Text3_Tbl5ABD::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line (row 16). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: fixed text line (row 16). L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text4::
     ld hl, DjPrintRow_Text4_Tbl5AD7               ; $5AD1
@@ -5957,8 +5939,8 @@ DjPrintRow_Text4::
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Text4
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text4. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text4. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text4_Tbl5AD7::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $00, $01, $02, $03, $04, $08, $4d, $4d, $4d
     db $4d, $4d, $4d, $4d
@@ -5970,7 +5952,7 @@ DjPrintRow_Text4_Tbl5AD7::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line (row 30). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: fixed text line (row 30). L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text5::
     ld hl, DjPrintRow_Text5_Tbl5AF1               ; $5AEB
@@ -5984,8 +5966,8 @@ DjPrintRow_Text5::
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Text5
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text5. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text5. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text5_Tbl5AF1::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $03, $01, $05, $00, $06, $4d, $4d, $4d, $4d
     db $4d, $4d, $4d, $4d
@@ -5997,7 +5979,7 @@ DjPrintRow_Text5_Tbl5AF1::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line (row 38). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: fixed text line (row 38). L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text6::
     ld hl, DjPrintRow_Text6_Tbl5B0B               ; $5B05
@@ -6022,7 +6004,7 @@ DjPrintRow_Text6_Tbl5B0B::
 ; -- cross-references, generated from the code --
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: fixed text line (rows 7 / 17 / 31). L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: fixed text line (rows 7 / 17 / 31). L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text7::
     ld hl, DjPrintRow_Text7_Tbl5B25               ; $5B1F
@@ -6036,8 +6018,8 @@ DjPrintRow_Text7::
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Text7
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text7. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Text7. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Text7_Tbl5B25::
     db $6d, $6e, $83, $64, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6251,7 +6233,7 @@ DjPrintRow_NsNotes3::
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
 ; C: shared tail of the five noise-step note rows (callers 5B8D-5BB9): copies the 20-byte template Tbl5C7E to $C480,
-; then writes the notes of one 4-note group (branch target; code read 2026-10-19)
+; then writes the notes of one 4-note group (branch target; code read)
 DjPrintRow_NsNotes_Build::
     ; The row template, 20 glyphs.
     push bc                                       ; $5BBD
@@ -6364,8 +6346,8 @@ jr_005_5c12:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_NsNotes_Build
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsNotes3. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsNotes3. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsNotes3_Tbl5C32::
     db $9f, $9f, $9f, $9f, $9f, $4f, $9f, $9f, $9f, $9f, $4f, $9f, $9f, $9f, $9f, $4f
     db $9f, $9f, $9f, $9f
@@ -6377,8 +6359,8 @@ DjPrintRow_NsNotes3_Tbl5C32::
 ; Data: 24 bytes
 ; Address taken by: DjPrintRow_NsNotes_Build
 ; ================================================================================================================
-; C: auto: 24 bytes, bytes; referenced by DjPrintRow_NsNotes3. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 24 bytes, bytes; referenced by DjPrintRow_NsNotes3. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsNotes3_Tbl5C46::
     db $09, $9f, $09, $20, $0a, $9f, $0a, $20, $0b, $9f, $0c, $9f, $0c, $20, $0d, $9f
     db $0d, $20, $0e, $9f, $0e, $20, $0f, $9f
@@ -6427,8 +6409,8 @@ jr_005_5c66:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_S1Duty
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S1Duty. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S1Duty. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S1Duty_Tbl5C84::
     db $63, $84, $83, $88, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6440,8 +6422,8 @@ DjPrintRow_S1Duty_Tbl5C84::
 ; Data: 3 bytes
 ; Address taken by: DjPrintRow_S1Duty
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by DjPrintRow_S1Duty. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 3 bytes, bytes; referenced by DjPrintRow_S1Duty. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S1Duty_Tbl5C98::
     db $2c, $2e, $40
 
@@ -6500,7 +6482,7 @@ DjPrintRow_NsEnvelope::
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
 ; C: shared tail of the two envelope rows (callers 5CFB, 5D12): copies the template Tbl5D4A to $C480 and writes the
-; step number, the dash and the envelope values (branch target; code read 2026-10-19)
+; step number, the dash and the envelope values (branch target; code read)
 DjPrintRow_NsEnvelope_Build::
     ld hl, DjPrintRow_NsEnvelope_Tbl5CFE          ; $5CC9
     ld de, wTextLineSrc                           ; $5CCC
@@ -6538,8 +6520,8 @@ jr_005_5cd1:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_NsEnvelope_Build
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsEnvelope. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsEnvelope. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsEnvelope_Tbl5CFE::
     db $64, $6d, $85, $5f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6581,8 +6563,8 @@ jr_005_5d1a:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_S2WavePattern
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2WavePattern. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2WavePattern. L3 pass: read in BGB in the scenarios dj_print
+; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2WavePattern_Tbl5D2F::
     db $64, $6d, $85, $5f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6638,7 +6620,7 @@ DjPrintRow_S2Modulation::
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
 ; C: shared tail of the two modulation rows (callers 5D9E, 5DB0): copies the template Tbl5DE8 to $C480, then the
-; numbers with DjPrint_PutNumber2 / DjPrint_PutDash (branch target; code read 2026-10-19)
+; numbers with DjPrint_PutNumber2 / DjPrint_PutDash (branch target; code read)
 DjPrintRow_S2Modulation_Build::
     ld hl, DjPrintRow_S2Modulation_Tbl5D9C        ; $5D67
     ld de, wTextLineSrc                           ; $5D6A
@@ -6679,8 +6661,8 @@ jr_005_5d6f:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_S2Modulation_Build
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2Modulation. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2Modulation. L3 pass: read in BGB in the scenarios dj_print
+; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2Modulation_Tbl5D9C::
     db $6c, $6e, $63, $5f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6692,8 +6674,8 @@ DjPrintRow_S2Modulation_Tbl5D9C::
 ; Data: 3 bytes
 ; Address taken by: DjPrintRow_S2Modulation_Build
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by DjPrintRow_S2Modulation. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 3 bytes, bytes; referenced by DjPrintRow_S2Modulation. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2Modulation_Tbl5DB0::
     db $46, $44, $4a
 
@@ -6756,7 +6738,7 @@ DjPrintRow_NsLoop::
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
 ; C: shared tail of the three loop rows (callers 5E04, 5E0C, 5E14): template Tbl5E33 to $C480, step number, then
-; DjPrint_RenderTextRow (branch target; code read 2026-10-19)
+; DjPrint_RenderTextRow (branch target; code read)
 DjPrintRow_NsLoop_Build::
     ld hl, DjPrintRow_NsLoop_Tbl5DE7              ; $5DCB
     ld de, wTextLineSrc                           ; $5DCE
@@ -6783,8 +6765,8 @@ jr_005_5dd3:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_NsLoop_Build
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsLoop. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_NsLoop. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_NsLoop_Tbl5DE7::
     db $6b, $6e, $6e, $6f, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6826,8 +6808,8 @@ jr_005_5e03:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Tempo
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Tempo. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_Tempo. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_Tempo_Tbl5E18::
     db $83, $64, $6c, $6f, $6e, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6842,7 +6824,7 @@ DjPrintRow_Tempo_Tbl5E18::
 ; Takes the address of: wTextLineSrc
 ; Listed in: DjPrint_RowTbl
 ; ================================================================================================================
-; C: SOUND II wave title line. L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: SOUND II wave title line. L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2WaveTitle::
     ld hl, DjPrintRow_S2WaveTitle_Tbl5E5E         ; $5E2C
@@ -6886,8 +6868,8 @@ jr_005_5e58:
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_S2WaveTitle
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2WaveTitle. L3 pass 2026-10-26: read in BGB in the scenarios
-; dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 20 bytes, bytes; referenced by DjPrintRow_S2WaveTitle. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2WaveTitle_Tbl5E5E::
     db $86, $60, $85, $64, $4e, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f
@@ -6899,9 +6881,9 @@ DjPrintRow_S2WaveTitle_Tbl5E5E::
 ; Data: 2 bytes
 ; Address taken by: DjPrintRow_S2WaveTitle
 ; ================================================================================================================
-; C: auto: 2 bytes, bytes; referenced by DjPrintRow_S2WaveTitle. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: second table of DjPrintRow_S2WaveTitle (the first,
-; Tbl5EAA, was read by the D.J. print in BGB)
+; C: auto: 2 bytes, bytes; referenced by DjPrintRow_S2WaveTitle. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: second table of DjPrintRow_S2WaveTitle (the first, Tbl5EAA, was read
+; by the D.J. print in BGB)
 DjPrintRow_S2WaveTitle_Tbl5E72::
     dw $4844
 
@@ -7181,8 +7163,7 @@ DjPrint_DrawRuler::
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_DrawRuler
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_RulerLong::
     ld b, $08                                     ; $5F8D
 
@@ -7212,8 +7193,7 @@ jr_005_5f9a:
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_DrawRuler
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_RulerShort::
     ld b, $08                                     ; $5FA0
 
@@ -7243,8 +7223,7 @@ jr_005_5fad:
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph3
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_FillCol::
     ld a, $ff                                     ; $5FB3
     ld de, $000f                                  ; $5FB5
@@ -7267,8 +7246,7 @@ jr_005_5fba:
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1, DjPrintRow_S2WaveGraph2
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_FillRow::
     ld a, $ff                                     ; $5FC1
     ld de, $0010                                  ; $5FC3
@@ -7291,8 +7269,7 @@ jr_005_5fc8:
 ; Called by: DjPrintRow_S2WaveGraph0, DjPrintRow_S2WaveGraph1
 ; Calls: DjPrint_OrC3
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4::
     push de                                       ; $5FCE
     cp $04                                        ; $5FCF
@@ -7345,8 +7322,7 @@ jr_005_5fff:
 ; Called by: DjPrintRow_S2WaveGraph2, DjPrintRow_S2WaveGraph3
 ; Calls: DjPrint_OrC3
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4B::
     push de                                       ; $6001
     cp $04                                        ; $6002
@@ -7398,7 +7374,7 @@ jr_005_6032:
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_PlotBars4, DjPrint_PlotBars4B
 ; ================================================================================================================
-; C: ORs C into three bytes at HL. L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
+; C: ORs C into three bytes at HL. L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_OrC3::
     ld a, [hl]                                    ; $6034
@@ -7429,8 +7405,7 @@ DjPrint_OrC3::
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_S2Modulation_Build
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutDash::
     ld a, $30                                     ; $6047
     ld [de], a                                    ; $6049
@@ -7445,8 +7420,7 @@ DjPrint_PutDash::
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_S2WavePattern
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutDigitOrBlank::
     and a                                         ; $604C
     jr nz, jr_005_6054                            ; $604D
@@ -7471,8 +7445,7 @@ jr_005_6054:
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_NsEnvelope_Build, DjPrintRow_NsLoop_Build, DjPrintRow_S2Modulation_Build
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutNumber2::
     ld c, $00                                     ; $6059
 
@@ -7509,8 +7482,7 @@ jr_005_606d:
 ; -- cross-references, generated from the code --
 ; Called by: DjPrintRow_Tempo
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_print 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutTempo::
     ld bc, $0000                                  ; $6073
 
@@ -7576,7 +7548,7 @@ jr_005_609c:
 ; Takes the address of: wBandBuffer
 ; ================================================================================================================
 ; C: HL = 20-character row of print glyph codes: expands it into the band at $C200 (space, digit, $4F/$9F, $F0+
-; cases); entry used by every DjPrintRow_* builder (branch target; code read 2026-10-19)
+; cases); entry used by every DjPrintRow_* builder (branch target; code read)
 DjPrint_RenderTextRow::
     ld de, wBandBuffer                            ; $60A2
     ld b, $14                                     ; $60A5
@@ -7589,8 +7561,7 @@ DjPrint_RenderTextRow::
 ; Calls: Gfx_Copy16FromBank10
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: per-character loop top of DjPrint_RenderTextRow (B counts the 20 characters) (branch target; code read
-; 2026-10-19)
+; C: per-character loop top of DjPrint_RenderTextRow (B counts the 20 characters) (branch target; code read)
 DjPrint_RenderTextRow_CharLoop::
     ; Which case for the character.
     ld a, [hl+]                                   ; $60A7
@@ -7737,8 +7708,8 @@ jr_005_6155:
 ; Data: 32 bytes
 ; Address taken by: DjPrint_RenderTextRow_CharLoop
 ; ================================================================================================================
-; C: auto: 32 bytes, bytes; referenced by DjPrint_PutTempo. L3 pass 2026-10-26: read in BGB in the scenarios dj_print
-; 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 32 bytes, bytes; referenced by DjPrint_PutTempo. L3 pass: read in BGB in the scenarios dj_print 1F:09
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PutTempo_Tbl615A::
     db $9f, $2b, $9f, $9f, $9f, $3b, $9f, $9f, $4c, $2b, $4c, $9f, $4c, $3b, $9f, $9f
     db $5c, $2b, $5c, $9f, $5c, $3b, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
@@ -7817,9 +7788,9 @@ DjEd_LoadPerformerTiles8D80::
 ; Writes: hFarcallAArg
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 05:61E1; evidence I (2026-11-02):
-; the Japanese label Unused_DjEd_LoadPerformerTiles9100 (05:622D) is I; that something is never used rests on the
-; absence of evidence (the Japanese convention)
+; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 05:61E1; evidence I: the Japanese
+; label Unused_DjEd_LoadPerformerTiles9100 (05:622D) is I; that something is never used rests on the absence of
+; evidence (the Japanese convention)
 Unused_DjEd_LoadPerformerTiles9100::
     call DjTitle_PickGraphicsBank                 ; $61E1
     ldh [hFarcallAArg], a                         ; $61E4
@@ -7892,9 +7863,9 @@ jr_005_6221:
 ; Shown on: mode $1F state $04, mode $1F state $05, mode $1F state $07
 ; Address taken by: DjTitle_PickGraphicsBank
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by DjTitle_PickGraphicsBank. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 1F); L3 owner: named after its reader DjTitle_PickGraphicsBank, which reads ...
+; C: auto: 3 bytes, bytes; referenced by DjTitle_PickGraphicsBank. L3 pass: not reached by the 206 BGB replays; read
+; in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); L3 owner:
+; named after its reader DjTitle_PickGraphicsBank, which reads it here; ...
 DjTitle_PickGraphicsBank_Tbl622B::
     db $01, $02, $08
 
@@ -7910,7 +7881,7 @@ DjTitle_PickGraphicsBank_Tbl622B::
 ; Writes: hFarcallAArg
 ; Takes the address of: wSettingsPreset
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_LoadPresetTune::
     ld c, a                                       ; $622E
@@ -7944,9 +7915,9 @@ Dj_LoadPresetTune::
 ; Shown on: mode $1F state $03
 ; Address taken by: Dj_LoadPresetTune
 ; ================================================================================================================
-; C: auto: 15 bytes, bytes; referenced by Dj_LoadPresetTune. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); L3
-; owner: named after its reader Dj_LoadPresetTune, which reads it here; ...
+; C: auto: 15 bytes, bytes; referenced by Dj_LoadPresetTune. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); L3 owner: named
+; after its reader Dj_LoadPresetTune, which reads it here; bytes equal to ...
 Dj_PresetTuneTbl::
     dwb DjPresetTune0_29_7C00
     dwb DjPresetTune1_29_7C59
@@ -8180,8 +8151,8 @@ DjS1_Field00_DrawCursor::
 ; Calls: Vram_WriteByteSafe
 ; Reads: wSound1DutyLen
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the SOUND I duty marker (tile $C9 in the row of wSound1DutyLen)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; SOUND I duty marker (tile $C9 in the row of wSound1DutyLen)
 DjS1_Field00_DrawMarker::
     ld a, [wSound1DutyLen]                        ; $6346
     swap a                                        ; $6349
@@ -9067,8 +9038,8 @@ DjS1_Field07_DrawCursor::
 ; Calls: Vram_WriteByteSafe
 ; Reads: wSound1Modulation
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the marker of SOUND I field 7 (modulation mode)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; marker of SOUND I field 7 (modulation mode)
 DjS1_Field07_DrawMarker::
     ld a, [wSound1Modulation + $2]                ; $66C5
     swap a                                        ; $66C8
@@ -9470,8 +9441,8 @@ DjS1_Field0A_DrawCursor::
 ; Reads: wSound1NoteCursor
 ; Takes the address of: wSound1Notes
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the marker of SOUND I field 10 (note edit)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; marker of SOUND I field 10 (note edit)
 DjS1_Field0A_DrawMarker::
     ld a, [wSound1NoteCursor]                     ; $6877
     ld hl, wSound1Notes                           ; $687A
@@ -9612,7 +9583,7 @@ DjS1_Field0B_DrawCursor::
 ; Calls: DjEd_DrawLoopBar, DjEd_StepAndDrawPlayCursor
 ; Reads: wLoopLengths, wSound1FieldCursor, wSound1PlayStep
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjS1_DrawCursorAndLoopBar::
     ld a, [wLoopLengths]                          ; $690A
@@ -9679,7 +9650,7 @@ jr_005_692f:
 ; Calls: DjEd_DrawLoopDigitsAndPrint
 ; Reads: wLoopLengths
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A
+; C: L3 pass: executed in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjS2_DrawAllValues::
     ld a, [wLoopLengths + $1]                     ; $6955
@@ -10024,8 +9995,8 @@ DjS2_Field01_DrawCursor::
 ; Called by: DjS2_Field01_WaveGrid
 ; Calls: DjEd_DrawFieldCursor
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the cursor of SOUND II field 1 (DjEd_DrawFieldCursor $A1 at $051C)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; cursor of SOUND II field 1 (DjEd_DrawFieldCursor $A1 at $051C)
 DjS2_Field01_DrawMarker::
     ld bc, $051c                                  ; $6AD7
     ld a, $a1                                     ; $6ADA
@@ -10535,8 +10506,8 @@ DjS2_Field05_DrawCursor::
 ; Calls: Vram_WriteByteSafe
 ; Reads: wSound2Modulation
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the marker of SOUND II field 5 (modulation mode)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; marker of SOUND II field 5 (modulation mode)
 DjS2_Field05_DrawMarker::
     ld a, [wSound2Modulation + $2]                ; $6CDD
     swap a                                        ; $6CE0
@@ -10938,8 +10909,8 @@ DjS2_Field08_DrawCursor::
 ; Reads: wSound2NoteCursor
 ; Takes the address of: wSound2Notes
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the marker of SOUND II field 8 (note edit)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; marker of SOUND II field 8 (note edit)
 DjS2_Field08_DrawMarker::
     ld a, [wSound2NoteCursor]                     ; $6E8F
     ld hl, wSound2Notes                           ; $6E92
@@ -11163,7 +11134,7 @@ jr_005_6f5a:
 ; Called by: DjS2_Field01_Edit, DjS2_WaveRedrawColumns
 ; Takes the address of: wLevelTileStaging
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjS2_WaveGraphColumn::
     push hl                                       ; $6F65
@@ -11191,7 +11162,7 @@ DjS2_WaveGraphColumn::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: per-row loop top of one wave-graph column (B counts down, bit 3 of B selects the compare direction) (branch
-; target; code read 2026-10-19)
+; target; code read)
 DjS2_WaveGraphColumn_RowLoop::
     push af                                       ; $6F7A
 
@@ -11277,8 +11248,8 @@ jr_005_6fb5:
 ; Data: 4 bytes
 ; Address taken by: DjS2_WaveGraphColumn_RowLoop
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by DjS2_WaveGraphColumn. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: auto: 4 bytes, bytes; referenced by DjS2_WaveGraphColumn. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjS2_WaveGraphColumn_Tbl6FC5::
     db $c0, $30, $0c, $03
 
@@ -11289,8 +11260,8 @@ DjS2_WaveGraphColumn_Tbl6FC5::
 ; Data: 4 bytes
 ; Address taken by: DjS2_WaveGraphColumn_RowLoop
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by DjS2_WaveGraphColumn. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; C: auto: 4 bytes, bytes; referenced by DjS2_WaveGraphColumn. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjS2_WaveGraphColumn_Tbl6FC9::
     db $3f, $cf, $f3, $fc
 
@@ -12269,8 +12240,8 @@ DjNs_Field06_DrawCursor::
 ; Reads: wNoiseNoteCursor
 ; Takes the address of: wNoiseNotes
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; draws the marker of NOISE field 6 (note edit)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: draws the
+; marker of NOISE field 6 (note edit)
 DjNs_Field06_DrawMarker::
     ld a, [wNoiseNoteCursor]                      ; $73D9
     ld hl, wNoiseNotes                            ; $73DC
@@ -12661,8 +12632,7 @@ jr_005_75d2:
 ; Reads: hFrameCounter, wMenuRow
 ; Takes the address of: wPickMusic
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuDrawCursor::
     ld a, [wMenuRow]                              ; $75DB
     ld c, a                                       ; $75DE
@@ -12698,8 +12668,8 @@ Ball_MenuDrawCursor::
 ; Shown on: mode $20 state $01
 ; Address taken by: Ball_MenuDrawCursor
 ; ================================================================================================================
-; C: auto: 12 bytes, bytes; referenced by Ball_MenuDrawCursor. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 12 bytes, bytes; referenced by Ball_MenuDrawCursor. L3 pass: read in BGB in 5 replay(s) of the organic
+; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuDrawCursor_Tbl7602::
     db $08, $60, $08, $70, $08, $80, $88, $60, $88, $70, $88, $80
 
@@ -12711,8 +12681,7 @@ Ball_MenuDrawCursor_Tbl7602::
 ; Called by: Mode20_State01_Menu
 ; Calls: Ball_MenuAnimB, Ball_MenuAnimC
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimate::
     call Ball_MenuAnimB                           ; $760E
     call Ball_MenuAnimC                           ; $7611
@@ -12729,8 +12698,7 @@ Ball_MenuAnimate::
 ; Reads: wMenuAnimBPhase, wMenuAnimBTick, wMenuRow, wPickMusic
 ; Writes: wMenuAnimBPhase, wMenuAnimBTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimB::
     ld a, [wMenuRow]                              ; $7615
     and a                                         ; $7618
@@ -12789,8 +12757,8 @@ jr_005_763a:
 ; Shown on: mode $20 state $01
 ; Address taken by: Ball_MenuAnimB
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
-; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass: read in BGB in 5 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimB_Tbl7658::
     db $18, $60, $18, $70, $18, $80
 
@@ -12802,8 +12770,8 @@ Ball_MenuAnimB_Tbl7658::
 ; Shown on: mode $20 state $01
 ; Address taken by: Ball_MenuAnimB
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
-; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimB. L3 pass: read in BGB in 5 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimB_Tbl765E::
     db $84, $85, $86, $85
 
@@ -12817,8 +12785,7 @@ Ball_MenuAnimB_Tbl765E::
 ; Reads: wMenuAnimCPhase, wMenuAnimCTick, wMenuRow, wPickCharacter
 ; Writes: wMenuAnimCPhase, wMenuAnimCTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimC::
     ld a, [wMenuRow]                              ; $7662
     and a                                         ; $7665
@@ -12877,8 +12844,8 @@ jr_005_7687:
 ; Shown on: mode $20 state $01
 ; Address taken by: Ball_MenuAnimC
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
-; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass: read in BGB in 5 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimC_Tbl76A5::
     db $80, $60, $80, $70, $80, $80
 
@@ -12890,8 +12857,8 @@ Ball_MenuAnimC_Tbl76A5::
 ; Shown on: mode $20 state $01
 ; Address taken by: Ball_MenuAnimC
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
-; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimC. L3 pass: read in BGB in 5 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimC_Tbl76AB::
     db $81, $82, $83, $82
 
@@ -12905,8 +12872,7 @@ Ball_MenuAnimC_Tbl76AB::
 ; Reads: wMenuAnimAPhase, wMenuAnimATick, wMenuRow
 ; Writes: wMenuAnimAPhase, wMenuAnimATick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 5 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimA::
     ld a, [wMenuAnimATick]                        ; $76AF
     inc a                                         ; $76B2
@@ -12954,8 +12920,8 @@ jr_005_76c4:
 ; Shown on: mode $20 state $01
 ; Address taken by: Ball_MenuAnimA
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic
-; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass: read in BGB in 5 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimA_Tbl76E6::
     db $11, $30, $91, $30
 
@@ -12967,8 +12933,8 @@ Ball_MenuAnimA_Tbl76E6::
 ; Shown on: mode $20 state $01
 ; Address taken by: Ball_MenuAnimA
 ; ================================================================================================================
-; C: auto: 12 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 12 bytes, bytes; referenced by Ball_MenuAnimA. L3 pass: read in BGB in 5 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimA_Tbl76EA::
     db $87, $88, $89, $8a, $8b, $8c, $8d, $8c, $8b, $8a, $89, $88
 
@@ -12980,8 +12946,7 @@ Ball_MenuAnimA_Tbl76EA::
 ; Called by: Ball_MenuBlinkSelection, Mode20_State00_MenuInit, Mode20_State01_Menu
 ; Calls: Oam_AddMeta_B02_52D4
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 6 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawMenuBall::
     ld bc, $1870                                  ; $76F6
     add $7e                                       ; $76F9
@@ -12999,8 +12964,7 @@ Ball_DrawMenuBall::
 ; Reads: hScratchA
 ; Writes: hScratchA
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuBlinkSelection::
     ldh [hScratchA], a                            ; $76FF
     call Oam_HideUnused                           ; $7701
@@ -13048,7 +13012,7 @@ jr_005_770f:
 ; Calls: Vram_CopyFromBank
 ; Reads: wMenuRow
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Ball_MenuLoadRow::
     ld a, [wMenuRow]                              ; $7727
@@ -13151,8 +13115,8 @@ Mode20_State03_GameStart::
 ; Shown on: mode $20 state $03, mode $20 state $07
 ; Address taken by: Mode20_State03_GameStart, Mode20_State07_Pause
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by Mode20_State03_GameStart, Mode20_State07_Pause. L3 pass 2026-10-26: read in
-; BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by Mode20_State03_GameStart, Mode20_State07_Pause. L3 pass: read in BGB in 4
+; replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Mode20_State03_GameStart_Tbl77F2::
     db MUSIC_BALL_BGM_1, SNDCH_MUSIC  ; #1
     db MUSIC_BALL_BGM_2, SNDCH_MUSIC  ; #2
@@ -13318,8 +13282,7 @@ jr_005_78ba:
 ; Reads: hKeysNew, wPickMusic
 ; Listed in: Mode20_StateTable
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Mode20_State07_Pause::
     call Ball_DrawHud                             ; $78DA
     call Ball_DrawPlayer                          ; $78DD
@@ -13359,8 +13322,7 @@ jr_005_7909:
 ; Called by: Mode20_State07_Pause
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawPauseText::
     ld bc, $5048                                  ; $7919
     ld a, $b7                                     ; $791C
@@ -13615,8 +13577,8 @@ Ball_DrawPlayer::
 ; Shown on: mode $20 state $04, mode $20 state $05, mode $20 state $06, mode $20 state $07
 ; Address taken by: Ball_DrawPlayer
 ; ================================================================================================================
-; C: auto: 12 bytes, bytes; referenced by Ball_DrawPlayer. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 12 bytes, bytes; referenced by Ball_DrawPlayer. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawPlayer_Tbl7A61::
     db $20, $b5, $70, $b4, $28, $b1, $78, $b2, $30, $b3, $80, $b6
 
@@ -13629,8 +13591,7 @@ Ball_DrawPlayer_Tbl7A61::
 ; Reads: wBallPlayerPos
 ; Writes: hScxBand2, hScyBand2
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_ScrollBg::
     ld a, [wBallPlayerPos]                        ; $7A6D
     sla a                                         ; $7A70
@@ -13653,8 +13614,8 @@ Ball_ScrollBg::
 ; Shown on: mode $20 state $04, mode $20 state $05
 ; Address taken by: Ball_ScrollBg
 ; ================================================================================================================
-; C: auto: 6 bytes, bytes; referenced by Ball_ScrollBg. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic
-; corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 6 bytes, bytes; referenced by Ball_ScrollBg. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_ScrollBg_Tbl7A80::
     db $e8, $08, $98, $00, $c0, $f8
 
@@ -13667,8 +13628,7 @@ Ball_ScrollBg_Tbl7A80::
 ; Reads: wBallPlayerPos, wBallPose
 ; Writes: hScxBand1, hScyBand1
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_PoseScroll::
     ld a, [wBallPlayerPos]                        ; $7A86
     ld c, a                                       ; $7A89
@@ -13695,8 +13655,8 @@ Ball_PoseScroll::
 ; Shown on: mode $20 state $04, mode $20 state $05
 ; Address taken by: Ball_PoseScroll
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_PoseScroll_Tbl7AA1::
     db $08, $00, $f8
 
@@ -13708,8 +13668,8 @@ Ball_PoseScroll_Tbl7AA1::
 ; Shown on: mode $20 state $04, mode $20 state $05
 ; Address taken by: Ball_PoseScroll
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by Ball_PoseScroll. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_PoseScroll_Tbl7AA4::
     db $00, $48, $90
 
@@ -13854,8 +13814,8 @@ jr_005_7b32:
 ; Shown on: mode $20 state $04, mode $20 state $05
 ; Address taken by: Ball_StepObjects
 ; ================================================================================================================
-; C: auto: 2 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 2 bytes, bytes; referenced by Ball_StepObjects. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_StepObjects_Tbl7B55::
     dw $0c30
 
@@ -13867,8 +13827,8 @@ Ball_StepObjects_Tbl7B55::
 ; Shown on: mode $20 state $04, mode $20 state $05
 ; Address taken by: Ball_StepObjects
 ; ================================================================================================================
-; C: auto: 100 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20)
+; C: auto: 100 bytes, bytes; referenced by Ball_StepObjects. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F 20)
 Ball_StepObjects_Tbl7B57::
     db $38, $0e, $65, $13, $51, $14, $55, $15, $75, $16, $b4, $17, $19, $19, $ab, $1a
     db $72, $1c, $7a, $1e, $51, $14, $55, $15, $75, $16, $b4, $17, $19, $19, $ab, $1a
@@ -13886,8 +13846,8 @@ Ball_StepObjects_Tbl7B57::
 ; Shown on: mode $20 state $04, mode $20 state $05
 ; Address taken by: Ball_StepObjects
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by Ball_StepObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 3 bytes, bytes; referenced by Ball_StepObjects. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_StepObjects_Tbl7BBB::
     db $08, $0a, $0c
 
@@ -13970,8 +13930,8 @@ jr_005_7c06:
 ; Shown on: mode $20 state $04, mode $20 state $05, mode $20 state $06
 ; Address taken by: Ball_DrawObjects
 ; ================================================================================================================
-; C: auto: 20 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 20 bytes, bytes; referenced by Ball_DrawObjects. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawObjects_Tbl7C0B::
     db $88, $17, $63, $28, $4a, $2b, $32, $33, $20, $44, $20, $5c, $32, $6d, $4a, $75
     db $63, $78, $88, $7e
@@ -13984,8 +13944,8 @@ Ball_DrawObjects_Tbl7C0B::
 ; Shown on: mode $20 state $04, mode $20 state $05, mode $20 state $06
 ; Address taken by: Ball_DrawObjects
 ; ================================================================================================================
-; C: auto: 24 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 24 bytes, bytes; referenced by Ball_DrawObjects. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawObjects_Tbl7C1F::
     db $88, $17, $63, $18, $4a, $1b, $32, $22, $1d, $2f, $12, $44, $12, $5c, $1d, $71
     db $32, $7e, $4a, $85, $63, $88, $88, $7e
@@ -13998,8 +13958,8 @@ Ball_DrawObjects_Tbl7C1F::
 ; Shown on: mode $20 state $04, mode $20 state $05, mode $20 state $06
 ; Address taken by: Ball_DrawObjects
 ; ================================================================================================================
-; C: auto: 28 bytes, bytes; referenced by Ball_DrawObjects. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 28 bytes, bytes; referenced by Ball_DrawObjects. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawObjects_Tbl7C37::
     db $88, $17, $63, $08, $48, $0b, $30, $12, $1a, $1d, $09, $2d, $05, $44, $05, $5c
     db $09, $73, $1a, $83, $30, $8e, $48, $95, $63, $98, $88, $7e
@@ -14295,8 +14255,7 @@ jr_005_7d81:
 ;     Mode20_State06_GameOver, Mode20_State07_Pause, Mode20_State08_Leave
 ; Calls: Oam_AddMeta_B01_5D2B
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 20
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_DrawHud::
     ld bc, $8808                                  ; $7D99
     ld a, $b8                                     ; $7D9C
@@ -14313,7 +14272,7 @@ Ball_DrawHud::
 ; Reads: hBgpShadow, hObp0Shadow, hObp1Shadow
 ; Writes: hBgpShadow, hObp0Shadow, hObp1Shadow
 ; ================================================================================================================
-; C: game-over blink. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 20
+; C: game-over blink. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 20
 ; (roms/jp_rev_a/experiments/l3_names/)
 Ball_FlipPalettes::
     push af                                       ; $7DA2
@@ -14505,7 +14464,7 @@ jr_005_7e56:
 ; Writes: wDemoInputHoldoff
 ; ================================================================================================================
 ; C: sets wDemoInputHoldoff ($D9EA) = 1 and returns: the autopilot waits one more frame; shared by the cases where
-; $D9D7 (ball player position) fits no move (branch target; code read 2026-10-19)
+; $D9D7 (ball player position) fits no move (branch target; code read)
 Ball_DemoInput_SetHoldoff::
     ld a, $01                                     ; $7E6B
     ld [wDemoInputHoldoff], a                     ; $7E6D
@@ -14633,9 +14592,9 @@ Ball_LoadGfx8D80::
 ; Writes: hFarcallAArg
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 05:7F04; evidence I (2026-11-02):
-; the Japanese label Unused_Ball_LoadGfx9100 (05:7F1C) is I; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 05:7F04; evidence I: the Japanese
+; label Unused_Ball_LoadGfx9100 (05:7F1C) is I; that something is never used rests on the absence of evidence (the
+; Japanese convention)
 Unused_Ball_LoadGfx9100::
     call Ball_PickGfxBank                         ; $7F04
     ldh [hFarcallAArg], a                         ; $7F07
@@ -14655,9 +14614,9 @@ Unused_Ball_LoadGfx9100::
 ; Writes: hFarcallAArg
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 05:7F1B; evidence I (2026-11-02):
-; the Japanese label Unused_Ball_LoadGfx9480 (05:7F33) is I; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 05:7F1B; evidence I: the Japanese
+; label Unused_Ball_LoadGfx9480 (05:7F33) is I; that something is never used rests on the absence of evidence (the
+; Japanese convention)
 Unused_Ball_LoadGfx9480::
     call Ball_PickGfxBank                         ; $7F1B
     ldh [hFarcallAArg], a                         ; $7F1E
@@ -14709,9 +14668,9 @@ jr_005_7f44:
 ; -- cross-references, generated from the code --
 ; Address taken by: Ball_PickGfxBank
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by Ball_PickGfxBank. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the
-; organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Ball_PickGfxBank,
-; which reads it here; bytes equal to us_eu 05:7F4E
+; C: auto: 3 bytes, bytes; referenced by Ball_PickGfxBank. L3 pass: read in BGB in 4 replay(s) of the organic corpus,
+; modes 20 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader Ball_PickGfxBank, which reads it
+; here; bytes equal to us_eu 05:7F4E
 Ball_PickGfxBank_Tbl7F4E::
     db $00
 

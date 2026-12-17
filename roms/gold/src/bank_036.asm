@@ -15,8 +15,8 @@ SECTION "ROM Bank $036", ROMX[$4000], BANK[$36]
 ; Address taken by: Photo_GetSramAddress_Far
 ; ================================================================================================================
 ; C: slot-sized (4096 B) blank picture: all zero; the slot table 02:5218 starts at 36:6000 so this slot is never
-; listed. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 1D); C: an operand ...
+; listed. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1D); C: an operand pointing here ...
 AlbumB_UnusedSlotA_Tiles::
     INCBIN "data/bank_36/AlbumB_UnusedSlotA_Tiles.2bpp" ; $4000, 3584 bytes
 
@@ -26,8 +26,8 @@ AlbumB_UnusedSlotA_Tiles::
 ; Data: binary (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: blank thumbnail of the unused slot. L3 pass 2026-10-26: read in BGB in 6 replay(s) of the organic corpus, modes
-; 18 (roms/jp_rev_a/experiments/l3_names/); L3 unref: no routine of this build names it; bytes equal to us_eu 36:4E00
+; C: blank thumbnail of the unused slot. L3 pass: read in BGB in 6 replay(s) of the organic corpus, modes 18
+; (roms/jp_rev_a/experiments/l3_names/); L3 unref: no routine of this build names it; bytes equal to us_eu 36:4E00
 AlbumB_UnusedSlotA_Thumb::
     INCBIN "data/bank_36/AlbumB_UnusedSlotA_Thumb.bin" ; $4E00, 256 bytes
 
@@ -38,8 +38,8 @@ AlbumB_UnusedSlotA_Thumb::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: footer with the 'Magic' signature and checksum bytes (README 3.3); L3 unref: no routine of this build names it;
-; bytes equal to us_eu 36:4F00; evidence I (2026-11-02): the Japanese label AlbumB_UnusedSlotA_Footer (36:4F00) is I;
-; that something is never used rests on the absence of evidence (the ...
+; bytes equal to us_eu 36:4F00; evidence I: the Japanese label AlbumB_UnusedSlotA_Footer (36:4F00) is I; that
+; something is never used rests on the absence of evidence (the Japanese ...
 AlbumB_UnusedSlotA_Footer::
     INCBIN "data/bank_36/AlbumB_UnusedSlotA_Footer.bin" ; $4F00, 256 bytes
 
@@ -52,9 +52,9 @@ AlbumB_UnusedSlotA_Footer::
 ;     mode $0C state $04 (+ 58 more)
 ; Address taken by: Mode0F_CopyPieceToVram, Photo_GetSramAddress_Far
 ; ================================================================================================================
-; C: blank picture; second slot before the table range. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic
-; corpus, modes 09 0F 1E (roms/jp_rev_a/experiments/l3_names/); C: an operand pointing here is paired by the port with
-; a Japanese operand pointing to the Japanese block; Gold: bytes equal ...
+; C: blank picture; second slot before the table range. L3 pass: read in BGB in 7 replay(s) of the organic corpus,
+; modes 09 0F 1E (roms/jp_rev_a/experiments/l3_names/); C: an operand pointing here is paired by the port with a
+; Japanese operand pointing to the Japanese block; Gold: bytes equal to the ...
 AlbumB_UnusedSlotB_Tiles::
     INCBIN "data/bank_36/AlbumB_UnusedSlotB_Tiles.2bpp" ; $5000, 3584 bytes
 
@@ -64,7 +64,7 @@ AlbumB_UnusedSlotB_Tiles::
 ; Data: binary (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: blank thumbnail. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 09 1E
+; C: blank thumbnail. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 09 1E
 ; (roms/jp_rev_a/experiments/l3_names/); L3 unref: no routine of this build names it; bytes equal to us_eu 36:5E00
 AlbumB_UnusedSlotB_Thumb::
     INCBIN "data/bank_36/AlbumB_UnusedSlotB_Thumb.bin" ; $5E00, 256 bytes
@@ -75,7 +75,7 @@ AlbumB_UnusedSlotB_Thumb::
 ; Data: binary (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: footer with the 'Magic' signature. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 09
+; C: footer with the 'Magic' signature. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 09
 ; (roms/jp_rev_a/experiments/l3_names/); L3 unref: no routine of this build names it; bytes equal to us_eu 36:5F00
 AlbumB_UnusedSlotB_Footer::
     INCBIN "data/bank_36/AlbumB_UnusedSlotB_Footer.bin" ; $5F00, 256 bytes

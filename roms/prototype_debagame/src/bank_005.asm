@@ -68,14 +68,14 @@ Unused_TCRF_FacePhoto10_HOI_R_Gfx::
 ; Leftover_05_7801_PcRam
 ; DEBAGAME prototype: Leftover PC memory: 2046 bytes (05:7801-7FFE), a leftover run that holds 1 strings of the
 ; development PC's RAM (C:\WINDOWS\SYSTEM\KERNEL32.DLL ...); nothing in this build reads, runs or explains it;
-; only those proofs are proven, the rest of the run is taken as the same memory (owner 2026-11-23: any sign of PC
-; memory makes the run PC memory). (I)
+; only those proofs are proven, the rest of the run is taken as the same memory (owner: any sign of PC memory
+; makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover PC memory: 2046 bytes (05:7801-7FFE), a leftover run that holds 1 strings of the development PC's RAM
 ; (C:\WINDOWS\SYSTEM\KERNEL32.DLL ...); nothing in this build reads, runs or explains it; only those proofs are
-; proven, the rest of the run is taken as the same memory (owner 2026-11-23: any ...
+; proven, the rest of the run is taken as the same memory (owner: any sign of PC ...
 Leftover_05_7801_PcRam::
     db $89, $8a, $04, $cd, $56, $28, $5b, $00, $d1, $e8, $83, $e0, $01, $85, $c0, $0f
     db $84, $dd, $04, $00, $00, $8b, $56, $10, $8b, $4a, $04, $8a, $01, $24, $ff, $33

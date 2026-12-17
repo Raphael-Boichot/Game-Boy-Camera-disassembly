@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Early prototype ("DEBAGAME"): the tester's BGB runs recorded as coverage of the never-run code (roadmap step 8, 2026-11-13).
+"""Early prototype ("DEBAGAME"): the tester's BGB runs recorded as coverage of the never-run code (roadmap step 8).
 
   tools/proto_red_bgb.py PROTO_BGB.gb [--out-dir DIR]        BGB runs: writes trace/red_bgb_hits_proto.csv and trace/wp_exec_proto.npz
   tools/proto_red_bgb.py PROTO.gb --check                     the npz agrees with the hits CSV

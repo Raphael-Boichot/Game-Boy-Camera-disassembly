@@ -919,15 +919,15 @@ jr_000_02b8:
 ; ================================================================================================================
 ; DATA_MOV
 ; DEBAGAME prototype: Copies BC bytes from HL to DE. Developers' name: same code as DATA_MOV in the old build of
-; table 2A at old 02BF and 35 at old 02BF (9 bytes, exact match) (roadmap step 12, 2026-11-15): copies BC bytes
-; from HL to DE (ld a,[hl+] / ld [de],a / inc de / dec bc until BC = 0): a data move.
+; table 2A at old 02BF and 35 at old 02BF (9 bytes, exact match) (roadmap step 12): copies BC bytes from HL to DE
+; (ld a,[hl+] / ld [de],a / inc de / dec bc until BC = 0): a data move.
 ; -- cross-references, generated from the code --
 ; Called by: CB2, Config_PutC0FDFlag, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE, MK_PIC_SAVE (+
 ;     11 more)
 ; ================================================================================================================
 ; C: developers' name: same code as DATA_MOV in the old build of table 2A at old 02BF and 35 at old 02BF (9 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): copies BC bytes from HL to DE (ld a,[hl+] / ld [de],a / inc
-; de / dec bc until BC = 0): a data move
+; exact match); code read (roadmap step 12): copies BC bytes from HL to DE (ld a,[hl+] / ld [de],a / inc de / dec bc
+; until BC = 0): a data move
 DATA_MOV::
     ld a, [hl+]                                   ; $02B9
     ld [de], a                                    ; $02BA
@@ -944,16 +944,16 @@ DATA_MOV::
 ; ================================================================================================================
 ; DMACLR
 ; DEBAGAME prototype: Clears the OAM buffer `wOBJRAM` ($A0 bytes). Developers' name: same code as DMACLR in the
-; old build of table 2A at old 02C8 and 35 at old 05CF (11 bytes, exact match) (roadmap step 12, 2026-11-15): xor
-; a, then $A0 bytes of zeros at wOBJRAM (the OAM shadow, 40 sprites): a DMA buffer clear.
+; old build of table 2A at old 02C8 and 35 at old 05CF (11 bytes, exact match) (roadmap step 12): xor a, then $A0
+; bytes of zeros at wOBJRAM (the OAM shadow, 40 sprites): a DMA buffer clear.
 ; -- cross-references, generated from the code --
 ; Called by: BankTest_InitScreen, GAME_INIT, MAKE_CONFIG, MAKE_EMI, MAKE_GALLERY, MAKE_MENU, MAKE_MOVIE,
 ;     MK_PIC_SAVE (+ 6 more)
 ; Takes the address of: wOBJRAM
 ; ================================================================================================================
 ; C: developers' name: same code as DMACLR in the old build of table 2A at old 02C8 and 35 at old 05CF (11 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): xor a, then $A0 bytes of zeros at wOBJRAM (the OAM shadow, 40
-; sprites): a DMA buffer clear
+; exact match); code read (roadmap step 12): xor a, then $A0 bytes of zeros at wOBJRAM (the OAM shadow, 40 sprites): a
+; DMA buffer clear
 DMACLR::
     xor a                                         ; $02C2
     ld hl, wOBJRAM                                ; $02C3
@@ -1053,8 +1053,8 @@ INKEY::
 ; Address taken by: RESET
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label DMADATA in the old build of table 2A at old 031D and 35 at old
-; 0624 (10 bytes, data match); code read (roadmap step 12, 2026-11-15): ld a,$C0 / ldh [rDMA],a / ld a,$40 / dec a /
-; jr nz / ret, the OAM DMA routine, which the boot code copies to HRAM ...
+; 0624 (10 bytes, data match); code read (roadmap step 12): ld a,$C0 / ldh [rDMA],a / ld a,$40 / dec a / jr nz / ret,
+; the OAM DMA routine, which the boot code copies to HRAM $FFB6 ...
 DMADATA::
     db $3e, $c0, $e0, $46, $3e, $40, $3d, $20, $fd, $c9
 
@@ -1264,15 +1264,15 @@ jr_000_0398:
 ; OBJP_DEF_SET
 ; DEBAGAME prototype: Both sprite palettes to $E4 (registers and their copies). Developers' name: same code as
 ; OBJP_DEF_SET in the old build of table 2A at old 0419 and 35 at old 0713 (13 bytes, exact match) (roadmap step
-; 12, 2026-11-15): writes $E4 to OBP0 and OBP1 and to their shadows hOBP0W / hOBP1W: the default object palettes.
+; 12): writes $E4 to OBP0 and OBP1 and to their shadows hOBP0W / hOBP1W: the default object palettes.
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
 ;     MK_SRAM_MENU (+ 2 more)
 ; Writes: hOBP0W, hOBP1W
 ; ================================================================================================================
 ; C: developers' name: same code as OBJP_DEF_SET in the old build of table 2A at old 0419 and 35 at old 0713 (13
-; bytes, exact match); code read (roadmap step 12, 2026-11-15): writes $E4 to OBP0 and OBP1 and to their shadows
-; hOBP0W / hOBP1W: the default object palettes
+; bytes, exact match); code read (roadmap step 12): writes $E4 to OBP0 and OBP1 and to their shadows hOBP0W / hOBP1W:
+; the default object palettes
 OBJP_DEF_SET::
     ld a, $e4                                     ; $0413
     ldh [rOBP0], a                                ; $0415
@@ -1288,14 +1288,13 @@ OBJP_DEF_SET::
 ; BGP_DEF_SET
 ; DEBAGAME prototype: The background palette to $E4; runs on into `BGP_SET`. Developers' name: in table $2A
 ; BGP_DEF_SET stands at old $0426, 2 bytes before BGP_SET (old $0428), as here (00:0420 / 00:0422); ld a,$E4; then
-; BGP_SET writes it to BGP and to its shadow (the hand name was Bgp_SetDefault until 2026-11-29).
+; BGP_SET writes it to BGP and to its shadow (the hand name was Bgp_SetDefault ).
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
 ;     MK_SRAM_MENU (+ 2 more)
 ; ================================================================================================================
 ; C: developers' name: in table $2A BGP_DEF_SET stands at old $0426, 2 bytes before BGP_SET (old $0428), as here
-; (00:0420 / 00:0422); ld a,$E4; then BGP_SET writes it to BGP and to its shadow (the hand name was Bgp_SetDefault
-; until 2026-11-29)
+; (00:0420 / 00:0422); ld a,$E4; then BGP_SET writes it to BGP and to its shadow (the hand name was Bgp_SetDefault )
 BGP_DEF_SET::
     ld a, $e4                                     ; $0420
 
@@ -1303,14 +1302,14 @@ BGP_DEF_SET::
 ; ================================================================================================================
 ; BGP_SET
 ; DEBAGAME prototype: Writes A to the background palette and its copy `hBGPW`. Developers' name: same code as
-; BGP_SET in the old build of table 2A at old 0428 and 35 at old 0722 (5 bytes, exact match) (roadmap step 12,
-; 2026-11-15): writes A to BGP and to its shadow hBGPW.
+; BGP_SET in the old build of table 2A at old 0428 and 35 at old 0722 (5 bytes, exact match) (roadmap step 12):
+; writes A to BGP and to its shadow hBGPW.
 ; -- cross-references, generated from the code --
 ; Writes: hBGPW
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: developers' name: same code as BGP_SET in the old build of table 2A at old 0428 and 35 at old 0722 (5 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): writes A to BGP and to its shadow hBGPW
+; exact match); code read (roadmap step 12): writes A to BGP and to its shadow hBGPW
 BGP_SET::
     ldh [rBGP], a                                 ; $0422
     ldh [hBGPW], a                                ; $0424
@@ -1333,16 +1332,15 @@ BGP_CHG::
 ; ================================================================================================================
 ; SCYX_SET0
 ; DEBAGAME prototype: Scroll Y and X to 0 (registers and copies). Developers' name: same code as SCYX_SET0 in the
-; old build of table 2A at old 0434 and 35 at old 072E (15 bytes, exact match) (roadmap step 12, 2026-11-15):
-; writes 0 to SCY and SCX and to their shadows (hSCYW, hSCYD, hSCXW).
+; old build of table 2A at old 0434 and 35 at old 072E (15 bytes, exact match) (roadmap step 12): writes 0 to SCY
+; and SCX and to their shadows (hSCYW, hSCYD, hSCXW).
 ; -- cross-references, generated from the code --
 ; Called by: GAME_INIT, MAKE_CONFIG, MAKE_GALLERY, MAKE_MOVIE, MK_PROTECT, MK_SRAM_DATA, MK_SRAM_DUMP,
 ;     MK_SRAM_MENU (+ 2 more)
 ; Writes: hSCXW, hSCYD, hSCYW
 ; ================================================================================================================
 ; C: developers' name: same code as SCYX_SET0 in the old build of table 2A at old 0434 and 35 at old 072E (15 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): writes 0 to SCY and SCX and to their shadows (hSCYW, hSCYD,
-; hSCXW)
+; exact match); code read (roadmap step 12): writes 0 to SCY and SCX and to their shadows (hSCYW, hSCYD, hSCXW)
 SCYX_SET0::
     ld a, $00                                     ; $042E
     ldh [rSCY], a                                 ; $0430
@@ -1362,8 +1360,8 @@ SCYX_SET0::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SOUND_P in the old build of table 2A at old 0443 and 35 at old
-; 073D (6 bytes, data match); code read (roadmap step 12, 2026-11-15): ld a,$3E / ld [$DC60],a / ret: stores sound id
-; $3E at $DC60; called by nothing in this build
+; 073D (6 bytes, data match); code read (roadmap step 12): ld a,$3E / ld [$DC60],a / ret: stores sound id $3E at
+; $DC60; called by nothing in this build
 SOUND_P::
     db $3e, $3e, $ea, $60, $dc, $c9
 
@@ -1375,8 +1373,8 @@ SOUND_P::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label SOUND_PE in the old build of table 2A at old 0449 and 35 at
-; old 0743 (6 bytes, data match); code read (roadmap step 12, 2026-11-15): ld a,$3F / ld [$DC60],a / ret: stores sound
-; id $3F at $DC60, the pair of SOUND_P; called by nothing in this build
+; old 0743 (6 bytes, data match); code read (roadmap step 12): ld a,$3F / ld [$DC60],a / ret: stores sound id $3F at
+; $DC60, the pair of SOUND_P; called by nothing in this build
 SOUND_PE::
     db $3e, $3f, $ea, $60, $dc, $c9
 
@@ -1396,14 +1394,14 @@ MEN_FADE_CLR::
 
 ; ================================================================================================================
 ; MenFade_Start
-; DEBAGAME prototype: (roadmap step 12, 2026-11-15): writes 1 to wMEN_FADE_F ($C0A1, MEN_FADE_F in both old symbol
-; tables), which MEN_FADE_END clears: the start of the menu fade.
+; DEBAGAME prototype: (roadmap step 12): writes 1 to wMEN_FADE_F ($C0A1, MEN_FADE_F in both old symbol tables),
+; which MEN_FADE_END clears: the start of the menu fade.
 ; -- cross-references, generated from the code --
 ; Called by: GAME_TITL
 ; Writes: wMEN_FADE_F
 ; ================================================================================================================
-; C: code read (roadmap step 12, 2026-11-15): writes 1 to wMEN_FADE_F ($C0A1, MEN_FADE_F in both old symbol tables),
-; which MEN_FADE_END clears: the start of the menu fade
+; C: code read (roadmap step 12): writes 1 to wMEN_FADE_F ($C0A1, MEN_FADE_F in both old symbol tables), which
+; MEN_FADE_END clears: the start of the menu fade
 MenFade_Start::
     ld a, $01                                     ; $045A
     ld [wMEN_FADE_F], a                           ; $045C
@@ -1471,15 +1469,15 @@ jr_000_0472:
 ; MEN_FADE_END
 ; DEBAGAME prototype: Ends the fade: `wMEN_FADE_F` cleared and `wMEN_CHG_F` set (the screen may change).
 ; Developers' name: same code as MEN_FADE_END in the old build of table 2A at old 049C and 35 at old 0796 (10
-; bytes, exact match) (roadmap step 12, 2026-11-15): clears wMEN_FADE_F (the flag MenFade_Start sets) and sets
-; wMEN_CHG_F to 1: the end of the menu fade.
+; bytes, exact match) (roadmap step 12): clears wMEN_FADE_F (the flag MenFade_Start sets) and sets wMEN_CHG_F to
+; 1: the end of the menu fade.
 ; -- cross-references, generated from the code --
 ; Jumped to from: MEN_FADE
 ; Writes: wMEN_CHG_F, wMEN_FADE_F
 ; ================================================================================================================
 ; C: developers' name: same code as MEN_FADE_END in the old build of table 2A at old 049C and 35 at old 0796 (10
-; bytes, exact match); code read (roadmap step 12, 2026-11-15): clears wMEN_FADE_F (the flag MenFade_Start sets) and
-; sets wMEN_CHG_F to 1: the end of the menu fade
+; bytes, exact match); code read (roadmap step 12): clears wMEN_FADE_F (the flag MenFade_Start sets) and sets
+; wMEN_CHG_F to 1: the end of the menu fade
 MEN_FADE_END::
     xor a                                         ; $0496
     ld [wMEN_FADE_F], a                           ; $0497
@@ -1723,15 +1721,15 @@ jr_000_0583:
 ; MKMENU_END
 ; DEBAGAME prototype: Sets the screen to the main menu (`SEQ_MAIN_MENU`) and restores the ROM bank. Developers'
 ; name: same code as MKMENU_END in the old build of table 2A at old 05AF and 35 at old 08A9 (12 bytes, exact
-; match) (roadmap step 12, 2026-11-15): sets wGAME_SEQ to SEQ_MAIN_MENU and restores the ROM bank pushed by the
-; menu (hBANK_BUF, $2100): the end of a menu.
+; match) (roadmap step 12): sets wGAME_SEQ to SEQ_MAIN_MENU and restores the ROM bank pushed by the menu
+; (hBANK_BUF, $2100): the end of a menu.
 ; -- cross-references, generated from the code --
 ; Writes: hBANK_BUF, wGAME_SEQ
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: developers' name: same code as MKMENU_END in the old build of table 2A at old 05AF and 35 at old 08A9 (12 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): sets wGAME_SEQ to SEQ_MAIN_MENU and restores the ROM bank
-; pushed by the menu (hBANK_BUF, $2100): the end of a menu
+; exact match); code read (roadmap step 12): sets wGAME_SEQ to SEQ_MAIN_MENU and restores the ROM bank pushed by the
+; menu (hBANK_BUF, $2100): the end of a menu
 MKMENU_END::
     ld a, SEQ_MAIN_MENU                           ; $05A9
     ld [wGAME_SEQ], a                             ; $05AB
@@ -1979,14 +1977,14 @@ Unreached_00_06A1::
 
 ; ================================================================================================================
 ; BankTest_InitScreen
-; DEBAGAME prototype: (roadmap step 12, 2026-11-15): calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the
-; BANK screen setup; one caller (call z at 00:0611).
+; DEBAGAME prototype: (roadmap step 12): calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the BANK screen
+; setup; one caller (call z at 00:0611).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_MENU
 ; Calls: DMACLR, LCDCOFF, VRAM_CLR
 ; ================================================================================================================
-; C: code read (roadmap step 12, 2026-11-15): calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the BANK screen
-; setup; one caller (call z at 00:0611)
+; C: code read (roadmap step 12): calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the BANK screen setup; one
+; caller (call z at 00:0611)
 BankTest_InitScreen::
     call LCDCOFF                                  ; $06A4
     call VRAM_CLR                                 ; $06A7
@@ -2933,14 +2931,14 @@ jr_000_0ac6:
 ; PAT_SET
 ; DEBAGAME prototype: Copies the pattern's 11-tile name from HL to the map at BC; runs on into `PAT_END`.
 ; Developers' name: same code as PAT_SET in the old build of table 2A at old 0ACE and 35 at old 0DC8 (10 bytes,
-; exact match) (roadmap step 12, 2026-11-15): copies 11 bytes from HL to BC; its callers at 00:0A9D-0AC1 pass
-; PAT_DEC, PAT_0F, PAT_5A, PAT_00 and PAT_FF: it sets the aging pattern names.
+; exact match) (roadmap step 12): copies 11 bytes from HL to BC; its callers at 00:0A9D-0AC1 pass PAT_DEC, PAT_0F,
+; PAT_5A, PAT_00 and PAT_FF: it sets the aging pattern names.
 ; -- cross-references, generated from the code --
 ; Jumped to from: MK_SRAM_AGING
 ; ================================================================================================================
 ; C: developers' name: same code as PAT_SET in the old build of table 2A at old 0ACE and 35 at old 0DC8 (10 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): copies 11 bytes from HL to BC; its callers at 00:0A9D-0AC1
-; pass PAT_DEC, PAT_0F, PAT_5A, PAT_00 and PAT_FF: it sets the aging pattern ...
+; exact match); code read (roadmap step 12): copies 11 bytes from HL to BC; its callers at 00:0A9D-0AC1 pass PAT_DEC,
+; PAT_0F, PAT_5A, PAT_00 and PAT_FF: it sets the aging pattern names
 PAT_SET::
     ld d, $0b                                     ; $0AC8
 
@@ -3007,8 +3005,8 @@ jr_000_0ae2:
 ; Address taken by: MK_SRAM_AGING
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_DEC in the old build of table 2A at old 0B10 and 35 at old
-; 0E0A (11 bytes, data match); code read (roadmap step 12, 2026-11-15): the text DECREMENT, a aging pattern name that
-; PAT_SET copies (ld hl, PAT_DEC at 00:0A9D)
+; 0E0A (11 bytes, data match); code read (roadmap step 12): the text DECREMENT, a aging pattern name that PAT_SET
+; copies (ld hl, PAT_DEC at 00:0A9D)
 PAT_DEC::
     db $c4, $c5, $c3, $d2, $c5, $cd, $c5, $ce, $d4, $a0, $a0
 
@@ -3020,8 +3018,8 @@ PAT_DEC::
 ; Address taken by: MK_SRAM_AGING
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_0F in the old build of table 2A at old 0B1B and 35 at old
-; 0E15 (11 bytes, data match); code read (roadmap step 12, 2026-11-15): a aging pattern name that PAT_SET copies (ld
-; hl, PAT_0F at 00:0AA6)
+; 0E15 (11 bytes, data match); code read (roadmap step 12): a aging pattern name that PAT_SET copies (ld hl, PAT_0F at
+; 00:0AA6)
 PAT_0F::
     db $80, $80, $ab, $80, $80, $ab, $8f, $8f, $ab, $8f, $8f
 
@@ -3033,8 +3031,8 @@ PAT_0F::
 ; Address taken by: MK_SRAM_AGING
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_5A in the old build of table 2A at old 0B26 and 35 at old
-; 0E20 (11 bytes, data match); code read (roadmap step 12, 2026-11-15): a aging pattern name that PAT_SET copies (ld
-; hl, PAT_5A at 00:0AAF)
+; 0E20 (11 bytes, data match); code read (roadmap step 12): a aging pattern name that PAT_SET copies (ld hl, PAT_5A at
+; 00:0AAF)
 PAT_5A::
     db $85, $85, $ab, $85, $85, $ab, $8a, $8a, $ab, $8a, $8a
 
@@ -3046,8 +3044,8 @@ PAT_5A::
 ; Address taken by: MK_SRAM_AGING
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_00 in the old build of table 2A at old 0B31 and 35 at old
-; 0E2B (11 bytes, data match); code read (roadmap step 12, 2026-11-15): the text ALL 00, a aging pattern name that
-; PAT_SET copies (ld hl, PAT_00 at 00:0AB8)
+; 0E2B (11 bytes, data match); code read (roadmap step 12): the text ALL 00, a aging pattern name that PAT_SET copies
+; (ld hl, PAT_00 at 00:0AB8)
 PAT_00::
     db $c1, $cc, $cc, $a0, $80, $80, $a0, $a0, $a0, $a0, $a0
 
@@ -3059,8 +3057,8 @@ PAT_00::
 ; Address taken by: MK_SRAM_AGING
 ; ================================================================================================================
 ; C: developers' name: the same bytes as the data label PAT_FF in the old build of table 2A at old 0B3C and 35 at old
-; 0E36 (11 bytes, data match); code read (roadmap step 12, 2026-11-15): the text ALL FF, a aging pattern name that
-; PAT_SET copies (ld hl, PAT_FF at 00:0AC1)
+; 0E36 (11 bytes, data match); code read (roadmap step 12): the text ALL FF, a aging pattern name that PAT_SET copies
+; (ld hl, PAT_FF at 00:0AC1)
 PAT_FF::
     db $c1, $cc, $cc, $a0, $8f, $8f, $a0, $a0, $a0, $a0, $a0
 
@@ -4579,17 +4577,16 @@ BUNKATU_HYOUJI::
 
 ; ================================================================================================================
 ; Obj_PutHexDigits
-; DEBAGAME prototype: (roadmap step 12, 2026-11-15): writes two OAM entries from $C02C (Y $10, X $30, then X + 8)
-; whose tiles are the high and low nibbles of A: the hex digits drawn as sprites ("3A" top left of
-; screens/screen_06_00.png, MOVIE TEST).
+; DEBAGAME prototype: (roadmap step 12): writes two OAM entries from $C02C (Y $10, X $30, then X + 8) whose tiles
+; are the high and low nibbles of A: the hex digits drawn as sprites ("3A" top left of screens/screen_06_00.png,
+; MOVIE TEST).
 ; -- cross-references, generated from the code --
 ; Called by: MAKE_MOVIE, Seq06_MovieMain
 ; Reads: wTEST1, wTEST2
 ; Takes the address of: wObj_PutHexDigits_C02C
 ; ================================================================================================================
-; C: code read (roadmap step 12, 2026-11-15): writes two OAM entries from $C02C (Y $10, X $30, then X + 8) whose tiles
-; are the high and low nibbles of A: the hex digits drawn as sprites ("3A" top left of screens/screen_06_00.png, MOVIE
-; TEST)
+; C: code read (roadmap step 12): writes two OAM entries from $C02C (Y $10, X $30, then X + 8) whose tiles are the
+; high and low nibbles of A: the hex digits drawn as sprites ("3A" top left of screens/screen_06_00.png, MOVIE TEST)
 Obj_PutHexDigits::
     ld b, a                                       ; $11AC
 
@@ -4751,15 +4748,15 @@ jr_000_1232:
 ; HBLK
 ; DEBAGAME prototype: The STAT (HBlank) interrupt's copy: the 4 bytes in B, C, D, E written at HL, `wHBLANK_F`
 ; set. Developers' name: same code as HBLK in the old build of table 2A at old 1256 and 35 at old 189F (14 bytes,
-; exact match) (roadmap step 12, 2026-11-15): the LCD STAT handler (vector $48 jumps here): writes B, C, D, E at
-; HL, sets wHBLANK_F, reti.
+; exact match) (roadmap step 12): the LCD STAT handler (vector $48 jumps here): writes B, C, D, E at HL, sets
+; wHBLANK_F, reti.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Vec_LcdStat
 ; Writes: wHBLANK_F
 ; ================================================================================================================
 ; C: developers' name: same code as HBLK in the old build of table 2A at old 1256 and 35 at old 189F (14 bytes, exact
-; match); code read (roadmap step 12, 2026-11-15): the LCD STAT handler (vector $48 jumps here): writes B, C, D, E at
-; HL, sets wHBLANK_F, reti
+; match); code read (roadmap step 12): the LCD STAT handler (vector $48 jumps here): writes B, C, D, E at HL, sets
+; wHBLANK_F, reti
 HBLK::
     ld a, b                                       ; $1250
     ld [hl+], a                                   ; $1251
@@ -4778,13 +4775,13 @@ HBLK::
 ; ================================================================================================================
 ; WAIT_DONE_VBLNK
 ; DEBAGAME prototype: Waits for line 0 (LY = 0). Developers' name: same code as WAIT_DONE_VBLNK in the old build
-; of table 2A at old 1264 and 35 at old 18AD (8 bytes, masked match) (roadmap step 12, 2026-11-15): loops until LY
-; is 0: waits for the end of VBlank.
+; of table 2A at old 1264 and 35 at old 18AD (8 bytes, masked match) (roadmap step 12): loops until LY is 0: waits
+; for the end of VBlank.
 ; -- cross-references, generated from the code --
 ; Called by: GET_A_IMMAGE, Jump_000_1077
 ; ================================================================================================================
 ; C: developers' name: same code as WAIT_DONE_VBLNK in the old build of table 2A at old 1264 and 35 at old 18AD (8
-; bytes, masked match); code read (roadmap step 12, 2026-11-15): loops until LY is 0: waits for the end of VBlank
+; bytes, masked match); code read (roadmap step 12): loops until LY is 0: waits for the end of VBlank
 WAIT_DONE_VBLNK::
     ldh a, [rLY]                                  ; $125E
     cp $00                                        ; $1260
@@ -4798,15 +4795,13 @@ WAIT_DONE_VBLNK::
 ; TIMER_INT
 ; DEBAGAME prototype: The timer interrupt: `wTIME_CT` + 1 (never enabled, roms/prototype_debagame/README.md).
 ; Developers' name: same code as TIMER_INT in the old build of table 2A at old 126C and 35 at old 18B5 (5 bytes,
-; exact match) (roadmap step 12, 2026-11-15): the timer handler (vector $50 jumps here): increments wTIME_CT,
-; reti.
+; exact match) (roadmap step 12): the timer handler (vector $50 jumps here): increments wTIME_CT, reti.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Vec_Timer
 ; Takes the address of: wTIME_CT
 ; ================================================================================================================
 ; C: developers' name: same code as TIMER_INT in the old build of table 2A at old 126C and 35 at old 18B5 (5 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): the timer handler (vector $50 jumps here): increments
-; wTIME_CT, reti
+; exact match); code read (roadmap step 12): the timer handler (vector $50 jumps here): increments wTIME_CT, reti
 TIMER_INT::
     ld hl, wTIME_CT                               ; $1266
     inc [hl]                                      ; $1269
@@ -4818,15 +4813,15 @@ TIMER_INT::
 ; VB_MOVIE
 ; DEBAGAME prototype: MOVIE TEST's VBlank part: the OAM DMA routine in HRAM ($FFB6); its test of `wDRAWING_F`
 ; returns either way. Developers' name: same code as VB_MOVIE in the old build of table 2A at old 1271 and 35 at
-; old 18BA (10 bytes, exact match) (roadmap step 12, 2026-11-15): calls the OAM DMA routine in HRAM ($FFB6,
-; DMADATA) and tests wDRAWING_F: VBlank work.
+; old 18BA (10 bytes, exact match) (roadmap step 12): calls the OAM DMA routine in HRAM ($FFB6, DMADATA) and tests
+; wDRAWING_F: VBlank work.
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; Reads: wDRAWING_F
 ; ================================================================================================================
 ; C: developers' name: same code as VB_MOVIE in the old build of table 2A at old 1271 and 35 at old 18BA (10 bytes,
-; exact match); code read (roadmap step 12, 2026-11-15): calls the OAM DMA routine in HRAM ($FFB6, DMADATA) and tests
-; wDRAWING_F: VBlank work
+; exact match); code read (roadmap step 12): calls the OAM DMA routine in HRAM ($FFB6, DMADATA) and tests wDRAWING_F:
+; VBlank work
 VB_MOVIE::
     call $ffb6                                    ; $126B
     ld a, [wDRAWING_F]                            ; $126E
@@ -5395,15 +5390,15 @@ jr_000_1521:
 
 ; ================================================================================================================
 ; Config_PutItem
-; DEBAGAME prototype: (roadmap step 12, 2026-11-15): dispatches on hR0 ($FF88) to the PUT_ routines of the
-; settings screen (1: PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...).
+; DEBAGAME prototype: (roadmap step 12): dispatches on hR0 ($FF88) to the PUT_ routines of the settings screen (1:
+; PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...).
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; Calls: PUT_DITH_PAT
 ; Reads: hR0
 ; ================================================================================================================
-; C: code read (roadmap step 12, 2026-11-15): dispatches on hR0 ($FF88) to the PUT_ routines of the settings screen
-; (1: PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...)
+; C: code read (roadmap step 12): dispatches on hR0 ($FF88) to the PUT_ routines of the settings screen (1:
+; PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...)
 Config_PutItem::
     ldh a, [hR0]                                  ; $1528
     cp $01                                        ; $152A
@@ -5747,15 +5742,15 @@ jr_000_1699:
 
 ; ================================================================================================================
 ; Config_PutC0FDFlag
-; DEBAGAME prototype: (roadmap step 12, 2026-11-15): prints one of two entries of ZERO0 ($1911, step $1C) chosen
-; by bit 7 of wB_CNTR5 ($C0FD).
+; DEBAGAME prototype: (roadmap step 12): prints one of two entries of ZERO0 ($1911, step $1C) chosen by bit 7 of
+; wB_CNTR5 ($C0FD).
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Calls: DATA_MOV
 ; Reads: wB_CNTR5
 ; ================================================================================================================
-; C: code read (roadmap step 12, 2026-11-15): prints one of two entries of ZERO0 ($1911, step $1C) chosen by bit 7 of
-; wB_CNTR5 ($C0FD)
+; C: code read (roadmap step 12): prints one of two entries of ZERO0 ($1911, step $1C) chosen by bit 7 of wB_CNTR5
+; ($C0FD)
 Config_PutC0FDFlag::
     ld hl, ZERO0                                  ; $16AC
     ld de, $001c                                  ; $16AF
@@ -5791,16 +5786,15 @@ jr_000_16c5:
 ; ================================================================================================================
 ; PUT_PALETTE
 ; DEBAGAME prototype: Writes the palette number `wPALETTE` (tiles $80 / $90 + n) at $9A06. Developers' name: same
-; code as PUT_PALETTE in the old build of table 2A at old 16AA (14 bytes, exact match) (roadmap step 12,
-; 2026-11-15): writes wPALETTE + $80 and + $90 to the BG map at $9A06 / $9A26: the palette setting shown as two
-; tiles.
+; code as PUT_PALETTE in the old build of table 2A at old 16AA (14 bytes, exact match) (roadmap step 12): writes
+; wPALETTE + $80 and + $90 to the BG map at $9A06 / $9A26: the palette setting shown as two tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Config_PutItem_Part1535, MAKE_CONFIG
 ; Reads: wPALETTE
 ; ================================================================================================================
 ; C: developers' name: same code as PUT_PALETTE in the old build of table 2A at old 16AA (14 bytes, exact match); code
-; read (roadmap step 12, 2026-11-15): writes wPALETTE + $80 and + $90 to the BG map at $9A06 / $9A26: the palette
-; setting shown as two tiles
+; read (roadmap step 12): writes wPALETTE + $80 and + $90 to the BG map at $9A06 / $9A26: the palette setting shown as
+; two tiles
 PUT_PALETTE::
     ld a, [wPALETTE]                              ; $16D8
     add $80                                       ; $16DB
@@ -5980,9 +5974,9 @@ DITH_P0::
 ; Data: 168 bytes
 ; Address taken by: PUT_MODE
 ; ================================================================================================================
-; C: C: positional (roadmap step 12, 2026-11-15): in table $2A MODE0 (old 17BB) lies between DITH_P0 (old 1773 ->
-; 17A1) and EDGE0 (old 1863 -> 1891), both matched by their bytes with the same shift +$2E, and 17BB + $2E = 17E9;
-; PUT_MODE (00:163B) reads it as 5 entries of $18 bytes (two rows of 12 tiles), ...
+; C: C: positional (roadmap step 12): in table $2A MODE0 (old 17BB) lies between DITH_P0 (old 1773 -> 17A1) and EDGE0
+; (old 1863 -> 1891), both matched by their bytes with the same shift +$2E, and 17BB + $2E = 17E9; PUT_MODE (00:163B)
+; reads it as 5 entries of $18 bytes (two rows of 12 tiles), one per ...
 MODE0::
     db $2e, $2f, $46, $47, $48, $49, $60, $60, $60, $60, $60, $60, $3e, $3f, $56, $57
     db $58, $59, $60, $60, $60, $60, $60, $60, $0a, $0b, $20, $21, $22, $23, $24, $25
@@ -7107,8 +7101,8 @@ jr_000_1e4b:
 ; PUT_PICTURE
 ; DEBAGAME prototype: Sends the next part of the picture to VRAM with `H_BLANK_TX2` until the VRAM pointer reaches
 ; $9600, then clears `wPP_FLAG`. Developers' name: same code as PUT_PICTURE in the old build of table 2A at old
-; 1E32 and 35 at old 2A2E (15 bytes, masked match) (roadmap step 12, 2026-11-15): while wVRAM_ADD_H is below $96
-; calls H_BLANK_TX2 (the H-blank picture transfer), then clears wPP_FLAG: puts the picture into VRAM.
+; 1E32 and 35 at old 2A2E (15 bytes, masked match) (roadmap step 12): while wVRAM_ADD_H is below $96 calls
+; H_BLANK_TX2 (the H-blank picture transfer), then clears wPP_FLAG: puts the picture into VRAM.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Seq0D_GalleryMain
 ; Calls: H_BLANK_TX2
@@ -7116,8 +7110,8 @@ jr_000_1e4b:
 ; Writes: wPP_FLAG
 ; ================================================================================================================
 ; C: developers' name: same code as PUT_PICTURE in the old build of table 2A at old 1E32 and 35 at old 2A2E (15 bytes,
-; masked match); code read (roadmap step 12, 2026-11-15): while wVRAM_ADD_H is below $96 calls H_BLANK_TX2 (the
-; H-blank picture transfer), then clears wPP_FLAG: puts the picture into VRAM
+; masked match); code read (roadmap step 12): while wVRAM_ADD_H is below $96 calls H_BLANK_TX2 (the H-blank picture
+; transfer), then clears wPP_FLAG: puts the picture into VRAM
 PUT_PICTURE::
     ld a, [wVRAM_ADD_H]                           ; $1E5D
     sub $96                                       ; $1E60
@@ -11179,15 +11173,15 @@ jr_000_32af:
 ; ================================================================================================================
 ; N_OBJ_HYOUJI
 ; DEBAGAME prototype: COM's waiting sprite: tile 0 at (Y $54, X $50). Developers' name: same code as N_OBJ_HYOUJI
-; in the old build of table 2A at old 2AAA (14 bytes, exact match) (roadmap step 12, 2026-11-15): writes OAM entry
-; 0 (Y $54, X $50, tile 0, attributes 0): puts one sprite on screen (hyouji: display).
+; in the old build of table 2A at old 2AAA (14 bytes, exact match) (roadmap step 12): writes OAM entry 0 (Y $54, X
+; $50, tile 0, attributes 0): puts one sprite on screen (hyouji: display).
 ; -- cross-references, generated from the code --
 ; Called by: EMI_MAIN
 ; Takes the address of: wOBJRAM
 ; ================================================================================================================
 ; C: developers' name: same code as N_OBJ_HYOUJI in the old build of table 2A at old 2AAA (14 bytes, exact match);
-; code read (roadmap step 12, 2026-11-15): writes OAM entry 0 (Y $54, X $50, tile 0, attributes 0): puts one sprite on
-; screen (hyouji: display)
+; code read (roadmap step 12): writes OAM entry 0 (Y $54, X $50, tile 0, attributes 0): puts one sprite on screen
+; (hyouji: display)
 N_OBJ_HYOUJI::
     ld hl, wOBJRAM                                ; $32B8
     ld a, $54                                     ; $32BB
@@ -11233,19 +11227,18 @@ N_OBJ_HYOUJI2::
 
 ; ================================================================================================================
 ; Akarusa_Apply
-; DEBAGAME prototype: (roadmap step 12, 2026-11-15): stores A in wAKARUSA ($C164, AKARUSA in table $2A:
-; brightness), returns in mode 6, else selects SRAM bank 0 and ROM bank 4, runs SCREEN_CHECK on the picture at
-; $A000 and compares the dark-pixel count with wAKARUSA, with the exposure wB_CNTR2 / wB_CNTR3 at hand: the
-; brightness step.
+; DEBAGAME prototype: (roadmap step 12): stores A in wAKARUSA ($C164, AKARUSA in table $2A: brightness), returns
+; in mode 6, else selects SRAM bank 0 and ROM bank 4, runs SCREEN_CHECK on the picture at $A000 and compares the
+; dark-pixel count with wAKARUSA, with the exposure wB_CNTR2 / wB_CNTR3 at hand: the brightness step.
 ; -- cross-references, generated from the code --
 ; Called by: GET_A_IMMAGE
 ; Calls: SCREEN_CHECK
 ; Reads: wAKARUSA, wB_CNTR2, wB_CNTR3, wB_MODE
 ; Writes: wAKARUSA, wB_CNTR2, wB_CNTR3, wTEST, wTEST1, wTEST2
 ; ================================================================================================================
-; C: code read (roadmap step 12, 2026-11-15): stores A in wAKARUSA ($C164, AKARUSA in table $2A: brightness), returns
-; in mode 6, else selects SRAM bank 0 and ROM bank 4, runs SCREEN_CHECK on the picture at $A000 and compares the dark-
-; pixel count with wAKARUSA, with the exposure wB_CNTR2 / wB_CNTR3 at ...
+; C: code read (roadmap step 12): stores A in wAKARUSA ($C164, AKARUSA in table $2A: brightness), returns in mode 6,
+; else selects SRAM bank 0 and ROM bank 4, runs SCREEN_CHECK on the picture at $A000 and compares the dark-pixel count
+; with wAKARUSA, with the exposure wB_CNTR2 / wB_CNTR3 at hand: the ...
 Akarusa_Apply::
     ld [wAKARUSA], a                              ; $32E3
 
@@ -11476,17 +11469,17 @@ jr_000_33de:
 
 ; ================================================================================================================
 ; BIT_COUNT
-; DEBAGAME prototype: C: positional (roadmap step 12, 2026-11-15): in table $2A BIT_COUNT (old 319F) lies between
-; SCREEN_CHECK (old 314B -> 33DA) and SET_DITH_MATRIX (old 31B8 -> 3447), both matched by their code with the same
-; shift +$28F, and 319F + $28F = 342E: adds popcount(byte) + 2 x popcount(next byte) through BitCount_Table
-; (04:4100) into BC, eight times per call from SCREEN_CHECK: the dark pixels of 2bpp rows (the routine the source
-; text left in the ROM describes, docs §18.14).
+; DEBAGAME prototype: C: positional (roadmap step 12): in table $2A BIT_COUNT (old 319F) lies between SCREEN_CHECK
+; (old 314B -> 33DA) and SET_DITH_MATRIX (old 31B8 -> 3447), both matched by their code with the same shift +$28F,
+; and 319F + $28F = 342E: adds popcount(byte) + 2 x popcount(next byte) through BitCount_Table (04:4100) into BC,
+; eight times per call from SCREEN_CHECK: the dark pixels of 2bpp rows (the routine the source text left in the
+; ROM describes, docs §18.14).
 ; -- cross-references, generated from the code --
 ; Called by: SCREEN_CHECK
 ; ================================================================================================================
-; C: C: positional (roadmap step 12, 2026-11-15): in table $2A BIT_COUNT (old 319F) lies between SCREEN_CHECK (old
-; 314B -> 33DA) and SET_DITH_MATRIX (old 31B8 -> 3447), both matched by their code with the same shift +$28F, and 319F
-; + $28F = 342E; code read: adds popcount(byte) + 2 x popcount(next byte) ...
+; C: C: positional (roadmap step 12): in table $2A BIT_COUNT (old 319F) lies between SCREEN_CHECK (old 314B -> 33DA)
+; and SET_DITH_MATRIX (old 31B8 -> 3447), both matched by their code with the same shift +$28F, and 319F + $28F =
+; 342E; code read: adds popcount(byte) + 2 x popcount(next byte) through ...
 BIT_COUNT::
     ld h, $41                                     ; $342E
     ld a, [de]                                    ; $3430
@@ -11776,14 +11769,13 @@ jr_000_34d6:
 
 ; ================================================================================================================
 ; ParaSet_ByMode
-; DEBAGAME prototype: (roadmap step 12, 2026-11-15): dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-
-; mode camera register settings; called by PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and
-; CONF_SET_OBJ (00:159C).
+; DEBAGAME prototype: (roadmap step 12): dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-mode camera
+; register settings; called by PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and CONF_SET_OBJ (00:159C).
 ; -- cross-references, generated from the code --
 ; Called by: CONF_SET_OBJ, Jump_000_13d3, Jump_000_1461, PARA_SET
 ; ================================================================================================================
-; C: code read (roadmap step 12, 2026-11-15): dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-mode camera
-; register settings; called by PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and CONF_SET_OBJ (00:159C)
+; C: code read (roadmap step 12): dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-mode camera register
+; settings; called by PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and CONF_SET_OBJ (00:159C)
 ParaSet_ByMode::
     ld b, a                                       ; $35BD
     and $0f                                       ; $35BE
@@ -12354,9 +12346,9 @@ CONTRAST_ROWS::
 ; Address taken by: SET_DITH_MATRIX
 ; Listed in: Leftover_25_41FE_AsmSource, Unused_TCRF_AsmSource2_Part2
 ; ================================================================================================================
-; C: C: positional (roadmap step 12, 2026-11-15): in table $2A NO_DITHER_PAT (old 37F6) is 16 bytes before BAYER_PAT
-; (old 3806 -> 3CAA, shift +$4A4, with HARF_PAT and SCREW_PAT after it at the same shift), and 37F6 + $4A4 = 3C9A;
-; code read: SET_DITH_MATRIX takes its order patterns from the table base ...
+; C: C: positional (roadmap step 12): in table $2A NO_DITHER_PAT (old 37F6) is 16 bytes before BAYER_PAT (old 3806 ->
+; 3CAA, shift +$4A4, with HARF_PAT and SCREW_PAT after it at the same shift), and 37F6 + $4A4 = 3C9A; code read:
+; SET_DITH_MATRIX takes its order patterns from the table base $3C9A, and ...
 NO_DITHER_PAT::
     db $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08, $08
 

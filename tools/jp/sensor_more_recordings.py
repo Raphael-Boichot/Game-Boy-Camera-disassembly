@@ -7,7 +7,7 @@ Source: github.com/Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M642
 decoded from the probe wires (the wire order of camera 2 differs, the export handles it); they are read with sensor_decode.rows_of.
 
 usage: sensor_more_recordings.py DIR_2024 DIR_CAMERA2 OUTDIR [--saves DIR]
-  the workbooks are in the repository since 2026-11-22: sensor/recordings/camera1_2024 and sensor/recordings/camera2; the four saves of the
+  the workbooks are in the repository : sensor/recordings/camera1_2024 and sensor/recordings/camera2; the four saves of the
   2024 folder (the calibration vectors) stay in the owner's sensor repository (no save in git): --saves points at that folder (default DIR_2024)
   -> OUTDIR/<camera>_<recording>.csv (idx, reg0, reg1, C, P, M, X, reg7), OUTDIR/calibration_vectors.csv (the vectors of the saves of the 2024
      folder) and a report on stdout: offset per band in live view, the groups of the factory runs, the band switches."""

@@ -28,7 +28,7 @@ ap.add_argument('--report', default=os.path.join(KD, 'trace', 'paths_kitty.csv')
 ALB = 'photo: - - Down A Down Down A'                      # main menu -> album -> third icon (print): mode $06 state $03
 PATHS = [  # name, save, path, free frames, printer injections
     ('album_print_start', 'kitts', ALB + ' Right A Start', 4000, []),
-    ('album_print_fruit_A', 'kitts', ALB + ' Right A Start' + ' A' * 40, 1500, []),      # A during the fruit game: Kitty jumps (02:74C5, script 02:7686; 2026-11-15)
+    ('album_print_fruit_A', 'kitts', ALB + ' Right A Start' + ' A' * 40, 1500, []),      # A during the fruit game: Kitty jumps (02:74C5, script 02:7686;)
 ] + [('album_print_frame%d' % n, 'kitts', ALB + ' Right' * n + ' A A', 2500, []) for n in range(6)] + [
     ('print_err_init_ff', 'kitts', 'A A A Start', 1500, [(1, 1, 0xFF, 1)]),
     ('print_err_inq3_10', 'kitts', 'A A A Start', 1500, [(15, 3, 0x10, 1)]),
@@ -39,7 +39,7 @@ PATHS = [  # name, save, path, free frames, printer injections
 ] + [('strawberry_ch6_credits_w%d' % w, 'kitts', 'wait:%d A Up A Up A Right Right Right Right Right Right' % w, 12000, []) for w in (0, 7, 14, 19, 21, 28, 35, 52)] + [
     ('strawberry_no_kitts', 'nokitts', 'A Up A Up A A B A A B', 900, []),
     ('strawberry_no_kitts_right', 'nokitts', 'A Up A Up A Right Right A Right A', 900, []),
-] + [  # owner-guided BGB paths of 2026-11-12 / 13 (README: wild frames, print intensity, print without a printer, lenses, stamps)
+] + [  # owner-guided BGB paths of / 13 (README: wild frames, print intensity, print without a printer, lenses, stamps)
     ('album_print_wild%d' % n, 'kitts', ALB + ' - Up -' + ' Down -' * n + ' A - A A', 3000, []) for n in range(6)] + [
     ('album_print_intensity', 'kitts', ALB + ' - Start*150 Start+Up*8 Start*30 Start+Down*8 Start*30', 300, []),
 ] + [('print_noprinter_w%d' % w, 'kitts', 'A A A' + ' -' * w + ' Start', 600, ['noprinter']) for w in range(8)] + [
@@ -47,7 +47,7 @@ PATHS = [  # name, save, path, free frames, printer injections
 ] + [('lens_up%d' % n, 'kitts', 'A - A - Down - Down -' + ' Up' * n + ' -', 200, []) for n in range(1, 10)] + [
     ('lens_fun%d' % n, 'kitts', 'A - A - Down - Down -' + ' Down' * n + ' - A', 600, []) for n in range(11)] + [
     ('lens_slideshow', 'kitts', 'A - A - Down - Down - A', 3200, []),
-    ('soft_reset_menu', 'kitts', 'A - A+B+Select+Start*20', 900, []),           # A+B+Select+Start: Frame_UpdateAll jumps to the reset at 00:1810 (2026-11-13)
+    ('soft_reset_menu', 'kitts', 'A - A+B+Select+Start*20', 900, []),           # A+B+Select+Start: Frame_UpdateAll jumps to the reset at 00:1810
     ('soft_reset_camera', 'kitts', 'A - A - A+B+Select+Start*20', 900, []),
 ] + [('stamps_page%d' % p_, 'kitts', 'photo: - - Down A - Down A - Start -' + ' Right Right' + ' Down' * p_ + ' Left' + ' Down' * 16, 120, []) for p_ in range(8)]
 FORCED = [('forced_mode_%02X' % m, m) for m in (0x13, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D)]

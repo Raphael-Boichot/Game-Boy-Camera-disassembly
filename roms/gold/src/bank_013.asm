@@ -12,8 +12,8 @@ SECTION "ROM Bank $013", ROMX[$4000], BANK[$13]
 ; Copied by: Mode02_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $02 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 35
+; replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_13_4000_Mode02_State00_Init::
     INCBIN "data/bank_13/Gfx_13_4000_Mode02_State00_Init.2bpp" ; $4000, 2048 bytes
 
@@ -24,9 +24,9 @@ Gfx_13_4000_Mode02_State00_Init::
 ; Copied by: Mode02_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $02 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode02_State00_Init reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 35
+; replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode02_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_13_4800_Mode02_State00_Init::
     INCBIN "data/bank_13/Gfx_13_4800_Mode02_State00_Init.2bpp" ; $4800, 2048 bytes
 
@@ -37,9 +37,9 @@ Gfx_13_4800_Mode02_State00_Init::
 ; Copied by: Mode02_State00_Init (to $8000, $0800 bytes)
 ; Shown on: mode $02 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode02_State00_Init reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode02_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 35
+; replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode02_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_13_5000_Mode02_State00_Init::
     INCBIN "data/bank_13/Gfx_13_5000_Mode02_State00_Init.2bpp" ; $5000, 2048 bytes
 
@@ -55,7 +55,7 @@ Gfx_13_5000_Mode02_State00_Init::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by PhotoPicker_Init, PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageTabs2For,
 ; Mode0F_State00_Init, Mode0F_State01_ReInit, LinkPick_Substate0_Init, LinkPick_PageTilesRight, LinkPick_PageTilesLeft
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 83 ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 83 replay(s) of the ...
 Gfx_13_5800_Mode0F_State00_Init::
     INCBIN "data/bank_13/Gfx_13_5800_Mode0F_State00_Init.2bpp" ; $5800, 48 bytes
 
@@ -68,8 +68,8 @@ Gfx_13_5800_Mode0F_State00_Init::
 ;     PhotoPicker_LoadPageTabsFor
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_LoadPageTabsFor, PhotoPicker_LoadPageTabs2For, LinkPick_PageTilesRight,
-; LinkPick_PageTilesLeft (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 83
-; replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C ...
+; LinkPick_PageTilesLeft (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 83 replay(s) of
+; the organic corpus, modes 0A 0F 10 11 1A 1C ...
 Gfx_13_5830_PhotoPicker_LoadPageTabsFor::
     INCBIN "data/bank_13/Gfx_13_5830_PhotoPicker_LoadPageTabsFor.2bpp" ; $5830, 80 bytes
 
@@ -80,9 +80,8 @@ Gfx_13_5830_PhotoPicker_LoadPageTabsFor::
 ; Copied by: Mode0F_State0A_EraseAll (to $8080, $0600 bytes)
 ; Shown on: mode $0F state $0A
 ; ================================================================================================================
-; C: far pointer loaded by Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 83 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode0F_State0A_EraseAll (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 83 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C (roms/jp_rev_a/experiments/l3_names/)
 Gfx_13_5880_Mode0F_State0A_EraseAll::
     INCBIN "data/bank_13/Gfx_13_5880_Mode0F_State0A_EraseAll.2bpp" ; $5880, 208 bytes
 
@@ -93,9 +92,8 @@ Gfx_13_5880_Mode0F_State0A_EraseAll::
 ; Shown on: mode $0F state $0E
 ; Address taken by: Mode0F_DrawCopyCount
 ; ================================================================================================================
-; C: far pointer loaded by Mode0F_DrawCopyCount (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 83 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode0F_DrawCopyCount (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 83 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C (roms/jp_rev_a/experiments/l3_names/)
 Gfx_13_5950_Mode0F_DrawCopyCount::
     INCBIN "data/bank_13/Gfx_13_5950_Mode0F_DrawCopyCount.2bpp" ; $5950, 848 bytes
 
@@ -118,8 +116,8 @@ Unused_TCRF_AlbumHandGestures_Gfx::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: continues the sheet 13:5800-67FF that the album loaders copy whole to $8000 (copy site 04:403B, 4,096 B); the
-; label before is the TCRF hand-gesture block 13:5CA0. L3 pass 2026-10-26: read in BGB in 83 replay(s) of the organic
-; corpus, modes 0A 0F 10 11 1A 1C (roms/jp_rev_a/experiments/l3_names/); L3 ...
+; label before is the TCRF hand-gesture block 13:5CA0. L3 pass: read in BGB in 83 replay(s) of the organic corpus,
+; modes 0A 0F 10 11 1A 1C (roms/jp_rev_a/experiments/l3_names/); L3 relabel: ...
 Gfx_13_5D00_PhotoPicker_Init_Cont::
     INCBIN "data/bank_13/Gfx_13_5D00_PhotoPicker_Init_Cont.2bpp" ; $5D00, 1792 bytes
 
@@ -132,7 +130,7 @@ Gfx_13_5D00_PhotoPicker_Init_Cont::
 ; Address taken by: LinkPick_LoadPageThumbs, PhotoPicker_LoadPageThumbs
 ; ================================================================================================================
 ; C: far pointer loaded by LinkPick_LoadPageThumbs, PhotoPicker_LoadPageThumbs (ld a,BANK; ld hl,ADDR; call banked
-; copy/far call). L3 pass 2026-10-26: read in BGB in 83 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
+; copy/far call). L3 pass: read in BGB in 83 replay(s) of the organic corpus, modes 0A 0F 10 11 1A 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 Src_13_6400_PhotoPicker_LoadPageThumbs::
     INCBIN "data/bank_13/Src_13_6400_PhotoPicker_LoadPageThumbs.bin" ; $6400, 1024 bytes
@@ -247,8 +245,8 @@ Gfx_13_6E00_Icon04_44DC::
 ; Copied by: Mode08_CreditsReal (to $9000, $0800 bytes)
 ; Shown on: mode $08 state $12
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_CreditsReal (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_CreditsReal (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 6
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_13_7000_Mode08_CreditsReal::
     INCBIN "data/bank_13/Gfx_13_7000_Mode08_CreditsReal.2bpp" ; $7000, 2048 bytes
 
@@ -259,7 +257,7 @@ Gfx_13_7000_Mode08_CreditsReal::
 ; Copied by: Mode08_CreditsReal (to $8800, $0800 bytes)
 ; Shown on: mode $08 state $12
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_CreditsReal (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode08_CreditsReal (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 6
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_13_7800_Mode08_CreditsReal::
     INCBIN "data/bank_13/Gfx_13_7800_Mode08_CreditsReal.2bpp" ; $7800, 2048 bytes

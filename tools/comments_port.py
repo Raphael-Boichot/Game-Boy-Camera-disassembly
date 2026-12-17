@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Carry the comment layer of the Japanese master to another build (ROADMAP item 16, 2026-12-06).
+"""Carry the comment layer of the Japanese master to another build (ROADMAP item 16).
 
   tools/comments_port.py us|gold|kitty [--out FILE]      (tools/check_repo_consistency.py compares a fresh run with the committed file)
 
@@ -10,7 +10,7 @@ roms/hello_kitty/disasm/jp_counterparts_kitty.csv (relation same / near: the Kit
 one; `near` rows say so in the text); the step and trailing rows too for a `same` routine whose instructions are the same (basis
 code exact, or code masked without the rows that quote a 4-digit address), and, for a close copy (basis code similar or near copy),
 the rows whose instruction difflib aligns with an equal instruction of the Kitty routine, except the rows that quote an
-address (2026-12-14). A backquoted name the build does not have loses its backquotes and gets "(Japanese ROM)".
+address. A backquoted name the build does not have loses its backquotes and gets "(Japanese ROM)".
 Writes roms/<folder>/disasm/comments_<tag>.csv (generated: edit the Japanese layer, or add rows after the generated ones in
 comments_<tag>_own.csv, which this tool appends unchanged; an own row replaces the carried row of the same bank, address and place).
 """
@@ -104,7 +104,7 @@ else:
         # 4-digit address is left out
         exact, masked = r['basis'].startswith('code exact'), r['basis'].startswith('code masked')
         if r['relation'] == 'same' and (r['basis'].startswith('code similar') or r['basis'].startswith('code near copy')):
-            out.extend(aligned_steps(r, body.get(r['jp_name'], [])))      # 2026-12-14: a close copy, its steps carried by aligning the instructions
+            out.extend(aligned_steps(r, body.get(r['jp_name'], [])))      #: a close copy, its steps carried by aligning the instructions
             continue
         if r['relation'] != 'same' or not (exact or masked): continue
         delta = int(r['addr'], 16) - int(h['addr'], 16)
@@ -112,7 +112,7 @@ else:
             if masked and re.search(r'\$[0-9A-Fa-f]{4}\b', s['text']): continue
             out.append([r['bank'].upper(), '%04X' % (int(s['addr'], 16) + delta), s['place'], r['name'], s['tag'], fix(s['text'])])
 own = os.path.join(D, 'disasm', 'comments_%s_own.csv' % tag)
-if os.path.exists(own):          # an own row replaces a carried row at the same (bank, address, place): a build's routine that kept the Japanese name but changed (2026-12-13)
+if os.path.exists(own):          # an own row replaces a carried row at the same (bank, address, place): a build's routine that kept the Japanese name but changed
     mine = [x for x in csv.reader(open(own, encoding='utf-8'))][1:]
     keys = {(x[0].upper(), x[1].upper(), x[2]) for x in mine}
     out = [x for x in out if (x[0].upper(), x[1].upper(), x[2]) not in keys] + mine

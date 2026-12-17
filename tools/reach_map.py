@@ -30,11 +30,6 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE);
 import reach_draw as RD
 ROMS = {'us': ('us_eu', 'Game Boy Camera (USA, Europe)'), 'gold': ('gold', 'Game Boy Camera Gold (USA)'),
         'kitty': ('hello_kitty', 'Pocket Camera (Hello Kitty) (prototype)'), 'proto': ('prototype_debagame', 'Pocket Camera Prototype (Japan) ("DEBAGAME")')}
-RUNS = {'us': 'core runs of the international ROM (a fresh start, the unlocking saves) and its BGB witness scenarios',
-        'gold': 'core runs of the Gold ROM (a fresh start, the unlocking saves, a third seed) and its BGB witness scenarios',
-        'kitty': 'core runs with the unlocking save, the printer and the boot conditions; BGB watchpoint runs of the exchange; the BGB key paths of the album print, the printer errors and the Strawberry Channel without Kitts replayed in the core',
-        'proto': 'the core runs of tools/proto_coverage.py on the image as dumped: blank SRAM and the owner\'s save'}
-FORCED = {'kitty': 'a patched mode table for the ten modes no key path reaches, one sensor gate inverted, each picture effect forced; evidence I for any use'}
 ap = argparse.ArgumentParser(); ap.add_argument('--tag', required=True, choices=sorted(ROMS)); ap.add_argument('rom'); ap.add_argument('out', nargs='?')
 a = ap.parse_args(); T = a.tag; folder, title = ROMS[T]; D = os.path.join(REPO, 'roms', folder)
 OUT = a.out or os.path.join(D, '%s_rom_reachability_map.png' % T)
@@ -66,7 +61,7 @@ if os.path.exists(nr):
         b = int(r['bank'], 16); o1, o2 = off(b, int(r['start'], 16)), off(b, int(r['end'], 16)) + 1
         if r['class'] == 'JP_EQUIV': green[o1:o2] = True
         elif r['class'] in ('JP_DEAD', 'UNUSED', 'UNREACHABLE'): dead[o1:o2] = True
-rv = os.path.join(D, 'trace', 'red_verdicts_%s.csv' % T)   # hand verdicts on never-run code (prototype, 2026-11-13)
+rv = os.path.join(D, 'trace', 'red_verdicts_%s.csv' % T)   # hand verdicts on never-run code (prototype)
 run_x = np.zeros(N, bool)
 if os.path.exists(rv):
     for r in csv.DictReader(open(rv)):
@@ -99,21 +94,21 @@ cat[forced] = 1                                               # light blue: only
 n = lambda m: int(m.sum()); cnt = {c: n(cat == c) for c in range(10)}
 pc = lambda v: RD.pc(v, N)                                   # the common format (<0.1 % for a few bytes)
 c_code = n(code); c_ran = n(code & ex)
-items = [(0, 'blue: executed or read in a run (%s)  (%s)' % (RUNS[T], pc(cnt[0])))]
-items.append((1, 'light blue: executed or read only in forced runs (%s)  (%s)' % (FORCED.get(T, 'state pokes'), pc(cnt[1]))))
+items = [(0, 'blue: executed or read in a run  (%s)' % pc(cnt[0]))]
+items.append((1, 'light blue: executed or read only with a forced state  (%s)' % pc(cnt[1])))
 if os.path.exists(nr):
-    items.append((5, 'GREEN: code no run of this ROM executed, the same code as a Japanese routine that ran (credited by equivalence)  (%s)' % pc(cnt[5])))
+    items.append((5, 'GREEN: code no run of this ROM executed, the same code as a Japanese routine that ran  (%s)' % pc(cnt[5])))
     items.append((6, 'PURPLE: code that never ran and is proven dead or unused (as in the Japanese ROM, or unused here)  (%s)' % pc(cnt[6])))
 items.append((2, 'RED: proven code that no run executed and nothing explains  (%s): %s of the %s bytes of proven code ran' % (pc(cnt[2]), format(c_ran, ','), format(c_code, ','))))
-if os.path.exists(nrc): items.append((7, 'YELLOW: asset data that no organic run read and that %s calls unused  (%s)' % ('assets/never_reached_%s.csv' % T, pc(cnt[7]))))
-items += [(4, 'ORANGE: data that no run read, explained by a loader site, a table length or an inline table of the trace  (%s)' % pc(cnt[4])),
-          (9, 'GREY-BLUE: data that no run read and nothing explains yet (no loader, no table, still on the default typing)  (%s)' % pc(cnt[9])),
-          (3, 'muted red: never-read runs of 16+ x $00, padding  (%s)' % pc(cnt[3])),
-          (8, 'beige: never-read runs of 16+ x $FF, fill  (%s)' % pc(cnt[8]))]
+if os.path.exists(nrc): items.append((7, 'YELLOW: assets no run shows, the really unused assets  (%s)' % pc(cnt[7])))
+items += [(4, 'ORANGE: data no run read, identified by a loader, a table length or an inline table  (%s)' % pc(cnt[4])),
+          (9, 'GREY-BLUE: data no run read and nothing identifies yet  (%s)' % pc(cnt[9])),
+          (3, 'muted red: padding, runs of 16+ x $00 that no run reaches  (%s)' % pc(cnt[3])),
+          (8, 'beige: fill, runs of 16+ x $FF that no run reaches  (%s)' % pc(cnt[8]))]
 note = ('Shade inside a colour = the tile pixel (2 bits), so graphics, text and code all stay visible. A 2-byte tile row takes the worst colour of its two bytes '
         '({ORDER}).' + (' Light blue is not a way the game runs.' if cnt[1] else ''))
 RD.draw(rom, cat, '%s: what the runs reached, the whole ROM drawn as 2bpp tiles, 64 banks of 16 KB' % title,
-        'Each bank = 16 x 64 tiles = 16,384 bytes, banks $00..$3F left to right, top to bottom, 8 banks per row, in the colours of the Japanese reachability map (tools/reach_draw.py). Red and grey-blue are what is still missing.',
+        'Each bank = 16 x 64 tiles = 16,384 bytes, banks $00..$3F left to right, top to bottom, 8 banks per row. Red and grey-blue are what is still missing.',
         items, note, OUT)
 print('%s_reach: blue %d, red %d, grey-blue %d, orange %d, padding %d, fill %d, light blue %d, green %d, purple %d, yellow %d bytes'
       % (T, cnt[0], cnt[2], cnt[9], cnt[4], cnt[3], cnt[8], cnt[1], cnt[5], cnt[6], cnt[7]))

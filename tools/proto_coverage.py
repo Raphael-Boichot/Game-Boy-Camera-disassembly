@@ -4,7 +4,7 @@
   tools/proto_coverage.py PROTO.gb OUT_DIR [--minutes 20] [--seed 1] [--save SAVE.sav]
 
 The core never reads the cartridge header (its Pocket Camera mapper is built in), so it runs the image as dumped (md5 19b50a5f...,
-owner's rule 2026-11-08: the BGB copy is for BGB only). Starts from SAVE (default: 128 KiB of $00). A corpus of emulator snapshots
+owner's rule: the BGB copy is for BGB only). Starts from SAVE (default: 128 KiB of $00). A corpus of emulator snapshots
 grows whenever a run executes or reads ROM bytes never seen before; each step restores a random entry and plays 1-6 random inputs
 (single taps of the 8 keys, holds, chords of two keys) with waits. Writes to OUT_DIR, every 3 minutes and at the end:
   cov.npz      exec (1 per ROM byte executed as an instruction byte), dread (1 per ROM byte read as data),

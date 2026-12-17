@@ -14,8 +14,8 @@ SECTION "ROM Bank $01d", ROMX[$4000], BANK[$1d]
 ; Shown on: mode $1F state $08, mode $1F state $0B
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup, Mode1F_State0B_PageNoise
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
-; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the bytes ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206 BGB replays; read in the organic runs of the
+; core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the bytes changed but ...
 Gfx_1D_4000_Mode1F_State08_EditPagesSetup::
     INCBIN "data/bank_1d/Gfx_1D_4000_Mode1F_State08_EditPagesSetup.2bpp" ; $4000, 768 bytes
 
@@ -28,8 +28,8 @@ Gfx_1D_4000_Mode1F_State08_EditPagesSetup::
 ; Shown on: mode $1F state $08, mode $1F state $0B
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup, Mode1F_State0B_PageNoise
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
-; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206 BGB replays; read in the organic runs of the
+; core emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
 Gfx_1D_4300_Mode1F_State08_EditPagesSetup::
     INCBIN "data/bank_1d/Gfx_1D_4300_Mode1F_State08_EditPagesSetup.2bpp" ; $4300, 512 bytes
 
@@ -41,8 +41,8 @@ Gfx_1D_4300_Mode1F_State08_EditPagesSetup::
 ; Shown on: mode $1F state $09
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State09_PageSound1 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 768
-; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode 1F); ...
+; from the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the ...
 Gfx_1D_4500_Mode1F_State09_PageSound1::
     INCBIN "data/bank_1d/Gfx_1D_4500_Mode1F_State09_PageSound1.2bpp" ; $4500, 768 bytes
 
@@ -54,8 +54,8 @@ Gfx_1D_4500_Mode1F_State09_PageSound1::
 ; Shown on: mode $1F state $09
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State09_PageSound1 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512
-; from the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode 1F)
+; from the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 1F)
 Gfx_1D_4800_Mode1F_State09_PageSound1::
     INCBIN "data/bank_1d/Gfx_1D_4800_Mode1F_State09_PageSound1.2bpp" ; $4800, 512 bytes
 
@@ -67,8 +67,8 @@ Gfx_1D_4800_Mode1F_State09_PageSound1::
 ; Shown on: mode $1F state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State0A_PageSound2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 768
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise
-; 1F:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes ...
+; from the nearby ld bc. L3 pass: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes changed but ...
 Gfx_1D_4A00_Mode1F_State0A_PageSound2::
     INCBIN "data/bank_1d/Gfx_1D_4A00_Mode1F_State0A_PageSound2.2bpp" ; $4A00, 768 bytes
 
@@ -80,8 +80,8 @@ Gfx_1D_4A00_Mode1F_State0A_PageSound2::
 ; Shown on: mode $1F state $0A
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1F_State0A_PageSound2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise
-; 1F:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; from the nearby ld bc. L3 pass: read in BGB in the scenarios dj_perf_start_noise 1F:0A, dj_print_noise 1F:0A
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_1D_4D00_Mode1F_State0A_PageSound2::
     INCBIN "data/bank_1d/Gfx_1D_4D00_Mode1F_State0A_PageSound2.2bpp" ; $4D00, 512 bytes
 
@@ -103,8 +103,8 @@ Gfx_1D_4F00_ResultPic3_Equator_Tune2A::
 ; -- cross-references, generated from the code --
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode20_State02_GameSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode20_State02_GameSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 4
+; replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1D_5D00_Mode20_State02_GameSetup::
     db $00, $00, $00, $00, $03, $00, $0d, $03, $17, $0f, $1f, $0f, $2f, $1f, $3f, $1f
     db $60, $60, $78, $78, $7f, $7f, $7f, $7f, $3f, $3f, $0f, $0f, $03, $03, $01, $01
@@ -460,7 +460,7 @@ Gfx_1D_724E_Parlor_Page0::
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: Spriter's Resource sheet "Menus - Shoot Menu", 69 tiles | also inside record 1 of page 0 of Parlor_PageTbl
-; (1D:6B00 +$0800 -> $9000, C). L3 pass 2026-10-26: read in BGB in 90 replay(s) of the organic corpus, modes 01
+; (1D:6B00 +$0800 -> $9000, C). L3 pass: read in BGB in 90 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MenusShootMenu_1D_72A0::
     INCBIN "data/bank_1d/Sheet_MenusShootMenu_1D_72A0.bin" ; $72A0, 913 bytes
@@ -548,8 +548,8 @@ Gfx_1D_78E0_StampCategoryIcons::
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target 5 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
-; $8800, C). L3 pass 2026-10-26: read in BGB in 90 replay(s) of the organic corpus, modes 01
-; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl1) are the ...
+; $8800, C). L3 pass: read in BGB in 90 replay(s) of the organic corpus, modes 01
+; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl1) are the readers of ...
 Src_1D_7940_Tbl539D_5::
     INCBIN "data/bank_1d/Src_1D_7940_Tbl539D_5.bin" ; $7940, 96 bytes
 
@@ -561,8 +561,8 @@ Src_1D_7940_Tbl539D_5::
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target 0 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
-; $8800, C). L3 pass 2026-10-26: read in BGB in 90 replay(s) of the organic corpus, modes 01 11
-; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl1) are ...
+; $8800, C). L3 pass: read in BGB in 90 replay(s) of the organic corpus, modes 01 11
+; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl1) are the readers ...
 Src_1D_79A0_Tbl539D_0::
     INCBIN "data/bank_1d/Src_1D_79A0_Tbl539D_0.bin" ; $79A0, 96 bytes
 
@@ -574,8 +574,8 @@ Src_1D_79A0_Tbl539D_0::
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target 16 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
-; $8800, C). L3 pass 2026-10-26: read in BGB in 90 replay(s) of the organic corpus, modes 01
-; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl1) are ...
+; $8800, C). L3 pass: read in BGB in 90 replay(s) of the organic corpus, modes 01
+; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl1) are the readers ...
 Src_1D_7A00_Tbl539D_16::
     INCBIN "data/bank_1d/Src_1D_7A00_Tbl539D_16.bin" ; $7A00, 96 bytes
 
@@ -587,7 +587,7 @@ Src_1D_7A00_Tbl539D_16::
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 17 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
-; $8800, C). L3 pass 2026-10-26: read in BGB in 90 replay(s) of the organic corpus, modes 01 11
+; $8800, C). L3 pass: read in BGB in 90 replay(s) of the organic corpus, modes 01 11
 ; (roms/jp_rev_a/experiments/l3_names/)
 Src_1D_7A60_Tbl539D_17::
     INCBIN "data/bank_1d/Src_1D_7A60_Tbl539D_17.bin" ; $7A60, 96 bytes
@@ -600,8 +600,8 @@ Src_1D_7A60_Tbl539D_17::
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
 ; C: target 23 of the {lo,hi,bank} table 04:539D | also inside record 2 of page 0 of Parlor_PageTbl (1D:7300 +$0800 ->
-; $8800, C). L3 pass 2026-10-26: read in BGB in 90 replay(s) of the organic corpus, modes 01
-; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl2) are ...
+; $8800, C). L3 pass: read in BGB in 90 replay(s) of the organic corpus, modes 01
+; (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here (Stamp_CatIconSrcTbl2) are the readers ...
 Src_1D_7AC0_Tbl539D_23::
     INCBIN "data/bank_1d/Src_1D_7AC0_Tbl539D_23.bin" ; $7AC0, 96 bytes
 
@@ -613,8 +613,7 @@ Src_1D_7AC0_Tbl539D_23::
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
 ; C: target of record 12 of Stamp_CatIconSrcTbl1 (04:53B5, {lo, hi, bank} = $20 $7B $1D): a label here lets the source
-; tree write the record as a pointer (relocation test of 2026-11-29: the record was left as numbers and moved banks
-; broke it)
+; tree write the record as a pointer (relocation test : the record was left as numbers and moved banks broke it)
 Src_1D_7B20_Stamp_CatIconSrcTbl1_Row12::
     INCBIN "data/bank_1d/Src_1D_7B20_Stamp_CatIconSrcTbl1_Row12.bin" ; $7B20, 33 bytes
 
@@ -636,8 +635,8 @@ Gfx_1D_7B41_Stamp_LoadCategoryIcons_Aux::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 29 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: target 29 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 01 11); L3 same: the readers here ...
 Src_1D_7B80_Tbl539D_29::
     INCBIN "data/bank_1d/Src_1D_7B80_Tbl539D_29.bin" ; $7B80, 186 bytes
@@ -650,7 +649,7 @@ Src_1D_7B80_Tbl539D_29::
 ; ================================================================================================================
 ; I: 6 bytes, the tail of a tile of the sheet before it; bytes equal to the Japanese ones; nothing in the code points
 ; to it (no instruction operand with its address after a load of its bank, no table word, no copy whose range covers
-; it; 2026-11-02); evidence I (2026-11-02): the Japanese label ...
+; it); evidence I: the Japanese label ...
 Sheet_MiscellaneousStampsJpn_1D_7C3A::
     INCBIN "data/bank_1d/Sheet_MiscellaneousStampsJpn_1D_7C3A.bin" ; $7C3A, 6 bytes
 
@@ -661,9 +660,9 @@ Sheet_MiscellaneousStampsJpn_1D_7C3A::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl1
 ; ================================================================================================================
-; C: target 27 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 01 11 20); L3 entry:
-; entry 12 of the pointer table Stamp_CatIconSrcTbl1 here; the earlier ...
+; C: target 27 of the {lo,hi,bank} table 04:539D. L3 pass: not reached by the 206 BGB replays; read in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 01 11 20); L3 entry: entry 12
+; of the pointer table Stamp_CatIconSrcTbl1 here; the earlier name ...
 Src_1D_7C40_Stamp_CatIconSrcTbl1_12::
     INCBIN "data/bank_1d/Src_1D_7C40_Stamp_CatIconSrcTbl1_12.bin" ; $7C40, 192 bytes
 
@@ -674,8 +673,8 @@ Src_1D_7C40_Stamp_CatIconSrcTbl1_12::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 33 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11)
+; C: target 33 of the {lo,hi,bank} table 04:539D. L3 pass: not reached by the 206 BGB replays; read in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11)
 Src_1D_7D00_Tbl539D_33::
     INCBIN "data/bank_1d/Src_1D_7D00_Tbl539D_33.bin" ; $7D00, 96 bytes
 
@@ -686,9 +685,9 @@ Src_1D_7D00_Tbl539D_33::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 19 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11); Gold: the
-; international block 1D:7D60 with 68 bytes changed (the Gold icons; the same ...
+; C: target 19 of the {lo,hi,bank} table 04:539D. L3 pass: not reached by the 206 BGB replays; read in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11); Gold: the international
+; block 1D:7D60 with 68 bytes changed (the Gold icons; the same table entry ...
 Src_1D_7D60_Tbl539D_19::
     INCBIN "data/bank_1d/Src_1D_7D60_Tbl539D_19.bin" ; $7D60, 96 bytes
 
@@ -698,8 +697,8 @@ Src_1D_7D60_Tbl539D_19::
 ; Data: binary (96 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: target 31 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11)
+; C: target 31 of the {lo,hi,bank} table 04:539D. L3 pass: not reached by the 206 BGB replays; read in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11)
 Src_1D_7DC0_Tbl539D_31::
     INCBIN "data/bank_1d/Src_1D_7DC0_Tbl539D_31.bin" ; $7DC0, 96 bytes
 
@@ -710,9 +709,9 @@ Src_1D_7DC0_Tbl539D_31::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 21 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11); L3 same: the
-; readers here (Stamp_CatIconSrcTbl2) are the readers of the same name in the ...
+; C: target 21 of the {lo,hi,bank} table 04:539D. L3 pass: not reached by the 206 BGB replays; read in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11); L3 same: the readers here
+; (Stamp_CatIconSrcTbl2) are the readers of the same name in the Japanese ...
 Src_1D_7E20_Tbl539D_21::
     INCBIN "data/bank_1d/Src_1D_7E20_Tbl539D_21.bin" ; $7E20, 96 bytes
 
@@ -723,8 +722,8 @@ Src_1D_7E20_Tbl539D_21::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 18 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11)
+; C: target 18 of the {lo,hi,bank} table 04:539D. L3 pass: not reached by the 206 BGB replays; read in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11)
 Src_1D_7E80_Tbl539D_18::
     INCBIN "data/bank_1d/Src_1D_7E80_Tbl539D_18.bin" ; $7E80, 96 bytes
 
@@ -735,9 +734,9 @@ Src_1D_7E80_Tbl539D_18::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 25 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11); L3 same: the
-; readers here (Stamp_CatIconSrcTbl2) are the readers of the same name in the ...
+; C: target 25 of the {lo,hi,bank} table 04:539D. L3 pass: not reached by the 206 BGB replays; read in the organic
+; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 11); L3 same: the readers here
+; (Stamp_CatIconSrcTbl2) are the readers of the same name in the Japanese ...
 Src_1D_7EE0_Tbl539D_25::
     INCBIN "data/bank_1d/Src_1D_7EE0_Tbl539D_25.bin" ; $7EE0, 96 bytes
 
@@ -746,13 +745,13 @@ Src_1D_7EE0_Tbl539D_25::
 ; Game Boy Camera Gold, code not carried from the Japanese layer: Target 20 of the {lo,hi,bank} table 04:539D.; C
 ; from the code: target 20 of the stamp-category icon table 04:539D (Stamp_CatIconSrcTbl2); L3 same: the readers
 ; here (Stamp_CatIconSrcTbl2) are the readers of the same name in the Japanese listing; Gold: the international
-; block 1D:7F40 with 67 bytes changed (the Gold icons; the same table entry reads them) (L3, 2026-11-02).
+; block 1D:7F40 with 67 bytes changed (the Gold icons; the same table entry reads them) (L3).
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 20 of the {lo,hi,bank} table 04:539D. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB
-; scenarios, core organic runs); C from the code: target 20 of the stamp-category icon table 04:539D
-; (Stamp_CatIconSrcTbl2); L3 same: the readers here (Stamp_CatIconSrcTbl2) are the readers of ...
+; C: target 20 of the {lo,hi,bank} table 04:539D. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core
+; organic runs); C from the code: target 20 of the stamp-category icon table 04:539D (Stamp_CatIconSrcTbl2); L3 same:
+; the readers here (Stamp_CatIconSrcTbl2) are the readers of the same ...
 Src_1D_7F40_Tbl539D_20::
     db $00, $00, $00, $00, $00, $00, $00, $00, $01, $01, $02, $02, $06, $05, $0f, $0f
     db $00, $00, $03, $03, $41, $40, $a3, $a3, $73, $13, $f8, $08, $04, $fc, $fe, $fe
@@ -774,7 +773,7 @@ Src_1D_7F40_Tbl539D_20::
 ; Shown on: mode $12 state $08
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State08_ToolsMenu (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 20 replay(s) of the organic corpus, modes 12
+; the nearby ld bc. L3 pass: read in BGB in 20 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_1D_7FC0_Mode12_State08_ToolsMenu::
     INCBIN "data/bank_1d/Map_1D_7FC0_Mode12_State08_ToolsMenu.tilemap" ; $7FC0, 64 bytes

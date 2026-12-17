@@ -14,8 +14,8 @@ SECTION "ROM Bank $01b", ROMX[$4000], BANK[$1b]
 ; Shown on: mode $1C state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
-; pass 2026-10-26: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name
-; gives: a shared asset or table; first organic loader in the core: ...
+; pass: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name gives: a
+; shared asset or table; first organic loader in the core: 09:42CC; L3 same: ...
 Gfx_1B_4000_Mode1C_State08_PrintJob::
     INCBIN "data/bank_1b/Gfx_1B_4000_Mode1C_State08_PrintJob.2bpp" ; $4000, 2048 bytes
 
@@ -28,8 +28,8 @@ Gfx_1B_4000_Mode1C_State08_PrintJob::
 ; Shown on: mode $1C state $08
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
-; pass 2026-10-26: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name
-; gives: a shared asset or table; first organic loader in the core: ...
+; pass: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name gives: a
+; shared asset or table; first organic loader in the core: 09:42DA; L3 same: ...
 Gfx_1B_4800_Mode1C_State08_PrintJob::
     INCBIN "data/bank_1b/Gfx_1B_4800_Mode1C_State08_PrintJob.2bpp" ; $4800, 2048 bytes
 
@@ -40,8 +40,8 @@ Gfx_1B_4800_Mode1C_State08_PrintJob::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 2 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2
+; replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1B_5000_CommentEditor_Sub0_Init::
     db $00, $00, $7c, $7c, $7c, $44, $7c, $5c, $70, $50, $70, $70, $00, $00, $00, $00
     db $00, $00, $00, $00, $1f, $00, $0f, $00, $07, $00, $03, $00, $01, $00, $00, $00
@@ -58,9 +58,9 @@ Gfx_1B_5000_CommentEditor_Sub0_Init::
 ; Copied by: Mode20_State09_ResultInit (to $8000, $1000 bytes)
 ; Shown on: mode $20 state $09
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode20_State09_ResultInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 1 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
-; but Mode20_State09_ResultInit reads them in this build (coverage call ...
+; C: copied to VRAM/WRAM by Mode20_State09_ResultInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 1
+; replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode20_State09_ResultInit reads them in this build (coverage call site or ...
 Gfx_1B_5100_Mode20_State09_ResultInit::
     INCBIN "data/bank_1b/Gfx_1B_5100_Mode20_State09_ResultInit.2bpp" ; $5100, 4096 bytes
 
@@ -71,9 +71,9 @@ Gfx_1B_5100_Mode20_State09_ResultInit::
 ; Copied by: Mode21_State02_RaceSceneInit (to $8a80, $0580 bytes)
 ; Shown on: mode $21 state $02
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 21); C: the bytes changed but ...
+; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached
+; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 21); C: the bytes changed but Mode21_State02_RaceSceneInit ...
 Gfx_1B_6100_Mode21_State02_RaceSceneInit::
     INCBIN "data/bank_1b/Gfx_1B_6100_Mode21_State02_RaceSceneInit.2bpp" ; $6100, 1408 bytes
 
@@ -84,9 +84,9 @@ Gfx_1B_6100_Mode21_State02_RaceSceneInit::
 ; Copied by: Mode21_State02_RaceSceneInit (to $8000, $0800 bytes)
 ; Shown on: mode $21 state $02
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 21)
+; C: copied to VRAM/WRAM by Mode21_State02_RaceSceneInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached
+; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 21)
 Gfx_1B_6680_Mode21_State02_RaceSceneInit::
     INCBIN "data/bank_1b/Gfx_1B_6680_Mode21_State02_RaceSceneInit.2bpp" ; $6680, 2048 bytes
 
@@ -110,9 +110,9 @@ Gfx_1B_6E80_Run_DrawTimerDigitB::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State05_ReadySteadyGo (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; not reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 21); C: the bytes changed but ...
+; C: copied to VRAM/WRAM by Mode21_State05_ReadySteadyGo (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached
+; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 21); C: the bytes changed but Mode21_State05_ReadySteadyGo ...
 Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo::
     db $00, $00, $c1, $c1, $ff, $3e, $ff, $00, $ff, $41, $ff, $7b, $ff, $7a, $ff, $42
     db $ff, $5a, $ff, $4b, $ff, $7b, $ff, $3a, $ff, $00, $ff, $c1, $3e, $3e, $00, $00
@@ -136,9 +136,9 @@ Gfx_1B_6FC0_Mode21_State05_ReadySteadyGo::
 ; Copied by: Mode1D_State06_LoadWaitScreen (to $9000, $0800 bytes)
 ; Shown on: mode $1D state $06
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes ...
+; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB
+; in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes changed but ...
 Gfx_1B_7100_Mode1D_State06_LoadWaitScreen::
     INCBIN "data/bank_1b/Gfx_1B_7100_Mode1D_State06_LoadWaitScreen.2bpp" ; $7100, 2048 bytes
 
@@ -150,9 +150,9 @@ Gfx_1B_7100_Mode1D_State06_LoadWaitScreen::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes ...
+; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB
+; in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes changed but ...
 Gfx_1B_7900_Mode1D_State06_LoadWaitScreen::
     db $f4, $fb, $f5, $fa, $f8, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
     db $f7, $0f, $f7, $ff, $ff, $f7, $fb, $f7, $fb, $f7, $f9, $f7, $fd, $f3, $ff, $f0

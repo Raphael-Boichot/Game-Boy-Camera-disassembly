@@ -22,9 +22,8 @@ RST_00::
 ; Data: 4 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 4 zero bytes after the jp Boot of RST $00, before RST $08: never executed nor read; evidence I (2026-11-02): the
-; name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
-; convention)
+; I: 4 zero bytes after the jp Boot of RST $00, before RST $08: never executed nor read; evidence I: the name says it
+; is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Rst00_Tail::
     db $00
     db $00
@@ -822,9 +821,9 @@ Irq_Stat_HandlerTable::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced reti; L3 unref: no routine of this build names it; bytes equal to us_eu 00:0367; evidence I
-; (2026-11-02): the Japanese label Reti_Unused (00:0367) is I; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; I: unreferenced reti; L3 unref: no routine of this build names it; bytes equal to us_eu 00:0367; evidence I: the
+; Japanese label Reti_Unused (00:0367) is I; that something is never used rests on the absence of evidence (the
+; Japanese convention)
 Reti_Unused::
     reti                                          ; $0367
 
@@ -1020,9 +1019,9 @@ Lcd_On::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 00:03D4; evidence I (2026-11-02):
-; the Japanese label Unused_Irq_DisableVBlank (00:03D4) is I; that something ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
+; L3 unref: no routine of this build names it; bytes equal to us_eu 00:03D4; evidence I: the Japanese label
+; Unused_Irq_DisableVBlank (00:03D4) is I; that something is never used rests on ...
 Unused_Irq_DisableVBlank::
     ldh a, [rIE]                                  ; $03D4
     res 0, a                                      ; $03D6
@@ -1037,9 +1036,9 @@ Unused_Irq_DisableVBlank::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 00:03DB; evidence I (2026-11-02):
-; the Japanese label Unused_Irq_EnableVBlank (00:03DB) is I; that something is ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
+; L3 unref: no routine of this build names it; bytes equal to us_eu 00:03DB; evidence I: the Japanese label
+; Unused_Irq_EnableVBlank (00:03DB) is I; that something is never used rests on the ...
 Unused_Irq_EnableVBlank::
     ldh a, [rIE]                                  ; $03DB
     set 0, a                                      ; $03DD
@@ -1123,9 +1122,9 @@ jr_000_0402:
 ;     Unused_Vram_OrByteSafe, Unused_Vram_ReadByteSafe, Vram_ClearSafe, Vram_CopyFromBank,
 ;     Vram_CopyFromBank4_Padded (+ 3 more)
 ; ================================================================================================================
-; C: waits for LY in 1..$8D and STAT mode 0 (sync before a short VRAM burst). L3 pass 2026-10-26: executed in BGB in
-; 203 replay(s) of the organic corpus, modes 00 01 02 03 06 07 08 09 0A 0E 0F 10 11 12 14 15 16 17 18 19 1A 1B 1C 1E
-; 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: waits for LY in 1..$8D and STAT mode 0 (sync before a short VRAM burst). L3 pass: executed in BGB in 203
+; replay(s) of the organic corpus, modes 00 01 02 03 06 07 08 09 0A 0E 0F 10 11 12 14 15 16 17 18 19 1A 1B 1C 1E 20
+; (roms/jp_rev_a/experiments/l3_names/)
 Vram_WaitHBlankLine::
     ; Already on a visible line 1-$8D: return at once (the caller syncs to STAT itself); else wait until LY is in
     ; 1-$8D, then for the HBlank, then a delay.
@@ -1650,9 +1649,9 @@ jr_000_0593:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 00:05A2; evidence I (2026-11-02):
-; the Japanese label Unused_Delay_Short (00:057F) is I; that something is ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
+; L3 unref: no routine of this build names it; bytes equal to us_eu 00:05A2; evidence I: the Japanese label
+; Unused_Delay_Short (00:057F) is I; that something is never used rests on the ...
 Unused_Delay_Short::
     ld a, $02                                     ; $05A2
 
@@ -1805,8 +1804,8 @@ jr_000_0606:
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
-; C: 4 bytes per HBlank window. L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 10
-; 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: 4 bytes per HBlank window. L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes 07 10 20
+; (roms/jp_rev_a/experiments/l3_names/)
 Vram_CopyFromBank_4::
     ; Map the source bank as `Mem_CopyFromBank` does (ROM: restore at the end; SRAM when HL >= $8000).
     bit 7, h                                      ; $061B
@@ -2106,8 +2105,8 @@ jr_000_071b:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code
-; tagged unused (owner decision 2026-10-26, README 13.6).; L3 unref: no routine of this build names it; bytes equal to
-; us_eu 00:0734; evidence I (2026-11-02): the Japanese label ...
+; tagged unused (owner decision, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu
+; 00:0734; evidence I: the Japanese label Unused_Vram_CopyFromBank_8 ...
 Unused_Vram_CopyFromBank_8::
     bit 7, h                                      ; $0734
     jr nz, jr_000_0747                            ; $0736
@@ -2313,9 +2312,9 @@ jr_000_07dd:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 00:07E6; evidence I (2026-11-02):
-; the Japanese label Unused_Vram_OrByteSafe (00:0751) is I; that something is ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
+; L3 unref: no routine of this build names it; bytes equal to us_eu 00:07E6; evidence I: the Japanese label
+; Unused_Vram_OrByteSafe (00:0751) is I; that something is never used rests on the ...
 Unused_Vram_OrByteSafe::
     push af                                       ; $07E6
     call Vram_WaitHBlank                          ; $07E7
@@ -2340,9 +2339,9 @@ jr_000_07ed:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 00:07F7; evidence I (2026-11-02):
-; the Japanese label Unused_Vram_AndByteSafe (00:0762) is I; that something is ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
+; L3 unref: no routine of this build names it; bytes equal to us_eu 00:07F7; evidence I: the Japanese label
+; Unused_Vram_AndByteSafe (00:0762) is I; that something is never used rests on the ...
 Unused_Vram_AndByteSafe::
     push af                                       ; $07F7
     call Vram_WaitHBlank                          ; $07F8
@@ -2367,9 +2366,9 @@ jr_000_07fe:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 00:0808; evidence I (2026-11-02):
-; the Japanese label Unused_Vram_ReadByteSafe (00:0773) is I; that something ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
+; L3 unref: no routine of this build names it; bytes equal to us_eu 00:0808; evidence I: the Japanese label
+; Unused_Vram_ReadByteSafe (00:0773) is I; that something is never used rests on ...
 Unused_Vram_ReadByteSafe::
     call Vram_WaitHBlank                          ; $0808
     call Vram_WaitHBlankLine                      ; $080B
@@ -2396,8 +2395,8 @@ jr_000_080e:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; posts the word-copy request in chunks and waits for each. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).; L3 unref: no routine of this build names
-; it; bytes equal to us_eu 00:0816; evidence I (2026-11-02): the Japanese label ...
+; assembled as code tagged unused (owner decision, README 13.6).; L3 unref: no routine of this build names it; bytes
+; equal to us_eu 00:0816; evidence I: the Japanese label ...
 Unused_Vram_CopyViaVBlank::
     bit 7, h                                      ; $0816
     jr nz, jr_000_0829                            ; $0818
@@ -3862,8 +3861,8 @@ jr_000_0d76:
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_PaletteInput
 ; ================================================================================================================
-; C: returns 1/2/3/4 for the first set of bits 5/4/6/7 (left right up down). L3 pass 2026-10-26: executed in BGB in 2
-; replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: returns 1/2/3/4 for the first set of bits 5/4/6/7 (left right up down). L3 pass: executed in BGB in 2 replay(s)
+; of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
 Joy_DpadBitToIndex::
     bit 5, a                                      ; $0D87
     jr z, jr_000_0d8e                             ; $0D89
@@ -4062,7 +4061,7 @@ jr_000_0e0b:
 ; Reads: hBankTmp, hRomBankShadow, wPaletteTarget
 ; Writes: hBankTmp, hBgpShadow, hRomBankShadow
 ; ================================================================================================================
-; C: draws a BG map (HL. L3 pass 2026-10-26: executed in BGB in 89 replay(s) of the organic corpus, modes 01
+; C: draws a BG map (HL. L3 pass: executed in BGB in 89 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_SpiralWipeIn::
     push af                                       ; $0E35
@@ -4099,7 +4098,7 @@ Map_SpiralWipeIn::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: per-cell loop top of the spiral wipe: writes one map byte through Vram_WriteByteSafe, waits a frame every 8th
-; cell (branch target; code read 2026-10-19)
+; cell (branch target; code read)
 Map_SpiralWipeIn_CellLoop::
     ; Right B cells (DE + 1 each).
     push bc                                       ; $0E69
@@ -4250,8 +4249,8 @@ jr_000_0eef:
 ; Calls: Vram_CopyFromBank, Vram_WriteByteSafe, Wait_Frames
 ; Writes: hBgpShadow
 ; ================================================================================================================
-; C: fills the BG map with $FF in a spiral order (20x17). L3 pass 2026-10-26: executed in BGB in 85 replay(s) of the
-; organic corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
+; C: fills the BG map with $FF in a spiral order (20x17). L3 pass: executed in BGB in 85 replay(s) of the organic
+; corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
 Map_SpiralWipeOut::
     ld a, $00                                     ; $0EFC
     ld hl, Gfx_WipeTile                           ; $0EFE
@@ -4397,7 +4396,7 @@ jr_000_0f90:
 ;     mode $01 state $08
 ; Address taken by: Map_SpiralWipeIn, Map_SpiralWipeOut
 ; ================================================================================================================
-; C: 16-byte tile used by the wipes. L3 pass 2026-10-26: read in BGB in 89 replay(s) of the organic corpus, modes 01
+; C: 16-byte tile used by the wipes. L3 pass: read in BGB in 89 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_WipeTile::
     INCBIN "data/bank_00/Gfx_WipeTile.2bpp" ; $0F9B, 16 bytes
@@ -4413,7 +4412,7 @@ Gfx_WipeTile::
 ; Listed in: Irq_Serial_HandlerTable
 ; ================================================================================================================
 ; C: developers' name SIOINT (the prototype's older builds, printer library at 2C:6AD5, the code the same; alias, I
-; for this ROM, owner 2026-11-23); serial interrupt body of the printer driver
+; for this ROM, owner); serial interrupt body of the printer driver
 Prn_SerialIrq::
     push af                                       ; $0FAB
     ldh a, [rSC]                                  ; $0FAC
@@ -4450,7 +4449,7 @@ jr_000_0fc0:
 ; Takes the address of: wPrnPollCnt
 ; ================================================================================================================
 ; C: developers' name SIOWATCHDOG (the prototype's older builds, printer library at 2C:6AEC, the code 97 % the same;
-; alias, I for this ROM, owner 2026-11-23); every 6th VBlank sends the status poll when the printer is idle
+; alias, I for this ROM, owner); every 6th VBlank sends the status poll when the printer is idle
 Prn_VBlankPoll::
     ld a, [wPrnState]                             ; $0FC2
     cp $01                                        ; $0FC5
@@ -4884,8 +4883,8 @@ jr_000_11ad:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; loads NR10-NR14 from Snd_UiEffect_Table; L3 unref: no routine of this build names it; bytes equal
-; to us_eu 00:11AE; evidence I (2026-11-02): the Japanese label Snd_UiEffect_Dead (00:10AC) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; to us_eu 00:11AE; evidence I: the Japanese label Snd_UiEffect_Dead (00:10AC) is I; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Snd_UiEffect_Dead::
     ld a, [wUiSfxRequest]                         ; $11AE
     and a                                         ; $11B1
@@ -4926,8 +4925,8 @@ Snd_UiEffect_Dead::
 ; Address taken by: Snd_UiEffect_Dead
 ; ================================================================================================================
 ; I: L3 same: the readers here (Snd_UiEffect_Dead) are the readers of the same name in the Japanese listing; bytes
-; equal to us_eu 00:11D2; evidence I (2026-11-02): the Japanese label Snd_UiEffect_Table (00:10D0) is I; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; equal to us_eu 00:11D2; evidence I: the Japanese label Snd_UiEffect_Table (00:10D0) is I; that something is never
+; used rests on the absence of evidence (the Japanese convention)
 Snd_UiEffect_Table::
     db $08, $0c, $10, $14, $18, $1c, $20, $24, $17, $78, $f1, $00, $c7, $17, $7d, $f1
     db $40, $c7, $1f, $7d, $f1, $40, $c7, $77, $60, $f3, $80, $c7, $7f, $60, $8b, $80
@@ -5390,9 +5389,8 @@ jr_000_1415:
 ; Shown on: mode $1F state $05, mode $1F state $09, mode $1F state $0A, mode $1F state $0B
 ; Address taken by: DjSnd_StepNoise
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by DjSnd_StepNoise. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
-; 1F:05, dj_editor 1F:09, dj_editor_sound2 1F:05, dj_editor_sound2 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 3 bytes, bytes; referenced by DjSnd_StepNoise. L3 pass: read in BGB in the scenarios dj_editor 1F:05,
+; dj_editor 1F:09, dj_editor_sound2 1F:05, dj_editor_sound2 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjSnd_StepNoise_Tbl1452::
     db $80, $88, $08
 
@@ -5565,9 +5563,9 @@ jr_000_14ed:
 ; Shown on: mode $1F state $03, mode $1F state $05, mode $1F state $08
 ; Address taken by: DjSnd_BuildWaveStaging
 ; ================================================================================================================
-; C: pointer table of the built-in waves. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
-; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0E 1F); C: the Japanese bytes
-; with relocated pointers only (every differing byte is in a word that ...
+; C: pointer table of the built-in waves. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the
+; core emulator (coverage/results/merged_state/cov.npz, first read in mode 0E 1F); C: the Japanese bytes with
+; relocated pointers only (every differing byte is in a word that maps through ...
 DjSnd_WavePtrs::
     db $f9, $14, $19, $15, $65, $d9
 
@@ -5578,7 +5576,7 @@ DjSnd_WavePtrs::
 ; Data: 32 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: 32 nibbles. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: 32 nibbles. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjSnd_WaveA::
     db $00, $00, $00, $00, $00, $00, $00, $00, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f
@@ -5591,8 +5589,8 @@ DjSnd_WaveA::
 ; Data: 32 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: 32 nibbles. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
-; the code: wave 2 of DjSnd_WavePtrs (00:13F1, read by the wave loader at 00:13D1)
+; C: 32 nibbles. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
+; wave 2 of DjSnd_WavePtrs (00:13F1, read by the wave loader at 00:13D1)
 DjSnd_WaveB::
     dw $0209
     dw $0604
@@ -6014,8 +6012,8 @@ Img_AndMaskTiles_Ptrs::
 ; Called by: Photo_LoadHotspotsTranslated_Far, Settings_LoadAnimTranslated_Far
 ; Takes the address of: wPhotoVectorRam
 ; ================================================================================================================
-; C: A<$80: A = photo_vector_ram[A]. L3 pass 2026-10-26: executed in BGB in 55 replay(s) of the organic corpus, modes
-; 0F 12 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: A<$80: A = photo_vector_ram[A]. L3 pass: executed in BGB in 55 replay(s) of the organic corpus, modes 0F 12 1A
+; (roms/jp_rev_a/experiments/l3_names/)
 Vec_GetPhotoVectorByte::
     push bc                                       ; $16EF
     push de                                       ; $16F0
@@ -6045,7 +6043,7 @@ jr_000_16fe:
 ; Calls: Photo_FindSlot_Far
 ; Writes: hFarcallAArg
 ; ================================================================================================================
-; C: A<$80: far call 02:444D. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
+; C: A<$80: far call 02:444D. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Vec_GetPhotoVectorByteFar::
     push bc                                       ; $1702
@@ -6248,8 +6246,8 @@ jr_000_17e3:
 ; Snd_PlayTagDigits
 ; Sound (bank 0, the requests to the driver of bank $1F): Splits the slot's image checksum (F34 = sum, F35 = xor
 ; of the 3,584 photo bytes, copied to $DA8F/$DA90) into four nibbles $DD03-$DD06 and requests sfx1 $10 = the
-; P.VOICE; BGB 2026-10-14: the four nibbles equal F34/F35 for the 21 copied stock pictures in the slide show
-; (P.VOICE option) and for a photo just shot and saved (README 16.27).
+; P.VOICE; BGB: the four nibbles equal F34/F35 for the 21 copied stock pictures in the slide show (P.VOICE option)
+; and for a photo just shot and saved (README 16.27).
 ; -- cross-references, generated from the code --
 ; Called by: Mode0D_State06_PlayInit, Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result,
 ;     Shoot_SavePanoramaShotA, Shoot_SavePanoramaShotB, Shoot_SavePhoto, SlidePlay_ShowNext
@@ -6257,8 +6255,8 @@ jr_000_17e3:
 ; Writes: wSndDurTabHi, wSndSfx10Digits
 ; ================================================================================================================
 ; C: splits the slot's image checksum (F34 = sum, F35 = xor of the 3,584 photo bytes, copied to $DA8F/$DA90) into four
-; nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB 2026-10-14: the four nibbles equal F34/F35 for the 21
-; copied stock pictures in the slide show (P.VOICE option) and for a ...
+; nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB: the four nibbles equal F34/F35 for the 21 copied stock
+; pictures in the slide show (P.VOICE option) and for a photo just ...
 Snd_PlayTagDigits::
     ld a, [wTagImageCheck]                        ; $17F6
     swap a                                        ; $17F9
@@ -6390,7 +6388,7 @@ jr_000_186a:
 ; Reads: wPrnAbort, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnState, wPrnSyncDone
 ; ================================================================================================================
 ; C: developers' name SIOPROC (the prototype's older builds, printer library at 2C:6B0B, the code the same; alias, I
-; for this ROM, owner 2026-11-23); one serial IRQ step of the printer packet state machine
+; for this ROM, owner); one serial IRQ step of the printer packet state machine
 Prn_SerialStep::
     ld a, [wPrnAbort]                             ; $1871
     and a                                         ; $1874
@@ -6448,7 +6446,7 @@ jr_000_18ac:
 ; Takes the address of: wPrnTxIdx
 ; ================================================================================================================
 ; C: developers' name PREAMBLETRANS (the prototype's older builds, printer library at 2C:6B49, the code the same;
-; alias, I for this ROM, owner 2026-11-23); sends $88 $33
+; alias, I for this ROM, owner); sends $88 $33
 Prn_SendSyncByte::
     ld hl, wPrnTxIdx                              ; $18AF
     ld c, [hl]                                    ; $18B2
@@ -6492,7 +6490,7 @@ Prn_SendSyncByte::
 ; Takes the address of: wPrnDataDone, wPrnHdrDone, wPrnTxIdx
 ; ================================================================================================================
 ; C: developers' name TRANSMIT (the prototype's older builds, printer library at 2C:6B6E, the code 95 % the same;
-; alias, I for this ROM, owner 2026-11-23); sends one header/data byte and adds it to the checksum
+; alias, I for this ROM, owner); sends one header/data byte and adds it to the checksum
 Prn_SendPacketByte::
     ; Send the byte, add it to the checksum.
     ld a, [wPrnTxIdx]                             ; $18D4
@@ -6613,7 +6611,7 @@ jr_000_1968:
 ; Writes: wPrnSrcPtr, wPrnTargetLen
 ; ================================================================================================================
 ; C: developers' name FORRETRY_DATATRANS (the prototype's older builds, printer library at 2C:6C0F, the code the same;
-; alias, I for this ROM, owner 2026-11-23); restores length and pointer for the next section
+; alias, I for this ROM, owner); restores length and pointer for the next section
 Prn_RestoreHeaderPtr::
     ld a, [wPrnHdrLen]                            ; $1975
     ld [wPrnTargetLen], a                         ; $1978
@@ -6636,7 +6634,7 @@ Prn_RestoreHeaderPtr::
 ; Takes the address of: wPrnChecksum, wPrnChkIdx
 ; ================================================================================================================
 ; C: developers' name TRANSCHECKSUM (the prototype's older builds, printer library at 2C:6C28, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_SendChecksumByte::
     ld c, a                                       ; $198E
     ld b, $00                                     ; $198F
@@ -6665,7 +6663,7 @@ Prn_SendChecksumByte::
 ; Takes the address of: wPrnTrailCnt
 ; ================================================================================================================
 ; C: developers' name TRANSDUMMY (the prototype's older builds, printer library at 2C:6C3F, the code the same; alias,
-; I for this ROM, owner 2026-11-23); two dummy bytes after the checksum; reads device id
+; I for this ROM, owner); two dummy bytes after the checksum; reads device id
 Prn_SendTrailerByte::
     ldh a, [rSB]                                  ; $19A5
     ld [wPrnDevId], a                             ; $19A7
@@ -6697,7 +6695,7 @@ Prn_SendTrailerByte::
 ; Writes: wPrinterPrevStatus, wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name GETPRINTERSTATUS (the prototype's older builds, printer library at 2C:6C59, the code 90 % the
-; same; alias, I for this ROM, owner 2026-11-23); end of packet: stores the status byte and sets the engine state
+; same; alias, I for this ROM, owner); end of packet: stores the status byte and sets the engine state
 Prn_ReceiveStatus::
     ld a, [wPrnPktType]                           ; $19BF
     ld [wPrnLastType], a                          ; $19C2
@@ -6759,7 +6757,7 @@ jr_000_19ff:
 ; Jumped to from: Prn_ReceiveStatus, Prn_SerialStep
 ; ================================================================================================================
 ; C: RET shared by the status-byte tail of Prn_SerialStep (taken when the abort flag DC3C is set) (branch target; code
-; read 2026-10-19)
+; read)
 Prn_ReceiveStatus_Ret::
     ret                                           ; $1A0C
 
@@ -6771,9 +6769,9 @@ Prn_ReceiveStatus_Ret::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1A0D; evidence I (2026-11-02):
-; the Japanese label Prn_StopSerial_Dead (00:190B) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1A0D; evidence I: the Japanese
+; label Prn_StopSerial_Dead (00:190B) is I; that something is never used rests on the absence of evidence (the
+; Japanese convention)
 Prn_StopSerial_Dead::
     xor a                                         ; $1A0D
     ldh [rSC], a                                  ; $1A0E
@@ -6786,7 +6784,7 @@ Prn_StopSerial_Dead::
 ; Jumped to from: Prn_SerialStep
 ; ================================================================================================================
 ; C: RET at 190E shared by the live sync-byte and packet-byte branches of Prn_SerialStep (the dead Prn_StopSerial_Dead
-; bytes sit around it) (branch target; code read 2026-10-19)
+; bytes sit around it) (branch target; code read)
 Prn_SerialStep_Exit::
     ret                                           ; $1A10
 
@@ -6798,9 +6796,9 @@ Prn_SerialStep_Exit::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1A11; evidence I (2026-11-02):
-; the Japanese label Prn_StopSerial2_Dead (00:190F) is I; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1A11; evidence I: the Japanese
+; label Prn_StopSerial2_Dead (00:190F) is I; that something is never used rests on the absence of evidence (the
+; Japanese convention)
 Prn_StopSerial2_Dead::
     xor a                                         ; $1A11
     ldh [rSC], a                                  ; $1A12
@@ -6817,7 +6815,7 @@ Prn_StopSerial2_Dead::
 ; Writes: wPrnDevId, wPrnState, wPrnStatus
 ; ================================================================================================================
 ; C: developers' name SIOINITIALIZE (the prototype's older builds, printer library at 2C:6CE5, the code 90 % the same;
-; alias, I for this ROM, owner 2026-11-23); clears serial and state; status = $FF
+; alias, I for this ROM, owner); clears serial and state; status = $FF
 Prn_EngineStop::
     xor a                                         ; $1A16
     ldh [rSB], a                                  ; $1A17
@@ -6840,7 +6838,7 @@ Prn_EngineStop::
 ; Writes: wPrnIrqSeen, wPrnTxBusy, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name SIOFLAGINIT (the prototype's older builds, printer library at 2C:6CFD, the code the same; alias,
-; I for this ROM, owner 2026-11-23)
+; I for this ROM, owner)
 Prn_ClearTxFlags::
     xor a                                         ; $1A29
     ld [wPrnTxPhase], a                           ; $1A2A
@@ -6858,7 +6856,7 @@ Prn_ClearTxFlags::
 ;     (+ 1 more)
 ; ================================================================================================================
 ; C: developers' name CLEARFLAGS (the prototype's older builds, printer library at 2C:6D07, the code 96 % the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_ResetPacketState::
     xor a                                         ; $1A33
     ld [wPrnSyncDone], a                          ; $1A34
@@ -6888,7 +6886,7 @@ Prn_ResetPacketState::
 ; Reads: wPrnLastType, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name CONNECTPRN (the prototype's older builds, printer library at 2C:6D27, the code the same; alias,
-; I for this ROM, owner 2026-11-23); queues the INITIALIZE command (A=0 ready)
+; I for this ROM, owner); queues the INITIALIZE command (A=0 ready)
 Prn_SendInit::
     ld a, [wPrnTxBusy]                            ; $1A56
     and a                                         ; $1A59
@@ -6923,7 +6921,7 @@ jr_000_1a6b:
 ; Writes: wPrnLastType, wPrnPollCnt, wPrnState
 ; ================================================================================================================
 ; C: developers' name CHECKENDOFTRANS (the prototype's older builds, printer library at 2C:6D42, the code 81 % the
-; same; alias, I for this ROM, owner 2026-11-23); completion routine: carry = packet must be re-sent
+; same; alias, I for this ROM, owner); completion routine: carry = packet must be re-sent
 Prn_CheckTxDone::
     ld a, [wPrnTxPhase]                           ; $1A71
     cp $02                                        ; $1A74
@@ -6969,9 +6967,9 @@ jr_000_1aa2:
 ; Writes: wPrnLastType, wPrnState
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1AA4; evidence I (2026-11-02):
-; the Japanese label Prn_Unused19A2 (00:19A2) is I; that something is never used rests on the absence of evidence (the
-; Japanese convention)
+; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1AA4; evidence I: the Japanese
+; label Prn_Unused19A2 (00:19A2) is I; that something is never used rests on the absence of evidence (the Japanese
+; convention)
 Prn_Unused1AA4::
     xor a                                         ; $1AA4
     ld [wPrnLastType], a                          ; $1AA5
@@ -7005,7 +7003,7 @@ jr_000_1ab0:
 ; Reads: wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name INSTRUCTPRN (the prototype's older builds, printer library at 2C:6D85, the code 94 % the same;
-; alias, I for this ROM, owner 2026-11-23); queues the PRINT command; returns $F0 while busy
+; alias, I for this ROM, owner); queues the PRINT command; returns $F0 while busy
 Prn_SendPrint::
     ld a, [wPrnState]                             ; $1AB4
     cp $01                                        ; $1AB7
@@ -7149,7 +7147,7 @@ jr_000_1b4a:
 ; Takes the address of: wPrnChunkCnt
 ; ================================================================================================================
 ; C: BC = length, HL = source: Prn_QueueData then Prn_StartTransmit (shared tail of the DATA packet cases) (branch
-; target; code read 2026-10-19)
+; target; code read)
 Prn_SendData_QueueAndStart::
     call Prn_QueueData                            ; $1B4D
     jp Prn_StartTransmit                          ; $1B50
@@ -7189,7 +7187,7 @@ jr_000_1b53:
 ; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
 ; ================================================================================================================
 ; C: next band chunk: last chunk when the counter DC3E = 1, else length $0280 or the table value at DBEC (branch
-; target; code read 2026-10-19)
+; target; code read)
 Prn_SendData_NextChunk::
     ld a, [hl]                                    ; $1B78
 
@@ -7252,7 +7250,7 @@ jr_000_1baa:
 ; Reads: wPrnDataPtr
 ; ================================================================================================================
 ; C: reload HL from the data pointer DC1F:DC20 and queue (retry sends the same chunk, otherwise the pointer was
-; advanced by $0280) (branch target; code read 2026-10-19)
+; advanced by $0280) (branch target; code read)
 Prn_SendData_QueueFromPtr::
     ld a, [wPrnDataPtr]                           ; $1BC2
     ld l, a                                       ; $1BC5
@@ -7271,7 +7269,7 @@ Prn_SendData_QueueFromPtr::
 ; Writes: wPrnAbort, wPrnHasData, wPrnTxBusy
 ; ================================================================================================================
 ; C: status bit 4 (packet error): sets the abort flag DC3C, clears has-data DC2C and busy DC3B (branch target; code
-; read 2026-10-19)
+; read)
 Prn_SendData_Abort::
     push af                                       ; $1BCD
     ld a, $01                                     ; $1BCE
@@ -7294,7 +7292,7 @@ jr_000_1bd4:
 ; Calls: Prn_QueueDataEnd
 ; Reads: wPrnLastChunk, wPrnStatus
 ; ================================================================================================================
-; C: RET with A = $F0 (printer engine busy) (branch target; code read 2026-10-19)
+; C: RET with A = $F0 (printer engine busy) (branch target; code read)
 Prn_SendData_RetBusy::
     ret                                           ; $1BDD
 
@@ -7319,9 +7317,9 @@ jr_000_1bde:
 ; Reads: wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1BED; evidence I (2026-11-02):
-; the Japanese label Prn_SendBreak_Dead (00:1AEB) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1BED; evidence I: the Japanese
+; label Prn_SendBreak_Dead (00:1AEB) is I; that something is never used rests on the absence of evidence (the Japanese
+; convention)
 Prn_SendBreak_Dead::
     ld a, [wPrnState]                             ; $1BED
     cp $01                                        ; $1BF0
@@ -7374,7 +7372,7 @@ jr_000_1c14:
 ; Reads: wPrnState, wPrnStatus, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name NULTRANSPRN (the prototype's older builds, printer library at 2C:6EE9, the code the same; alias,
-; I for this ROM, owner 2026-11-23); queues the INQUIRY command (status poll)
+; I for this ROM, owner); queues the INQUIRY command (status poll)
 Prn_SendInquiry::
     ld a, [wPrnState]                             ; $1C20
     cp $01                                        ; $1C23
@@ -7421,7 +7419,7 @@ jr_000_1c3c:
 ; Writes: wPrnHasData, wPrnHdrLen, wPrnHdrPtr, wPrnPktType, wPrnSrcPtr, wPrnTargetLen, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name INITDATATRANS (the prototype's older builds, printer library at 2C:6F11, the code the same;
-; alias, I for this ROM, owner 2026-11-23); A = type
+; alias, I for this ROM, owner); A = type
 Prn_QueuePacket::
     ld [wPrnPktType], a                           ; $1C48
     ld a, d                                       ; $1C4B
@@ -7453,7 +7451,7 @@ Prn_QueuePacket::
 ; Address taken by: Prn_SendSyncByte, Prn_StartTransmit
 ; ================================================================================================================
 ; C: developers' name PREAMBLEDATA (the prototype's older builds, printer library at 2C:6F3C, the code the same;
-; alias, I for this ROM, owner 2026-11-23); $88 $33
+; alias, I for this ROM, owner); $88 $33
 Prn_SyncBytes::
     dw $3388
 
@@ -7466,7 +7464,7 @@ Prn_SyncBytes::
 ; Address taken by: Prn_QueueInit
 ; ================================================================================================================
 ; C: developers' name PACKET1 (the prototype's older builds, printer library at 2C:6F3E, the code the same; alias, I
-; for this ROM, owner 2026-11-23); INITIALIZE packet
+; for this ROM, owner); INITIALIZE packet
 Prn_PktInit::
     db $01, $00, $00, $00, $01, $00, $00, $00
 
@@ -7479,7 +7477,7 @@ Prn_PktInit::
 ; Address taken by: Prn_QueuePrint
 ; ================================================================================================================
 ; C: developers' name PACKET2 (the prototype's older builds, printer library at 2C:6F46, the code the same; alias, I
-; for this ROM, owner 2026-11-23); PRINT header bytes
+; for this ROM, owner); PRINT header bytes
 Prn_PktPrintHdr::
     db $02, $00, $04, $00
 
@@ -7492,7 +7490,7 @@ Prn_PktPrintHdr::
 ; Address taken by: Prn_QueueData, Prn_QueueDataEnd
 ; ================================================================================================================
 ; C: developers' name PACKET6 (the prototype's older builds, printer library at 2C:6F4A, the code the same; alias, I
-; for this ROM, owner 2026-11-23); empty DATA packet (end of data)
+; for this ROM, owner); empty DATA packet (end of data)
 Prn_PktDataEnd::
     db $04, $00, $00, $00, $04, $00, $00, $00
 
@@ -7504,7 +7502,7 @@ Prn_PktDataEnd::
 ; Address taken by: Unused_Prn_QueueBreak
 ; ================================================================================================================
 ; C: developers' name PACKET4 (the prototype's older builds, printer library at 2C:6F52, the code the same; alias, I
-; for this ROM, owner 2026-11-23)
+; for this ROM, owner)
 Prn_PktBreak::
     db $08, $00, $00, $00, $08, $00, $00, $00
 
@@ -7516,7 +7514,7 @@ Prn_PktBreak::
 ; Address taken by: Prn_QueueInquiry
 ; ================================================================================================================
 ; C: developers' name PACKET5 (the prototype's older builds, printer library at 2C:6F5A, the code the same; alias, I
-; for this ROM, owner 2026-11-23)
+; for this ROM, owner)
 Prn_PktInquiry::
     db $0f, $00, $00, $00, $0f, $00, $00, $00
 
@@ -7528,7 +7526,7 @@ Prn_PktInquiry::
 ; Called by: Prn_SendInit
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET1 (the prototype's older builds, printer library at 2C:6F62, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_QueueInit::
     ld a, $01                                     ; $1C99
     ld d, $00                                     ; $1C9B
@@ -7551,7 +7549,7 @@ Prn_QueueInit::
 ; Takes the address of: wPrnPktBuf
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the
-; same; alias, I for this ROM, owner 2026-11-23); builds the PRINT body from sheets / margin / palette / intensity
+; same; alias, I for this ROM, owner); builds the PRINT body from sheets / margin / palette / intensity
 Prn_QueuePrint::
     ld a, $02                                     ; $1CA6
     ld d, $00                                     ; $1CA8
@@ -7616,7 +7614,7 @@ Prn_AddToChecksumDE::
 ; Takes the address of: wPrnPktBuf
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_QueueData::
     ld a, l                                       ; $1CFD
     ld [wPrnDataPtr], a                           ; $1CFE
@@ -7651,9 +7649,9 @@ Prn_QueueData::
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendBreak_Dead
 ; ================================================================================================================
-; I: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).;
-; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests on the
-; absence of evidence (the Japanese convention)
+; I: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).; evidence I: the
+; name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
+; convention)
 Unused_Prn_QueueBreak::
     ld a, $04                                     ; $1D31
     ld d, $00                                     ; $1D33
@@ -7670,7 +7668,7 @@ Unused_Prn_QueueBreak::
 ; Called by: Prn_SendInquiry
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET5 (the prototype's older builds, printer library at 2C:700A, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_QueueInquiry::
     ld a, $05                                     ; $1D3E
     ld d, $00                                     ; $1D40
@@ -7688,7 +7686,7 @@ Prn_QueueInquiry::
 ; Called by: Prn_SendData_RetBusy
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET6 (the prototype's older builds, printer library at 2C:7017, the code 91 % the
-; same; alias, I for this ROM, owner 2026-11-23)
+; same; alias, I for this ROM, owner)
 Prn_QueueDataEnd::
     ld a, $06                                     ; $1D4B
     ld d, $01                                     ; $1D4D
@@ -7701,13 +7699,13 @@ Prn_QueueDataEnd::
 ; ================================================================================================================
 ; Unused_Prn_Ret
 ; Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as
-; code tagged unused (owner decision 2026-10-26, README 13.6).
+; code tagged unused (owner decision, README 13.6).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).;
-; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used rests on the
-; absence of evidence (the Japanese convention)
+; I: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).; evidence I: the
+; name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
+; convention)
 Unused_Prn_Ret::
     ret                                           ; $1D58
 
@@ -7725,7 +7723,7 @@ Unused_Prn_Ret::
 ; Writes: wPrnLastType, wPrnState, wPrnTxBusy, wPrnTxIdx, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same;
-; alias, I for this ROM, owner 2026-11-23); starts the queued packet and sends the first sync byte
+; alias, I for this ROM, owner); starts the queued packet and sends the first sync byte
 Prn_StartTransmit::
     ld a, [wPrnState]                             ; $1D59
     cp $01                                        ; $1D5C
@@ -8256,8 +8254,8 @@ jr_000_1fd8:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 16 bytes identical to 1FA2; no reader found; L3 unref: no routine of this build names it; bytes equal to us_eu
-; 00:1FE0; evidence I (2026-11-02): the Japanese label Blit_MaskTbl_Copy_Dead (00:1EDE) is I; that something is never
-; used rests on the absence of evidence (the Japanese convention)
+; 00:1FE0; evidence I: the Japanese label Blit_MaskTbl_Copy_Dead (00:1EDE) is I; that something is never used rests on
+; the absence of evidence (the Japanese convention)
 Blit_MaskTbl_Copy_Dead::
     db $ff, $7f, $3f, $1f, $0f, $07, $03, $01, $ff, $80, $c0, $e0, $f0, $f8, $fc, $fe
 
@@ -8269,8 +8267,8 @@ Blit_MaskTbl_Copy_Dead::
 ; -- cross-references, generated from the code --
 ; Called by: Blit_BuildPatchList
 ; ================================================================================================================
-; C: computes the tile address for one cell through the row table 00:2170 and stores a patch record. L3 pass
-; 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: computes the tile address for one cell through the row table 00:2170 and stores a patch record. L3 pass: executed
+; in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_MakePatchEntry::
     push de                                       ; $1FF0
     ld a, c                                       ; $1FF1
@@ -8319,8 +8317,8 @@ Blit_MakePatchEntry::
 ; Writes: hBlitDstTiles, hBlitRows
 ; Takes the address of: hBlitWidth, wBlitPatchList
 ; ================================================================================================================
-; C: builds the 5-byte patch list at $C800 for the destination rectangle. L3 pass 2026-10-26: executed in BGB in 7
-; replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: builds the 5-byte patch list at $C800 for the destination rectangle. L3 pass: executed in BGB in 7 replay(s) of
+; the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_BuildPatchList::
     push bc                                       ; $201C
     ld hl, hBlitWidth                             ; $201D
@@ -8380,8 +8378,8 @@ jr_000_203b:
 ; Writes: hBlitLeftMask, hBlitRightMask, hBlitShiftPage, hBlitSrcTiles, hBlitStride
 ; Takes the address of: hBlitWidth
 ; ================================================================================================================
-; C: derives the shift page and the left / right edge masks from the x offset and width. L3 pass 2026-10-26: executed
-; in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: derives the shift page and the left / right edge masks from the x offset and width. L3 pass: executed in BGB in 7
+; replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_PrepareMasks::
     ld a, b                                       ; $2053
     and $07                                       ; $2054
@@ -8455,8 +8453,8 @@ jr_000_209f:
 ; Shown on: mode $10 state $03, mode $11 state $04
 ; Address taken by: Blit_PrepareMasks
 ; ================================================================================================================
-; C: 8 byte mask table indexed by x mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes
-; 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: 8 byte mask table indexed by x mod 8. L3 pass: read in BGB in 7 replay(s) of the organic corpus, modes 10 11
+; (roms/jp_rev_a/experiments/l3_names/)
 Blit_LeftMaskTbl::
     db $ff, $7f, $3f, $1f, $0f, $07, $03, $01
 
@@ -8468,8 +8466,8 @@ Blit_LeftMaskTbl::
 ; Shown on: mode $10 state $03, mode $11 state $04
 ; Address taken by: Blit_PrepareMasks
 ; ================================================================================================================
-; C: 9 byte mask table indexed by (x+w) mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus,
-; modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: 9 byte mask table indexed by (x+w) mod 8. L3 pass: read in BGB in 7 replay(s) of the organic corpus, modes 10 11
+; (roms/jp_rev_a/experiments/l3_names/)
 Blit_RightMaskTbl::
     db $ff, $80, $c0, $e0, $f0, $f8, $fc, $fe
 
@@ -8750,8 +8748,7 @@ Blit_ImagePass::
 ; Takes the address of: hBlitLeftMask, hBlitRightMask
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines (branch target; code read
-; 2026-10-19)
+; C: loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines (branch target; code read)
 Blit_ImagePass_Loop::
     ; Clear the plane bytes of the row's first record.
     push af                                       ; $21B5
@@ -8948,9 +8945,9 @@ jr_000_225f:
 ; Data: 36 bytes
 ; Address taken by: Blit_MakePatchEntry
 ; ================================================================================================================
-; C: 18 words: pointer to the VRAM address row of each tile row. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the
-; organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/); C: the Japanese bytes with relocated pointers
-; only (every differing byte is in a word that maps through the byte map)
+; C: 18 words: pointer to the VRAM address row of each tile row. L3 pass: read in BGB in 7 replay(s) of the organic
+; corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/); C: the Japanese bytes with relocated pointers only (every
+; differing byte is in a word that maps through the byte map)
 Blit_TileRowPtrTbl::
     dw Blit_TileAddrTbl
     dw Blit_TileAddrTbl + $28
@@ -8978,8 +8975,8 @@ Blit_TileRowPtrTbl::
 ; Data: binary (720 bytes, INCBIN)
 ; Listed in: Blit_TileRowPtrTbl
 ; ================================================================================================================
-; C: 18 rows x 20 words: low/high byte of the VRAM address of each tile cell (2 bytes per entry). L3 pass 2026-10-26:
-; read in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: 18 rows x 20 words: low/high byte of the VRAM address of each tile cell (2 bytes per entry). L3 pass: read in BGB
+; in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_TileAddrTbl::
     INCBIN "data/bank_00/Blit_TileAddrTbl.bin" ; $2296, 720 bytes
 
@@ -9159,7 +9156,7 @@ jr_000_25e6:
 ; ================================================================================================================
 ; I: variant of the adder that also adds D to the tile number; unreferenced; L3 unref: no routine of this build names
 ; it; Gold: the international block 00:25F3 with 1 byte changed (its operand into bank 02 moved by +$17: the table is
-; at 02:6F2D here) (L3, 2026-11-02); evidence I (2026-11-02): the ...
+; at 02:6F2D here) (L3); evidence I: the Japanese label ...
 Oam_AddMetaTile_B02_6F2D_Dead::
     push bc                                       ; $25F3
     push de                                       ; $25F4
@@ -9213,8 +9210,8 @@ Oam_AddMetaTile_B02_52D4::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant with tile offset; unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu
-; 00:2625; evidence I (2026-11-02): the Japanese label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; 00:2625; evidence I: the Japanese label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Oam_AddMetaTile_B01_5D2B_Dead::
     push bc                                       ; $2625
     push de                                       ; $2626
@@ -9242,8 +9239,8 @@ Oam_AddMetaTile_B01_5D2B_Dead::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant with tile offset; unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu
-; 00:263E; evidence I (2026-11-02): the Japanese label Oam_AddMetaTile_B01_4000_Dead (00:253C) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; 00:263E; evidence I: the Japanese label Oam_AddMetaTile_B01_4000_Dead (00:253C) is I; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Oam_AddMetaTile_B01_4000_Dead::
     push bc                                       ; $263E
     push de                                       ; $263F
@@ -9465,8 +9462,8 @@ jr_000_2719:
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================
-; C: two bytes through the table at $37xx -> one 2-bit value (b + 2*c). L3 pass 2026-10-26: executed in BGB in 3
-; replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: two bytes through the table at $37xx -> one 2-bit value (b + 2*c). L3 pass: executed in BGB in 3 replay(s) of the
+; organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Img_PairLookup::
     push bc                                       ; $271D
     push hl                                       ; $271E
@@ -9496,8 +9493,8 @@ Img_PairLookup::
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================
-; C: packs four rows of 2-bit values into BC after adding the dither offsets D / E. L3 pass 2026-10-26: executed in
-; BGB in 3 replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: packs four rows of 2-bit values into BC after adding the dither offsets D / E. L3 pass: executed in BGB in 3
+; replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Img_PackQuadBits::
     ld bc, $0000                                  ; $2733
     ld a, $04                                     ; $2736
@@ -9578,7 +9575,7 @@ jr_000_2777:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Img_ReduceTo64x56_ColLoop
 ; ================================================================================================================
-; C: row-group loop top of the 64x56 reducer (B = 2, C = 8 reloaded) (branch target; code read 2026-10-19)
+; C: row-group loop top of the 64x56 reducer (B = 2, C = 8 reloaded) (branch target; code read)
 Img_ReduceTo64x56_RowLoop::
     push bc                                       ; $277C
     ld b, $02                                     ; $277D
@@ -9594,7 +9591,7 @@ Img_ReduceTo64x56_RowLoop::
 ; Takes the address of: wReducerAccum
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: column loop top of the 64x56 reducer (C = 8 reloaded, B counts down) (branch target; code read 2026-10-19)
+; C: column loop top of the 64x56 reducer (C = 8 reloaded, B counts down) (branch target; code read)
 Img_ReduceTo64x56_ColLoop::
     ld c, $08                                     ; $277F
     push hl                                       ; $2781
@@ -9788,7 +9785,7 @@ jr_000_2855:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Img_ReduceQuadrantTo4x4Tiles_ColLoop
 ; ================================================================================================================
-; C: row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded) (branch target; code read 2026-10-19)
+; C: row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded) (branch target; code read)
 Img_ReduceQuadrantTo4x4Tiles_RowLoop::
     push bc                                       ; $285A
     ld b, $02                                     ; $285B
@@ -9804,7 +9801,7 @@ Img_ReduceQuadrantTo4x4Tiles_RowLoop::
 ; Takes the address of: wReducerAccum
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read 2026-10-19)
+; C: column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read)
 Img_ReduceQuadrantTo4x4Tiles_ColLoop::
     ; One source tile row of the quadrant: 4 destination tiles, each from 2 source tiles side by side.
     ld c, $04                                     ; $285D
@@ -9950,8 +9947,7 @@ jr_000_28f2:
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
 ; C: every other pair of lines, 2 x 2 blocks: 64 x 28 to $C000-$C1BF (6 callers in bank 06, the FUSION preview). L3
-; pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; pass: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Img_ReduceAlternateLinePairs::
     push bc                                       ; $28F6
     push de                                       ; $28F7
@@ -9994,7 +9990,7 @@ jr_000_2915:
 ; Takes the address of: wReducerAccum
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read 2026-10-19)
+; C: row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read)
 Img_ReduceAlternateLinePairs_RowLoop::
     ; Two source tile rows, the upper (B = 2) then the lower; 8 cells across.
     push bc                                       ; $291A
@@ -10179,8 +10175,8 @@ Img_CombineNibbleMap::
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceAlternateLinePairs_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop
 ; ================================================================================================================
-; C: adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the
-; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass: executed in BGB in 19 replay(s) of the organic
+; corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Img_QuantizeBlockRound::
     push de                                       ; $29DA
     ld de, $000c                                  ; $29DB
@@ -10242,8 +10238,8 @@ jr_000_29e3:
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceTo64x56_ColLoop
 ; ================================================================================================================
-; C: same with the dither offsets D / E. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus,
-; modes 12 1E (roms/jp_rev_a/experiments/l3_names/)
+; C: same with the dither offsets D / E. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12 1E
+; (roms/jp_rev_a/experiments/l3_names/)
 Img_QuantizeBlockDither::
     ld bc, $0000                                  ; $2A27
     ld a, $02                                     ; $2A2A
@@ -10311,8 +10307,8 @@ jr_000_2a6c:
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far, Photo_StoreImage_Far
 ; ================================================================================================================
-; C: draws the thumbnail frame and the bottom line at pixel row 27. L3 pass 2026-10-26: executed in BGB in 3 replay(s)
-; of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: draws the thumbnail frame and the bottom line at pixel row 27. L3 pass: executed in BGB in 3 replay(s) of the
+; organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Thumb_DrawFrame::
     push bc                                       ; $2A71
     push de                                       ; $2A72
@@ -10503,8 +10499,8 @@ Thumb_CopyBadgeTbl::
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: calls 1F:7FF6 (sound init) from bank 0. L3 pass 2026-10-26: executed in BGB in 204 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: calls 1F:7FF6 (sound init) from bank 0. L3 pass: executed in BGB in 204 replay(s) of the organic corpus, modes 00
+; (roms/jp_rev_a/experiments/l3_names/)
 Snd_Init_Tramp::
     ldh a, [hRomBankShadow]                       ; $2B25
     push af                                       ; $2B27
@@ -10914,7 +10910,7 @@ jr_000_2ca6:
 ; Reads: wLnkCancelSent, wLnkCmdRx, wLnkCmdTx, wLnkInitiator, wLnkReadySent, wLnkReadyTx, wLnkStage
 ; Writes: wLnkCancelSent, wLnkCmdRx, wLnkHalfDone, wLnkPages, wLnkReadySent, wLnkReadyTx, wLnkSlot, wLnkStage
 ; ================================================================================================================
-; C: connected: bulk data / sync exchange. L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:08,
+; C: connected: bulk data / sync exchange. L3 pass: executed in BGB in the scenarios link_exchange 0E:08,
 ; link_exchange 0E:0B, link_exchange 0E:10, link_exchange 0E:12 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_Irq_Connected::
     ld a, [wLnkStage]                             ; $2CC8
@@ -11155,7 +11151,7 @@ Link_Irq_Abort::
 ;     (+ 6 more)
 ; ================================================================================================================
 ; C: A = 0 on both paths: clears the link state bytes DC43-DC5E and SB/SC, sets DC4C/DC4D = $FF, masks the serial and
-; timer interrupts (IE and $F3), DC4E = 1, then Link_Irq_Exit (branch target; code read 2026-10-19)
+; timer interrupts (IE and $F3), DC4E = 1, then Link_Irq_Exit (branch target; code read)
 Link_Irq_Abort_ClearState::
     ld [wLnkConnected], a                         ; $2DF5
     ld [wLnkTurn], a                              ; $2DF8
@@ -11194,8 +11190,8 @@ Link_Irq_Abort_ClearState::
 ; Reads: wLnkTurn
 ; Writes: wLnkTurn
 ; ================================================================================================================
-; C: re-arms the timer for the next byte. L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:01,
-; link_exchange 0E:08, link_exchange 0E:0B, link_exchange 0E:10 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: re-arms the timer for the next byte. L3 pass: executed in BGB in the scenarios link_exchange 0E:01, link_exchange
+; 0E:08, link_exchange 0E:0B, link_exchange 0E:10 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_Irq_StartTimer::
     ld a, SCF_START                               ; $2E37
     ldh [rSC], a                                  ; $2E39
@@ -11500,13 +11496,13 @@ jr_000_2f76:
 ; ================================================================================================================
 ; Unused_Delay_BC
 ; Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls
-; it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
+; it; assembled as code tagged unused (owner decision, README 13.6).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).; evidence I (2026-11-02): the name says it is unused / never loaded; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; I: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README
+; 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of
+; evidence (the Japanese convention)
 Unused_Delay_BC::
     dec bc                                        ; $2F84
     ld a, b                                       ; $2F85
@@ -11524,8 +11520,8 @@ Unused_Delay_BC::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: ASCII 'MAIN PASS',0 right after Delay_BC; no immediate load of its address in the trace; L3 unref: no routine of
-; this build names it; bytes equal to us_eu 00:2F8A; evidence I (2026-11-02): the Japanese label Unused_Str_MainPass
-; (00:2E88) is I; that something is never used rests on the absence of ...
+; this build names it; bytes equal to us_eu 00:2F8A; evidence I: the Japanese label Unused_Str_MainPass (00:2E88) is
+; I; that something is never used rests on the absence of evidence (the ...
 Unused_Str_MainPass::
     db "MAIN PASS", $00
 
@@ -11715,8 +11711,8 @@ Mode_Table::
 ;     Mode12_State07_ToolsSlideIn, Mode12_State08_ToolsMenu, Mode14_State04_OptionsPage,
 ;     Mode1C_State04_OptionsMenu, Mode1C_State06_OptionToggle
 ; ================================================================================================================
-; C: 16 signed deltas added to scroll Y per frame for the popup slide (03:43EF). L3 pass 2026-10-26: read in BGB in 91
-; replay(s) of the organic corpus, modes 09 0A 12 14 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: 16 signed deltas added to scroll Y per frame for the popup slide (03:43EF). L3 pass: read in BGB in 91 replay(s)
+; of the organic corpus, modes 09 0A 12 14 1C (roms/jp_rev_a/experiments/l3_names/)
 Slide_ScyDeltaTbl::
     db $ff, $fa, $f7, $fa, $ff, $03, $04, $03, $00, $ff, $fe, $ff, $00, $00, $01, $00
 
@@ -11732,8 +11728,7 @@ Slide_ScyDeltaTbl::
 ;     Mode0A_State08_PageDown (+ 7 more)
 ; ================================================================================================================
 ; C: auto: 48 bytes, bytes; referenced by Mode09_State03_PageLeft, Mode09_State04_PageRight, Mode09_State05_PageUp. L3
-; pass 2026-10-26: read in BGB in 66 replay(s) of the organic corpus, modes 09 0A 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; pass: read in BGB in 66 replay(s) of the organic corpus, modes 09 0A 14 (roms/jp_rev_a/experiments/l3_names/)
 Mode09_State03_PageLeft_Tbl30B7::
     db $ff, $fa, $f7, $fa, $ff, $03, $04, $03, $00, $ff, $fe, $ff, $00, $00, $01, $00
     db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $00, $00, $04, $04
@@ -11750,8 +11745,8 @@ Mode09_State03_PageLeft_Tbl30B7::
 ;     CommentEditor_SlidePanelOut, DjPanel_SlideIn, DjPanel_SlideOut, HotSpotEd_DialogSlideIn,
 ;     HotSpotEd_DialogSlideOut (+ 8 more)
 ; ================================================================================================================
-; C: 36 deltas added to window Y per frame for the window slide (03:5F55). L3 pass 2026-10-26: read in BGB in 25
-; replay(s) of the organic corpus, modes 10 11 12 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: 36 deltas added to window Y per frame for the window slide (03:5F55). L3 pass: read in BGB in 25 replay(s) of the
+; organic corpus, modes 10 11 12 1A (roms/jp_rev_a/experiments/l3_names/)
 Slide_WyDeltaTbl::
     db $18, $16, $0b, $02, $ff, $fd, $fa, $f9, $fa, $ff, $07, $09, $06, $02, $00, $00
     db $ff, $fe, $fe, $ff, $00, $03, $03, $01, $00, $00, $00, $00, $ff, $00, $00, $01
@@ -12108,8 +12103,8 @@ jr_000_32c9:
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
-; C: A -> D (high nibble) and E (low nibble << 4); BGB watchpoint pass 2026-10-25: ran only in mode 1D (1840 hits in 2
-; runs: 1D:03 x1840; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: A -> D (high nibble) and E (low nibble << 4); BGB watchpoint pass: ran only in mode 1D (1840 hits in 2 runs:
+; 1D:03 x1840; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_SplitNibbles::
     push af                                       ; $32D1
     swap a                                        ; $32D2
@@ -12130,7 +12125,7 @@ Mode1D_SplitNibbles::
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
-; C: A -> DE; BGB watchpoint pass 2026-10-25: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
+; C: A -> DE; BGB watchpoint pass: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ByteToDE::
     push af                                       ; $32DE
@@ -12147,8 +12142,8 @@ Mode1D_ByteToDE::
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
-; C: A and 3 selects a 4-byte entry of a source table; returns DE; BGB watchpoint pass 2026-10-25: ran only in mode 1D
-; (2112 hits in 2 runs: 1D:03 x2112; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: A and 3 selects a 4-byte entry of a source table; returns DE; BGB watchpoint pass: ran only in mode 1D (2112 hits
+; in 2 runs: 1D:03 x2112; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ReadSrcEntry::
     and $03                                       ; $32E4
     sla a                                         ; $32E6
@@ -12173,7 +12168,7 @@ Mode1D_ReadSrcEntry::
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
-; C: reads [HL] of bank A into C; BGB watchpoint pass 2026-10-25: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
+; C: reads [HL] of bank A into C; BGB watchpoint pass: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ReadByteFromBank::
     bit 7, h                                      ; $32F4
@@ -12276,7 +12271,7 @@ jr_000_3333:
 ; ================================================================================================================
 ; C: interleaves bitplanes of a row of 8x8 tiles into the band buffer; called only at 00:31B4 for descriptors whose
 ; flag byte has bit 4, which only Print_Layout3_FourPhotosRotated (08:656E) has (252 descriptors): the 4-photo
-; panorama print of the row pick (wOpt3ToggleB = 0); BGB 2026-10-25 ...
+; panorama print of the row pick (wOpt3ToggleB = 0); BGB (print_pano1b, printer ...
 Mode1D_InterleaveTileRows::
     ; Bank A = $FF: blank tiles instead. ROM or SRAM source as in `Border_CopyFrameAddTile_Safe`.
     cp $ff                                        ; $334B
@@ -12398,8 +12393,8 @@ jr_000_33d1:
 ; Called by: Mode1D_RenderBand
 ; Jumped to from: Mode1D_CopyDescriptors, Mode1D_InterleaveTileRows
 ; ================================================================================================================
-; C: fills the band buffer with zero bytes; BGB watchpoint pass 2026-10-25: ran only in mode 1D (224 hits in 1 runs:
-; 1D:03 x224; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: fills the band buffer with zero bytes; BGB watchpoint pass: ran only in mode 1D (224 hits in 1 runs: 1D:03 x224;
+; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_FillBlank::
     xor a                                         ; $33DD
 
@@ -12845,8 +12840,8 @@ Mode1D_State0B_Return::
 ; Calls: Oam_AddMeta_B02_52D4
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: blinking sprite while printing; BGB watchpoint pass 2026-10-25: ran only in mode 1D (246 hits in 2 runs: 1D:06 x3
-; 1D:07 x243; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: blinking sprite while printing; BGB watchpoint pass: ran only in mode 1D (246 hits in 2 runs: 1D:06 x3 1D:07
+; x243; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_DrawBusyIcon::
     ldh a, [hFrameCounter]                        ; $35C2
     srl a                                         ; $35C4
@@ -12872,8 +12867,8 @@ Mode1D_DrawBusyIcon::
 ; Reads: hFrameCounter, hScratchA
 ; Writes: hScratchA
 ; ================================================================================================================
-; C: 15 sprite pieces of the TV animation; BGB watchpoint pass 2026-10-25: ran only in mode 1D (2284 hits in 11 runs:
-; 1D:01 x30 1D:02 x60 1D:03 x46 1D:04 x2136 1D:05 x12; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: 15 sprite pieces of the TV animation; BGB watchpoint pass: ran only in mode 1D (2284 hits in 11 runs: 1D:01 x30
+; 1D:02 x60 1D:03 x46 1D:04 x2136 1D:05 x12; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_DrawTvAnimation::
     ld hl, Mode1D_TvAnimTbl                       ; $35D5
     ldh a, [hFrameCounter]                        ; $35D8
@@ -12922,8 +12917,8 @@ jr_000_35fe:
 ; Shown on: mode $1D state $01, mode $1D state $02, mode $1D state $03, mode $1D state $04, mode $1D state $05
 ; Address taken by: Mode1D_DrawTvAnimation
 ; ================================================================================================================
-; C: 15 x {x; BGB watchpoint pass 2026-10-25: ran only in mode 1D (33360 hits in 4 runs: 1D:01 x150 1D:02 x300 1D:03
-; x690 1D:04 x32040 1D:05 x180; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: 15 x {x; BGB watchpoint pass: ran only in mode 1D (33360 hits in 4 runs: 1D:01 x150 1D:02 x300 1D:03 x690 1D:04
+; x32040 1D:05 x180; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_TvAnimTbl::
     db $22, $25, $22, $35, $22, $45, $22, $55, $22, $65, $32, $25, $32, $35, $32, $45
     db $32, $55, $32, $65, $42, $25, $42, $35, $42, $45, $42, $55, $42, $65
@@ -13015,7 +13010,7 @@ Print_CountPrintedPhoto::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 117 zero bytes; nothing in the code points to it (no instruction operand with its address after a load of its
-; bank, no table word, no copy whose range covers it; 2026-11-02); read only by forced runs
+; bank, no table word, no copy whose range covers it); read only by forced runs
 Bank00_ZeroFill::
     db $00
     db $00

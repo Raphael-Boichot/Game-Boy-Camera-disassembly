@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty: walk the object scripts of bank $02 and write their pointer words as hand-read records (2026-12-15).
+"""Hello Kitty: walk the object scripts of bank $02 and write their pointer words as hand-read records.
 
   tools/kitty_objscript_walk.py ROM
 
@@ -151,7 +151,7 @@ def bfs():
                 if (b_,x) not in S: del words[a]; stopped.append(a); break      # not a named routine: the decode is off; stop here
                 o_=b_*0x4000+x-0x4000 if b_ else x
                 
-                SP={0x5F85:0,0x5F94:0,0x7793:0,0x79C3:0,0x7999:2,0x7944:None,0x79DD:None}   # read by hand (2026-12-15): argument bytes, None = the command sets the script pointer itself
+                SP={0x5F85:0,0x5F94:0,0x7793:0,0x79C3:0,0x7999:2,0x7944:None,0x79DD:None}   # read by hand: argument bytes, None = the command sets the script pointer itself
                 if x in SP:
                     words[a]=b_
                     if SP[x] is None: break
@@ -264,13 +264,13 @@ for k,tb in sorted(d['words'].items()):
     if tb==3 and v<0x4000: continue
     site='02:%04X'%a
     if site in existing: continue
-    rows.append([site,'$%04X'%v,'%02X'%tb,'record','',"C (decoded 2026-12-15, the object-script walk from the code's Object_Create / script-switch sites): "+EV[tb]+"; written as a label so that the bank can move"])
+    rows.append([site,'$%04X'%v,'%02X'%tb,'record','',"C (decoded, the object-script walk from the code's Object_Create / script-switch sites): "+EV[tb]+"; written as a label so that the bank can move"])
 for b,pc,v,kind,t in ([] if True else d['codeops']):
     if not re.match(r'ld de, \$',t): continue
     site='%02X:%04X'%(b,pc)
     if site in existing: continue
     tb=2 if v>=0x4000 else 0
     what='object record handed to Object_Create' if kind=='rec' else "object script handed to Call_000_2205 (the object's script replaced)"
-    rows.append([site,'$%04X'%v,'%02X'%tb,'','',"C (code read 2026-12-15): the "+what+", read with bank 2 mapped"])
+    rows.append([site,'$%04X'%v,'%02X'%tb,'','',"C (code read): the "+what+", read with bank 2 mapped"])
 with open(p,'a',encoding='utf-8',newline='') as f: csv.writer(f,lineterminator='\n').writerows(rows)
 print('added',len(rows))

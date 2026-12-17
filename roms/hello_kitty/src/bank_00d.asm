@@ -596,11 +596,11 @@ Gfx_0D_5400_Mode05_StampWindow_State06::
 ; ================================================================================================================
 ; Leftover_0D_54FF
 ; Hello Kitty Pocket Camera: Leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code
-; names (owner rule 2026-11-11). (I)
+; names (owner rule). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code names (owner rule)
 Leftover_0D_54FF::
     db $00
 

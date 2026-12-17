@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Owner ID of a new camera as a function of the frame at which A is pressed on the title (Japanese ROM, core; 2026-11-22).
+"""Owner ID of a new camera as a function of the frame at which A is pressed on the title (Japanese ROM, core;).
 
   tools/jp/owner_id_first_boot.py JP.gb [--frames 400] [--out roms/jp_rev_a/experiments/owner_id/owner_id_by_press_frame.csv]
 

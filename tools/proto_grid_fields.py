@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The prototype's digit array (banks $11-$19) read as fixed-width fields, and the byte stream it holds (2026-12-07).
+"""The prototype's digit array (banks $11-$19) read as fixed-width fields, and the byte stream it holds.
 
   tools/proto_grid_fields.py PROTO.gb [--fields roms/prototype_debagame/assets/grid_digits_fields_proto.csv]
                              [--stream roms/prototype_debagame/assets/grid_digits_stream_proto.txt]

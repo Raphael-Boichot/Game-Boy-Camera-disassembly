@@ -12,8 +12,8 @@ SECTION "ROM Bank $015", ROMX[$4000], BANK[$15]
 ; Copied by: MainMenu_LoadBackground (to $8800, $0600 bytes)
 ; Shown on: mode $00 state $00 (Main menu - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4000_MainMenu_LoadBackground::
     INCBIN "data/bank_15/Gfx_15_4000_MainMenu_LoadBackground.2bpp" ; $4000, 1152 bytes
 
@@ -24,8 +24,8 @@ Gfx_15_4000_MainMenu_LoadBackground::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: TCRF unused graphic: the circled X tile of the Japanese main-menu bank (copy 1 of 3, same tile at 15:4500 and
-; 15:4580); on screen only in forced runs (README 16.24). L3 pass 2026-10-26: copied to VRAM with the block around it
-; (read in BGB in 203 replay(s) of the organic corpus, modes 00) but never ...
+; 15:4580); on screen only in forced runs (README 16.24). L3 pass: copied to VRAM with the block around it (read in
+; BGB in 203 replay(s) of the organic corpus, modes 00) but never displayed, ...
 Unused_TCRF_JapaneseMenuTile_CircledX_Gfx::
     INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Gfx.2bpp" ; $4480, 16 bytes
 
@@ -35,8 +35,8 @@ Unused_TCRF_JapaneseMenuTile_CircledX_Gfx::
 ; Data: 2bpp tiles, 7 tiles (112 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass
-; 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass: read
+; in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4490_MainMenu_LoadBackground_Cont::
     INCBIN "data/bank_15/Gfx_15_4490_MainMenu_LoadBackground_Cont.2bpp" ; $4490, 112 bytes
 
@@ -46,8 +46,8 @@ Gfx_15_4490_MainMenu_LoadBackground_Cont::
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: circled X, copy 2 of 3. L3 pass 2026-10-26: copied to VRAM with the block around it (read in
-; BGB in 203 replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I
+; I: TCRF unused graphic: circled X, copy 2 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
+; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I
 Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx::
     INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx.2bpp" ; $4500, 16 bytes
 
@@ -57,8 +57,8 @@ Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx::
 ; Data: 2bpp tiles, 7 tiles (112 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass
-; 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass: read
+; in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4510_MainMenu_LoadBackground_Cont::
     INCBIN "data/bank_15/Gfx_15_4510_MainMenu_LoadBackground_Cont.2bpp" ; $4510, 112 bytes
 
@@ -68,8 +68,8 @@ Gfx_15_4510_MainMenu_LoadBackground_Cont::
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: circled X, copy 3 of 3. L3 pass 2026-10-26: copied to VRAM with the block around it (read in
-; BGB in 203 replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I
+; I: TCRF unused graphic: circled X, copy 3 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
+; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I
 Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx::
     INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx.2bpp" ; $4580, 16 bytes
 
@@ -79,8 +79,8 @@ Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx::
 ; Data: 2bpp tiles, 7 tiles (112 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass
-; 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass: read
+; in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4590_MainMenu_LoadBackground_Cont::
     INCBIN "data/bank_15/Gfx_15_4590_MainMenu_LoadBackground_Cont.2bpp" ; $4590, 112 bytes
 
@@ -91,8 +91,8 @@ Gfx_15_4590_MainMenu_LoadBackground_Cont::
 ; Copied by: Mode00_State00_Init (to $8e00, $0300 bytes)
 ; Shown on: mode $00 state $00 (Main menu - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4600_Mode00_State00_Init::
     INCBIN "data/bank_15/Gfx_15_4600_Mode00_State00_Init.2bpp" ; $4600, 768 bytes
 
@@ -103,8 +103,8 @@ Gfx_15_4600_Mode00_State00_Init::
 ; Copied by: Mode00_State00_Init (to $9700, $0100 bytes)
 ; Shown on: mode $00 state $00 (Main menu - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4900_Mode00_State00_Init::
     INCBIN "data/bank_15/Gfx_15_4900_Mode00_State00_Init.2bpp" ; $4900, 256 bytes
 
@@ -120,8 +120,8 @@ Gfx_15_4900_Mode00_State00_Init::
 ;     item3 doodle), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_TransitionToLowerPage, Mode00_State04_Item3_Doodle, Mode00_State06_Item5_Special,
-; Mode00_State07_Item6_Edit, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 13 replay(s) of the organic corpus, modes 00 ...
+; Mode00_State07_Item6_Edit, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 13
+; replay(s) of the organic corpus, modes 00 ...
 Gfx_15_4A00_MainMenu_LoadBackground::
     INCBIN "data/bank_15/Gfx_15_4A00_MainMenu_LoadBackground.2bpp" ; $4A00, 256 bytes
 
@@ -137,8 +137,8 @@ Gfx_15_4A00_MainMenu_LoadBackground::
 ;     item3 doodle), mode $00 state $05 (Main menu - item4 link) (+ 1 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_TransitionToLowerPage, Mode00_State04_Item3_Doodle, Mode00_State05_Item4_Link,
-; Mode00_State07_Item6_Edit, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 26 replay(s) of the organic corpus, modes 00 ...
+; Mode00_State07_Item6_Edit, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 26
+; replay(s) of the organic corpus, modes 00 ...
 Gfx_15_4B00_MainMenu_LoadBackground::
     INCBIN "data/bank_15/Gfx_15_4B00_MainMenu_LoadBackground.2bpp" ; $4B00, 256 bytes
 
@@ -154,8 +154,8 @@ Gfx_15_4B00_MainMenu_LoadBackground::
 ;     item3 doodle), mode $00 state $05 (Main menu - item4 link) (+ 1 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_TransitionToLowerPage, Mode00_State04_Item3_Doodle, Mode00_State05_Item4_Link,
-; Mode00_State06_Item5_Special, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in 33 replay(s) of the organic corpus, modes 00 ...
+; Mode00_State06_Item5_Special, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 33 replay(s) of the organic corpus, modes 00 ...
 Gfx_15_4C00_MainMenu_LoadBackground::
     INCBIN "data/bank_15/Gfx_15_4C00_MainMenu_LoadBackground.2bpp" ; $4C00, 256 bytes
 
@@ -171,8 +171,8 @@ Gfx_15_4C00_MainMenu_LoadBackground::
 ;     item4 link), mode $00 state $06 (Main menu - item5 special) (+ 1 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_TransitionToLowerPage, Mode00_State05_Item4_Link, Mode00_State06_Item5_Special,
-; Mode00_State07_Item6_Edit, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 72 replay(s) of the organic corpus, modes 00 ...
+; Mode00_State07_Item6_Edit, MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 72
+; replay(s) of the organic corpus, modes 00 ...
 Gfx_15_4D00_MainMenu_LoadBackground::
     INCBIN "data/bank_15/Gfx_15_4D00_MainMenu_LoadBackground.2bpp" ; $4D00, 256 bytes
 
@@ -185,8 +185,8 @@ Gfx_15_4D00_MainMenu_LoadBackground::
 ; Shown on: mode $00 state $00 (Main menu - init), mode $00 state $03 (Main menu - item2 arcade)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode00_State03_Item2_Arcade, MainMenu_LoadBaseTiles, MainMenu_DrawUpperItem2
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic corpus, modes
-; 00 (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203 replay(s) of the organic corpus, modes 00
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4E00_MainMenu_LoadBaseTiles::
     INCBIN "data/bank_15/Gfx_15_4E00_MainMenu_LoadBaseTiles.2bpp" ; $4E00, 512 bytes
 
@@ -198,7 +198,7 @@ Gfx_15_4E00_MainMenu_LoadBaseTiles::
 ; Shown on: mode $00 state $03 (Main menu - item2 arcade)
 ; ================================================================================================================
 ; C: far pointer loaded by MainMenu_DrawUpperItem2 (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 14 replay(s) of the organic corpus, modes 00
+; the nearby ld bc. L3 pass: read in BGB in 14 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_5000_MainMenu_DrawUpperItem2::
     INCBIN "data/bank_15/Gfx_15_5000_MainMenu_DrawUpperItem2.2bpp" ; $5000, 512 bytes
@@ -209,8 +209,8 @@ Gfx_15_5000_MainMenu_DrawUpperItem2::
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tile data with no direct pointer in the code (, same bank/neighbour of MainMenu_DrawUpperItem2); classified from
-; its content - see sym_unconclusive. Owner (review page, 2026-10-13): graphic, by eye.
+; C: tile data with no direct pointer in the code (same bank/neighbour of MainMenu_DrawUpperItem2); classified from
+; its content - see sym_unconclusive. Owner (review page): graphic, by eye.
 Gfx_15_5200_MainMenu_DrawUpperItem2_Aux::
     INCBIN "data/bank_15/Gfx_15_5200_MainMenu_DrawUpperItem2_Aux.2bpp" ; $5200, 512 bytes
 
@@ -221,8 +221,8 @@ Gfx_15_5200_MainMenu_DrawUpperItem2_Aux::
 ; Copied by: Mode00_State00_Init (to $9000, $0100 bytes)
 ; Shown on: mode $00 state $00 (Main menu - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_5400_Mode00_State00_Init::
     INCBIN "data/bank_15/Gfx_15_5400_Mode00_State00_Init.2bpp" ; $5400, 256 bytes
 
@@ -232,8 +232,8 @@ Gfx_15_5400_Mode00_State00_Init::
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tile data with no direct pointer in the code (, same bank/neighbour of SlidePlay_ReadKeys); classified from its
-; content - see sym_unconclusive. Owner (review page, 2026-10-13): graphic, by eye.
+; C: tile data with no direct pointer in the code (same bank/neighbour of SlidePlay_ReadKeys); classified from its
+; content - see sym_unconclusive. Owner (review page): graphic, by eye.
 Gfx_15_5500_SlidePlay_ReadKeys_Aux::
     INCBIN "data/bank_15/Gfx_15_5500_SlidePlay_ReadKeys_Aux.2bpp" ; $5500, 256 bytes
 
@@ -244,8 +244,8 @@ Gfx_15_5500_SlidePlay_ReadKeys_Aux::
 ; Copied by: Mode00_State00_Init (to $8500, $0100 bytes)
 ; Shown on: mode $00 state $00 (Main menu - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode00_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_5600_Mode00_State00_Init::
     INCBIN "data/bank_15/Gfx_15_5600_Mode00_State00_Init.2bpp" ; $5600, 256 bytes
 
@@ -256,8 +256,8 @@ Gfx_15_5600_Mode00_State00_Init::
 ; Copied by: Mode04_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $04 state $00 (STAMP / PAINT tool pick - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 37 replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 37
+; replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_5700_Mode04_State00_Init::
     INCBIN "data/bank_15/Gfx_15_5700_Mode04_State00_Init.2bpp" ; $5700, 2048 bytes
 
@@ -268,8 +268,8 @@ Gfx_15_5700_Mode04_State00_Init::
 ; Copied by: Mode04_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $04 state $00 (STAMP / PAINT tool pick - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 37 replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 37
+; replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_5F00_Mode04_State00_Init::
     INCBIN "data/bank_15/Gfx_15_5F00_Mode04_State00_Init.2bpp" ; $5F00, 2048 bytes
 
@@ -280,8 +280,8 @@ Gfx_15_5F00_Mode04_State00_Init::
 ; Copied by: Mode04_State00_Init (to $8000, $0800 bytes)
 ; Shown on: mode $04 state $00 (STAMP / PAINT tool pick - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 37 replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode04_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 37
+; replay(s) of the organic corpus, modes 04 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_6700_Mode04_State00_Init::
     INCBIN "data/bank_15/Gfx_15_6700_Mode04_State00_Init.2bpp" ; $6700, 1280 bytes
 
@@ -295,8 +295,8 @@ Gfx_15_6700_Mode04_State00_Init::
 ;     exchange setup b)
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State06_ExchangeSetup, Mode0E_State0A_ExchangeSetupB (ld a,BANK; ld hl,ADDR; call
-; banked copy/far call). L3 pass 2026-10-26: read in BGB in 37 replay(s), modes 04 (states 04:00), not only by the
-; consumer the name gives: a shared asset or table; first organic loader in ...
+; banked copy/far call). L3 pass: read in BGB in 37 replay(s), modes 04 (states 04:00), not only by the consumer the
+; name gives: a shared asset or table; first organic loader in the core: ...
 Gfx_15_6C00_Mode0E_State06_ExchangeSetup::
     INCBIN "data/bank_15/Gfx_15_6C00_Mode0E_State06_ExchangeSetup.2bpp" ; $6C00, 768 bytes
 
@@ -307,8 +307,8 @@ Gfx_15_6C00_Mode0E_State06_ExchangeSetup::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0E_State06_ExchangeSetup, Mode0E_State0A_ExchangeSetupB
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in the scenarios link_exchange 0E:06,
-; link_exchange 0E:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in the scenarios link_exchange 0E:06, link_exchange
+; 0E:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_15_6C00_Mode0E_State06_ExchangeSetup_Part6F00::
     INCBIN "data/bank_15/Gfx_15_6C00_Mode0E_State06_ExchangeSetup_Part6F00.2bpp" ; $6F00, 1280 bytes
 
@@ -319,8 +319,8 @@ Gfx_15_6C00_Mode0E_State06_ExchangeSetup_Part6F00::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0E_State06_ExchangeSetup, Mode0E_State0A_ExchangeSetupB
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in the scenarios link_exchange 0E:06,
-; link_exchange 0E:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in the scenarios link_exchange 0E:06, link_exchange
+; 0E:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_15_7400_Mode0E_State06_ExchangeSetup::
     db $20, $c0, $00, $c0, $c0, $80, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $0f, $01, $01, $0f, $05, $0f, $1a, $0f, $02, $1f, $0f, $3f, $5f, $3f, $be, $7f
@@ -449,7 +449,7 @@ Gfx_15_7400_Mode0E_State06_ExchangeSetup::
 ;     exchange setup b)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0E_State06_ExchangeSetup, Mode0E_State0A_ExchangeSetupB
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in the scenarios link_exchange 0E:06,
-; link_exchange 0E:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in the scenarios link_exchange 0E:06, link_exchange
+; 0E:0A (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Gfx_15_7C00_Mode0E_State06_ExchangeSetup::
     INCBIN "data/bank_15/Gfx_15_7C00_Mode0E_State06_ExchangeSetup.2bpp" ; $7C00, 1024 bytes

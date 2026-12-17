@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The prototype's 381-byte grids (2026-11-22): the uncertain runs of banks $08-$19, measured and drawn 381 bytes wide.
+"""The prototype's 381-byte grids: the uncertain runs of banks $08-$19, measured and drawn 381 bytes wide.
 
   tools/proto_grids.py PROTO.gb [--csv roms/prototype_debagame/assets/grids_proto.csv] [--png roms/prototype_debagame/screens/grids_381_proto.png]
                        [--continuous roms/prototype_debagame/screens/grids_381_continuous_proto.png]
@@ -8,11 +8,11 @@ Two forms of one kind of data (C, measured; what the data is stays open, I):
   * binary: banks $08-$10 after their PC-memory head (x86 code at $4000-$41FF): one small value per byte ($00, $01, $03, $80, $81 ...);
   * digits: banks $11-$19: one byte $30-$3F per cell (the digits 0-9 and : ; < = > ?, i.e. $30 + a value 0-15), in runs of 64 bytes or
     more with no line end; in banks $13-$17 they follow a few hundred bytes of the developers' source (tools/proto_types.py ends the
-    text there since 2026-11-22: 79,586 bytes counted as source before were these digits).
+    text there : 79,586 bytes counted as source before were these digits).
 For each run: the distances between the places where the value changes, the most common ones (in both forms multiples of 381 come
 first: 381, 762, 1,143, 1,524 ...), and the drawing: 381 cells a row, a grey per value (binary: the low nibble, +8 when bit 7 is set;
 digits: the value 0-15), one band per bank.
-Two continuous arrays (2026-11-23, C, measured): the grids do not start anew in each bank. A bank is 16,384 = 43 x 381 + 1 bytes, and the
+Two continuous arrays (C, measured): the grids do not start anew in each bank. A bank is 16,384 = 43 x 381 + 1 bytes, and the
 row grid of each bank is the next one's shifted by one byte: the same rows repeat between banks at offsets of N x 381 - 1 (banks one apart)
 or N x 381 - 2 (two apart), and with the column taken as (ROM offset mod 381) every feature runs straight through the bank boundaries.
 So banks $08-$10 hold one array (the binary form) and banks $11-$19 another (the digit form), each 381 columns by about 388 rows, laid

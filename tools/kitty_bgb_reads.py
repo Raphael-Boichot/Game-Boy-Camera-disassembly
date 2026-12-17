@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty: BGB read watchpoints on the first byte of data blocks read only in forced runs (roadmap step 12, 2026-11-15).
+"""Hello Kitty: BGB read watchpoints on the first byte of data blocks read only in forced runs (roadmap step 12).
 
   BGB_HF=-headless tools/kitty_bgb_reads.py KITTY.gb [--only NAME ...] [--work DIR]
 
@@ -7,7 +7,7 @@ The doubt "read only in forced runs" (disasm/sym_unconclusive_kitty.md) is settl
 cannot play two linked units or a Super Game Boy, and BGB records no data reads by itself; a logging read watchpoint on the
 block's first byte does (BB:AAAA//r/NAME, CLAUDE.md), one short run per scenario:
   sgb       power-on as a Super Game Boy (SystemMode=2) from a blank save: Sgb_VramTransferInline sends the border
-  exchange  two linked units (tools/kitty_bgb_link.py, the key paths of SETUP.md 2026-11-08): the giver takes and keeps a photo, both
+  exchange  two linked units (tools/kitty_bgb_link.py, the key paths of SETUP.md): the giver takes and keeps a photo, both
             open the exchange (mode $07), the giver sends it (modes $08 / $09), the receiver waits
   exchange_full the same exchange with a receiver whose album is full (30 photos, taken in the core): the link aborts with reason 2
             (00:1374: the partner's info has bit 6, album full) and the giver shows message 8 (06:43BC, Mode14_State01_Tbl43FF)

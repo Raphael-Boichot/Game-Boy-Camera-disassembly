@@ -27,7 +27,7 @@ Frame_33_4000_Mode02_TakePhotos_State01::
 ; Listed in: Scratch_PrizeTable_Tbl5F21
 ; ================================================================================================================
 ; C: the scratch card's six pictures, $230 bytes each at $5C00, $5E30, $6060, $6290, $64C0, $66F0 (Scratch_PickCardArt
-; via Scratch_PrizeTable_Tbl5F21 + $40); the run evidence started at 33:5CBA (owner 2026-12-15)
+; via Scratch_PrizeTable_Tbl5F21 + $40); the run evidence started at 33:5CBA (owner)
 Gfx_33_5C00_ScratchCard_Art::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00

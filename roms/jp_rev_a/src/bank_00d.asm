@@ -12,8 +12,8 @@ SECTION "ROM Bank $00d", ROMX[$4000], BANK[$d]
 ; Copied by: Mode16_State00_Init (to $9000, $0800 bytes), Mode16_State01_Redraw (to $9000, $0800 bytes)
 ; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0D_4000_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_4000_Mode16_State00_Init.2bpp" ; $4000, 2048 bytes
 
@@ -24,8 +24,8 @@ Gfx_0D_4000_Mode16_State00_Init::
 ; Copied by: Mode16_State00_Init (to $8800, $0800 bytes), Mode16_State01_Redraw (to $8800, $0800 bytes)
 ; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0D_4800_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_4800_Mode16_State00_Init.2bpp" ; $4800, 2048 bytes
 
@@ -36,8 +36,8 @@ Gfx_0D_4800_Mode16_State00_Init::
 ; Copied by: Mode16_State00_Init (to $8000, $0300 bytes), Mode16_State01_Redraw (to $8000, $0300 bytes)
 ; Shown on: mode $16 state $00 (SHUTTERBUG menu - init), mode $16 state $01 (SHUTTERBUG menu - redraw)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode16_State00_Init, Mode16_State01_Redraw (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 13 replay(s) of the organic corpus, modes 16 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0D_5000_Mode16_State00_Init::
     INCBIN "data/bank_0d/Gfx_0D_5000_Mode16_State00_Init.2bpp" ; $5000, 768 bytes
 
@@ -340,9 +340,9 @@ Gfx_0D_6F00_Icon06_478F::
 ; Data: 2bpp tiles, 102 tiles (1632 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: dot, crosshatch and dither fill tiles plus a few glyph pieces (by eye); owner (review page, 2026-10-13, by eye):
-; the span matches the TCRF "Magic bank tile" picture (a dither tile that occurs at many offsets of 0D:7000-765F,
-; README 16.24, not a TCRF checklist item). No loader in either ROM ...
+; I: dot, crosshatch and dither fill tiles plus a few glyph pieces (by eye); owner (review page, by eye): the span
+; matches the TCRF "Magic bank tile" picture (a dither tile that occurs at many offsets of 0D:7000-765F, README 16.24,
+; not a TCRF checklist item). No loader in either ROM (re-checked: no ...
 Gfx_0D_7000_FillPatternTiles::
     INCBIN "data/bank_0d/Gfx_0D_7000_FillPatternTiles.2bpp" ; $7000, 1632 bytes
 
@@ -374,7 +374,7 @@ Gfx_0D_77E0_FillPatternTiles_Cont::
 ; Copied by: Mode0F_State05_ConfirmInit (to $8900, $0700 bytes)
 ; Shown on: mode $0F state $05 (Delete which photo? - confirm init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 33 replay(s) of the organic corpus, modes 0F (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0D_7900_Mode0F_State05_ConfirmInit::
     INCBIN "data/bank_0d/Gfx_0D_7900_Mode0F_State05_ConfirmInit.2bpp" ; $7900, 1792 bytes

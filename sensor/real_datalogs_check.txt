@@ -32,5 +32,5 @@ Against the cores (coverage/src/cam_model.h): the busy time after $A000 bit 0 wa
 (the first MAC-GBD action on these wires; the busy bit and the CPU write are not on them) to the end of READ the captures give
 32,441 + 16 C for N = 1 and 512 more for N = 0: Pan Docs' 32,446 + (N = 1 ? 0 : 512) + 16 C counts from the write, a few
 M-cycles earlier, and its N term is the 256 XCK periods (512 M-cycles) more that the sensor sends when N = 0. The cores use
-the N term since 2026-12-05 (GBCAM_CAPTURE_TIME=old: without it).
+the N term (GBCAM_CAPTURE_TIME=old: without it).
 All eight registers go to the sensor in every capture, N = 1 included (MAME sends registers 4-5 only when N = 0).

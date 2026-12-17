@@ -51,8 +51,8 @@ Gfx_3F_5C00_TitleScene::
 ;     - title from menu)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes
-; 19 (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes 19
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_3F_6A00_Mode19_State01_TitleFirst::
     INCBIN "data/bank_3f/Gfx_3F_6A00_Mode19_State01_TitleFirst.2bpp" ; $6A00, 1792 bytes
 
@@ -66,8 +66,8 @@ Gfx_3F_6A00_Mode19_State01_TitleFirst::
 ;     - title from menu)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes
-; 19 (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes 19
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_3F_7100_Mode19_State01_TitleFirst::
     INCBIN "data/bank_3f/Gfx_3F_7100_Mode19_State01_TitleFirst.2bpp" ; $7100, 384 bytes
 
@@ -78,8 +78,8 @@ Gfx_3F_7100_Mode19_State01_TitleFirst::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens, Mode19_State01_TitleFirst, Mode19_State02_TitleFromMenu
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic corpus, modes
-; 19 (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes 19
+; (roms/jp_rev_a/experiments/l3_names/)
 Map_3F_7280_Mode19_State00_CopyrightScreens::
     db $c0, $c1, $c2, $c3, $c4, $c5, $c6, $c7, $c8, $c9, $ca, $cb, $cc, $cd, $ce, $cf, $d0, $d1, $d2, $d3, $00, $01, $02, $03, $02, $01, $00, $04, $05, $06, $05, $04
     db $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $9a, $9b, $9c, $9d, $9e, $9f, $b4, $b5, $b6, $b7, $06, $05, $05, $05, $05, $05, $06, $05, $05, $05, $05, $05
@@ -124,9 +124,9 @@ Map_3F_7280_Mode19_State00_CopyrightScreens::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0C_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
-; reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 0C)
+; C: copied to VRAM/WRAM by Mode0C_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the
+; 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0C)
 Gfx_3F_7700_Mode0C_State02_Setup::
     db $ff, $00, $ff, $00, $00, $ff, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
     db $ff, $00, $ff, $00, $ff, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $ff
@@ -170,9 +170,9 @@ Gfx_3F_7700_Mode0C_State02_Setup::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode0C_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
-; reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 0C)
+; C: copied to VRAM/WRAM by Mode0C_State02_Setup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the
+; 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 0C)
 Map_3F_7D00_Mode0C_State02_Setup::
     db $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $e0, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
     db $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $e1, $ff, $ff, $ff, $0f, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff

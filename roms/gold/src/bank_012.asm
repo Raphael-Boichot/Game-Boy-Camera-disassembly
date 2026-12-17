@@ -22,9 +22,9 @@ Gfx_12_4000_Mode06_State00_Init::
 ; Data: 2bpp tiles, 127 tiles (2032 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode06_State00_Init reads them in this build (coverage call site or loader ...
+; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode06_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_12_4010_Mode06_State00_Init::
     INCBIN "data/bank_12/Gfx_12_4010_Mode06_State00_Init.2bpp" ; $4010, 2032 bytes
 
@@ -35,9 +35,9 @@ Gfx_12_4010_Mode06_State00_Init::
 ; Copied by: Mode06_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $06 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode06_State00_Init reads them in this build (coverage call site or loader ...
+; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode06_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_12_4800_Mode06_State00_Init::
     INCBIN "data/bank_12/Gfx_12_4800_Mode06_State00_Init.2bpp" ; $4800, 176 bytes
 
@@ -47,9 +47,9 @@ Gfx_12_4800_Mode06_State00_Init::
 ; Data: 2bpp tiles, 14 tiles (224 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by LinkMenu_LoadTilesSelected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 1B (roms/jp_rev_a/experiments/l3_names/); L3
-; relabel: loaded here by Mode06_State00_Init (coverage: 224 of 224 read ...
+; C: far pointer loaded by LinkMenu_LoadTilesSelected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 9 replay(s) of the organic corpus, modes 06 1B (roms/jp_rev_a/experiments/l3_names/); L3 relabel:
+; loaded here by Mode06_State00_Init (coverage: 224 of 224 read bytes); the ...
 Gfx_12_48B0_Mode06_State00_Init::
     INCBIN "data/bank_12/Gfx_12_48B0_Mode06_State00_Init.2bpp" ; $48B0, 224 bytes
 
@@ -70,9 +70,9 @@ Gfx_12_4990_LinkMenu_LoadTilesDeselected::
 ; Data: 2bpp tiles, 9 tiles (144 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by LinkMenu_LoadTilesDeselected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 0E (roms/jp_rev_a/experiments/l3_names/); L3
-; relabel: loaded here by Mode06_State00_Init (coverage: 144 of 144 read ...
+; C: far pointer loaded by LinkMenu_LoadTilesDeselected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 9 replay(s) of the organic corpus, modes 06 0E (roms/jp_rev_a/experiments/l3_names/); L3 relabel:
+; loaded here by Mode06_State00_Init (coverage: 144 of 144 read bytes); the ...
 Gfx_12_49A0_Mode06_State00_Init::
     INCBIN "data/bank_12/Gfx_12_49A0_Mode06_State00_Init.2bpp" ; $49A0, 144 bytes
 
@@ -93,9 +93,9 @@ Gfx_12_4A30_LinkMenu_LoadTilesSelected::
 ; Data: 2bpp tiles, 13 tiles (208 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by LinkMenu_LoadTilesDeselected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 1B (roms/jp_rev_a/experiments/l3_names/); L3
-; relabel: loaded here by Mode06_State00_Init (coverage: 208 of 208 read ...
+; C: far pointer loaded by LinkMenu_LoadTilesDeselected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 9 replay(s) of the organic corpus, modes 06 1B (roms/jp_rev_a/experiments/l3_names/); L3 relabel:
+; loaded here by Mode06_State00_Init (coverage: 208 of 208 read bytes); the ...
 Gfx_12_4A40_Mode06_State00_Init::
     INCBIN "data/bank_12/Gfx_12_4A40_Mode06_State00_Init.2bpp" ; $4A40, 208 bytes
 
@@ -116,9 +116,9 @@ Gfx_12_4B10_LinkMenu_LoadTilesSelected::
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by LinkMenu_LoadTilesSelected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 06 0E (roms/jp_rev_a/experiments/l3_names/); L3
-; relabel: loaded here by Mode06_State00_Init (coverage: 128 of 128 read ...
+; C: far pointer loaded by LinkMenu_LoadTilesSelected (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 9 replay(s) of the organic corpus, modes 06 0E (roms/jp_rev_a/experiments/l3_names/); L3 relabel:
+; loaded here by Mode06_State00_Init (coverage: 128 of 128 read bytes); the ...
 Gfx_12_4B30_Mode06_State00_Init::
     INCBIN "data/bank_12/Gfx_12_4B30_Mode06_State00_Init.2bpp" ; $4B30, 128 bytes
 
@@ -151,8 +151,8 @@ Gfx_12_4E40_LinkMenu_LoadTilesDeselected::
 ; Copied by: Mode06_State00_Init (to $8000, $0800 bytes)
 ; Shown on: mode $06 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 9 replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode06_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 9
+; replay(s) of the organic corpus, modes 06 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_12_5000_Mode06_State00_Init::
     INCBIN "data/bank_12/Gfx_12_5000_Mode06_State00_Init.2bpp" ; $5000, 2048 bytes
 
@@ -163,9 +163,9 @@ Gfx_12_5000_Mode06_State00_Init::
 ; Copied by: Mode21_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $21 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 21); C: the bytes changed but Mode21_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 21); C: the bytes changed but Mode21_State00_Init reads them in ...
 Gfx_12_5800_Mode21_State00_Init::
     INCBIN "data/bank_12/Gfx_12_5800_Mode21_State00_Init.2bpp" ; $5800, 2048 bytes
 
@@ -176,9 +176,9 @@ Gfx_12_5800_Mode21_State00_Init::
 ; Copied by: Mode21_State00_Init (to $8800, $0800 bytes)
 ; Shown on: mode $21 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 21); C: the bytes changed but Mode21_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 21); C: the bytes changed but Mode21_State00_Init reads them in ...
 Gfx_12_6000_Mode21_State00_Init::
     INCBIN "data/bank_12/Gfx_12_6000_Mode21_State00_Init.2bpp" ; $6000, 2048 bytes
 
@@ -189,9 +189,9 @@ Gfx_12_6000_Mode21_State00_Init::
 ; Copied by: Mode21_State00_Init (to $8000, $0800 bytes)
 ; Shown on: mode $21 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 21); C: the bytes changed but Mode21_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode21_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 21); C: the bytes changed but Mode21_State00_Init reads them in ...
 Gfx_12_6800_Mode21_State00_Init::
     INCBIN "data/bank_12/Gfx_12_6800_Mode21_State00_Init.2bpp" ; $6800, 2048 bytes
 
@@ -202,9 +202,9 @@ Gfx_12_6800_Mode21_State00_Init::
 ; Copied by: Mode03_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $03 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 23 replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode03_State00_Init reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 23
+; replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode03_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_12_7000_Mode03_State00_Init::
     INCBIN "data/bank_12/Gfx_12_7000_Mode03_State00_Init.2bpp" ; $7000, 2048 bytes
 
@@ -216,9 +216,9 @@ Gfx_12_7000_Mode03_State00_Init::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 23 replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode03_State00_Init reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode03_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 23
+; replay(s) of the organic corpus, modes 03 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode03_State00_Init reads them in this build (coverage call site or loader layer): ...
 Gfx_12_7800_Mode03_State00_Init::
     db $10, $1f, $10, $1f, $0f, $0f, $03, $07, $1f, $0f, $1f, $1f, $1f, $3f, $7f, $3f
     db $0b, $f1, $2f, $ce, $70, $bf, $c0, $7f, $80, $ff, $06, $f9, $06, $f9, $00, $ff

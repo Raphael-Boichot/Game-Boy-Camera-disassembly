@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The sensor-dependent code of a ROM run with the sensor model at every light of one ladder (ROADMAP item 14, 2026-11-29; owner: "boot,
+"""The sensor-dependent code of a ROM run with the sensor model at every light of one ladder (ROADMAP item 14; owner: "boot,
 calibration, sanity check, auto-exposure. Do not forget anything").
 
   tools/sensor_model_scenarios.py TAG ROM SAVEDIR [--out-dir roms/<folder>/trace]

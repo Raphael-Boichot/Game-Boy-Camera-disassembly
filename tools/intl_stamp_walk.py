@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every page of every stamp category of the international, Gold (or, since 2026-11-29, Japanese) ROM walked with the keys only, in the project's core (ROADMAP item 17,
+"""Every page of every stamp category of the international, Gold (or, Japanese) ROM walked with the keys only, in the project's core (ROADMAP item 17,
 2026-11-29: "the other pages of the international stamp category 3 (Mario and Luigi), never walked", docs §16.6).
 
   tools/intl_stamp_walk.py ROM [--tag us|gold] [--sheet roms/us_eu/assets/stamp_pages_us.png] [--report roms/us_eu/assets/stamp_pages_us.csv]

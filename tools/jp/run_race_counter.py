@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Does the RUN! RUN! RUN! race counter wRunRaceCounter ($D04F) survive leaving the mode, the other mini-games, a photo and a reset? (2026-11-29,
-owner: "you can test that"; docs §16.17, the counter that makes every 4th race fast).
+"""Does the RUN! RUN! RUN! race counter wRunRaceCounter ($D04F) survive leaving the mode, the other mini-games, a photo and a reset? (owner: "you can test that"; docs §16.17, the counter that makes every 4th race fast).
 
   tools/jp/run_race_counter.py UNLOCK_SAVE [--corpus unlock_runs/f1_organic/corpus.jsonl] [--report roms/jp_rev_a/experiments/run_race/race_counter.csv]
 

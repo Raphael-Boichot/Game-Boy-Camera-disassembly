@@ -183,7 +183,7 @@ def havoc_action(addr, val):
     return ['P', rng.choice([1, 2, 5]), rng.choice([5, 20, 60, 200]), [[addr, v]]]
 P_HAVOC = float(os.environ.get('P_HAVOC', 0.10)); P_POOL = float(os.environ.get('P_POOL', 0.30))
 P_POKE = float(os.environ.get('P_POKE', 0.30)); P_MODE = float(os.environ.get('P_MODE', 0.02))
-# (item 14, 2026-11-29) the light of the scene changes too: the sensor model's uniform scene, lux at the sensor face (gbcov.face_lux): lens
+# (item 14) the light of the scene changes too: the sensor model's uniform scene, lux at the sensor face (gbcov.face_lux): lens
 # covered, a dim room, a room under LED and under incandescent light, a window, overcast, direct sun; an organic input (no RAM is written)
 LIGHTS = [0.0, float(g.face_lux(30, light='led')), float(g.face_lux(300, light='led')), float(g.face_lux(300, light='incandescent')),
           float(g.face_lux(1000)), float(g.face_lux(10000)), float(g.face_lux(100000))]

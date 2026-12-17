@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A small Game Boy picture renderer for checks and animations: background + 8 x 8 / 8 x 16 sprites from a VRAM dump, an OAM dump and the LCD registers (a window layer since 2026-11-29 when WX / WY are given; no other mid-frame change), shades 0-3.
+"""A small Game Boy picture renderer for checks and animations: background + 8 x 8 / 8 x 16 sprites from a VRAM dump, an OAM dump and the LCD registers (a window layer when WX / WY are given; no other mid-frame change), shades 0-3.
 render(vram, oam, lcdc, scx, scy, bgp, obp0, obp1) -> a 144 x 160 array of shades (0 = lightest).  Checked against BGB screenshots of the main menu (menu_screen_gif.py --check).
 render_split(..., line): the picture with the BG tile-data bit (LCDC bit 4) flipped from scanline `line` on, what STAT handler 1 of the ROM (00:0B43) does.
 Tile data: LCDC bit 4 = 1: ids 0-255 at $8000; 0: ids 0-127 at $9000 and 128-255 at $8800.  Sprites always use $8000.  Sprite priority: lower X wins, then lower OAM index; 10 sprites per line; OAM bit 7 = behind BG colours 1-3."""
@@ -27,7 +27,7 @@ def render(vram, oam, lcdc, scx, scy, bgp, obp0, obp1, bgmap=None, wx=None, wy=N
             bg[8 * r:8 * r + 8, 8 * c:8 * c + 8] = cache[off]
     ys = (np.arange(144) + scy) % 256; xs = (np.arange(160) + scx) % 256
     bgc = bg[np.ix_(ys, xs)]
-    if wx is not None and lcdc & 0x20 and wy < 144 and wx < 167:      # the window layer (2026-11-29): map $9C00 when LCDC bit 6, from (WX - 7, WY), its own line counter
+    if wx is not None and lcdc & 0x20 and wy < 144 and wx < 167:      # the window layer: map $9C00 when LCDC bit 6, from (WX - 7, WY), its own line counter
         wbase = 0x1C00 if lcdc & 0x40 else 0x1800; bgc = bgc.copy()
         for y in range(wy, 144):
             wl = y - wy; r = wl >> 3

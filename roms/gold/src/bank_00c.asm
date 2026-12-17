@@ -14,8 +14,8 @@ SECTION "ROM Bank $00c", ROMX[$4000], BANK[$c]
 ; Shown on: mode $12 state $00, mode $12 state $13, mode $12 state $22
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode12_State00_Init, Mode12_State13_TestEnd, Mode12_State22_BorderPickerReturn
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes
-; 12 (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 23 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_4000_Mode12_State00_Init::
     INCBIN "data/bank_0c/Gfx_0C_4000_Mode12_State00_Init.2bpp" ; $4000, 1280 bytes
 
@@ -26,8 +26,8 @@ Gfx_0C_4000_Mode12_State00_Init::
 ; Copied by: Mode12_State1F_SortDialogClose (to $8500, $0300 bytes)
 ; Shown on: mode $12 state $1F
 ; ================================================================================================================
-; C: far pointer loaded by Mode12_State1F_SortDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode12_State1F_SortDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_4500_Mode12_State1F_SortDialogClose::
     INCBIN "data/bank_0c/Gfx_0C_4500_Mode12_State1F_SortDialogClose.2bpp" ; $4500, 256 bytes
 
@@ -40,8 +40,8 @@ Gfx_0C_4500_Mode12_State1F_SortDialogClose::
 ; Shown on: mode $12 state $16, mode $12 state $19, mode $12 state $1C
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State16_SaveDialogClose, Mode12_State19_ExitDialogClose,
-; Mode12_State1C_ClearDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB
-; in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; Mode12_State1C_ClearDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 23
+; replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_4600_Mode12_State16_SaveDialogClose::
     INCBIN "data/bank_0c/Gfx_0C_4600_Mode12_State16_SaveDialogClose.2bpp" ; $4600, 704 bytes
 
@@ -54,7 +54,7 @@ Gfx_0C_4600_Mode12_State16_SaveDialogClose::
 ; Shown on: mode $12 state $03, mode $12 state $0F, mode $12 state $10
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State03_EditSpeed, Mode12_State0F_ClearAll, Mode12_State10_Pack (ld a,BANK; ld
-; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12
+; hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 23 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_48C0_Mode12_State0F_ClearAll::
     INCBIN "data/bank_0c/Gfx_0C_48C0_Mode12_State0F_ClearAll.2bpp" ; $48C0, 96 bytes
@@ -66,8 +66,8 @@ Gfx_0C_48C0_Mode12_State0F_ClearAll::
 ; Copied by: Mode12_State20_BorderRow (to $8920, $0030 bytes)
 ; Shown on: mode $12 state $20
 ; ================================================================================================================
-; C: far pointer loaded by Mode12_State20_BorderRow (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode12_State20_BorderRow (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_4920_Mode12_State20_BorderRow::
     INCBIN "data/bank_0c/Gfx_0C_4920_Mode12_State20_BorderRow.2bpp" ; $4920, 48 bytes
 
@@ -78,8 +78,8 @@ Gfx_0C_4920_Mode12_State20_BorderRow::
 ; Copied by: Mode12_State03_EditSpeed (to $8950, $0030 bytes)
 ; Shown on: mode $12 state $03
 ; ================================================================================================================
-; C: far pointer loaded by Mode12_State03_EditSpeed (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode12_State03_EditSpeed (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_4950_Mode12_State03_EditSpeed::
     INCBIN "data/bank_0c/Gfx_0C_4950_Mode12_State03_EditSpeed.2bpp" ; $4950, 784 bytes
 
@@ -94,7 +94,7 @@ Gfx_0C_4950_Mode12_State03_EditSpeed::
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State16_SaveDialogClose, Mode12_State19_ExitDialogClose,
 ; Mode12_State1C_ClearDialogClose, Mode12_State1F_SortDialogClose (ld a,BANK; ld hl,ADDR; call banked copy/far call).
-; L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 ...
+; L3 pass: read in BGB in 23 replay(s) of the organic corpus, modes 12 ...
 Gfx_0C_4C60_Mode12_State16_SaveDialogClose::
     INCBIN "data/bank_0c/Gfx_0C_4C60_Mode12_State16_SaveDialogClose.2bpp" ; $4C60, 240 bytes
 
@@ -105,9 +105,9 @@ Gfx_0C_4C60_Mode12_State16_SaveDialogClose::
 ; Copied by: Mode12_State07_ToolsSlideIn (to $8d50, $0280 bytes)
 ; Shown on: mode $12 state $07
 ; ================================================================================================================
-; C: far pointer loaded by Mode12_State07_ToolsSlideIn (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); C:
-; the bytes changed but Mode12_State07_ToolsSlideIn reads them in this build ...
+; C: far pointer loaded by Mode12_State07_ToolsSlideIn (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); C: the bytes
+; changed but Mode12_State07_ToolsSlideIn reads them in this build (coverage ...
 Gfx_0C_4D50_Mode12_State07_ToolsSlideIn::
     INCBIN "data/bank_0c/Gfx_0C_4D50_Mode12_State07_ToolsSlideIn.2bpp" ; $4D50, 672 bytes
 
@@ -119,8 +119,8 @@ Gfx_0C_4D50_Mode12_State07_ToolsSlideIn::
 ; Shown on: mode $12 state $00, mode $12 state $01, mode $12 state $02, mode $12 state $04, mode $12 state $09,
 ;     mode $12 state $0A (+ 6 more)
 ; ================================================================================================================
-; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_4FF0_AnimEd_ShowEntryValue::
     INCBIN "data/bank_0c/Gfx_0C_4FF0_AnimEd_ShowEntryValue.2bpp" ; $4FF0, 272 bytes
 
@@ -134,7 +134,7 @@ Gfx_0C_4FF0_AnimEd_ShowEntryValue::
 ;     mode $12 state $0A (+ 6 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_LoadEntryThumb, Mode12_State0F_ClearAll, Mode12_State10_Pack (ld a,BANK; ld hl,ADDR;
-; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12
+; call banked copy/far call). L3 pass: read in BGB in 23 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5100_Mode12_State0F_ClearAll::
     INCBIN "data/bank_0c/Gfx_0C_5100_Mode12_State0F_ClearAll.2bpp" ; $5100, 1024 bytes
@@ -148,7 +148,7 @@ Gfx_0C_5100_Mode12_State0F_ClearAll::
 ; Shown on: mode $12 state $05, mode $12 state $0F, mode $12 state $10, mode $12 state $11
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_StartExitTransition, Mode12_State0F_ClearAll, Mode12_State10_Pack (ld a,BANK; ld
-; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12
+; hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 23 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5500_Mode12_State0F_ClearAll::
     INCBIN "data/bank_0c/Gfx_0C_5500_Mode12_State0F_ClearAll.2bpp" ; $5500, 624 bytes
@@ -160,8 +160,8 @@ Gfx_0C_5500_Mode12_State0F_ClearAll::
 ; Copied by: AnimEd_ShowLoopFlag (to $9770, $0010 bytes)
 ; Shown on: mode $12 state $04, mode $12 state $0F, mode $12 state $10, mode $12 state $1F
 ; ================================================================================================================
-; C: far pointer loaded by AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26:
-; read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5770_AnimEd_ShowLoopFlag::
     INCBIN "data/bank_0c/Gfx_0C_5770_AnimEd_ShowLoopFlag.2bpp" ; $5770, 144 bytes
 
@@ -172,8 +172,8 @@ Gfx_0C_5770_AnimEd_ShowLoopFlag::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: animation-editor label tiles: read by Mode12_State00_Init (229 bytes; mode $12 is the animation editor),
-; AnimEd_LoadEntryThumb, AnimEd_CopyDigitTile; evidence I (2026-11-02): the Japanese label
-; Gfx_0C_5800_AnimEdMenuLabelsAlt (0C:5800) is I; that something is never used rests on the absence of ...
+; AnimEd_LoadEntryThumb, AnimEd_CopyDigitTile; evidence I: the Japanese label Gfx_0C_5800_AnimEdMenuLabelsAlt
+; (0C:5800) is I; that something is never used rests on the absence of evidence (the ...
 Gfx_0C_5800_AnimEdMenuLabelsAlt::
     INCBIN "data/bank_0c/Gfx_0C_5800_AnimEdMenuLabelsAlt.2bpp" ; $5800, 576 bytes
 
@@ -198,8 +198,8 @@ Gfx_0C_5A40_AnimEd_LoadMenuTiles_Entries0to1::
 ; Shown on: mode $12 state $00, mode $12 state $01, mode $12 state $02, mode $12 state $04, mode $12 state $09,
 ;     mode $12 state $0A (+ 6 more)
 ; ================================================================================================================
-; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 1 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5B40_AnimEd_ShowEntryValue::
     INCBIN "data/bank_0c/Gfx_0C_5B40_AnimEd_ShowEntryValue.2bpp" ; $5B40, 32 bytes
 
@@ -213,8 +213,8 @@ Gfx_0C_5B40_AnimEd_ShowEntryValue::
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call) | also entries 3
-; (5B80 -> $8ED0) and 4 (5C00 -> $8F50), 0x80 bytes each, of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5DF1). L3 pass
-; 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 12 ...
+; (5B80 -> $8ED0) and 4 (5C00 -> $8F50), 0x80 bytes each, of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5DF1). L3 pass: read in
+; BGB in 4 replay(s) of the organic corpus, modes 12 ...
 Gfx_0C_5B60_AnimEd_ShowEntryValue::
     INCBIN "data/bank_0c/Gfx_0C_5B60_AnimEd_ShowEntryValue.2bpp" ; $5B60, 288 bytes
 
@@ -225,8 +225,8 @@ Gfx_0C_5B60_AnimEd_ShowEntryValue::
 ; Copied by: AnimEd_ShowLoopFlag (to $97c0, $0020 bytes)
 ; Shown on: mode $12 state $04, mode $12 state $0F, mode $12 state $10, mode $12 state $1F
 ; ================================================================================================================
-; C: far pointer loaded by AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26:
-; read in BGB in 1 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 1 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5C80_AnimEd_ShowLoopFlag::
     INCBIN "data/bank_0c/Gfx_0C_5C80_AnimEd_ShowLoopFlag.2bpp" ; $5C80, 32 bytes
 
@@ -239,7 +239,7 @@ Gfx_0C_5C80_AnimEd_ShowLoopFlag::
 ;     mode $12 state $1F (+ 1 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_Ctx0_Decor, AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call).
-; L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5CA0_AnimEd_Ctx0_Decor::
     INCBIN "data/bank_0c/Gfx_0C_5CA0_AnimEd_Ctx0_Decor.2bpp" ; $5CA0, 32 bytes
 
@@ -252,7 +252,7 @@ Gfx_0C_5CA0_AnimEd_Ctx0_Decor::
 ;     mode $12 state $1F (+ 1 more)
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_Ctx0_Decor, AnimEd_ShowLoopFlag (ld a,BANK; ld hl,ADDR; call banked copy/far call).
-; L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5CC0_AnimEd_Ctx0_Decor::
     INCBIN "data/bank_0c/Gfx_0C_5CC0_AnimEd_Ctx0_Decor.2bpp" ; $5CC0, 128 bytes
 
@@ -265,7 +265,7 @@ Gfx_0C_5CC0_AnimEd_Ctx0_Decor::
 ; Shown on: mode $12 state $03, mode $12 state $22
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State03_EditSpeed, Mode12_State22_BorderPickerReturn (ld a,BANK; ld hl,ADDR; call
-; banked copy/far call). L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes 12
+; banked copy/far call). L3 pass: read in BGB in 7 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5D40_Mode12_State22_BorderPickerReturn::
     INCBIN "data/bank_0c/Gfx_0C_5D40_Mode12_State22_BorderPickerReturn.2bpp" ; $5D40, 48 bytes
@@ -279,7 +279,7 @@ Gfx_0C_5D40_Mode12_State22_BorderPickerReturn::
 ; Shown on: mode $12 state $01, mode $12 state $09, mode $12 state $20
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State01_Browse, Mode12_State09_RangeBrowse, Mode12_State20_BorderRow (ld a,BANK; ld
-; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic corpus, modes 12
+; hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 9 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5D70_Mode12_State01_Browse::
     INCBIN "data/bank_0c/Gfx_0C_5D70_Mode12_State01_Browse.2bpp" ; $5D70, 48 bytes
@@ -293,8 +293,8 @@ Gfx_0C_5D70_Mode12_State01_Browse::
 ; Shown on: mode $12 state $01, mode $12 state $09, mode $12 state $22
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State01_Browse, Mode12_State09_RangeBrowse, Mode12_State22_BorderPickerReturn (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 9 replay(s) of the organic
-; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 9 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5DA0_Mode12_State01_Browse::
     INCBIN "data/bank_0c/Gfx_0C_5DA0_Mode12_State01_Browse.2bpp" ; $5DA0, 192 bytes
 
@@ -306,8 +306,8 @@ Gfx_0C_5DA0_Mode12_State01_Browse::
 ;     mode $12 state $09 (+ 7 more)
 ; Address taken by: AnimEd_CopyDigitTile
 ; ================================================================================================================
-; C: far pointer loaded by AnimEd_CopyDigitTile (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by AnimEd_CopyDigitTile (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Src_0C_5E60_AnimEd_CopyDigitTile::
     INCBIN "data/bank_0c/Src_0C_5E60_AnimEd_CopyDigitTile.bin" ; $5E60, 320 bytes
 
@@ -319,8 +319,8 @@ Src_0C_5E60_AnimEd_CopyDigitTile::
 ; Shown on: mode $12 state $00, mode $12 state $01, mode $12 state $02, mode $12 state $04, mode $12 state $09,
 ;     mode $12 state $0A (+ 6 more)
 ; ================================================================================================================
-; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 23 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5FA0_AnimEd_ShowEntryValue::
     INCBIN "data/bank_0c/Gfx_0C_5FA0_AnimEd_ShowEntryValue.2bpp" ; $5FA0, 64 bytes
 
@@ -331,8 +331,8 @@ Gfx_0C_5FA0_AnimEd_ShowEntryValue::
 ; Copied by: Mode12_State04_ToggleLoop (to $97c0, $0020 bytes)
 ; Shown on: mode $12 state $04
 ; ================================================================================================================
-; C: far pointer loaded by Mode12_State04_ToggleLoop (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode12_State04_ToggleLoop (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read
+; in BGB in 3 replay(s) of the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_5FE0_Mode12_State04_ToggleLoop::
     INCBIN "data/bank_0c/Gfx_0C_5FE0_Mode12_State04_ToggleLoop.2bpp" ; $5FE0, 32 bytes
 
@@ -343,8 +343,8 @@ Gfx_0C_5FE0_Mode12_State04_ToggleLoop::
 ; Copied by: Mode12_State04_ToggleLoop (to $97c0, $0020 bytes)
 ; Shown on: mode $12 state $04
 ; ================================================================================================================
-; C: far pointer loaded by Mode12_State04_ToggleLoop (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: far pointer loaded by Mode12_State04_ToggleLoop (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 12)
 Gfx_0C_6000_Mode12_State04_ToggleLoop::
     INCBIN "data/bank_0c/Gfx_0C_6000_Mode12_State04_ToggleLoop.2bpp" ; $6000, 32 bytes
@@ -358,8 +358,8 @@ Gfx_0C_6000_Mode12_State04_ToggleLoop::
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_Ctx0_Decor (ld a,BANK; ld hl,ADDR; call banked copy/far call) | also entry 2 (6100
-; -> $8E50, 0x80 bytes) of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5DF1). L3 pass 2026-10-26: read in BGB in 23 replay(s) of
-; the organic corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); L3 ...
+; -> $8E50, 0x80 bytes) of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5DF1). L3 pass: read in BGB in 23 replay(s) of the organic
+; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); L3 same: the ...
 Gfx_0C_6020_AnimEd_Ctx0_Decor::
     INCBIN "data/bank_0c/Gfx_0C_6020_AnimEd_Ctx0_Decor.2bpp" ; $6020, 352 bytes
 
@@ -371,8 +371,8 @@ Gfx_0C_6020_AnimEd_Ctx0_Decor::
 ; Shown on: mode $12 state $14
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State14_SaveDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 992 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; 992 from the nearby ld bc. L3 pass: read in BGB in 5 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode12_State14_SaveDialogOpen ...
 Gfx_0C_6180_Mode12_State14_SaveDialogOpen::
     INCBIN "data/bank_0c/Gfx_0C_6180_Mode12_State14_SaveDialogOpen.2bpp" ; $6180, 992 bytes
 
@@ -384,7 +384,7 @@ Gfx_0C_6180_Mode12_State14_SaveDialogOpen::
 ; Shown on: mode $12 state $1A
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1A_ClearDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 880 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
+; 880 from the nearby ld bc. L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
 Gfx_0C_6560_Mode12_State1A_ClearDialogOpen::
     INCBIN "data/bank_0c/Gfx_0C_6560_Mode12_State1A_ClearDialogOpen.2bpp" ; $6560, 464 bytes
@@ -397,8 +397,8 @@ Gfx_0C_6560_Mode12_State1A_ClearDialogOpen::
 ; Shown on: mode $12 state $17
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State17_ExitDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 896 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; 896 from the nearby ld bc. L3 pass: read in BGB in 5 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode12_State17_ExitDialogOpen ...
 Gfx_0C_6730_Mode12_State17_ExitDialogOpen::
     INCBIN "data/bank_0c/Gfx_0C_6730_Mode12_State17_ExitDialogOpen.2bpp" ; $6730, 416 bytes
 
@@ -467,8 +467,8 @@ Gfx_0C_6C00_AnimEd_LoadMenuTiles_Aux::
 ; Shown on: mode $12 state $1D
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 880 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; 880 from the nearby ld bc. L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode12_State1D_SortDialogOpen ...
 Gfx_0C_6C30_Mode12_State1D_SortDialogOpen::
     INCBIN "data/bank_0c/Gfx_0C_6C30_Mode12_State1D_SortDialogOpen.2bpp" ; $6C30, 880 bytes
 
@@ -481,8 +481,8 @@ Gfx_0C_6C30_Mode12_State1D_SortDialogOpen::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 656 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 3 replay(s) of the organic corpus, modes 12
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; 656 from the nearby ld bc. L3 pass: read in BGB in 3 replay(s) of the organic corpus, modes 12
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode12_State1D_SortDialogOpen ...
 Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen::
     db $ff, $e6, $ff, $97, $ff, $97, $ff, $97, $ff, $f6, $ff, $96, $ff, $96, $ff, $96
     db $ff, $4e, $ff, $59, $ff, $d9, $ff, $d8, $ff, $d8, $ff, $59, $ff, $59, $ff, $4e
@@ -537,8 +537,8 @@ Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen::
 ; Copied by: Album_ShowPageScreen (to $8900, $0300 bytes), Mode09_State00_Init (to $8900, $0300 bytes)
 ; Shown on: mode $09 state $00, mode $09 state $02
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_7800_Mode09_State00_Init::
     INCBIN "data/bank_0c/Gfx_0C_7800_Mode09_State00_Init.2bpp" ; $7800, 256 bytes
 
@@ -549,8 +549,8 @@ Gfx_0C_7800_Mode09_State00_Init::
 ; Copied by: Album_LoadSliderScreen (to $8600, $0200 bytes)
 ; Shown on: mode $0A state $04
 ; ================================================================================================================
-; C: far pointer loaded by Album_LoadSliderScreen (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 45 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Album_LoadSliderScreen (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 45 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_7900_Album_LoadSliderScreen::
     INCBIN "data/bank_0c/Gfx_0C_7900_Album_LoadSliderScreen.2bpp" ; $7900, 48 bytes
 
@@ -564,8 +564,8 @@ Gfx_0C_7900_Album_LoadSliderScreen::
 ; Shown on: mode $09 state $00, mode $09 state $02, mode $0A state $02, mode $0A state $04, mode $0D state $06
 ; ================================================================================================================
 ; C: far pointer loaded by Mode09_State00_Init, Album_ShowPageScreen, Mode0A_State02_Setup, Album_LoadSliderScreen,
-; Mode0D_State06_PlayInit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 75
-; replay(s) of the organic corpus, modes 09 0A ...
+; Mode0D_State06_PlayInit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 75 replay(s) of
+; the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_7930_Mode09_State00_Init::
     INCBIN "data/bank_0c/Gfx_0C_7930_Mode09_State00_Init.2bpp" ; $7930, 112 bytes
 
@@ -577,8 +577,7 @@ Gfx_0C_7930_Mode09_State00_Init::
 ; Shown on: mode $0A state $02, mode $0A state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Album_LoadSliderScreen, Mode0A_State02_Setup (ld a,BANK; ld hl,ADDR; call banked copy/far
-; call). L3 pass 2026-10-26: read in BGB in 75 replay(s) of the organic corpus, modes 09 0A
-; (roms/jp_rev_a/experiments/l3_names/)
+; call). L3 pass: read in BGB in 75 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_79A0_Mode0A_State02_Setup::
     INCBIN "data/bank_0c/Gfx_0C_79A0_Mode0A_State02_Setup.2bpp" ; $79A0, 352 bytes
 
@@ -589,8 +588,8 @@ Gfx_0C_79A0_Mode0A_State02_Setup::
 ; Copied by: Album_ShowPageScreen (to $8500, $0300 bytes), Mode09_State00_Init (to $8500, $0300 bytes)
 ; Shown on: mode $09 state $00, mode $09 state $02
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_7B00_Mode09_State00_Init::
     INCBIN "data/bank_0c/Gfx_0C_7B00_Mode09_State00_Init.2bpp" ; $7B00, 256 bytes
 
@@ -601,8 +600,8 @@ Gfx_0C_7B00_Mode09_State00_Init::
 ; Copied by: Album_LoadSliderScreen (to $8900, $0200 bytes)
 ; Shown on: mode $0A state $04
 ; ================================================================================================================
-; C: far pointer loaded by Album_LoadSliderScreen (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 45 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Album_LoadSliderScreen (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in
+; BGB in 45 replay(s) of the organic corpus, modes 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_7C00_Album_LoadSliderScreen::
     INCBIN "data/bank_0c/Gfx_0C_7C00_Album_LoadSliderScreen.2bpp" ; $7C00, 512 bytes
 
@@ -655,7 +654,7 @@ Gfx_0C_7E00_Album_LoadNumeralTile::
 ; Copied by: Album_ShowPageScreen (to $8f70, $0030 bytes), Mode09_State00_Init (to $8f70, $0030 bytes)
 ; Shown on: mode $09 state $00, mode $09 state $02
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode09_State00_Init, Album_ShowPageScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 42 replay(s) of the organic corpus, modes 09 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_0C_7FD0_Mode09_State00_Init::
     INCBIN "data/bank_0c/Gfx_0C_7FD0_Mode09_State00_Init.2bpp" ; $7FD0, 48 bytes

@@ -175,7 +175,7 @@ Map_22_7D40_Mode0B_NameCardEdit_State0A::
 ; Data: 32 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 32 bytes (22:7FE0-7FFF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 32 bytes (22:7FE0-7FFF) that no run reads or executes and that no code names (owner rule)
 Leftover_22_7FE0::
     db $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8
     db $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8, $a8

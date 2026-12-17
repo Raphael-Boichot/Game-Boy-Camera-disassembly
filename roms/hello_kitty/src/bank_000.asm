@@ -7563,8 +7563,7 @@ ObjCmd_SetSprite::
 ; Listed in: ObjScript_02_6DD0_Mode05_StampWindow_State06, ObjScript_02_7901_Mode03_ViewAlbum_State0B
 ; ================================================================================================================
 ; C: object-script command {address, mask}: the script waits (one frame at a time, the command run again) until
-; [address] & mask is not 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfBits until
-; 2026-12-15, owner)
+; [address] & mask is not 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfBits owner)
 ObjCmd_WaitBitsSet::
     ld a, [hl+]                                   ; $1F98
     ld c, a                                       ; $1F99
@@ -7587,8 +7586,7 @@ ObjCmd_WaitBitsSet::
 ;     ObjScript_02_7B22_Mode0B_NameCardEdit_State04
 ; ================================================================================================================
 ; C: object-script command {address, mask}: the script waits (one frame at a time, the command run again) until
-; [address] & mask is 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfNoBits until 2026-12-15,
-; owner)
+; [address] & mask is 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfNoBits owner)
 ObjCmd_WaitBitsClear::
     ld a, [hl+]                                   ; $1FA2
     ld c, a                                       ; $1FA3
@@ -9159,7 +9157,7 @@ Photo_LoadEmptyPicture::
 ; ================================================================================================================
 ; C: halves a stored picture into the buffer at HL ($C000): every other pixel of each plane byte (bits 7, 5, 3, 1) and
 ; one source row in two, 7 bands of 2 tile rows of 8 tiles, an 8 x 7-tile result; code read (named Img_ExpandThumb
-; until 2026-12-15, owner)
+; owner)
 Img_ReduceHalf::
     ; 7 bands of 2 tile rows of 8 tiles.
     ld c, $07                                     ; $24E0

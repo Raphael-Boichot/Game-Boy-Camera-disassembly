@@ -132,7 +132,7 @@ ObjScript_02_4008_Mode0F_FifteenPuzzle_State0A::
 ; Data: 72 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 72 bytes (02:40C8-410F) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 72 bytes (02:40C8-410F) that no run reads or executes and that no code names (owner rule)
 Leftover_02_40C8::
     db $0a, $80, $f0, $48, $1e, $1f, $c8, $40, $0a, $80, $f8, $48, $1e, $1f, $d0, $40
     db $0a, $80, $04, $49, $1e, $1f, $d8, $40, $0a, $80, $0c, $49, $1e, $1f, $e0, $40
@@ -393,7 +393,7 @@ ObjScript_02_4310_Mode01_MainMenu_State05::
 ; Data: 36 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 36 bytes (02:4334-4357) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 36 bytes (02:4334-4357) that no run reads or executes and that no code names (owner rule)
 Leftover_02_4334::
     db $05, $80, $60, $51, $04, $80, $70, $51, $03, $80, $80, $51, $01, $80, $90, $51
     db $03, $80, $a0, $51, $04, $80, $b0, $51, $1e, $1f, $34, $43, $10, $80, $c0, $51
@@ -667,7 +667,7 @@ ObjScript_02_43C4_Mode04_PlayMenu_State01::
 ; Data: 72 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 72 bytes (02:4578-45BF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 72 bytes (02:4578-45BF) that no run reads or executes and that no code names (owner rule)
 Leftover_02_4578::
     db $80, $80, $f0, $5b, $06, $80, $10, $5c, $05, $80, $34, $5c, $30, $80, $58, $5c
     db $07, $80, $7c, $5c, $07, $80, $58, $5c, $07, $80, $7c, $5c, $50, $80, $58, $5c
@@ -752,7 +752,7 @@ ObjScript_02_45F4_Mode06_Printing_State1F::
 ; Data: 44 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 44 bytes (02:4628-4653) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 44 bytes (02:4628-4653) that no run reads or executes and that no code names (owner rule)
 Leftover_02_4628::
     db $06, $80, $54, $60, $06, $80, $58, $60, $05, $80, $54, $60, $05, $80, $58, $60
     db $04, $80, $54, $60, $04, $80, $58, $60, $03, $80, $5c, $60, $03, $80, $6c, $60
@@ -880,7 +880,7 @@ ObjScript_02_4654_Mode07_Exchange_State02::
 ; Shown on: mode $0B state $00, mode $0B state $01, mode $0B state $0F
 ; Listed in: ObjScript_02_79CD_Mode0B_NameCardEdit_State10
 ; ================================================================================================================
-; I: leftover: 104 bytes (02:4728-478F) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 104 bytes (02:4728-478F) that no run reads or executes and that no code names (owner rule)
 Leftover_02_4728::
     db $05, $80, $6c, $65, $07, $80, $b4, $65, $11, $80, $fc, $65, $07, $80, $b4, $65
     db $05, $80, $6c, $65, $1e, $1f, $28, $47, $05, $80, $40, $66, $07, $80, $88, $66
@@ -960,7 +960,7 @@ ObjScript_02_47EC_Mode09_ExchangeCommunicating_State07::
 ; Data: 40 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 40 bytes (02:4824-484B) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 40 bytes (02:4824-484B) that no run reads or executes and that no code names (owner rule)
 Leftover_02_4824::
     db $03, $80, $84, $6d, $03, $80, $a4, $6d, $03, $80, $d4, $6d, $50, $80, $e4, $6c
     db $1e, $1f, $24, $48, $03, $80
@@ -1035,7 +1035,7 @@ ObjScript_02_48A8_Mode0B_NameCardEdit_State10::
 ; Data: 96 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 96 bytes (02:48EC-494B) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 96 bytes (02:48EC-494B) that no run reads or executes and that no code names (owner rule)
 Leftover_02_48EC::
     db $10, $80, $b4, $6f, $1e, $1f, $ec, $48, $10, $80, $c8, $6f, $1e, $1f, $f4, $48
     db $10, $80, $d0, $6f, $1e, $1f, $fc, $48, $10, $80, $e0, $6f, $1e, $1f, $04, $49
@@ -1066,7 +1066,7 @@ ObjScript_02_494C_Mode02_TakePhotos_State01::
 ; Data: 96 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 96 bytes (02:4954-49B3) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 96 bytes (02:4954-49B3) that no run reads or executes and that no code names (owner rule)
 Leftover_02_4954::
     db $10, $80, $88, $71, $1e, $1f, $54, $49, $10, $80, $90, $71, $1e, $1f, $5c, $49
     db $10, $80, $a0, $71, $1e, $1f, $64, $49, $10, $80, $b8, $71, $1e, $1f, $6c, $49
@@ -1099,7 +1099,7 @@ ObjScript_02_49B4_Mode02_TakePhotos_State06::
 ; Data: 88 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 88 bytes (02:49BC-4A13) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 88 bytes (02:49BC-4A13) that no run reads or executes and that no code names (owner rule)
 Leftover_02_49BC::
     db $10, $80, $e4, $72, $1e, $1f, $bc, $49, $10, $80, $fc, $72, $1e, $1f, $c4, $49
     db $10, $80, $18, $73, $1e, $1f, $cc, $49, $10, $80, $38, $73, $1e, $1f, $d4, $49
@@ -6660,7 +6660,7 @@ ObjScript_02_6246_Mode03_ViewAlbum_State03::
 ; Data: 98 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 98 bytes (02:62AA-630B) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 98 bytes (02:62AA-630B) that no run reads or executes and that no code names (owner rule)
 Leftover_02_62AA::
     dw ObjCmd_CopyAtLine20
     db $01, $00, $00, $70, $00, $98, $40, $02, $15
@@ -8550,7 +8550,7 @@ ObjScript_02_6E79_Mode06_Printing_State0D::
 ; Data: 106 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 106 bytes (02:6E95-6EFE) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 106 bytes (02:6E95-6EFE) that no run reads or executes and that no code names (owner rule)
 Leftover_02_6E95::
     db $fa, $d8, $d8, $cb, $5f, $20, $03, $c3, $12, $22, $c9, $cd, $95, $6e, $fa, $d9
     db $d8, $cb, $67, $28, $0b, $21, $fc, $d3, $cb, $c6, $11, $ed, $6e, $c3, $05, $22
@@ -10146,14 +10146,14 @@ jr_002_75c2:
 ; PrintGame_ObjKittyJump
 ; Hello Kitty Pocket Camera: Object callback of Kitty's jump in the fruit game (script 02:7686, started by A in
 ; PrintGame_ObjKitty): Obj_SetSpriteBC, then the rest of PrintGame_ObjKittyJumpStep; first run in the core path
-; album_print_fruit_A (tools/kitty_core_paths.py, 2026-11-15).
+; album_print_fruit_A (tools/kitty_core_paths.py).
 ; -- cross-references, generated from the code --
 ; Jumped to from: PrintGame_ObjKitty_75AE
 ; Calls: Obj_SetSpriteBC
 ; ================================================================================================================
 ; C: object callback of Kitty's jump in the fruit game (script 02:7686, started by A in PrintGame_ObjKitty):
 ; Obj_SetSpriteBC, then the rest of PrintGame_ObjKittyJumpStep; first run in the core path album_print_fruit_A
-; (tools/kitty_core_paths.py, 2026-11-15); code read
+; (tools/kitty_core_paths.py); code read
 PrintGame_ObjKittyJump::
     call Obj_SetSpriteBC                          ; $75D5
 
@@ -10161,13 +10161,13 @@ PrintGame_ObjKittyJump::
 ; ================================================================================================================
 ; PrintGame_ObjKittyJumpStep
 ; Hello Kitty Pocket Camera: The jump step: Obj_GetSpeed, 02:7430, PrintGame_ClampX, PrintGame_SaveKittyPos (the
-; moves of PrintGame_ObjKitty without the keys), ret; first run in the core path album_print_fruit_A (2026-11-15).
+; moves of PrintGame_ObjKitty without the keys), ret; first run in the core path album_print_fruit_A.
 ; -- cross-references, generated from the code --
 ; Calls: Call_002_7430, Obj_GetSpeed, PrintGame_ClampX, PrintGame_SaveKittyPos
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: the jump step: Obj_GetSpeed, 02:7430, PrintGame_ClampX, PrintGame_SaveKittyPos (the moves of PrintGame_ObjKitty
-; without the keys), ret; first run in the core path album_print_fruit_A (2026-11-15); code read
+; without the keys), ret; first run in the core path album_print_fruit_A; code read
 PrintGame_ObjKittyJumpStep::
     call Obj_GetSpeed                             ; $75D8
     call Call_002_7430                            ; $75DB
@@ -11684,7 +11684,7 @@ ObjScript_02_7C68_Mode07_Exchange_State02::
 ; Data: 274 bytes
 ; Address taken by: Jump_006_6554, Jump_006_6573
 ; ================================================================================================================
-; I: leftover: 274 bytes (02:7CB5-7DC6) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 274 bytes (02:7CB5-7DC6) that no run reads or executes and that no code names (owner rule)
 Leftover_02_7CB5::
     dw ObjCmd_SetCallback
     dw Obj_NullCallback
@@ -12129,7 +12129,7 @@ ObjScript_02_7F75_Mode00_BootAndTitle_State00::
 ; Data: 34 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 34 bytes (02:7F97-7FB8) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 34 bytes (02:7F97-7FB8) that no run reads or executes and that no code names (owner rule)
 Leftover_02_7F97::
     dw Fade_StepOut
     dw ObjCmd_Wait

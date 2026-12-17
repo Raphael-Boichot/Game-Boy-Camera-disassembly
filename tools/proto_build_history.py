@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The prototype's build history (L6, 2026-11-22): the evidence for placing its older builds in one order.
+"""The prototype's build history (L6): the evidence for placing its older builds in one order.
 
   tools/proto_build_history.py PROTO.gb [--out roms/prototype_debagame/disasm/build_history_proto.csv]
                                          [--titles roms/prototype_debagame/screens/old_titles_proto.png]

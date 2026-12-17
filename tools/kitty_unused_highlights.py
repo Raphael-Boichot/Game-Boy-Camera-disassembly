@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The most interesting unused pictures of the Hello Kitty ROM, one picture for docs/unused_and_trivia.md (the main README's until 2026-12-13):
+"""The most interesting unused pictures of the Hello Kitty ROM, one picture for docs/unused_and_trivia.md (the main README's ):
 roms/hello_kitty/assets/highlights_kitty.png.
 
   tools/kitty_unused_highlights.py KITTY.gb [--check]

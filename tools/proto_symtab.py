@@ -14,7 +14,7 @@ addresses they give are not the routine starts of this ROM (under 2 % of them ar
 while the HRAM and I/O values agree between the two tables (README of the prototype folder). Every row is therefore a name
 CANDIDATE, evidence I, until the code of this build confirms it.
 
-In-memory fragments (2026-11-12, --out-mem): the same record layout with kind $D0 (label) / $D8 (EQU constant), the two kinds of the
+In-memory fragments (--out-mem): the same record layout with kind $D0 (label) / $D8 (EQU constant), the two kinds of the
 tables with bits 7-6 set (I: the linker's symbol list as held in the PC's memory); runs of 5+ records with no gap, in the leftover
 banks $11 and $1E. The bank $1E run agrees with table $2A; the bank $11 runs are a third build (20 of their 34 values differ from
 both tables, e.g. MABIKI2 $C0D6, $C0D0 in both). Columns: table (bank

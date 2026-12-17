@@ -8,11 +8,11 @@ MD5 `42d2f65e2549be9d1d126a6828b5d1c1`. The international ROM: the same modes an
 |---|---|---|
 | L0 | done | `intake/intake_roundtrip.txt`: mgbdis `95d951a` with no symbol file + rgbasm 1.0.4 rebuild md5 `42d2f65e2549be9d1d126a6828b5d1c1` |
 | L1 | done | `gbcam_us.sym` types every byte; 0 untyped bytes in the port queue (docs §1.5) |
-| L2 | done | `trace/trace_us.json`, 0 unresolved; observed in the core runs `trace/cov_us_runs.npz` (since 2026-11-29 the old runs `trace/cov_us_runs_v1.npz` + the one recipe of every ROM with the sensor model, `trace/cov_us_recipe.npz`: docs §13.9, `trace/coverage_compare_us.csv`, `trace/sensor_model_us.csv`, `trace/link_core_us.csv`) and the witness runs (`port/never_run_us.csv`; docs §1.5) |
+| L2 | done | `trace/trace_us.json`, 0 unresolved; observed in the core runs `trace/cov_us_runs.npz` (the old runs `trace/cov_us_runs_v1.npz` + the one recipe of every ROM with the sensor model, `trace/cov_us_recipe.npz`: docs §13.9, `trace/coverage_compare_us.csv`, `trace/sensor_model_us.csv`, `trace/link_core_us.csv`) and the witness runs (`port/never_run_us.csv`; docs §1.5) |
 | L3 | done | `disasm/sym_names_us.csv`: C 5,281 / I 130 (the I names all final, unused, dead or never loaded: `disasm/sym_settled_unused_us.csv`), 0 doubts (`disasm/sym_unconclusive_us.csv`) |
 | L4 | done | `disasm/ram_names_us.csv` and the constant tables, applied by `tools/sym_fix.py --const` |
 | L5 | done | `src/`, `make TREE=us_eu check` |
-| L6 | partial | the character set and the keyboard tables as text (`disasm/charset_us.csv`, `disasm/text_tables_us.csv`); display replays of the Japanese leftover blocks (2026-11-22: `assets/display_check_us.csv`, none of the leftovers on screen; the main README, unused assets); left: the commenting pass (`ROADMAP.md` item 16), which also checks the texts and the names |
+| L6 | partial | the character set and the keyboard tables as text (`disasm/charset_us.csv`, `disasm/text_tables_us.csv`); display replays of the Japanese leftover blocks (`assets/display_check_us.csv`, none of the leftovers on screen; the main README, unused assets); left: the commenting pass (`ROADMAP.md` item 16), which also checks the texts and the names |
 
 ![What each byte of the international ROM is](us_rom_layout_map.png)
 
@@ -67,4 +67,4 @@ python3 tools/sym_fix.py build/us --rom build/gbcam_us.gb --trace roms/us_eu/tra
 cd build/us && make && md5sum game.gb
 ```
 
-The text tables of this build (`disasm/text_tables_us.csv`: the keyboard lists A and B, and the Japanese leftovers) are written with its own character map `intl` (`disasm/charmap_us.inc`, from `disasm/charset_us.csv`, `tools/charset_us.py`) and the Japanese map `kana` for the leftovers (docs §1.2 item 5, L6, 2026-11-02).
+The text tables of this build (`disasm/text_tables_us.csv`: the keyboard lists A and B, and the Japanese leftovers) are written with its own character map `intl` (`disasm/charmap_us.inc`, from `disasm/charset_us.csv`, `tools/charset_us.py`) and the Japanese map `kana` for the leftovers (docs §1.2 item 5, L6).

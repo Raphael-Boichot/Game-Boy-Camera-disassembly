@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic stand-ins for the 14 real camera saves that seeded the coverage runs (docs §11.9, §13; owner 2026-11-29: "create synthetic
+"""Synthetic stand-ins for the 14 real camera saves that seeded the coverage runs (docs §11.9, §13; owner: "create synthetic
 saves with similar properties, you have all the tools"). The real saves are the owner's and are not in the repository.
 
   tools/make_synthetic_seed_saves.py JP.gb INTL.gb OUTDIR      (writes OUTDIR/<camera>.sav, the names the corpora use, and OUTDIR/profiles.csv)

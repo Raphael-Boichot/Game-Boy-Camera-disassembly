@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The owner's raw logic-analyser captures of the sensor bus (sensor/recordings/camera1_2024/*.sal and camera2/*.sal; added 2026-12-04) against
-this repository's sensor rows and the cores' sensor model (2026-12-05).
+"""The owner's raw logic-analyser captures of the sensor bus (sensor/recordings/camera1_2024/*.sal and camera2/*.sal; added) against
+this repository's sensor rows and the cores' sensor model.
 
   tools/sensor_sal_check.py [--out sensor/real_datalogs_captures.csv] [--report sensor/real_datalogs_check.txt]
 
@@ -105,6 +105,6 @@ rep += ['', 'RESET to START, every capture: %.2f to %.2f us (the 8 register load
         '(the first MAC-GBD action on these wires; the busy bit and the CPU write are not on them) to the end of READ the captures give',
         '32,441 + 16 C for N = 1 and 512 more for N = 0: Pan Docs\' 32,446 + (N = 1 ? 0 : 512) + 16 C counts from the write, a few',
         'M-cycles earlier, and its N term is the 256 XCK periods (512 M-cycles) more that the sensor sends when N = 0. The cores use',
-        'the N term since 2026-12-05 (GBCAM_CAPTURE_TIME=old: without it).',
+        'the N term (GBCAM_CAPTURE_TIME=old: without it).',
         'All eight registers go to the sensor in every capture, N = 1 included (MAME sends registers 4-5 only when N = 0).']
 open(a.report, 'w').write('\n'.join(rep) + '\n'); print('\n'.join(rep))

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The 16 brushes of the pen tool (mode $10): 4 sizes ($D60C) x 4 patterns ($D60D), drawn from their blit descriptors (2026-11-29, owner:
+"""The 16 brushes of the pen tool (mode $10): 4 sizes ($D60C) x 4 patterns ($D60D), drawn from their blit descriptors (owner:
 "go as you proposed"; docs §2 `$D60D`, §16.25 `27:4AB0`).
 
   tools/jp/pen_brushes.py ROM [--out roms/jp_rev_a/experiments/unidentified/pen_brushes.png]

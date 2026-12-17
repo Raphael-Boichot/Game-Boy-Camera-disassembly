@@ -5,8 +5,7 @@
 
 The two leftover symbol tables (tools/proto_symtab.py) are the symbol lists of two older builds, and the ROM also holds the bank-0
 code of those builds as leftovers: table $2A fits bank $2C (57 % of its bank-0 code labels at or above $0150 are a `call` / `jp`
-target there, 50 % in bank $20, at most 29 % elsewhere) and table $35 fits bank $37 (51 %, at most 2 % elsewhere) (C, byte scan,
-2026-11-09). OLD below names those pairs.
+target there, 50 % in bank $20, at most 29 % elsewhere) and table $35 fits bank $37 (51 %, at most 2 % elsewhere) (C, byte scan). OLD below names those pairs.
 For every label of kind `label` with a value in $0150-$3FFF, the routine is read in its old bank copy from the label to the next
 label of the same table (at most 512 bytes), decoded instruction by instruction (sizes only) and turned into a pattern in which the
 build-dependent operands are masked: the 16-bit operand of every 3-byte instruction (calls, jumps, `ld rr,nn`, `ld [nn],a` ...).

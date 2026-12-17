@@ -85,7 +85,7 @@ OamList_03_4118_Mode0E_KittGamesHost_State13::
 ; Data: 72 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 72 bytes (03:4898-48DF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 72 bytes (03:4898-48DF) that no run reads or executes and that no code names (owner rule)
 Leftover_03_4898::
     db $28, $e8, $1a, $10, $28, $e0, $18, $10, $28, $08, $1a, $10, $28, $00, $18, $10
     db $28, $28, $1a, $10, $28, $20, $18, $10, $e8, $28, $1a, $10, $e8, $20, $18, $10
@@ -116,7 +116,7 @@ OamList_03_48E0_Mode12_SlideShow_State01::
 ; Data: 96 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 96 bytes (03:5160-51BF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 96 bytes (03:5160-51BF) that no run reads or executes and that no code names (owner rule)
 Leftover_03_5160::
     db $10, $08, $11, $00, $10, $00, $10, $00, $08, $08, $01, $00, $08, $00, $00, $01
     db $10, $09, $13, $00, $10, $01, $12, $00, $08, $09, $03, $00, $08, $01, $02, $01
@@ -151,7 +151,7 @@ OamList_03_51C0_Mode02_TakePhotos_State01::
 ; Shown on: mode $02 state $04, mode $02 state $09
 ; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01
 ; ================================================================================================================
-; I: leftover: 72 bytes (03:5208-524F) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 72 bytes (03:5208-524F) that no run reads or executes and that no code names (owner rule)
 Leftover_03_5208::
     db $04, $2f, $78, $00, $24, $2f, $78, $00, $2f, $14, $79, $00, $2f, $f4, $79, $00
     db $24, $df, $78, $00, $04, $df, $78, $00, $f0, $e4, $79, $00, $f0, $24, $79, $00
@@ -182,7 +182,7 @@ OamList_03_5250_Mode02_TakePhotos_State01::
 ; Shown on: mode $02 state $04, mode $02 state $09
 ; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01, ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
-; I: leftover: 96 bytes (03:5280-52DF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 96 bytes (03:5280-52DF) that no run reads or executes and that no code names (owner rule)
 Leftover_03_5280::
     db $14, $08, $d1, $00, $14, $00, $d0, $00, $0c, $08, $cf, $00, $04, $08, $ce, $00
     db $0c, $00, $cd, $00, $04, $00, $cc, $01, $14, $08, $d7, $00, $14, $00, $d6, $00
@@ -212,7 +212,7 @@ OamList_03_52E0_Mode02_TakePhotos_State01::
 ; Shown on: mode $02 state $09
 ; Listed in: ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
-; I: leftover: 104 bytes (03:52F0-5357) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 104 bytes (03:52F0-5357) that no run reads or executes and that no code names (owner rule)
 Leftover_03_52F0::
     db $10, $08, $eb, $00, $08, $08, $ea, $00, $10, $00, $e9, $00, $08, $00, $e8, $01
     db $10, $08, $ef, $00, $08, $08, $ee, $00, $10, $00, $ed, $00, $08, $00, $ec, $01
@@ -243,7 +243,7 @@ OamList_03_5358_Mode04_PlayMenu_State01::
 ; Data: binary (332 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 332 bytes (03:5BF0-5D3B) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 332 bytes (03:5BF0-5D3B) that no run reads or executes and that no code names (owner rule)
 Leftover_03_5BF0::
     INCBIN "data/bank_03/Leftover_03_5BF0.bin" ; $5BF0, 332 bytes
 
@@ -268,7 +268,7 @@ OamList_03_5D3C_Mode06_Printing_State1F::
 ; Data: 64 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 64 bytes (03:633C-637B) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 64 bytes (03:633C-637B) that no run reads or executes and that no code names (owner rule)
 Leftover_03_633C::
     db $08, $0c, $37, $30, $08, $04, $38, $10, $08, $fc, $37, $10, $f8, $08, $21, $10
     db $f8, $00, $20, $10, $00, $0c, $24, $10, $00, $04, $23, $10, $00, $fc, $22, $11
@@ -303,7 +303,7 @@ OamList_03_637C_Mode06_Printing_State19::
 ; ================================================================================================================
 ; C: a frame of Kitty in the print fruit game: the loop 02:76CF of her script 02:7686 (PrintGame_ObjKitty, after A)
 ; shows 03:637C for $70 frames, then this one; read in the core when the printer stays busy as a real one does, at
-; least 9 seconds for a regular image, owner 2026-11-22 ...
+; least 9 seconds for a regular image, owner (tools/kitty_rare_runs.py, ...
 OamList_03_63DC_PrintGame_Kitty::
     db $02, $04, $2b, $10, $0a, $0c, $2d, $30, $0a, $04, $2e, $10, $0a, $fc, $2d, $10
     db $fa, $08, $21, $10, $fa, $00, $20, $10, $02, $0c, $24, $10, $02, $fc, $22, $11
@@ -328,8 +328,8 @@ OamList_03_63FC_Mode06_Printing_State2A::
 ; Data: binary (712 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 712 bytes (03:6524-67EB) that no run reads or executes and that no code names (owner rule 2026-11-11);
-; a hand label since the labels 03:63DC / 03:63FC are hand ones (2026-11-22)
+; I: leftover: 712 bytes (03:6524-67EB) that no run reads or executes and that no code names (owner rule); a hand
+; label since the labels 03:63DC / 03:63FC are hand ones
 Leftover_03_6524::
     INCBIN "data/bank_03/Leftover_03_6524.bin" ; $6524, 712 bytes
 
@@ -351,7 +351,7 @@ OamList_03_67EC_Mode08_ExchangePhotoTrain_State05::
 ; Data: binary (296 bytes, INCBIN)
 ; Listed in: ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05
 ; ================================================================================================================
-; I: leftover: 296 bytes (03:6A94-6BBB) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 296 bytes (03:6A94-6BBB) that no run reads or executes and that no code names (owner rule)
 Leftover_03_6A94::
     INCBIN "data/bank_03/Leftover_03_6A94.bin" ; $6A94, 296 bytes
 
@@ -379,7 +379,7 @@ OamList_03_6BBC_Mode09_ExchangeCommunicating_State0A::
 ; Data: 56 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 56 bytes (03:6C24-6C5B) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 56 bytes (03:6C24-6C5B) that no run reads or executes and that no code names (owner rule)
 Leftover_03_6C24::
     db $08, $08, $10, $10, $08, $00, $00, $10, $18, $f0, $30, $10, $10, $f0, $20, $10
     db $18, $08, $33, $10, $18, $00, $32, $10, $18, $f8, $31, $10, $10, $08, $23, $10
@@ -406,7 +406,7 @@ OamList_03_6C5C_Mode09_ExchangeCommunicating_State0A::
 ; Data: 48 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 48 bytes (03:6EB8-6EE7) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 48 bytes (03:6EB8-6EE7) that no run reads or executes and that no code names (owner rule)
 Leftover_03_6EB8::
     db $14, $fc, $77, $20, $04, $fc, $77, $60, $04, $0c, $77, $40, $14, $0c, $77, $01
     db $13, $fd, $77, $20, $05, $fd, $77, $60, $05, $0b, $77, $40, $13, $0b, $77, $01
@@ -444,7 +444,7 @@ OamList_03_6EE8_Mode0B_NameCardEdit_State10::
 ; Data: binary (404 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 404 bytes (03:6FB4-7147) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 404 bytes (03:6FB4-7147) that no run reads or executes and that no code names (owner rule)
 Leftover_03_6FB4::
     INCBIN "data/bank_03/Leftover_03_6FB4.bin" ; $6FB4, 404 bytes
 
@@ -469,7 +469,7 @@ OamList_03_7148_Mode02_TakePhotos_State01::
 ; Data: binary (328 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 328 bytes (03:7188-72CF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 328 bytes (03:7188-72CF) that no run reads or executes and that no code names (owner rule)
 Leftover_03_7188::
     INCBIN "data/bank_03/Leftover_03_7188.bin" ; $7188, 328 bytes
 
@@ -492,7 +492,7 @@ OamList_03_72D0_Mode02_TakePhotos_State06::
 ; Data: 204 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 204 bytes (03:72E4-73AF) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 204 bytes (03:72E4-73AF) that no run reads or executes and that no code names (owner rule)
 Leftover_03_72E4::
     db $08, $18, $8a, $00, $08, $10, $88, $00, $08, $08, $86, $00, $08, $00, $84, $00
     db $08, $f8, $82, $00, $08, $f0, $80, $01, $08, $1c, $8c, $00, $08, $14, $8a, $00
@@ -528,7 +528,7 @@ OamList_03_73B0_Mode02_TakePhotos_State06::
 ; Data: 84 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 84 bytes (03:73C4-7417) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 84 bytes (03:73C4-7417) that no run reads or executes and that no code names (owner rule)
 Leftover_03_73C4::
     db $08, $18, $9a, $00, $08, $10, $98, $00, $08, $08, $96, $00, $08, $00, $94, $00
     db $08, $f8, $92, $00, $08, $f0, $90, $01, $08, $1c, $9c, $00, $08, $14, $9a, $00

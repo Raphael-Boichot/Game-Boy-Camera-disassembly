@@ -16,7 +16,7 @@ SECTION "ROM Bank $02a", ROMX[$4000], BANK[$2a]
 ; ================================================================================================================
 ; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 226 tiles | start of the 256-slot glyph font table: slot
 ; k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5424 / 09:4802);
-; the $6000 table is the small-kana one. L3 pass 2026-10-26: read in BGB ...
+; the $6000 table is the small-kana one. L3 pass: read in BGB in 4 ...
 Sheet_MiscellaneousStampsJpn_2A_4000::
     db $00, $00, $00, $00, $00, $00, $00, $00, $20, $20, $fc, $fc, $28, $28, $38, $38
     db $6c, $6c, $aa, $aa, $aa, $aa, $b2, $b2, $54, $54, $00, $00, $00, $00, $00, $00
@@ -137,8 +137,8 @@ Gfx_2A_44F4_FontSlots27to28::
 ; Data: binary (1311 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 256 tiles. L3 pass 2026-10-26: read in BGB in 4
-; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 256 tiles. L3 pass: read in BGB in 4 replay(s) of the
+; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousStampsJpn_2A_4504::
     INCBIN "data/bank_2a/Sheet_MiscellaneousStampsJpn_2A_4504.bin" ; $4504, 1311 bytes
 
@@ -185,8 +185,8 @@ Gfx_2A_4A4E_FontSlot52::
 ; Data: binary (1782 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 441 tiles. L3 pass 2026-10-26: read in BGB in 4
-; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 441 tiles. L3 pass: read in BGB in 4 replay(s) of the
+; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousStampsJpn_2A_4A6A::
     INCBIN "data/bank_2a/Sheet_MiscellaneousStampsJpn_2A_4A6A.bin" ; $4A6A, 1782 bytes
 
@@ -280,9 +280,8 @@ Font_2A_53E0_GlyphA0::
 ; Data: binary (7 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 441 tiles. L3 pass 2026-10-26: not reached by the 206
-; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
-; mode 08)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 441 tiles. L3 pass: not reached by the 206 BGB replays;
+; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 08)
 Sheet_MiscellaneousStampsJpn_2A_4A6A_Part53FA::
     INCBIN "data/bank_2a/Sheet_MiscellaneousStampsJpn_2A_4A6A_Part53FA.bin" ; $53FA, 7 bytes
 
@@ -455,9 +454,8 @@ Gfx_2A_5512_FontSlotA8::
 ; Data: binary (817 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 150 tiles. L3 pass 2026-10-26: not reached by the 206
-; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
-; mode 08)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 150 tiles. L3 pass: not reached by the 206 BGB replays;
+; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 08)
 Sheet_MiscellaneousStampsJpn_2A_552A::
     INCBIN "data/bank_2a/Sheet_MiscellaneousStampsJpn_2A_552A.bin" ; $552A, 817 bytes
 
@@ -541,9 +539,8 @@ Gfx_2A_58F6_FontSlotC7::
 ; Data: binary (245 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 41 tiles. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 08)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 41 tiles. L3 pass: not reached by the 206 BGB replays;
+; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 08)
 Sheet_MiscellaneousStampsJpn_2A_590A::
     INCBIN "data/bank_2a/Sheet_MiscellaneousStampsJpn_2A_590A.bin" ; $590A, 245 bytes
 
@@ -567,7 +564,7 @@ Gfx_2A_59FF_FontSlotsCFtoD3::
 ; ================================================================================================================
 ; C: 12 zero bytes inside slots $D3-$D4 of the glyph font at 2A:4000, read organically by the call to
 ; Vram_CopyFromBank in Kb_LoadGlyphList (09:5445); Kb_LoadGlyphList (glyph set C, lists at 09:53D3 / 53F5 / 5417);
-; blank part of a glyph (was 'a stamp tile load'); was Data_2A_5A7A. L3 pass 2026-10-26: ...
+; blank part of a glyph (was 'a stamp tile load'); was Data_2A_5A7A. L3 pass: not reached ...
 Gfx_2A_5A7A_FontSlotsD3toD4_Blank::
     INCBIN "data/bank_2a/Gfx_2A_5A7A_FontSlotsD3toD4_Blank.bin" ; $5A7A, 12 bytes
 
@@ -577,9 +574,8 @@ Gfx_2A_5A7A_FontSlotsD3toD4_Blank::
 ; Data: binary (824 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 131 tiles. L3 pass 2026-10-26: not reached by the 206
-; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
-; mode 08)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 131 tiles. L3 pass: not reached by the 206 BGB replays;
+; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 08)
 Sheet_MiscellaneousStampsJpn_2A_5A86::
     INCBIN "data/bank_2a/Sheet_MiscellaneousStampsJpn_2A_5A86.bin" ; $5A86, 824 bytes
 
@@ -652,8 +648,8 @@ Font_2A_5E84_GlyphF5::
 ; Data: binary (6 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 2379 tiles. L3 pass 2026-10-26: read in BGB in 6
-; replay(s) of the organic corpus, modes 08 09 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 2379 tiles. L3 pass: read in BGB in 6 replay(s) of the
+; organic corpus, modes 08 09 0A (roms/jp_rev_a/experiments/l3_names/)
 Sheet_MiscellaneousStampsJpn_2A_5FFA::
     INCBIN "data/bank_2a/Sheet_MiscellaneousStampsJpn_2A_5FFA.bin" ; $5FFA, 6 bytes
 

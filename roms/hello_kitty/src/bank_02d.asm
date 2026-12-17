@@ -38,7 +38,7 @@ Gfx_2D_7820_Mode17_PrintError_State00::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: the rest of the map that Mode17_State00 copies to $9800 (06:40D7: Copy_FarInline 2D:7820, $400 bytes); read only
-; in the forced run of mode $17, which nothing enters (tools/kitty_core_paths.py, 2026-11-22)
+; in the forced run of mode $17, which nothing enters (tools/kitty_core_paths.py)
 Map_2D_7A00_Mode17_PrintError_State00::
     INCBIN "data/bank_2d/Map_2D_7A00_Mode17_PrintError_State00.tilemap" ; $7A00, 544 bytes
 

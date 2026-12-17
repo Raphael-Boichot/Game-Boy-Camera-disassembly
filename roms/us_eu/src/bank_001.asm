@@ -17492,7 +17492,7 @@ OamList_B01_5D2B_F5::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 1,959 zero bytes after the last sprite list of bank 01, to the end of the bank; nothing in the code points to it
-; (no instruction operand with its address after a load of its bank, no table word, no copy whose range covers it;
-; 2026-11-02); read only by forced runs (out-of-range list numbers); ...
+; (no instruction operand with its address after a load of its bank, no table word, no copy whose range covers it);
+; read only by forced runs (out-of-range list numbers); evidence I: the ...
 OamList_B01_7859_ZeroTail::
     INCBIN "data/bank_01/OamList_B01_7859_ZeroTail.bin" ; $7859, 1959 bytes

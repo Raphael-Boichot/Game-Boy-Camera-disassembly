@@ -1013,8 +1013,7 @@ Lcd_On::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Irq_DisableVBlank::
     ldh a, [rIE]                                  ; $03D4
     res 0, a                                      ; $03D6
@@ -1029,8 +1028,7 @@ Unused_Irq_DisableVBlank::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Irq_EnableVBlank::
     ldh a, [rIE]                                  ; $03DB
     set 0, a                                      ; $03DD
@@ -1113,9 +1111,9 @@ jr_000_0402:
 ;     Unused_Vram_OrByteSafe, Unused_Vram_ReadByteSafe, Vram_ClearSafe, Vram_CopyFromBank, Vram_CopyFromBank_4 (+
 ;     2 more)
 ; ================================================================================================================
-; C: waits for LY in 1..$8D and STAT mode 0 (sync before a short VRAM burst). L3 pass 2026-10-26: executed in BGB in
-; 203 replay(s) of the organic corpus, modes 00 01 02 03 06 07 08 09 0A 0E 0F 10 11 12 14 15 16 17 18 19 1A 1B 1C 1E
-; 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: waits for LY in 1..$8D and STAT mode 0 (sync before a short VRAM burst). L3 pass: executed in BGB in 203
+; replay(s) of the organic corpus, modes 00 01 02 03 06 07 08 09 0A 0E 0F 10 11 12 14 15 16 17 18 19 1A 1B 1C 1E 20
+; (roms/jp_rev_a/experiments/l3_names/)
 Vram_WaitHBlankLine::
     ; Already on a visible line 1-$8D: return at once (the caller syncs to STAT itself); else wait until LY is in
     ; 1-$8D, then for the HBlank, then a delay.
@@ -1593,8 +1591,7 @@ jr_000_0570:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Delay_Short::
     ld a, $02                                     ; $057F
 
@@ -1618,8 +1615,8 @@ jr_000_0581:
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
-; C: 4 bytes per HBlank window. L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07 10
-; 20 (roms/jp_rev_a/experiments/l3_names/)
+; C: 4 bytes per HBlank window. L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes 07 10 20
+; (roms/jp_rev_a/experiments/l3_names/)
 Vram_CopyFromBank_4::
     ; Map the source bank as `Mem_CopyFromBank` does (ROM: restore at the end; SRAM when HL >= $8000).
     bit 7, h                                      ; $0586
@@ -1919,7 +1916,7 @@ jr_000_0686:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code
-; tagged unused (owner decision 2026-10-26, README 13.6).
+; tagged unused (owner decision, README 13.6).
 Unused_Vram_CopyFromBank_8::
     bit 7, h                                      ; $069F
     jr nz, jr_000_06b2                            ; $06A1
@@ -2125,8 +2122,7 @@ jr_000_0748:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Vram_OrByteSafe::
     push af                                       ; $0751
     call Vram_WaitHBlank                          ; $0752
@@ -2151,8 +2147,7 @@ jr_000_0758:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Vram_AndByteSafe::
     push af                                       ; $0762
     call Vram_WaitHBlank                          ; $0763
@@ -2177,8 +2172,7 @@ jr_000_0769:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Vram_ReadByteSafe::
     call Vram_WaitHBlank                          ; $0773
     call Vram_WaitHBlankLine                      ; $0776
@@ -2205,7 +2199,7 @@ jr_000_0779:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; posts the word-copy request in chunks and waits for each. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
+; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Vram_CopyViaVBlank::
     bit 7, h                                      ; $0781
     jr nz, jr_000_0794                            ; $0783
@@ -3673,8 +3667,8 @@ jr_000_0ce1:
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_PaletteInput
 ; ================================================================================================================
-; C: returns 1/2/3/4 for the first set of bits 5/4/6/7 (left right up down). L3 pass 2026-10-26: executed in BGB in 2
-; replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: returns 1/2/3/4 for the first set of bits 5/4/6/7 (left right up down). L3 pass: executed in BGB in 2 replay(s)
+; of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
 Joy_DpadBitToIndex::
     bit 5, a                                      ; $0CF2
     jr z, jr_000_0cf9                             ; $0CF4
@@ -3873,7 +3867,7 @@ jr_000_0d76:
 ; Reads: hBankTmp, hRomBankShadow, wPaletteTarget
 ; Writes: hBankTmp, hBgpShadow, hRomBankShadow
 ; ================================================================================================================
-; C: draws a BG map (HL. L3 pass 2026-10-26: executed in BGB in 89 replay(s) of the organic corpus, modes 01
+; C: draws a BG map (HL. L3 pass: executed in BGB in 89 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_SpiralWipeIn::
     push af                                       ; $0DA0
@@ -3910,7 +3904,7 @@ Map_SpiralWipeIn::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: per-cell loop top of the spiral wipe: writes one map byte through Vram_WriteByteSafe, waits a frame every 8th
-; cell (branch target; code read 2026-10-19)
+; cell (branch target; code read)
 Map_SpiralWipeIn_CellLoop::
     ; Right B cells (DE + 1 each).
     push bc                                       ; $0DD4
@@ -4061,8 +4055,8 @@ jr_000_0e5a:
 ; Calls: Vram_CopyFromBank, Vram_WriteByteSafe, Wait_Frames
 ; Writes: hBgpShadow
 ; ================================================================================================================
-; C: fills the BG map with $FF in a spiral order (20x17). L3 pass 2026-10-26: executed in BGB in 85 replay(s) of the
-; organic corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
+; C: fills the BG map with $FF in a spiral order (20x17). L3 pass: executed in BGB in 85 replay(s) of the organic
+; corpus, modes 01 (roms/jp_rev_a/experiments/l3_names/)
 Map_SpiralWipeOut::
     ld a, $00                                     ; $0E67
     ld hl, Gfx_WipeTile                           ; $0E69
@@ -4209,7 +4203,7 @@ jr_000_0efb:
 ;     $06 (SHOOT parlor - intro page c), mode $01 state $08 (SHOOT parlor - apply page c)
 ; Address taken by: Map_SpiralWipeIn, Map_SpiralWipeOut
 ; ================================================================================================================
-; C: 16-byte tile used by the wipes. L3 pass 2026-10-26: read in BGB in 89 replay(s) of the organic corpus, modes 01
+; C: 16-byte tile used by the wipes. L3 pass: read in BGB in 89 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_WipeTile::
     INCBIN "data/bank_00/Gfx_WipeTile.2bpp" ; $0F06, 16 bytes
@@ -4225,7 +4219,7 @@ Gfx_WipeTile::
 ; Listed in: Irq_Serial_HandlerTable
 ; ================================================================================================================
 ; C: developers' name SIOINT (the prototype's older builds, printer library at 2C:6AD5, the code the same; alias, I
-; for this ROM, owner 2026-11-23); serial interrupt body of the printer driver
+; for this ROM, owner); serial interrupt body of the printer driver
 Prn_SerialIrq::
     push af                                       ; $0F16
     ldh a, [rSC]                                  ; $0F17
@@ -4262,7 +4256,7 @@ jr_000_0f2b:
 ; Takes the address of: wPrnPollCnt
 ; ================================================================================================================
 ; C: developers' name SIOWATCHDOG (the prototype's older builds, printer library at 2C:6AEC, the code 97 % the same;
-; alias, I for this ROM, owner 2026-11-23); every 6th VBlank sends the status poll when the printer is idle
+; alias, I for this ROM, owner); every 6th VBlank sends the status poll when the printer is idle
 Prn_VBlankPoll::
     ld a, [wPrnState]                             ; $0F2D
     cp $01                                        ; $0F30
@@ -5115,9 +5109,8 @@ jr_000_1313:
 ;     (D.J. - page sound2), mode $1F state $0B (D.J. - page noise)
 ; Address taken by: DjSnd_StepNoise
 ; ================================================================================================================
-; C: auto: 3 bytes, bytes; referenced by DjSnd_StepNoise. L3 pass 2026-10-26: read in BGB in the scenarios dj_editor
-; 1F:05, dj_editor 1F:09, dj_editor_sound2 1F:05, dj_editor_sound2 1F:09
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 3 bytes, bytes; referenced by DjSnd_StepNoise. L3 pass: read in BGB in the scenarios dj_editor 1F:05,
+; dj_editor 1F:09, dj_editor_sound2 1F:05, dj_editor_sound2 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjSnd_StepNoise_Tbl1350::
     db $80, $88, $08
 
@@ -5291,8 +5284,8 @@ jr_000_13eb:
 ;     $08 (D.J. - edit pages setup)
 ; Address taken by: DjSnd_BuildWaveStaging
 ; ================================================================================================================
-; C: pointer table of the built-in waves. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic
-; runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0E 1F)
+; C: pointer table of the built-in waves. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the
+; core emulator (coverage/results/merged_state/cov.npz, first read in mode 0E 1F)
 DjSnd_WavePtrs::
     db $f7, $13, $17, $14, $65, $d9
 
@@ -5303,7 +5296,7 @@ DjSnd_WavePtrs::
 ; Data: 32 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: 32 nibbles. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: 32 nibbles. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1F)
 DjSnd_WaveA::
     db $00, $00, $00, $00, $00, $00, $00, $00, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f
@@ -5316,8 +5309,8 @@ DjSnd_WaveA::
 ; Data: 32 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: 32 nibbles. L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
-; the code: wave 2 of DjSnd_WavePtrs (00:13F1, read by the wave loader at 00:13D1)
+; C: 32 nibbles. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
+; wave 2 of DjSnd_WavePtrs (00:13F1, read by the wave loader at 00:13D1)
 DjSnd_WaveB::
     dw $0209
     dw $0604
@@ -5740,8 +5733,8 @@ Img_AndMaskTiles_Ptrs::
 ; Called by: Photo_LoadHotspotsTranslated_Far, Settings_LoadAnimTranslated_Far
 ; Takes the address of: wPhotoVectorRam
 ; ================================================================================================================
-; C: A<$80: A = photo_vector_ram[A]. L3 pass 2026-10-26: executed in BGB in 55 replay(s) of the organic corpus, modes
-; 0F 12 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: A<$80: A = photo_vector_ram[A]. L3 pass: executed in BGB in 55 replay(s) of the organic corpus, modes 0F 12 1A
+; (roms/jp_rev_a/experiments/l3_names/)
 Vec_GetPhotoVectorByte::
     push bc                                       ; $15ED
     push de                                       ; $15EE
@@ -5771,7 +5764,7 @@ jr_000_15fc:
 ; Calls: Photo_FindSlot_Far
 ; Writes: hFarcallAArg
 ; ================================================================================================================
-; C: A<$80: far call 02:444D. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 12
+; C: A<$80: far call 02:444D. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 Vec_GetPhotoVectorByteFar::
     push bc                                       ; $1600
@@ -5973,8 +5966,8 @@ jr_000_16e1:
 ; Snd_PlayTagDigits
 ; Sound (bank 0, the requests to the driver of bank $1F): Splits the slot's image checksum (F34 = sum, F35 = xor
 ; of the 3,584 photo bytes, copied to $DA8F/$DA90) into four nibbles $DD03-$DD06 and requests sfx1 $10 = the
-; P.VOICE; BGB 2026-10-14: the four nibbles equal F34/F35 for the 21 copied stock pictures in the slide show
-; (P.VOICE option) and for a photo just shot and saved (README 16.27).
+; P.VOICE; BGB: the four nibbles equal F34/F35 for the 21 copied stock pictures in the slide show (P.VOICE option)
+; and for a photo just shot and saved (README 16.27).
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State09_Split_Result, Mode17_State0F_Fusion_Result, Shoot_SavePanoramaShotA,
 ;     Shoot_SavePanoramaShotB, Shoot_SavePhoto, SlidePlay_ShowNext
@@ -5982,8 +5975,8 @@ jr_000_16e1:
 ; Writes: wSndDurTabHi, wSndSfx10Digits
 ; ================================================================================================================
 ; C: splits the slot's image checksum (F34 = sum, F35 = xor of the 3,584 photo bytes, copied to $DA8F/$DA90) into four
-; nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB 2026-10-14: the four nibbles equal F34/F35 for the 21
-; copied stock pictures in the slide show (P.VOICE option) and for a ...
+; nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB: the four nibbles equal F34/F35 for the 21 copied stock
+; pictures in the slide show (P.VOICE option) and for a photo just ...
 Snd_PlayTagDigits::
     ld a, [wTagImageCheck]                        ; $16F4
     swap a                                        ; $16F7
@@ -6115,7 +6108,7 @@ jr_000_1768:
 ; Reads: wPrnAbort, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnState, wPrnSyncDone
 ; ================================================================================================================
 ; C: developers' name SIOPROC (the prototype's older builds, printer library at 2C:6B0B, the code the same; alias, I
-; for this ROM, owner 2026-11-23); one serial IRQ step of the printer packet state machine
+; for this ROM, owner); one serial IRQ step of the printer packet state machine
 Prn_SerialStep::
     ld a, [wPrnAbort]                             ; $176F
     and a                                         ; $1772
@@ -6173,7 +6166,7 @@ jr_000_17aa:
 ; Takes the address of: wPrnTxIdx
 ; ================================================================================================================
 ; C: developers' name PREAMBLETRANS (the prototype's older builds, printer library at 2C:6B49, the code the same;
-; alias, I for this ROM, owner 2026-11-23); sends $88 $33
+; alias, I for this ROM, owner); sends $88 $33
 Prn_SendSyncByte::
     ld hl, wPrnTxIdx                              ; $17AD
     ld c, [hl]                                    ; $17B0
@@ -6217,7 +6210,7 @@ Prn_SendSyncByte::
 ; Takes the address of: wPrnDataDone, wPrnHdrDone, wPrnTxIdx
 ; ================================================================================================================
 ; C: developers' name TRANSMIT (the prototype's older builds, printer library at 2C:6B6E, the code 95 % the same;
-; alias, I for this ROM, owner 2026-11-23); sends one header/data byte and adds it to the checksum
+; alias, I for this ROM, owner); sends one header/data byte and adds it to the checksum
 Prn_SendPacketByte::
     ; Send the byte, add it to the checksum.
     ld a, [wPrnTxIdx]                             ; $17D2
@@ -6338,7 +6331,7 @@ jr_000_1866:
 ; Writes: wPrnSrcPtr, wPrnTargetLen
 ; ================================================================================================================
 ; C: developers' name FORRETRY_DATATRANS (the prototype's older builds, printer library at 2C:6C0F, the code the same;
-; alias, I for this ROM, owner 2026-11-23); restores length and pointer for the next section
+; alias, I for this ROM, owner); restores length and pointer for the next section
 Prn_RestoreHeaderPtr::
     ld a, [wPrnHdrLen]                            ; $1873
     ld [wPrnTargetLen], a                         ; $1876
@@ -6361,7 +6354,7 @@ Prn_RestoreHeaderPtr::
 ; Takes the address of: wPrnChecksum, wPrnChkIdx
 ; ================================================================================================================
 ; C: developers' name TRANSCHECKSUM (the prototype's older builds, printer library at 2C:6C28, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_SendChecksumByte::
     ld c, a                                       ; $188C
     ld b, $00                                     ; $188D
@@ -6390,7 +6383,7 @@ Prn_SendChecksumByte::
 ; Takes the address of: wPrnTrailCnt
 ; ================================================================================================================
 ; C: developers' name TRANSDUMMY (the prototype's older builds, printer library at 2C:6C3F, the code the same; alias,
-; I for this ROM, owner 2026-11-23); two dummy bytes after the checksum; reads device id
+; I for this ROM, owner); two dummy bytes after the checksum; reads device id
 Prn_SendTrailerByte::
     ldh a, [rSB]                                  ; $18A3
     ld [wPrnDevId], a                             ; $18A5
@@ -6422,7 +6415,7 @@ Prn_SendTrailerByte::
 ; Writes: wPrinterPrevStatus, wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name GETPRINTERSTATUS (the prototype's older builds, printer library at 2C:6C59, the code 90 % the
-; same; alias, I for this ROM, owner 2026-11-23); end of packet: stores the status byte and sets the engine state
+; same; alias, I for this ROM, owner); end of packet: stores the status byte and sets the engine state
 Prn_ReceiveStatus::
     ld a, [wPrnPktType]                           ; $18BD
     ld [wPrnLastType], a                          ; $18C0
@@ -6484,7 +6477,7 @@ jr_000_18fd:
 ; Jumped to from: Prn_ReceiveStatus, Prn_SerialStep
 ; ================================================================================================================
 ; C: RET shared by the status-byte tail of Prn_SerialStep (taken when the abort flag DC3C is set) (branch target; code
-; read 2026-10-19)
+; read)
 Prn_ReceiveStatus_Ret::
     ret                                           ; $190A
 
@@ -6509,7 +6502,7 @@ Prn_StopSerial_Dead::
 ; Jumped to from: Prn_SerialStep
 ; ================================================================================================================
 ; C: RET at 190E shared by the live sync-byte and packet-byte branches of Prn_SerialStep (the dead Prn_StopSerial_Dead
-; bytes sit around it) (branch target; code read 2026-10-19)
+; bytes sit around it) (branch target; code read)
 Prn_SerialStep_Exit::
     ret                                           ; $190E
 
@@ -6538,7 +6531,7 @@ Prn_StopSerial2_Dead::
 ; Writes: wPrnDevId, wPrnState, wPrnStatus
 ; ================================================================================================================
 ; C: developers' name SIOINITIALIZE (the prototype's older builds, printer library at 2C:6CE5, the code 90 % the same;
-; alias, I for this ROM, owner 2026-11-23); clears serial and state; status = $FF
+; alias, I for this ROM, owner); clears serial and state; status = $FF
 Prn_EngineStop::
     xor a                                         ; $1914
     ldh [rSB], a                                  ; $1915
@@ -6561,7 +6554,7 @@ Prn_EngineStop::
 ; Writes: wPrnIrqSeen, wPrnTxBusy, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name SIOFLAGINIT (the prototype's older builds, printer library at 2C:6CFD, the code the same; alias,
-; I for this ROM, owner 2026-11-23)
+; I for this ROM, owner)
 Prn_ClearTxFlags::
     xor a                                         ; $1927
     ld [wPrnTxPhase], a                           ; $1928
@@ -6579,7 +6572,7 @@ Prn_ClearTxFlags::
 ;     (+ 1 more)
 ; ================================================================================================================
 ; C: developers' name CLEARFLAGS (the prototype's older builds, printer library at 2C:6D07, the code 96 % the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_ResetPacketState::
     xor a                                         ; $1931
     ld [wPrnSyncDone], a                          ; $1932
@@ -6609,7 +6602,7 @@ Prn_ResetPacketState::
 ; Reads: wPrnLastType, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name CONNECTPRN (the prototype's older builds, printer library at 2C:6D27, the code the same; alias,
-; I for this ROM, owner 2026-11-23); queues the INITIALIZE command (A=0 ready)
+; I for this ROM, owner); queues the INITIALIZE command (A=0 ready)
 Prn_SendInit::
     ld a, [wPrnTxBusy]                            ; $1954
     and a                                         ; $1957
@@ -6644,7 +6637,7 @@ jr_000_1969:
 ; Writes: wPrnLastType, wPrnPollCnt, wPrnState
 ; ================================================================================================================
 ; C: developers' name CHECKENDOFTRANS (the prototype's older builds, printer library at 2C:6D42, the code 81 % the
-; same; alias, I for this ROM, owner 2026-11-23); completion routine: carry = packet must be re-sent
+; same; alias, I for this ROM, owner); completion routine: carry = packet must be re-sent
 Prn_CheckTxDone::
     ld a, [wPrnTxPhase]                           ; $196F
     cp $02                                        ; $1972
@@ -6724,7 +6717,7 @@ jr_000_19ae:
 ; Reads: wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name INSTRUCTPRN (the prototype's older builds, printer library at 2C:6D85, the code 94 % the same;
-; alias, I for this ROM, owner 2026-11-23); queues the PRINT command; returns $F0 while busy
+; alias, I for this ROM, owner); queues the PRINT command; returns $F0 while busy
 Prn_SendPrint::
     ld a, [wPrnState]                             ; $19B2
     cp $01                                        ; $19B5
@@ -6868,7 +6861,7 @@ jr_000_1a48:
 ; Takes the address of: wPrnChunkCnt
 ; ================================================================================================================
 ; C: BC = length, HL = source: Prn_QueueData then Prn_StartTransmit (shared tail of the DATA packet cases) (branch
-; target; code read 2026-10-19)
+; target; code read)
 Prn_SendData_QueueAndStart::
     call Prn_QueueData                            ; $1A4B
     jp Prn_StartTransmit                          ; $1A4E
@@ -6908,7 +6901,7 @@ jr_000_1a51:
 ; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
 ; ================================================================================================================
 ; C: next band chunk: last chunk when the counter DC3E = 1, else length $0280 or the table value at DBEC (branch
-; target; code read 2026-10-19)
+; target; code read)
 Prn_SendData_NextChunk::
     ld a, [hl]                                    ; $1A76
 
@@ -6971,7 +6964,7 @@ jr_000_1aa8:
 ; Reads: wPrnDataPtr
 ; ================================================================================================================
 ; C: reload HL from the data pointer DC1F:DC20 and queue (retry sends the same chunk, otherwise the pointer was
-; advanced by $0280) (branch target; code read 2026-10-19)
+; advanced by $0280) (branch target; code read)
 Prn_SendData_QueueFromPtr::
     ld a, [wPrnDataPtr]                           ; $1AC0
     ld l, a                                       ; $1AC3
@@ -6990,7 +6983,7 @@ Prn_SendData_QueueFromPtr::
 ; Writes: wPrnAbort, wPrnHasData, wPrnTxBusy
 ; ================================================================================================================
 ; C: status bit 4 (packet error): sets the abort flag DC3C, clears has-data DC2C and busy DC3B (branch target; code
-; read 2026-10-19)
+; read)
 Prn_SendData_Abort::
     push af                                       ; $1ACB
     ld a, $01                                     ; $1ACC
@@ -7013,7 +7006,7 @@ jr_000_1ad2:
 ; Calls: Prn_QueueDataEnd
 ; Reads: wPrnLastChunk, wPrnStatus
 ; ================================================================================================================
-; C: RET with A = $F0 (printer engine busy) (branch target; code read 2026-10-19)
+; C: RET with A = $F0 (printer engine busy) (branch target; code read)
 Prn_SendData_RetBusy::
     ret                                           ; $1ADB
 
@@ -7039,7 +7032,7 @@ jr_000_1adc:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: developers' name BREAKPRN (the prototype's older builds, printer library at 2C:6EB6, the code the same; alias, I
-; for this ROM, owner 2026-11-23); unreferenced
+; for this ROM, owner); unreferenced
 Prn_SendBreak_Dead::
     ld a, [wPrnState]                             ; $1AEB
     cp $01                                        ; $1AEE
@@ -7092,7 +7085,7 @@ jr_000_1b12:
 ; Reads: wPrnState, wPrnStatus, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name NULTRANSPRN (the prototype's older builds, printer library at 2C:6EE9, the code the same; alias,
-; I for this ROM, owner 2026-11-23); queues the INQUIRY command (status poll)
+; I for this ROM, owner); queues the INQUIRY command (status poll)
 Prn_SendInquiry::
     ld a, [wPrnState]                             ; $1B1E
     cp $01                                        ; $1B21
@@ -7139,7 +7132,7 @@ jr_000_1b3a:
 ; Writes: wPrnHasData, wPrnHdrLen, wPrnHdrPtr, wPrnPktType, wPrnSrcPtr, wPrnTargetLen, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name INITDATATRANS (the prototype's older builds, printer library at 2C:6F11, the code the same;
-; alias, I for this ROM, owner 2026-11-23); A = type
+; alias, I for this ROM, owner); A = type
 Prn_QueuePacket::
     ld [wPrnPktType], a                           ; $1B46
     ld a, d                                       ; $1B49
@@ -7173,7 +7166,7 @@ Prn_QueuePacket::
 ; Address taken by: Prn_SendSyncByte, Prn_StartTransmit
 ; ================================================================================================================
 ; C: developers' name PREAMBLEDATA (the prototype's older builds, printer library at 2C:6F3C, the code the same;
-; alias, I for this ROM, owner 2026-11-23); $88 $33
+; alias, I for this ROM, owner); $88 $33
 Prn_SyncBytes::
     dw $3388
 
@@ -7188,7 +7181,7 @@ Prn_SyncBytes::
 ; Address taken by: Prn_QueueInit
 ; ================================================================================================================
 ; C: developers' name PACKET1 (the prototype's older builds, printer library at 2C:6F3E, the code the same; alias, I
-; for this ROM, owner 2026-11-23); INITIALIZE packet
+; for this ROM, owner); INITIALIZE packet
 Prn_PktInit::
     db $01, $00, $00, $00, $01, $00, $00, $00
 
@@ -7203,7 +7196,7 @@ Prn_PktInit::
 ; Address taken by: Prn_QueuePrint
 ; ================================================================================================================
 ; C: developers' name PACKET2 (the prototype's older builds, printer library at 2C:6F46, the code the same; alias, I
-; for this ROM, owner 2026-11-23); PRINT header bytes
+; for this ROM, owner); PRINT header bytes
 Prn_PktPrintHdr::
     db $02, $00, $04, $00
 
@@ -7218,7 +7211,7 @@ Prn_PktPrintHdr::
 ; Address taken by: Prn_QueueData, Prn_QueueDataEnd
 ; ================================================================================================================
 ; C: developers' name PACKET6 (the prototype's older builds, printer library at 2C:6F4A, the code the same; alias, I
-; for this ROM, owner 2026-11-23); empty DATA packet (end of data)
+; for this ROM, owner); empty DATA packet (end of data)
 Prn_PktDataEnd::
     db $04, $00, $00, $00, $04, $00, $00, $00
 
@@ -7231,7 +7224,7 @@ Prn_PktDataEnd::
 ; Address taken by: Unused_Prn_QueueBreak
 ; ================================================================================================================
 ; C: developers' name PACKET4 (the prototype's older builds, printer library at 2C:6F52, the code the same; alias, I
-; for this ROM, owner 2026-11-23)
+; for this ROM, owner)
 Prn_PktBreak::
     db $08, $00, $00, $00, $08, $00, $00, $00
 
@@ -7244,7 +7237,7 @@ Prn_PktBreak::
 ; Address taken by: Prn_QueueInquiry
 ; ================================================================================================================
 ; C: developers' name PACKET5 (the prototype's older builds, printer library at 2C:6F5A, the code the same; alias, I
-; for this ROM, owner 2026-11-23)
+; for this ROM, owner)
 Prn_PktInquiry::
     db $0f, $00, $00, $00, $0f, $00, $00, $00
 
@@ -7256,7 +7249,7 @@ Prn_PktInquiry::
 ; Called by: Prn_SendInit
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET1 (the prototype's older builds, printer library at 2C:6F62, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_QueueInit::
     ld a, $01                                     ; $1B97
     ld d, $00                                     ; $1B99
@@ -7279,7 +7272,7 @@ Prn_QueueInit::
 ; Takes the address of: wPrnPktBuf
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the
-; same; alias, I for this ROM, owner 2026-11-23); builds the PRINT body from sheets / margin / palette / intensity
+; same; alias, I for this ROM, owner); builds the PRINT body from sheets / margin / palette / intensity
 Prn_QueuePrint::
     ld a, $02                                     ; $1BA4
     ld d, $00                                     ; $1BA6
@@ -7344,7 +7337,7 @@ Prn_AddToChecksumDE::
 ; Takes the address of: wPrnPktBuf
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_QueueData::
     ld a, l                                       ; $1BFB
     ld [wPrnDataPtr], a                           ; $1BFC
@@ -7379,7 +7372,7 @@ Prn_QueueData::
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendBreak_Dead
 ; ================================================================================================================
-; C: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
+; C: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Prn_QueueBreak::
     ld a, $04                                     ; $1C2F
     ld d, $00                                     ; $1C31
@@ -7396,7 +7389,7 @@ Unused_Prn_QueueBreak::
 ; Called by: Prn_SendInquiry
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET5 (the prototype's older builds, printer library at 2C:700A, the code the same;
-; alias, I for this ROM, owner 2026-11-23)
+; alias, I for this ROM, owner)
 Prn_QueueInquiry::
     ld a, $05                                     ; $1C3C
     ld d, $00                                     ; $1C3E
@@ -7414,7 +7407,7 @@ Prn_QueueInquiry::
 ; Called by: Prn_SendData_RetBusy
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET6 (the prototype's older builds, printer library at 2C:7017, the code 91 % the
-; same; alias, I for this ROM, owner 2026-11-23)
+; same; alias, I for this ROM, owner)
 Prn_QueueDataEnd::
     ld a, $06                                     ; $1C49
     ld d, $01                                     ; $1C4B
@@ -7427,11 +7420,11 @@ Prn_QueueDataEnd::
 ; ================================================================================================================
 ; Unused_Prn_Ret
 ; Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as
-; code tagged unused (owner decision 2026-10-26, README 13.6).
+; code tagged unused (owner decision, README 13.6).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
+; C: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).
 Unused_Prn_Ret::
     ret                                           ; $1C56
 
@@ -7449,7 +7442,7 @@ Unused_Prn_Ret::
 ; Writes: wPrnLastType, wPrnState, wPrnTxBusy, wPrnTxIdx, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same;
-; alias, I for this ROM, owner 2026-11-23); starts the queued packet and sends the first sync byte
+; alias, I for this ROM, owner); starts the queued packet and sends the first sync byte
 Prn_StartTransmit::
     ld a, [wPrnState]                             ; $1C57
     cp $01                                        ; $1C5A
@@ -7992,8 +7985,8 @@ Blit_MaskTbl_Copy_Dead::
 ; -- cross-references, generated from the code --
 ; Called by: Blit_BuildPatchList
 ; ================================================================================================================
-; C: computes the tile address for one cell through the row table 00:2170 and stores a patch record. L3 pass
-; 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: computes the tile address for one cell through the row table 00:2170 and stores a patch record. L3 pass: executed
+; in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_MakePatchEntry::
     push de                                       ; $1EEE
     ld a, c                                       ; $1EEF
@@ -8042,8 +8035,8 @@ Blit_MakePatchEntry::
 ; Writes: hBlitDstTiles, hBlitRows
 ; Takes the address of: hBlitWidth, wBlitPatchList
 ; ================================================================================================================
-; C: builds the 5-byte patch list at $C800 for the destination rectangle. L3 pass 2026-10-26: executed in BGB in 7
-; replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: builds the 5-byte patch list at $C800 for the destination rectangle. L3 pass: executed in BGB in 7 replay(s) of
+; the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_BuildPatchList::
     push bc                                       ; $1F1A
     ld hl, hBlitWidth                             ; $1F1B
@@ -8103,8 +8096,8 @@ jr_000_1f39:
 ; Writes: hBlitLeftMask, hBlitRightMask, hBlitShiftPage, hBlitSrcTiles, hBlitStride
 ; Takes the address of: hBlitWidth
 ; ================================================================================================================
-; C: derives the shift page and the left / right edge masks from the x offset and width. L3 pass 2026-10-26: executed
-; in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: derives the shift page and the left / right edge masks from the x offset and width. L3 pass: executed in BGB in 7
+; replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_PrepareMasks::
     ld a, b                                       ; $1F51
     and $07                                       ; $1F52
@@ -8179,8 +8172,8 @@ jr_000_1f9d:
 ; Shown on: mode $10 state $03 (PAINT tool - draw), mode $11 state $04 (STAMP tool - place)
 ; Address taken by: Blit_PrepareMasks
 ; ================================================================================================================
-; C: 8 byte mask table indexed by x mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus, modes
-; 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: 8 byte mask table indexed by x mod 8. L3 pass: read in BGB in 7 replay(s) of the organic corpus, modes 10 11
+; (roms/jp_rev_a/experiments/l3_names/)
 Blit_LeftMaskTbl::
     db $ff, $7f, $3f, $1f, $0f, $07, $03, $01
 
@@ -8194,8 +8187,8 @@ Blit_LeftMaskTbl::
 ; Shown on: mode $10 state $03 (PAINT tool - draw), mode $11 state $04 (STAMP tool - place)
 ; Address taken by: Blit_PrepareMasks
 ; ================================================================================================================
-; C: 9 byte mask table indexed by (x+w) mod 8. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the organic corpus,
-; modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: 9 byte mask table indexed by (x+w) mod 8. L3 pass: read in BGB in 7 replay(s) of the organic corpus, modes 10 11
+; (roms/jp_rev_a/experiments/l3_names/)
 Blit_RightMaskTbl::
     db $ff, $80, $c0, $e0, $f0, $f8, $fc, $fe
 
@@ -8476,8 +8469,7 @@ Blit_ImagePass::
 ; Takes the address of: hBlitLeftMask, hBlitRightMask
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines (branch target; code read
-; 2026-10-19)
+; C: loop top of the image pass: saves AF/HL, clears two bytes at DE, runs the next 8 lines (branch target; code read)
 Blit_ImagePass_Loop::
     ; Clear the plane bytes of the row's first record.
     push af                                       ; $20B3
@@ -8675,8 +8667,8 @@ jr_000_215d:
 ; Data: 36 bytes
 ; Address taken by: Blit_MakePatchEntry
 ; ================================================================================================================
-; C: 18 words: pointer to the VRAM address row of each tile row. L3 pass 2026-10-26: read in BGB in 7 replay(s) of the
-; organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: 18 words: pointer to the VRAM address row of each tile row. L3 pass: read in BGB in 7 replay(s) of the organic
+; corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_TileRowPtrTbl::
     dw Blit_TileAddrTbl
     dw Blit_TileAddrTbl + $28
@@ -8708,8 +8700,8 @@ Blit_TileRowPtrTbl::
 ; Data: binary (720 bytes, INCBIN)
 ; Listed in: Blit_TileRowPtrTbl
 ; ================================================================================================================
-; C: 18 rows x 20 words: low/high byte of the VRAM address of each tile cell (2 bytes per entry). L3 pass 2026-10-26:
-; read in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
+; C: 18 rows x 20 words: low/high byte of the VRAM address of each tile cell (2 bytes per entry). L3 pass: read in BGB
+; in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_TileAddrTbl::
     INCBIN "data/bank_00/Blit_TileAddrTbl.bin" ; $2194, 720 bytes
 
@@ -9188,8 +9180,8 @@ jr_000_2617:
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================
-; C: two bytes through the table at $37xx -> one 2-bit value (b + 2*c). L3 pass 2026-10-26: executed in BGB in 3
-; replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: two bytes through the table at $37xx -> one 2-bit value (b + 2*c). L3 pass: executed in BGB in 3 replay(s) of the
+; organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Img_PairLookup::
     push bc                                       ; $261B
     push hl                                       ; $261C
@@ -9219,8 +9211,8 @@ Img_PairLookup::
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceToThumbnail
 ; ================================================================================================================
-; C: packs four rows of 2-bit values into BC after adding the dither offsets D / E. L3 pass 2026-10-26: executed in
-; BGB in 3 replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: packs four rows of 2-bit values into BC after adding the dither offsets D / E. L3 pass: executed in BGB in 3
+; replay(s) of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Img_PackQuadBits::
     ld bc, $0000                                  ; $2631
     ld a, $04                                     ; $2634
@@ -9301,7 +9293,7 @@ jr_000_2675:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Img_ReduceTo64x56_ColLoop
 ; ================================================================================================================
-; C: row-group loop top of the 64x56 reducer (B = 2, C = 8 reloaded) (branch target; code read 2026-10-19)
+; C: row-group loop top of the 64x56 reducer (B = 2, C = 8 reloaded) (branch target; code read)
 Img_ReduceTo64x56_RowLoop::
     push bc                                       ; $267A
     ld b, $02                                     ; $267B
@@ -9317,7 +9309,7 @@ Img_ReduceTo64x56_RowLoop::
 ; Takes the address of: wReducerAccum
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: column loop top of the 64x56 reducer (C = 8 reloaded, B counts down) (branch target; code read 2026-10-19)
+; C: column loop top of the 64x56 reducer (C = 8 reloaded, B counts down) (branch target; code read)
 Img_ReduceTo64x56_ColLoop::
     ld c, $08                                     ; $267D
     push hl                                       ; $267F
@@ -9511,7 +9503,7 @@ jr_000_2753:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Img_ReduceQuadrantTo4x4Tiles_ColLoop
 ; ================================================================================================================
-; C: row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded) (branch target; code read 2026-10-19)
+; C: row-group loop top of the quadrant reducer (B = 2, C = 4 reloaded) (branch target; code read)
 Img_ReduceQuadrantTo4x4Tiles_RowLoop::
     push bc                                       ; $2758
     ld b, $02                                     ; $2759
@@ -9527,7 +9519,7 @@ Img_ReduceQuadrantTo4x4Tiles_RowLoop::
 ; Takes the address of: wReducerAccum
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read 2026-10-19)
+; C: column loop top of the quadrant reducer (C = 4 reloaded, B counts down) (branch target; code read)
 Img_ReduceQuadrantTo4x4Tiles_ColLoop::
     ; One source tile row of the quadrant: 4 destination tiles, each from 2 source tiles side by side.
     ld c, $04                                     ; $275B
@@ -9673,8 +9665,7 @@ jr_000_27f0:
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
 ; C: every other pair of lines, 2 x 2 blocks: 64 x 28 to $C000-$C1BF (6 callers in bank 06, the FUSION preview). L3
-; pass 2026-10-26: executed in BGB in 4 replay(s) of the organic corpus, modes 17
-; (roms/jp_rev_a/experiments/l3_names/)
+; pass: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Img_ReduceAlternateLinePairs::
     push bc                                       ; $27F4
     push de                                       ; $27F5
@@ -9717,7 +9708,7 @@ jr_000_2813:
 ; Takes the address of: wReducerAccum
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read 2026-10-19)
+; C: row-group loop top of the half-size reducer (B = 2, C = 8) (branch target; code read)
 Img_ReduceAlternateLinePairs_RowLoop::
     ; Two source tile rows, the upper (B = 2) then the lower; 8 cells across.
     push bc                                       ; $2818
@@ -9902,8 +9893,8 @@ Img_CombineNibbleMap::
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceAlternateLinePairs_RowLoop, Img_ReduceQuadrantTo4x4Tiles_ColLoop
 ; ================================================================================================================
-; C: adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass 2026-10-26: executed in BGB in 19 replay(s) of the
-; organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: adds 2 and keeps 2-bit level planes of an 8x2 block. L3 pass: executed in BGB in 19 replay(s) of the organic
+; corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Img_QuantizeBlockRound::
     push de                                       ; $28D8
     ld de, $000c                                  ; $28D9
@@ -9965,8 +9956,8 @@ jr_000_28e1:
 ; -- cross-references, generated from the code --
 ; Called by: Img_ReduceTo64x56_ColLoop
 ; ================================================================================================================
-; C: same with the dither offsets D / E. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus,
-; modes 12 1E (roms/jp_rev_a/experiments/l3_names/)
+; C: same with the dither offsets D / E. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 12 1E
+; (roms/jp_rev_a/experiments/l3_names/)
 Img_QuantizeBlockDither::
     ld bc, $0000                                  ; $2925
     ld a, $02                                     ; $2928
@@ -10034,8 +10025,8 @@ jr_000_296a:
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveShot_Far, Photo_StoreImage_Far
 ; ================================================================================================================
-; C: draws the thumbnail frame and the bottom line at pixel row 27. L3 pass 2026-10-26: executed in BGB in 3 replay(s)
-; of the organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: draws the thumbnail frame and the bottom line at pixel row 27. L3 pass: executed in BGB in 3 replay(s) of the
+; organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Thumb_DrawFrame::
     push bc                                       ; $296F
     push de                                       ; $2970
@@ -10226,8 +10217,8 @@ Thumb_CopyBadgeTbl::
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: calls 1F:7FF6 (sound init) from bank 0. L3 pass 2026-10-26: executed in BGB in 204 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: calls 1F:7FF6 (sound init) from bank 0. L3 pass: executed in BGB in 204 replay(s) of the organic corpus, modes 00
+; (roms/jp_rev_a/experiments/l3_names/)
 Snd_Init_Tramp::
     ldh a, [hRomBankShadow]                       ; $2A23
     push af                                       ; $2A25
@@ -10636,7 +10627,7 @@ jr_000_2ba4:
 ; Reads: wLnkCancelSent, wLnkCmdRx, wLnkCmdTx, wLnkInitiator, wLnkReadySent, wLnkReadyTx, wLnkStage
 ; Writes: wLnkCancelSent, wLnkCmdRx, wLnkHalfDone, wLnkPages, wLnkReadySent, wLnkReadyTx, wLnkSlot, wLnkStage
 ; ================================================================================================================
-; C: connected: bulk data / sync exchange. L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:08,
+; C: connected: bulk data / sync exchange. L3 pass: executed in BGB in the scenarios link_exchange 0E:08,
 ; link_exchange 0E:0B, link_exchange 0E:10, link_exchange 0E:12 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_Irq_Connected::
     ld a, [wLnkStage]                             ; $2BC6
@@ -10877,7 +10868,7 @@ Link_Irq_Abort::
 ;     (+ 6 more)
 ; ================================================================================================================
 ; C: A = 0 on both paths: clears the link state bytes DC43-DC5E and SB/SC, sets DC4C/DC4D = $FF, masks the serial and
-; timer interrupts (IE and $F3), DC4E = 1, then Link_Irq_Exit (branch target; code read 2026-10-19)
+; timer interrupts (IE and $F3), DC4E = 1, then Link_Irq_Exit (branch target; code read)
 Link_Irq_Abort_ClearState::
     ld [wLnkConnected], a                         ; $2CF3
     ld [wLnkTurn], a                              ; $2CF6
@@ -10916,8 +10907,8 @@ Link_Irq_Abort_ClearState::
 ; Reads: wLnkTurn
 ; Writes: wLnkTurn
 ; ================================================================================================================
-; C: re-arms the timer for the next byte. L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:01,
-; link_exchange 0E:08, link_exchange 0E:0B, link_exchange 0E:10 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: re-arms the timer for the next byte. L3 pass: executed in BGB in the scenarios link_exchange 0E:01, link_exchange
+; 0E:08, link_exchange 0E:0B, link_exchange 0E:10 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_Irq_StartTimer::
     ld a, SCF_START                               ; $2D35
     ldh [rSC], a                                  ; $2D37
@@ -11222,12 +11213,12 @@ jr_000_2e74:
 ; ================================================================================================================
 ; Unused_Delay_BC
 ; Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls
-; it; assembled as code tagged unused (owner decision 2026-10-26, README 13.6).
+; it; assembled as code tagged unused (owner decision, README 13.6).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision 2026-10-26,
-; README 13.6).
+; C: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README
+; 13.6).
 Unused_Delay_BC::
     dec bc                                        ; $2E82
     ld a, b                                       ; $2E83
@@ -11437,8 +11428,8 @@ Mode_Table::
 ;     Mode12_State07_ToolsSlideIn, Mode12_State08_ToolsMenu, Mode14_State04_OptionsPage,
 ;     Mode1C_State04_OptionsMenu, Mode1C_State06_OptionToggle
 ; ================================================================================================================
-; C: 16 signed deltas added to scroll Y per frame for the popup slide (03:43EF). L3 pass 2026-10-26: read in BGB in 91
-; replay(s) of the organic corpus, modes 09 0A 12 14 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: 16 signed deltas added to scroll Y per frame for the popup slide (03:43EF). L3 pass: read in BGB in 91 replay(s)
+; of the organic corpus, modes 09 0A 12 14 1C (roms/jp_rev_a/experiments/l3_names/)
 Slide_ScyDeltaTbl::
     db $ff, $fa, $f7, $fa, $ff, $03, $04, $03, $00, $ff, $fe, $ff, $00, $00, $01, $00
 
@@ -11456,8 +11447,7 @@ Slide_ScyDeltaTbl::
 ;     Mode0A_State08_PageDown (+ 7 more)
 ; ================================================================================================================
 ; C: auto: 48 bytes, bytes; referenced by Mode09_State03_PageLeft, Mode09_State04_PageRight, Mode09_State05_PageUp. L3
-; pass 2026-10-26: read in BGB in 66 replay(s) of the organic corpus, modes 09 0A 14
-; (roms/jp_rev_a/experiments/l3_names/)
+; pass: read in BGB in 66 replay(s) of the organic corpus, modes 09 0A 14 (roms/jp_rev_a/experiments/l3_names/)
 Mode09_State03_PageLeft_Tbl2FB5::
     db $ff, $fa, $f7, $fa, $ff, $03, $04, $03, $00, $ff, $fe, $ff, $00, $00, $01, $00
     db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $00, $00, $04, $04
@@ -11475,8 +11465,8 @@ Mode09_State03_PageLeft_Tbl2FB5::
 ;     CommentEditor_SlidePanelOut, DjPanel_SlideIn, DjPanel_SlideOut, HotSpotEd_DialogSlideIn,
 ;     HotSpotEd_DialogSlideOut (+ 8 more)
 ; ================================================================================================================
-; C: 36 deltas added to window Y per frame for the window slide (03:5F55). L3 pass 2026-10-26: read in BGB in 25
-; replay(s) of the organic corpus, modes 10 11 12 1A (roms/jp_rev_a/experiments/l3_names/)
+; C: 36 deltas added to window Y per frame for the window slide (03:5F55). L3 pass: read in BGB in 25 replay(s) of the
+; organic corpus, modes 10 11 12 1A (roms/jp_rev_a/experiments/l3_names/)
 Slide_WyDeltaTbl::
     db $18, $16, $0b, $02, $ff, $fd, $fa, $f9, $fa, $ff, $07, $09, $06, $02, $00, $00
     db $ff, $fe, $fe, $ff, $00, $03, $03, $01, $00, $00, $00, $00, $ff, $00, $00, $01
@@ -11834,8 +11824,8 @@ jr_000_31c7:
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
-; C: A -> D (high nibble) and E (low nibble << 4); BGB watchpoint pass 2026-10-25: ran only in mode 1D (1840 hits in 2
-; runs: 1D:03 x1840; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: A -> D (high nibble) and E (low nibble << 4); BGB watchpoint pass: ran only in mode 1D (1840 hits in 2 runs:
+; 1D:03 x1840; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_SplitNibbles::
     push af                                       ; $31CF
     swap a                                        ; $31D0
@@ -11856,7 +11846,7 @@ Mode1D_SplitNibbles::
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
-; C: A -> DE; BGB watchpoint pass 2026-10-25: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
+; C: A -> DE; BGB watchpoint pass: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ByteToDE::
     push af                                       ; $31DC
@@ -11873,8 +11863,8 @@ Mode1D_ByteToDE::
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_RenderBand
 ; ================================================================================================================
-; C: A and 3 selects a 4-byte entry of a source table; returns DE; BGB watchpoint pass 2026-10-25: ran only in mode 1D
-; (2112 hits in 2 runs: 1D:03 x2112; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: A and 3 selects a 4-byte entry of a source table; returns DE; BGB watchpoint pass: ran only in mode 1D (2112 hits
+; in 2 runs: 1D:03 x2112; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ReadSrcEntry::
     and $03                                       ; $31E2
     sla a                                         ; $31E4
@@ -11899,7 +11889,7 @@ Mode1D_ReadSrcEntry::
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
-; C: reads [HL] of bank A into C; BGB watchpoint pass 2026-10-25: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
+; C: reads [HL] of bank A into C; BGB watchpoint pass: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ReadByteFromBank::
     bit 7, h                                      ; $31F2
@@ -12002,7 +11992,7 @@ jr_000_3231:
 ; ================================================================================================================
 ; C: interleaves bitplanes of a row of 8x8 tiles into the band buffer; called only at 00:31B4 for descriptors whose
 ; flag byte has bit 4, which only Print_Layout3_FourPhotosRotated (08:656E) has (252 descriptors): the 4-photo
-; panorama print of the row pick (wOpt3ToggleB = 0); BGB 2026-10-25 ...
+; panorama print of the row pick (wOpt3ToggleB = 0); BGB (print_pano1b, printer ...
 Mode1D_InterleaveTileRows::
     ; Bank A = $FF: blank tiles instead. ROM or SRAM source as in `Border_CopyFrameAddTile_Safe`.
     cp $ff                                        ; $3249
@@ -12124,8 +12114,8 @@ jr_000_32cf:
 ; Called by: Mode1D_RenderBand
 ; Jumped to from: Mode1D_CopyDescriptors, Mode1D_InterleaveTileRows
 ; ================================================================================================================
-; C: fills the band buffer with zero bytes; BGB watchpoint pass 2026-10-25: ran only in mode 1D (224 hits in 1 runs:
-; 1D:03 x224; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: fills the band buffer with zero bytes; BGB watchpoint pass: ran only in mode 1D (224 hits in 1 runs: 1D:03 x224;
+; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_FillBlank::
     xor a                                         ; $32DB
 
@@ -12567,8 +12557,8 @@ Mode1D_State0B_Return::
 ; Calls: Oam_AddMeta_B02_5272
 ; Reads: hFrameCounter
 ; ================================================================================================================
-; C: blinking sprite while printing; BGB watchpoint pass 2026-10-25: ran only in mode 1D (246 hits in 2 runs: 1D:06 x3
-; 1D:07 x243; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: blinking sprite while printing; BGB watchpoint pass: ran only in mode 1D (246 hits in 2 runs: 1D:06 x3 1D:07
+; x243; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_DrawBusyIcon::
     ldh a, [hFrameCounter]                        ; $34B3
     srl a                                         ; $34B5
@@ -12594,8 +12584,8 @@ Mode1D_DrawBusyIcon::
 ; Reads: hFrameCounter, hScratchA
 ; Writes: hScratchA
 ; ================================================================================================================
-; C: 15 sprite pieces of the TV animation; BGB watchpoint pass 2026-10-25: ran only in mode 1D (2284 hits in 11 runs:
-; 1D:01 x30 1D:02 x60 1D:03 x46 1D:04 x2136 1D:05 x12; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: 15 sprite pieces of the TV animation; BGB watchpoint pass: ran only in mode 1D (2284 hits in 11 runs: 1D:01 x30
+; 1D:02 x60 1D:03 x46 1D:04 x2136 1D:05 x12; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_DrawTvAnimation::
     ld hl, Mode1D_TvAnimTbl                       ; $34C6
     ldh a, [hFrameCounter]                        ; $34C9
@@ -12646,8 +12636,8 @@ jr_000_34ef:
 ;     job state machine - send band), mode $1D state $05 (Print job state machine - send print)
 ; Address taken by: Mode1D_DrawTvAnimation
 ; ================================================================================================================
-; C: 15 x {x; BGB watchpoint pass 2026-10-25: ran only in mode 1D (33360 hits in 4 runs: 1D:01 x150 1D:02 x300 1D:03
-; x690 1D:04 x32040 1D:05 x180; roms/jp_rev_a/experiments/mode_state_wp/)
+; C: 15 x {x; BGB watchpoint pass: ran only in mode 1D (33360 hits in 4 runs: 1D:01 x150 1D:02 x300 1D:03 x690 1D:04
+; x32040 1D:05 x180; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_TvAnimTbl::
     db $22, $25, $22, $35, $22, $45, $22, $55, $22, $65, $32, $25, $32, $35, $32, $45
     db $32, $55, $32, $65, $42, $25, $42, $35, $42, $45, $42, $55, $42, $65

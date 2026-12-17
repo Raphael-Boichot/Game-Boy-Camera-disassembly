@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Never-reached assets of the Gold edition (README, Gold section), from the Gold ROM's own coverage runs in the core (coverage/tools/coverage_run.py with
-GBCAM_ROM = the Gold ROM: a fresh run, a run on the unlocking saves and a third one, about one hour each, 2026-11-01).
+GBCAM_ROM = the Gold ROM: a fresh run, a run on the unlocking saves and a third one, about one hour each).
 
   tools/never_reached_gold.py JP.gb INTL.gb GOLD.gb OUTDIR COV.npz [COV.npz ...]
 

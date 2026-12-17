@@ -1,10 +1,10 @@
 # link_protocol — the Game Link photo exchange: emulator logs and real captures
 
-Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of real Game Boys** (2026-12-04: a camera-to-camera session and a camera-to-printer session, section below), and `sniff_logs/`, byte logs between **two emulated cameras** (this section).
+Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of real Game Boys** (a camera-to-camera session and a camera-to-printer session, section below), and `sniff_logs/`, byte logs between **two emulated cameras** (this section).
 
 **What the emulator logs are.** Byte logs of the photo exchange between **two emulated cameras**: two instances of the project's link-capable emulator core (`coverage/src/gbcov8.c`, API `gb_run_link` / `gb_link_*`) joined by a modelled cable. They are **not captures of a physical Game Link Cable**. The protocol write-up is docs §14 of the findings README.
 
-**How to reproduce them** (2026-12-01; they replace the logs of 2026-10, which a host script that was not kept had made):
+**How to reproduce them** (they replace the logs of 2026-10, which a host script that was not kept had made):
 
     python3 tools/core_link_retail.py jp ROM SAVEDIR --sniff link_protocol/sniff_logs
 
@@ -36,10 +36,10 @@ Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of re
 | `send_to_full` | A sends to a full album: the info byte `$5E` (30 photos + the album-full bit 6) ends the exchange after 2 bytes | 2 |
 | `cable_pulled` | as `send`, the cable taken out once 64 bytes have moved: from then on the clock unit reads `$FF`; both units end in state `$13` of mode `$0E` | 66 |
 | `no_partner` | A presses A with no other unit: each hello reads `$FF` and A re-arms as responder (docs §14.7) | 3 |
-| `receive_scroll` | (2026-12-05, after the real capture) A (empty album) browses B's full album (30 photos) with the D-pad: pages `$80`, `$99`, `$9A`, `$9B` (page change forward, pages 1-3; the last page's positions 30-31 drawn blank), asks for photo 25 (`$59`), B confirms; the last 13 rows are later hellos | 14,454 |
-| `receive_cable_pulled` | (2026-12-05) as `receive`, the cable taken out during the first thumbnail page: A's 180-frame deadline runs out (link error, message `$0C`), B's own wait runs out too | 76 |
-| `send_male_to_female` | (2026-12-05) as `send`, both owners given a sex first by the game's profile editor (A male, B female): the last DATA byte (`data_index` 4095, `$CFFF`) carries A's `$DA56` = `$01`, and B counts a photo received from a boy (docs §13, §14) | 4,103 |
-| `receive_male_from_female` | (2026-12-05) as `receive`, A male, B (the giver) female: the last DATA byte is `$02` | 15,854 |
+| `receive_scroll` | (after the real capture) A (empty album) browses B's full album (30 photos) with the D-pad: pages `$80`, `$99`, `$9A`, `$9B` (page change forward, pages 1-3; the last page's positions 30-31 drawn blank), asks for photo 25 (`$59`), B confirms; the last 13 rows are later hellos | 14,454 |
+| `receive_cable_pulled` | as `receive`, the cable taken out during the first thumbnail page: A's 180-frame deadline runs out (link error, message `$0C`), B's own wait runs out too | 76 |
+| `send_male_to_female` | as `send`, both owners given a sex first by the game's profile editor (A male, B female): the last DATA byte (`data_index` 4095, `$CFFF`) carries A's `$DA56` = `$01`, and B counts a photo received from a boy (docs §13, §14) | 4,103 |
+| `receive_male_from_female` | as `receive`, A male, B (the giver) female: the last DATA byte is `$02` | 15,854 |
 
 **Evidence and limits.**
 * The byte values and their order follow from the ROM code (docs §14, labelled **code**); these logs show them **in the emulator** (**observed**). The *timing* (frames, the length of the SYNC loops) is the emulator's.
@@ -47,7 +47,7 @@ Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of re
 * On real hardware the exchange is now recorded byte by byte (`real_datalogs/`, below): every byte value and every phase of the emulator logs appear there, in the same order (docs §14.10).
 * On screen the exchange is LINK > TRANSFER > SEND / RECEIVE (Japanese つうしん > こうかん > あげる / もらう), the end screens read sent / received + GOOD (あげました / もらいました + よろしい).
 
-## real_datalogs — logic-analyser captures of real Game Boys (the owner, 2026-12-04)
+## real_datalogs — logic-analyser captures of real Game Boys (the owner)
 
 The owner probed the link port of a camera (`SOUT`: its serial out, `SIN`: its serial in, `CLOCK`) with a Saleae logic analyser at 24 MHz and kept the raw captures, `Game_Boy_Camera_picture_exchange.sal` (two real cameras, 308 s of exchanges) and `Game_Boy_Camera_print_sessions.sal` (a camera and a Pocket Printer, 181 s, eight print jobs). `tools/sal_read.py` reads `.sal` files without the Saleae software (the format is not documented: reverse-engineered here and self-checked on every chunk), and `tools/real_link_logs.py` turns the two captures into byte logs and a report:
 

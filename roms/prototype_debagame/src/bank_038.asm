@@ -93,7 +93,7 @@ Leftover_38_5601_Gfx_01_4001_FNTOOE1_Part5601::
 ; ================================================================================================================
 ; C: TCRF Proto:Game Boy Camera (Debagame Tester): the tile map of the NEO title, an old title screen "Ver1.00" (32 x
 ; 18, 576 B; the layout of the live Map_01_5801_TITLE1): with Unused_TCRF_TitleLogoNEO_Gfx as tiles $00-$5F it draws
-; the TCRF logo at row 1, column 4 (rendered 2026-11-11); as stored, ...
+; the TCRF logo at row 1, column 4 (rendered); as stored, tiles $00-$2C ...
 Unused_TCRF_TitleLogoNEO_Map::
     INCBIN "data/bank_38/Unused_TCRF_TitleLogoNEO_Map.tilemap" ; $5801, 576 bytes
 

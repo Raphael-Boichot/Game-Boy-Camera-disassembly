@@ -277,7 +277,7 @@ def record_pointers(banks, labels, addr, inbank, rom, rdr, dr, W, resolve, mappe
                     if tt.startswith('dw ') and not data: lead += 2 * (tt.count(',') + 1); leadtext.append(sub); continue
                     ops = [x.strip() for x in tt[3:].split(',')] if tt.startswith('db ') else []
                     if not ops or not all(re.match(r'^\$[0-9a-f]{2}$', x) for x in ops):
-                        if data and '\n' not in text: end = True; break       # code or other lines after the bytes, with no label between (2026-12-15): the block ends there
+                        if data and '\n' not in text: end = True; break       # code or other lines after the bytes, with no label between: the block ends there
                         ok = False; break
                     data += [int(x[1:], 16) for x in ops]
                 if not ok or end: break
@@ -405,15 +405,15 @@ def record_pointers(banks, labels, addr, inbank, rom, rdr, dr, W, resolve, mappe
         bb, lab, n = pos[x]; w = found.get((bb, lab), {})
         if any(k % 3 == n % 3 and z[1] for k, z in w.items()):
             put_ported(found, bb, lab, n, x, jo, e, v, tb, 'the target read from the bytes here; other records of this table were kept at the same stride', st)
-    # pointer words of data records read by hand (rom_operands_manual_<tag>.csv, bank_site = record / far record; 2026-11-29: the tables that no run reads)
+    # pointer words of data records read by hand (rom_operands_manual_<tag>.csv, bank_site = record / far record;: the tables that no run reads)
     for site, far, why, hbank in HAND_RECORDS:
         hb, ha = int(site[:2], 16), int(site[3:], 16); x = off(hb, ha)
         if x not in pos: continue
-        v = rom[x] | rom[x + 1] << 8; tb = rom[x + 2] if far else (int(hbank, 16) if hbank else (hb if v >= 0x4000 else 0))   # the bank column, when given, names the target's bank (2026-12-15: the sprite layouts of bank $03 named by object scripts of bank $02)
+        v = rom[x] | rom[x + 1] << 8; tb = rom[x + 2] if far else (int(hbank, 16) if hbank else (hb if v >= 0x4000 else 0))   # the bank column, when given, names the target's bank (the sprite layouts of bank $03 named by object scripts of bank $02)
         e = expr(tb, v)
         if e and (pos[x][0], pos[x][1]) in blocks: found.setdefault((pos[x][0], pos[x][1]), {})[pos[x][2]] = (e, far, v, tb, 'a hand reading', 'C: %s' % why); st.setdefault('rec_hand', 0); st['rec_hand'] += 1
     # the inline arguments of a call to a routine that reads the bytes after its call (Copy_FarInline of Hello Kitty: source, bank, destination,
-    # length; 2026-12-17): a hand `far record` row at the byte after the call writes the source as a label and its bank as BANK()
+    # length;): a hand `far record` row at the byte after the call writes the source as a label and its bank as BANK()
     for site, far, why, hbank in HAND_RECORDS:
         hb, ha = int(site[:2], 16), int(site[3:], 16); x = off(hb, ha)
         if x in pos or not far or hb not in banks: continue
@@ -576,7 +576,7 @@ def apply(out, sym, rom, cov=None, report=None, names=None, manual_csv=None, rea
                 return ('?', None, None, 'dereferenced at %s; the mapped bank is unknown' % ('%02X:%04X' % r[3] if len(r) > 3 and r[3][1] is not None else '?'))
             if r[2]: return ('ptr', r[1], r[2], 'C: handed with its bank in A to a banked copy, a far call or the far return')
             seen = len(r) > 3 and r[1] in read_by(r[3], v)
-            bk = '%02X' % r[1] if isinstance(r[1], int) else 'read from the record'     # 'BYTE': the bank byte of a {lo, hi, bank} record mapped by an MBC write (Hello Kitty, 2026-11-15)
+            bk = '%02X' % r[1] if isinstance(r[1], int) else 'read from the record'     # 'BYTE': the bank byte of a {lo, hi, bank} record mapped by an MBC write (Hello Kitty)
             return ('ptr', r[1], None, 'C: dereferenced at %02X:%04X (bank %s mapped)%s' % (r[3][0], r[3][1] or 0, bk, '; that instruction read the target block in the runs' if seen else ''))
         if r[0] == 'saved':
             return ('?', None, None, 'stored to %s for later use: not followed' % r[2])
@@ -760,7 +760,7 @@ def apply(out, sym, rom, cov=None, report=None, names=None, manual_csv=None, rea
             if low and r[0] == 'ptr': r = ('ptr', 0, None, r[3])
             site = '%02X:%04X' % (b, ad or 0)
             mr = manual.get((site, '$%04X' % v))
-            if mr and mr['expr'].startswith('$'):              # read by hand as a number (an offset), whatever the walk found (2026-12-15)
+            if mr and mr['expr'].startswith('$'):              # read by hand as a number (an offset), whatever the walk found
                 r = ('num', None, None, mr['evidence']); mr = None
             if r[0] != 'ptr' and mr:                          # read by hand (rom_operands_manual_jp.csv)
                 tb = int(mr['bank'], 16); al = None
@@ -864,7 +864,7 @@ def apply(out, sym, rom, cov=None, report=None, names=None, manual_csv=None, rea
         mv_ = mval if mval in it[2] else mval.lower()
         if not it or mv_ not in it[2]: stats['undecided'] += 1; continue
         edit(sb, it[0], mv_, mr['expr']); stats['ptr'] += 1
-        tbm = re.search(r'\((\w+)\)', mr['expr']); tbn = tbm.group(1) if tbm else mr['expr'].split(' ')[0]   # `Label + $N` names its label too (2026-12-15)
+        tbm = re.search(r'\((\w+)\)', mr['expr']); tbn = tbm.group(1) if tbm else mr['expr'].split(' ')[0]   # `Label + $N` names its label too
         if mr['expr'].startswith('HIGH(') and tbn in labels: aligned_manual[tbn] = int(mr['bank'], 16)
         if mr['expr'].startswith('$'): stats['ptr'] -= 1; stats['num'] += 1; stats['label_to_num'] = stats.get('label_to_num', 0) + 1
         rows.append((sb, msite, 'num' if mr['expr'].startswith('$') else 'ptr', 'expr', mval, '%s:%04X' % (mr['bank'], addr[tbn][1]) if tbn in addr else '', mr['expr'], mr['evidence'], ''))

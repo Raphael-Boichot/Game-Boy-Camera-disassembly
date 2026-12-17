@@ -25,8 +25,8 @@ SECTION "ROM Bank $00a", ROMX[$4000], BANK[$a]
 ; Writes: hScratchA, hScratchB, wCamBrightnessSetpoint, wCamExposureShadow
 ; Address taken by: Cam_MainDispatch_Band3
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
-; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 71 replay(s) of the organic corpus,
+; modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_MainDispatch::
     ld [wCamBrightnessSetpoint], a                ; $4000
 
@@ -192,7 +192,7 @@ jr_00a_4076:
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 0 -> band 1 ($D587 = $D588, reg 1 = $D588 | $E0, exposure e = $0048, reg 7 = $D5C2, dither matrix rebuilt);
-; README §10, e >= $0030 in band 0 (branch target; code read 2026-10-19)
+; README §10, e >= $0030 in band 0 (branch target; code read)
 Cam_MainDispatch_EnterBand1::
     ld a, [wCamGainCommitted]                     ; $40BA
     ld [wCamGainSel], a                           ; $40BD
@@ -228,7 +228,7 @@ Cam_MainDispatch_EnterBand1::
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 1 handler (reg 1 bit 7 set, $D587 = $D588): e < $0031 -> Cam_MainDispatch_EnterBand0, e >= $1200 -> band 2
-; with e = $0D80, else keep (branch target; code read 2026-10-19)
+; with e = $0D80, else keep (branch target; code read)
 Cam_MainDispatch_Band1::
     ld de, $ffcf                                  ; $40ee: $11 $cf $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $40F1
@@ -276,7 +276,7 @@ Cam_MainDispatch_Band1::
 ; Reads: wCamBootO, wCamBootV, wCamGainCommitted
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
-; C: band 1 -> band 0 (reg 1 = $D588 | $20, e = $001F, reg 7 = $D5C1) (branch target; code read 2026-10-19)
+; C: band 1 -> band 0 (reg 1 = $D588 | $20, e = $001F, reg 7 = $D5C1) (branch target; code read)
 Cam_MainDispatch_EnterBand0::
     ld a, [wCamGainCommitted]                     ; $4138
     ld [wCamGainSel], a                           ; $413B
@@ -312,7 +312,7 @@ Cam_MainDispatch_EnterBand0::
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 2 handler ($D587 = $D589, reg 1 $E4 / $E5): e >= $6000 -> band 3 (e = $3500), e < $0800 -> band 1 (e =
-; $0B00) (branch target; code read 2026-10-19)
+; $0B00) (branch target; code read)
 Cam_MainDispatch_Band2::
     ld b, h                                       ; $416C
     ld c, l                                       ; $416D
@@ -395,7 +395,7 @@ jr_00a_41b9:
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 3 handler ($D587 = 8, reg 1 $E8): e >= $C000 -> band 4 (e = $8500), e < $2800 -> band 2 (e = $4500) (branch
-; target; code read 2026-10-19)
+; target; code read)
 Cam_MainDispatch_Band3::
     ld b, h                                       ; $41F7
     ld c, l                                       ; $41F8
@@ -470,7 +470,7 @@ jr_00a_4237:
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
 ; C: band 4 handler ($D587 = $0A, reg 1 $0A): saturates at $FFFF, e < $6000 -> band 3 (reg 1 $E8, e = $8C00) (branch
-; target; code read 2026-10-19)
+; target; code read)
 Cam_MainDispatch_Band4::
     ld b, h                                       ; $4274
     ld c, l                                       ; $4275
@@ -510,7 +510,7 @@ Cam_MainDispatch_Band4::
 ; Reads: wCamExposureShadow
 ; ================================================================================================================
 ; C: common tail: copies the shadow exposure $D596 / $D597 to the sensor registers $A002 / $A003 (the five registers
-; go out with the next capture start) (branch target; code read 2026-10-19)
+; go out with the next capture start) (branch target; code read)
 Cam_MainDispatch_WriteExposure::
     ld a, [wCamExposureShadow]                    ; $42AD
     ld [$a002], a                                 ; $42B0
@@ -537,8 +537,8 @@ Cam_MainDispatch_WriteExposure::
 ; Reads: wCamDitherMode, wCamGainAlt, wCamGainCommitted
 ; Takes the address of: wDitherParams
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_BuildDitherMatrix::
     ld a, $10                                     ; $42BA
     ld [rRAMB], a                                 ; $42BC
@@ -616,8 +616,8 @@ jr_00a_42eb:
 ; Reads: wDitherParams
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_Dither_RampB::
     ; Threshold 1 of every cell, from anchors a -> b. BC = (b - a) x 16 as an 8.8 step of (b - a) / 16; four additions
     ; make one level, (b - a) / 4.
@@ -774,8 +774,8 @@ Cam_Dither_RampB::
 ; Jumped to from: Cam_BuildDitherMatrix
 ; Reads: wDitherParams
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_Dither_Flat::
     ld hl, $a006                                  ; $440C
     ld a, [wDitherParams]                         ; $440F
@@ -810,8 +810,8 @@ jr_00a_441d:
 ; Jumped to from: Cam_BuildDitherMatrix
 ; Reads: wDitherParams
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Dither_RampA::
     ; Threshold 1 of the 16 cells, from anchors a -> b: BC = (b - a) / 16 as an 8.8 step, one addition per level, the
     ; cells written in level order.
@@ -1019,8 +1019,8 @@ Cam_Dither_RampA::
 ; Reads: hDiff2, hDiffOrValue, wCamCalibVector
 ; Writes: hCalibSanityPassFlag, hDiff2, hDiffOrValue, hPrevOrSign, hScratchC, hScratchD
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_Measure::
     ; Part 1: the 12 offset searches, with the pixel test on tile 8 ($A082).
     ld a, $a0                                     ; $455A
@@ -1122,8 +1122,8 @@ jr_00a_45c8:
 ; Calls: Cam_Calib_Loader, Cam_Calib_ReadPrimaryCopy
 ; Writes: wCamCalibVector
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Calib_ValidityCheck::
     call Cam_Calib_ReadPrimaryCopy                ; $45C9
     or a                                          ; $45CC  A = 0: a copy was loaded (or repaired)
@@ -1235,8 +1235,8 @@ jr_00a_4641:
 ; Reads: hDiffOrValue, hScratchA, hScratchB, hScratchC, hScratchD
 ; Writes: hDiffOrValue, hScratchD
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Calib_EchoCompare::
     ld a, $08                                     ; $4645
     ld [rRAMB], a                                 ; $4647
@@ -1327,8 +1327,8 @@ jr_00a_469c:
 ; Jumped to from: Cam_Calib_EchoCompare
 ; Calls: Cam_Calib_CopyFromSram, Cam_Calib_CopyToSram
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_Calib_RepairPaths::
     ld a, $02                                     ; $469F
     ld [rRAMB], a                                 ; $46A1
@@ -1430,8 +1430,8 @@ jr_00a_46eb:
 ; -- cross-references, generated from the code --
 ; Called by: Cam_Calib_ValidityCheck
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Calib_Loader::
     ld a, $02                                     ; $46FD
     ld [rRAMB], a                                 ; $46FF
@@ -1483,8 +1483,8 @@ jr_00a_471a:
 ; Writes: hScratchC, hScratchD, wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamBootO, wCamBootV,
 ;     wCamExposureShadow
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_Calib_BootMeasureSeq::
     ; The gain probe; the pixel test reads tile 0 ($A002).
     ld a, $a0                                     ; $4724
@@ -1672,8 +1672,8 @@ jr_00a_482d:
 ; Reads: wCamA000Shadow, wCamA005Shadow, wCamCalibVector, wCamGainSel
 ; Writes: wCamA000Shadow, wCamA005Shadow, wCamBootMatrixRef, wCamGainAlt, wCamGainCommitted, wCamGainSel
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ExposureBandSelect::
     ld a, $10                                     ; $4859
     ld [rRAMB], a                                 ; $485B
@@ -1827,8 +1827,8 @@ jr_00a_492f:
 ; Calls: Cam_CommitVectorToSRAM, Cam_FactoryMeasure1, Cam_FactoryMeasure2
 ; Writes: hScratchC, hScratchD
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FullCalibration::
     ld a, $a0                                     ; $4947
     ldh [hScratchC], a                            ; $4949
@@ -1859,8 +1859,8 @@ Cam_FullCalibration::
 ; Reads: wCamA004Shadow, wCamA005Shadow
 ; Writes: wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamExposureShadow, wCamFactoryVo
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FactoryMeasure1::
     ; Matrix flat at $80 for all 12 searches.
     ld a, $10                                     ; $4961
@@ -2096,8 +2096,8 @@ jr_00a_496e:
 ; Reads: hSarScratch, wCamA000Shadow, wCamA004Shadow
 ; Writes: hSarScratch, wCamA004Shadow, wCamA005Shadow
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ORegister_SAR_Search::
     ld a, $10                                     ; $4B6A
     ld [rRAMB], a                                 ; $4B6C
@@ -2199,8 +2199,8 @@ jr_00a_4bc5:
 ; Reads: hScratchB, wCamA000Shadow, wCamA005Shadow
 ; Writes: hScratchB, wCamA005Shadow
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ORegister_SAR_Tail::
     ld a, $a0                                     ; $4BEC
     ld [wCamA005Shadow], a                        ; $4BEE
@@ -2267,8 +2267,8 @@ jr_00a_4c21:
 ;     Cam_ThresholdConverge_Up
 ; Reads: hScratchC, hScratchD
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_PixelTestHelper::
     ld h, a                                       ; $4C30
     xor a                                         ; $4C31
@@ -2313,8 +2313,8 @@ jr_00a_4c4f:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused (owner
-; decision 2026-10-26, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:4C53;
-; evidence I (2026-11-02): the Japanese label Unused_Cam_PixelTest_Bit3Count ...
+; decision, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:4C53; evidence I: the
+; Japanese label Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; that ...
 Unused_Cam_PixelTest_Bit3Count::
     inc b                                         ; $4C53
 
@@ -2357,8 +2357,8 @@ jr_00a_4c65:
 ; Reads: hDiffOrValue, wCamFactoryVo
 ; Writes: wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamCalibVector, wCamExposureShadow
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FactoryMeasure2::
     ld a, $10                                     ; $4C6C
     ld [rRAMB], a                                 ; $4C6E
@@ -2559,8 +2559,8 @@ Cam_FactoryMeasure2::
 ; Reads: hDiffOrValue, hPrevOrSign, wCamA000Shadow
 ; Writes: hDiffOrValue, hPrevOrSign
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_ThresholdConverge::
     ld hl, $a006                                  ; $4E44
     ld de, $0030                                  ; $4E47
@@ -2692,8 +2692,8 @@ jr_00a_4ed0:
 ; Reads: hDiffOrValue, hPrevOrSign, wCamA000Shadow
 ; Writes: hDiffOrValue, hPrevOrSign
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_ThresholdConverge_Up::
     ldh a, [hDiffOrValue]                         ; $4EE3
     inc a                                         ; $4EE5
@@ -2795,8 +2795,8 @@ jr_00a_4f45:
 ; Writes: hScratchA, hScratchB
 ; Takes the address of: wCamCalibVector
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CommitVectorToSRAM::
     ld a, $0a                                     ; $4F58
     ld [rRAMG], a                                 ; $4F5A
@@ -2888,8 +2888,8 @@ jr_00a_4f9d:
 ; Reads: hScratchA
 ; Writes: hScratchA
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
-; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 71 replay(s) of the organic corpus,
+; modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_PopcountSampleLoop::
     ; Loop 1: 10 passes; in each, 12 reads stepping +22 or +6 bytes (a read takes 2 bytes, then +20 or +4).
     ld a, $0a                                     ; $4FBD
@@ -3031,8 +3031,8 @@ jr_00a_5041:
 ; -- cross-references, generated from the code --
 ; Called by: Cam_PopcountSampleLoop
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
-; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 71 replay(s) of the organic corpus,
+; modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_PopcountSampleLoop_inner::
     ld h, HIGH(Cam_PopcountTable256)              ; $5091
     ld a, [de]                                    ; $5093
@@ -3070,8 +3070,8 @@ Cam_PopcountSampleLoop_inner::
 ; Writes: wCamA000Shadow, wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamBrightnessSetpoint, wCamContrastRow,
 ;     wCamDitherMode, wCamExposureShadow (+ 1 more)
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_LiveInit::
     call Cam_ExposureBandSelect                   ; $50AA
 
@@ -3833,7 +3833,7 @@ Fx07_Zoom2x::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the zoom 2x loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-entered after a source
-; / destination pointer step (branch target; code read 2026-10-19)
+; / destination pointer step (branch target; code read)
 Fx07_Zoom2x_PassTop::
     ld a, $08                                     ; $569F
     ldh [hScratchB], a                            ; $56A1
@@ -3849,7 +3849,7 @@ Fx07_Zoom2x_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the zoom 2x loop: sets the column counter $FF8D = 4, then reads the next tile rows through the
-; lookup table (branch target; code read 2026-10-19)
+; lookup table (branch target; code read)
 Fx07_Zoom2x_GroupTop::
     ; Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile
     ; beside it, each line written twice: half of a 2 x 2 block of tiles.
@@ -4016,7 +4016,7 @@ Fx08_Reduce2xTile2x2::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the 2x reduction loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-entered after a
-; source / destination pointer step (branch target; code read 2026-10-19)
+; source / destination pointer step (branch target; code read)
 Fx08_Reduce2xTile2x2_PassTop::
     ld a, $08                                     ; $5748
     ldh [hScratchB], a                            ; $574A
@@ -4032,7 +4032,7 @@ Fx08_Reduce2xTile2x2_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the 2x reduction loop: sets the column counter $FF8D = 4, then reads the next tile rows through the
-; lookup table (branch target; code read 2026-10-19)
+; lookup table (branch target; code read)
 Fx08_Reduce2xTile2x2_GroupTop::
     ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
     ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low. Each byte is written four
@@ -4905,7 +4905,7 @@ Fx20_FlipH::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the flip left-right loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-entered after a
-; source / destination pointer step (branch target; code read 2026-10-19)
+; source / destination pointer step (branch target; code read)
 Fx20_FlipH_PassTop::
     ld a, $10                                     ; $5AC9
     ldh [hScratchB], a                            ; $5ACB
@@ -4921,7 +4921,7 @@ Fx20_FlipH_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the flip left-right loop: sets the column counter $FF8D = 4, then reads the next tile rows through
-; the lookup table (branch target; code read 2026-10-19)
+; the lookup table (branch target; code read)
 Fx20_FlipH_GroupTop::
     ; A whole tile, each of its 16 bytes mirrored through the bit-reverse table into the same line of the destination
     ; tile.
@@ -5444,7 +5444,7 @@ Fx27_Zoom2x_OnFlipH::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the zoom 2x on the flipped photo loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
-; entered after a source / destination pointer step (branch target; code read 2026-10-19)
+; entered after a source / destination pointer step (branch target; code read)
 Fx27_Zoom2x_OnFlipH_PassTop::
     ld a, $08                                     ; $5C8A
     ldh [hScratchB], a                            ; $5C8C
@@ -5460,7 +5460,7 @@ Fx27_Zoom2x_OnFlipH_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the zoom 2x on the flipped photo loop: sets the column counter $FF8D = 4, then reads the next tile
-; rows through the lookup table (branch target; code read 2026-10-19)
+; rows through the lookup table (branch target; code read)
 Fx27_Zoom2x_OnFlipH_GroupTop::
     ; Lines 0-3 of a source tile, each byte split mirrored (the Mirror tables): its left 4 pixels widened into one
     ; tile, its right 4 into the tile beside it, each line written twice: half of a 2 x 2 block of tiles.
@@ -5628,7 +5628,7 @@ Fx28_Reduce2xTile2x2_FlipH::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the 2x reduction on the flipped photo loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
-; re-entered after a source / destination pointer step (branch target; code read 2026-10-19)
+; re-entered after a source / destination pointer step (branch target; code read)
 Fx28_Reduce2xTile2x2_FlipH_PassTop::
     ld a, $08                                     ; $5D33
     ldh [hScratchB], a                            ; $5D35
@@ -5644,7 +5644,7 @@ Fx28_Reduce2xTile2x2_FlipH_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the 2x reduction on the flipped photo loop: sets the column counter $FF8D = 4, then reads the next
-; tile rows through the lookup table (branch target; code read 2026-10-19)
+; tile rows through the lookup table (branch target; code read)
 Fx28_Reduce2xTile2x2_FlipH_GroupTop::
     ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the
     ; mirroring table (8 pixels to 4, left-right reversed), the left tile's into the low nibble, the right tile's into
@@ -7626,7 +7626,7 @@ Fx47_Zoom2x_FlipV::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the zoom 2x, flipped vertically loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
-; entered after a source / destination pointer step (branch target; code read 2026-10-19)
+; entered after a source / destination pointer step (branch target; code read)
 Fx47_Zoom2x_FlipV_PassTop::
     ld a, $08                                     ; $6374
     ldh [hScratchB], a                            ; $6376
@@ -7642,7 +7642,7 @@ Fx47_Zoom2x_FlipV_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the zoom 2x, flipped vertically loop: sets the column counter $FF8D = 4, then reads the next tile
-; rows through the lookup table (branch target; code read 2026-10-19)
+; rows through the lookup table (branch target; code read)
 Fx47_Zoom2x_FlipV_GroupTop::
     ; Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile
     ; beside it, each line written twice: half of a 2 x 2 block of tiles.
@@ -7810,7 +7810,7 @@ Fx48_Reduce2xTile2x2_FlipV::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the 2x reduction, flipped vertically loop: sets the row counter $FF8B = 8 and falls into _GroupTop;
-; re-entered after a source / destination pointer step (branch target; code read 2026-10-19)
+; re-entered after a source / destination pointer step (branch target; code read)
 Fx48_Reduce2xTile2x2_FlipV_PassTop::
     ld a, $08                                     ; $641D
     ldh [hScratchB], a                            ; $641F
@@ -7826,7 +7826,7 @@ Fx48_Reduce2xTile2x2_FlipV_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the 2x reduction, flipped vertically loop: sets the column counter $FF8D = 4, then reads the next
-; tile rows through the lookup table (branch target; code read 2026-10-19)
+; tile rows through the lookup table (branch target; code read)
 Fx48_Reduce2xTile2x2_FlipV_GroupTop::
     ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
     ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up. Each
@@ -9228,7 +9228,7 @@ FxShared_ReduceBody_G0::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the shared reduction body, group 0 loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
-; entered after a source / destination pointer step (branch target; code read 2026-10-19)
+; entered after a source / destination pointer step (branch target; code read)
 FxShared_ReduceBody_G0_PassTop::
     ld a, $08                                     ; $686F
     ldh [hScratchB], a                            ; $6871
@@ -9244,7 +9244,7 @@ FxShared_ReduceBody_G0_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the shared reduction body, group 0 loop: sets the column counter $FF8D = 4, then reads the next tile
-; rows through the lookup table (branch target; code read 2026-10-19)
+; rows through the lookup table (branch target; code read)
 FxShared_ReduceBody_G0_GroupTop::
     ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
     ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low.
@@ -9399,7 +9399,7 @@ FxShared_ReduceBody_G1::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the shared reduction body, group 1 loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
-; entered after a source / destination pointer step (branch target; code read 2026-10-19)
+; entered after a source / destination pointer step (branch target; code read)
 FxShared_ReduceBody_G1_PassTop::
     ld a, $08                                     ; $690F
     ldh [hScratchB], a                            ; $6911
@@ -9415,7 +9415,7 @@ FxShared_ReduceBody_G1_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the shared reduction body, group 1 loop: sets the column counter $FF8D = 4, then reads the next tile
-; rows through the lookup table (branch target; code read 2026-10-19)
+; rows through the lookup table (branch target; code read)
 FxShared_ReduceBody_G1_GroupTop::
     ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the
     ; mirroring table (8 pixels to 4, left-right reversed), the left tile's into the low nibble, the right tile's into
@@ -9575,7 +9575,7 @@ FxShared_ReduceBody_G2::
 ; Writes: hScratchB
 ; ================================================================================================================
 ; C: pass top of the shared reduction body, group 2 loop: sets the row counter $FF8B = 8 and falls into _GroupTop; re-
-; entered after a source / destination pointer step (branch target; code read 2026-10-19)
+; entered after a source / destination pointer step (branch target; code read)
 FxShared_ReduceBody_G2_PassTop::
     ld a, $08                                     ; $69B3
     ldh [hScratchB], a                            ; $69B5
@@ -9591,7 +9591,7 @@ FxShared_ReduceBody_G2_PassTop::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: group top of the shared reduction body, group 2 loop: sets the column counter $FF8D = 4, then reads the next tile
-; rows through the lookup table (branch target; code read 2026-10-19)
+; rows through the lookup table (branch target; code read)
 FxShared_ReduceBody_G2_GroupTop::
     ; Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table
     ; (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up.
@@ -9713,7 +9713,7 @@ jr_00a_69f9:
 ; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh
 ; a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e
 ; += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination
-; test is Cam_BootSelfTest_Entry (0A:6A52). Code read 2026-10-18.
+; test is Cam_BootSelfTest_Entry (0A:6A52). Code read.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_GroupTop
 ; Reads: hScratchA
@@ -9753,8 +9753,8 @@ FxShared_ReduceBody_G2_OuterLoopTail::
 ; Reads: hKeysHeld
 ; Writes: hFarcallAArg
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_BootSelfTest_Entry::
     ldh a, [hKeysHeld]                            ; $6A52
     cp PADF_A | PADF_SELECT | PADF_START | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $6A54  all keys but B
@@ -9793,8 +9793,8 @@ Cam_BootSelfTest_Entry::
 ; Reads: hCalibSanityPassFlag, hDiff2, hDiffOrValue, hPrevOrSign, hScratchD, wCamCalibVector
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck::
     screen_off                                    ; $6A7B
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $6A81
@@ -9873,8 +9873,8 @@ jr_00a_6b54:
 ; Called by: Cam_CalibSanityCheck
 ; Calls: Cam_CalibSanityCheck_NibbleToTileLcdOff
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_HexDigitWrite::
     push af                                       ; $6B56
     swap a                                        ; $6B57
@@ -9891,8 +9891,8 @@ Cam_CalibSanityCheck_HexDigitWrite::
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck_HexDigitWrite
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_NibbleToTileLcdOff::
     ld [hl+], a                                   ; $6B61
     ret                                           ; $6B62
@@ -9906,8 +9906,8 @@ Cam_CalibSanityCheck_NibbleToTileLcdOff::
 ; Called by: Cam_CalibSanityCheck
 ; Calls: Cam_CalibSanityCheck_NibbleToTileSafe
 ; ================================================================================================================
-; C: two hex nibbles to tiles. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
-; the core emulator (coverage/results/merged_state/cov.npz)
+; C: two hex nibbles to tiles. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_ByteToTiles::
     push af                                       ; $6B63
     swap a                                        ; $6B64
@@ -9924,8 +9924,8 @@ Cam_CalibSanityCheck_ByteToTiles::
 ; Called by: Cam_CalibSanityCheck, Cam_CalibSanityCheck_ByteToTiles
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_NibbleToTileSafe::
     call Vram_WriteByteSafe                       ; $6B6E
     inc hl                                        ; $6B71
@@ -9946,8 +9946,8 @@ Cam_CalibSanityCheck_NibbleToTileSafe::
 ; Calls: Cam_FarStub_FullCalibration, Mem_CopyFromBank, Pal_FadeIn, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FactoryCalibration::
     screen_off                                    ; $6B73
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $6B79
@@ -9976,8 +9976,8 @@ Cam_FactoryCalibration::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FactoryCalibration_EndLoop::
     jr Cam_FactoryCalibration_EndLoop             ; $6BDB
 
@@ -10067,8 +10067,8 @@ Cam_ZoomX2Mirror_LoTbl::
 ; Address taken by: Fx08_Reduce2xTile2x2, Fx48_Reduce2xTile2x2_FlipV, FxShared_ReduceBody_G0,
 ;     FxShared_ReduceBody_G2
 ; ================================================================================================================
-; C: bit decimation (every other bit pair). L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
+; C: bit decimation (every other bit pair). L3 pass: not reached by the 206 BGB replays; read in the organic runs of
+; the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
 Cam_ReduceTbl_Lo::
     ASSERT LOW(Cam_ReduceTbl_Lo) == 0 ; read as a page: HIGH(Cam_ReduceTbl_Lo) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ReduceTbl_Lo.bin" ; $7900, 256 bytes
@@ -10079,8 +10079,8 @@ Cam_ReduceTbl_Lo::
 ; Data: binary (256 bytes, INCBIN)
 ; Address taken by: Fx28_Reduce2xTile2x2_FlipH, FxShared_ReduceBody_G1
 ; ================================================================================================================
-; C: same as 7900 shifted by 2 bits. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs
-; of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
+; C: same as 7900 shifted by 2 bits. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz, first read in mode 14)
 Cam_ReduceTbl_Hi::
     ASSERT LOW(Cam_ReduceTbl_Hi) == 0 ; read as a page: HIGH(Cam_ReduceTbl_Hi) with the index in the low byte
     INCBIN "data/bank_0a/Cam_ReduceTbl_Hi.bin" ; $7A00, 256 bytes
@@ -10092,8 +10092,8 @@ Cam_ReduceTbl_Hi::
 ; Shown on: mode $14 state $01
 ; Address taken by: Cam_MainDispatch
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 71 replay(s) of the organic
-; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: read in BGB in 71 replay(s) of the organic corpus, modes
+; 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ExposureShiftTable::
     db $02
     db $03
@@ -10263,8 +10263,8 @@ Cam_ExposureShiftTable::
 ; Data: 64 bytes
 ; Address taken by: Cam_ORegister_SAR_Tail
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes
+; 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ORegSAR_Table_Above::
     db $b0, $81, $81, $83, $82, $85, $85, $87, $84, $89, $89, $8b, $8a, $8d, $8d, $8f
     db $88, $91, $91, $93, $92, $95, $95, $97, $94, $99, $99, $9b, $9a, $9d, $9d, $9f
@@ -10278,8 +10278,8 @@ Cam_ORegSAR_Table_Above::
 ; Data: 64 bytes
 ; Address taken by: Cam_ORegister_SAR_Tail
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes
+; 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_ORegSAR_Table_Below::
     db $90, $82, $83, $84, $86, $86, $87, $88, $8c, $8a, $8b, $8c, $8e, $8e, $8f, $90
     db $98, $92, $93, $94, $96, $96, $97, $98, $9c, $9a, $9b, $9c, $9e, $9e, $9f, $9f
@@ -10294,8 +10294,8 @@ Cam_ORegSAR_Table_Below::
 ; Shown on: mode $14 state $00, mode $14 state $01, mode $14 state $05
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 26 replay(s) of the organic
-; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: read in BGB in 26 replay(s) of the organic corpus, modes
+; 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_DitherRamp_ParamsA::
     db $80, $8f, $d0, $e6, $82, $90, $c8, $e3, $84, $90, $c0, $e0, $85, $91, $b8, $dd
     db $86, $91, $b1, $db, $87, $92, $aa, $d8, $88, $92, $a5, $d5, $89, $92, $a2, $d2
@@ -10310,8 +10310,8 @@ Cam_DitherRamp_ParamsA::
 ; Shown on: mode $14 state $00, mode $14 state $01, mode $14 state $05
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: read in BGB in 205 replay(s) of the organic
-; corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes
+; 00 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_DitherRamp_ParamsB::
     db $80, $94, $dc, $ff, $82, $95, $d2, $ff, $84, $96, $ca, $ff, $86, $96, $c4, $ff
     db $88, $97, $be, $ff, $8a, $97, $b8, $ff, $8b, $98, $b2, $f5, $8c, $98, $ac, $eb
@@ -10326,8 +10326,8 @@ Cam_DitherRamp_ParamsB::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code; L3 unref: no routine of this build names it; bytes equal to us_eu
-; 0A:7CA0; evidence I (2026-11-02): the Japanese label Cam_DitherRamp_ParamsUnused (0A:7CA0) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; 0A:7CA0; evidence I: the Japanese label Cam_DitherRamp_ParamsUnused (0A:7CA0) is I; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Cam_DitherRamp_ParamsUnused::
     db $87, $98, $b7, $ff, $88, $98, $b6, $ff, $89, $97, $b3, $ff, $8a, $97, $b0, $fa
     db $8b, $97, $ae, $f0, $8c, $96, $ab, $e6, $8d, $96, $aa, $dc, $8e, $96, $a4, $d4
@@ -10343,8 +10343,8 @@ Cam_DitherRamp_ParamsUnused::
 ; Called by: Cam_CalibSanityCheck
 ; Calls: Cam_CalibSanityCheck_Measure
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FarStub_CalibSanityCheck::
     call Cam_CalibSanityCheck_Measure             ; $7CE0
     jp Far_Call_Return                            ; $7CE3
@@ -10360,8 +10360,8 @@ Cam_FarStub_CalibSanityCheck::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code. Dead-code root: nothing calls it; assembled as code tagged unused
-; (owner decision 2026-10-26, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu
-; 0A:7CE6; evidence I (2026-11-02): the Japanese label ...
+; (owner decision, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:7CE6; evidence
+; I: the Japanese label Unused_Cam_FarStub_GainProbe (0A:7CE6) is I; that ...
 Unused_Cam_FarStub_GainProbe::
     call Cam_ExposureBandSelect                   ; $7CE6
     jp Far_Call_Return                            ; $7CE9
@@ -10376,9 +10376,9 @@ Unused_Cam_FarStub_GainProbe::
 ; Calls: Cam_FactoryMeasure1
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision
-; 2026-10-26, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:7CEC; evidence I
-; (2026-11-02): the Japanese label Unused_Cam_FarStub_FactoryMeasure1 (0A:7CEC) ...
+; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision,
+; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:7CEC; evidence I: the Japanese
+; label Unused_Cam_FarStub_FactoryMeasure1 (0A:7CEC) is I; that something is ...
 Unused_Cam_FarStub_FactoryMeasure1::
     call Cam_FactoryMeasure1                      ; $7CEC
     jp Far_Call_Return                            ; $7CEF
@@ -10408,8 +10408,8 @@ Cam_FarStub_BuildDitherMatrix::
 ; Called by: Mode14_State01_LiveView
 ; Calls: Cam_MainDispatch
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 71 replay(s) of the organic
-; corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 71 replay(s) of the organic corpus,
+; modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Cam_FarStub_MainDispatch::
     call Cam_MainDispatch                         ; $7CF8
     jp Far_Call_Return                            ; $7CFB
@@ -10439,8 +10439,8 @@ Cam_FarStub_DispatchEffect::
 ; Called by: Cam_BootSelfTest_Entry
 ; Calls: Cam_Calib_ValidityCheck
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_FarStub_ValidityCheck::
     call Cam_Calib_ValidityCheck                  ; $7D04
     jp Far_Call_Return                            ; $7D07
@@ -10455,8 +10455,8 @@ Cam_FarStub_ValidityCheck::
 ; Called by: Cam_FactoryCalibration
 ; Calls: Cam_FullCalibration
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in
-; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 Cam_FarStub_FullCalibration::
     call Cam_FullCalibration                      ; $7D0A
     jp Far_Call_Return                            ; $7D0D
@@ -10471,8 +10471,8 @@ Cam_FarStub_FullCalibration::
 ; Called by: Cam_BootSelfTest_Entry
 ; Calls: Cam_LiveInit
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass 2026-10-26: executed in BGB in 205 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus,
+; modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Cam_FarStub_LiveInit::
     call Cam_LiveInit                             ; $7D10
     jp Far_Call_Return                            ; $7D13

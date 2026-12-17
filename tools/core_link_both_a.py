@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Both players press A on the link screen at the same time: which pairs end inconsistent, and does B get them out? (2026-11-29, owner: "go as
+"""Both players press A on the link screen at the same time: which pairs end inconsistent, and does B get them out? (owner: "go as
 you proposed"; docs §14.2, the case "observed once, not analysed further").
 
   tools/core_link_both_a.py ROM SAVEDIR [--report roms/jp_rev_a/trace/link_both_a_jp.csv]

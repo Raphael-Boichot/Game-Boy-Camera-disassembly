@@ -47,7 +47,7 @@ What it checks (each line of the report is one check)
   screengif  the whole-screen GIF of the page transitions of the main menu (docs §16.24): 640 x 576, endless loop, the frame count and length the README quotes
   headsets   (with --rom) why the ball head animation is stored twice: the frames F0-F4 and F5-F9 differ only inside the ids $20-$2F (10 or 11 tiles of 16), set A meets the body strip 16:5580 (seam 47-48) and set B the strip 11:4000 (41-42), each twice worse on the other, F4 and F9 carry the collar tiles of their strip byte for byte; the README paragraph of 16.24 that quotes them
   roundtrip  (--roundtrip) mgbdis + rgbasm rebuild the ROM from the sym byte-exact, plain, after sym_fix.py --tables, and after sym_fix.py --tables --ram (RAM names; the listing keeps only the excluded numbers); the plain listing's own labels are counted (`jr_` / `Jump_` / `Call_`, quoted in the README L5 row)
-  kinds      in the three source trees, a block named as tiles (Gfx_ / Sheet_ / Font_) is not copied by `farcopy` to the BG map ($9800-$9FFF), and a block named as a map (Map_ / BgMap_) is not copied below $9800 (the layout maps take the kind from the name: 2026-11-02, bank $20)
+  kinds      in the three source trees, a block named as tiles (Gfx_ / Sheet_ / Font_) is not copied by `farcopy` to the BG map ($9800-$9FFF), and a block named as a map (Map_ / BgMap_) is not copied below $9800 (the layout maps take the kind from the name:, bank $20)
   facts      every figure tagged <!--f:KEY--> in README.md, ROADMAP.md, the four ROM pages of docs/ and roms/*/README.md equals what tools/facts.py computes from the files (and the
              current figures of the roadmap's status tables carry a tag); every ROM with never-run code gives each piece a verdict
   source     (--roundtrip) roms/jp_rev_a/src/ is exactly what tools/make_source.py writes, and it builds the ROM byte-exact (PNG -> 2bpp, rgbasm, rgblink, rgbfix); the README sentence that quotes its counts
@@ -78,7 +78,7 @@ def ok(name, msg=''):
 def bad(name, msg): FAIL.append('%s: %s' % (name, msg)); print('FAIL  %-10s %s' % (name, msg))
 def same_png(a, b):
     """True when two pictures hold the same pixels. Compared decoded, not byte for byte: the PNG bytes change with the zlib / Pillow /
-    matplotlib versions of the machine that drew them (2026-11-03: a fresh container redrew every map pixel-identical, with other bytes)."""
+    matplotlib versions of the machine that drew them (a fresh container redrew every map pixel-identical, with other bytes)."""
     from PIL import Image
     import numpy as np
     if not (os.path.exists(a) and os.path.exists(b)): return False
@@ -87,7 +87,7 @@ def same_png(a, b):
 def warn(name, msg): WARN.append('%s: %s' % (name, msg)); print('warn  %-10s %s' % (name, msg))
 def skip(name, why): SKIP.append(name); print('skip  %-10s %s' % (name, why))
 
-# README.md and the section files of docs/ are read as one document (the notes were one README until 2026-10-26); RDOCS keeps where each part starts
+# README.md and the section files of docs/ are read as one document (the notes were one README ); RDOCS keeps where each part starts
 RDOCS = [('README.md', rd('README.md'))] + [(os.path.join('docs', f), rd(os.path.join('docs', f))) for f in sorted(os.listdir(P('docs'))) if f.endswith('.md')]
 README = ''; RSTART = []
 for _f, _t in RDOCS: RSTART.append((len(README), _f)); README += _t + '\n'
@@ -265,7 +265,7 @@ if os.path.exists(US + 'disasm/sym_names_us.csv'):
         shutil.rmtree(tmp, ignore_errors=True)
 else:
     bad('port', 'roms/us_eu/disasm/sym_names_us.csv missing')
-# ------------------------------------------------------------------ the comment layers carried from the Japanese one (tools/comments_port.py, ROADMAP item 16, 2026-12-06)
+# ------------------------------------------------------------------ the comment layers carried from the Japanese one (tools/comments_port.py, ROADMAP item 16)
 for _t, _f in (('us', 'us_eu'), ('gold', 'gold'), ('kitty', 'hello_kitty')):
     _c = os.path.join(ROOT, 'roms', _f, 'disasm', 'comments_%s.csv' % _t)
     if not os.path.exists(_c): continue
@@ -323,10 +323,10 @@ if getattr(A, 'rom_proto', None) and os.path.isdir(_PR + 'src'):
             elif open(rp, 'rb').read() != rd(_PR + 'disasm/rom_operands_proto.csv').encode('utf-8'): bad('proto', _PR + 'disasm/rom_operands_proto.csv is not fresh')
             else: ok('proto', 'L5: roms/prototype_debagame/src/ fresh (%d files), builds md5 19b50a5f67ef4f0d015e7d813370756e (no rgbfix)' % len(a_))
     shutil.rmtree(_tmp, ignore_errors=True)
-# ------------------------------------------------------------------ unused bytes in two categories, documented by TCRF or not (tools/unused_table.py, owner 2026-11-12)
+# ------------------------------------------------------------------ unused bytes in two categories, documented by TCRF or not (tools/unused_table.py, owner)
 _m = subprocess.run([sys.executable, 'tools/unused_table.py', '--check'], capture_output=True, text=True, cwd=ROOT)
 (ok if not _m.returncode else bad)('unused', (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-400:])
-if os.path.isdir(os.path.join(ROOT, 'source', 'Unused_graphics_TCRF')): bad('tcrf', 'source/Unused_graphics_TCRF/ is back: the repository keeps no TCRF content, only links (tcrf_check/TCRF_SOURCES.md, owner 2026-11-12)')
+if os.path.isdir(os.path.join(ROOT, 'source', 'Unused_graphics_TCRF')): bad('tcrf', 'source/Unused_graphics_TCRF/ is back: the repository keeps no TCRF content, only links (tcrf_check/TCRF_SOURCES.md, owner)')
 if getattr(A, 'rom_proto', None):
     _m = subprocess.run([sys.executable, 'tools/proto_reconstruct.py', A.rom_proto, '--check'], capture_output=True, text=True, cwd=ROOT)
     (ok if not _m.returncode else bad)('proto', (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-300:])
@@ -337,7 +337,7 @@ if getattr(A, 'rom_proto', None):
 if getattr(A, 'rom_kitty', None):
     import numpy as np
     _t = tempfile.mkdtemp()                       # the forced runs of step 9 (tools/kitty_forced_runs.py) are deterministic: rerun and compare
-    _OLDT = dict(os.environ, GBCAM_CAPTURE_TIME='old')   # (2026-12-05) these traces were made before the cores took the capture time's N term (docs §18.16)
+    _OLDT = dict(os.environ, GBCAM_CAPTURE_TIME='old')   # these traces were made before the cores took the capture time's N term (docs §18.16)
     _m = subprocess.run([sys.executable, 'tools/kitty_forced_runs.py', A.rom_kitty, '--out', os.path.join(_t, 'f.npz'), '--report', os.path.join(_t, 'f.csv')], capture_output=True, text=True, cwd=ROOT, env=_OLDT)
     _kd = os.path.join(ROOT, 'roms', 'hello_kitty', 'trace')
     if _m.returncode: bad('kitty', 'tools/kitty_forced_runs.py failed: %s' % (_m.stderr or _m.stdout)[-300:])
@@ -398,10 +398,10 @@ else: ok('kinds', 'every farcopy of a Gfx_ / Sheet_ / Font_ block goes to tile m
 
 # ------------------------------------------------------------------ the screen trees (tools/make_screen_trees.py), the reachability maps in the ROM folders
 _main = open(os.path.join(ROOT, 'README.md')).read()
-_scr = open(os.path.join(ROOT, 'docs', 'screens_bgb.md')).read()      # the screen trees' page (owner, 2026-12-13: the README's ROM sections moved to four pages of docs/)
+_scr = open(os.path.join(ROOT, 'docs', 'screens_bgb.md')).read()      # the screen trees' page (owner: the README's ROM sections moved to four pages of docs/)
 _cov = open(os.path.join(ROOT, 'docs', 'rom_coverage.md')).read()
 for _f in ('jp_rom_reachability_map.png', 'kitty_rom_reachability_map.png'):
-    if _f in _main: bad('maps', 'README.md shows %s: the reachability maps belong to the README of their ROM folder (owner, 2026-11-08) and to docs/rom_coverage.md' % _f)
+    if _f in _main: bad('maps', 'README.md shows %s: the reachability maps belong to the README of their ROM folder (owner) and to docs/rom_coverage.md' % _f)
 for _d, _f in (('jp_rev_a', 'jp_rom_reachability_map.png'),):
     if '](%s)' % _f not in open(os.path.join(ROOT, 'roms', _d, 'README.md')).read(): bad('maps', 'roms/%s/README.md does not show %s' % (_d, _f))
 for _d, _s in (('jp_rev_a', 'jp'), ('us_eu', 'us'), ('gold', 'gold'), ('hello_kitty', 'kitty'), ('prototype_debagame', 'proto')):
@@ -548,7 +548,7 @@ if A.rom_kitty:
         if rc.returncode or not mrc: bad('kitty', 'tools/red_classify.py --tag kitty failed: %s' % (rc.stderr or rc.stdout)[-300:])
         elif open(os.path.join(tk, 'red.csv'), 'rb').read() != open(KD + 'trace/red_kitty.csv', 'rb').read(): bad('kitty', 'trace/red_kitty.csv is not what tools/red_classify.py makes today: rerun it')
         else:
-            qq = re.search(r'Classified \(2026-11-12, `tools/red_classify.py`\)\.\*\* ([\d,]+) bytes in ([\d,]+) pieces', _untag(open(KD + 'README.md').read()))
+            qq = re.search(r'Classified \(`tools/red_classify.py`\)\.\*\* ([\d,]+) bytes in ([\d,]+) pieces', _untag(open(KD + 'README.md').read()))
             if not qq or (int(qq.group(1).replace(',', '')), int(qq.group(2).replace(',', ''))) != (int(mrc.group(1)), int(mrc.group(2))):
                 bad('kitty', 'roms/hello_kitty/README.md does not quote the red classification (%s bytes in %s pieces)' % (mrc.group(1), mrc.group(2)))
             else: ok('kitty', 'trace/red_kitty.csv fresh: %s' % mrc.group(3))
@@ -621,7 +621,7 @@ if A.rom_proto:
             prc = _runp('tools/red_classify.py', '--tag', 'proto', A.rom_proto, '--out', j('red.csv'))      # the classification of the red bytes
             mprc = re.search(r'proto_red: (\d+) bytes in (\d+) pieces', prc.stdout)
             if prc.returncode or not mprc or open(j('red.csv'), 'rb').read() != open(PD + 'trace/red_proto.csv', 'rb').read(): bad('proto', 'trace/red_proto.csv is not what tools/red_classify.py makes today: rerun it')
-            elif not re.search(r'Classified \(2026-11-12, `tools/red_classify.py`\)\.\*\* %s bytes in %s pieces' % (format(int(mprc.group(1)), ','), mprc.group(2)), _untag(open(PD + 'README.md').read())):
+            elif not re.search(r'Classified \(`tools/red_classify.py`\)\.\*\* %s bytes in %s pieces' % (format(int(mprc.group(1)), ','), mprc.group(2)), _untag(open(PD + 'README.md').read())):
                 bad('proto', 'roms/prototype_debagame/README.md does not quote the red classification (%s bytes in %s pieces)' % mprc.groups())
             else: ok('proto', 'trace/red_proto.csv fresh')
             p5 = _runp('tools/reach_map.py', '--tag', 'proto', A.rom_proto, j('reach.png'))      # the coverage map, shown in roms/prototype_debagame/README.md
@@ -743,9 +743,9 @@ if LINES:
 # TCRF labels
 n += quoted('TCRF labels', r'carries (\d+) `Unused_TCRF_\*` labels', lambda m: ((TCRF_LABELS,), (int(m.group(1)),)), need=('README.md',))
 n += quoted('left `?`', r'the doubtful list holds (\d+) `\?` names and (\d+) rows', lambda m: ((Q, DROWS), (int(m.group(1) or 0), int(m.group(2)))), need=('README.md',))
-n += quoted('L3 lessons', r'L3 pass of 2026-10-14: 169 `\?` -> (\d+), 610 doubtful rows -> (\d+),', lambda m: ((Q, DROWS), (int(m.group(1)), int(m.group(2)))), docs=('HOWTO_NEW_ROM.md',), need=('HOWTO_NEW_ROM.md',))
+n += quoted('L3 lessons', r'L3 pass: 169 `\?` -> (\d+), 610 doubtful rows -> (\d+),', lambda m: ((Q, DROWS), (int(m.group(1)), int(m.group(2)))), docs=('HOWTO_NEW_ROM.md',), need=('HOWTO_NEW_ROM.md',))
 if BYTES:
-    PAD_BEFORE_L3 = 71681        # padding bytes before the L3 pass of 2026-10-14 (README history, commit a7d7e56)
+    PAD_BEFORE_L3 = 71681        # padding bytes before the L3 pass (README history, commit a7d7e56)
     n += quoted('padding', r'padding ([\d,]+) \(([\d,]+) B less than before the L3 pass', lambda m: ((BYTES['padding'], PAD_BEFORE_L3 - BYTES['padding']), (num(m.group(1)), num(m.group(2)))), docs=('README.md',), need=('README.md',))
     n += quoted('data bytes', r', data ([\d,]+) \(with a row width', lambda m: ((BYTES['data'],), (num(m.group(1)),)), docs=('README.md',), need=('README.md',))
 # the open-assets sheet (a frozen candidate list read by display_report.py): its csv and the sentences about it
@@ -905,7 +905,7 @@ for _f, _title in (('jp_rev_a', 'Pocket Camera (Japan) (Rev A)'), ('us_eu', 'Gam
         _v = {_own.get(_l), _road.get(_l), _sum.get(_l)}
         if len(_v) != 1 or None in _v: bad('levels', '%s %s: README of the ROM says %s, ROADMAP.md %s, README.md summary %s' % (_f, _l, _own.get(_l), _road.get(_l), _sum.get(_l)))
 if len(FAIL) == _nf2: ok('levels', 'the levels of the five ROMs agree in their READMEs, ROADMAP.md and the README.md summary')
-# ------------------------------------------------------------------ the owner's logic-analyser captures (2026-12-05): decoded again, the same files
+# ------------------------------------------------------------------ the owner's logic-analyser captures: decoded again, the same files
 _rc = tempfile.mkdtemp(prefix='realcap_')
 _p1 = subprocess.run([sys.executable, 'tools/real_link_logs.py', '--out', _rc], capture_output=True, text=True, cwd=ROOT)
 _p2 = subprocess.run([sys.executable, 'tools/sensor_sal_check.py', '--out', os.path.join(_rc, 'cap.csv'), '--report', os.path.join(_rc, 'chk.txt')], capture_output=True, text=True, cwd=ROOT)
@@ -913,7 +913,7 @@ for _new, _old in [(os.path.join(_rc, f), 'link_protocol/real_datalogs/' + f) fo
                   [(os.path.join(_rc, 'cap.csv'), 'sensor/real_datalogs_captures.csv'), (os.path.join(_rc, 'chk.txt'), 'sensor/real_datalogs_check.txt')]:
     (ok if os.path.exists(_new) and open(_new, 'rb').read() == open(os.path.join(ROOT, _old), 'rb').read() else bad)('realcap', '%s: decoded again from the .sal captures, %s' % (_old, 'identical' if os.path.exists(_new) else 'failed: ' + (_p1.stderr + _p2.stderr)[-300:]))
 shutil.rmtree(_rc, ignore_errors=True)
-# ------------------------------------------------------------------ the ROM table of README.md: SHA-256 and md5 of every ROM given (2026-12-01)
+# ------------------------------------------------------------------ the ROM table of README.md: SHA-256 and md5 of every ROM given
 for _opt, _rp in (('--rom', A.rom), ('--rom-us', A.rom_us), ('--rom-gold', A.rom_gold), ('--rom-kitty', A.rom_kitty), ('--rom-proto', A.rom_proto)):
     if not _rp or not os.path.exists(_rp): continue
     _b = open(_rp, 'rb').read(); _h, _m5 = hashlib.sha256(_b).hexdigest(), hashlib.md5(_b).hexdigest()
@@ -1248,7 +1248,7 @@ try:
     ss_rows = list(csv.DictReader(io.StringIO(rd(SS))))
     ss_on = [r for r in ss_rows if r['stat_irq'] == 'on']; ss_h1 = [r for r in ss_on if r['handler'] == '1']
     ss_test = [r for r in ss_h1 if r['px_split'] != '' and r['window'] != 'yes']; ss_ok = [r for r in ss_test if r['px_split'] == '0']
-    ss_win = [r for r in ss_h1 if r['window'] == 'yes']; ss_win_ok = [r for r in ss_win if r['px_split'] == '0']      # the window screens, tested since 2026-11-29
+    ss_win = [r for r in ss_h1 if r['window'] == 'yes']; ss_win_ok = [r for r in ss_win if r['px_split'] == '0']      # the window screens, tested
     ss_off1 = [r for r in ss_rows if r['stat_irq'] == 'off' and r['handler'] == '1']
     ss_px = [int(r['px_unsplit']) for r in ss_ok if int(r['px_unsplit']) > 0]
     ss_bad = sorted(r['screen'] for r in ss_test if r['px_split'] != '0')
@@ -1433,7 +1433,7 @@ for r in SND_ROWS:
         if e.startswith('owner:'):
             if e[6:] not in SND_OWNER: bad('sound', '%s: %s is not a row of owner_answers_jp.csv' % (tag, e)); SND_BAD += 1
             continue
-        m = re.fullmatch(r'cov:org:([0-9A-F]{2}):([0-9A-F]{4})', e)        # 2026-11-15: an organic read or run of that byte in the v8 merged coverage
+        m = re.fullmatch(r'cov:org:([0-9A-F]{2}):([0-9A-F]{4})', e)        #: an organic read or run of that byte in the v8 merged coverage
         if m:
             bk, ad = int(m.group(1), 16), int(m.group(2), 16); o = ad if bk == 0 else bk * 0x4000 + ad - 0x4000
             import numpy as _npc; _zc = _npc.load(P('coverage/v8/merged_v8/cov.npz'))
@@ -1578,7 +1578,7 @@ if A.roundtrip:
         shutil.rmtree(tmp, ignore_errors=True)
 
 print()
-# The owner's notes (2026-11-28): an HTML comment "<!-- CLAUDE-FIXME: ... -->" in any tracked text file is a request to the assistant.
+# The owner's notes: an HTML comment "<!-- CLAUDE-FIXME: ... -->" in any tracked text file is a request to the assistant.
 # Each one is reported here as a warning until it is done and removed; the example of the README's first line is kept (owner) and skipped.
 _fx = 0
 for _f in subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, text=True).stdout.split('\n'):

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""A 15-puzzle solver for the Hello Kitty sliding puzzle (mode $0F; 2026-11-14).
+"""A 15-puzzle solver for the Hello Kitty sliding puzzle (mode $0F;).
 
 The board is the 16 bytes $D960-$D96F, row by row; the value of a cell is the number of the piece it holds, 0-14, and 15 is the empty
 cell; the puzzle is solved when the cells hold 0, 1, ... 15 in order (Puzzle15_IsSolved, 07:5576). A key slides the piece next to the
 empty cell into it, so it moves the empty cell the other way: Up = empty cell one row down, Down = one row up, Left = one column
-right, Right = one column left (core, 2026-11-14).
+right, Right = one column left (core).
 
 solve(board) runs a weighted A* (f = g + 1.6 h, h = Manhattan distance + linear conflicts): not the shortest solution, but one in
 40-70 moves found in well under a second for the boards the game deals (it shuffles by playing random legal moves, so every board

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Hello Kitty L6 (2026-11-22): photo exchanges between two units run in two instances of the link core, joined by a modelled cable.
+"""Hello Kitty L6: photo exchanges between two units run in two instances of the link core, joined by a modelled cable.
 
   tools/kitty_core_link.py KITTY.gb [--out roms/hello_kitty/trace/cov_kitty_link.npz] [--report roms/hello_kitty/trace/link_core_kitty.csv]
 
 Why: the exchange in which the RECEIVING unit leads (it presses A first on "もらう") has the leader browse the giver's album page by page
 (Mode08_State01 -> Exchange_RequestPage: a command with bit 7, then 8 pages, $800 bytes, within a countdown of $B4 frames). BGB's network
-link is too slow for it: in a linked BGB run (2026-11-22) 1,521 of the 2,048 bytes went through before the countdown ran out and both
+link is too slow for it: in a linked BGB run 1,521 of the 2,048 bytes went through before the countdown ran out and both
 units showed the communication error 14:01. On real hardware the turn protocol (each byte clocked by the unit whose turn it is, after
 an 18-tick timer at 65,536 Hz: 1,152 cycles, then 4,096 cycles of transfer) moves 2,048 bytes in about 128 frames.
 How: coverage/src/gbcov8.c (the core with the link-cable partner interface, the one of docs §14) is built twice under two names in a
@@ -21,7 +21,7 @@ Scenarios (each from power-on): recv_leads (the receiver leads; the giver confir
 refuses with B on the photo shown), full_album_receiver (the receiver's
 save holds 30 photos taken by keys in the plain core: A, A, A A thirty times, B three times; the giver leads), cable_pulled (the receiver leads; the cable is taken out when it reaches the photo train,
 08:01, during the first page request: no byte goes through from then on), giver_leads (the receiver waits on "もらう" without pressing A and the giver leads, as the BGB
-exchange of 2026-11-08: the control).
+exchange of: the control).
 Writes trace/read_screens_kitty_link.npz (the screen of each byte's first read, tools/kitty_first_screens.py) and the coverage of all scenarios (ex / dr / rdr, as the other trace/cov_kitty_*.npz: organic, no poke) and a report: scenario,
 unit, end mode:state, the mode:state changes in order (fades $1E left out), bytes moved, the nonzero bytes of SRAM $2000-$2FFF (the
 first photo slot), and the checked points (executed / read).

@@ -34,8 +34,8 @@ Gfx_1E_4E00_ResultPic0_HornedMan_Tune28::
 ; Copied by: Mode17_State00_Init (to $9000, $0300 bytes)
 ; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_5C00_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_5C00_Mode17_State00_Init.2bpp" ; $5C00, 768 bytes
 
@@ -46,8 +46,8 @@ Gfx_1E_5C00_Mode17_State00_Init::
 ; Copied by: Mode17_State00_Init (to $8a80, $0580 bytes)
 ; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_5F00_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_5F00_Mode17_State00_Init.2bpp" ; $5F00, 1408 bytes
 
@@ -58,8 +58,8 @@ Gfx_1E_5F00_Mode17_State00_Init::
 ; Copied by: Mode17_State00_Init (to $8000, $0030 bytes)
 ; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6480_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6480_Mode17_State00_Init.2bpp" ; $6480, 48 bytes
 
@@ -98,8 +98,8 @@ Gfx_1E_64D0_Compose_DrawPhotoNumber_Digits::
 ; Copied by: Mode17_State00_Init (to $80f0, $0010 bytes)
 ; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6570_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6570_Mode17_State00_Init.2bpp" ; $6570, 16 bytes
 
@@ -110,8 +110,8 @@ Gfx_1E_6570_Mode17_State00_Init::
 ; Copied by: Mode17_State00_Init (to $8040, $0010 bytes)
 ; Shown on: mode $17 state $00 (COMPOSE - init)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 19 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode17_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 19
+; replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_6580_Mode17_State00_Init::
     INCBIN "data/bank_1e/Gfx_1E_6580_Mode17_State00_Init.2bpp" ; $6580, 16 bytes
 
@@ -233,7 +233,7 @@ Gfx_1E_6A00_ResultPic1_BaldMan_Tune29Totaka::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 1264 from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes 10
+; 1264 from the nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_1E_7800_SaveDialog_Substate3_ExitInit::
     db $2c, $1f, $74, $28, $6c, $48, $98, $48, $c2, $79, $52, $21, $00, $00, $00, $00
@@ -323,12 +323,12 @@ Gfx_1E_7800_SaveDialog_Substate3_ExitInit::
 ; ================================================================================================================
 ; Gfx_1E_7D00_Unref
 ; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page, 2026-10-13): graphic, by eye.
+; Owner (review page): graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page, 2026-10-13): graphic, by eye.
+; Owner (review page): graphic, by eye.
 Gfx_1E_7D00_Unref::
     db $00, $00, $00, $00, $00, $00, $00, $01, $00, $02, $00, $02, $00, $04, $00, $04
     db $00, $1f, $00, $60, $04, $8e, $1f, $0e, $0a, $1b, $3b, $11, $11, $31, $60, $3f
@@ -358,7 +358,7 @@ Gfx_1E_7D00_Unref::
 ;     selected), mode $0F state $0C (Delete which photo? - copy browse)
 ; ================================================================================================================
 ; C: far pointer loaded by PhotoPicker_PageTransitionNext, PhotoPicker_PageTransitionPrev, LinkPick_PageTurnNext,
-; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass
-; 2026-10-26: read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
+; LinkPick_PageTurnPrev (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512 from the nearby ld bc. L3 pass:
+; read in BGB in 31 replay(s) of the organic corpus, modes 0F 11 ...
 Map_1E_7E00_PhotoPicker_PageTransitionPrev::
     INCBIN "data/bank_1e/Map_1E_7E00_PhotoPicker_PageTransitionPrev.tilemap" ; $7E00, 512 bytes

@@ -21,7 +21,7 @@ BankNumber_1C_4000::
 ; DEBAGAME prototype: Leftover: an edited version of tile rows 6-7 of face photo 10 (512 bytes; 05:7001-7200),
 ; placed 3 tiles to the left (its tile c is column c + 3 of the photo; 82 % of the pixels equal there, every tile
 ; retouched: the eye and the glasses), its last 3 columns a hand-drawn mark; nothing in this build reads it
-; (assets/reconstructed/FacePhoto10_variant_1C.png; owner 2026-11-12). (I)
+; (assets/reconstructed/FacePhoto10_variant_1C.png; owner). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty ROM: the screen on which each ROM byte is first read as data (L3 context for the data names, 2026-11-12).
+"""Hello Kitty ROM: the screen on which each ROM byte is first read as data (L3 context for the data names).
 
   tools/kitty_read_screens.py ROM OUT.npz [--minutes 30] [--seed 1] [--printer] [--kitts 999999]
   tools/kitty_read_screens.py --merge OUT.npz IN1.npz IN2.npz ...

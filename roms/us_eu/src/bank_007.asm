@@ -142,7 +142,7 @@ jr_007_40e3:
 ; Writes: wLnkConnected, wMode
 ; ================================================================================================================
 ; C: shared abort / leave tail of mode $0E: waits one frame, Link_Stop until done, clears $DC44, mode $06 state 0
-; (link menu); jumped to by states 03, 0C-0D and 14 (branch target; code read 2026-10-19)
+; (link menu); jumped to by states 03, 0C-0D and 14 (branch target; code read)
 Mode0E_LeaveToLinkMenu::
     ld bc, $0001                                  ; $40EE
     call Delay_Frames_Busy                        ; $40F1
@@ -261,9 +261,8 @@ jr_007_416f:
 ; Mode0E_AbortReasonMsgTbl
 ; Game Boy Camera (international ROM), code not carried from the Japanese layer: 4 bytes: wLnkAbortReason 1-4 ->
 ; message id wResultMsgId of the result / error screen = $09, $09, $0A, $0B (album full; peer album full; peer has
-; no photo; own album empty), then state $12; Mode0E_State01_Handshake (07:4178), README 14 (read 2026-10-25); C:
-; the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
-; map).
+; no photo; own album empty), then state $12; Mode0E_State01_Handshake (07:4178), README 14 (read); C: the
+; Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map).
 ; -- cross-references, generated from the code --
 ; Calls: Link_AnimateLamps, Link_AnimateStep3, Link_DrawAnimators, Oam_HideUnused
 ; Reads: wLnkInitiator, wLnkRoleRx
@@ -272,7 +271,7 @@ jr_007_416f:
 ; ================================================================================================================
 ; C: 4 bytes: wLnkAbortReason 1-4 -> message id wResultMsgId of the result / error screen = $09, $09, $0A, $0B (album
 ; full; peer album full; peer has no photo; own album empty), then state $12; Mode0E_State01_Handshake (07:4178),
-; README 14 (read 2026-10-25); C: the Japanese bytes with relocated pointers ...
+; README 14 (read); C: the Japanese bytes with relocated pointers only ...
 Mode0E_AbortReasonMsgTbl::
     db $09, $09, $0a, $0b
 
@@ -316,8 +315,8 @@ jr_007_41c2:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED: state := $12; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese
-; label Unused_Mode0E_GotoState12 (07:41C8) is I; that something is never used rests on the absence of evidence (the
+; I: UNREFERENCED: state := $12; L3 unref: no routine of this build names it; evidence I: the Japanese label
+; Unused_Mode0E_GotoState12 (07:41C8) is I; that something is never used rests on the absence of evidence (the
 ; Japanese convention)
 Unused_Mode0E_GotoState12::
     set_state STATE_0E_RESULT_PREPARE             ; $41C8
@@ -334,8 +333,7 @@ Unused_Mode0E_GotoState12::
 ; Reads: wSavedDc52
 ; Writes: wLinkAnim2Frame, wLinkAnim3Frame, wLinkAnimIdxA, wLinkAnimTickA, wLinkAnimTickB
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:01
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:01 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_AnimateLamps::
     ld a, [wSavedDc52]                            ; $41CE
     and a                                         ; $41D1
@@ -372,7 +370,7 @@ jr_007_41e6:
 ; Calls: Vram_CopyFromBank
 ; Reads: hFrameCounter, wSavedDc52
 ; ================================================================================================================
-; C: blinking text. L3 pass 2026-10-26: executed in BGB in 2 replay(s) of the organic corpus, modes 0E
+; C: blinking text. L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 0E
 ; (roms/jp_rev_a/experiments/l3_names/)
 Link_DrawPressAText::
     ldh a, [hFrameCounter]                        ; $41F8
@@ -407,8 +405,7 @@ jr_007_4222:
 ; Calls: Vram_CopyFromBank
 ; Reads: wLinkAnim2Frame, wLinkAnim3Frame, wSavedDc52
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:01
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:01 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_AnimateStep3::
     ld a, [wSavedDc52]                            ; $4231
     and a                                         ; $4234
@@ -615,8 +612,8 @@ jr_007_4352:
 ; Shown on: mode $0E state $00 (Link-cable exchange - init), mode $0E state $01 (Link-cable exchange - handshake)
 ; Address taken by: Link_DrawAnimatorSlot
 ; ================================================================================================================
-; C: auto: 72 bytes, bytes; referenced by Link_DrawAnimatorSlot. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the
-; organic corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 72 bytes, bytes; referenced by Link_DrawAnimatorSlot. L3 pass: read in BGB in 2 replay(s) of the organic
+; corpus, modes 0E (roms/jp_rev_a/experiments/l3_names/)
 Link_DrawAnimatorSlot_Tbl4354::
     db $c0, $c1, $20, $bf, $c2, $20, $ff, $00, $00, $c6, $c7, $20, $c5, $c8, $20, $ff
     db $03, $00, $c0, $c2, $20, $ff, $06, $00, $c6, $c8, $20, $ff, $08, $00, $bd, $00
@@ -693,9 +690,9 @@ Mode0E_State03_PickPhoto::
 ; Takes the address of: hStatShadow, wLinkBuffer, wPhotoImage
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: after the dialog: loads the chosen photo into the link buffer; BGB watchpoint pass 2026-10-25: ran only in mode
-; 0E and state 04 (2 hits in 2 runs: 0E:04 x2; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed
-; in this build's coverage run and at most a quarter of its Japanese ...
+; C: after the dialog: loads the chosen photo into the link buffer; BGB watchpoint pass: ran only in mode 0E and state
+; 04 (2 hits in 2 runs: 0E:04 x2; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this
+; build's coverage run and at most a quarter of its Japanese instructions are ...
 Mode0E_State04_PickDone::
     ; B: leave; a receiver: straight to the exchange.
     ld a, [wAbResult]                             ; $43D6
@@ -810,9 +807,9 @@ jr_007_44db:
 ; Writes: hLcdcShadow, wLinkBarPhase, wLinkBarX, wLinkLampScript, wLinkTimeout, wLnkReadyTx, wLnkSlot
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: bars and lamps for the exchange (first direction); BGB watchpoint pass 2026-10-25: ran only in mode 0E and state
-; 06 (4 hits in 2 runs: 0E:06 x4; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this
-; build's coverage run and at most a quarter of its Japanese instructions are ...
+; C: bars and lamps for the exchange (first direction); BGB watchpoint pass: ran only in mode 0E and state 06 (4 hits
+; in 2 runs: 0E:06 x4; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage
+; run and at most a quarter of its Japanese instructions are unpaired
 Mode0E_State06_ExchangeSetup::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $44F4
     ldh [hLcdcShadow], a                          ; $44F6
@@ -866,8 +863,8 @@ jr_007_4574:
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: progress bars; direction 1; ran only in mode 0E and state 07 on the initiator that receives (872 hits); FORCED
-; run (2026-10-25, tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with the link
-; deadline disabled (07:4ACE dec [hl] -> nop; without it every BGB-to-BGB ...
+; run (tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with the link deadline
+; disabled (07:4ACE dec [hl] -> nop; without it every BGB-to-BGB run times ...
 Mode0E_State07_ExchangeBarsA::
     ld a, $01                                     ; $4583
     ld [wLinkBarDir], a                           ; $4585
@@ -907,9 +904,9 @@ jr_007_45ab:
 ; Writes: hFarcallAArg, wLinkBarDir, wResultMsgId
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: bars; direction 0; watchdog; BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 08 (1640 hits in 2
-; runs: 0E:08 x1640; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage
-; run and at most a quarter of its Japanese instructions are unpaired
+; C: bars; direction 0; watchdog; BGB watchpoint pass: ran only in mode 0E and state 08 (1640 hits in 2 runs: 0E:08
+; x1640; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at
+; most a quarter of its Japanese instructions are unpaired
 Mode0E_State08_ExchangeWaitA::
     xor a                                         ; $45B9
     ld [wLinkBarDir], a                           ; $45BA
@@ -986,7 +983,7 @@ jr_007_4606:
 ; Writes: hLcdcShadow, wLinkBarPhase, wLinkBarX, wLinkLampScript
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: second direction; BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 0A (4 hits in 2 runs: 0E:0A x4;
+; C: second direction; BGB watchpoint pass: ran only in mode 0E and state 0A (4 hits in 2 runs: 0E:0A x4;
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode0E_State0A_ExchangeSetupB::
@@ -1021,7 +1018,7 @@ Mode0E_State0A_ExchangeSetupB::
 ; Writes: hFarcallAArg, wLinkBarDir, wLinkTimeout, wLnkHalfDone, wLnkReadyTx, wPhotoIndex
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 0B (2352 hits in 2 runs: 0E:0B x2352;
+; C: BGB watchpoint pass: ran only in mode 0E and state 0B (2352 hits in 2 runs: 0E:0B x2352;
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode0E_State0B_ExchangeBarsB::
@@ -1094,9 +1091,9 @@ jr_007_46f0:
 ; Takes the address of: wState
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: receiver-initiated link exchange in BGB (tools/jp/bgb_link_rx.py, 2026-10-25): ran only in mode 0E and state 0C
-; (720 hits in 2 runs, responder that sends, JP-JP and international initiator;
-; roms/jp_rev_a/experiments/mode_state_wp/): waits for wLnkHalfDone after a thumbnail page is armed, 180-frame ...
+; C: receiver-initiated link exchange in BGB (tools/jp/bgb_link_rx.py): ran only in mode 0E and state 0C (720 hits in
+; 2 runs, responder that sends, JP-JP and international initiator; roms/jp_rev_a/experiments/mode_state_wp/): waits
+; for wLnkHalfDone after a thumbnail page is armed, 180-frame deadline; C: ...
 Mode0E_State0C_ExchangeWaitB::
     xor a                                         ; $46F9
     ld [wLinkBarDir], a                           ; $46FA
@@ -1134,8 +1131,8 @@ jr_007_4717:
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: clears the slot buffer and prepares the second photo; ran only in mode 0E and state 0D on the responder that
-; sends (2 hits): it builds the confirmation screen of the photo the initiator asked for; FORCED run (2026-10-25,
-; tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB ...
+; sends (2 hits): it builds the confirmation screen of the photo the initiator asked for; FORCED run
+; (tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with ...
 Mode0E_State0D_PickSecond::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4721
     ldh [hLcdcShadow], a                          ; $4723
@@ -1200,7 +1197,7 @@ Mode0E_State0D_PickSecond::
 ; ================================================================================================================
 ; C: the sending responder's confirmation dialog (README 14.3, 14.7): A -> state 0F (ready, the photo is sent), B ->
 ; wLnkReadyTx = $EF (refuse) and state 0A; ran only in mode 0E and state 0E (778 hits) and the confirm A took it to
-; 0F; FORCED run (2026-10-25, tools/jp/bgb_link_rx.py): receiver-initiated ...
+; 0F; FORCED run (tools/jp/bgb_link_rx.py): receiver-initiated link ...
 Mode0E_State0E_ResponderConfirmSend::
     call Link_DrawAbortJitter                     ; $47F9
     ldh a, [hKeysNew]                             ; $47FC
@@ -1236,8 +1233,8 @@ jr_007_4817:
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
 ; C: lnk_ready_tx := 1; ran only in mode 0E and state 0F (2 hits): wLnkReadyTx := 1 after the A of the confirmation
-; dialog; FORCED run (2026-10-25, tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances
-; with the link deadline disabled (07:4ACE dec [hl] -> nop; without it ...
+; dialog; FORCED run (tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with the
+; link deadline disabled (07:4ACE dec [hl] -> nop; without it every ...
 Mode0E_State0F_Ready::
     call Mode0E_State0A_ExchangeSetupB            ; $4835
     ld a, $01                                     ; $4838
@@ -1255,7 +1252,7 @@ Mode0E_State0F_Ready::
 ; Writes: hFarcallAArg, wLinkBarDir, wResultMsgId
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: BGB watchpoint pass 2026-10-25: ran only in mode 0E and state 10 (1640 hits in 2 runs: 0E:10 x1640;
+; C: BGB watchpoint pass: ran only in mode 0E and state 10 (1640 hits in 2 runs: 0E:10 x1640;
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode0E_State10_ExchangeWaitC::
@@ -1381,7 +1378,7 @@ Mode0E_State14_Abort::
 ; ================================================================================================================
 ; I: leftover: the Japanese Link_DrawLamps (JP 07:4906), the lamps of the link-cable exchange screen, reassembled here
 ; and called by nothing: the international screen draws progress bars instead (Link_DrawProgressBars). Dead root,
-; assembled as code tagged unused; L3 2026-11-01: all 33 instructions pair ...
+; assembled as code tagged unused; L3: all 33 instructions pair with the ...
 Unused_Link_DrawLamps::
     ld a, [wLinkLampScript]                       ; $48CB
     sla a                                         ; $48CE
@@ -1436,9 +1433,9 @@ jr_007_4908:
 ; Writes: wLinkFlicker
 ; Takes the address of: wLinkFlicker
 ; ================================================================================================================
-; I: leftover: the Japanese Link_FlickerLamp3 (JP 07:4948) reassembled here, called by nothing. Dead root; L3
-; 2026-11-01: all 45 instructions pair with the Japanese routine (code_map same / operand) and no routine of this
-; build names it, except other unused ones; evidence I (2026-11-02): the name says ...
+; I: leftover: the Japanese Link_FlickerLamp3 (JP 07:4948) reassembled here, called by nothing. Dead root; L3: all 45
+; instructions pair with the Japanese routine (code_map same / operand) and no routine of this build names it, except
+; other unused ones; evidence I: the name says it is unused / never ...
 Unused_Link_FlickerLamp3::
     push af                                       ; $490D
     push bc                                       ; $490E
@@ -1657,7 +1654,7 @@ jr_007_49fe:
 ; Reads: wPhotoIndex
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label
+; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label
 ; Unused_Link_DrawPhotoNumber (07:4A4D) is I; that something is never used rests on the absence of evidence (the
 ; Japanese convention)
 Unused_Link_DrawPhotoNumber::
@@ -1711,8 +1708,7 @@ jr_007_4a19:
 ; Reads: hFrameCounter, wJitterX, wJitterY
 ; Writes: wJitterX, wJitterY
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:05
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:05 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_DrawAbortJitter::
     ldh a, [hFrameCounter]                        ; $4A4B
     and $01                                       ; $4A4D
@@ -1808,8 +1804,8 @@ Counters_IncTransferred::
 ; Reads: hKeysNew
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; loads the link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5340 (Mode0E paths jr_007_4622 / jr_007_48C6)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
+; link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5340 (Mode0E paths jr_007_4622 / jr_007_48C6)
 Link_ShowScreenA::
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4AB6
     ldh [hLcdcShadow], a                          ; $4AB8
@@ -1848,8 +1844,8 @@ jr_007_4b0e:
 ; Reads: hKeysNew
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; loads the link result screen B: the same tiles and map 26:6540 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
+; link result screen B: the same tiles and map 26:6540 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
 Link_ShowScreenB::
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4B1B
     ldh [hLcdcShadow], a                          ; $4B1D
@@ -1887,9 +1883,8 @@ jr_007_4b73:
 ; Reads: wUnusedLinkBufSum, wUnusedLinkBufXor
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I (2026-11-02): the Japanese label
-; Unused_Link_LoadTiles (07:4BC3) is I; that something is never used rests on the absence of evidence (the Japanese
-; convention)
+; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Link_LoadTiles
+; (07:4BC3) is I; that something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Link_LoadTiles::
     farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $8ef0, $0100 ; $4B80
     ld hl, $9a30                                  ; $4B8E
@@ -1906,8 +1901,8 @@ Unused_Link_LoadTiles::
 ; Calls: Unused_Link_WriteHexNibble
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 same: the readers here (Unused_Link_LoadTiles) are the readers of the same name in the Japanese
-; listing; evidence I (2026-11-02): the Japanese label Unused_Link_WriteHexByte (07:4BDD) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; listing; evidence I: the Japanese label Unused_Link_WriteHexByte (07:4BDD) is I; that something is never used rests
+; on the absence of evidence (the Japanese convention)
 Unused_Link_WriteHexByte::
     push af                                       ; $4B9A
     swap a                                        ; $4B9B
@@ -1922,8 +1917,8 @@ Unused_Link_WriteHexByte::
 ; Called by: Unused_Link_WriteHexByte
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 same: the readers here (Unused_Link_WriteHexByte) are the readers of the same name in the
-; Japanese listing; evidence I (2026-11-02): the Japanese label Unused_Link_WriteHexNibble (07:4BE4) is I; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; Japanese listing; evidence I: the Japanese label Unused_Link_WriteHexNibble (07:4BE4) is I; that something is never
+; used rests on the absence of evidence (the Japanese convention)
 Unused_Link_WriteHexNibble::
     and $0f                                       ; $4BA1
     add $ef                                       ; $4BA3
@@ -1941,9 +1936,9 @@ Unused_Link_WriteHexNibble::
 ; Takes the address of: wPhotoImage
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED: 8-bit sum and XOR of the $1000-byte buffer; L3 unref: no routine of this build names it; evidence I
-; (2026-11-02): the Japanese label Unused_Link_SumSlotBuffer (07:4BEA) is I; that something is never used rests on the
-; absence of evidence (the Japanese convention)
+; I: UNREFERENCED: 8-bit sum and XOR of the $1000-byte buffer; L3 unref: no routine of this build names it; evidence
+; I: the Japanese label Unused_Link_SumSlotBuffer (07:4BEA) is I; that something is never used rests on the absence of
+; evidence (the Japanese convention)
 Unused_Link_SumSlotBuffer::
     ld hl, wPhotoImage                            ; $4BA7
     ld bc, $1000                                  ; $4BAA
@@ -2299,8 +2294,8 @@ LinkPick_DrawCursor::
 ; Data: 16 bytes
 ; Address taken by: LinkPick_DrawCursor
 ; ================================================================================================================
-; C: auto: 16 bytes, bytes; referenced by LinkPick_DrawCursor. L3 pass 2026-10-26: read in BGB in the scenarios
-; link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 16 bytes, bytes; referenced by LinkPick_DrawCursor. L3 pass: read in BGB in the scenarios link_exchange
+; 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_DrawCursor_Tbl4D6D::
     db $48, $18, $70, $18, $20, $40, $48, $40, $70, $40, $20, $68, $48, $68, $70, $68
 
@@ -2420,9 +2415,9 @@ jr_007_4e0e:
 ; Data: 120 bytes
 ; Address taken by: LinkPick_Navigate
 ; ================================================================================================================
-; C: auto: 120 bytes, bytes; referenced by LinkPick_Navigate. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: the cursor graph of the link photo picker read by
-; LinkPick_Navigate (120 bytes)
+; C: auto: 120 bytes, bytes; referenced by LinkPick_Navigate. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: the cursor graph of the link photo picker read by LinkPick_Navigate
+; (120 bytes)
 LinkPick_Navigate_Tbl4E1A::
     db $ff, $01, $ff, $03, $00, $c8, $ff, $04, $ff, $03, $00, $05, $02, $04, $00, $06
     db $03, $ca, $01, $07, $ff, $06, $02, $ff, $05, $07, $03, $ff, $06, $cd, $04, $ff
@@ -2489,8 +2484,8 @@ jr_007_4ecd:
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; copies the thumbnail of wPhotoIndex to its VRAM slot $9000 + (index & 7) x $100 (LinkPick_Navigate)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: copies the
+; thumbnail of wPhotoIndex to its VRAM slot $9000 + (index & 7) x $100 (LinkPick_Navigate)
 LinkPick_LoadThumbOfCursor::
     ld a, [wPhotoIndex]                           ; $4ECF
     call LinkPick_ThumbBufferAddress              ; $4ED2
@@ -2515,8 +2510,7 @@ LinkPick_LoadThumbOfCursor::
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_LoadBigThumb::
     ld a, [wPhotoIndex]                           ; $4EE8
     call LinkPick_ThumbBufferAddress              ; $4EEB
@@ -2535,8 +2529,7 @@ LinkPick_LoadBigThumb::
 ; Calls: Vram_FillViaVBlank
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_ClearThumbSlot::
     ld a, [wPhotoIndex]                           ; $4EF8
     and $07                                       ; $4EFB
@@ -2647,8 +2640,8 @@ LinkPick_LoadMessageStrip::
 ; Data: 45 bytes
 ; Address taken by: LinkPick_LoadMessageStrip
 ; ================================================================================================================
-; C: auto: 45 bytes, tile data; referenced by LinkPick_LoadMessageStrip. L3 pass 2026-10-26: read in BGB in the
-; scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: auto: 45 bytes, tile data; referenced by LinkPick_LoadMessageStrip. L3 pass: read in BGB in the scenarios
+; link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_LoadMessageStrip_Gfx4F67::
     dwb Gfx_0E_4000_MsgStrip
     dwb Gfx_0E_4280_MsgStrip
@@ -2705,8 +2698,8 @@ LinkPick_LoadIcon::
 ; Data: 21 bytes
 ; Address taken by: LinkPick_LoadIcon
 ; ================================================================================================================
-; C: auto: 21 bytes, tile data; referenced by LinkPick_LoadIcon. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: icon tiles copied by LinkPick_LoadIcon
+; C: auto: 21 bytes, tile data; referenced by LinkPick_LoadIcon. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: icon tiles copied by LinkPick_LoadIcon
 LinkPick_LoadIcon_Gfx4FB3::
     dwb Gfx_13_6800_Icon04_44DC
     dwb Gfx_13_6900_Icon04_44DC
@@ -2726,8 +2719,7 @@ LinkPick_LoadIcon_Gfx4FB3::
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_LoadPhotoIndex::
     ld a, [wPhotoIndex]                           ; $4FC8
 
@@ -2740,8 +2732,7 @@ LinkPick_LoadPhotoIndex::
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
+; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_PageTilesRight::
     push af                                       ; $4FCB
     and $18                                       ; $4FCC
@@ -2776,9 +2767,9 @@ LinkPick_PageTilesRight::
 ; Reads: wPhotoIndex
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: entry of arbitrary address (README 16.14); L3 unref: no routine of this build names it; evidence I (2026-11-02):
-; the Japanese label Unused_LinkPick_LoadPhotoIndexB (07:503D) is I; that something is never used rests on the absence
-; of evidence (the Japanese convention)
+; I: entry of arbitrary address (README 16.14); L3 unref: no routine of this build names it; evidence I: the Japanese
+; label Unused_LinkPick_LoadPhotoIndexB (07:503D) is I; that something is never used rests on the absence of evidence
+; (the Japanese convention)
 Unused_LinkPick_LoadPhotoIndexB::
     ld a, [wPhotoIndex]                           ; $4FFA
 
@@ -2790,8 +2781,8 @@ Unused_LinkPick_LoadPhotoIndexB::
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; loads the two page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
+; two page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
 LinkPick_PageTilesLeft::
     push af                                       ; $4FFD
     and $18                                       ; $4FFE
@@ -2917,7 +2908,7 @@ LinkPick_NoPhotoHere::
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_LoadBigThumb, LinkPick_LoadPageThumbs, LinkPick_LoadThumbOfCursor
 ; ================================================================================================================
-; C: H = $C0 + (A and 7). L3 pass 2026-10-26: executed in BGB in the scenarios link_exchange 0E:03
+; C: H = $C0 + (A and 7). L3 pass: executed in BGB in the scenarios link_exchange 0E:03
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_ThumbBufferAddress::
     and $07                                       ; $511D
@@ -3293,8 +3284,8 @@ ViewMenu_DrawCursor::
 ; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Address taken by: ViewMenu_DrawCursor
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 35 replay(s) of the
-; organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursor. L3 pass: read in BGB in 35 replay(s) of the organic
+; corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursor_Tbl5302::
     db $54, $09, $54, $89
 
@@ -3306,8 +3297,8 @@ ViewMenu_DrawCursor_Tbl5302::
 ; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Address taken by: ViewMenu_DrawCursor
 ; ================================================================================================================
-; C: auto: 4 bytes, word table; referenced by ViewMenu_DrawCursor. L3 pass 2026-10-26: read in BGB in 35 replay(s) of
-; the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, word table; referenced by ViewMenu_DrawCursor. L3 pass: read in BGB in 35 replay(s) of the organic
+; corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursor_PtrTbl5306::
     dw $7577
     dw $7578
@@ -3321,8 +3312,7 @@ ViewMenu_DrawCursor_PtrTbl5306::
 ; Calls: Oam_AddMeta_B02_52BD
 ; Reads: wYesnoH
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 33 replay(s) of the organic corpus, modes 0A
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 33 replay(s) of the organic corpus, modes 0A (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursorOnce::
     ld a, [wYesnoH]                               ; $530A
     sla a                                         ; $530D
@@ -3350,8 +3340,8 @@ ViewMenu_DrawCursorOnce::
 ; Shown on: mode $02 state $02 (VIEW menu - leave)
 ; Address taken by: ViewMenu_DrawCursorOnce
 ; ================================================================================================================
-; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursorOnce. L3 pass 2026-10-26: read in BGB in 33 replay(s) of
-; the organic corpus, modes 0A (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 4 bytes, bytes; referenced by ViewMenu_DrawCursorOnce. L3 pass: read in BGB in 33 replay(s) of the organic
+; corpus, modes 0A (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursorOnce_Tbl5327::
     db $53, $09, $53, $89
 
@@ -3419,8 +3409,8 @@ jr_007_534c:
 ; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Address taken by: ViewMenu_AnimateBackground
 ; ================================================================================================================
-; C: auto: 24 bytes, tile map; referenced by ViewMenu_AnimateBackground. L3 pass 2026-10-26: read in BGB in 35
-; replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader
+; C: auto: 24 bytes, tile map; referenced by ViewMenu_AnimateBackground. L3 pass: read in BGB in 35 replay(s) of the
+; organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 owner: named after its reader
 ; ViewMenu_AnimateBackground, which reads it here
 ViewMenu_AnimateBackground_Map5368::
     dwb Src_26_5380_ViewMenu_AnimateBackground_0
@@ -3906,8 +3896,8 @@ jr_007_5602:
 ; Reads: hKeysNew, wShootChoice, wShootWaveState
 ; Listed in: Mode07_StateTable
 ; ================================================================================================================
-; C: game over: choice menu (wave still drawn). L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic
-; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: game over: choice menu (wave still drawn). L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes
+; 07 (roms/jp_rev_a/experiments/l3_names/)
 Mode07_State03_GameOverMenu::
     call SpaceFever_DrawShots                     ; $5612
     call SpaceFever_WaveStep                      ; $5615
@@ -3953,8 +3943,8 @@ jr_007_5645:
 ; Reads: hKeysNew, wShootChoice
 ; Listed in: Mode07_StateTable
 ; ================================================================================================================
-; C: choice menu (Up/Down; A = go; B = leave). L3 pass 2026-10-26: executed in BGB in 11 replay(s) of the organic
-; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: choice menu (Up/Down; A = go; B = leave). L3 pass: executed in BGB in 11 replay(s) of the organic corpus, modes
+; 07 (roms/jp_rev_a/experiments/l3_names/)
 Mode07_State04_PauseMenu::
     call SpaceFever_ReadChoice                    ; $564B
     call SpaceFever_DrawChoiceCursor              ; $564E
@@ -4110,8 +4100,8 @@ SpaceFever_ChoiceCursorXTbl::
 ;     b)
 ; Address taken by: SpaceFever_DrawChoiceCursor
 ; ================================================================================================================
-; C: auto: 12 bytes, bytes; referenced by SpaceFever_DrawChoiceCursor. L3 pass 2026-10-26: read in BGB in 12 replay(s)
-; of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 12 bytes, bytes; referenced by SpaceFever_DrawChoiceCursor. L3 pass: read in BGB in 12 replay(s) of the
+; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_DrawChoiceCursor_Tbl570B::
     db $00, $04, $08, $0c, $10, $14, $18, $14, $10, $0c, $08, $04
 
@@ -4252,8 +4242,8 @@ jr_007_5787:
 ; Shown on: mode $07 state $02 (Space Fever II - play)
 ; Address taken by: SpaceFever_DrawPlayer
 ; ================================================================================================================
-; C: auto: 26 bytes, bytes; referenced by SpaceFever_DrawPlayer. L3 pass 2026-10-26: read in BGB in 13 replay(s) of
-; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 26 bytes, bytes; referenced by SpaceFever_DrawPlayer. L3 pass: read in BGB in 13 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_DrawPlayer_Tbl578C::
     db $4f, $10, $ff, $00, $50, $04, $51, $04, $52, $04, $53, $04, $52, $04, $53, $04
     db $52, $02, $53, $02, $00, $60, $00, $10, $ff, $0b
@@ -4736,7 +4726,7 @@ jr_007_59d3:
 ; Data: 1 bytes
 ; Address taken by: SpaceFever_Wave0_Init
 ; ================================================================================================================
-; C: path length byte. L3 pass 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07
+; C: path length byte. L3 pass: read in BGB in 13 replay(s) of the organic corpus, modes 07
 ; (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_PathEnd::
     db $ff
@@ -4748,8 +4738,8 @@ SpaceFever_Wave0_PathEnd::
 ; Data: 18 bytes
 ; Address taken by: SpaceFever_Wave0_Init
 ; ================================================================================================================
-; C: auto: 18 bytes, bytes; referenced by SpaceFever_Wave0_Init. L3 pass 2026-10-26: read in BGB in 13 replay(s) of
-; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 18 bytes, bytes; referenced by SpaceFever_Wave0_Init. L3 pass: read in BGB in 13 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_Init_Tbl59FB::
     db $01, $27, $cd, $00, $de, $00, $cd, $00, $00, $01, $e0, $cd, $01, $de, $00, $cd
     db $ff, $00
@@ -4866,8 +4856,8 @@ SpaceFever_Wave0_Play::
 ; Calls: SpaceFever_AddScore
 ; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: starts the death animation of a hit target. L3 pass 2026-10-26: executed in BGB in 13 replay(s) of the organic
-; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: starts the death animation of a hit target. L3 pass: executed in BGB in 13 replay(s) of the organic corpus, modes
+; 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_ReapKilled::
     ld de, $0002                                  ; $5A8B
 
@@ -4948,8 +4938,8 @@ jr_007_5ad6:
 ; Data: 24 bytes
 ; Address taken by: SpaceFever_Wave0_Play
 ; ================================================================================================================
-; C: auto: 24 bytes, bytes; referenced by SpaceFever_Wave0_Play. L3 pass 2026-10-26: read in BGB in 13 replay(s) of
-; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 24 bytes, bytes; referenced by SpaceFever_Wave0_Play. L3 pass: read in BGB in 13 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave0_Play_Tbl5AE2::
     db $56, $10, $ff, $00, $55, $10, $ff, $02, $54, $10, $ff, $04, $5a, $03, $5b, $04
     db $5c, $04, $00, $10, $00, $10, $ff, $0a
@@ -5008,8 +4998,8 @@ SpaceFever_Wave1_Init::
 ; Data: 9 bytes
 ; Address taken by: SpaceFever_Wave1_Init
 ; ================================================================================================================
-; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave1_Init. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the
-; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave1_Init. L3 pass: read in BGB in 12 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_Init_Tbl5B44::
     db $80, $90, $a0, $b0, $c0, $e0, $f0, $ff, $e0
 
@@ -5020,8 +5010,8 @@ SpaceFever_Wave1_Init_Tbl5B44::
 ; Data: 221 bytes
 ; Address taken by: SpaceFever_Wave1_Init
 ; ================================================================================================================
-; C: auto: 221 bytes, bytes; referenced by SpaceFever_Wave1_Init. L3 pass 2026-10-26: read in BGB in 12 replay(s) of
-; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 221 bytes, bytes; referenced by SpaceFever_Wave1_Init. L3 pass: read in BGB in 12 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_Init_Tbl5B4D::
     db $02, $28, $01, $80, $00, $02, $01, $00, $80, $01, $05, $00, $01, $00, $01, $00
     db $80, $01, $05, $00, $01, $00, $01, $00, $80, $01, $05, $00, $01, $00, $01, $00
@@ -5149,8 +5139,7 @@ SpaceFever_Wave1_Play::
 ; Calls: SpaceFever_AddScore
 ; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 12 replay(s) of the organic corpus, modes 07
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 12 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_ReapKilled::
     ld de, $0001                                  ; $5CA6
 
@@ -5194,8 +5183,8 @@ jr_007_5cd1:
 ; Data: 12 bytes
 ; Address taken by: SpaceFever_Wave1_Play
 ; ================================================================================================================
-; C: auto: 12 bytes, bytes; referenced by SpaceFever_Wave1_Play. L3 pass 2026-10-26: read in BGB in 12 replay(s) of
-; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 12 bytes, bytes; referenced by SpaceFever_Wave1_Play. L3 pass: read in BGB in 12 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave1_Play_Tbl5CD7::
     db $59, $10, $ff, $00, $5a, $04, $5b, $06, $00, $10, $ff, $04
 
@@ -5253,8 +5242,8 @@ SpaceFever_Wave2_Init::
 ; Data: 9 bytes
 ; Address taken by: SpaceFever_Wave2_Init
 ; ================================================================================================================
-; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave2_Init. L3 pass 2026-10-26: read in BGB in 8 replay(s) of the
-; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave2_Init. L3 pass: read in BGB in 8 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_Init_Tbl5D2D::
     db $80, $90, $a0, $b0, $c0, $e0, $f0, $ff, $a4
 
@@ -5265,8 +5254,8 @@ SpaceFever_Wave2_Init_Tbl5D2D::
 ; Data: 152 bytes
 ; Address taken by: SpaceFever_Wave2_Init
 ; ================================================================================================================
-; C: auto: 152 bytes, bytes; referenced by SpaceFever_Wave2_Init. L3 pass 2026-10-26: read in BGB in 8 replay(s) of
-; the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 152 bytes, bytes; referenced by SpaceFever_Wave2_Init. L3 pass: read in BGB in 8 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_Init_Tbl5D36::
     db $01, $3f, $85, $00, $01, $ff, $84, $00, $01, $ff, $85, $00, $01, $ff, $85, $00
     db $01, $ff, $85, $00, $01, $ff, $81, $00, $01, $ff, $81, $00, $01, $ff, $81, $00
@@ -5397,8 +5386,7 @@ SpaceFever_Wave2_Play::
 ; Calls: SpaceFever_AddScore
 ; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 8 replay(s) of the organic corpus, modes 07
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_ReapKilled::
     ld de, $0001                                  ; $5E55
 
@@ -5446,8 +5434,8 @@ jr_007_5e80:
 ; Reads: hFrameCounter
 ; Takes the address of: wShootEnemyState, wShootEnemyY
 ; ================================================================================================================
-; C: enemy shoots when low enough and fewer than 5 bullets are up. L3 pass 2026-10-26: executed in BGB in 8 replay(s)
-; of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: enemy shoots when low enough and fewer than 5 bullets are up. L3 pass: executed in BGB in 8 replay(s) of the
+; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_EnemyFire::
     ld de, $0001                                  ; $5E86
 
@@ -5491,8 +5479,8 @@ jr_007_5eaf:
 ; Data: 12 bytes
 ; Address taken by: SpaceFever_Wave2_Play
 ; ================================================================================================================
-; C: auto: 12 bytes, bytes; referenced by SpaceFever_Wave2_Play. L3 pass 2026-10-26: read in BGB in 8 replay(s) of the
-; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 12 bytes, bytes; referenced by SpaceFever_Wave2_Play. L3 pass: read in BGB in 8 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_Wave2_Play_Tbl5EB5::
     db $58, $10, $ff, $00, $5a, $04, $5b, $06, $00, $10, $ff, $04
 
@@ -5554,9 +5542,8 @@ SpaceFever_Wave3_Init::
 ; Data: 9 bytes
 ; Address taken by: SpaceFever_Wave3_Init
 ; ================================================================================================================
-; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave3_Init. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00
-; 07 12)
+; C: auto: 9 bytes, bytes; referenced by SpaceFever_Wave3_Init. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00 07 12)
 SpaceFever_Wave3_Init_Tbl5F17::
     db $80, $90, $a0, $b0, $c0, $e0, $f0, $ff, $ea
 
@@ -5567,9 +5554,8 @@ SpaceFever_Wave3_Init_Tbl5F17::
 ; Data: 151 bytes
 ; Address taken by: SpaceFever_Wave3_Init
 ; ================================================================================================================
-; C: auto: 151 bytes, bytes; referenced by SpaceFever_Wave3_Init. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 07)
+; C: auto: 151 bytes, bytes; referenced by SpaceFever_Wave3_Init. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 07)
 SpaceFever_Wave3_Init_Tbl5F20::
     db $01, $4f, $ac, $ff, $01, $00, $81, $ff, $01, $00, $80, $ff, $01, $00, $81, $ff
     db $81, $00, $01, $ff, $81, $00, $01, $ff, $83, $00, $01, $01, $81, $00, $80, $01
@@ -5703,7 +5689,7 @@ SpaceFever_Wave3_Play::
 ; Calls: SpaceFever_AddScore
 ; Takes the address of: wShootEnemyState, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SpaceFever_Wave3_ReapKilled::
     ld de, $0002                                  ; $603B
@@ -5765,9 +5751,8 @@ jr_007_607d:
 ; Data: 16 bytes
 ; Address taken by: SpaceFever_Wave3_Play
 ; ================================================================================================================
-; C: auto: 16 bytes, bytes; referenced by SpaceFever_Wave3_Play. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 07)
+; C: auto: 16 bytes, bytes; referenced by SpaceFever_Wave3_Play. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 07)
 SpaceFever_Wave3_Play_Tbl6083::
     db $57, $10, $ff, $00, $59, $10, $ff, $02, $5a, $04, $5b, $06, $00, $10, $ff, $06
 
@@ -5837,8 +5822,8 @@ jr_007_60ed:
 ; Data: 9 bytes
 ; Address taken by: SpaceFever_Boss_Init
 ; ================================================================================================================
-; C: auto: 9 bytes, bytes; referenced by SpaceFever_Boss_Init. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00 07 12)
+; C: auto: 9 bytes, bytes; referenced by SpaceFever_Boss_Init. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00 07 12)
 SpaceFever_Boss_Init_Tbl60F2::
     db $50, $60, $70, $80, $90, $a0, $b0, $c0, $d6
 
@@ -5849,9 +5834,8 @@ SpaceFever_Boss_Init_Tbl60F2::
 ; Data: 154 bytes
 ; Address taken by: SpaceFever_Boss_Init
 ; ================================================================================================================
-; C: auto: 154 bytes, bytes; referenced by SpaceFever_Boss_Init. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 07
-; 12)
+; C: auto: 154 bytes, bytes; referenced by SpaceFever_Boss_Init. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 07 12)
 SpaceFever_Boss_Init_Tbl60FB::
     db $01, $28, $c3, $00, $82, $01, $07, $00, $01, $00, $01, $00, $01, $00, $80, $01
     db $07, $00, $01, $00, $01, $00, $01, $00, $86, $01, $06, $00, $01, $00, $01, $00
@@ -5999,8 +5983,8 @@ jr_007_6239:
 ; Called by: SpaceFever_Boss_Play
 ; Takes the address of: wShootFinishedMask, wShootPathPos
 ; ================================================================================================================
-; C: path pos := $4500. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the
-; core emulator (coverage/results/merged_state/cov.npz)
+; C: path pos := $4500. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz)
 SpaceFever_Boss_StartFinalPass::
     ld hl, wShootPathPos                          ; $623D
     xor a                                         ; $6240
@@ -6023,7 +6007,7 @@ SpaceFever_Boss_StartFinalPass::
 ; Reads: hFrameCounter
 ; Takes the address of: wShootEnemyState
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SpaceFever_Boss_EnemyFire::
     ld de, $0000                                  ; $624B
@@ -6055,9 +6039,8 @@ jr_007_626a:
 ; Data: 44 bytes
 ; Address taken by: SpaceFever_Boss_Play
 ; ================================================================================================================
-; C: auto: 44 bytes, bytes; referenced by SpaceFever_Boss_Play. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00
-; 07 12)
+; C: auto: 44 bytes, bytes; referenced by SpaceFever_Boss_Play. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 00 07 12)
 SpaceFever_Boss_Play_Tbl626B::
     db $63, $20, $64, $20, $ff, $00, $62, $08, $ff, $00, $62, $01, $68, $01, $69, $01
     db $6a, $01, $69, $01, $68, $01, $ff, $05, $62, $01, $68, $01, $69, $01, $6a, $01
@@ -6178,8 +6161,8 @@ jr_007_6327:
 ; Data: 14 bytes
 ; Address taken by: SpaceFever_Boss_EndB
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; frame limits of the boss end sequence (read at jr_007_6323)
+; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: frame limits
+; of the boss end sequence (read at jr_007_6323)
 SpaceFever_Boss_EndFrameLimitTbl::
     db $02, $02, $03, $03, $04, $04, $05, $05, $06, $06, $07, $07, $f0, $00
 
@@ -6335,8 +6318,8 @@ jr_007_63c2:
 ; Data: 8 bytes
 ; Address taken by: SpaceFever_MoveEnemy
 ; ================================================================================================================
-; C: auto: 8 bytes, bytes; referenced by SpaceFever_MoveEnemy. L3 pass 2026-10-26: read in BGB in 12 replay(s) of the
-; organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 8 bytes, bytes; referenced by SpaceFever_MoveEnemy. L3 pass: read in BGB in 12 replay(s) of the organic
+; corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_MoveEnemy_Tbl63DE::
     db $01, $02, $04, $08, $10, $20, $40, $80
 
@@ -6587,8 +6570,8 @@ SpaceFever_FireBulletPair::
 ; Takes the address of: hScratchA, wShootBulletRr, wShootBulletX, wShootBulletY, wShootEnemyX, wShootEnemyY
 ; ================================================================================================================
 ; C: spawns one bullet slot from enemy DE with the x offset in scratch_a ($FF8A); called twice by
-; SpaceFever_FireBulletPair (single bullet: falls through from the toggle). L3 pass 2026-10-26: not reached by the 206
-; BGB replays; executed in the organic runs of the core emulator ...
+; SpaceFever_FireBulletPair (single bullet: falls through from the toggle). L3 pass: not reached by the 206 BGB
+; replays; executed in the organic runs of the core emulator ...
 SpaceFever_FireBulletAt::
     ld hl, wShootBulletRr                         ; $64B9
     inc [hl]                                      ; $64BC
@@ -7225,8 +7208,8 @@ jr_007_674d:
 ; Shown on: mode $07 state $02 (Space Fever II - play)
 ; Address taken by: SpaceFever_BossHit
 ; ================================================================================================================
-; C: auto: 5 bytes, bytes; referenced by SpaceFever_BossHit. L3 pass 2026-10-26: no organic run reached it (BGB
-; replays, BGB scenarios, core organic runs); C from the code: table read when the boss is hit (jr_007_6759)
+; C: auto: 5 bytes, bytes; referenced by SpaceFever_BossHit. L3 pass: no organic run reached it (BGB replays, BGB
+; scenarios, core organic runs); C from the code: table read when the boss is hit (jr_007_6759)
 SpaceFever_BossHit_Tbl6754::
     db $04, $08, $10, $20, $40
 
@@ -7485,8 +7468,7 @@ jr_007_686c:
 ;     state $02 (Space Fever II - play)
 ; Address taken by: SpaceFever_DrawDigit
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: read in BGB in 13 replay(s) of the organic corpus, modes 07
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: read in BGB in 13 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_DigitTileTbl::
     db $60, $61, $62, $63, $64, $65, $64, $66, $67, $68, $69, $6a, $69, $57, $64, $63
     db $60, $58, $60, $68, $bf, $bf
@@ -7721,8 +7703,7 @@ jr_007_6940:
 ; Called by: SpaceFever_CopyBossTiles
 ; Calls: Vram_ClearSafe
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 7 replay(s) of the organic corpus, modes 07
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 7 replay(s) of the organic corpus, modes 07 (roms/jp_rev_a/experiments/l3_names/)
 SpaceFever_ClearVramBlock::
     push hl                                       ; $6951
     ld h, d                                       ; $6952
@@ -7740,9 +7721,9 @@ SpaceFever_ClearVramBlock::
 ; SaveDialog_Far
 ; The save dialog (bank 7), a far call from the editors (PAINT, STAMP, hot spots): the target in
 ; `wSaveTargetPhoto`, what to store in `wSaveDialogWhat` (bit 0 the picture, bit 1 the hot spots). Two windows
-; (BGB, 2026-12-06): SAVE, 「セーブしますか？」 (save? A yes, B no: A stores), then EXIT, 「おわりますか？」 (quit?), whose answer
-; goes to `wSaveDialogResult` (A: 0, the caller leaves; B: $FF, back to editing). A target of $1E or more skips
-; the SAVE window. Substates in `wSubstate`.
+; (BGB): SAVE, 「セーブしますか？」 (save? A yes, B no: A stores), then EXIT, 「おわりますか？」 (quit?), whose answer goes to
+; `wSaveDialogResult` (A: 0, the caller leaves; B: $FF, back to editing). A target of $1E or more skips the SAVE
+; window. Substates in `wSubstate`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State09_SaveDialog, Mode11_State07_SaveDialog, Mode1A_State0E_FarSaveRoutine
 ; Reads: wSubstate
@@ -7782,7 +7763,7 @@ SaveDialog_SubstateTbl::
 ; Takes the address of: wSubstate
 ; Listed in: SaveDialog_SubstateTbl
 ; ================================================================================================================
-; C: a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB 2026-12-06)
+; C: a target of $1E or more skips the SAVE window and goes to substate 3, the EXIT window (BGB)
 SaveDialog_Substate0_Init::
     ld a, [wSaveTargetPhoto]                      ; $696E
     cp $1e                                        ; $6971
@@ -7929,15 +7910,15 @@ jr_007_6a36:
 ; ================================================================================================================
 ; SaveDialog_Substate3_ExitInit
 ; Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`,
-; `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB, 2026-12-06). The old
-; name said album full: the window is the quit question, shown after every SAVE window too.
+; `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB). The old name said
+; album full: the window is the quit question, shown after every SAVE window too.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Writes: wSaveDialogScratch
 ; Takes the address of: wSubstate
 ; Listed in: SaveDialog_SubstateTbl
 ; ================================================================================================================
-; C: album-full message. L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 10
+; C: album-full message. L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 SaveDialog_Substate3_ExitInit::
     farcopy Vram_CopyFromBank, Gfx_1E_7800_SaveDialog_Substate3_ExitInit, $8b00, $04f0 ; $6A4A
@@ -7962,8 +7943,7 @@ SaveDialog_Substate3_ExitInit::
 ; Takes the address of: wSubstate
 ; Listed in: SaveDialog_SubstateTbl
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 1 replay(s) of the organic corpus, modes 10
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 SaveDialog_Substate4_WaitKey::
     ldh a, [hKeysNew]                             ; $6A77
     and PADF_A | PADF_B                           ; $6A79
@@ -8187,9 +8167,8 @@ jr_007_6b2b:
 ; Shown on: mode $0D state $00 (Slide-show hub; options and auto-play viewer - init)
 ; Address taken by: Mode0D_State00_Init
 ; ================================================================================================================
-; C: auto: 8 bytes, tile data; referenced by Mode0D_State00_Init. L3 pass 2026-10-26: not reached by the 206 BGB
-; replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode
-; 0D)
+; C: auto: 8 bytes, tile data; referenced by Mode0D_State00_Init. L3 pass: not reached by the 206 BGB replays; read in
+; the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0D)
 Mode0D_State00_Init_Gfx6B99::
     db $20, $70, $36, $36, $55, $55, $05, $05
 
@@ -8290,7 +8269,7 @@ jr_007_6bf9:
 ; Takes the address of: wActorCycleFlag, wActorFrame, wActorPhase, wActorSpeed, wActorTick
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideHub_ActorDurations::
     ld a, d                                       ; $6C22
@@ -8492,7 +8471,7 @@ jr_007_6d20:
 ; Shown on: mode $0D state $01 (Slide-show hub; options and auto-play viewer - hub)
 ; Address taken by: SlideHub_WalkActors
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideHub_ActorLimitTbl::
     dw $6010
@@ -8505,8 +8484,8 @@ SlideHub_ActorLimitTbl::
 ; Shown on: mode $0D state $01 (Slide-show hub; options and auto-play viewer - hub)
 ; Address taken by: SlideHub_WalkActors
 ; ================================================================================================================
-; C: auto: 2 bytes, bytes; referenced by SlideHub_WalkActors. L3 pass 2026-10-26: not reached by the 206 BGB replays;
-; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0D)
+; C: auto: 2 bytes, bytes; referenced by SlideHub_WalkActors. L3 pass: not reached by the 206 BGB replays; read in the
+; organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideHub_WalkActors_Tbl6D28::
     dw $8030
 
@@ -8720,8 +8699,8 @@ jr_007_6e41:
 ; Reads: hKeysNew
 ; Takes the address of: wChoiceCursorA
 ; ================================================================================================================
-; C: Left/Right toggle D674. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
-; the core emulator (coverage/results/merged_state/cov.npz)
+; C: Left/Right toggle D674. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz)
 SlideOptA_ReadKeys::
     ldh a, [hKeysNew]                             ; $6E63
     bit PADB_LEFT, a                              ; $6E65
@@ -8809,7 +8788,7 @@ jr_007_6eb2:
 ; Shown on: mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a)
 ; Address taken by: SlideOptA_DrawArrow
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptA_ArrowPosTbl::
     db $10, $24, $10, $70
@@ -8836,7 +8815,7 @@ SlideOptA_DrawArrow_Tbl6EC0::
 ; Calls: Oam_AddMeta_B02_6F16
 ; Reads: hFrameCounter, wPlayOptA
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideOptA_DrawValue::
     ld a, [wPlayOptA]                             ; $6EC6
@@ -8864,7 +8843,7 @@ SlideOptA_DrawValue::
 ; Shown on: mode $0D state $03 (Slide-show hub; options and auto-play viewer - option a)
 ; Address taken by: SlideOptA_DrawValue
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptA_ValuePosTbl::
     db $00, $0a, $00, $55
@@ -8882,8 +8861,8 @@ SlideOptA_ValuePosTbl::
 ; Takes the address of: wArrowAnimFrame
 ; Listed in: Mode0D_StateTable
 ; ================================================================================================================
-; C: option B (D7D3): random / in order. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: option B (D7D3): random / in order. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of
+; the core emulator (coverage/results/merged_state/cov.npz)
 Mode0D_State04_OptionB::
     call SlideOptB_ReadKeys                       ; $6EE5
     call SlideOptB_DrawArrow                      ; $6EE8
@@ -8979,8 +8958,8 @@ jr_007_6f58:
 ; Reads: hKeysNew
 ; Takes the address of: wChoiceCursorB
 ; ================================================================================================================
-; C: Left/Right toggle D675. L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of
-; the core emulator (coverage/results/merged_state/cov.npz)
+; C: Left/Right toggle D675. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; emulator (coverage/results/merged_state/cov.npz)
 SlideOptB_ReadKeys::
     ldh a, [hKeysNew]                             ; $6F7A
     bit PADB_LEFT, a                              ; $6F7C
@@ -9067,7 +9046,7 @@ jr_007_6fc9:
 ; Shown on: mode $0D state $04 (Slide-show hub; options and auto-play viewer - option b)
 ; Address taken by: SlideOptB_DrawArrow
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptB_ArrowPosTbl::
     db $70, $24, $70, $70
@@ -9093,7 +9072,7 @@ SlideOptB_DrawArrow_Tbl6FD7::
 ; Calls: Oam_AddMeta_B02_6F16
 ; Reads: hFrameCounter, wPlayOptB
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideOptB_DrawValue::
     ld a, [wPlayOptB]                             ; $6FDD
@@ -9123,7 +9102,7 @@ SlideOptB_DrawValue::
 ; Shown on: mode $0D state $04 (Slide-show hub; options and auto-play viewer - option b)
 ; Address taken by: SlideOptB_DrawValue
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; C: L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 0D)
 SlideOptB_ValuePosTbl::
     db $84, $15, $84, $60
@@ -9571,8 +9550,8 @@ Mode00_State00_Init::
 ; Shown on: mode $00 state $00 (Main menu - init)
 ; Address taken by: Mode00_State00_Init
 ; ================================================================================================================
-; C: auto: 7 bytes, bytes; referenced by Mode00_State00_Init. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the
-; organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 7 bytes, bytes; referenced by Mode00_State00_Init. L3 pass: read in BGB in 203 replay(s) of the organic
+; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Mode00_State00_Init_Tbl7270::
     db $01, $02, $03, $04, $05, $06, $07
 
@@ -10323,8 +10302,8 @@ MainMenu_NoDrawCallback::
 ; Jumped to from: MainMenu_TransitionToUpperPage
 ; Writes: wMenuItem
 ; ================================================================================================================
-; C: state 1 / 2 / 3 by menu_sel_upper. L3 pass 2026-10-26: executed in BGB in 33 replay(s) of the organic corpus,
-; modes 00 (roms/jp_rev_a/experiments/l3_names/)
+; C: state 1 / 2 / 3 by menu_sel_upper. L3 pass: executed in BGB in 33 replay(s) of the organic corpus, modes 00
+; (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_ReturnToUpperItem::
     cp $01                                        ; $77AC
     jr nz, jr_007_77bb                            ; $77AE
@@ -10422,8 +10401,7 @@ MainMenu_ItemModeTbl::
 ; Calls: Mem_CopyFromBank
 ; Reads: wMenuItem
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadIconTilesA::
     ld a, [wMenuItem]                             ; $7823
     and a                                         ; $7826
@@ -10455,8 +10433,7 @@ jr_007_784b:
 ; Calls: Mem_CopyFromBank
 ; Reads: wMenuItem
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadIconTilesB::
     ld a, [wMenuItem]                             ; $785A
     cp $03                                        ; $785D
@@ -10479,8 +10456,7 @@ jr_007_7870:
 ; Called by: Mode00_State00_Init
 ; Calls: Mem_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadBaseTiles::
     farcopy Mem_CopyFromBank, Gfx_11_4F00_MainMenu_LoadBaseTiles, $8000, $0300 ; $787F
     farcopy Mem_CopyFromBank, Gfx_15_4E00_MainMenu_LoadBaseTiles, $8300, $0200 ; $788D
@@ -10496,8 +10472,7 @@ MainMenu_LoadBaseTiles::
 ; Calls: Mem_CopyFromBank
 ; Reads: wMenuItem
 ; ================================================================================================================
-; C: L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
-; (roms/jp_rev_a/experiments/l3_names/)
+; C: L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadBackground::
     farcopy Mem_CopyFromBank, Map_26_57C0_MainMenu_LoadBackground, $9800, $0240 ; $789C
     farcopy Mem_CopyFromBank, Gfx_15_4000_MainMenu_LoadBackground, $8800, $0600 ; $78AA
@@ -10604,7 +10579,7 @@ jr_007_7939:
 ; -- cross-references, generated from the code --
 ; Address taken by: MainMenu_StepIconAnimators
 ; ================================================================================================================
-; C: loop tail. L3 pass 2026-10-26: executed in BGB in 203 replay(s) of the organic corpus, modes 00
+; C: loop tail. L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_StepIconAnimators_Next::
     pop hl                                        ; $7944
@@ -10630,8 +10605,8 @@ MainMenu_StepIconAnimators_Next::
 ; Address taken by: Mode00_State02_Item1_View
 ; ================================================================================================================
 ; C: draws the upper icon of main-menu item 1 (VIEW): called by Mode00_State02_Item1_View; at the Japanese address of
-; MainMenu_DrawUpperItem0, swapped because SHOOT and VIEW swapped places on the international main menu (owner
-; 2026-11-02: the name follows the item); twin of MainMenu_DrawUpperItem0 ...
+; MainMenu_DrawUpperItem0, swapped because SHOOT and VIEW swapped places on the international main menu (owner: the
+; name follows the item); twin of MainMenu_DrawUpperItem0 (metasprite $21 ...
 MainMenu_DrawUpperItem1::
     ld hl, MainMenu_UpperItem1_AnimTbl            ; $794E
     ld b, $03                                     ; $7951
@@ -10690,7 +10665,7 @@ MainMenu_UpperItem1_AnimTbl::
 ; Address taken by: Mode00_State01_Item0_Shoot
 ; ================================================================================================================
 ; C: draws the upper icon of main-menu item 0 (SHOOT): called by Mode00_State01_Item0_Shoot; at the Japanese address
-; of MainMenu_DrawUpperItem1, swapped (owner 2026-11-02: the name follows the item)
+; of MainMenu_DrawUpperItem1, swapped (owner: the name follows the item)
 MainMenu_DrawUpperItem0::
     ld hl, MainMenu_UpperItem0_AnimTbl            ; $7984
     ld b, $03                                     ; $7987
@@ -10802,9 +10777,9 @@ jr_007_79fd:
 ; Shown on: mode $00 state $03 (Main menu - item2 arcade)
 ; Address taken by: MainMenu_DrawUpperItem2
 ; ================================================================================================================
-; C: auto: 18 bytes, tile data; referenced by MainMenu_DrawUpperItem2. L3 pass 2026-10-26: read in BGB in 14 replay(s)
-; of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the Japanese bytes with relocated pointers
-; only (every differing byte is in a word that maps through the byte ...
+; C: auto: 18 bytes, tile data; referenced by MainMenu_DrawUpperItem2. L3 pass: read in BGB in 14 replay(s) of the
+; organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the Japanese bytes with relocated pointers only
+; (every differing byte is in a word that maps through the byte map)
 MainMenu_DrawUpperItem2_Gfx7A06::
     db $2d, $2f, $81, $50
     dw MainMenu_IconCallback0
@@ -11195,8 +11170,8 @@ MainMenu_SlideA_Step::
 ; Address taken by: Mode00_State01_Item0_Shoot
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6B80, 6D80, 6F80, 7180 (frames 1-4 of the 10-frame camera ball head animation 16:6980-7D7F,
-; forward sweep; owner, 2026-10-14: the animation shown when Up / Down is pressed on the main camera menu); used by
-; the callers 07:7297, 72B6, 72D8
+; forward sweep; owner: the animation shown when Up / Down is pressed on the main camera menu); used by the callers
+; 07:7297, 72B6, 72D8
 MainMenu_SlideA_Tbl0::
     dwb Gfx_16_6B80_MainMenu_BallHeadAnim_F1
     dwb Gfx_16_6D80_MainMenu_BallHeadAnim_F2
@@ -11230,7 +11205,7 @@ MainMenu_SlideA_Tbl1::
 ; ================================================================================================================
 ; I: 4 x {lo,hi,bank} = 16:7580, 7780, 7980, 7B80 (frames 6-9 of the camera ball head animation); no caller in this
 ; build either: only MainMenu_SlideA_Tbl0 and Tbl1 are loaded into DE (07:72AE, 72CD, 72EF, 7338, 73C4, 7799), and no
-; numeric operand points here (listing, 2026-11-02); evidence I ...
+; numeric operand points here (listing); evidence I: the Japanese label ...
 MainMenu_SlideA_Tbl2::
     dwb Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref
     dwb Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref
@@ -11245,8 +11220,8 @@ MainMenu_SlideA_Tbl2::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 4 x {lo,hi,bank}, frames 8, 7, 6, 5 of the camera ball head animation backward; no caller in this build (see
-; MainMenu_SlideA_Tbl2); evidence I (2026-11-02): the Japanese label MainMenu_SlideA_Tbl3 (07:7C3F) is I; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; MainMenu_SlideA_Tbl2); evidence I: the Japanese label MainMenu_SlideA_Tbl3 (07:7C3F) is I; that something is never
+; used rests on the absence of evidence (the Japanese convention)
 MainMenu_SlideA_Tbl3::
     dwb Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref
     dwb Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref

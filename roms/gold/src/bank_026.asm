@@ -25,7 +25,7 @@ Gfx_26_4000_CreditsGirlFrame06::
 ; ================================================================================================================
 ; I: 18-row map: 16x14 photo-area ramp (00-8F, 00-4F) with icon columns and icon blocks in rows 14-17, then $FF fill;
 ; no copy site and no table entry reaches it (README 16.25); L3 unref: no routine of this build names it; bytes equal
-; to us_eu 26:4500; evidence I (2026-11-02): the Japanese label ...
+; to us_eu 26:4500; evidence I: the Japanese label ...
 Map_26_4500_Unused_IconFrame::
     INCBIN "data/bank_26/Map_26_4500_Unused_IconFrame.tilemap" ; $4500, 896 bytes
 
@@ -37,8 +37,8 @@ Map_26_4500_Unused_IconFrame::
 ; Shown on: mode $1A state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Mode1A_State03_Browse (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 1A
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode1A_State03_Browse ...
+; the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 1A
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode1A_State03_Browse reads them in ...
 Gfx_26_4880_Mode1A_State03_Browse::
     INCBIN "data/bank_26/Gfx_26_4880_Mode1A_State03_Browse.2bpp" ; $4880, 1024 bytes
 
@@ -48,8 +48,8 @@ Gfx_26_4880_Mode1A_State03_Browse::
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
 ; Copied by: ResultScreen_Substate0_Init (to $9800, $0240 bytes)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by ResultScreen_Substate0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in 31 replay(s) of the organic corpus, modes 01 14 17 1D (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by ResultScreen_Substate0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; 31 replay(s) of the organic corpus, modes 01 14 17 1D (roms/jp_rev_a/experiments/l3_names/)
 Map_26_4C80_ResultScreen_Substate0_Init::
     INCBIN "data/bank_26/Map_26_4C80_ResultScreen_Substate0_Init.tilemap" ; $4C80, 576 bytes
 
@@ -60,9 +60,9 @@ Map_26_4C80_ResultScreen_Substate0_Init::
 ; Copied by: Mode08_State00_Init (to $9800, $0240 bytes)
 ; Shown on: mode $08 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 15 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; Mode08_State00_Init reads them in this build (coverage call site or ...
+; C: copied to VRAM/WRAM by Mode08_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 15
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode08_State00_Init reads them in this build (coverage call site or loader layer): ...
 Map_26_4EC0_Mode08_State00_Init::
     INCBIN "data/bank_26/Map_26_4EC0_Mode08_State00_Init.tilemap" ; $4EC0, 576 bytes
 
@@ -73,9 +73,9 @@ Map_26_4EC0_Mode08_State00_Init::
 ; Copied by: Link_ShowScreenA (to $9800, $0240 bytes)
 ; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenA; C: the
-; bytes changed but Link_ShowScreenA reads them in this build (coverage ...
+; C: copied to VRAM/WRAM by Link_ShowScreenA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
+; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenA; C: the bytes
+; changed but Link_ShowScreenA reads them in this build (coverage call site ...
 Map_26_5100_Link_ShowScreenA::
     INCBIN "data/bank_26/Map_26_5100_Link_ShowScreenA.tilemap" ; $5100, 576 bytes
 
@@ -87,8 +87,8 @@ Map_26_5100_Link_ShowScreenA::
 ; Shown on: mode $02 state $00
 ; ================================================================================================================
 ; C: far pointer loaded by Mode02_State00_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 704 from the
-; nearby ld bc. L3 pass 2026-10-26: read in BGB in 35 replay(s) of the organic corpus, modes 02
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode02_State00_Init reads ...
+; nearby ld bc. L3 pass: read in BGB in 35 replay(s) of the organic corpus, modes 02
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode02_State00_Init reads them in this ...
 Map_26_5340_Mode02_State00_Init::
     INCBIN "data/bank_26/Map_26_5340_Mode02_State00_Init.tilemap" ; $5340, 64 bytes
 
@@ -99,9 +99,9 @@ Map_26_5340_Mode02_State00_Init::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 0 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass
-; 2026-10-26: read in BGB in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3
-; entry: entry 0 of the pointer table ViewMenu_AnimateBackground_Map5368 here; the ...
+; C: target 0 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; BGB in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 0 of the
+; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_26_5380_ViewMenu_AnimateBackground_0::
     INCBIN "data/bank_26/Src_26_5380_ViewMenu_AnimateBackground_0.bin" ; $5380, 512 bytes
 
@@ -112,8 +112,8 @@ Src_26_5380_ViewMenu_AnimateBackground_0::
 ; Copied by: Mode1E_State00_Init (to $9800, $0240 bytes)
 ; Shown on: mode $1E state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB
-; in 36 replay(s) of the organic corpus, modes 02 1E (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode1E_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 36
+; replay(s) of the organic corpus, modes 02 1E (roms/jp_rev_a/experiments/l3_names/)
 Map_26_5580_Mode1E_State00_Init::
     INCBIN "data/bank_26/Map_26_5580_Mode1E_State00_Init.tilemap" ; $5580, 576 bytes
 
@@ -124,9 +124,9 @@ Map_26_5580_Mode1E_State00_Init::
 ; Copied by: MainMenu_LoadBackground (to $9800, $0240 bytes)
 ; Shown on: mode $00 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
-; MainMenu_LoadBackground reads them in this build (coverage call site ...
+; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203
+; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; MainMenu_LoadBackground reads them in this build (coverage call site or loader ...
 Map_26_57C0_MainMenu_LoadBackground::
     INCBIN "data/bank_26/Map_26_57C0_MainMenu_LoadBackground.tilemap" ; $57C0, 96 bytes
 
@@ -137,9 +137,9 @@ Map_26_57C0_MainMenu_LoadBackground::
 ; Shown on: mode $00 state $04, mode $00 state $05, mode $00 state $06, mode $00 state $07
 ; Listed in: MainMenu_SlideC_Tbl1
 ; ================================================================================================================
-; C: target 7 of the {lo,hi,bank} table 07:7CF9. L3 pass 2026-10-26: read in BGB in 203 replay(s) of the organic
-; corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 0 of the pointer table MainMenu_SlideC_Tbl1
-; here; the earlier name Src_26_5820_Tbl7CF9_7 numbered it after a Japanese ...
+; C: target 7 of the {lo,hi,bank} table 07:7CF9. L3 pass: read in BGB in 203 replay(s) of the organic corpus, modes 00
+; (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 0 of the pointer table MainMenu_SlideC_Tbl1 here; the earlier
+; name Src_26_5820_Tbl7CF9_7 numbered it after a Japanese table; bytes ...
 Src_26_5820_MainMenu_SlideC_Tbl1_0::
     INCBIN "data/bank_26/Src_26_5820_MainMenu_SlideC_Tbl1_0.bin" ; $5820, 480 bytes
 
@@ -150,9 +150,9 @@ Src_26_5820_MainMenu_SlideC_Tbl1_0::
 ; Copied by: Mode1D_State06_LoadWaitScreen (to $9800, $0240 bytes)
 ; Shown on: mode $1D state $06
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
-; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes ...
+; C: copied to VRAM/WRAM by Mode1D_State06_LoadWaitScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB
+; in the scenarios err_card_inq80 1D:06, print_batch_1E 1D:06, print_card_1C 1D:06, print_single_1C 1D:06
+; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv); C: the bytes changed but ...
 Map_26_5A00_Mode1D_State06_LoadWaitScreen::
     INCBIN "data/bank_26/Map_26_5A00_Mode1D_State06_LoadWaitScreen.tilemap" ; $5A00, 576 bytes
 
@@ -178,8 +178,8 @@ Map_26_5C40_CreditsNishimuraDanceMap0::
 ; Shown on: mode $1C state $02, mode $1C state $04, mode $1C state $05
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by WildFrame_LoadForPrintScreen, WildFrame_LoadForOptionScreen
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 1 replay(s) of the organic corpus, modes
-; 1C (roms/jp_rev_a/experiments/l3_names/)
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 1C
+; (roms/jp_rev_a/experiments/l3_names/)
 Map_26_5E80_WildFrame_LoadForPrintScreen::
     INCBIN "data/bank_26/Map_26_5E80_WildFrame_LoadForPrintScreen.tilemap" ; $5E80, 576 bytes
 
@@ -190,9 +190,9 @@ Map_26_5E80_WildFrame_LoadForPrintScreen::
 ; Copied by: Mode08_State0C_RecordInit (to $9800, $0240 bytes)
 ; Shown on: mode $08 state $0C
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in 3 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed
-; but Mode08_State0C_RecordInit reads them in this build (coverage call ...
+; C: copied to VRAM/WRAM by Mode08_State0C_RecordInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 3
+; replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but
+; Mode08_State0C_RecordInit reads them in this build (coverage call site or ...
 Map_26_60C0_Mode08_State0C_RecordInit::
     INCBIN "data/bank_26/Map_26_60C0_Mode08_State0C_RecordInit.tilemap" ; $60C0, 576 bytes
 
@@ -203,9 +203,9 @@ Map_26_60C0_Mode08_State0C_RecordInit::
 ; Copied by: Link_ShowScreenB (to $9800, $0240 bytes)
 ; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: no organic run
-; reached it (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenB
-; (07:4B9E); C: the bytes changed but Link_ShowScreenB reads them in this build ...
+; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
+; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenB (07:4B9E); C: the
+; bytes changed but Link_ShowScreenB reads them in this build (coverage ...
 Map_26_6300_Link_ShowScreenB::
     INCBIN "data/bank_26/Map_26_6300_Link_ShowScreenB.tilemap" ; $6300, 576 bytes
 
@@ -216,9 +216,9 @@ Map_26_6300_Link_ShowScreenB::
 ; Copied by: Mode1F_State00_TitleInit (to $9800, $0240 bytes)
 ; Shown on: mode $1F state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
-; reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 1F); C: the bytes changed but ...
+; C: copied to VRAM/WRAM by Mode1F_State00_TitleInit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by
+; the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 1F); C: the bytes changed but Mode1F_State00_TitleInit reads ...
 Map_26_6540_Mode1F_State00_TitleInit::
     INCBIN "data/bank_26/Map_26_6540_Mode1F_State00_TitleInit.tilemap" ; $6540, 576 bytes
 
@@ -229,8 +229,8 @@ Map_26_6540_Mode1F_State00_TitleInit::
 ; Copied by: Mode19_State00_CopyrightScreens (to $9800, $0240 bytes)
 ; Shown on: mode $19 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26:
-; read in BGB in 205 replay(s) of the organic corpus, modes 19 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode19_State00_CopyrightScreens (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in
+; BGB in 205 replay(s) of the organic corpus, modes 19 (roms/jp_rev_a/experiments/l3_names/)
 Map_26_6780_Mode19_State00_CopyrightScreens::
     INCBIN "data/bank_26/Map_26_6780_Mode19_State00_CopyrightScreens.tilemap" ; $6780, 576 bytes
 
@@ -241,8 +241,8 @@ Map_26_6780_Mode19_State00_CopyrightScreens::
 ; Copied by: Mode21_State0B_ResultSetup (to $9800, $0240 bytes)
 ; Shown on: mode $21 state $0B
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read
-; in BGB in the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
+; C: copied to VRAM/WRAM by Mode21_State0B_ResultSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in
+; the scenarios run_race_fast 21:0B, run_race_result 21:0B, run_race_slow 21:0B
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Map_26_69C0_Mode21_State0B_ResultSetup::
     INCBIN "data/bank_26/Map_26_69C0_Mode21_State0B_ResultSetup.tilemap" ; $69C0, 576 bytes
@@ -254,9 +254,9 @@ Map_26_69C0_Mode21_State0B_ResultSetup::
 ; Copied by: Mode16_State08_StartShoot (to $9800, $0240 bytes)
 ; Shown on: mode $16 state $08
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode16_State08_StartShoot (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not
-; reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 14)
+; C: copied to VRAM/WRAM by Mode16_State08_StartShoot (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by
+; the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
+; read in mode 14)
 Map_26_6C00_Mode16_State08_StartShoot::
     INCBIN "data/bank_26/Map_26_6C00_Mode16_State08_StartShoot.tilemap" ; $6C00, 576 bytes
 
@@ -329,7 +329,7 @@ Map_26_7740_Parlor_Page2::
 ; ================================================================================================================
 ; I: 12 bytes of $BF right before the map 26:7980 (Mode04_State00_Init); filler of the map rows; nothing in the code
 ; points to it (no instruction operand with its address after a load of its bank, no table word, no copy whose range
-; covers it; 2026-11-02); was Map_26_7974_Mode01_State06; evidence I ...
+; covers it); was Map_26_7974_Mode01_State06; evidence I: the name says it ...
 Map_26_7974_Fill::
     INCBIN "data/bank_26/Map_26_7974_Fill.tilemap" ; $7974, 12 bytes
 
@@ -350,7 +350,7 @@ Map_26_7980_Mode04_State00_Init::
 ; copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as
 ; Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here is paired by the port
 ; with a Japanese operand pointing to the Japanese block; Gold: bytes equal to the international block 26:7BC0
-; (L3, 2026-11-02).
+; (L3).
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTileB
 ; ================================================================================================================

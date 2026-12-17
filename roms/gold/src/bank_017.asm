@@ -26,7 +26,7 @@ Gfx_17_4000_Shoot_DrawDigitAt_Digits::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv) | also
 ; the first sources of lists 1 and 2 of Shoot_LoadTimerScreen (06:6E06, table 06:6E32): 4140 -> $8950 and 4160 ->
-; $8A50, 32 bytes each (C). L3 pass 2026-10-26: read in BGB in 72 replay(s) of ...
+; $8A50, 32 bytes each (C). L3 pass: read in BGB in 72 replay(s) of the ...
 Gfx_17_4140_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_4140_Mode14_State00_Init.2bpp" ; $4140, 64 bytes
 
@@ -39,7 +39,7 @@ Gfx_17_4140_Mode14_State00_Init::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv) | also
 ; the first record of every list of Shoot_LoadTimerScreen (06:6E06): 4180 -> $89A0 and 41C0 -> $8AA0, 0x40 bytes each
-; (C). L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic ...
+; (C). L3 pass: read in BGB in 72 replay(s) of the organic corpus, modes ...
 Gfx_17_4180_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_4180_Mode14_State00_Init.2bpp" ; $4180, 128 bytes
 
@@ -68,7 +68,7 @@ Gfx_17_4200_Shoot_LoadTimerScreen_Frames::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode0F_State05_ConfirmInit, Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build,
 ; Mode14_State00_Init, Mode14_State0C_Reinit, Mode0E_State04_PickDone, Mode0E_State0D_PickSecond,
-; Mode1C_State02_ShowPrintScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read ...
+; Mode1C_State02_ShowPrintScreen (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in ...
 Gfx_17_4680_Mode0F_State05_ConfirmInit::
     INCBIN "data/bank_17/Gfx_17_4680_Mode0F_State05_ConfirmInit.2bpp" ; $4680, 16 bytes
 
@@ -79,8 +79,8 @@ Gfx_17_4680_Mode0F_State05_ConfirmInit::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Compose_Fusion_DrawMakeBlink, Compose_Split_DrawMakeBlink, Mode0E_State02_MessageStrip
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 80 replay(s), modes 14 1C (states 14:00
-; 1C:02 14:0C 1C:0E), not only by the consumer the name gives: a shared asset ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 80 replay(s), modes 14 1C (states 14:00 1C:02 14:0C
+; 1C:0E), not only by the consumer the name gives: a shared asset or table; ...
 Gfx_17_4680_Compose_Split_DrawMakeBlink_Part4690::
     INCBIN "data/bank_17/Gfx_17_4680_Compose_Split_DrawMakeBlink_Part4690.2bpp" ; $4690, 16 bytes
 
@@ -91,8 +91,8 @@ Gfx_17_4680_Compose_Split_DrawMakeBlink_Part4690::
 ; Copied by: Mode0F_State05_ConfirmInit (to $8510, $0010 bytes)
 ; Shown on: mode $0F state $05
 ; ================================================================================================================
-; C: far pointer loaded by Mode0F_State05_ConfirmInit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: read in BGB in 88 replay(s) of the organic corpus, modes 0F 14 1C (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode0F_State05_ConfirmInit (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
+; read in BGB in 88 replay(s) of the organic corpus, modes 0F 14 1C (roms/jp_rev_a/experiments/l3_names/)
 Gfx_17_46A0_Mode0F_State05_ConfirmInit::
     INCBIN "data/bank_17/Gfx_17_46A0_Mode0F_State05_ConfirmInit.2bpp" ; $46A0, 96 bytes
 
@@ -104,8 +104,8 @@ Gfx_17_46A0_Mode0F_State05_ConfirmInit::
 ; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 256 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads ...
+; the nearby ld bc. L3 pass: read in BGB in 72 replay(s) of the organic corpus, modes 14
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads them in ...
 Gfx_17_4700_Shoot_LoadBurstIcons::
     INCBIN "data/bank_17/Gfx_17_4700_Shoot_LoadBurstIcons.2bpp" ; $4700, 64 bytes
 
@@ -117,8 +117,8 @@ Gfx_17_4700_Shoot_LoadBurstIcons::
 ; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 192 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads ...
+; the nearby ld bc. L3 pass: read in BGB in 72 replay(s) of the organic corpus, modes 14
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads them in ...
 Gfx_17_4740_Shoot_LoadBurstIcons::
     INCBIN "data/bank_17/Gfx_17_4740_Shoot_LoadBurstIcons.2bpp" ; $4740, 64 bytes
 
@@ -130,8 +130,8 @@ Gfx_17_4740_Shoot_LoadBurstIcons::
 ; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 128 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads ...
+; the nearby ld bc. L3 pass: read in BGB in 72 replay(s) of the organic corpus, modes 14
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads them in ...
 Gfx_17_4780_Shoot_LoadBurstIcons::
     INCBIN "data/bank_17/Gfx_17_4780_Shoot_LoadBurstIcons.2bpp" ; $4780, 64 bytes
 
@@ -143,8 +143,8 @@ Gfx_17_4780_Shoot_LoadBurstIcons::
 ; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the
-; nearby ld bc. L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads ...
+; nearby ld bc. L3 pass: read in BGB in 72 replay(s) of the organic corpus, modes 14
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_LoadBurstIcons reads them in ...
 Gfx_17_47C0_Shoot_LoadBurstIcons::
     INCBIN "data/bank_17/Gfx_17_47C0_Shoot_LoadBurstIcons.2bpp" ; $47C0, 64 bytes
 
@@ -180,8 +180,8 @@ Gfx_17_4820_Shoot_DrawShotsLeft_Digits1to9::
 ; Copied by: Mode14_State00_Init (to $8fd0, $0020 bytes), Mode14_State0C_Reinit (to $8fd0, $0020 bytes)
 ; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_17_4940_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_4940_Mode14_State00_Init.2bpp" ; $4940, 16 bytes
 
@@ -194,8 +194,8 @@ Gfx_17_4940_Mode14_State00_Init::
 ; Shown on: mode $0E state $04, mode $0E state $0D, mode $14 state $01, mode $14 state $02, mode $14 state $03
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Shoot_DrawTimerMinutes (ld a,BANK; ld
-; hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 72 replay(s), modes 14 (states 14:01 14:00
-; 14:03 14:0C 14:04), not only by the consumer the name gives: a shared ...
+; hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 72 replay(s), modes 14 (states 14:01 14:00 14:03 14:0C
+; 14:04), not only by the consumer the name gives: a shared asset or ...
 Gfx_17_4950_Shoot_DrawTimerMinutes::
     INCBIN "data/bank_17/Gfx_17_4950_Shoot_DrawTimerMinutes.2bpp" ; $4950, 16 bytes
 
@@ -206,8 +206,8 @@ Gfx_17_4950_Shoot_DrawTimerMinutes::
 ; Copied by: Mode14_State00_Init (to $86e0, $0020 bytes), Mode14_State0C_Reinit (to $86e0, $0020 bytes)
 ; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_17_4960_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_4960_Mode14_State00_Init.2bpp" ; $4960, 32 bytes
 
@@ -222,8 +222,8 @@ Gfx_17_4960_Mode14_State00_Init::
 ;     mode $14 state $08 (+ 3 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode17_State08_Split_Build, Mode17_State0E_Fusion_Build, Mode14_State00_Init,
-; Shoot_RestoreViewScreen, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in
-; BGB in 72 replay(s) of the organic corpus, modes 14 ...
+; Shoot_RestoreViewScreen, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 72
+; replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/); L3 ...
 Gfx_17_4980_Mode17_State08_Split_Build::
     INCBIN "data/bank_17/Gfx_17_4980_Mode17_State08_Split_Build.2bpp" ; $4980, 224 bytes
 
@@ -236,8 +236,8 @@ Gfx_17_4980_Mode17_State08_Split_Build::
 ; Shown on: mode $0E state $04, mode $0E state $0D, mode $1C state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode1C_State02_ShowPrintScreen (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 80 replay(s) of the organic
-; corpus, modes 14 1C (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers ...
+; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 80 replay(s) of the organic corpus, modes 14
+; 1C (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here ...
 Gfx_17_4A60_Mode0E_State04_PickDone::
     INCBIN "data/bank_17/Gfx_17_4A60_Mode0E_State04_PickDone.2bpp" ; $4A60, 256 bytes
 
@@ -250,8 +250,8 @@ Gfx_17_4A60_Mode0E_State04_PickDone::
 ; Shown on: mode $0E state $04, mode $0E state $0D, mode $1C state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode1C_State02_ShowPrintScreen (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 80 replay(s) of the organic
-; corpus, modes 14 1C (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers ...
+; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 80 replay(s) of the organic corpus, modes 14
+; 1C (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here ...
 Gfx_17_4B60_Mode0E_State04_PickDone::
     INCBIN "data/bank_17/Gfx_17_4B60_Mode0E_State04_PickDone.2bpp" ; $4B60, 48 bytes
 
@@ -264,8 +264,8 @@ Gfx_17_4B60_Mode0E_State04_PickDone::
 ; Shown on: mode $0E state $04, mode $0E state $0D, mode $1C state $02
 ; ================================================================================================================
 ; C: far pointer loaded by Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode1C_State02_ShowPrintScreen (ld
-; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass 2026-10-26: read in BGB in 80 replay(s) of the organic
-; corpus, modes 14 1C (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers ...
+; a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: read in BGB in 80 replay(s) of the organic corpus, modes 14
+; 1C (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here ...
 Gfx_17_4B90_Mode0E_State04_PickDone::
     INCBIN "data/bank_17/Gfx_17_4B90_Mode0E_State04_PickDone.2bpp" ; $4B90, 80 bytes
 
@@ -277,8 +277,8 @@ Gfx_17_4B90_Mode0E_State04_PickDone::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_DrawTimerMinutes (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 16 from
-; the nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core
-; emulator (coverage/results/merged_state/cov.npz, first read in mode 14); C: ...
+; the nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 14); C: the bytes ...
 Gfx_17_4BE0_Shoot_DrawTimerMinutes::
     db $db, $ff, $53, $01, $2c, $01, $64, $2d, $64, $2d, $64, $2d, $f6, $2d, $ff, $ff
 
@@ -294,8 +294,8 @@ Gfx_17_4BE0_Shoot_DrawTimerMinutes::
 ; Shown on: mode $14 state $01
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_DrawOptionPanel (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from
-; the nearby ld bc. L3 pass 2026-10-26: read in BGB in 5 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_DrawOptionPanel ...
+; the nearby ld bc. L3 pass: read in BGB in 5 replay(s) of the organic corpus, modes 14
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Shoot_DrawOptionPanel reads them in ...
 Gfx_17_4C00_Shoot_DrawOptionPanel::
     INCBIN "data/bank_17/Gfx_17_4C00_Shoot_DrawOptionPanel.2bpp" ; $4C00, 1024 bytes
 
@@ -307,8 +307,8 @@ Gfx_17_4C00_Shoot_DrawOptionPanel::
 ; Shown on: mode $14 state $04
 ; ================================================================================================================
 ; C: far pointer loaded by Mode14_State04_OptionsPage (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 2 replay(s) of the organic corpus, modes 14
-; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but ...
+; from the nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 14
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode14_State04_OptionsPage reads ...
 Gfx_17_5000_Mode14_State04_OptionsPage::
     INCBIN "data/bank_17/Gfx_17_5000_Mode14_State04_OptionsPage.2bpp" ; $5000, 512 bytes
 
@@ -320,7 +320,7 @@ Gfx_17_5000_Mode14_State04_OptionsPage::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: far pointer loaded by Mode14_State04_OptionsPage (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 512
-; from the nearby ld bc. L3 pass 2026-10-26: read in BGB in 4 replay(s) of the organic corpus, modes 14
+; from the nearby ld bc. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes 14
 ; (roms/jp_rev_a/experiments/l3_names/)
 Gfx_17_5200_Mode14_State04_OptionsPage::
     db $00, $00, $7f, $00, $78, $03, $60, $0f, $60, $0f, $43, $1e, $43, $1e, $43, $1e
@@ -353,7 +353,7 @@ Gfx_17_5200_Mode14_State04_OptionsPage::
 ; Shown on: mode $14 state $00, mode $14 state $02, mode $14 state $0C
 ; ================================================================================================================
 ; C: far pointer loaded by Shoot_LoadBurstIcons (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the
-; nearby ld bc. L3 pass 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
+; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 14)
 Gfx_17_5400_Shoot_LoadBurstIcons::
     INCBIN "data/bank_17/Gfx_17_5400_Shoot_LoadBurstIcons.2bpp" ; $5400, 64 bytes
@@ -368,8 +368,8 @@ Gfx_17_5400_Shoot_LoadBurstIcons::
 ;     mode $14 state $08 (+ 1 more)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Shoot_RestoreViewScreen, Mode14_State0C_Reinit
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes
-; 14 (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode14_State00_Init reads ...
+; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 72 replay(s) of the organic corpus, modes 14
+; (roms/jp_rev_a/experiments/l3_names/); C: the bytes changed but Mode14_State00_Init reads them in ...
 Gfx_17_5440_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_5440_Mode14_State00_Init.2bpp" ; $5440, 160 bytes
 
@@ -380,8 +380,8 @@ Gfx_17_5440_Mode14_State00_Init::
 ; Copied by: Mode14_State00_Init (to $8740, $0020 bytes), Mode14_State0C_Reinit (to $8740, $0020 bytes)
 ; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass
-; 2026-10-26: read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
+; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass:
+; read in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_17_54E0_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_54E0_Mode14_State00_Init.2bpp" ; $54E0, 32 bytes
 
@@ -404,9 +404,9 @@ Gfx_17_5500_Unused_MainMenuTiles::
 ; Copied by: Mode13_State00_Init (to $9000, $0800 bytes)
 ; Shown on: mode $13 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 13); C: the bytes changed but Mode13_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 13); C: the bytes changed but Mode13_State00_Init reads them in ...
 Gfx_17_6800_Mode13_State00_Init::
     INCBIN "data/bank_17/Gfx_17_6800_Mode13_State00_Init.2bpp" ; $6800, 2048 bytes
 
@@ -418,9 +418,9 @@ Gfx_17_6800_Mode13_State00_Init::
 ; Shown on: mode $13 state $00, mode $13 state $01
 ; Address taken by: Player_CopyDigitTile
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 13); C: the bytes changed but Mode13_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 13); C: the bytes changed but Mode13_State00_Init reads them in ...
 Gfx_17_7000_Mode13_State00_Init::
     INCBIN "data/bank_17/Gfx_17_7000_Mode13_State00_Init.2bpp" ; $7000, 2048 bytes
 
@@ -431,9 +431,9 @@ Gfx_17_7000_Mode13_State00_Init::
 ; Copied by: Mode13_State00_Init (to $8000, $0140 bytes)
 ; Shown on: mode $13 state $00
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass 2026-10-26: not reached
-; by the 206 BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first
-; read in mode 13); C: the bytes changed but Mode13_State00_Init reads ...
+; C: copied to VRAM/WRAM by Mode13_State00_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206
+; BGB replays; read in the organic runs of the core emulator (coverage/results/merged_state/cov.npz, first read in
+; mode 13); C: the bytes changed but Mode13_State00_Init reads them in ...
 Gfx_17_7800_Mode13_State00_Init::
     INCBIN "data/bank_17/Gfx_17_7800_Mode13_State00_Init.2bpp" ; $7800, 256 bytes
 
@@ -443,9 +443,9 @@ Gfx_17_7800_Mode13_State00_Init::
 ; Data: binary (64 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: far pointer loaded by Player_CopyDigitTile (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass
-; 2026-10-26: not reached by the 206 BGB replays; read in the organic runs of the core emulator
-; (coverage/results/merged_state/cov.npz, first read in mode 13); L3 copy-relabel: the only routine ...
+; C: far pointer loaded by Player_CopyDigitTile (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass: not
+; reached by the 206 BGB replays; read in the organic runs of the core emulator
+; (coverage/results/merged_state/cov.npz, first read in mode 13); L3 copy-relabel: the only routine whose copies ...
 Src_17_7900_Mode13_State00_Init::
     INCBIN "data/bank_17/Src_17_7900_Mode13_State00_Init.bin" ; $7900, 64 bytes
 

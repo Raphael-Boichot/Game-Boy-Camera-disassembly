@@ -5,7 +5,7 @@ Select -> 1F:09 (SOUND I page); with --print: Start held 8 frames, Start+A 4 fra
 usage: bgb_dj_print.py OUTDIR [--route FILE] [--print] [--noprinter] [--tail FRAMES] [--port N] [--system 0] [--select N] [--seq 'Start:4:120,Start:50:120'] [--br ADDR[,ADDR]]   --select N = extra Select presses (SOUND II, NOISE pages; the print keys do nothing there, docs §17.6); --seq = more keys (KEY:hold:wait) after the Select presses, before the print keys"""
 import sys, os, json, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); ROOT = os.path.dirname(HERE); REPO = os.path.dirname(ROOT)
-import paths   # the ROM (GBCAM_ROM) and the corpus (working root or coverage/v8/unlock_fuzz/), 2026-11-22
+import paths   # the ROM (GBCAM_ROM) and the corpus (working root or coverage/v8/unlock_fuzz/),
 args = sys.argv[1:]
 def opt(n, d=None, flag=False):
     if n in args:
@@ -19,7 +19,7 @@ out = args[0]; os.makedirs(out, exist_ok=True)
 mine = '/home/claude/bgbpr%d' % (port % 100)
 if not os.path.isdir(mine): shutil.copytree('/home/claude/bgbx', mine)
 os.environ['BGB_DIR'] = mine
-os.environ.setdefault('BGB_HF', '-headless'); os.environ.setdefault('PRN_SYNC3_PERIOD', '0.002')   # the linked run stalls after the handshake otherwise (docs §17.1, 2026-11-22)
+os.environ.setdefault('BGB_HF', '-headless'); os.environ.setdefault('PRN_SYNC3_PERIOD', '0.002')   # the linked run stalls after the handshake otherwise (docs §17.1)
 import bgb_run
 from bgb_printer import PrinterServer
 route = json.load(open(route_file))

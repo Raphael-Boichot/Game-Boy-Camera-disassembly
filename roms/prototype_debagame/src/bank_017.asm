@@ -59,9 +59,9 @@ Leftover_17_4104_AsmSource::
 ; Data: binary (15871 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 15871 bytes: structured array of unknown kind (owner, 2026-11-23: set aside as typed data of unknown kind): part
-; of the second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
-; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two ...
+; I: 15871 bytes: structured array of unknown kind (owner: set aside as typed data of unknown kind): part of the
+; second of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code
+; $30-$3F a byte, the value 0-15; tools/proto_grids.py, README, the two arrays); ...
 Leftover_17_4200_Grid381Digits::
     INCBIN "data/bank_17/Leftover_17_4200_Grid381Digits.bin" ; $4200, 15871 bytes
 

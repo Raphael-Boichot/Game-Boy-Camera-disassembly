@@ -23,25 +23,26 @@ import rom_reach_classes as RC
 _g = RC.build(ROM, MAP, ASSETS, WIT, REACH, UNUSED, REPO)
 rom, N, cls, pad, fill, C, wit, dead, red, forced, organic, ident, lat, sgb, stamp, unused, n_unused_spans, n_unused_tcrf, cat = (_g[k] for k in 'rom N cls pad fill C wit dead red forced organic ident lat sgb stamp unused n_unused_spans n_unused_tcrf cat'.split())
 # colours, the worst-of-two-bytes rule and the drawing: tools/reach_draw.py, shared with every other ROM's map (tools/reach_map.py)
-# categories: 0 organic, 1 forced, 2 red, 3 padding (never-reached $00 runs), 4 identified, 5 green, 6 dead, 7 really unused, 8 $FF fill (never padding: owner rule 2026-10-31)
+# categories: 0 organic, 1 forced, 2 red, 3 padding (never-reached $00 runs), 4 identified, 5 green, 6 dead, 7 really unused, 8 $FF fill (never padding: owner rule)
 sys.path.insert(0, os.path.join(REPO, 'tools')); import reach_draw
 n = lambda m: int(m.sum())
 tot = N; nonpad = tot - n(pad)
 r_unused = n(unused); r_pad = n(cat == 3); r_fill = n(cat == 8); r_code = n(C('N') & ~wit); r_dead = n(dead); r_ident = n(ident & ~unused); r_wit = n(wit); r_lat = n(lat); r_stamp = n(stamp); r_sgb = n(sgb)
 r_bright = n(cat == 2); r_org = n(organic & ~unused); r_forc = n(forced & ~unused)
 assert int(np.bincount(cat, minlength=9).sum()) == N
-items = [(0, 'blue: executed or read, by joypad + save only  (%s)' % (reach_draw.pc(r_org, tot))),
-         (1, 'light blue: executed or read only after a forced RAM / mode state  (%s)' % (reach_draw.pc(r_forc, tot))),
-         (2, 'RED: never executed nor read, not identified  (%s): %s B code that never ran + %s B data' % (reach_draw.pc(r_bright, tot), format(r_code - r_dead, ','), format(r_bright - (r_code - r_dead), ','))),
-         (5, 'GREEN: never run or read by the v8 run, but a later targeted run did  (%s): %s B of code (SGB sender, printer and its error exits, hot-spot effects, stamp mirror, D.J. pages and sound effects, Space Fever II boss, RUN! podium, slide-show markers, COMPOSE pickers, WRAM / SRAM-poked cases; docs §16.14, 16.21) + %s B of data: wild-frame lateral strips used by the print path (%s B, BGB blanking test, docs §16.13), stamp pictures shown by the stamp-menu walks (%s B, docs §16.24), data sent to the Super Game Boy, whose border BGB shows equal to the one rebuilt from it (%s B, docs §16.13)' % (reach_draw.pc(r_wit + r_lat + r_stamp + r_sgb, tot), format(r_wit, ','), format(r_lat + r_stamp + r_sgb, ','), format(r_lat, ','), format(r_stamp, ','), format(r_sgb, ','))),
-         (6, 'PURPLE: code that never ran and is proven dead  (%s): dead functions (nothing calls them) and branches no value can select (UNREFERENCED / UNREACHABLE, evidence I: docs §16.15, 16.21)' % (reach_draw.pc(r_dead, tot))),
-         (4, 'ORANGE: never read, but identified as asset data  (%s): tilemaps, kana glyphs and text, tile-set gaps, a few SGB blocks (evidence I)' % (reach_draw.pc(r_ident, tot))),
-         (7, 'YELLOW: asset data no replay ever put on screen in a run without state pokes, the really unused assets  (%s, %d spans, %d of them TCRF-documented): the alternate stand-by screen of the image exchange, TCRF graphics, never-shown strips and tilemaps (docs §16.24)' % (reach_draw.pc(r_unused, tot), n_unused_spans, n_unused_tcrf)),
-         (3, 'muted red: untouched padding, runs of 16+ x $00 that no run reached  (%s)' % (reach_draw.pc(r_pad, tot))),
-         (8, 'beige: untouched $FF fill, runs of 16+ x $FF that no run reached and nothing identifies; $FF is never counted as padding  (%s)' % (reach_draw.pc(r_fill, tot)))]
+cat = np.where(cat == 5, 0, cat)      # a targeted run (BGB key path, printer, link, SRAM state) is a run: blue like the others
+r_run = n(cat == 0)
+items = [(0, 'blue: executed or read in a run  (%s)' % (reach_draw.pc(r_run, tot))),
+         (1, 'light blue: executed or read only with a forced RAM or mode state  (%s)' % (reach_draw.pc(r_forc, tot))),
+         (2, 'RED: never executed nor read, not identified  (%s): %s B of code + %s B of data' % (reach_draw.pc(r_bright, tot), format(r_code - r_dead, ','), format(r_bright - (r_code - r_dead), ','))),
+         (6, 'PURPLE: code that never runs, proven dead  (%s): nothing calls it, or no value selects the branch (docs §16.15, 16.21)' % (reach_draw.pc(r_dead, tot))),
+         (4, 'ORANGE: never read, identified as asset data  (%s): tilemaps, glyphs and text, tile-set gaps, Super Game Boy blocks' % (reach_draw.pc(r_ident, tot))),
+         (7, 'YELLOW: assets no run shows, the really unused assets  (%s, %d spans; docs §16.24)' % (reach_draw.pc(r_unused, tot), n_unused_spans)),
+         (3, 'muted red: padding, runs of 16+ x $00 that no run reaches  (%s)' % (reach_draw.pc(r_pad, tot))),
+         (8, 'beige: fill, runs of 16+ x $FF that no run reaches and nothing identifies  (%s)' % (reach_draw.pc(r_fill, tot)))]
 note = 'Shade inside a colour = the tile pixel (2 bits), so graphics, text and code all stay visible. A 2-byte tile row takes the worst colour of its two bytes ({ORDER}).'      # the common note of every map (tools/reach_draw.py)
 img = reach_draw.draw(rom, cat.astype(np.uint8), 'Pocket Camera (Japan) Rev A: the whole ROM drawn as 2bpp tiles (code, data, padding), 64 banks of 16 KB',
-                     'Each bank = 16 x 64 tiles = 16,384 bytes, banks $00..$3F left to right, top to bottom, 8 banks per row. Coverage run v8: 238 M frames, 57,582 of 60,449 traced instructions executed.',
+                     'Each bank = 16 x 64 tiles = 16,384 bytes, banks $00..$3F left to right, top to bottom, 8 banks per row. 57,582 of the 60,449 traced instructions executed in the coverage runs.',
                      items, note, OUT)
 if ASSETS != 'none' and os.path.exists(ASSETS):
     import collections; brk = collections.Counter()

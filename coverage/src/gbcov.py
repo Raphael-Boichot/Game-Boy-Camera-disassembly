@@ -115,7 +115,7 @@ def cov_restore(path):
         for k, c in d['csite']: L.gb_bsel_put(2, int(k), int(c))
         for k, c in d['csite_org']: L.gb_bsel_put(3, int(k), int(c))
     return d['bsel']
-# the realistic sensor (gbcov.c, opt-in, 2026-11-22): the scene is the illuminance at the sensor face in lux, 128 x 128 (row-major,
+# the realistic sensor (gbcov.c, opt-in): the scene is the illuminance at the sensor face in lux, 128 x 128 (row-major,
 # frame lines 0-119 reach SRAM $A000-$AEFF); unit = (w_scale, kd V/s, noise V), camera 1 by default (docs §19.12)
 L.gb_cam_model.argtypes = [C.c_int]; L.gb_cam_scene.argtypes = [C.c_void_p]; L.gb_cam_scene_uniform.argtypes = [C.c_float]
 L.gb_cam_unit.argtypes = [C.c_float, C.c_float, C.c_float]; L.gb_cam_volts_ptr.restype = C.c_void_p
@@ -135,12 +135,12 @@ def printer_tlog(maxn=65536):                   # every byte the printer stand-i
     t = (C.c_uint64 * maxn)(); st = (C.c_uint8 * maxn)(); tx = (C.c_uint8 * maxn)(); n = min(L.gb_printer_tlog(t, st, tx, maxn), maxn)
     return [(t[i], st[i], tx[i]) for i in range(n)]
 # The infrared factor (docs §19.12): the Game Boy Camera has no infrared filter and the sensor is very sensitive to infrared (owner,
-# 2026-11-23); the datasheet curve the model uses was measured with an infrared-cut filter. The M64283FP datasheet itself gives the
+#); the datasheet curve the model uses was measured with an infrared-cut filter. The M64283FP datasheet itself gives the
 # factor under halogen light: S = 10 mV/(lx ms) without a filter (its condition 1: halogen, no infrared filter, gain 04h) against a median
 # 1.4 mV/(lx ms) on the curve with the filter (100-1,000 mV), about 7 (C, both from the datasheet; the curve's light taken as halogen, I);
 # black-body spectra through a silicon response and an infrared-cut edge at 650-700 nm give 4.5-9 for halogen (2,856-3,200 K), 2-3 for
 # daylight (5,500-6,500 K) (I, computed); white LED and fluorescent light carry almost no infrared (1, I).
-# The values live in sensor/lens_model.csv (owner 2026-11-23: the hypotheses written somewhere and easy to edit): edit them there;
+# The values live in sensor/lens_model.csv (owner: the hypotheses written somewhere and easy to edit): edit them there;
 # the figures below are the fallback when the file is missing.
 LENS = {'focal_mm': 3.5, 'aperture_mm': 1.78, 'transmission': 0.9, 'reflectance': 0.18,
         'ir_halogen': 7.0, 'ir_incandescent': 7.0, 'ir_daylight': 2.5, 'ir_led': 1.0, 'ir_fluorescent': 1.0}
@@ -151,27 +151,26 @@ if os.path.exists(_LF):
 IR_FACTOR = {k[3:]: v for k, v in LENS.items() if k.startswith('ir_')}
 def face_lux(scene_lux, reflectance=None, transmission=None, light='daylight', aperture_mm=None, focal_mm=None):
     """The scene of the sensor model from the illuminance of the scene (docs §19.12): what the datasheet curve would see at the sensor
-    face. The lens of the owner's figures: 3.5 mm (35 mm equivalent, crop factor 10), aperture opening 1.78 mm (measured by the owner,
-    2026-11-23), f/1.97; transmission 90 % (plastic lens, I); the infrared factor of the light (IR_FACTOR). Reflectance: 18 % grey
+    face. The lens of the owner's figures: 3.5 mm (35 mm equivalent, crop factor 10), aperture opening 1.78 mm (measured by the owner), f/1.97; transmission 90 % (plastic lens, I); the infrared factor of the light (IR_FACTOR). Reflectance: 18 % grey
     by default (objects reflect infrared differently, foliage much more: not modelled). Defaults: sensor/lens_model.csv."""
     reflectance = LENS['reflectance'] if reflectance is None else reflectance
     transmission = LENS['transmission'] if transmission is None else transmission
     n = (LENS['focal_mm'] if focal_mm is None else focal_mm) / (LENS['aperture_mm'] if aperture_mm is None else aperture_mm)
     return np.asarray(scene_lux, np.float32) * reflectance * transmission * IR_FACTOR[light] / (4 * n * n)
-# (item 14, 2026-11-29) the sensor model is the core's default: after every reset the scene is uniform, a room at 300 lx under LED light
+# (item 14) the sensor model is the core's default: after every reset the scene is uniform, a room at 300 lx under LED light
 # (gbcov.face_lux: about 3.1 lx at the sensor face); cam_scene() / cam_light() change it, and a snapshot keeps a uniform scene's light.
-# GBCAM_SENSOR=old gives the old synthetic picture (the runs before 2026-11-29).
+# GBCAM_SENSOR=old gives the old synthetic picture (the runs before).
 L.gb_cam_default.argtypes = [C.c_float]; L.gb_cam_lux.restype = C.c_float
 DEFAULT_LUX = float(face_lux(300, light='led'))
 L.gb_cam_default(DEFAULT_LUX)
 if os.environ.get('GBCAM_SENSOR') == 'old': L.gb_cam_model(0)
-# (2026-12-05) the capture time with the N = 0 term measured on a real camera (cam_model.h); GBCAM_CAPTURE_TIME=old: 32,446 + 16 C for every N
+# the capture time with the N = 0 term measured on a real camera (cam_model.h); GBCAM_CAPTURE_TIME=old: 32,446 + 16 C for every N
 if os.environ.get('GBCAM_CAPTURE_TIME') == 'old': L.gb_cam_n_time(0)
 # $A000 bits 2-1 = 00 (P / M = 00 / 01): the model makes a negative image (AntonioND, MAME; docs §18.2), but only when reg 1 has N = 0: with
 # N = 1 the sensor ignores P and M. Only the prototype writes 00, with reg 1 = $E4 (N = 1, the 2-D mode; docs §18.13, §18.14: its source clears
 # $A000 bit 1 in exactly the N = 1 modes), so its picture stays positive and its exposure loop converges, as the owner's recording of the
 # prototype on a real camera shows (128 captures, never below C = $0022). The first version of the rule ignored N and sent the prototype's
-# loop to C = $FFFF (item 14, 2026-11-29, corrected the same day). GBCAM_PM_RULE=0 turns the rule off (checks).
+# loop to C = $FFFF (item 14, corrected the same day). GBCAM_PM_RULE=0 turns the rule off (checks).
 L.gb_cam_pm_rule.argtypes = [C.c_int]
 if os.environ.get('GBCAM_PM_RULE') == '0': L.gb_cam_pm_rule(0)
 def cam_light(scene_lux, light='led'): cam_scene(float(face_lux(scene_lux, light=light)))   # a uniform scene of that illuminance

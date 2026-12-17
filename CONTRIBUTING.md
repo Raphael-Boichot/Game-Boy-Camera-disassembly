@@ -15,7 +15,7 @@ make check TREE=prototype_debagame  # the DEBAGAME prototype (no rgbfix: its hea
 # or RGBDS=/path/to/rgbds/ make check, with the trailing slash
 ```
 
-Each line ends with `OK` when the build is byte-identical to the original (tested on a clean clone on 2026-11-22: about 2 seconds per tree).
+Each line ends with `OK` when the build is byte-identical to the original (tested on a clean clone : about 2 seconds per tree).
 
 ## The ROMs, for everything else
 
@@ -56,7 +56,7 @@ It rebuilds every generated file and compares it with the committed one, compare
 
 Every finding carries a tag.
 
-* **C**, confirmed, and **the sentence says by what**: `code` (read in the ROM's straight-line code or tables), `core` (run in the project's own emulator, `coverage/src/`), `BGB` (run in the BGB emulator), `hardware` (the owner's cameras, bus recordings, printers or saves). Add `forced` when the run poked RAM, set a register or patched the ROM to get there: a forced run shows that code works, not that a player can reach it. Example: "C (BGB, forced: `$D581` poked)". The rule applies to new text from 2026-11-22; older text usually says it in words.
+* **C**, confirmed, and **the sentence says by what**: `code` (read in the ROM's straight-line code or tables), `core` (run in the project's own emulator, `coverage/src/`), `BGB` (run in the BGB emulator), `hardware` (the owner's cameras, bus recordings, printers or saves). Add `forced` when the run poked RAM, set a register or patched the ROM to get there: a forced run shows that code works, not that a player can reach it. Example: "C (BGB, forced: `$D581` poked)". The rule applies to new text ; older text usually says it in words.
 * **I**, inferred: say from what. Every negative claim ("never read", "unused", "cannot run", "unreachable") is **I** unless a proof covers it, and says what was searched and how ("no reference found by the scan of direct operands; a computed jump is not excluded"). "Not observed" is not "cannot occur".
 * **?**, open: say what would settle it.
 

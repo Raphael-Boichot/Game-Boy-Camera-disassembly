@@ -1474,7 +1474,7 @@ Snd_0F_46CE_Mode10_ScratchCard_State05::
 ; Data: 42 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 42 bytes (0F:46D3-46FC) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 42 bytes (0F:46D3-46FC) that no run reads or executes and that no code names (owner rule)
 Leftover_0F_46D3::
     db $72, $c6, $7f, $ae, $e1, $b2, $c6, $77, $ae, $e1, $e7, $c6, $7f, $ae, $e1, $06
     db $c7, $77, $ae, $e1, $2d, $c7, $7f, $ae, $e1, $39, $c7, $77, $ae, $e1, $59, $c7
@@ -2101,8 +2101,7 @@ Snd_0F_48D9_Mode10_ScratchCard_State04::
 ; ================================================================================================================
 ; Sfx1_Init_2F
 ; Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear (2026-10-13):
-; unsure.
+; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear: unsure.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -2121,8 +2120,7 @@ Sfx1_Init_2F::
 ; ================================================================================================================
 ; Sfx1_Step_2F
 ; Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear
-; (2026-10-13): unsure.
+; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear: unsure.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -3844,9 +3842,9 @@ Sfx4_Stop::
 ; ================================================================================================================
 ; Sfx3_Init_07
 ; Channel-3 sound effect init handler of $07 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
-; and counters. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
-; review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never
-; run in an organic run of the v8 corpus.
+; and counters. Id $07: no caller and no list: named by its channel and id only (owner rule: no ear review); no
+; answer from the owner; final: no request site, in none of the six sound lists and never run in an organic run of
+; the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave517A
 ; Writes: wSndSfx3
@@ -3891,9 +3889,9 @@ Sfx3_StepAdvance::
 ; ================================================================================================================
 ; Sfx3_Step_07
 ; Channel-3 sound effect step handler of $07 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
-; until it stops. Id $07: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
-; review); no answer from the owner; final (2026-11-15): no request site, in none of the six sound lists and never
-; run in an organic run of the v8 corpus.
+; until it stops. Id $07: no caller and no list: named by its channel and id only (owner rule: no ear review); no
+; answer from the owner; final: no request site, in none of the six sound lists and never run in an organic run of
+; the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_StepAdvance
 ; Writes: wSndSfx3
@@ -4194,9 +4192,9 @@ Sfx3_Init_02::
 ; ================================================================================================================
 ; Sfx3_Step_04
 ; Channel-3 sound effect step handler of $04 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
-; until it stops. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
-; review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in
-; none of the six sound lists and never run in an organic run of the v8 corpus.
+; until it stops. Id $04: no caller and no list: named by its channel and id only (owner rule: no ear review);
+; owner by ear: unsure; no answer ; final: no request site, in none of the six sound lists and never run in an
+; organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4239,9 +4237,9 @@ jr_00f_5077:
 ; ================================================================================================================
 ; Sfx3_Init_04
 ; Channel-3 sound effect init handler of $04 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
-; and counters. Id $04: no caller and no list: named by its channel and id only (owner rule 2026-10-26: no ear
-; review); owner by ear (2026-10-13): unsure; no answer on 2026-10-18; final (2026-11-15): no request site, in
-; none of the six sound lists and never run in an organic run of the v8 corpus.
+; and counters. Id $04: no caller and no list: named by its channel and id only (owner rule: no ear review); owner
+; by ear: unsure; no answer ; final: no request site, in none of the six sound lists and never run in an organic
+; run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51AA
 ; Writes: wSndSfx3
@@ -6161,7 +6159,7 @@ Snd_0F_5AA0_Mode05_StampWindow_State06::
 ; Data: binary (303 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 303 bytes (0F:6CC2-6DF0) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 303 bytes (0F:6CC2-6DF0) that no run reads or executes and that no code names (owner rule)
 Leftover_0F_6CC2::
     INCBIN "data/bank_0f/Leftover_0F_6CC2.bin" ; $6CC2, 303 bytes
 
@@ -6183,7 +6181,7 @@ Snd_0F_6DF1_Mode11_StrawberryChannel_State07::
 ; Data: binary (448 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 448 bytes (0F:7BB1-7D70) that no run reads or executes and that no code names (owner rule 2026-11-11)
+; I: leftover: 448 bytes (0F:7BB1-7D70) that no run reads or executes and that no code names (owner rule)
 Leftover_0F_7BB1::
     INCBIN "data/bank_0f/Leftover_0F_7BB1.bin" ; $7BB1, 448 bytes
 

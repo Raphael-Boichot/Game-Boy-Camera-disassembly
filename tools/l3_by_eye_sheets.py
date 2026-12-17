@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Sheets for the L3 review by eye of the international names that describe a picture (2026-11-01): the Japanese bytes beside this build's bytes,
+"""Sheets for the L3 review by eye of the international names that describe a picture: the Japanese bytes beside this build's bytes,
 drawn straight from the ROMs in four greys (a direct draw of ROM bytes, not a console capture).
 usage: l3_by_eye_sheets.py JP.gb INTL.gb OUTDIR
   OUTDIR/font_2A_4A60_jp_vs_intl.png    2A:4A60-5909 as 8 x 16 glyphs (32 B each), 16 per row: the Japanese katakana area and the Latin set of this build
-  OUTDIR/fill_0D_7000_jp_vs_intl.png    the fill-pattern tiles 0D:7000-78FF (2026-11-02), 16 tiles per row
+  OUTDIR/fill_0D_7000_jp_vs_intl.png    the fill-pattern tiles 0D:7000-78FF, 16 tiles per row
   OUTDIR/sheets_jp_vs_intl.png          17:7940, 1C:4670, 21:5FD0, 33:4000, 33:4980, 32:4180 as 8 x 8 tiles, 32 per row (the Japanese block through the port's byte map)"""
 import sys, os
 import numpy as np

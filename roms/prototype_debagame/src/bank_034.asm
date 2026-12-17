@@ -359,7 +359,7 @@ Leftover_34_7A01_Unused_TCRF_FaceDrawing3_FACE7_Gfx_Part68F1::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 06 01 6A FA 03 = type 1, bank $06, load address $6A01, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 2 records (owner 2026-11-22: part of the surrounding assets)
+; 2 records (owner: part of the surrounding assets)
 Leftover_34_7B11_LoadRecord::
     db $01, $06, $01, $6a, $fa, $03
 

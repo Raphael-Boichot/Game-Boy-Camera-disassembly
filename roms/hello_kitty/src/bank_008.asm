@@ -29,7 +29,7 @@ Sgb_MltReqPackets::
 ; ================================================================================================================
 ; C: Super Game Boy packets, the same bytes as the Japanese Sgb_PalSetPacket and the packets after it (0B:4020):
 ; PAL_SET, eight DATA_SND, MASK_EN 1 (08:40B0), MASK_EN 0 (08:40C0); named by the code: Sgb_InitDataSnd sends 08:4020
-; (08:6BC7), Sgb_FreezeScreen 08:40B0 (08:6BFD); formerly a leftover ...
+; (08:6BC7), Sgb_FreezeScreen 08:40B0 (08:6BFD); formerly a leftover
 Sgb_PalSetPacket::
     db $51, $10, $00, $10, $00, $10, $00, $10, $00, $80, $00, $00, $00, $00, $00, $00
     db $79, $5d, $08, $00, $0b, $8c, $d0, $f4, $60, $00, $00, $00, $00, $00, $00, $00
@@ -46,13 +46,13 @@ Sgb_PalSetPacket::
 
 ; ================================================================================================================
 ; Sgb_AttrTrnPacket
-; Hello Kitty Pocket Camera: The same 134 bytes as the Japanese Sgb_AttrTrnPacket (0B:4030) (a hand label since
-; 2026-11-22: the hand labels 08:4020 / 08:6226 would cover it).
+; Hello Kitty Pocket Camera: The same 134 bytes as the Japanese Sgb_AttrTrnPacket (0B:4030) (a hand label : the
+; hand labels 08:4020 / 08:6226 would cover it).
 ; -- cross-references, generated from the code --
 ; Listed in: Sgb_InitDataSnd
 ; ================================================================================================================
-; C: the same 134 bytes as the Japanese Sgb_AttrTrnPacket (0B:4030) (a hand label since 2026-11-22: the hand labels
-; 08:4020 / 08:6226 would cover it)
+; C: the same 134 bytes as the Japanese Sgb_AttrTrnPacket (0B:4030) (a hand label : the hand labels 08:4020 / 08:6226
+; would cover it)
 Sgb_AttrTrnPacket::
     db $a9
 
@@ -65,13 +65,13 @@ Sgb_AttrTrnPacket::
 
 ; ================================================================================================================
 ; Sgb_PalTrnData
-; Hello Kitty Pocket Camera: The same 241 bytes as the Japanese Sgb_PalTrnData (0B:40B6) (a hand label since
-; 2026-11-22: the hand labels 08:4020 / 08:6226 would cover it).
+; Hello Kitty Pocket Camera: The same 241 bytes as the Japanese Sgb_PalTrnData (0B:40B6) (a hand label : the hand
+; labels 08:4020 / 08:6226 would cover it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: the same 241 bytes as the Japanese Sgb_PalTrnData (0B:40B6) (a hand label since 2026-11-22: the hand labels
-; 08:4020 / 08:6226 would cover it)
+; C: the same 241 bytes as the Japanese Sgb_PalTrnData (0B:40B6) (a hand label : the hand labels 08:4020 / 08:6226
+; would cover it)
 Sgb_PalTrnData::
     db $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f
     db $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f, $ff, $7f
@@ -649,8 +649,8 @@ Map_08_6226_Sgb_InitDataSnd::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: sgb); kind PALT from the evidence of
-; tools/kitty_layout_kinds.py; the rest of Data_08_4000 after a leftover stretch (a hand label since 2026-11-22: the
-; hand labels 08:4020 / 08:6226 would cover it)
+; tools/kitty_layout_kinds.py; the rest of Data_08_4000 after a leftover stretch (a hand label : the hand labels
+; 08:4020 / 08:6226 would cover it)
 Pal_08_6A26_Sgb_InitDataSnd_Palettes::
     db $e5, $62, $1f, $7f, $7f, $7f, $5f, $29, $41, $7c, $de, $79, $de, $7a, $3e, $7b
     db $7f, $0f, $7f, $3b, $df, $4f, $1d, $13, $7d, $37, $4a, $29, $f7, $5e, $ff, $7f

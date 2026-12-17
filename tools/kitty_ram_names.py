@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RAM names of the Hello Kitty Pocket Camera, L4 (2026-11-15, roadmap step 11): roms/hello_kitty/disasm/ram_names_kitty.csv.
+"""RAM names of the Hello Kitty Pocket Camera, L4 (roadmap step 11): roms/hello_kitty/disasm/ram_names_kitty.csv.
 
   tools/kitty_ram_names.py KITTY.gb JP.gb [--check]
 

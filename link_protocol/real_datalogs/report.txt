@@ -1,4 +1,4 @@
-Logic-analyser captures of the link port, real Game Boys (the owner, 2026-12-04), decoded by tools/real_link_logs.py.
+Logic-analyser captures of the link port, real Game Boys (the owner), decoded by tools/real_link_logs.py.
 
 Camera to camera (Game_Boy_Camera_picture_exchange.sal, 308 s, 95240 bytes, 42 bursts):
     30.223 s  hello + info      initiator SOUT; info initiator $03 (send, 3 photos), responder $03 (3 photos)

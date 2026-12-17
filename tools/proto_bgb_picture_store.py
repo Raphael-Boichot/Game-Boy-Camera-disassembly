@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Where the prototype keeps the pictures its MOVIE TEST saves, in BGB (ROADMAP item 17, 2026-11-29: the $B000-$BFFF area, "picture store
+"""Where the prototype keeps the pictures its MOVIE TEST saves, in BGB (ROADMAP item 17,: the $B000-$BFFF area, "picture store
 (?)", confirmed in BGB; prototype L4).
 
   tools/proto_bgb_picture_store.py PROTO_BGB.gb OUT_DIR [--n 5] [--report roms/prototype_debagame/sram/picture_store_bgb_proto.csv]

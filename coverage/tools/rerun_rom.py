@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""One coverage recipe for every ROM (ROADMAP item 14, 2026-11-29; owner: "is the coverage tree consistent between roms?" — it was not).
+"""One coverage recipe for every ROM (ROADMAP item 14; owner: "is the coverage tree consistent between roms?" — it was not).
 
   coverage/tools/rerun_rom.py TAG STAGE [--work DIR] [--minutes M]
   TAG   jp | us | gold | kitty | proto
   STAGE fuzz | hotspot | unlock | damaged | sweep_vars | sweep_auto | merge | all
 
-The same ingredients and the same budget for every ROM, all with the core's sensor model (docs §19.12, the default since 2026-11-29) and
+The same ingredients and the same budget for every ROM, all with the core's sensor model (docs §19.12, the default ) and
 light changes among the fuzzer's actions (coverage_run.py, 'L' actions: lens covered to direct sun):
   (budgets)   fuzz, hotspot and unlock stop at a number of emulated frames (FR below), the same for every ROM; resumed, a stage tops up
   fuzz        coverage_run.py from the synthetic save set (tools/make_synthetic_seed_saves.py: the 14 stand-ins of the real cameras + the
