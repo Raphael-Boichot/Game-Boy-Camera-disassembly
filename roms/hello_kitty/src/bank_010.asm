@@ -585,7 +585,7 @@ Gfx_10_5C00_Mode06_Printing_State0A::
 ; Gfx_10_5EE0_Mode05_StampWindow_State06
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 530 tiles (8480 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: FrameRec_LoadTiles_Tbl6AAD
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

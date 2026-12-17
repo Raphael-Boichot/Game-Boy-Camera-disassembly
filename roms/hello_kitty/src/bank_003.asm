@@ -251,8 +251,7 @@ Leftover_03_5BF0::
 ; OamList_03_5D3C_Mode06_Printing_State1F
 ; -- cross-references, generated from the code --
 ; Data: binary (1536 bytes, INCBIN)
-; Shown on: mode $06 state $0C, mode $06 state $1A, mode $06 state $23, mode $07 state $00, mode $0C state $00,
-;     mode $1B state $00
+; Shown on: mode $06 state $0C, mode $06 state $1A, mode $06 state $23, mode $07 state $00, mode $1B state $00
 ; Listed in: ObjScript_02_45C0_Mode06_Printing_State0D, ObjScript_02_45F4_Mode06_Printing_State1F,
 ;     ObjScript_02_4654_Mode07_Exchange_State02, ObjScript_02_6F60_Mode06_Printing_State1F,
 ;     ObjScript_02_7190_Mode06_Printing_State24, ObjScript_02_71F2_Mode06_Printing_State24,
@@ -314,7 +313,7 @@ OamList_03_63DC_PrintGame_Kitty::
 ; OamList_03_63FC_Mode06_Printing_State2A
 ; -- cross-references, generated from the code --
 ; Data: binary (296 bytes, INCBIN)
-; Shown on: mode $06 state $23, mode $07 state $00, mode $0C state $00, mode $1B state $00
+; Shown on: mode $06 state $23, mode $07 state $00, mode $1B state $00
 ; Listed in: ObjScript_02_4654_Mode07_Exchange_State02, ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: sprite layouts read by Obj_DrawSprite: 03:63FC first read on the print game's result screen (06:2A;

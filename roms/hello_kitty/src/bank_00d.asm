@@ -829,7 +829,8 @@ Gfx_0D_5F00_Mode05_StampWindow_State06::
 ; Gfx_0D_6000_Mode03_ViewAlbum_State0A
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 64 tiles (1024 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $03 state $0A, mode $06 state $15, mode $06 state $1C
+; Listed in: Mode03_State0A, Print_LoadFrameGfx
 ; ================================================================================================================
 ; C: named by the code of Mode03_State0A, Print_LoadFrameGfx (05:662F 01:697A); read in the runs by Copy_DEtoHL,
 ; Img_ReduceHalf, Map_CopyRect; read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: album_even); kind T_UI
@@ -843,7 +844,7 @@ Gfx_0D_6000_Mode03_ViewAlbum_State0A::
 ; $C000 by `Print_LoadFrameGfx` (the even-numbered photos use $0D:6000, $400 bytes) when the album's text editor
 ; opens (mode $03 state $0A).
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Mode03_State0A, Print_LoadFrameGfx
 ; ================================================================================================================
 ; C: named by the code of Mode03_State0A, Print_LoadFrameGfx (05:6645 01:6986); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind T_UI from the evidence of

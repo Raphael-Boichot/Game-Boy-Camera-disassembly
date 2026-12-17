@@ -186,7 +186,8 @@ Leftover_16_4000_Tiles::
 ; Gfx_16_5800_Mode04_PlayMenu_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $04 state $00
+; Listed in: Mode04_State00
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode04_PlayMenu_State00
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

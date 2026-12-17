@@ -9,7 +9,8 @@ SECTION "ROM Bank $027", ROMX[$4000], BANK[$27]
 ; Gfx_27_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 862 tiles (13792 bytes, INCBIN)
-; Listed in: StrawberryCh_PieceRecords
+; Shown on: mode $11 state $00, mode $11 state $04
+; Listed in: FrameRec_LoadTiles_Tbl6AAD, StrawberryCh_PieceRecords
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
@@ -20,8 +21,9 @@ Gfx_27_4000_Mode11_StrawberryChannel_State07::
 ; Gfx_27_75E0_Mode0A_NameCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 162 tiles (2592 bytes, INCBIN)
-; Shown on: mode $06 state $16
-; Listed in: Print_LoadItemPicture_Tbl69DD
+; Shown on: mode $06 state $10, mode $06 state $11, mode $06 state $12, mode $06 state $13, mode $06 state $14,
+;     mode $06 state $15 (+ 2 more)
+; Listed in: FrameRec_LoadMap_Tbl6AC5, Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State03
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

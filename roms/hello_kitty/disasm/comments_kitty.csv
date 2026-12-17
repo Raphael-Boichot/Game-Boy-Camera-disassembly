@@ -246,12 +246,14 @@ bank,addr,place,label,tag,text
 04,5E73,header,Cam_DispatchEffect,C,"Runs one of the 96 image effects of the SHOOT modes (docs §16.28): jumps to entry A of Cam_EffectJumpTbl (Japanese ROM) with SRAM bank 0 selected (the photo). In: A = the slot 0-95 (the variant of wShootVariant (Japanese ROM) and the phase wShootPhase (Japanese ROM), through the table Shoot_CallVariantHandler_Tbl60DB (Japanese ROM); bit 5 adds the left-right flip, bit 6 the upside-down flip of the Up option). Out: as the effect. Called by: Cam_FarStub_DispatchEffect (Japanese ROM) (far call from Shoot_SetupCapture (Japanese ROM))."
 04,5F4A,header,Fx00_Copy,C,"Effect slot $00 (docs §16.28): plain copy of the photo. Selected by wShootVariant (Japanese ROM) / phase: $00-$02 (shot, self-timer, interval) and $13, $14 (panorama), every phase; the first photo of each montage layout. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 04,5F56,header,Fx01_MirrorRtoL,C,"Effect slot $01 (docs §16.28): left half of the picture = right half of the photo mirrored. Selected by wShootVariant (Japanese ROM) / phase: $03 (lens 1), all. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
+04,5F5C,step,Fx01_MirrorRtoL,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,5F5E,step,Fx01_MirrorRtoL,C,14 tile rows.
 04,5F62,step,Fx01_MirrorRtoL,C,8 tiles in each row.
 04,5F66,step,Fx01_MirrorRtoL,C,8 lines of 2 bytes (the two bit planes) in each tile.
 04,5F70,step,Fx01_MirrorRtoL,C,The mirrored copy goes to the tile at the opposite column (E xor $F0: column 15 - c).
 04,5F91,step,Fx01_MirrorRtoL,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,5F9E,header,Fx02_MirrorLtoR,C,"Effect slot $02 (docs §16.28): right half of the picture = left half of the photo mirrored. Selected by wShootVariant (Japanese ROM) / phase: $04 (lens 2). // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
+04,5FA4,step,Fx02_MirrorLtoR,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,5FA6,step,Fx02_MirrorLtoR,C,14 tile rows.
 04,5FAA,step,Fx02_MirrorLtoR,C,8 tiles in each row.
 04,5FAE,step,Fx02_MirrorLtoR,C,8 lines of 2 bytes (the two bit planes) in each tile.
@@ -278,6 +280,7 @@ bank,addr,place,label,tag,text
 04,60C7,step,Fx06_StretchH2x,C,14 tile rows.
 04,60CB,step,Fx06_StretchH2x,C,8 tiles in each row.
 04,60CF,step,Fx06_StretchH2x,C,"16 bytes a tile (8 lines of 2 planes), each widened to two bytes: half a tile doubled in width."
+04,60D5,step,Fx06_StretchH2x,C,"The zoom tables: the left 4 pixels of a byte widened to 8 (Hi), then the right 4 (Lo)."
 04,60F9,step,Fx06_StretchH2x,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6105,header,Fx07_Zoom2x_GroupTop,C,The group loop of Fx07_Zoom2x: sets the column counter `hScratchD` = 4 and transforms the next source bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 04,6113,step,Jump_004_6113,C,"Lines 0-3 of a source tile, each byte split: its left 4 pixels widened into one tile, its right 4 into the tile beside it, each line written twice: half of a 2 x 2 block of tiles."
@@ -319,6 +322,7 @@ bank,addr,place,label,tag,text
 04,65A7,header,Fx23_MirrorBtoT_OnFlipH,C,"Effect slot $23 (docs §16.28): top half of the picture = bottom half of the photo flipped upside down, = slot 03 applied to the photo flipped left-right. Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 04,65F6,header,Fx24_MirrorTtoB_OnFlipH,C,"Effect slot $24 (docs §16.28): bottom half of the picture = top half of the photo flipped upside down, = slot 04 applied to the photo flipped left-right. Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 04,6645,header,Fx25_StretchV2x_OnFlipH,C,"Effect slot $25 (docs §16.28): the middle band of the photo stretched to double height, = slot 05 applied to the photo flipped left-right. Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
+04,664B,step,Fx25_StretchV2x_OnFlipH,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,664D,step,Fx25_StretchV2x_OnFlipH,C,7 tile rows.
 04,6651,step,Fx25_StretchV2x_OnFlipH,C,16 tiles in each row.
 04,6655,step,Fx25_StretchV2x_OnFlipH,C,"4 source lines a tile, each written to two lines: half a tile doubled in height."
@@ -328,6 +332,8 @@ bank,addr,place,label,tag,text
 04,66B0,step,Fx26_StretchH2x_OnFlipH,C,14 tile rows.
 04,66B4,step,Fx26_StretchH2x_OnFlipH,C,8 tiles in each row.
 04,66B8,step,Fx26_StretchH2x_OnFlipH,C,"16 bytes a tile (8 lines of 2 planes), each widened to two bytes: half a tile doubled in width."
+04,66BE,step,Fx26_StretchH2x_OnFlipH,C,B on `Cam_ZoomX2Mirror_HiTbl`.
+04,66C6,step,Fx26_StretchH2x_OnFlipH,C,B on `Cam_ZoomX2Mirror_LoTbl`.
 04,66E2,step,Fx26_StretchH2x_OnFlipH,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,66F0,header,Fx27_Zoom2x_OnFlipH_GroupTop,C,The group loop of Fx27_Zoom2x_OnFlipH: sets the column counter `hScratchD` = 4 and transforms the next source bytes into the work buffer; reached by fall-through and by the loop's jumps back.
 04,66FE,step,Jump_004_66fe,C,"Lines 0-3 of a source tile, each byte split mirrored (the Mirror tables): its left 4 pixels widened into one tile, its right 4 into the tile beside it, each line written twice: half of a 2 x 2 block of tiles."
@@ -340,12 +346,14 @@ bank,addr,place,label,tag,text
 04,687A,step,Fx28_Reduce2xTile2x2_FlipH_GroupTop,C,The next pair of source tiles (8 output tiles in a row).
 04,6889,step,Fx28_Reduce2xTile2x2_FlipH_GroupTop,C,The next pair of source tile rows (7 output tile rows).
 04,68B0,header,Fx2D_CopyLeftHalf_OnFlipH,C,"Effect slot $2D (docs §16.28): copy of part of the photo (LeftHalf), = slot 0D applied to the photo flipped left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
+04,68B6,step,Fx2D_CopyLeftHalf_OnFlipH,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,68B8,step,Fx2D_CopyLeftHalf_OnFlipH,C,14 tile rows.
 04,68BC,step,Fx2D_CopyLeftHalf_OnFlipH,C,8 tiles in each row.
 04,68C0,step,Fx2D_CopyLeftHalf_OnFlipH,C,8 lines of 2 bytes (the two bit planes) in each tile.
 04,68DC,step,Fx2D_CopyLeftHalf_OnFlipH,C,The next tile goes one column to the left: the row is written right to left.
 04,68E2,step,Fx2D_CopyLeftHalf_OnFlipH,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,68EF,header,Fx2E_CopyRightHalf_OnFlipH,C,"Effect slot $2E (docs §16.28): copy of part of the photo (RightHalf), = slot 0E applied to the photo flipped left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
+04,68F5,step,Fx2E_CopyRightHalf_OnFlipH,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,68F7,step,Fx2E_CopyRightHalf_OnFlipH,C,14 tile rows.
 04,68FB,step,Fx2E_CopyRightHalf_OnFlipH,C,8 tiles in each row.
 04,68FF,step,Fx2E_CopyRightHalf_OnFlipH,C,8 lines of 2 bytes (the two bit planes) in each tile.
@@ -354,12 +362,14 @@ bank,addr,place,label,tag,text
 04,692F,header,Fx2F_CopyTopHalf_OnFlipH,C,"Effect slot $2F (docs §16.28): copy of part of the photo (TopHalf), = slot 0F applied to the photo flipped left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
 04,696C,header,Fx30_CopyBottomHalf_OnFlipH,C,"Effect slot $30 (docs §16.28): copy of part of the photo (BottomHalf), = slot 10 applied to the photo flipped left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
 04,69A9,header,Fx31_CopyQuads_TR_BL_OnFlipH,C,"Effect slot $31 (docs §16.28): copy of part of the photo (Quads TR BL), = slot 11 applied to the photo flipped left-right (112 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
+04,69AF,step,Fx31_CopyQuads_TR_BL_OnFlipH,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,69B1,step,Fx31_CopyQuads_TR_BL_OnFlipH,C,7 tile rows.
 04,69B5,step,Fx31_CopyQuads_TR_BL_OnFlipH,C,8 tiles in each row.
 04,69B9,step,Fx31_CopyQuads_TR_BL_OnFlipH,C,8 lines of 2 bytes (the two bit planes) in each tile.
 04,69D5,step,Fx31_CopyQuads_TR_BL_OnFlipH,C,The next tile goes one column to the left: the row is written right to left.
 04,69DB,step,Fx31_CopyQuads_TR_BL_OnFlipH,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6A29,header,Fx32_CopyQuads_TR_BL_BR_OnFlipH,C,"Effect slot $32 (docs §16.28): copy of part of the photo (Quads TR BL BR), = slot 12 applied to the photo flipped left-right (168 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
+04,6A2F,step,Fx32_CopyQuads_TR_BL_BR_OnFlipH,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,6A31,step,Fx32_CopyQuads_TR_BL_BR_OnFlipH,C,7 tile rows.
 04,6A35,step,Fx32_CopyQuads_TR_BL_BR_OnFlipH,C,8 tiles in each row.
 04,6A39,step,Fx32_CopyQuads_TR_BL_BR_OnFlipH,C,8 lines of 2 bytes (the two bit planes) in each tile.
@@ -370,12 +380,14 @@ bank,addr,place,label,tag,text
 04,6B21,header,Fx35_CopyTop4Rows_OnFlipH,C,"Effect slot $35 (docs §16.28): copy of part of the photo (Top4Rows), = slot 15 applied to the photo flipped left-right (64 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
 04,6B5E,header,Fx36_CopyBottom10Rows_OnFlipH,C,"Effect slot $36 (docs §16.28): copy of part of the photo (Bottom10Rows), = slot 16 applied to the photo flipped left-right (160 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
 04,6B9B,header,Fx37_CopyWindow_OnFlipH,C,"Effect slot $37 (docs §16.28): copy of part of the photo (Window), = slot 17 applied to the photo flipped left-right (80 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
+04,6BA1,step,Fx37_CopyWindow_OnFlipH,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,6BA3,step,Fx37_CopyWindow_OnFlipH,C,8 tile rows.
 04,6BA7,step,Fx37_CopyWindow_OnFlipH,C,10 tiles in each row.
 04,6BAB,step,Fx37_CopyWindow_OnFlipH,C,8 lines of 2 bytes (the two bit planes) in each tile.
 04,6BC7,step,Fx37_CopyWindow_OnFlipH,C,The next tile goes one column to the left: the row is written right to left.
 04,6BCD,step,Fx37_CopyWindow_OnFlipH,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6BDB,header,Fx38_CopyQuadBR_OnFlipH,C,"Effect slot $38 (docs §16.28): copy of part of the photo (QuadBR), = slot 18 applied to the photo flipped left-right (56 of 224 tiles; the rest of the buffer is left alone). Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), only the tiles of its part, the rest of the buffer untouched (the earlier photos of a MONTAGE layout)."
+04,6BE1,step,Fx38_CopyQuadBR_OnFlipH,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,6BE3,step,Fx38_CopyQuadBR_OnFlipH,C,7 tile rows.
 04,6BE7,step,Fx38_CopyQuadBR_OnFlipH,C,8 tiles in each row.
 04,6BEB,step,Fx38_CopyQuadBR_OnFlipH,C,8 lines of 2 bytes (the two bit planes) in each tile.
@@ -387,6 +399,7 @@ bank,addr,place,label,tag,text
 04,6C31,step,Fx40_FlipV,C,"Each line of the copy goes one line higher than the one before (2 bytes on, 4 back): the copy is upside down."
 04,6C7D,step,Fx40_FlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6C8B,header,Fx41_MirrorRtoL_OnFlipV,C,"Effect slot $41 (docs §16.28): left half of the picture = right half of the photo mirrored, = slot 01 applied to the photo flipped upside down. Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
+04,6C91,step,Fx41_MirrorRtoL_OnFlipV,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,6C93,step,Fx41_MirrorRtoL_OnFlipV,C,14 tile rows.
 04,6C97,step,Fx41_MirrorRtoL_OnFlipV,C,8 tiles in each row.
 04,6C9B,step,Fx41_MirrorRtoL_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
@@ -394,6 +407,7 @@ bank,addr,place,label,tag,text
 04,6CB5,step,Fx41_MirrorRtoL_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 04,6CCC,step,Fx41_MirrorRtoL_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6CD9,header,Fx42_MirrorLtoR_OnFlipV,C,"Effect slot $42 (docs §16.28): right half of the picture = left half of the photo mirrored, = slot 02 applied to the photo flipped upside down. Selected with the Up option of the option cross (wShootCaptureSel (Japanese ROM): $20 or $40 added to the slot) on top of the base slot. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
+04,6CDF,step,Fx42_MirrorLtoR_OnFlipV,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
 04,6CE1,step,Fx42_MirrorLtoR_OnFlipV,C,14 tile rows.
 04,6CE5,step,Fx42_MirrorLtoR_OnFlipV,C,8 tiles in each row.
 04,6CE9,step,Fx42_MirrorLtoR_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
@@ -409,6 +423,7 @@ bank,addr,place,label,tag,text
 04,6D8E,step,Fx46_StretchH2x_OnFlipV,C,14 tile rows.
 04,6D92,step,Fx46_StretchH2x_OnFlipV,C,8 tiles in each row.
 04,6D96,step,Fx46_StretchH2x_OnFlipV,C,8 lines of 2 bytes (the two bit planes) in each tile.
+04,6D9C,step,Fx46_StretchH2x_OnFlipV,C,"The zoom tables: the left 4 pixels of a byte widened to 8 (Hi), then the right 4 (Lo)."
 04,6DB7,step,Fx46_StretchH2x_OnFlipV,C,"Back 3 bytes after the line's last write: the next line goes one line higher, so the copy is upside down."
 04,6DCE,step,Fx46_StretchH2x_OnFlipV,C,"End of a tile row: done after the last, otherwise the pointers to the next row."
 04,6DDA,header,Fx47_Zoom2x_FlipV_GroupTop,C,The group loop of Fx47_Zoom2x_FlipV: sets the column counter `hScratchD` = 4 and transforms the next source bytes into the work buffer; reached by fall-through and by the loop's jumps back.

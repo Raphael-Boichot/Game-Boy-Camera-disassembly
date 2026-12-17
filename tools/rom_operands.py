@@ -412,6 +412,26 @@ def record_pointers(banks, labels, addr, inbank, rom, rdr, dr, W, resolve, mappe
         v = rom[x] | rom[x + 1] << 8; tb = rom[x + 2] if far else (int(hbank, 16) if hbank else (hb if v >= 0x4000 else 0))   # the bank column, when given, names the target's bank (2026-12-15: the sprite layouts of bank $03 named by object scripts of bank $02)
         e = expr(tb, v)
         if e and (pos[x][0], pos[x][1]) in blocks: found.setdefault((pos[x][0], pos[x][1]), {})[pos[x][2]] = (e, far, v, tb, 'a hand reading', 'C: %s' % why); st.setdefault('rec_hand', 0); st['rec_hand'] += 1
+    # the inline arguments of a call to a routine that reads the bytes after its call (Copy_FarInline of Hello Kitty: source, bank, destination,
+    # length; 2026-12-17): a hand `far record` row at the byte after the call writes the source as a label and its bank as BANK()
+    for site, far, why, hbank in HAND_RECORDS:
+        hb, ha = int(site[:2], 16), int(site[3:], 16); x = off(hb, ha)
+        if x in pos or not far or hb not in banks: continue
+        items = banks[hb][2]
+        for k, (line, lab, t, ad) in enumerate(items):
+            if ad is None or ad + 3 != ha or not re.match(r'(call|jp) \w+$', t or '') or k + 1 >= len(items): continue
+            line2, lab2, t2, ad2 = items[k + 1]
+            m = re.match(r'db ((?:\$[0-9a-f]{2}, )*\$[0-9a-f]{2})$', t2 or '')
+            if lab2 or not m: break
+            data = [int(y[1:], 16) for y in m.group(1).split(', ')]
+            v = data[0] | data[1] << 8; tb = data[2]
+            e = expr(tb, v) if 0x4000 <= v < 0x8000 and tb < 0x40 else None
+            if not e: break
+            rest = ', '.join('$%02x' % y for y in data[3:])
+            edits[(hb, line2)] = '    dw %s\n    db BANK(%s)%s' % (e, e.split(' ')[0], '\n    db ' + rest if rest else '')
+            rows.append((hb, site, 'ptr', 'record', '$%04X' % v, '%02X:%04X' % (tb, v), e, 'C: %s; the inline arguments of %s' % (why, t.split()[1]), 'yes' if dr is not None and dr[off(tb, v)] else 'no'))
+            st.setdefault('rec_inline', 0); st['rec_inline'] += 1
+            break
     # a table of {lo, hi, bank} records: its other records at the same stride, when each lands exactly on a label of that bank (unread records)
     for (b, lab), words in list(found.items()):
         o, data, lines, leadtext = blocks[(b, lab)]
@@ -896,7 +916,7 @@ def apply(out, sym, rom, cov=None, report=None, names=None, manual_csv=None, rea
             if not lab and ad is not None and t and not t.startswith(('db ', 'dw ', 'ds ', 'INCBIN', 'dwb ')): code_at[(b, ad)] = line
     newname = {}
     for n_, r in enumerate(rows):
-        if r[2] != 'ptr' or ' + $' not in (r[6] or ''): continue
+        if r[2] != 'ptr' or ' + $' not in (r[6] or '') or not re.match(r'[0-9A-F]{2}:[0-9A-F]{4}$', r[5] or ''): continue   # a hand expression (a byte of an address) has no target here
         tb, v = int(r[5][:2], 16), int(r[5][3:], 16)
         if (tb, v) not in code_at: continue
         nm = newname.get(r[6]) or '%s_%04X' % (r[6].split(' ')[0], v)

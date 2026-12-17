@@ -12,7 +12,7 @@ SECTION "ROM Bank $03f", ROMX[$4000], BANK[$3f]
 ; (`StrawberryCh_PieceRecords`; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by
 ; `FrameCorner_Draw` through `Copy_PictureHalfRows`.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Mode14_State01_Tbl420D
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

@@ -212,11 +212,13 @@ Mode17_State00::
     call Far_Call                                 ; $40CA
     call Copy_FarInline                           ; $40CD
 
-    db $00, $40, $14, $00, $80, $00, $18
+    dwb Gfx_14_4000_Mode17_PrintError_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $40D7
 
-    db $20, $78, $2d, $00, $98, $00, $04
+    dwb Gfx_2D_7820_Mode17_PrintError_State00
+    db $00, $98, $00, $04
 
     call Serial_SetFarCallback                    ; $40E1
 
@@ -312,11 +314,13 @@ Unused_Mode18_State00::
     call Far_Call                                 ; $4130
     call Copy_FarInline                           ; $4133
 
-    db $00, $58, $14, $00, $80, $00, $18
+    dwb Gfx_14_5800_PompompurinPicture
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $413D
 
-    db $00, $78, $2e, $00, $98, $00, $04
+    dwb Map_2E_7800_PompompurinPicture
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleAt4F                   ; $4147
     call Serial_SetFarCallback                    ; $414A
@@ -415,11 +419,13 @@ Mode19_State00::
     call Far_Call                                 ; $4199
     call Copy_FarInline                           ; $419C
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $41A6
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleCAt1F                  ; $41B0
     ld bc, $3800                                  ; $41B3
@@ -504,14 +510,70 @@ Mode19_StateTable::
 ; ================================================================================================================
 ; Mode14_State01_Tbl420D
 ; -- cross-references, generated from the code --
-; Data: binary (619 bytes, INCBIN)
+; Data: 619 bytes
 ; Shown on: mode $14 state $00, mode $14 state $01 (Print error: #01-#04, picture 1 of 4)
 ; Address taken by: Mode14_State00, Mode14_State01
 ; ================================================================================================================
 ; C: read in the runs by Mode14_State01, Mode14_State00; first read on the screen Mode14_MessageScreen_State01
 ; (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange_full)
 Mode14_State01_Tbl420D::
-    INCBIN "data/bank_06/Mode14_State01_Tbl420D.bin" ; $420D, 619 bytes
+    db $0b, $4c, $0b, $2f, $2e, $9f, $56, $a0, $0b, $12, $86, $55, $7f, $96, $75, $15
+    db $86, $fd, $00, $06, $fe, $2e, $86, $11, $07, $4b, $12, $17, $31, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $ff, $04, $13, $22, $3c, $10, $15, $86, $00, $35, $2a
+    db $0b, $4c, $0b, $2f, $2e, $86, $13, $4b, $12, $17, $31, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $ff, $04, $13, $22, $3c, $10, $19, $86, $0b, $4c, $0b, $2f, $2e
+    db $86, $22, $4b, $12, $01, $1e, $0d, $2f, $27, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $ff, $fd, $11, $02, $0b, $2f, $5d, $a4, $98, $7f, $fe, $32, $86, $16, $08
+    db $12, $01, $1e, $0d, $2f, $05, $7c, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $ff
+    db $9f, $5d, $a0, $68, $9d, $7e, $84, $64, $18, $86, $fd, $3f, $2f, $10, $fe, $2e
+    db $86, $00, $0f, $28, $0b, $01, $22, $18, $15, $86, $fd, $09, $02, $05, $2f, $fe
+    db $0b, $12, $1f, $1e, $0b, $4e, $02, $27, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $ff, $9f, $5d, $a0, $68, $9d, $7e, $84, $64, $19, $86, $11, $14, $32, $4b, $12
+    db $01, $1e, $0c, $05, $7c, $86, $86, $86, $9f, $5d, $a0, $68, $9d, $7e, $84, $64
+    db $18, $86, $fd, $3f, $2f, $35, $2f, $fe, $32, $86, $19, $01, $4b, $12, $01, $1e
+    db $0c, $05, $7c, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $ff, $fd, $9d, $7e, $84
+    db $68, $60, $a4, $7f, $fe, $32, $86, $11, $1e, $4b, $12, $01, $1e, $0d, $2f, $05
+    db $7c, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $ff, $9f, $5d, $a0, $68, $9d, $7e
+    db $84, $64, $18, $86, $fd, $3f, $2f, $35, $2f, $fe, $2e, $86, $01, $2b, $14, $04
+    db $0b, $12, $1f, $12, $17, $31, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $ff, $04
+    db $13, $22, $3c, $10, $18, $86, $55, $7f, $96, $75, $15, $86, $fd, $00, $06, $fe
+    db $32, $86, $00, $29, $1e, $0d, $2f, $27, $86, $86, $86, $86, $55, $7f, $96, $75
+    db $15, $fd, $00, $06, $fe, $2e, $86, $11, $07, $4b, $12, $22, $28, $4b, $12, $17
+    db $31, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86
+    db $86, $ff, $55, $7f, $96, $75, $15, $86, $fd, $0b, $4c, $0b, $2f, $fe, $32, $86
+    db $00, $29, $1e, $0d, $2f, $27, $86, $86, $86, $86, $fd, $0b, $4c, $0b, $2f, $fe
+    db $2e, $86, $13, $4b, $12, $05, $28, $86, $1e, $0f, $06, $12, $17, $31, $86, $86
+    db $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $86, $ff
+    dw Mode14_State01_Tbl420D
+    dw Mode14_State01_Tbl420D + $36
+    dw Mode14_State01_Tbl420D + $64
+    dw Mode14_State01_Tbl420D + $92
+    dw Mode14_State01_Tbl420D + $C0
+    dw Mode14_State01_Tbl420D + $101
+    dw Mode14_State01_Tbl420D + $14C
+    dw Mode14_State01_Tbl420D + $17A
+    dw Mode14_State01_Tbl420D + $1AF
+    dw Mode14_State01_Tbl420D + $1F2
+    db $00, $0a, $80, $0c, $00, $0f, $80, $11, $00, $00, $80, $02, $00, $05, $80, $07
+    db $00, $0a, $00, $14
+    dw Gfx_3E_4000_Mode11_StrawberryChannel_State07 + $1C00
+    db BANK(Gfx_3E_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_3E_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_3E_4000_Mode11_StrawberryChannel_State07)
+    dwb Gfx_3F_4000_Mode11_StrawberryChannel_State07
+    dw Gfx_3D_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_3D_4000_Mode11_StrawberryChannel_State07)
+    db $10, $02, $19, $02, $1a, $02, $1b, $02
+
+
 
 ; ================================================================================================================
 ; Mode14_State00
@@ -592,7 +654,8 @@ Mode14_State00::
     call Copy_FarDEtoHL                           ; $44E1
     call Copy_FarInline                           ; $44E4
 
-    db $00, $6a, $33, $00, $98, $40, $02
+    dwb Map_33_6A00_Mode14_MessageScreen_State00
+    db $00, $98, $40, $02
 
     xor a                                         ; $44EE
     ld [wMode14_State01_D8ED], a                  ; $44EF
@@ -602,11 +665,11 @@ Mode14_State00::
     ld [wDoodleFromShutterbug], a                 ; $44F8
     ld a, $00                                     ; $44FB
     ld [wMode14_State01_D801], a                  ; $44FD
-    ld a, $00                                     ; $4500
+    ld a, Gfx_11_4000_Mode0B_NameCardEdit_State08 & $FF ; $4500
     ld [wMode14_State01_D8EF], a                  ; $4502
-    ld a, $40                                     ; $4505
+    ld a, (Gfx_11_4000_Mode0B_NameCardEdit_State08 >> 8) & $FF ; $4505
     ld [wMode14_State01_D8F0], a                  ; $4507
-    ld a, $11                                     ; $450A
+    ld a, BANK(Gfx_11_4000_Mode0B_NameCardEdit_State08) ; $450A
     ld [wMode14_State01_D8F1], a                  ; $450C
 
     ; The text's variables, the split, the frame callback.
@@ -707,22 +770,22 @@ jr_006_4561:
 jr_006_4587:
     ld hl, wMode14_State01_D8ED                   ; $4587
     inc [hl]                                      ; $458A
-    ld a, $00                                     ; $458B
+    ld a, Gfx_11_4000_Mode0B_NameCardEdit_State08 & $FF ; $458B
     ld [wMode14_State01_D8EF], a                  ; $458D
-    ld a, $40                                     ; $4590
+    ld a, (Gfx_11_4000_Mode0B_NameCardEdit_State08 >> 8) & $FF ; $4590
     ld [wMode14_State01_D8F0], a                  ; $4592
-    ld a, $11                                     ; $4595
+    ld a, BANK(Gfx_11_4000_Mode0B_NameCardEdit_State08) ; $4595
     ld [wMode14_State01_D8F1], a                  ; $4597
     jr jr_006_4561                                ; $459A
 
 jr_006_459c:
     ld hl, wMode14_State01_D8ED                   ; $459C
     inc [hl]                                      ; $459F
-    ld a, $00                                     ; $45A0
+    ld a, (Gfx_12_5FE0_Mode0B_NameCardEdit_State08 + $20) & $FF ; $45A0
     ld [wMode14_State01_D8EF], a                  ; $45A2
-    ld a, $60                                     ; $45A5
+    ld a, ((Gfx_12_5FE0_Mode0B_NameCardEdit_State08 + $20) >> 8) & $FF ; $45A5
     ld [wMode14_State01_D8F0], a                  ; $45A7
-    ld a, $12                                     ; $45AA
+    ld a, BANK(Gfx_12_5FE0_Mode0B_NameCardEdit_State08) ; $45AA
     ld [wMode14_State01_D8F1], a                  ; $45AC
     jr jr_006_4561                                ; $45AF
 
@@ -2819,11 +2882,13 @@ NameCardEdit_RedrawScreen::
     call Far_Call                                 ; $508B
     call Copy_FarInline                           ; $508E
 
-    db $00, $40, $17, $00, $80, $00, $18
+    dwb Gfx_17_4000_Photos_LoadPage8
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $5098
 
-    db $40, $72, $22, $00, $98, $00, $04
+    dwb Map_22_7240_NameCardEdit_RedrawScreen
+    db $00, $98, $00, $04
 
     ; The card's photos loaded; the cursor put back.
     ld b, BANK(Sram_LoadCardPhotos)               ; $50A2
@@ -3854,15 +3919,18 @@ Mode0A_State00::
     ; Objects and scripts cleared, three far copies.
     call Copy_FarInline                           ; $5626
 
-    db $00, $7f, $0b, $00, $8a, $00, $01
+    dwb Gfx_0B_7F00_Mode0A_NameCard_State00
+    db $00, $8a, $00, $01
 
     call Copy_FarInline                           ; $5630
 
-    db $50, $74, $23, $00, $87, $00, $01
+    dwb Gfx_23_7450_Mode0A_NameCard_State00
+    db $00, $87, $00, $01
 
     call Copy_FarInline                           ; $563A
 
-    db $40, $7a, $32, $00, $98, $40, $02
+    dwb Map_32_7A40_Mode0A_NameCard_State00
+    db $00, $98, $40, $02
 
     ; The background chosen, the split, the frame callback, the LCD.
     ld a, [wCardBackground]                       ; $5644
@@ -4827,11 +4895,13 @@ Mode0C_State00::
     call Far_Call                                 ; $5CF0
     call Copy_FarInline                           ; $5CF3
 
-    db $00, $70, $25, $00, $8f, $00, $09
+    dwb Gfx_25_7000_Mode0C_RecordBook_State00
+    db $00, $8f, $00, $09
 
     call Copy_FarInline                           ; $5CFD
 
-    db $e0, $6e, $31, $00, $98, $60, $02
+    dwb Map_31_6EE0_Mode0C_RecordBook_State00
+    db $00, $98, $60, $02
 
     ; The counters drawn; the frame callback, the LCD, the music.
     ld b, BANK(RecordBook_DrawCounters)           ; $5D07
@@ -5588,15 +5658,18 @@ Mode07_State00::
     call Far_Call                                 ; $61AC
     call Copy_FarInline                           ; $61AF
 
-    db $00, $6b, $1d, $00, $80, $40, $14
+    dwb Gfx_1D_6B00_Mode07_Exchange_State00
+    db $00, $80, $40, $14
 
     call Copy_FarInline                           ; $61B9
 
-    db $e0, $71, $26, $00, $98, $40, $02
+    dwb Map_26_71E0_Mode07_Exchange_State00
+    db $00, $98, $40, $02
 
     call Copy_FarInline                           ; $61C3
 
-    db $e0, $75, $26, $00, $9c, $40, $02
+    dwb Map_26_75E0_Mode07_Exchange_State00
+    db $00, $9c, $40, $02
 
     xor a                                         ; $61CD
 
@@ -6255,7 +6328,8 @@ jr_006_65c8:
     call Far_Call                                 ; $65DC
     call Copy_FarInline                           ; $65DF
 
-    db $00, $70, $17, $00, $80, $00, $10
+    dwb Gfx_17_7000_Mode08_ExchangePhotoTrain_State00
+    db $00, $80, $00, $10
 
     ld a, [wMode08_State02_D8FA]                  ; $65E9
     ld [wMenu07_CursorUpdate_D8F4], a             ; $65EC
@@ -6631,11 +6705,13 @@ jr_006_6760:
 
     call Copy_FarInline                           ; $677E
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $6788
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleAt4F                   ; $6792
     call Serial_SetFarCallback                    ; $6795
@@ -6770,11 +6846,13 @@ jr_006_6839:
     call Far_Call                                 ; $684D
     call Copy_FarInline                           ; $6850
 
-    db $00, $56, $1d, $00, $80, $00, $15
+    dwb Gfx_1D_5600_Mode09_ExchangeCommunicating_State03
+    db $00, $80, $00, $15
 
     call Copy_FarInline                           ; $685A
 
-    db $80, $7c, $32, $00, $98, $40, $02
+    dwb Map_32_7C80_Mode09_ExchangeCommunicating_State03
+    db $00, $98, $40, $02
 
     ld a, $00                                     ; $6864
 
@@ -7061,11 +7139,13 @@ jr_006_69e7:
     call Far_Call                                 ; $69FB
     call Copy_FarInline                           ; $69FE
 
-    db $00, $56, $1d, $00, $80, $00, $15
+    dwb Gfx_1D_5600_Mode09_ExchangeCommunicating_State03
+    db $00, $80, $00, $15
 
     call Copy_FarInline                           ; $6A08
 
-    db $80, $7c, $32, $00, $98, $40, $02
+    dwb Map_32_7C80_Mode09_ExchangeCommunicating_State03
+    db $00, $98, $40, $02
 
     ld a, $01                                     ; $6A12
     ld [wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE], a ; $6A14
@@ -7271,11 +7351,13 @@ jr_006_6aeb:
 
     call Copy_FarInline                           ; $6B09
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $6B13
 
-    db $d0, $78, $2c, $00, $98, $00, $04
+    dwb Gfx_2C_78D0_Mode09_ExchangeCommunicating_State0C
+    db $00, $98, $00, $04
 
     ld hl, wDoodleFromShutterbug                  ; $6B1D
     ld bc, $0080                                  ; $6B20

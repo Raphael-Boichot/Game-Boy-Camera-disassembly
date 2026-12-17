@@ -21,7 +21,8 @@ Gfx_13_4000_Sram_Format::
 ; Gfx_13_5F80_KittHost_InitScreen
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0E state $00, mode $0E state $01
+; Listed in: KittHost_InitScreen
 ; ================================================================================================================
 ; C: named by the code of KittHost_InitScreen (07:675B); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
@@ -33,7 +34,8 @@ Gfx_13_5F80_KittHost_InitScreen::
 ; Gfx_13_7780_Mode0E_KittGamesHost_State01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 56 tiles (896 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0E state $01
+; Listed in: Mode0E_State01
 ; ================================================================================================================
 ; C: named by the code of Mode0E_State01 (07:67C1); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
@@ -45,7 +47,8 @@ Gfx_13_7780_Mode0E_KittGamesHost_State01::
 ; Map_13_7B00_Mode10_ScratchCard_State00
 ; -- cross-references, generated from the code --
 ; Data: tile map, 628 bytes (628 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $10 state $00, mode $10 state $01
+; Listed in: Mode10_State00, Mode10_State01
 ; ================================================================================================================
 ; C: named by the code of Mode10_State00, Mode10_State01 (07:60B5 07:613A); read in the runs by Copy_DEtoHL,
 ; Vram_CopyHBlank; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind MAP from
@@ -67,7 +70,8 @@ Leftover_13_7D74::
 ; Map_13_7F00_Mode10_ScratchCard_State02
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $10 state $01, mode $10 state $03
+; Listed in: Script_01_5000_Mode10_ScratchCard_State02
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyRect; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
@@ -78,7 +82,8 @@ Map_13_7F00_Mode10_ScratchCard_State02::
 ; Map_13_7F40_Mode10_ScratchCard_State02
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $10 state $01, mode $10 state $03
+; Listed in: Script_01_5000_Mode10_ScratchCard_State02
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyRect; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
@@ -89,7 +94,8 @@ Map_13_7F40_Mode10_ScratchCard_State02::
 ; Map_13_7F80_Mode10_ScratchCard_State02
 ; -- cross-references, generated from the code --
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $10 state $01, mode $10 state $03
+; Listed in: Script_01_5000_Mode10_ScratchCard_State02
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyRect; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py
@@ -100,7 +106,8 @@ Map_13_7F80_Mode10_ScratchCard_State02::
 ; Src_13_7FC0_Mode10_ScratchCard_State02
 ; -- cross-references, generated from the code --
 ; Data: binary (64 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $10 state $01, mode $10 state $03
+; Listed in: Script_01_5000_Mode10_ScratchCard_State02
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyRect; first read on the screen Mode10_ScratchCard_State02
 ; (trace/read_screens_kitty*.npz)

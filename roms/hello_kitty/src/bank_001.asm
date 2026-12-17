@@ -1826,14 +1826,37 @@ Photo_LoadToVramScreenOff::
 ; Script_01_5000_Mode10_ScratchCard_State02
 ; -- cross-references, generated from the code --
 ; Data: 48 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $10 state $01, mode $10 state $03
+; Listed in: Script_01_5046_Puzzle15_ScriptSetPtrByItem
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, ScriptCmd_JumpByByte, ScriptCmd_SetE1; first read on the screen
 ; Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz)
 Script_01_5000_Mode10_ScratchCard_State02::
-    db $19, $59, $98, $1e, $59, $05, $07, $0c, $59, $13, $30, $50, $57, $59, $5f, $d9
-    db $18, $50, $1e, $50, $24, $50, $2a, $50, $01, $80, $00, $7f, $dc, $58, $01, $80
-    db $40, $7f, $dc, $58, $01, $80, $80, $7f, $dc, $58, $01, $80, $c0, $7f, $dc, $58
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $05, $07
+    dw ScriptCmd_SetE8
+    db $13
+    dw Puzzle15_ScriptSetPtrByItem
+    dw ScriptCmd_JumpByByte
+    db $5f, $d9
+    dw Script_01_5000_Mode10_ScratchCard_State02 + $18
+    dw Script_01_5000_Mode10_ScratchCard_State02 + $1E
+    dw Script_01_5000_Mode10_ScratchCard_State02 + $24
+    dw Script_01_5000_Mode10_ScratchCard_State02 + $2A
+    db $01, $80
+    dw Map_13_7F00_Mode10_ScratchCard_State02
+    dw ScriptCmd_End
+    db $01, $80
+    dw Map_13_7F40_Mode10_ScratchCard_State02
+    dw ScriptCmd_End
+    db $01, $80
+    dw Map_13_7F80_Mode10_ScratchCard_State02
+    dw ScriptCmd_End
+    db $01, $80
+    dw Src_13_7FC0_Mode10_ScratchCard_State02
+    dw ScriptCmd_End
 
 
 ; ================================================================================================================
@@ -1842,7 +1865,7 @@ Script_01_5000_Mode10_ScratchCard_State02::
 ; -- cross-references, generated from the code --
 ; Reads: wMenu07_CursorUpdate_D8F4
 ; Writes: hScriptCmd_AddE3_B_FFE4, hScriptCmd_AddE3_FFE3
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5000_Mode10_ScratchCard_State02
 ; ================================================================================================================
 ; C: script callback: hFFE3-hFFE4 = word [$D8F4] of 01:5046
 Puzzle15_ScriptSetPtrByItem::
@@ -1867,16 +1890,27 @@ Puzzle15_ScriptSetPtrByItem::
 ; Script_01_5046_Puzzle15_ScriptSetPtrByItem
 ; -- cross-references, generated from the code --
 ; Data: 34 bytes
-; Shown on: mode $10 state $00, mode $10 state $01, mode $10 state $03
+; Shown on: mode $0F state $08, mode $10 state $00, mode $10 state $01, mode $10 state $03
 ; Address taken by: Jump_002_5480, Puzzle15_ScriptSetPtrByItem, Scratch_DrawSpots, Scratch_FirstMarkedSpot
+; Listed in: Script_01_5074_Mode0F_FifteenPuzzle_State05
 ; ================================================================================================================
 ; C: named by the code of Puzzle15_ScriptSetPtrByItem (01:5039); read in the runs by ScriptSlots_Run,
 ; Puzzle15_ScriptSetPtrByItem, ScriptSlots_Add; first read on the screen Mode0F_FifteenPuzzle_State05
 ; (trace/read_screens_kitty*.npz)
 Script_01_5046_Puzzle15_ScriptSetPtrByItem::
-    db $22, $98, $28, $98, $2e, $98, $42, $99, $48, $99, $4e, $99, $00, $50, $69, $59
-    db $19, $59, $98, $1e, $59, $04, $04, $0c, $59, $26, $68, $50, $01, $80, $20, $7e
-    db $dc, $58
+    db $22, $98, $28, $98, $2e, $98, $42, $99, $48, $99, $4e, $99
+    dw Script_01_5000_Mode10_ScratchCard_State02
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $04, $04
+    dw ScriptCmd_SetE8
+    db $26
+    dw Puzzle15_ScriptSetMapPtr
+    db $01, $80
+    dw Map_26_7C20_Mode0A_NameCard_State01 + $200
+    dw ScriptCmd_End
 
 
 ; ================================================================================================================
@@ -1884,7 +1918,7 @@ Script_01_5046_Puzzle15_ScriptSetPtrByItem::
 ; Hello Kitty Pocket Camera: Script callback: Puzzle15_SetMapPtr.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5046_Puzzle15_ScriptSetPtrByItem
 ; ================================================================================================================
 ; C: script callback: Puzzle15_SetMapPtr
 Puzzle15_ScriptSetMapPtr::
@@ -1902,16 +1936,26 @@ Puzzle15_ScriptSetMapPtr::
 ; Script_01_5074_Mode0F_FifteenPuzzle_State05
 ; -- cross-references, generated from the code --
 ; Data: 22 bytes
-; Shown on: mode $0F state $00
+; Shown on: mode $0F state $00, mode $0F state $08
 ; Address taken by: Puzzle15_ShuffleStartScript
-; Listed in: ObjScript_02_521E_Puzzle15_ObjTick, ObjScript_02_5239_Puzzle15_ObjTick,
-;     ObjScript_02_5254_Puzzle15_ObjTick, ObjScript_02_526F_Puzzle15_ObjTick
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A, ObjScript_02_521E_Puzzle15_ObjTick,
+;     ObjScript_02_5239_Puzzle15_ObjTick, ObjScript_02_5254_Puzzle15_ObjTick, ObjScript_02_526F_Puzzle15_ObjTick
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, ScriptSlots_Add, ScriptCmd_SetE1; first read on the screen
 ; Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)
 Script_01_5074_Mode0F_FifteenPuzzle_State05::
-    db $56, $50, $69, $59, $19, $59, $98, $1e, $59, $04, $04, $0c, $59, $26, $8a, $50
-    db $e9, $58, $01, $00, $dc, $58
+    dw Script_01_5046_Puzzle15_ScriptSetPtrByItem + $10
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $04, $04
+    dw ScriptCmd_SetE8
+    db $26
+    dw Puzzle15_ScriptSetMapPtrPrev
+    dw ScriptCmd_Wait
+    db $01, $00
+    dw ScriptCmd_End
 
 
 ; ================================================================================================================
@@ -1923,7 +1967,7 @@ Script_01_5074_Mode0F_FifteenPuzzle_State05::
 ; Reads: hPuzzle15_ScriptSetMapPtrPrev_FFDB
 ; Writes: hPuzzle15_ScriptSetMapPtrPrev_FFDB, hPuzzle15_ScriptSetMapPtrPrev_FFE6,
 ;     hPuzzle15_ScriptSetMapPtrPrev_FFE7
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5074_Mode0F_FifteenPuzzle_State05
 ; ================================================================================================================
 ; C: script callback: Puzzle15_SetMapPtrPrev and the cell of Puzzle15_CellAddrPrev; runs on its screen in the core
 ; replays (port/entry_modes_kitty.csv)
@@ -1963,14 +2007,45 @@ Puzzle15_ScriptSetMapPtrPrev::
 ; none); after the strip, the start of the bar's script (`Script_01_510A_Mode0F_FifteenPuzzle_State0A`). Measured
 ; in the core: tools/kitty_puzzle_timer.py.
 ; -- cross-references, generated from the code --
-; Data: tile map, 82 bytes (82 bytes, INCBIN)
+; Data: 82 bytes
+; Shown on: mode $0F state $08
 ; Address taken by: Puzzle15_ObjArrived
+; Listed in: Script_01_5240_Mode0F_FifteenPuzzle_State08
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyRect, ScriptSlots_Run, ScriptSlots_Add; first read on the screen
 ; Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind MAP from the evidence of
 ; tools/kitty_layout_kinds.py
 Map_01_50B8_Mode0F_FifteenPuzzle_State0A::
-    INCBIN "data/bank_01/Map_01_50B8_Mode0F_FifteenPuzzle_State0A.tilemap" ; $50B8, 82 bytes
+    dw Script_01_5074_Mode0F_FifteenPuzzle_State05 + $4
+    dw ScriptCmd_Ret5969
+    db $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e, $7e
+    db $7f, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d, $7d
+    db $7d, $7d
+    dw ScriptCmd_SetE8
+    db $01
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE3
+    db $02, $00
+    dw ScriptCmd_SetE1
+    db $10, $01
+    dw Script_LoadCounterD97B
+    dw ScriptCmd_JumpByByte
+    db $7c, $d9
+    dw Leftover_01_5198 + $8C
+    dw Leftover_01_5198 + $7E
+    dw Leftover_01_5198 + $6D
+    dw Leftover_01_5198 + $5C
+    dw Leftover_01_5198 + $4B
+    dw Leftover_01_5198 + $3A
+    dw Leftover_01_5198 + $29
+    dw Leftover_01_5198 + $18
+    dw Leftover_01_5198 + $7
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $84
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $73
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $62
+
+
 
 ; ================================================================================================================
 ; Script_01_510A_Mode0F_FifteenPuzzle_State0A
@@ -1982,40 +2057,133 @@ Map_01_50B8_Mode0F_FifteenPuzzle_State0A::
 ; trace/puzzle_timer_kitty.csv).
 ; -- cross-references, generated from the code --
 ; Data: 142 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0F state $08
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, ScriptCmd_Jump, ScriptCmd_JumpByByte; first read on the screen
 ; Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz)
 Script_01_510A_Mode0F_FifteenPuzzle_State0A::
-    db $5b, $51, $4a, $51, $39, $51, $28, $51, $17, $51, $fc, $58, $0f, $3c, $80, $bd
-    db $50, $31, $52, $01, $59, $17, $51, $38, $52, $0f, $00, $fc, $58, $0f, $3c, $80
-    db $be, $50, $31, $52, $01, $59, $28, $51, $38, $52, $0e, $00, $fc, $58, $0f, $3c
-    db $80, $bf, $50, $31, $52, $01, $59, $39, $51, $38, $52, $0d, $00, $fc, $58, $0f
-    db $3c, $80, $c0, $50, $31, $52, $01, $59, $4a, $51, $38, $52, $0c, $00, $fc, $58
-    db $0f, $3c, $80, $c1, $50, $31, $52, $01, $59, $5b, $51, $38, $52, $0b, $00, $fc
-    db $58, $0f, $3c, $80, $c2, $50, $31, $52, $01, $59, $6c, $51, $38, $52, $0a, $00
-    db $fc, $58, $0f, $3c, $80, $c3, $50, $31, $52, $01, $59, $7d, $51, $38, $52, $09
-    db $00, $fc, $58, $0f, $3c, $80, $c4, $50, $31, $52, $01, $59, $8e, $51
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $51
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $40
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $2F
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $1E
+    db $17, $51, $fc, $58, $0f, $3c, $80, $bd, $50, $31, $52, $01, $59, $17, $51, $38
+    db $52, $0f, $00, $fc, $58, $0f, $3c, $80, $be, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $1E
+    dw Script_SetD97C
+    db $0e, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $bf, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $2F
+    dw Script_SetD97C
+    db $0d, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c0, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $40
+    dw Script_SetD97C
+    db $0c, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c1, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $51
+    dw Script_SetD97C
+    db $0b, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c2, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $62
+    dw Script_SetD97C
+    db $0a, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c3, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $73
+    dw Script_SetD97C
+    db $09, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c4, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Script_01_510A_Mode0F_FifteenPuzzle_State0A + $84
 
 
 ; ================================================================================================================
 ; Leftover_01_5198
 ; -- cross-references, generated from the code --
 ; Data: 146 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0F state $08
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
 ; I: leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_01_5198::
-    db $38, $52, $08, $00, $fc, $58, $0f, $3c, $80, $c5, $50, $31, $52, $01, $59, $9f
-    db $51, $38, $52, $07, $00, $fc, $58, $0f, $3c, $80, $c6, $50, $31, $52, $01, $59
-    db $b0, $51, $38, $52, $06, $00, $fc, $58, $0f, $3c, $80, $c7, $50, $31, $52, $01
-    db $59, $c1, $51, $38, $52, $05, $00, $fc, $58, $0f, $3c, $80, $c8, $50, $31, $52
-    db $01, $59, $d2, $51, $38, $52, $04, $00, $fc, $58, $0f, $3c, $80, $c9, $50, $31
-    db $52, $01, $59, $e3, $51, $38, $52, $03, $00, $fc, $58, $0f, $3c, $80, $ca, $50
-    db $31, $52, $01, $59, $f4, $51, $38, $52, $02, $00, $fc, $58, $0f, $3c, $80, $cb
-    db $50, $31, $52, $01, $59, $05, $52, $38, $52, $01, $00, $fc, $58, $0f, $3c, $80
-    db $cc, $50, $31, $52, $01, $59, $16, $52, $38, $52, $00, $00, $01, $80, $cd, $50
-    db $dc, $58
+    dw Script_SetD97C
+    db $08, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c5, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $7
+    dw Script_SetD97C
+    db $07, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c6, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $18
+    dw Script_SetD97C
+    db $06, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c7, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $29
+    dw Script_SetD97C
+    db $05, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c8, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $3A
+    dw Script_SetD97C
+    db $04, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $c9, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $4B
+    dw Script_SetD97C
+    db $03, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $ca, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $5C
+    dw Script_SetD97C
+    db $02, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $cb, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $6D
+    dw Script_SetD97C
+    db $01, $00
+    dw ScriptCmd_SetLoop
+    db $0f, $3c, $80, $cc, $50
+    dw Script_SaveCounterD97B
+    dw ScriptCmd_Loop
+    dw Leftover_01_5198 + $7E
+    dw Script_SetD97C
+    db $00, $00, $01, $80, $cd, $50
+    dw ScriptCmd_End
 
 
 ; ================================================================================================================
@@ -2024,7 +2192,7 @@ Leftover_01_5198::
 ; -- cross-references, generated from the code --
 ; Reads: wScript_LoadCounterD97B
 ; Writes: hScriptCmd_Loop_FFE9
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
 ; C: script callback: hFFE9 = $D97B
 Script_LoadCounterD97B::
@@ -2041,7 +2209,7 @@ Script_LoadCounterD97B::
 ; -- cross-references, generated from the code --
 ; Reads: hScriptCmd_Loop_FFE9
 ; Writes: wScript_LoadCounterD97B
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Leftover_01_5198, Script_01_510A_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
 ; C: script callback: $D97B = hFFE9
 Script_SaveCounterD97B::
@@ -2059,7 +2227,7 @@ Script_SaveCounterD97B::
 ; down to 0.
 ; -- cross-references, generated from the code --
 ; Writes: wPuzzleTimeLeft
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Leftover_01_5198, Script_01_510A_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
 ; C: script callback: $D97C = next byte, skip one
 Script_SetD97C::
@@ -2075,7 +2243,7 @@ Script_SetD97C::
 ; Script_Nop523F
 ; Hello Kitty Pocket Camera: A script command that does nothing.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5240_Mode0F_FifteenPuzzle_State08
 ; ================================================================================================================
 ; C: ret
 Script_Nop523F::
@@ -2093,7 +2261,8 @@ Script_Nop523F::
 ; C: named by the code of Mode0F_State08 (07:5C65); read in the runs by ScriptSlots_Add; first read on the screen
 ; Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz)
 Script_01_5240_Mode0F_FifteenPuzzle_State08::
-    db $de, $50, $3f, $52
+    dw Map_01_50B8_Mode0F_FifteenPuzzle_State0A + $26
+    dw Script_Nop523F
 
 
 ; ================================================================================================================
@@ -2101,7 +2270,7 @@ Script_01_5240_Mode0F_FifteenPuzzle_State08::
 ; Hello Kitty Pocket Camera: Script callback: $D8E0 = 0.
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_524A_Mode11_StrawberryChannel_State08
 ; ================================================================================================================
 ; C: script callback: $D8E0 = 0
 Script_ClearD8E0::
@@ -2115,7 +2284,7 @@ Script_ClearD8E0::
 ; ================================================================================================================
 ; Script_01_524A_Mode11_StrawberryChannel_State08
 ; -- cross-references, generated from the code --
-; Data: binary (490 bytes, INCBIN)
+; Data: 490 bytes
 ; Shown on: mode $11 state $01, mode $11 state $04, mode $11 state $0A
 ; Address taken by: Mode11_State01, Mode11_State04, Mode11_State0A, StrawberryCh_LockedCallback,
 ;     StrawberryCh_LockedNoticeCallback
@@ -2123,7 +2292,218 @@ Script_ClearD8E0::
 ; C: read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptSlots_Add; first read on the screen
 ; Mode11_StrawberryChannel_State08 (trace/read_screens_kitty*.npz)
 Script_01_524A_Mode11_StrawberryChannel_State08::
-    INCBIN "data/bank_01/Script_01_524A_Mode11_StrawberryChannel_State08.bin" ; $524A, 490 bytes
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $10, $04
+    dw ScriptCmd_SetE8
+    db $33
+    dw ScriptCmd_SetE3
+    db $84, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $04, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $84, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE1
+    db $10, $02
+    dw ScriptCmd_SetE3
+    db $04, $02, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    dw Script_01_524A_Mode11_StrawberryChannel_State08
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $10, $04
+    dw ScriptCmd_SetE8
+    db $33
+    dw ScriptCmd_SetE3
+    db $84, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02
+    dw ScriptCmd_SetE3
+    db $04, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $40
+    dw ScriptCmd_SetE3
+    db $84, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $80
+    dw ScriptCmd_SetE1
+    db $10, $02
+    dw ScriptCmd_SetE3
+    db $04, $02, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $C0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $36
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $10, $01
+    dw ScriptCmd_SetE8
+    db $33
+    dw ScriptCmd_Wait
+    db $1e, $00
+    dw ScriptCmd_SetE3
+    db $44, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $64, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $24, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $84, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $04, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $a4, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $e4, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $c4, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $c4, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $e4, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $a4, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $04, $02, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $84, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw ScriptCmd_SetE3
+    db $24, $02, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $E0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $6C
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $10, $01
+    dw ScriptCmd_SetE8
+    db $33
+    dw ScriptCmd_Wait
+    db $1e, $00
+    dw ScriptCmd_SetE3
+    db $44, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $60
+    dw ScriptCmd_SetE3
+    db $64, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $70
+    dw ScriptCmd_SetE3
+    db $24, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $50
+    dw ScriptCmd_SetE3
+    db $84, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $80
+    dw ScriptCmd_SetE3
+    db $04, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $40
+    dw ScriptCmd_SetE3
+    db $a4, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $90
+    dw ScriptCmd_SetE3
+    db $e4, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $30
+    dw ScriptCmd_SetE3
+    db $c4, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $A0
+    dw ScriptCmd_SetE3
+    db $c4, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $20
+    dw ScriptCmd_SetE3
+    db $e4, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $B0
+    dw ScriptCmd_SetE3
+    db $a4, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $10
+    dw ScriptCmd_SetE3
+    db $04, $02, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $C0
+    dw ScriptCmd_SetE3
+    db $84, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02
+    dw ScriptCmd_SetE3
+    db $24, $02, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $D0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $F2
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE8
+    db $33
+    dw ScriptCmd_SetE1
+    db $0a, $03
+    dw ScriptCmd_SetE3
+    db $e7, $00, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $120
+    dw ScriptCmd_SetE1
+    db $10, $02
+    dw ScriptCmd_SetE3
+    db $44, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $140
+    dw ScriptCmd_SetE3
+    db $a4, $01, $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $160
+    dw ScriptCmd_SetE1
+    db $10, $01
+    dw ScriptCmd_SetE3
+    db $84, $01
+    dw ScriptCmd_JumpByByte
+    db $2a, $d9
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $1B6
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $1BE
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $1C6
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $1CE
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $1D6
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $1DE
+    db $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $180
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    db $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $190
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    db $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $1A0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    db $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $1B0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    db $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $1C0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    db $01, $80
+    dw Map_33_7030_Mode11_StrawberryChannel_State02 + $1D0
+    dw Script_ClearD8E0
+    dw ScriptCmd_End
+    dw Script_01_524A_Mode11_StrawberryChannel_State08 + $178
+    dw ScriptCmd_Ret5969
+
 
 ; ================================================================================================================
 ; Menu_ScriptOnItemChange
@@ -2132,7 +2512,7 @@ Script_01_524A_Mode11_StrawberryChannel_State08::
 ; -- cross-references, generated from the code --
 ; Reads: wMenu07_CursorUpdate_D8F4
 ; Takes the address of: hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5443_Menu_ScriptOnItemChange
 ; ================================================================================================================
 ; C: when $D8F4 differs from hFFEA: hFFEA = $D8F4 and the script 01:5443 is started (00:2263); runs on its screen in
 ; the core replays (port/entry_modes_kitty.csv)
@@ -2158,12 +2538,49 @@ Menu_ScriptOnItemChange::
 ; C: named by the code of Menu_ScriptOnItemChange (01:543D); read in the runs by ScriptSlots_Run, ScriptCmd_SetE3,
 ; ScriptCmd_JumpByByte; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz)
 Script_01_5443_Menu_ScriptOnItemChange::
-    db $19, $59, $98, $1e, $59, $10, $03, $0c, $59, $25, $11, $59, $04, $00, $01, $80
-    db $a0, $7b, $11, $59, $64, $00, $01, $80, $00, $7c, $11, $59, $64, $01, $01, $80
-    db $60, $7c, $57, $59, $f4, $d8, $6f, $54, $7f, $54, $8f, $54, $11, $59, $04, $00
-    db $08, $80, $d0, $7b, $18, $80, $a0, $7b, $f7, $58, $6f, $54, $11, $59, $64, $00
-    db $08, $80, $30, $7c, $18, $80, $00, $7c, $f7, $58, $7f, $54, $11, $59, $64, $01
-    db $08, $80, $90, $7c, $18, $80, $60, $7c, $f7, $58, $8f, $54, $43, $54, $34, $54
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $10, $03
+    dw ScriptCmd_SetE8
+    db $25
+    dw ScriptCmd_SetE3
+    db $04, $00, $01, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $2A0
+    dw ScriptCmd_SetE3
+    db $64, $00, $01, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $300
+    dw ScriptCmd_SetE3
+    db $64, $01, $01, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $360
+    dw ScriptCmd_JumpByByte
+    db $f4, $d8
+    dw Script_01_5443_Menu_ScriptOnItemChange + $2C
+    dw Script_01_5443_Menu_ScriptOnItemChange + $3C
+    dw Script_01_5443_Menu_ScriptOnItemChange + $4C
+    dw ScriptCmd_SetE3
+    db $04, $00, $08, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $2D0
+    db $18, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $2A0
+    dw ScriptCmd_Jump
+    dw Script_01_5443_Menu_ScriptOnItemChange + $2C
+    dw ScriptCmd_SetE3
+    db $64, $00, $08, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $330
+    db $18, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $300
+    dw ScriptCmd_Jump
+    dw Script_01_5443_Menu_ScriptOnItemChange + $3C
+    dw ScriptCmd_SetE3
+    db $64, $01, $08, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $390
+    db $18, $80
+    dw Map_25_7900_Mode12_SlideShow_State00 + $360
+    dw ScriptCmd_Jump
+    dw Script_01_5443_Menu_ScriptOnItemChange + $4C
+    dw Script_01_5443_Menu_ScriptOnItemChange
+    dw Menu_ScriptOnItemChange
 
 
 ; ================================================================================================================
@@ -2172,7 +2589,7 @@ Script_01_5443_Menu_ScriptOnItemChange::
 ; -- cross-references, generated from the code --
 ; Calls: Mem_FillWord
 ; Takes the address of: wMode14_State01_D810
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_54FE_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $34 bytes of $A8 at $D810
 NameCard_ScriptFillD810::
@@ -2193,7 +2610,7 @@ NameCard_ScriptFillD810::
 ; -- cross-references, generated from the code --
 ; Reads: wDoodleFromShutterbug
 ; Writes: wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_54FE_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $D800 + $20
 NameCard_ScriptStepRight::
@@ -2213,7 +2630,7 @@ NameCard_ScriptStepRight::
 ; Calls: Far_CallKeepA
 ; Reads: wCardBackgroundSel
 ; Writes: hRecordBook_CountHundreds_FFEB, hRecordBook_GetReceivedX11_FFEA, wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_54FE_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $D800 = $40, hFFEA-hFFEB from NameCard_LoadBackgroundTiles with $D934: start of a page turn;
 ; runs on its screen in the core replays (port/entry_modes_kitty.csv)
@@ -2243,7 +2660,7 @@ NameCard_ScriptStartRight::
 ; Calls: Map_CopyColumnToD810
 ; Reads: hRecordBook_CountHundreds_FFEB, hRecordBook_GetReceivedX11_FFEA, wDoodleFromShutterbug
 ; Writes: wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_54FE_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $D800 + $20, then 00:0BBB with [$D800] + $A0 and the address in hFFEA; runs on its screen in the
 ; core replays (port/entry_modes_kitty.csv)
@@ -2270,7 +2687,7 @@ NameCard_ScriptDrawStep::
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set
 ; Writes: wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_54FE_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $D800 = 0, ModeState_Set $0A / $01
 NameCard_ScriptEndTurn::
@@ -2290,26 +2707,60 @@ NameCard_ScriptEndTurn::
 ; Script_01_54FE_Mode0A_NameCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 120 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0A state $01 (Name card: the finished ID card (its three photos take turns))
+; Listed in: Script_01_5589_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptCmd_SetE1; first read on the screen
 ; Mode0A_NameCard_State03 (trace/read_screens_kitty*.npz)
 Script_01_54FE_Mode0A_NameCard_State03::
-    db $0c, $59, $00, $19, $59, $98, $1e, $59, $04, $0d, $a3, $54, $b3, $54, $11, $59
-    db $20, $00, $01, $80, $10, $d8, $b3, $54, $11, $59, $24, $00, $01, $80, $10, $d8
-    db $b3, $54, $11, $59, $28, $00, $01, $80, $10, $d8, $b3, $54, $11, $59, $2c, $00
-    db $01, $80, $10, $d8, $b3, $54, $11, $59, $30, $00, $01, $80, $10, $d8, $bd, $54
-    db $d7, $54, $11, $59, $20, $00, $01, $80, $10, $d8, $d7, $54, $11, $59, $24, $00
-    db $01, $80, $10, $d8, $d7, $54, $11, $59, $28, $00, $01, $80, $10, $d8, $d7, $54
-    db $11, $59, $2c, $00, $01, $80, $10, $d8, $d7, $54, $11, $59, $30, $00, $01, $80
-    db $10, $d8, $b3, $54, $ee, $54, $dc, $58
+    dw ScriptCmd_SetE8
+    db $00
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $04, $0d
+    dw NameCard_ScriptFillD810
+    dw NameCard_ScriptStepRight
+    dw ScriptCmd_SetE3
+    db $20, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepRight
+    dw ScriptCmd_SetE3
+    db $24, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepRight
+    dw ScriptCmd_SetE3
+    db $28, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepRight
+    dw ScriptCmd_SetE3
+    db $2c, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepRight
+    dw ScriptCmd_SetE3
+    db $30, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStartRight
+    dw NameCard_ScriptDrawStep
+    dw ScriptCmd_SetE3
+    db $20, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStep
+    dw ScriptCmd_SetE3
+    db $24, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStep
+    dw ScriptCmd_SetE3
+    db $28, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStep
+    dw ScriptCmd_SetE3
+    db $2c, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStep
+    dw ScriptCmd_SetE3
+    db $30, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepRight
+    dw NameCard_ScriptEndTurn
+    dw ScriptCmd_End
 
 
 ; ================================================================================================================
 ; NameCard_ScriptNop5576
 ; Hello Kitty Pocket Camera: Ret (code after it not traced).
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5589_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: ret (code after it not traced)
 NameCard_ScriptNop5576::
@@ -2330,7 +2781,8 @@ NameCard_ScriptNop5576::
 ; C: read in the runs by ScriptSlots_Add; first read on the screen Mode0A_NameCard_State03
 ; (trace/read_screens_kitty*.npz)
 Script_01_5589_Mode0A_NameCard_State03::
-    db $fe, $54, $76, $55
+    dw Script_01_54FE_Mode0A_NameCard_State03
+    dw NameCard_ScriptNop5576
 
 
 ; ================================================================================================================
@@ -2339,7 +2791,7 @@ Script_01_5589_Mode0A_NameCard_State03::
 ; -- cross-references, generated from the code --
 ; Calls: Mem_FillWord
 ; Takes the address of: wMode14_State01_D810
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_55E8_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: the same as 01:54A3
 NameCard_ScriptFillD810_B::
@@ -2360,7 +2812,7 @@ NameCard_ScriptFillD810_B::
 ; -- cross-references, generated from the code --
 ; Reads: wDoodleFromShutterbug
 ; Writes: wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_55E8_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $D800 - $20
 NameCard_ScriptStepLeft::
@@ -2379,7 +2831,7 @@ NameCard_ScriptStepLeft::
 ; Calls: Far_CallKeepA
 ; Reads: wCardBackgroundSel
 ; Writes: hRecordBook_CountHundreds_FFEB, hRecordBook_GetReceivedX11_FFEA, wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_55E8_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: as 01:54BD with $D800 = $C0; runs on its screen in the core replays (port/entry_modes_kitty.csv)
 NameCard_ScriptStartLeft::
@@ -2407,7 +2859,7 @@ NameCard_ScriptStartLeft::
 ; Calls: Map_CopyColumnToD810
 ; Reads: hRecordBook_CountHundreds_FFEB, hRecordBook_GetReceivedX11_FFEA, wDoodleFromShutterbug
 ; Writes: wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_55E8_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: as 01:54D7 subtracting; runs on its screen in the core replays (port/entry_modes_kitty.csv)
 NameCard_ScriptDrawStepLeft::
@@ -2433,7 +2885,7 @@ NameCard_ScriptDrawStepLeft::
 ; -- cross-references, generated from the code --
 ; Calls: ModeState_Set
 ; Writes: wDoodleFromShutterbug
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_55E8_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: the same as 01:54EE
 NameCard_ScriptEndTurn_B::
@@ -2453,26 +2905,60 @@ NameCard_ScriptEndTurn_B::
 ; Script_01_55E8_Mode0A_NameCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 120 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0A state $01 (Name card: the finished ID card (its three photos take turns))
+; Listed in: Script_01_5673_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptCmd_SetE1; first read on the screen
 ; Mode0A_NameCard_State03 (trace/read_screens_kitty*.npz)
 Script_01_55E8_Mode0A_NameCard_State03::
-    db $0c, $59, $00, $19, $59, $98, $1e, $59, $04, $0d, $8d, $55, $9d, $55, $11, $59
-    db $30, $00, $01, $80, $10, $d8, $9d, $55, $11, $59, $2c, $00, $01, $80, $10, $d8
-    db $9d, $55, $11, $59, $28, $00, $01, $80, $10, $d8, $9d, $55, $11, $59, $24, $00
-    db $01, $80, $10, $d8, $9d, $55, $11, $59, $20, $00, $01, $80, $10, $d8, $a7, $55
-    db $c1, $55, $11, $59, $30, $00, $01, $80, $10, $d8, $c1, $55, $11, $59, $2c, $00
-    db $01, $80, $10, $d8, $c1, $55, $11, $59, $28, $00, $01, $80, $10, $d8, $c1, $55
-    db $11, $59, $24, $00, $01, $80, $10, $d8, $c1, $55, $11, $59, $20, $00, $01, $80
-    db $10, $d8, $9d, $55, $d8, $55, $dc, $58
+    dw ScriptCmd_SetE8
+    db $00
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $04, $0d
+    dw NameCard_ScriptFillD810_B
+    dw NameCard_ScriptStepLeft
+    dw ScriptCmd_SetE3
+    db $30, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepLeft
+    dw ScriptCmd_SetE3
+    db $2c, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepLeft
+    dw ScriptCmd_SetE3
+    db $28, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepLeft
+    dw ScriptCmd_SetE3
+    db $24, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepLeft
+    dw ScriptCmd_SetE3
+    db $20, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStartLeft
+    dw NameCard_ScriptDrawStepLeft
+    dw ScriptCmd_SetE3
+    db $30, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStepLeft
+    dw ScriptCmd_SetE3
+    db $2c, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStepLeft
+    dw ScriptCmd_SetE3
+    db $28, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStepLeft
+    dw ScriptCmd_SetE3
+    db $24, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptDrawStepLeft
+    dw ScriptCmd_SetE3
+    db $20, $00, $01, $80, $10, $d8
+    dw NameCard_ScriptStepLeft
+    dw NameCard_ScriptEndTurn_B
+    dw ScriptCmd_End
 
 
 ; ================================================================================================================
 ; NameCard_ScriptNop5660
 ; Hello Kitty Pocket Camera: Ret (code after it not traced).
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5673_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: ret (code after it not traced)
 NameCard_ScriptNop5660::
@@ -2493,7 +2979,9 @@ NameCard_ScriptNop5660::
 ; C: read in the runs by ScriptSlots_Add, Map_CopyRect; first read on the screen Mode0A_NameCard_State03
 ; (trace/read_screens_kitty*.npz)
 Script_01_5673_Mode0A_NameCard_State03::
-    db $e8, $55, $60, $56, $03, $02, $01
+    dw Script_01_55E8_Mode0A_NameCard_State03
+    dw NameCard_ScriptNop5660
+    db $03, $02, $01
 
 
 ; ================================================================================================================
@@ -2503,7 +2991,8 @@ Script_01_5673_Mode0A_NameCard_State03::
 ; -- cross-references, generated from the code --
 ; Reads: hScriptCmd_AddEC_FFEC
 ; Writes: hPuzzle15_ScriptSetMapPtrPrev_FFDB, hRecordBook_VineFrame_FFDA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_VineErased, RecordBook_VineExchanged, RecordBook_VinePrinted, RecordBook_VineReceived,
+;     RecordBook_VineTaken
 ; ================================================================================================================
 ; C: per-frame routine of a vine slot: ends the slot (hFFDA-hFFDB = 0) when hFFEC reaches $14
 RecordBook_VineFrame::
@@ -2594,7 +3083,7 @@ jr_001_56a9:
 ; Hello Kitty Pocket Camera: Flowers of the second kind: the tens digit of hFFEA.
 ; -- cross-references, generated from the code --
 ; Reads: hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_FlowerScript
 ; ================================================================================================================
 ; C: flowers of the second kind: the tens digit of hFFEA
 RecordBook_CountTens::
@@ -2611,7 +3100,7 @@ RecordBook_CountTens::
 ; Hello Kitty Pocket Camera: Flowers of the third kind: the units digit of hFFEA.
 ; -- cross-references, generated from the code --
 ; Reads: hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_5703_Mode0C_RecordBook_State01
 ; ================================================================================================================
 ; C: flowers of the third kind: the units digit of hFFEA
 RecordBook_CountUnits::
@@ -2626,15 +3115,39 @@ RecordBook_CountUnits::
 ; RecordBook_FlowerScript
 ; -- cross-references, generated from the code --
 ; Data: 60 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0C state $00
+; Listed in: RecordBook_VineErased, RecordBook_VineExchanged, RecordBook_VinePrinted, RecordBook_VineReceived,
+;     RecordBook_VineTaken
 ; ================================================================================================================
 ; C: slot script shared by the 5 vines: waits, then grows the hundreds, tens and units flowers one by one
 RecordBook_FlowerScript::
-    db $0c, $59, $01, $19, $59, $98, $1e, $59, $01, $01, $e9, $58, $3c, $00
-    dw ObjScript_02_5691_Mode10_ScratchCard_State03
-    db $ec, $56, $3a, $59, $01, $b2, $58, $29, $00, $20, $80, $77, $56, $42, $59, $ff
-    db $ff, $01, $59, $d9, $56, $b1, $56, $03, $57, $3a, $59, $01, $b2, $58, $29, $00
-    db $20, $80, $78, $56, $42, $59, $ff, $ff, $01, $59, $f0, $56
+    dw ScriptCmd_SetE8
+    db $01
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $01, $01
+    dw ScriptCmd_Wait
+    db $3c, $00, $91, $56
+    dw RecordBook_FlowerScript + $25
+    dw ScriptCmd_AddEC
+    db $01
+    dw ScriptCmd_Sound
+    db $29, $00, $20, $80, $77, $56
+    dw ScriptCmd_AddE3_B
+    db $ff, $ff
+    dw ScriptCmd_Loop
+    dw RecordBook_FlowerScript + $12
+    dw RecordBook_CountTens
+    dw Script_01_5703_Mode0C_RecordBook_State01
+    dw ScriptCmd_AddEC
+    db $01
+    dw ScriptCmd_Sound
+    db $29, $00, $20, $80, $78, $56
+    dw ScriptCmd_AddE3_B
+    db $ff, $ff
+    dw ScriptCmd_Loop
+    dw RecordBook_FlowerScript + $29
 
 
 
@@ -2642,13 +3155,23 @@ RecordBook_FlowerScript::
 ; Script_01_5703_Mode0C_RecordBook_State01
 ; -- cross-references, generated from the code --
 ; Data: 25 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0C state $00
+; Listed in: RecordBook_FlowerScript
 ; ================================================================================================================
 ; C: read in the runs by ScriptSlots_Run, RecordBook_CountNone, ScriptCmd_Sound; first read on the screen
 ; Mode0C_RecordBook_State01 (trace/read_screens_kitty*.npz)
 Script_01_5703_Mode0C_RecordBook_State01::
-    db $bd, $56, $1a, $57, $3a, $59, $01, $b2, $58, $29, $00, $20, $80, $79, $56, $42
-    db $59, $ff, $ff, $01, $59, $07, $57, $dc, $58
+    dw RecordBook_CountUnits
+    dw Script_01_5703_Mode0C_RecordBook_State01 + $17
+    dw ScriptCmd_AddEC
+    db $01
+    dw ScriptCmd_Sound
+    db $29, $00, $20, $80, $79, $56
+    dw ScriptCmd_AddE3_B
+    db $ff, $ff
+    dw ScriptCmd_Loop
+    dw Script_01_5703_Mode0C_RecordBook_State01 + $4
+    dw ScriptCmd_End
 
 
 ; ================================================================================================================
@@ -2657,7 +3180,7 @@ Script_01_5703_Mode0C_RecordBook_State01::
 ; -- cross-references, generated from the code --
 ; Reads: wCountTaken
 ; Writes: hRecordBook_CountHundreds_FFEB, hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_VineTaken
 ; ================================================================================================================
 ; C: hFFEA-EB = photos taken ($DAC9-DACA = SRAM $1000-$1001)
 RecordBook_GetTaken::
@@ -2679,9 +3202,13 @@ RecordBook_GetTaken::
 ; ================================================================================================================
 ; C: vine script of the taken counter (descriptor at 01:5732)
 RecordBook_VineTaken::
-    db $1c, $57, $11
-    dw ObjScript_02_734F_Mode06_Printing_State2A + $A
-    db $00, $f7, $58, $c7, $56, $28, $57, $7a, $56
+    dw RecordBook_GetTaken
+    dw ScriptCmd_SetE3
+    db $73, $00
+    dw ScriptCmd_Jump
+    dw RecordBook_FlowerScript
+    dw RecordBook_VineTaken
+    dw RecordBook_VineFrame
 
 
 ; ================================================================================================================
@@ -2690,7 +3217,7 @@ RecordBook_VineTaken::
 ; -- cross-references, generated from the code --
 ; Reads: wCountErased
 ; Writes: hRecordBook_CountHundreds_FFEB, hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_VineErased
 ; ================================================================================================================
 ; C: hFFEA-EB = photos thrown away ($DACB-DACC = SRAM $1002-$1003)
 RecordBook_GetErased::
@@ -2712,7 +3239,13 @@ RecordBook_GetErased::
 ; ================================================================================================================
 ; C: vine script of the thrown-away counter (descriptor at 01:574C)
 RecordBook_VineErased::
-    db $36, $57, $11, $59, $d3, $00, $f7, $58, $c7, $56, $42, $57, $7a, $56
+    dw RecordBook_GetErased
+    dw ScriptCmd_SetE3
+    db $d3, $00
+    dw ScriptCmd_Jump
+    dw RecordBook_FlowerScript
+    dw RecordBook_VineErased
+    dw RecordBook_VineFrame
 
 
 ; ================================================================================================================
@@ -2723,7 +3256,7 @@ RecordBook_VineErased::
 ; Calls: Bcd_Add
 ; Reads: wCountExchanged
 ; Takes the address of: hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_VineExchanged
 ; ================================================================================================================
 ; C: hFFEA-EB += 11 x photos exchanged ($DACD-DACE, BCD adds through $0CB4); BGB: 1 exchange shows 2 flowers (1 ten, 1
 ; unit)
@@ -2763,7 +3296,13 @@ jr_001_5760:
 ; ================================================================================================================
 ; C: vine script of the exchanged counter (descriptor at 01:5779)
 RecordBook_VineExchanged::
-    db $50, $57, $11, $59, $33, $01, $f7, $58, $c7, $56, $6f, $57, $7a, $56
+    dw RecordBook_GetExchangedX11
+    dw ScriptCmd_SetE3
+    db $33, $01
+    dw ScriptCmd_Jump
+    dw RecordBook_FlowerScript
+    dw RecordBook_VineExchanged
+    dw RecordBook_VineFrame
 
 
 ; ================================================================================================================
@@ -2773,7 +3312,7 @@ RecordBook_VineExchanged::
 ; Calls: Bcd_Add
 ; Reads: wCountReceivedBoy, wCountReceivedGirl
 ; Takes the address of: hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_VineReceived
 ; ================================================================================================================
 ; C: hFFEA-EB = 11 x (boys $DAD1 + girls $DAD2 received); BGB: 1 received shows 2 flowers
 RecordBook_GetReceivedX11::
@@ -2827,7 +3366,13 @@ jr_001_57a8:
 ; ================================================================================================================
 ; C: vine script of the received counter (descriptor at 01:57C1)
 RecordBook_VineReceived::
-    db $7d, $57, $11, $59, $93, $01, $f7, $58, $c7, $56, $b7, $57, $7a, $56
+    dw RecordBook_GetReceivedX11
+    dw ScriptCmd_SetE3
+    db $93, $01
+    dw ScriptCmd_Jump
+    dw RecordBook_FlowerScript
+    dw RecordBook_VineReceived
+    dw RecordBook_VineFrame
 
 
 ; ================================================================================================================
@@ -2837,7 +3382,7 @@ RecordBook_VineReceived::
 ; Calls: Bcd_Add
 ; Reads: wCountPrinted
 ; Takes the address of: hRecordBook_GetReceivedX11_FFEA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_VinePrinted
 ; ================================================================================================================
 ; C: hFFEA-EB += 6 x photos printed ($DACF-DAD0); BGB: 1 print shows 6 flowers
 RecordBook_GetPrintedX6::
@@ -2876,8 +3421,14 @@ jr_001_57d5:
 ; ================================================================================================================
 ; C: vine script of the printed counter (descriptor at 01:57EE)
 RecordBook_VinePrinted::
-    db $c5, $57, $11, $59, $f3, $01, $f7, $58, $c7, $56, $e4, $57, $7a, $56, $fe, $fe
-    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    dw RecordBook_GetPrintedX6
+    dw ScriptCmd_SetE3
+    db $f3, $01
+    dw ScriptCmd_Jump
+    dw RecordBook_FlowerScript
+    dw RecordBook_VinePrinted
+    dw RecordBook_VineFrame
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
 
 
 ; ================================================================================================================
@@ -2885,7 +3436,7 @@ RecordBook_VinePrinted::
 ; Hello Kitty Pocket Camera: Script command: sets $D8E0 to $FF.
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_581E_Mode03_ViewAlbum_State0F
 ; ================================================================================================================
 ; C: $D8E0 = $FF
 ScriptCmd_SetD8E0FF::
@@ -2902,7 +3453,7 @@ ScriptCmd_SetD8E0FF::
 ; -- cross-references, generated from the code --
 ; Writes: hScriptCmd_AddE3_B_FFE4, hScriptCmd_AddE3_FFE3
 ; Takes the address of: hScriptCmd_AddE3_FFE3
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Script_01_581E_Mode03_ViewAlbum_State0F
 ; ================================================================================================================
 ; C: hFFE3-hFFE4 + the next word
 ScriptCmd_AddE3::
@@ -2935,16 +3486,78 @@ ScriptCmd_AddE3::
 ; C: read in the runs by ScriptSlots_Run, ScriptSlots_Add, ScriptCmd_SetE1; first read on the screen
 ; Mode03_ViewAlbum_State0F (trace/read_screens_kitty*.npz)
 Script_01_581E_Mode03_ViewAlbum_State0F::
-    db $0c, $59, $01, $19, $59, $98, $1e, $59, $10, $01, $11, $59, $84, $00, $fc, $58
-    db $0e, $02, $80, $f2, $57, $09, $58, $20, $00, $01, $59, $2f, $58, $02, $58, $dc
-    db $58, $1e, $58, $69, $59, $0c, $59, $01, $19, $59, $98, $1e, $59, $10, $01, $11
-    db $59, $24, $02, $fc, $58, $0e, $02, $80, $f2, $57, $09, $58, $e0, $ff, $01, $59
-    db $54, $58, $02, $58, $dc, $58, $43, $58, $69, $59, $0c, $59, $01, $19, $59, $98
-    db $1e, $59, $01, $0e, $11, $59, $84, $00, $fc, $58, $10, $02, $80, $f2, $57, $09
-    db $58, $01, $00, $01, $59, $79, $58, $02, $58, $dc, $58, $68, $58, $69, $59, $0c
-    db $59, $01, $19, $59, $98, $1e, $59, $01, $0e, $11, $59, $93, $00, $fc, $58, $10
-    db $02, $80, $f2, $57, $09, $58, $ff, $ff, $01, $59, $9e, $58, $02, $58, $dc, $58
-    db $8d, $58, $69, $59
+    dw ScriptCmd_SetE8
+    db $01
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $10, $01
+    dw ScriptCmd_SetE3
+    db $84, $00
+    dw ScriptCmd_SetLoop
+    db $0e, $02, $80, $f2, $57
+    dw ScriptCmd_AddE3
+    db $20, $00
+    dw ScriptCmd_Loop
+    dw Script_01_581E_Mode03_ViewAlbum_State0F + $11
+    dw ScriptCmd_SetD8E0FF
+    dw ScriptCmd_End
+    dw Script_01_581E_Mode03_ViewAlbum_State0F
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE8
+    db $01
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $10, $01
+    dw ScriptCmd_SetE3
+    db $24, $02
+    dw ScriptCmd_SetLoop
+    db $0e, $02, $80, $f2, $57
+    dw ScriptCmd_AddE3
+    db $e0, $ff
+    dw ScriptCmd_Loop
+    dw Script_01_581E_Mode03_ViewAlbum_State0F + $36
+    dw ScriptCmd_SetD8E0FF
+    dw ScriptCmd_End
+    dw Script_01_581E_Mode03_ViewAlbum_State0F + $25
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE8
+    db $01
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $01, $0e
+    dw ScriptCmd_SetE3
+    db $84, $00
+    dw ScriptCmd_SetLoop
+    db $10, $02, $80, $f2, $57
+    dw ScriptCmd_AddE3
+    db $01, $00
+    dw ScriptCmd_Loop
+    dw Script_01_581E_Mode03_ViewAlbum_State0F + $5B
+    dw ScriptCmd_SetD8E0FF
+    dw ScriptCmd_End
+    dw Script_01_581E_Mode03_ViewAlbum_State0F + $4A
+    dw ScriptCmd_Ret5969
+    dw ScriptCmd_SetE8
+    db $01
+    dw ScriptCmd_SetE5
+    db $98
+    dw ScriptCmd_SetE1
+    db $01, $0e
+    dw ScriptCmd_SetE3
+    db $93, $00
+    dw ScriptCmd_SetLoop
+    db $10, $02, $80, $f2, $57
+    dw ScriptCmd_AddE3
+    db $ff, $ff
+    dw ScriptCmd_Loop
+    dw Script_01_581E_Mode03_ViewAlbum_State0F + $80
+    dw ScriptCmd_SetD8E0FF
+    dw ScriptCmd_End
+    dw Script_01_581E_Mode03_ViewAlbum_State0F + $6F
+    dw ScriptCmd_Ret5969
 
 
 ; ================================================================================================================
@@ -2952,7 +3565,7 @@ Script_01_581E_Mode03_ViewAlbum_State0F::
 ; Hello Kitty Pocket Camera: {id, channel 0-3}: the sound id into $D060 / $D068 / $D070 / $D078.
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_Inline
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_FlowerScript, Script_01_5703_Mode0C_RecordBook_State01
 ; ================================================================================================================
 ; C: {id, channel 0-3}: the sound id into $D060 / $D068 / $D070 / $D078
 ScriptCmd_Sound::
@@ -3046,7 +3659,10 @@ jr_001_58d7:
 ; Hello Kitty Pocket Camera: HFFDA-hFFDB = 0 (the slot is free), stops.
 ; -- cross-references, generated from the code --
 ; Writes: hPuzzle15_ScriptSetMapPtrPrev_FFDB, hRecordBook_VineFrame_FFDA
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Leftover_01_5198, Script_01_5000_Mode10_ScratchCard_State02,
+;     Script_01_5046_Puzzle15_ScriptSetPtrByItem, Script_01_5074_Mode0F_FifteenPuzzle_State05,
+;     Script_01_524A_Mode11_StrawberryChannel_State08, Script_01_54FE_Mode0A_NameCard_State03,
+;     Script_01_55E8_Mode0A_NameCard_State03, Script_01_5703_Mode0C_RecordBook_State01 (+ 1 more)
 ; ================================================================================================================
 ; C: hFFDA-hFFDB = 0 (the slot is free), stops
 ScriptCmd_End::
@@ -3064,7 +3680,8 @@ ScriptCmd_End::
 ; ScriptCmd_Wait
 ; Hello Kitty Pocket Camera: BC = the next word (frames to wait), stops for this frame.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_FlowerScript, Script_01_5074_Mode0F_FifteenPuzzle_State05,
+;     Script_01_524A_Mode11_StrawberryChannel_State08
 ; ================================================================================================================
 ; C: BC = the next word (frames to wait), stops for this frame
 ScriptCmd_Wait::
@@ -3084,6 +3701,8 @@ ScriptCmd_Wait::
 ; Hello Kitty Pocket Camera: HL = the next word.
 ; -- cross-references, generated from the code --
 ; Jumped to from: ScriptCmd_Loop
+; Listed in: RecordBook_VineErased, RecordBook_VineExchanged, RecordBook_VinePrinted, RecordBook_VineReceived,
+;     RecordBook_VineTaken, Script_01_5443_Menu_ScriptOnItemChange
 ; ================================================================================================================
 ; C: HL = the next word
 ScriptCmd_Jump::
@@ -3100,7 +3719,8 @@ ScriptCmd_Jump::
 ; Hello Kitty Pocket Camera: HFFE9 = the next byte.
 ; -- cross-references, generated from the code --
 ; Writes: hScriptCmd_Loop_FFE9
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Leftover_01_5198, Script_01_510A_Mode0F_FifteenPuzzle_State0A,
+;     Script_01_581E_Mode03_ViewAlbum_State0F
 ; ================================================================================================================
 ; C: hFFE9 = the next byte
 ScriptCmd_SetLoop::
@@ -3117,7 +3737,8 @@ ScriptCmd_SetLoop::
 ; -- cross-references, generated from the code --
 ; Reads: hScriptCmd_Loop_FFE9
 ; Writes: hScriptCmd_Loop_FFE9
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Leftover_01_5198, RecordBook_FlowerScript, Script_01_510A_Mode0F_FifteenPuzzle_State0A,
+;     Script_01_5703_Mode0C_RecordBook_State01, Script_01_581E_Mode03_ViewAlbum_State0F
 ; ================================================================================================================
 ; C: hFFE9 - 1; jumps to the next word while not 0
 ScriptCmd_Loop::
@@ -3138,7 +3759,10 @@ ScriptCmd_Loop::
 ; Hello Kitty Pocket Camera: HFFE8 = the next byte.
 ; -- cross-references, generated from the code --
 ; Writes: hScriptCmd_SetE8_FFE8
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A, RecordBook_FlowerScript,
+;     Script_01_5000_Mode10_ScratchCard_State02, Script_01_5046_Puzzle15_ScriptSetPtrByItem,
+;     Script_01_5074_Mode0F_FifteenPuzzle_State05, Script_01_524A_Mode11_StrawberryChannel_State08,
+;     Script_01_5443_Menu_ScriptOnItemChange, Script_01_54FE_Mode0A_NameCard_State03 (+ 2 more)
 ; ================================================================================================================
 ; C: hFFE8 = the next byte
 ScriptCmd_SetE8::
@@ -3154,7 +3778,9 @@ ScriptCmd_SetE8::
 ; Hello Kitty Pocket Camera: HFFE3-hFFE4 = the next word.
 ; -- cross-references, generated from the code --
 ; Writes: hScriptCmd_AddE3_B_FFE4, hScriptCmd_AddE3_FFE3
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A, RecordBook_VineErased, RecordBook_VineExchanged,
+;     RecordBook_VinePrinted, RecordBook_VineReceived, RecordBook_VineTaken,
+;     Script_01_524A_Mode11_StrawberryChannel_State08, Script_01_5443_Menu_ScriptOnItemChange (+ 3 more)
 ; ================================================================================================================
 ; C: hFFE3-hFFE4 = the next word
 ScriptCmd_SetE3::
@@ -3172,7 +3798,10 @@ ScriptCmd_SetE3::
 ; Hello Kitty Pocket Camera: HFFE5 = the next byte.
 ; -- cross-references, generated from the code --
 ; Writes: hScriptCmd_SetE5_FFE5
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A, RecordBook_FlowerScript,
+;     Script_01_5000_Mode10_ScratchCard_State02, Script_01_5046_Puzzle15_ScriptSetPtrByItem,
+;     Script_01_5074_Mode0F_FifteenPuzzle_State05, Script_01_524A_Mode11_StrawberryChannel_State08,
+;     Script_01_5443_Menu_ScriptOnItemChange, Script_01_54FE_Mode0A_NameCard_State03 (+ 2 more)
 ; ================================================================================================================
 ; C: hFFE5 = the next byte
 ScriptCmd_SetE5::
@@ -3188,7 +3817,10 @@ ScriptCmd_SetE5::
 ; Hello Kitty Pocket Camera: HFFE1-hFFE2 = the next word.
 ; -- cross-references, generated from the code --
 ; Writes: hScriptCmd_SetE1_FFE2, hScriptSlot_StartScript_FFE1
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A, RecordBook_FlowerScript,
+;     Script_01_5000_Mode10_ScratchCard_State02, Script_01_5046_Puzzle15_ScriptSetPtrByItem,
+;     Script_01_5074_Mode0F_FifteenPuzzle_State05, Script_01_524A_Mode11_StrawberryChannel_State08,
+;     Script_01_5443_Menu_ScriptOnItemChange, Script_01_54FE_Mode0A_NameCard_State03 (+ 2 more)
 ; ================================================================================================================
 ; C: hFFE1-hFFE2 = the next word
 ScriptCmd_SetE1::
@@ -3210,7 +3842,7 @@ ScriptCmd_SetE1::
 ; -- cross-references, generated from the code --
 ; Reads: hScriptCmd_AddEC_FFEC
 ; Writes: hScriptCmd_AddEC_FFEC
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_FlowerScript, Script_01_5703_Mode0C_RecordBook_State01
 ; ================================================================================================================
 ; C: hFFEC + the next byte
 ScriptCmd_AddEC::
@@ -3229,7 +3861,7 @@ ScriptCmd_AddEC::
 ; -- cross-references, generated from the code --
 ; Reads: hScriptCmd_AddE3_B_FFE4, hScriptCmd_AddE3_FFE3
 ; Writes: hScriptCmd_AddE3_B_FFE4, hScriptCmd_AddE3_FFE3
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: RecordBook_FlowerScript, Script_01_5703_Mode0C_RecordBook_State01
 ; ================================================================================================================
 ; C: hFFE3-hFFE4 + the next word (as 01:5809)
 ScriptCmd_AddE3_B::
@@ -3258,7 +3890,8 @@ ScriptCmd_AddE3_B::
 ; Hello Kitty Pocket Camera: Reads the byte at the address of the next word and jumps through the word table that
 ; follows.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A, Script_01_5000_Mode10_ScratchCard_State02,
+;     Script_01_524A_Mode11_StrawberryChannel_State08, Script_01_5443_Menu_ScriptOnItemChange
 ; ================================================================================================================
 ; C: reads the byte at the address of the next word and jumps through the word table that follows
 ScriptCmd_JumpByByte::
@@ -3285,7 +3918,9 @@ ScriptCmd_JumpByByte::
 ; ScriptCmd_Ret5969
 ; Hello Kitty Pocket Camera: Script command: a lone return.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A, Script_01_5046_Puzzle15_ScriptSetPtrByItem,
+;     Script_01_5074_Mode0F_FifteenPuzzle_State05, Script_01_524A_Mode11_StrawberryChannel_State08,
+;     Script_01_581E_Mode03_ViewAlbum_State0F
 ; ================================================================================================================
 ; C: ret
 ScriptCmd_Ret5969::
@@ -3967,7 +4602,8 @@ jr_001_6968:
 Print_LoadFrameGfx::
     call Copy_FarInline                           ; $6969
 
-    db $00, $5c, $26, $00, $c4, $00, $09
+    dwb Gfx_26_5C00_Mode03_ViewAlbum_State0A
+    db $00, $c4, $00, $09
 
     ld a, [wMode03_State02_D933]                  ; $6973
     and $01                                       ; $6976
@@ -3975,14 +4611,16 @@ Print_LoadFrameGfx::
 
     call Copy_FarInline                           ; $697A
 
-    db $00, $60, $0d, $00, $c0, $00, $04
+    dwb Gfx_0D_6000_Mode03_ViewAlbum_State0A
+    db $00, $c0, $00, $04
 
     jr jr_001_6990                                ; $6984
 
 jr_001_6986:
     call Copy_FarInline                           ; $6986
 
-    db $00, $64, $0d, $00, $c0, $60, $04
+    dwb Gfx_0D_6400_Mode03_ViewAlbum_State0A
+    db $00, $c0, $60, $04
 
 jr_001_6990:
     ret                                           ; $6990
@@ -4017,7 +4655,8 @@ Print_LoadItemPicture::
     call Copy_DEtoHL                              ; $69A7
     call Copy_FarInline                           ; $69AA
 
-    db $00, $7f, $0b, $00, $ca, $00, $01
+    dwb Gfx_0B_7F00_Mode0A_NameCard_State00
+    db $00, $ca, $00, $01
 
     ld a, [wCardBackgroundSel]                    ; $69B4
     ld c, $06                                     ; $69B7
@@ -4048,27 +4687,43 @@ Print_LoadItemPicture::
 ; Print_LoadItemPicture_Tbl69DD
 ; -- cross-references, generated from the code --
 ; Data: 90 bytes
-; Shown on: mode $06 state $16
-; Address taken by: Print_LoadItemPicture
+; Shown on: mode $06 state $10, mode $06 state $11, mode $06 state $12, mode $06 state $13, mode $06 state $14,
+;     mode $06 state $15 (+ 2 more)
+; Address taken by: Mode06_State10, Mode06_State11, Mode06_State12, Mode06_State13, Mode06_State14,
+;     Mode06_State15, Mode06_State16, Mode06_State17 (+ 1 more)
 ; ================================================================================================================
 ; C: named by the code of Print_LoadItemPicture (01:6999); read in the runs by Print_LoadItemPicture,
 ; PrintScript_NextState, Mode06_State1A; first read on the screen Mode06_Printing_State16
 ; (trace/read_screens_kitty*.npz)
 Print_LoadItemPicture_Tbl69DD::
-    db $30
-    dw ObjScript_02_5FF8_Mode02_TakePhotos_State08 + $CA
-    db $c4, $90, $c6
+    db $30, $c2, $60, $c4, $90, $c6
     dwb Gfx_2F_6B70_Mode0A_NameCard_State01
-    db $40, $7e, $28, $c0, $66, $2c, $40, $7e, $2b
+    dw Gfx_28_4000_Mode11_StrawberryChannel_State07 + $3E40
+    db BANK(Gfx_28_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $26C0
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Gfx_2B_4000_Mode11_StrawberryChannel_State07 + $3E40
+    db BANK(Gfx_2B_4000_Mode11_StrawberryChannel_State07)
     dwb Gfx_27_75E0_Mode0A_NameCard_State03
-    db $40, $7e, $22
+    dw Map_22_7D40_Mode0B_NameCardEdit_State0A + $100
+    db BANK(Map_22_7D40_Mode0B_NameCardEdit_State0A)
     dwb Gfx_26_6B80_Mode0A_NameCard_State01
-    db $40, $7e, $26, $60, $7a, $2f
+    dw Map_26_7C20_Mode0A_NameCard_State01 + $220
+    db BANK(Map_26_7C20_Mode0A_NameCard_State01)
+    dw Gfx_2F_6B70_Mode0A_NameCard_State01 + $EF0
+    db BANK(Gfx_2F_6B70_Mode0A_NameCard_State01)
     dwb Gfx_1C_7E40_Mode0A_NameCard_State03
-    db $20, $5d, $2c, $40, $7e, $29, $20, $58, $2c, $40, $7e, $2a, $00, $80, $ff, $1b
-    db $22, $24, $00, $80, $ff, $1b, $22, $25, $01, $50, $ff, $1b, $22, $26, $01, $80
-    db $ff, $1b, $22, $27, $01, $80, $ff, $1c, $22, $28, $00, $60, $ff, $1d, $22, $29
-    db $01, $00, $fe, $1e, $22, $2a
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $1D20
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Gfx_29_4000_Mode11_StrawberryChannel_State07 + $3E40
+    db BANK(Gfx_29_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $1820
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $3E40
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    db $00, $80, $ff, $1b, $22, $24, $00, $80, $ff, $1b, $22, $25, $01, $50, $ff, $1b
+    db $22, $26, $01, $80, $ff, $1b, $22, $27, $01, $80, $ff, $1c, $22, $28, $00, $60
+    db $ff, $1d, $22, $29, $01, $00, $fe, $1e, $22, $2a
 
 
 ; ================================================================================================================
@@ -4154,11 +4809,13 @@ Mode06_State00::
     ; Objects and scripts cleared, two far copies.
     call Copy_FarInline                           ; $6A79
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $6A83
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     ; Both return points here; the key repeat; the print variables cleared.
     ld b, MODE_PRINTING                           ; $6A8D
@@ -5223,11 +5880,11 @@ jr_001_6f95:
     ld [wPrintSrcTable + $1], a                   ; $6FA1
     ld a, $00                                     ; $6FA4
     ld [wPrintSrcTable + $2], a                   ; $6FA6
-    ld a, $0d                                     ; $6FA9
+    ld a, (Print_LoadItemPicture_Tbl69DD + $30) & $FF ; $6FA9
 
     ; The print script, then the printing screen (state $18).
     ld [wPrintScript_NextState_D93B], a           ; $6FAB
-    ld a, $6a                                     ; $6FAE
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $30) >> 8) & $FF ; $6FAE
     ld [wPrintScript_NextState_D93C], a           ; $6FB0
     jp Mode06_State18                             ; $6FB3
 
@@ -5292,11 +5949,11 @@ Mode06_State11::
 
     ; The wild frame's strips chosen.
     call PrintFrame_Select                        ; $700D
-    ld a, $13                                     ; $7010
+    ld a, (Print_LoadItemPicture_Tbl69DD + $36) & $FF ; $7010
 
     ; The print script, then the printing screen (state $18).
     ld [wPrintScript_NextState_D93B], a           ; $7012
-    ld a, $6a                                     ; $7015
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $36) >> 8) & $FF ; $7015
     ld [wPrintScript_NextState_D93C], a           ; $7017
     jp Mode06_State18                             ; $701A
 
@@ -5339,9 +5996,9 @@ jr_001_702d:
     ld [wMode06_State10_D380], a                  ; $7047
     ld a, $00                                     ; $704A
     ld [wMode06_State10_D381], a                  ; $704C
-    ld a, $19                                     ; $704F
+    ld a, (Print_LoadItemPicture_Tbl69DD + $3C) & $FF ; $704F
     ld [wPrintScript_NextState_D93B], a           ; $7051
-    ld a, $6a                                     ; $7054
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $3C) >> 8) & $FF ; $7054
     ld [wPrintScript_NextState_D93C], a           ; $7056
     ld a, $19                                     ; $7059
     ldh [hState], a                               ; $705B
@@ -5397,9 +6054,9 @@ jr_001_7099:
     ld [wMode06_State10_D381], a                  ; $709B
 
 jr_001_709e:
-    ld a, $1f                                     ; $709E
+    ld a, (Print_LoadItemPicture_Tbl69DD + $42) & $FF ; $709E
     ld [wPrintScript_NextState_D93B], a           ; $70A0
-    ld a, $6a                                     ; $70A3
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $42) >> 8) & $FF ; $70A3
     ld [wPrintScript_NextState_D93C], a           ; $70A5
     ld a, $19                                     ; $70A8
     ldh [hState], a                               ; $70AA
@@ -5465,11 +6122,11 @@ Mode06_State14::
     ld [wPrintSrcTable + $1], a                   ; $70FE
     ld a, $00                                     ; $7101
     ld [wPrintSrcTable + $2], a                   ; $7103
-    ld a, $0d                                     ; $7106
+    ld a, (Print_LoadItemPicture_Tbl69DD + $30) & $FF ; $7106
 
     ; The print script.
     ld [wPrintScript_NextState_D93B], a           ; $7108
-    ld a, $6a                                     ; $710B
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $30) >> 8) & $FF ; $710B
     ld [wPrintScript_NextState_D93C], a           ; $710D
     jp Mode06_State18                             ; $7110
 
@@ -5518,9 +6175,9 @@ jr_001_7123:
     ld b, BANK(Text_CopyBigLine)                  ; $714B
     ld hl, Text_CopyBigLine                       ; $714D
     call Far_Call                                 ; $7150
-    ld a, $25                                     ; $7153
+    ld a, (Print_LoadItemPicture_Tbl69DD + $48) & $FF ; $7153
     ld [wPrintScript_NextState_D93B], a           ; $7155
-    ld a, $6a                                     ; $7158
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $48) >> 8) & $FF ; $7158
     ld [wPrintScript_NextState_D93C], a           ; $715A
     ld a, $19                                     ; $715D
     ldh [hState], a                               ; $715F
@@ -5574,11 +6231,11 @@ Mode06_State16::
 
     ; The card's picture.
     call Print_LoadItemPicture                    ; $719B
-    ld a, $2b                                     ; $719E
+    ld a, (Print_LoadItemPicture_Tbl69DD + $4E) & $FF ; $719E
 
     ; The print script.
     ld [wPrintScript_NextState_D93B], a           ; $71A0
-    ld a, $6a                                     ; $71A3
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $4E) >> 8) & $FF ; $71A3
     ld [wPrintScript_NextState_D93C], a           ; $71A5
 
     ; Name, birthday, blood type and sex drawn into the print buffer; the printing screen.
@@ -5637,7 +6294,8 @@ jr_001_71db:
     ld [wMode06_State10_D381], a                  ; $71FB
     call Copy_FarInline                           ; $71FE
 
-    db $00, $78, $1e, $00, $c0, $00, $04
+    dwb Gfx_1E_7800_Mode00_BootAndTitle_State04
+    db $00, $c0, $00, $04
 
     ld a, $b0                                     ; $7208
     ld [wPrint_StreamFromD3F4], a                 ; $720A
@@ -5645,9 +6303,9 @@ jr_001_71db:
     ld [wPrint_StreamFromD3F4_D3F5], a            ; $720F
     ld a, $31                                     ; $7212
     ld [wPrint_SetFrameSide_D3F6], a              ; $7214
-    ld a, $31                                     ; $7217
+    ld a, (Print_LoadItemPicture_Tbl69DD + $54) & $FF ; $7217
     ld [wPrintScript_NextState_D93B], a           ; $7219
-    ld a, $6a                                     ; $721C
+    ld a, ((Print_LoadItemPicture_Tbl69DD + $54) >> 8) & $FF ; $721C
     ld [wPrintScript_NextState_D93C], a           ; $721E
     ld a, $19                                     ; $7221
     ldh [hState], a                               ; $7223
@@ -5671,11 +6329,13 @@ jr_001_71db:
 Mode06_State18::
     call Copy_FarInline                           ; $7226
 
-    db $00, $68, $0e, $00, $80, $00, $18
+    dwb Gfx_0E_6800_Mode06_Printing_State18
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $7230
 
-    db $b0, $67, $2f, $00, $98, $c0, $01
+    dwb Gfx_2F_67B0_Mode06_Printing_State18
+    db $00, $98, $c0, $01
 
     ld a, [wPrintScript_NextState_D93B]           ; $723A
     ld l, a                                       ; $723D
@@ -5687,14 +6347,16 @@ Mode06_State18::
 
     call Copy_FarInline                           ; $7246
 
-    db $70, $6a, $2f, $00, $9c, $80, $00
+    dwb Map_2F_6A70_Mode06_Printing_State18
+    db $00, $9c, $80, $00
 
     jr jr_001_725c                                ; $7250
 
 jr_001_7252:
     call Copy_FarInline                           ; $7252
 
-    db $70, $69, $2f, $00, $9c, $80, $00
+    dwb Gfx_2F_6970_Mode06_Printing_State18
+    db $00, $9c, $80, $00
 
 jr_001_725c:
     xor a                                         ; $725C
@@ -5731,11 +6393,13 @@ jr_001_725c:
 Mode06_State19::
     call Copy_FarInline                           ; $7283
 
-    db $00, $68, $0e, $00, $80, $00, $18
+    dwb Gfx_0E_6800_Mode06_Printing_State18
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $728D
 
-    db $b0, $67, $2f, $00, $98, $c0, $01
+    dwb Gfx_2F_67B0_Mode06_Printing_State18
+    db $00, $98, $c0, $01
 
     ld a, [wPrintScript_NextState_D93B]           ; $7297
     ld l, a                                       ; $729A
@@ -5747,14 +6411,16 @@ Mode06_State19::
 
     call Copy_FarInline                           ; $72A3
 
-    db $70, $6a, $2f, $00, $9c, $80, $00
+    dwb Map_2F_6A70_Mode06_Printing_State18
+    db $00, $9c, $80, $00
 
     jr jr_001_72b9                                ; $72AD
 
 jr_001_72af:
     call Copy_FarInline                           ; $72AF
 
-    db $70, $69, $2f, $00, $9c, $80, $00
+    dwb Gfx_2F_6970_Mode06_Printing_State18
+    db $00, $9c, $80, $00
 
 jr_001_72b9:
     call Lcd_SetupInlineNoIE                      ; $72B9

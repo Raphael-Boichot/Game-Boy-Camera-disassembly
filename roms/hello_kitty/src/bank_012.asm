@@ -24,7 +24,7 @@ Font8x16Thin_Bank12::
 ; bytes read), copied to $8000 by `NameCardEdit_LoadKanaPage` for the page in
 ; `wNameCardEdit_PhotoCursorUpdate_D982`.
 ; -- cross-references, generated from the code --
-; Address taken by: NameCardEdit_LoadKanaPage
+; Address taken by: Jump_007_65d7, Mode14_State01, NameCardEdit_LoadKanaPage
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen Mode0B_NameCardEdit_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

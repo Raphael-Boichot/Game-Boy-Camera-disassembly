@@ -1326,4 +1326,12 @@ bank,start,end,type,width,note
 05,5325,5425,data,8,Stamp_VariantTbls: 8-byte variant records (hand 2026-12-15)
 05,5425,5465,data,8,Stamp_CategoryRecords: 8-byte records (hand 2026-12-15)
 07,4AA3,4E4B,data,3,"StrawberryCh_PieceRecords: 3-byte records {address, bank} (hand 2026-12-15)"
-07,4E4B,4E59,data,2,StrawberryCh_ChannelPieceTbl: one word per channel (hand 2026-12-15)
+07,4E4B,4E59,data,14,StrawberryCh_ChannelPieceTbl: one word per channel (hand 2026-12-15; one byte row so that the pointer words of rom_operands_manual_kitty.csv are written as labels
+04,4000,4100,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"
+04,4100,4200,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"
+04,4200,4300,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"
+04,4300,4400,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"
+04,4400,4500,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"
+04,4500,4600,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"
+04,4600,4700,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"
+04,4700,4800,data,16,"one 256-byte table of the camera effects (page-aligned, read with HIGH(); hand 2026-12-17)"

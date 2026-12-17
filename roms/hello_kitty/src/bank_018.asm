@@ -95,8 +95,9 @@ Frame_18_5180_WildFrameSides::
 ; Gfx_18_5800_Unused_Mode18_State00
 ; -- cross-references, generated from the code --
 ; Data: binary (6145 bytes, INCBIN)
-; Shown on: mode $06 state $23
+; Shown on: mode $06 state $23, mode $1B state $00
 ; Address taken by: Mode06_State23
+; Listed in: Mode1B_State00
 ; ================================================================================================================
 ; C: named by the code of Unused_Mode18_State00, Mode1B_State00 (06:4133 07:40A3); read in the runs by
 ; Vram_CopyHBlank; first read on the screen Mode06_Printing_State23 (trace/read_screens_kitty*.npz); kind T_UI from

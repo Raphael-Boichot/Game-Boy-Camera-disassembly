@@ -66,7 +66,8 @@ Map_1C_7A40_Mode03_ViewAlbum_State03::
 ; Gfx_1C_7E40_Mode0A_NameCard_State03
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
-; Shown on: mode $06 state $16
+; Shown on: mode $06 state $10, mode $06 state $11, mode $06 state $12, mode $06 state $13, mode $06 state $14,
+;     mode $06 state $15 (+ 2 more)
 ; Listed in: Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by Map_CopyColumnToD810, Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State03

@@ -12,7 +12,7 @@ SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 ; the piece table by `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
 ; `Copy_PictureHalfRows`. This label holds the five pieces $30:4000, $4380, $4700, $4A80 and $4E00.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: FrameCorner_Draw_Tbl41CE
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
@@ -316,7 +316,9 @@ Frame_30_4000_Mode02_TakePhotos_State01::
 ; Frame_30_5180_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (9864 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 19 more)
+; Listed in: FrameCorner_Draw_Tbl41CE, Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
@@ -327,7 +329,9 @@ Frame_30_5180_Mode02_TakePhotos_State01::
 ; Gfx_30_7808_Mode02_TakePhotos_State08
 ; -- cross-references, generated from the code --
 ; Data: binary (1944 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 18 more)
+; Listed in: Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of

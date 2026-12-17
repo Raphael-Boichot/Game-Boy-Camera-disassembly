@@ -763,7 +763,7 @@ Leftover_02_4628::
 ; ObjScript_02_4654_Mode07_Exchange_State02
 ; -- cross-references, generated from the code --
 ; Data: 212 bytes
-; Shown on: mode $06 state $23, mode $07 state $00, mode $0C state $00, mode $1B state $00
+; Shown on: mode $06 state $23, mode $07 state $00, mode $1B state $00
 ; Listed in: ObjScript_02_70A8_Mode06_Printing_State24, ObjScript_02_7190_Mode06_Printing_State24,
 ;     ObjScript_02_734F_Mode06_Printing_State2A, ObjScript_02_7C2A_Mode07_Exchange_State02,
 ;     ObjScript_02_7C3F_Mode07_Exchange_State02, ObjScript_02_7C68_Mode07_Exchange_State02
@@ -4210,7 +4210,7 @@ Scratch_ObjCountdown::
 ; Data: 13 bytes
 ; Shown on: mode $10 state $00, mode $10 state $01, mode $10 state $03
 ; Address taken by: Mode10_State00, Mode10_State01
-; Listed in: ObjScript_02_56A9_Mode10_ScratchCard_State02, RecordBook_FlowerScript
+; Listed in: ObjScript_02_56A9_Mode10_ScratchCard_State02
 ; ================================================================================================================
 ; C: read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen
 ; Mode10_ScratchCard_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
@@ -4832,7 +4832,6 @@ Obj_SetD8E0One_B::
 ; Shown on: mode $04 state $00, mode $0E state $07 (15 puzzle: 25 Kitts a play - play?), mode $0E state $0E, mode
 ;     $0E state $13 (Scratch card: 10 Kitts a card - try?), mode $0E state $19
 ; Address taken by: KittHost_PayPuzzle, KittHost_PayScratch, Mode04_State00, Mode0E_State0E, Mode0E_State19
-; Listed in: Stamp_CursorTbls
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, PlayMenu_CursorUpdate; first read on the screen
 ; Mode0E_KittGamesHost_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of
@@ -6084,9 +6083,8 @@ FramePick_LoadAndHide::
 ; -- cross-references, generated from the code --
 ; Data: 208 bytes
 ; Shown on: mode $02 state $00, mode $02 state $07, mode $02 state $08, mode $02 state $0B, mode $03 state $07,
-;     mode $06 state $03 (Printing: choose the print frame (Left / Right)) (+ 1 more)
+;     mode $06 state $03 (Printing: choose the print frame (Left / Right))
 ; Address taken by: Jump_005_5159, Mode03_State07, Mode06_State03
-; Listed in: Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
@@ -9522,9 +9520,8 @@ Obj_ScriptNop::
 ; ObjScript_02_734F_Mode06_Printing_State2A
 ; -- cross-references, generated from the code --
 ; Data: 37 bytes
-; Shown on: mode $06 state $23, mode $0C state $00
+; Shown on: mode $06 state $23
 ; Address taken by: Mode06_State23
-; Listed in: RecordBook_VineTaken
 ; ================================================================================================================
 ; C: read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen
 ; Mode06_Printing_State2A (trace/read_screens_kitty*.npz)
@@ -11334,7 +11331,7 @@ NameCardEdit_ObjLoadField::
 ; Shown on: mode $0B state $00, mode $0B state $01, mode $0B state $03, mode $0B state $07, mode $0B state $09,
 ;     mode $0B state $0B (+ 2 more)
 ; Address taken by: Mode0B_State03, Mode0B_State07, Mode0B_State09, Mode0B_State0B, Mode0B_State0D
-; Listed in: KittHost_TextStep_Tbl6395, ObjScript_02_7BC2_Mode0B_NameCardEdit_State10
+; Listed in: ObjScript_02_7BC2_Mode0B_NameCardEdit_State10
 ; ================================================================================================================
 ; C: read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen
 ; Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of

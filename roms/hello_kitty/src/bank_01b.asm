@@ -587,7 +587,8 @@ Leftover_1B_6DA2::
 ; Map_1B_6E00_Mode0E_KittGamesHost_State00
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0E state $00
+; Listed in: Mode0E_State00
 ; ================================================================================================================
 ; C: named by the code of Mode0E_State00 (07:678A); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode0E_KittGamesHost_State00 (trace/read_screens_kitty*.npz); kind MAP from the evidence of
@@ -630,7 +631,8 @@ Leftover_1B_74A0::
 ; Map_1B_7600_Mode0E_KittGamesHost_State01
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0E state $01
+; Listed in: Mode0E_State01
 ; ================================================================================================================
 ; C: named by the code of Mode0E_State01 (07:67CB); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz); kind MAP from the evidence of

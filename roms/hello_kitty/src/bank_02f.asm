@@ -9,7 +9,8 @@ SECTION "ROM Bank $02f", ROMX[$4000], BANK[$2f]
 ; Frame_2F_4000_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (7168 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0F state $00
+; Listed in: FrameCorner_Draw_Tbl41CE
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
@@ -20,7 +21,9 @@ Frame_2F_4000_Mode02_TakePhotos_State01::
 ; Gfx_2F_5C00_Mode02_TakePhotos_State08
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 94 tiles (1504 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 18 more)
+; Listed in: FrameRec_LoadMap_Tbl6AC5, Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of
@@ -32,7 +35,9 @@ Gfx_2F_5C00_Mode02_TakePhotos_State08::
 ; Leftover_2F_61E0_Tiles
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 93 tiles (1488 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 18 more)
+; Listed in: Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; I: leftover: 512 bytes (2F:61E0-63DF), 32 tiles, white kana and icons on black, drawn as 2bpp tiles; their $FF rows
 ; are black; no run reads them and no code names them
@@ -43,7 +48,8 @@ Leftover_2F_61E0_Tiles::
 ; Gfx_2F_67B0_Mode06_Printing_State18
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 28 tiles (448 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $18, mode $06 state $19
+; Listed in: Mode06_State18, Mode06_State19
 ; ================================================================================================================
 ; C: named by the code of Mode06_State18, Mode06_State19 (01:7230 01:728D); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode14_MessageScreen_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
@@ -55,7 +61,8 @@ Gfx_2F_67B0_Mode06_Printing_State18::
 ; Gfx_2F_6970_Mode06_Printing_State18
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 5 tiles (80 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $18, mode $06 state $19
+; Listed in: Mode06_State18, Mode06_State19
 ; ================================================================================================================
 ; C: named by the code of Mode06_State18, Mode06_State19 (01:7252 01:72AF); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode14_MessageScreen_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
@@ -103,7 +110,8 @@ Map_2F_6A10_Mode06_Printing_State1F::
 ; Map_2F_6A70_Mode06_Printing_State18
 ; -- cross-references, generated from the code --
 ; Data: tile map, 8 rows of 32 (256 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $18, mode $06 state $19
+; Listed in: Mode06_State18, Mode06_State19
 ; ================================================================================================================
 ; C: named by the code of Mode06_State18, Mode06_State19 (01:7246 01:72A3); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode06_Printing_State1C (trace/read_screens_kitty*.npz); kind MAP from the evidence of
@@ -115,8 +123,9 @@ Map_2F_6A70_Mode06_Printing_State18::
 ; Gfx_2F_6B70_Mode0A_NameCard_State01
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 329 tiles (5264 bytes, INCBIN)
-; Shown on: mode $06 state $16
-; Listed in: Print_LoadItemPicture_Tbl69DD
+; Shown on: mode $06 state $10, mode $06 state $11, mode $06 state $12, mode $06 state $13, mode $06 state $14,
+;     mode $06 state $15 (+ 2 more)
+; Listed in: FrameRec_LoadMap_Tbl6AC5, FrameRec_LoadTiles_Tbl6AAD, Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State01
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

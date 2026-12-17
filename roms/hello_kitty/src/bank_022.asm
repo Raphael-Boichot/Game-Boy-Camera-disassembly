@@ -9,6 +9,7 @@ SECTION "ROM Bank $022", ROMX[$4000], BANK[$22]
 ; Gfx_22_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
+; Shown on: mode $11 state $00, mode $11 state $04
 ; Listed in: StrawberryCh_PieceRecords
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07
@@ -32,7 +33,8 @@ Map_22_4E00_Mode03_ViewAlbum_State13::
 ; Map_22_5A40_Mode03_ViewAlbum_State00
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $03 state $00, mode $03 state $01
+; Listed in: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: named by the code of Mode03_State00, Mode03_State01 (05:6FAE 05:70EB); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of
@@ -44,7 +46,8 @@ Map_22_5A40_Mode03_ViewAlbum_State00::
 ; Map_22_5E40_Mode03_ViewAlbum_State01
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $03 state $00, mode $03 state $01
+; Listed in: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: named by the code of Mode03_State01, Mode03_State00 (05:70D1 05:6FBA 05:70F7); read in the runs by Copy_DEtoHL;
 ; first read on the screen Mode03_ViewAlbum_State00 (trace/read_screens_kitty*.npz); kind MAP from the evidence of
@@ -56,7 +59,8 @@ Map_22_5E40_Mode03_ViewAlbum_State01::
 ; Gfx_22_6240_Mode03_ViewAlbum_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 97 tiles (1552 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $03 state $00, mode $03 state $01
+; Listed in: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: named by the code of Mode03_State00, Mode03_State01 (05:6F9B 05:70DB); read in the runs by Copy_DEtoHL,
 ; Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind T_UI from
@@ -80,8 +84,9 @@ Gfx_22_6850_Mode05_StampWindow_State06::
 ; Map_22_7240_NameCardEdit_RedrawScreen
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
-; Shown on: mode $0B state $01
+; Shown on: mode $0B state $00, mode $0B state $01, mode $0B state $0F
 ; Address taken by: Mode0B_State01
+; Listed in: NameCardEdit_RedrawScreen
 ; ================================================================================================================
 ; C: named by the code of NameCardEdit_RedrawScreen (06:5098); read in the runs by Copy_DEtoHL; first read on the
 ; screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind MAP from the evidence of
@@ -154,8 +159,10 @@ Map_22_7C40_Mode0B_NameCardEdit_State0C::
 ; Map_22_7D40_Mode0B_NameCardEdit_State0A
 ; -- cross-references, generated from the code --
 ; Data: tile map, 21 rows of 32 (672 bytes, INCBIN)
-; Shown on: mode $0B state $09
+; Shown on: mode $06 state $10, mode $06 state $11, mode $06 state $12, mode $06 state $13, mode $06 state $14,
+;     mode $06 state $15 (+ 3 more)
 ; Address taken by: Mode0B_State09
+; Listed in: Print_LoadItemPicture_Tbl69DD
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Map_CopyColumnToD810; first read on the screen Mode0B_NameCardEdit_State0A
 ; (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py

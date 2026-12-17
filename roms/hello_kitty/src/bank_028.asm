@@ -9,7 +9,9 @@ SECTION "ROM Bank $028", ROMX[$4000], BANK[$28]
 ; Gfx_28_4000_Mode11_StrawberryChannel_State07
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 1009 tiles (16144 bytes, INCBIN)
-; Listed in: StrawberryCh_PieceRecords
+; Shown on: mode $06 state $10, mode $06 state $11, mode $06 state $12, mode $06 state $13, mode $06 state $14,
+;     mode $06 state $15 (+ 4 more)
+; Listed in: FrameRec_LoadMap_Tbl6AC5, Print_LoadItemPicture_Tbl69DD, StrawberryCh_PieceRecords
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Vram_CopyHBlank; first read on the screen Mode11_StrawberryChannel_State07
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

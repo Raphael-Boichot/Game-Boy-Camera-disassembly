@@ -182,7 +182,7 @@ Frame_1A_6980_WildFrameSides::
 ; -- cross-references, generated from the code --
 ; Data: tile map, 64 rows of 32 (2048 bytes, INCBIN)
 ; Shown on: mode $00 state $07, mode $04 state $00
-; Listed in: ObjScript_02_5B35_PlayMenu_ObjItemRecord
+; Listed in: Mode04_State00, ObjScript_02_5B35_PlayMenu_ObjItemRecord
 ; ================================================================================================================
 ; C: named by the code of Mode04_State00 (07:6C24); read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on
 ; the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz); kind MAP from the evidence of

@@ -9,7 +9,8 @@ SECTION "ROM Bank $017", ROMX[$4000], BANK[$17]
 ; Gfx_17_4000_Photos_LoadPage8
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0B state $00, mode $0B state $0F
+; Listed in: NameCardEdit_RedrawScreen
 ; ================================================================================================================
 ; C: named by the code of Photos_LoadPage8 (01:4F54); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode0B_NameCardEdit_State0F (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
@@ -21,7 +22,8 @@ Gfx_17_4000_Photos_LoadPage8::
 ; Gfx_17_5800_Mode01_MainMenu_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $01 state $00, mode $01 state $03
+; Listed in: Mode01_State00, Mode01_State03
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode01_MainMenu_State00
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
@@ -32,7 +34,8 @@ Gfx_17_5800_Mode01_MainMenu_State00::
 ; Gfx_17_7000_Mode08_ExchangePhotoTrain_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 128 tiles (2048 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $08 state $00
+; Listed in: Mode08_State00
 ; ================================================================================================================
 ; C: named by the code of Mode08_State00 (06:65DF); read in the runs by Copy_DEtoHL; first read on the screen
 ; Mode08_ExchangePhotoTrain_State00 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint

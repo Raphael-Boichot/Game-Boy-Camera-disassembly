@@ -12,125 +12,106 @@ SECTION "ROM Bank $004", ROMX[$4000], BANK[$4]
 ; read in the runs by Fx06_StretchH2x, Cam_PopcountSampleLoop_inner, Fx02_MirrorLtoR; first read on the screen
 ; Mode02_TakePhotos_State01.
 ; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Shown on: mode $02 state $01 (Take photos: camera view), mode $02 state $0A, mode $0B state $04 (Name card:
+;     choose a photo), mode $0F state $0C (15 puzzle: the live camera)
 ; Address taken by: Cam_MainDispatch_Band3, Cam_PopcountSampleLoop_inner
 ; ================================================================================================================
-; C: the same 1536 bytes as the Japanese Cam_PopcountTable256 (0A:7300); named by the code of
+; C: the same 256 bytes as the Japanese Cam_PopcountTable256 (0A:7300); named by the code of
 ; Cam_CalibVector_VerifyChecksum, Cam_Calib_BootMeasureSeq, Cam_CountBrightSamples (04:4A43 04:4AB6 04:4C3F); read in
-; the runs by Fx06_StretchH2x, Cam_PopcountSampleLoop_inner, Fx02_MirrorLtoR; first read on the ...
+; the runs by Cam_PopcountSampleLoop_inner; first read on the screen Mode02_TakePhotos_State00 ...
 Cam_PopcountTable256::
     ASSERT LOW(Cam_PopcountTable256) == 0 ; read as a page: HIGH(Cam_PopcountTable256) with the index in the low byte
-    db $00, $01, $01, $02, $01, $02, $02, $03, $01, $02, $02, $03, $02, $03, $03, $04
-    db $01, $02, $02, $03, $02, $03, $03, $04, $02, $03, $03, $04, $03, $04, $04, $05
-    db $01, $02, $02, $03, $02, $03, $03, $04, $02, $03, $03, $04, $03, $04, $04, $05
-    db $02, $03, $03, $04, $03, $04, $04, $05, $03, $04, $04, $05, $04, $05, $05, $06
-    db $01, $02, $02, $03, $02, $03, $03, $04, $02, $03, $03, $04, $03, $04, $04, $05
-    db $02, $03, $03, $04, $03, $04, $04, $05, $03, $04, $04, $05, $04, $05, $05, $06
-    db $02, $03, $03, $04, $03, $04, $04, $05, $03, $04, $04, $05, $04, $05, $05, $06
-    db $03, $04, $04, $05, $04, $05, $05, $06, $04, $05, $05, $06, $05, $06, $06, $07
-    db $01, $02, $02, $03, $02, $03, $03, $04, $02, $03, $03, $04, $03, $04, $04, $05
-    db $02, $03, $03, $04, $03, $04, $04, $05, $03, $04, $04, $05, $04, $05, $05, $06
-    db $02, $03, $03, $04, $03, $04, $04, $05, $03, $04, $04, $05, $04, $05, $05, $06
-    db $03, $04, $04, $05, $04, $05, $05, $06, $04, $05, $05, $06, $05, $06, $06, $07
-    db $02, $03, $03, $04, $03, $04, $04, $05, $03, $04, $04, $05, $04, $05, $05, $06
-    db $03, $04, $04, $05, $04, $05, $05, $06, $04, $05, $05, $06, $05, $06, $06, $07
-    db $03, $04, $04, $05, $04, $05, $05, $06, $04, $05, $05, $06, $05, $06, $06, $07
-    db $04, $05, $05, $06, $05, $06, $06, $07, $05, $06, $06, $07, $06, $07, $07, $08
-    db $00, $80, $40, $c0, $20, $a0, $60, $e0, $10, $90, $50, $d0, $30, $b0, $70, $f0
-    db $08, $88, $48, $c8, $28, $a8, $68, $e8, $18, $98, $58, $d8, $38, $b8, $78, $f8
-    db $04, $84, $44, $c4, $24, $a4, $64, $e4, $14, $94, $54, $d4, $34, $b4, $74, $f4
-    db $0c, $8c, $4c, $cc, $2c, $ac, $6c, $ec, $1c, $9c, $5c, $dc, $3c, $bc, $7c, $fc
-    db $02, $82, $42, $c2, $22, $a2, $62, $e2, $12, $92, $52, $d2, $32, $b2, $72, $f2
-    db $0a, $8a, $4a, $ca, $2a, $aa, $6a, $ea, $1a, $9a, $5a, $da, $3a, $ba, $7a, $fa
-    db $06, $86, $46, $c6, $26, $a6, $66, $e6, $16, $96, $56, $d6, $36, $b6, $76, $f6
-    db $0e, $8e, $4e, $ce, $2e, $ae, $6e, $ee, $1e, $9e, $5e, $de, $3e, $be, $7e, $fe
-    db $01, $81, $41, $c1, $21, $a1, $61, $e1, $11, $91, $51, $d1, $31, $b1, $71, $f1
-    db $09, $89, $49, $c9, $29, $a9, $69, $e9, $19, $99, $59, $d9, $39, $b9, $79, $f9
-    db $05, $85, $45, $c5, $25, $a5, $65, $e5, $15, $95, $55, $d5, $35, $b5, $75, $f5
-    db $0d, $8d, $4d, $cd, $2d, $ad, $6d, $ed, $1d, $9d, $5d, $dd, $3d, $bd, $7d, $fd
-    db $03, $83, $43, $c3, $23, $a3, $63, $e3, $13, $93, $53, $d3, $33, $b3, $73, $f3
-    db $0b, $8b, $4b, $cb, $2b, $ab, $6b, $eb, $1b, $9b, $5b, $db, $3b, $bb, $7b, $fb
-    db $07, $87, $47, $c7, $27, $a7, $67, $e7, $17, $97, $57, $d7, $37, $b7, $77, $f7
-    db $0f, $8f, $4f, $cf, $2f, $af, $6f, $ef, $1f, $9f, $5f, $df, $3f, $bf, $7f, $ff
-    db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
-    db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
-    db $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c
-    db $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f
-    db $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30
-    db $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33
-    db $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c
-    db $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f
-    db $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0
-    db $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3
-    db $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc
-    db $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf
-    db $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0
-    db $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3
-    db $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc
-    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
-    db $00, $03, $0c, $0f, $30, $33, $3c, $3f, $c0, $c3, $cc, $cf, $f0, $f3, $fc, $ff
+    INCBIN "data/bank_04/Cam_PopcountTable256.bin" ; $4000, 256 bytes
 
-    ; padding
-    ds $10, $00
+; ================================================================================================================
+; Cam_BitReverseTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx01_MirrorRtoL, Fx02_MirrorLtoR, Fx20_FlipH, Fx23_MirrorBtoT_OnFlipH,
+;     Fx24_MirrorTtoB_OnFlipH, Fx25_StretchV2x_OnFlipH, Fx2D_CopyLeftHalf_OnFlipH, Fx2E_CopyRightHalf_OnFlipH (+
+;     12 more)
+; ================================================================================================================
+; C: the 256-byte table at 04:4100, the same bytes as the Japanese Cam_BitReverseTbl (0A:7400; the 2 KB of
+; 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move
+; (2026-12-17)
+Cam_BitReverseTbl::
+    ASSERT LOW(Cam_BitReverseTbl) == 0 ; read as a page: HIGH(Cam_BitReverseTbl) with the index in the low byte
+    INCBIN "data/bank_04/Cam_BitReverseTbl.bin" ; $4100, 256 bytes
 
-    db $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0
-    db $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30, $30
-    db $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0
-    db $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $0c, $c0, $0c, $0c
-    db $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc, $cc
-    db $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c, $3c
-    db $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc
-    db $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03, $03
-    db $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3, $c3
-    db $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33, $33
-    db $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3, $f3
-    db $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f, $0f
-    db $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf, $cf
-    db $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f, $3f
-    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
-    db $00, $c0, $30, $f0, $0c, $cc, $3c, $fc, $03, $c3, $33, $f3, $0f, $cf, $3f, $ff
+; ================================================================================================================
+; Cam_ZoomX2_HiTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx06_StretchH2x, Fx46_StretchH2x_OnFlipV, Jump_004_6113, Jump_004_6de8
+; ================================================================================================================
+; C: the 256-byte table at 04:4200, the same bytes as the Japanese Cam_ZoomX2_HiTbl (0A:7500; the 2 KB of 04:4000-47FF
+; equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move (2026-12-17)
+Cam_ZoomX2_HiTbl::
+    ASSERT LOW(Cam_ZoomX2_HiTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2_HiTbl) with the index in the low byte
+    INCBIN "data/bank_04/Cam_ZoomX2_HiTbl.bin" ; $4200, 256 bytes
 
+; ================================================================================================================
+; Cam_ZoomX2_LoTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx06_StretchH2x, Fx46_StretchH2x_OnFlipV, Jump_004_6113, Jump_004_6de8
+; ================================================================================================================
+; C: the 256-byte table at 04:4300, the same bytes as the Japanese Cam_ZoomX2_LoTbl (0A:7600; the 2 KB of 04:4000-47FF
+; equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move (2026-12-17)
+Cam_ZoomX2_LoTbl::
+    ASSERT LOW(Cam_ZoomX2_LoTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2_LoTbl) with the index in the low byte
+    INCBIN "data/bank_04/Cam_ZoomX2_LoTbl.bin" ; $4300, 256 bytes
+
+; ================================================================================================================
+; Cam_ZoomX2Mirror_HiTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx26_StretchH2x_OnFlipH, Jump_004_66fe
+; ================================================================================================================
+; C: the 256-byte table at 04:4400, the same bytes as the Japanese Cam_ZoomX2Mirror_HiTbl (0A:7700; the 2 KB of
+; 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move
+; (2026-12-17)
+Cam_ZoomX2Mirror_HiTbl::
+    ASSERT LOW(Cam_ZoomX2Mirror_HiTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2Mirror_HiTbl) with the index in the low byte
+    INCBIN "data/bank_04/Cam_ZoomX2Mirror_HiTbl.bin" ; $4400, 256 bytes
+
+; ================================================================================================================
+; Cam_ZoomX2Mirror_LoTbl
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx26_StretchH2x_OnFlipH, Jump_004_66fe
+; ================================================================================================================
+; C: the 256-byte table at 04:4500, the same bytes as the Japanese Cam_ZoomX2Mirror_LoTbl (0A:7800; the 2 KB of
+; 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move
+; (2026-12-17)
+Cam_ZoomX2Mirror_LoTbl::
+    ASSERT LOW(Cam_ZoomX2Mirror_LoTbl) == 0 ; read as a page: HIGH(Cam_ZoomX2Mirror_LoTbl) with the index in the low byte
+    INCBIN "data/bank_04/Cam_ZoomX2Mirror_LoTbl.bin" ; $4500, 256 bytes
 
 ; ================================================================================================================
 ; Cam_ReduceTbl_Lo
 ; -- cross-references, generated from the code --
-; Data: binary (512 bytes, INCBIN)
+; Data: binary (256 bytes, INCBIN)
 ; Address taken by: Fx08_Reduce2xTile2x2, Fx48_Reduce2xTile2x2_FlipV, Jump_004_72d6, Jump_004_741a
 ; ================================================================================================================
-; C: the same 512 bytes as the Japanese Cam_ReduceTbl_Lo (0A:7900); read in the runs by Fx08_Reduce2xTile2x2_GroupTop;
+; C: the same 256 bytes as the Japanese Cam_ReduceTbl_Lo (0A:7900); read in the runs by Fx08_Reduce2xTile2x2_GroupTop;
 ; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 Cam_ReduceTbl_Lo::
     ASSERT LOW(Cam_ReduceTbl_Lo) == 0 ; read as a page: HIGH(Cam_ReduceTbl_Lo) with the index in the low byte
-    INCBIN "data/bank_04/Cam_ReduceTbl_Lo.bin" ; $4600, 512 bytes
+    INCBIN "data/bank_04/Cam_ReduceTbl_Lo.bin" ; $4600, 256 bytes
+
+; ================================================================================================================
+; Cam_ReduceTbl_Hi
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; Address taken by: Fx28_Reduce2xTile2x2_FlipH, Jump_004_7376
+; ================================================================================================================
+; C: the 256-byte table at 04:4700, the same bytes as the Japanese Cam_ReduceTbl_Hi (0A:7A00; the 2 KB of 04:4000-47FF
+; equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move (2026-12-17)
+Cam_ReduceTbl_Hi::
+    ASSERT LOW(Cam_ReduceTbl_Hi) == 0 ; read as a page: HIGH(Cam_ReduceTbl_Hi) with the index in the low byte
+    INCBIN "data/bank_04/Cam_ReduceTbl_Hi.bin" ; $4700, 256 bytes
 
 ; ================================================================================================================
 ; Cam_ExposureShiftTable
@@ -3621,7 +3602,9 @@ Fx00_Copy::
 Fx01_MirrorRtoL::
     ld hl, $a180                                  ; $5F56
     ld de, wPhotoImage + $80                      ; $5F59
-    ld b, $41                                     ; $5F5C
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $5F5C
 
     ; 14 tile rows.
     ld a, $0e                                     ; $5F5E
@@ -3703,7 +3686,9 @@ jr_004_5f91:
 Fx02_MirrorLtoR::
     ld hl, $a100                                  ; $5F9E
     ld de, wPhotoImage                            ; $5FA1
-    ld b, $41                                     ; $5FA4
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $5FA4
 
     ; 14 tile rows.
     ld a, $0e                                     ; $5FA6
@@ -4049,13 +4034,15 @@ jr_004_60cf:
 jr_004_60d3:
     ld a, [hl+]                                   ; $60D3
     ld c, a                                       ; $60D4
-    ld b, $42                                     ; $60D5
+
+    ; The zoom tables: the left 4 pixels of a byte widened to 8 (Hi), then the right 4 (Lo).
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $60D5
     ld a, [bc]                                    ; $60D7
     ld [de], a                                    ; $60D8
     ld a, e                                       ; $60D9
     add $10                                       ; $60DA
     ld e, a                                       ; $60DC
-    ld b, $43                                     ; $60DD
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $60DD
     ld a, [bc]                                    ; $60DF
     ld [de], a                                    ; $60E0
     ld a, e                                       ; $60E1
@@ -4133,7 +4120,7 @@ Jump_004_6113:
 jr_004_6117:
     ld a, [hl+]                                   ; $6117
     ld c, a                                       ; $6118
-    ld b, $42                                     ; $6119
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6119
     ld a, [bc]                                    ; $611B
     ld [de], a                                    ; $611C
     inc e                                         ; $611D
@@ -4142,7 +4129,7 @@ jr_004_6117:
     ld a, e                                       ; $6120
     add $0e                                       ; $6121
     ld e, a                                       ; $6123
-    ld b, $43                                     ; $6124
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6124
     ld a, [bc]                                    ; $6126
     ld [de], a                                    ; $6127
     inc e                                         ; $6128
@@ -4153,7 +4140,7 @@ jr_004_6117:
     ld e, a                                       ; $612E
     ld a, [hl+]                                   ; $612F
     ld c, a                                       ; $6130
-    ld b, $42                                     ; $6131
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6131
     ld a, [bc]                                    ; $6133
     ld [de], a                                    ; $6134
     inc e                                         ; $6135
@@ -4162,7 +4149,7 @@ jr_004_6117:
     ld a, e                                       ; $6138
     add $0e                                       ; $6139
     ld e, a                                       ; $613B
-    ld b, $43                                     ; $613C
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $613C
     ld a, [bc]                                    ; $613E
     ld [de], a                                    ; $613F
     inc e                                         ; $6140
@@ -4188,7 +4175,7 @@ jr_004_6117:
 jr_004_6157:
     ld a, [hl+]                                   ; $6157
     ld c, a                                       ; $6158
-    ld b, $42                                     ; $6159
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6159
     ld a, [bc]                                    ; $615B
     ld [de], a                                    ; $615C
     inc e                                         ; $615D
@@ -4197,7 +4184,7 @@ jr_004_6157:
     ld a, e                                       ; $6160
     add $0e                                       ; $6161
     ld e, a                                       ; $6163
-    ld b, $43                                     ; $6164
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6164
     ld a, [bc]                                    ; $6166
     ld [de], a                                    ; $6167
     inc e                                         ; $6168
@@ -4208,7 +4195,7 @@ jr_004_6157:
     ld e, a                                       ; $616E
     ld a, [hl+]                                   ; $616F
     ld c, a                                       ; $6170
-    ld b, $42                                     ; $6171
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6171
     ld a, [bc]                                    ; $6173
     ld [de], a                                    ; $6174
     inc e                                         ; $6175
@@ -4217,7 +4204,7 @@ jr_004_6157:
     ld a, e                                       ; $6178
     add $0e                                       ; $6179
     ld e, a                                       ; $617B
-    ld b, $43                                     ; $617C
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $617C
     ld a, [bc]                                    ; $617E
     ld [de], a                                    ; $617F
     inc e                                         ; $6180
@@ -5112,7 +5099,7 @@ Fx1F_Nop::
 Fx20_FlipH::
     ld hl, $a100                                  ; $652D
     ld de, $c0f0                                  ; $6530
-    ld b, $41                                     ; $6533
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6533
     ld a, $0e                                     ; $6535
     ldh [hScratchA], a                            ; $6537
 
@@ -5280,7 +5267,7 @@ jr_004_65bc:
     ld a, [hl+]                                   ; $65BC
     push hl                                       ; $65BD
     ld l, a                                       ; $65BE
-    ld h, $41                                     ; $65BF
+    ld h, HIGH(Cam_BitReverseTbl)                 ; $65BF
     ld a, [hl]                                    ; $65C1
     pop hl                                        ; $65C2
     ld [de], a                                    ; $65C3
@@ -5290,7 +5277,7 @@ jr_004_65bc:
     ld a, [hl+]                                   ; $65C7
     push hl                                       ; $65C8
     ld l, a                                       ; $65C9
-    ld h, $41                                     ; $65CA
+    ld h, HIGH(Cam_BitReverseTbl)                 ; $65CA
     ld a, [hl]                                    ; $65CC
     pop hl                                        ; $65CD
     ld [de], a                                    ; $65CE
@@ -5360,7 +5347,7 @@ jr_004_660b:
     ld a, [hl+]                                   ; $660B
     push hl                                       ; $660C
     ld l, a                                       ; $660D
-    ld h, $41                                     ; $660E
+    ld h, HIGH(Cam_BitReverseTbl)                 ; $660E
     ld a, [hl]                                    ; $6610
     pop hl                                        ; $6611
     ld [de], a                                    ; $6612
@@ -5370,7 +5357,7 @@ jr_004_660b:
     ld a, [hl+]                                   ; $6616
     push hl                                       ; $6617
     ld l, a                                       ; $6618
-    ld h, $41                                     ; $6619
+    ld h, HIGH(Cam_BitReverseTbl)                 ; $6619
     ld a, [hl]                                    ; $661B
     pop hl                                        ; $661C
     ld [de], a                                    ; $661D
@@ -5425,7 +5412,9 @@ jr_004_6637:
 Fx25_StretchV2x_OnFlipH::
     ld hl, $a400                                  ; $6645
     ld de, wPhotoImage + $f0                      ; $6648
-    ld b, $41                                     ; $664B
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $664B
 
     ; 7 tile rows.
     ld a, $07                                     ; $664D
@@ -5554,13 +5543,17 @@ jr_004_66b8:
 jr_004_66bc:
     ld a, [hl+]                                   ; $66BC
     ld c, a                                       ; $66BD
-    ld b, $44                                     ; $66BE
+
+    ; B on `Cam_ZoomX2Mirror_HiTbl`.
+    ld b, HIGH(Cam_ZoomX2Mirror_HiTbl)            ; $66BE
     ld a, [bc]                                    ; $66C0
     ld [de], a                                    ; $66C1
     ld a, e                                       ; $66C2
     sub $10                                       ; $66C3
     ld e, a                                       ; $66C5
-    ld b, $45                                     ; $66C6
+
+    ; B on `Cam_ZoomX2Mirror_LoTbl`.
+    ld b, HIGH(Cam_ZoomX2Mirror_LoTbl)            ; $66C6
     ld a, [bc]                                    ; $66C8
     ld [de], a                                    ; $66C9
     ld a, e                                       ; $66CA
@@ -5640,7 +5633,7 @@ Jump_004_66fe:
 jr_004_6702:
     ld a, [hl+]                                   ; $6702
     ld c, a                                       ; $6703
-    ld b, $44                                     ; $6704
+    ld b, HIGH(Cam_ZoomX2Mirror_HiTbl)            ; $6704
     ld a, [bc]                                    ; $6706
     ld [de], a                                    ; $6707
     inc e                                         ; $6708
@@ -5649,7 +5642,7 @@ jr_004_6702:
     ld a, e                                       ; $670B
     sub $12                                       ; $670C
     ld e, a                                       ; $670E
-    ld b, $45                                     ; $670F
+    ld b, HIGH(Cam_ZoomX2Mirror_LoTbl)            ; $670F
     ld a, [bc]                                    ; $6711
     ld [de], a                                    ; $6712
     inc e                                         ; $6713
@@ -5660,7 +5653,7 @@ jr_004_6702:
     ld e, a                                       ; $6719
     ld a, [hl+]                                   ; $671A
     ld c, a                                       ; $671B
-    ld b, $44                                     ; $671C
+    ld b, HIGH(Cam_ZoomX2Mirror_HiTbl)            ; $671C
     ld a, [bc]                                    ; $671E
     ld [de], a                                    ; $671F
     inc e                                         ; $6720
@@ -5669,7 +5662,7 @@ jr_004_6702:
     ld a, e                                       ; $6723
     sub $12                                       ; $6724
     ld e, a                                       ; $6726
-    ld b, $45                                     ; $6727
+    ld b, HIGH(Cam_ZoomX2Mirror_LoTbl)            ; $6727
     ld a, [bc]                                    ; $6729
     ld [de], a                                    ; $672A
     inc e                                         ; $672B
@@ -5695,7 +5688,7 @@ jr_004_6702:
 jr_004_6742:
     ld a, [hl+]                                   ; $6742
     ld c, a                                       ; $6743
-    ld b, $44                                     ; $6744
+    ld b, HIGH(Cam_ZoomX2Mirror_HiTbl)            ; $6744
     ld a, [bc]                                    ; $6746
     ld [de], a                                    ; $6747
     inc e                                         ; $6748
@@ -5704,7 +5697,7 @@ jr_004_6742:
     ld a, e                                       ; $674B
     sub $12                                       ; $674C
     ld e, a                                       ; $674E
-    ld b, $45                                     ; $674F
+    ld b, HIGH(Cam_ZoomX2Mirror_LoTbl)            ; $674F
     ld a, [bc]                                    ; $6751
     ld [de], a                                    ; $6752
     inc e                                         ; $6753
@@ -5715,7 +5708,7 @@ jr_004_6742:
     ld e, a                                       ; $6759
     ld a, [hl+]                                   ; $675A
     ld c, a                                       ; $675B
-    ld b, $44                                     ; $675C
+    ld b, HIGH(Cam_ZoomX2Mirror_HiTbl)            ; $675C
     ld a, [bc]                                    ; $675E
     ld [de], a                                    ; $675F
     inc e                                         ; $6760
@@ -5724,7 +5717,7 @@ jr_004_6742:
     ld a, e                                       ; $6763
     sub $12                                       ; $6764
     ld e, a                                       ; $6766
-    ld b, $45                                     ; $6767
+    ld b, HIGH(Cam_ZoomX2Mirror_LoTbl)            ; $6767
     ld a, [bc]                                    ; $6769
     ld [de], a                                    ; $676A
     inc e                                         ; $676B
@@ -5779,7 +5772,7 @@ jr_004_6788:
 Fx28_Reduce2xTile2x2_FlipH::
     ld hl, $a100                                  ; $6797
     ld de, $c070                                  ; $679A
-    ld b, $47                                     ; $679D
+    ld b, HIGH(Cam_ReduceTbl_Hi)                  ; $679D
     ld a, $07                                     ; $679F
     ldh [hScratchA], a                            ; $67A1
 
@@ -6089,7 +6082,9 @@ Fx2C_Reduce2xQuadBR_FlipH::
 Fx2D_CopyLeftHalf_OnFlipH::
     ld hl, $a180                                  ; $68B0
     ld de, wPhotoImage + $70                      ; $68B3
-    ld b, $41                                     ; $68B6
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $68B6
 
     ; 14 tile rows.
     ld a, $0e                                     ; $68B8
@@ -6165,7 +6160,9 @@ jr_004_68e2:
 Fx2E_CopyRightHalf_OnFlipH::
     ld hl, $a100                                  ; $68EF
     ld de, wPhotoImage + $f0                      ; $68F2
-    ld b, $41                                     ; $68F5
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $68F5
 
     ; 14 tile rows.
     ld a, $0e                                     ; $68F7
@@ -6241,7 +6238,7 @@ jr_004_6921:
 Fx2F_CopyTopHalf_OnFlipH::
     ld hl, $a100                                  ; $692F
     ld de, $c0f0                                  ; $6932
-    ld b, $41                                     ; $6935
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6935
     ld a, $07                                     ; $6937
     ldh [hScratchA], a                            ; $6939
 
@@ -6308,7 +6305,7 @@ jr_004_6961:
 Fx30_CopyBottomHalf_OnFlipH::
     ld hl, $a800                                  ; $696C
     ld de, $c7f0                                  ; $696F
-    ld b, $41                                     ; $6972
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6972
     ld a, $07                                     ; $6974
     ldh [hScratchA], a                            ; $6976
 
@@ -6376,7 +6373,9 @@ jr_004_699e:
 Fx31_CopyQuads_TR_BL_OnFlipH::
     ld hl, $a100                                  ; $69A9
     ld de, wPhotoImage + $f0                      ; $69AC
-    ld b, $41                                     ; $69AF
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $69AF
 
     ; 7 tile rows.
     ld a, $07                                     ; $69B1
@@ -6436,7 +6435,7 @@ jr_004_69db:
 jr_004_69ea:
     ld hl, $a880                                  ; $69EA
     ld de, $c770                                  ; $69ED
-    ld b, $41                                     ; $69F0
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $69F0
     ld a, $07                                     ; $69F2
     ldh [hScratchA], a                            ; $69F4
 
@@ -6505,7 +6504,9 @@ jr_004_6a1c:
 Fx32_CopyQuads_TR_BL_BR_OnFlipH::
     ld hl, $a100                                  ; $6A29
     ld de, wPhotoImage + $f0                      ; $6A2C
-    ld b, $41                                     ; $6A2F
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6A2F
 
     ; 7 tile rows.
     ld a, $07                                     ; $6A31
@@ -6565,7 +6566,7 @@ jr_004_6a5b:
 jr_004_6a6a:
     ld hl, $a800                                  ; $6A6A
     ld de, $c7f0                                  ; $6A6D
-    ld b, $41                                     ; $6A70
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6A70
     ld a, $07                                     ; $6A72
     ldh [hScratchA], a                            ; $6A74
 
@@ -6632,7 +6633,7 @@ jr_004_6a9c:
 Fx33_CopyTop10Rows_OnFlipH::
     ld hl, $a100                                  ; $6AA7
     ld de, $c0f0                                  ; $6AAA
-    ld b, $41                                     ; $6AAD
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6AAD
     ld a, $0a                                     ; $6AAF
     ldh [hScratchA], a                            ; $6AB1
 
@@ -6699,7 +6700,7 @@ jr_004_6ad9:
 Fx34_CopyBottom4Rows_OnFlipH::
     ld hl, $ab00                                  ; $6AE4
     ld de, $caf0                                  ; $6AE7
-    ld b, $41                                     ; $6AEA
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6AEA
     ld a, $04                                     ; $6AEC
     ldh [hScratchA], a                            ; $6AEE
 
@@ -6766,7 +6767,7 @@ jr_004_6b16:
 Fx35_CopyTop4Rows_OnFlipH::
     ld hl, $a100                                  ; $6B21
     ld de, $c0f0                                  ; $6B24
-    ld b, $41                                     ; $6B27
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6B27
     ld a, $04                                     ; $6B29
     ldh [hScratchA], a                            ; $6B2B
 
@@ -6833,7 +6834,7 @@ jr_004_6b53:
 Fx36_CopyBottom10Rows_OnFlipH::
     ld hl, $a500                                  ; $6B5E
     ld de, $c4f0                                  ; $6B61
-    ld b, $41                                     ; $6B64
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6B64
     ld a, $0a                                     ; $6B66
     ldh [hScratchA], a                            ; $6B68
 
@@ -6901,7 +6902,9 @@ jr_004_6b90:
 Fx37_CopyWindow_OnFlipH::
     ld hl, $a430                                  ; $6B9B
     ld de, wPhotoImage + $3c0                     ; $6B9E
-    ld b, $41                                     ; $6BA1
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6BA1
 
     ; 8 tile rows.
     ld a, $08                                     ; $6BA3
@@ -6978,7 +6981,9 @@ jr_004_6bcd:
 Fx38_CopyQuadBR_OnFlipH::
     ld hl, $a800                                  ; $6BDB
     ld de, wPhotoImage + $7f0                     ; $6BDE
-    ld b, $41                                     ; $6BE1
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6BE1
 
     ; 7 tile rows.
     ld a, $07                                     ; $6BE3
@@ -7269,7 +7274,9 @@ jr_004_6c7d:
 Fx41_MirrorRtoL_OnFlipV::
     ld hl, $a180                                  ; $6C8B
     ld de, wPhotoImage + $d8e                     ; $6C8E
-    ld b, $41                                     ; $6C91
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6C91
 
     ; 14 tile rows.
     ld a, $0e                                     ; $6C93
@@ -7359,7 +7366,9 @@ jr_004_6ccc:
 Fx42_MirrorLtoR_OnFlipV::
     ld hl, $a100                                  ; $6CD9
     ld de, wPhotoImage + $d0e                     ; $6CDC
-    ld b, $41                                     ; $6CDF
+
+    ; B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
+    ld b, HIGH(Cam_BitReverseTbl)                 ; $6CDF
 
     ; 14 tile rows.
     ld a, $0e                                     ; $6CE1
@@ -7570,25 +7579,27 @@ jr_004_6d96:
 jr_004_6d9a:
     ld a, [hl+]                                   ; $6D9A
     ld c, a                                       ; $6D9B
-    ld b, $42                                     ; $6D9C
+
+    ; The zoom tables: the left 4 pixels of a byte widened to 8 (Hi), then the right 4 (Lo).
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6D9C
     ld a, [bc]                                    ; $6D9E
     ld [de], a                                    ; $6D9F
     ld a, e                                       ; $6DA0
     add $10                                       ; $6DA1
     ld e, a                                       ; $6DA3
-    ld b, $43                                     ; $6DA4
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6DA4
     ld a, [bc]                                    ; $6DA6
     ld [de], a                                    ; $6DA7
     inc e                                         ; $6DA8
     ld a, [hl+]                                   ; $6DA9
     ld c, a                                       ; $6DAA
-    ld b, $43                                     ; $6DAB
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6DAB
     ld a, [bc]                                    ; $6DAD
     ld [de], a                                    ; $6DAE
     ld a, e                                       ; $6DAF
     sub $10                                       ; $6DB0
     ld e, a                                       ; $6DB2
-    ld b, $42                                     ; $6DB3
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6DB3
     ld a, [bc]                                    ; $6DB5
     ld [de], a                                    ; $6DB6
 
@@ -7669,7 +7680,7 @@ Jump_004_6de8:
 jr_004_6dec:
     ld a, [hl+]                                   ; $6DEC
     ld c, a                                       ; $6DED
-    ld b, $42                                     ; $6DEE
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6DEE
     ld a, [bc]                                    ; $6DF0
     ld [de], a                                    ; $6DF1
     inc e                                         ; $6DF2
@@ -7678,7 +7689,7 @@ jr_004_6dec:
     ld a, e                                       ; $6DF5
     add $0e                                       ; $6DF6
     ld e, a                                       ; $6DF8
-    ld b, $43                                     ; $6DF9
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6DF9
     ld a, [bc]                                    ; $6DFB
     ld [de], a                                    ; $6DFC
     inc e                                         ; $6DFD
@@ -7689,7 +7700,7 @@ jr_004_6dec:
     ld e, a                                       ; $6E03
     ld a, [hl+]                                   ; $6E04
     ld c, a                                       ; $6E05
-    ld b, $42                                     ; $6E06
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6E06
     ld a, [bc]                                    ; $6E08
     ld [de], a                                    ; $6E09
     inc e                                         ; $6E0A
@@ -7698,7 +7709,7 @@ jr_004_6dec:
     ld a, e                                       ; $6E0D
     add $0e                                       ; $6E0E
     ld e, a                                       ; $6E10
-    ld b, $43                                     ; $6E11
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6E11
     ld a, [bc]                                    ; $6E13
     ld [de], a                                    ; $6E14
     inc e                                         ; $6E15
@@ -7724,7 +7735,7 @@ jr_004_6dec:
 jr_004_6e2c:
     ld a, [hl+]                                   ; $6E2C
     ld c, a                                       ; $6E2D
-    ld b, $42                                     ; $6E2E
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6E2E
     ld a, [bc]                                    ; $6E30
     ld [de], a                                    ; $6E31
     inc e                                         ; $6E32
@@ -7733,7 +7744,7 @@ jr_004_6e2c:
     ld a, e                                       ; $6E35
     add $0e                                       ; $6E36
     ld e, a                                       ; $6E38
-    ld b, $43                                     ; $6E39
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6E39
     ld a, [bc]                                    ; $6E3B
     ld [de], a                                    ; $6E3C
     inc e                                         ; $6E3D
@@ -7744,7 +7755,7 @@ jr_004_6e2c:
     ld e, a                                       ; $6E43
     ld a, [hl+]                                   ; $6E44
     ld c, a                                       ; $6E45
-    ld b, $42                                     ; $6E46
+    ld b, HIGH(Cam_ZoomX2_HiTbl)                  ; $6E46
     ld a, [bc]                                    ; $6E48
     ld [de], a                                    ; $6E49
     inc e                                         ; $6E4A
@@ -7753,7 +7764,7 @@ jr_004_6e2c:
     ld a, e                                       ; $6E4D
     add $0e                                       ; $6E4E
     ld e, a                                       ; $6E50
-    ld b, $43                                     ; $6E51
+    ld b, HIGH(Cam_ZoomX2_LoTbl)                  ; $6E51
     ld a, [bc]                                    ; $6E53
     ld [de], a                                    ; $6E54
     inc e                                         ; $6E55
@@ -9308,7 +9319,7 @@ jr_004_7365:
 ; ================================================================================================================
 Jump_004_7376:
     ld hl, $a100                                  ; $7376
-    ld b, $47                                     ; $7379
+    ld b, HIGH(Cam_ReduceTbl_Hi)                  ; $7379
     ld a, $07                                     ; $737B
     ldh [hScratchA], a                            ; $737D
 

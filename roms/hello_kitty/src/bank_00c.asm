@@ -253,7 +253,9 @@ Leftover_0C_7EC1::
 ; Gfx_0C_7F80_Mode02_TakePhotos_State08
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 8 tiles (128 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 18 more)
+; Listed in: Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

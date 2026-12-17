@@ -26,7 +26,7 @@ Ported from the Japanese symbol file with the international tools (L3 C 5,280 / 
 
 ### Pocket Camera (Hello Kitty) (prototype)
 
-L0-L2 (own trace, 0 unresolved, observed in the core and BGB; symbol file, round trip byte-exact), L3 (2026-11-12: every routine entry and every data block named, <!--f:kitty.names-->2,158 names of which <!--f:kitty.names.I-->90 are not C: <!--f:kitty.leftovers-->83 leftovers `Leftover_BB_AAAA` by the owner rule, <!--f:kitty.doubts-->0 in the doubts list; the data blocks by kind and consumer, as the Japanese ones), L4 (2026-11-15: <!--f:kitty.ram-->478 names of RAM variables, the SRAM map checked on the game's own saves, the constants), L5 (`roms/hello_kitty/src/`, `make TREE=hello_kitty check` byte-exact), L6: the character set, 2026-11-22 ([`roms/hello_kitty/`](../roms/hello_kitty/README.md)).
+L0-L2 (own trace, 0 unresolved, observed in the core and BGB; symbol file, round trip byte-exact), L3 (2026-11-12: every routine entry and every data block named, <!--f:kitty.names-->2,164 names of which <!--f:kitty.names.I-->90 are not C: <!--f:kitty.leftovers-->83 leftovers `Leftover_BB_AAAA` by the owner rule, <!--f:kitty.doubts-->0 in the doubts list; the data blocks by kind and consumer, as the Japanese ones), L4 (2026-11-15: <!--f:kitty.ram-->478 names of RAM variables, the SRAM map checked on the game's own saves, the constants), L5 (`roms/hello_kitty/src/`, `make TREE=hello_kitty check` byte-exact), L6: the character set, 2026-11-22 ([`roms/hello_kitty/`](../roms/hello_kitty/README.md)).
 
 ![What each byte of the Hello Kitty ROM is](../roms/hello_kitty/kitty_rom_layout_map.png)
 

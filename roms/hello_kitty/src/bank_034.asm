@@ -13,7 +13,7 @@ SECTION "ROM Bank $034", ROMX[$4000], BANK[$34]
 ; `Copy_PictureHalfRows`. The 16 pieces from $34:4000 to $7480; from $34:7998 the frame table (`FrameRec_LoadMap`)
 ; names the maps of frames $0C, $10-$14 and $38-$3D.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: FrameCorner_Draw_Tbl41CE, FrameRec_LoadMap_Tbl6AC5, Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, Map_Write5PlusA0Safe, FrameRec_LoadMap; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of

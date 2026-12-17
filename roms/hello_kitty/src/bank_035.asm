@@ -9,7 +9,8 @@ SECTION "ROM Bank $035", ROMX[$4000], BANK[$35]
 ; Frame_35_4000_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (10752 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $0F state $00
+; Listed in: FrameCorner_Draw_Tbl41CE
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py
@@ -23,7 +24,8 @@ Frame_35_4000_Mode02_TakePhotos_State01::
 ; (`StrawberryCh_PieceRecords`; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by
 ; `FrameCorner_Draw` through `Copy_PictureHalfRows`.
 ; -- cross-references, generated from the code --
-; Listed in: StrawberryCh_PieceRecords
+; Listed in: FrameRec_LoadMap_Tbl6AC5, FrameRec_LoadTiles_Tbl6AAD, Src_05_68D7_Mode02_TakePhotos_State01,
+;     StrawberryCh_PieceRecords
 ; ================================================================================================================
 ; C: read in the runs by Copy_Unrolled_B, MapRows_Copy13, Map_Write5PlusA0Safe; first read on the screen
 ; Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
@@ -328,7 +330,9 @@ Gfx_35_6A00_Mode11_StrawberryChannel_State07::
 ; Src_35_7BB8_Mode06_Printing_State0D
 ; -- cross-references, generated from the code --
 ; Data: binary (549 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 18 more)
+; Listed in: FrameRec_LoadMap_Tbl6AC5, FrameRec_LoadTiles_Tbl6AAD, Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Map_Write5PlusA0Safe, FrameRec_LoadMap, Map_WritePairsPlusA0; first read on the screen
 ; Mode06_Printing_State0D (trace/read_screens_kitty*.npz)
@@ -358,7 +362,7 @@ Leftover_35_7DDD::
 ; Gfx_35_7E60_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
 ; Data: binary (141 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Listed in: FrameRec_LoadTiles_Tbl6AAD
 ; ================================================================================================================
 ; C: read in the runs by Map_Write5PlusA0Safe, FrameRec_LoadMap; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
@@ -387,7 +391,9 @@ Leftover_35_7EED::
 ; Gfx_35_7F70_Mode02_TakePhotos_State08
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 9 tiles (144 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
+;     mode $03 state $04 (+ 18 more)
+; Listed in: Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

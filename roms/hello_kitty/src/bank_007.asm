@@ -32,11 +32,13 @@ Mode1A_State00::
     call Far_Call                                 ; $4014
     call Copy_FarInline                           ; $4017
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $4021
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleCAt1F                  ; $402B
     ld bc, $3800                                  ; $402E
@@ -149,11 +151,13 @@ Mode1B_State00::
     ld [wObjResult], a                            ; $40A0
     call Copy_FarInline                           ; $40A3
 
-    db $00, $58, $18, $00, $80, $00, $18
+    dwb Gfx_18_5800_Unused_Mode18_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $40AD
 
-    db $00, $78, $32, $00, $98, $40, $02
+    dwb Map_32_7800_Mode1B_PrintingAppleGame_State00
+    db $00, $98, $40, $02
 
     call Serial_SetFarCallback                    ; $40B7
 
@@ -295,11 +299,13 @@ Mode1C_State00::
     call Far_Call                                 ; $415A
     call Copy_FarInline                           ; $415D
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $4167
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleCAt1F                  ; $4171
     ld bc, $3800                                  ; $4174
@@ -384,14 +390,218 @@ Mode1C_StateTable::
 ; ================================================================================================================
 ; FrameCorner_Draw_Tbl41CE
 ; -- cross-references, generated from the code --
-; Data: binary (324 bytes, INCBIN)
+; Data: 324 bytes
 ; Shown on: mode $0F state $00
 ; Address taken by: Mode0F_State00, TakePhotos_ResetFrameState
 ; ================================================================================================================
 ; C: read in the runs by FrameCorner_Draw; first read on the screen Mode02_TakePhotos_State01
 ; (trace/read_screens_kitty*.npz)
 FrameCorner_Draw_Tbl41CE::
-    INCBIN "data/bank_07/FrameCorner_Draw_Tbl41CE.bin" ; $41CE, 324 bytes
+    dwb Frame_34_4000_Mode02_TakePhotos_State01
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $1180
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $1500
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $1880
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $2A00
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $2D80
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $3100
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $3480
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dwb Frame_33_4000_Mode02_TakePhotos_State01
+    dw Frame_33_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_33_4000_Mode02_TakePhotos_State01)
+    dw Frame_33_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_33_4000_Mode02_TakePhotos_State01)
+    dw Frame_33_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_33_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $1C00
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $1F80
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $2300
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $2680
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $1180
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $1500
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $1880
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $1C00
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $1F80
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $2300
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $2680
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $2A00
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $2D80
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3100
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3480
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dwb Frame_35_4000_Mode02_TakePhotos_State01
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_35_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_35_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $1C00
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $1F80
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $2300
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $2680
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dwb Frame_30_4000_Mode02_TakePhotos_State01
+    dw Frame_30_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_30_4000_Mode02_TakePhotos_State01)
+    dw Frame_30_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_30_4000_Mode02_TakePhotos_State01)
+    dw Frame_30_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_30_4000_Mode02_TakePhotos_State01)
+    dw Frame_30_4000_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_30_4000_Mode02_TakePhotos_State01)
+    dwb Frame_30_5180_Mode02_TakePhotos_State01
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Gfx_2E_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_2E_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_2E_6A1E_Mode02_TakePhotos_State01 + $362
+    db BANK(Frame_2E_6A1E_Mode02_TakePhotos_State01)
+    dw Frame_2E_6A1E_Mode02_TakePhotos_State01 + $6E2
+    db BANK(Frame_2E_6A1E_Mode02_TakePhotos_State01)
+    dw Frame_2E_6A1E_Mode02_TakePhotos_State01 + $A62
+    db BANK(Frame_2E_6A1E_Mode02_TakePhotos_State01)
+    dwb Frame_2F_4000_Mode02_TakePhotos_State01
+    dw Frame_2F_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_2F_4000_Mode02_TakePhotos_State01)
+    dw Frame_2F_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_2F_4000_Mode02_TakePhotos_State01)
+    dw Frame_2F_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_2F_4000_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $1180
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $1500
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dwb Frame_32_4000_Mode02_TakePhotos_State01
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $1180
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $1500
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_32_4000_Mode02_TakePhotos_State01 + $1880
+    db BANK(Frame_32_4000_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $1880
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $1C00
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $1F80
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $2300
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dwb Frame_31_4000_Mode02_TakePhotos_State01
+    dw Frame_31_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_31_4000_Mode02_TakePhotos_State01)
+    dwb Frame_31_4700_Mode02_TakePhotos_State01
+    dw Frame_31_4700_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_31_4700_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $1C00
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $1F80
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $2300
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $2680
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dwb Frame_39_4000_Mode02_TakePhotos_State01
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dwb Frame_38_4E00_Mode02_TakePhotos_State01
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $1180
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $1500
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_38_4E00_Mode02_TakePhotos_State01 + $1880
+    db BANK(Frame_38_4E00_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $1180
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $1500
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $1880
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dwb Frame_3A_4000_Mode02_TakePhotos_State01
+    dw Frame_3A_4000_Mode02_TakePhotos_State01 + $380
+    db BANK(Frame_3A_4000_Mode02_TakePhotos_State01)
+    dw Frame_3A_4000_Mode02_TakePhotos_State01 + $700
+    db BANK(Frame_3A_4000_Mode02_TakePhotos_State01)
+    dw Frame_3A_4000_Mode02_TakePhotos_State01 + $A80
+    db BANK(Frame_3A_4000_Mode02_TakePhotos_State01)
+    dw Frame_3A_4000_Mode02_TakePhotos_State01 + $E00
+    db BANK(Frame_3A_4000_Mode02_TakePhotos_State01)
+    dw Frame_3A_4000_Mode02_TakePhotos_State01 + $1180
+    db BANK(Frame_3A_4000_Mode02_TakePhotos_State01)
+    dw Frame_3A_4000_Mode02_TakePhotos_State01 + $1500
+    db BANK(Frame_3A_4000_Mode02_TakePhotos_State01)
+    dw Frame_3A_4000_Mode02_TakePhotos_State01 + $1880
+    db BANK(Frame_3A_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $1C00
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $1F80
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $2300
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+    dw Frame_39_4000_Mode02_TakePhotos_State01 + $2680
+    db BANK(Frame_39_4000_Mode02_TakePhotos_State01)
+
 
 ; ================================================================================================================
 ; FrameAnim_StepA
@@ -1112,7 +1322,7 @@ CameraFrame_Type31::
 ; C: frame type 4 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type04::
-    ld de, $6d54                                  ; $4513
+    ld de, Mode04_StateTable + $82                ; $4513
     call FrameAnim_StepA                          ; $4516
     ld a, [hl+]                                   ; $4519
     call FrameCorner_DrawTopRight                 ; $451A
@@ -1137,7 +1347,7 @@ CameraFrame_Type04::
 ; C: frame type 5 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type05::
-    ld de, $6d54                                  ; $452E
+    ld de, Mode04_StateTable + $82                ; $452E
     call FrameAnim_StepA                          ; $4531
     ld a, [hl+]                                   ; $4534
     call FrameCorner_DrawTopRight                 ; $4535
@@ -1158,7 +1368,7 @@ CameraFrame_Type05::
 ; C: frame type 6 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type06::
-    ld de, $6d54                                  ; $453F
+    ld de, Mode04_StateTable + $82                ; $453F
     call FrameAnim_StepA                          ; $4542
     ld a, [hl+]                                   ; $4545
     call FrameCorner_DrawTopLeft                  ; $4546
@@ -1202,7 +1412,7 @@ CameraFrame_Type07::
 ; C: frame type 8 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type08::
-    ld de, $6e05                                  ; $4567
+    ld de, Mode04_StateTable + $133               ; $4567
     call FrameAnim_StepA                          ; $456A
     ld a, [hl+]                                   ; $456D
     call FrameCorner_DrawBottomLeft               ; $456E
@@ -1227,7 +1437,7 @@ CameraFrame_Type08::
 ; C: frame type 9 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type09::
-    ld de, $6e05                                  ; $4582
+    ld de, Mode04_StateTable + $133               ; $4582
     call FrameAnim_StepA                          ; $4585
     ld a, [hl+]                                   ; $4588
     call FrameCorner_DrawBottomLeft               ; $4589
@@ -1248,7 +1458,7 @@ CameraFrame_Type09::
 ; C: frame type 10 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type10::
-    ld de, $6daf                                  ; $4593
+    ld de, Mode04_StateTable + $DD                ; $4593
     call FrameAnim_StepA                          ; $4596
     ld a, [hl+]                                   ; $4599
     call FrameCorner_DrawTopLeft                  ; $459A
@@ -1296,11 +1506,11 @@ CameraFrame_Type12::
     ld b, BANK(Cam_DispatchEffect_Far)            ; $45BD
     ld hl, Cam_DispatchEffect_Far                 ; $45BF
     call Far_CallKeepA                            ; $45C2
-    ld de, $6e5b                                  ; $45C5
+    ld de, Mode04_StateTable + $189               ; $45C5
     call FrameAnim_StepA                          ; $45C8
     ld a, [hl+]                                   ; $45CB
     call FrameCorner_DrawTopRight                 ; $45CC
-    ld de, $6e5b                                  ; $45CF
+    ld de, Mode04_StateTable + $189               ; $45CF
     call FrameAnim_StepB                          ; $45D2
     ld a, [hl+]                                   ; $45D5
     call FrameCorner_DrawBottomLeft               ; $45D6
@@ -1319,7 +1529,7 @@ CameraFrame_Type12::
 ; C: frame type 13 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type13::
-    ld de, $6e5b                                  ; $45DC
+    ld de, Mode04_StateTable + $189               ; $45DC
     call FrameAnim_StepA                          ; $45DF
     ld a, [hl+]                                   ; $45E2
     call FrameCorner_DrawTopRight                 ; $45E3
@@ -1327,7 +1537,7 @@ CameraFrame_Type13::
     ld b, BANK(Cam_DispatchEffect_Far)            ; $45E8
     ld hl, Cam_DispatchEffect_Far                 ; $45EA
     call Far_CallKeepA                            ; $45ED
-    ld de, $6e5b                                  ; $45F0
+    ld de, Mode04_StateTable + $189               ; $45F0
     call FrameAnim_StepB                          ; $45F3
     ld a, [hl+]                                   ; $45F6
     call FrameCorner_DrawBottomLeft               ; $45F7
@@ -1346,7 +1556,7 @@ CameraFrame_Type13::
 ; C: frame type 14 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type14::
-    ld de, $6e5b                                  ; $45FD
+    ld de, Mode04_StateTable + $189               ; $45FD
     call FrameAnim_StepB                          ; $4600
     ld a, [hl+]                                   ; $4603
     call FrameCorner_DrawBottomLeft               ; $4604
@@ -1388,11 +1598,11 @@ CameraFrame_Type15::
 ; C: frame type 16 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type16::
-    ld de, $6e5b                                  ; $4621
+    ld de, Mode04_StateTable + $189               ; $4621
     call FrameAnim_StepA                          ; $4624
     ld a, [hl+]                                   ; $4627
     call FrameCorner_DrawTopLeft                  ; $4628
-    ld de, $6e5b                                  ; $462B
+    ld de, Mode04_StateTable + $189               ; $462B
     call FrameAnim_StepB                          ; $462E
     ld a, [hl+]                                   ; $4631
     call FrameCorner_DrawBottomRight              ; $4632
@@ -1415,7 +1625,7 @@ CameraFrame_Type16::
 ; C: frame type 17 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type17::
-    ld de, $6e5b                                  ; $4642
+    ld de, Mode04_StateTable + $189               ; $4642
     call FrameAnim_StepB                          ; $4645
     ld a, [hl+]                                   ; $4648
     call FrameCorner_DrawBottomRight              ; $4649
@@ -1442,7 +1652,7 @@ CameraFrame_Type18::
     ld b, BANK(Cam_DispatchEffect_Far)            ; $465B
     ld hl, Cam_DispatchEffect_Far                 ; $465D
     call Far_CallKeepA                            ; $4660
-    ld de, $6e5b                                  ; $4663
+    ld de, Mode04_StateTable + $189               ; $4663
     call FrameAnim_StepB                          ; $4666
     ld a, [hl+]                                   ; $4669
     call FrameCorner_DrawBottomRight              ; $466A
@@ -1461,7 +1671,7 @@ CameraFrame_Type18::
 ; C: frame type 19 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type19::
-    ld de, $6e5b                                  ; $4670
+    ld de, Mode04_StateTable + $189               ; $4670
     call FrameAnim_StepB                          ; $4673
     ld a, [hl+]                                   ; $4676
     call FrameCorner_DrawBottomRight              ; $4677
@@ -1481,19 +1691,19 @@ CameraFrame_Type19::
 ; C: frame type 20 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type20::
-    ld de, $6e5b                                  ; $467D
+    ld de, Mode04_StateTable + $189               ; $467D
     call FrameAnim_StepA                          ; $4680
     ld a, [hl+]                                   ; $4683
     call FrameCorner_DrawTopLeft                  ; $4684
-    ld de, $6e5b                                  ; $4687
+    ld de, Mode04_StateTable + $189               ; $4687
     call FrameAnim_StepB                          ; $468A
     ld a, [hl+]                                   ; $468D
     call FrameCorner_DrawTopRight                 ; $468E
-    ld de, $6e5b                                  ; $4691
+    ld de, Mode04_StateTable + $189               ; $4691
     call FrameAnim_StepC                          ; $4694
     ld a, [hl+]                                   ; $4697
     call FrameCorner_DrawBottomLeft               ; $4698
-    ld de, $6e5b                                  ; $469B
+    ld de, Mode04_StateTable + $189               ; $469B
     call FrameAnim_StepD                          ; $469E
     ld a, [hl+]                                   ; $46A1
     call FrameCorner_DrawBottomRight              ; $46A2
@@ -1513,15 +1723,15 @@ CameraFrame_Type20::
 ; C: frame type 21 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type21::
-    ld de, $6e5b                                  ; $46A8
+    ld de, Mode04_StateTable + $189               ; $46A8
     call FrameAnim_StepB                          ; $46AB
     ld a, [hl+]                                   ; $46AE
     call FrameCorner_DrawTopRight                 ; $46AF
-    ld de, $6e5b                                  ; $46B2
+    ld de, Mode04_StateTable + $189               ; $46B2
     call FrameAnim_StepC                          ; $46B5
     ld a, [hl+]                                   ; $46B8
     call FrameCorner_DrawBottomLeft               ; $46B9
-    ld de, $6e5b                                  ; $46BC
+    ld de, Mode04_StateTable + $189               ; $46BC
     call FrameAnim_StepD                          ; $46BF
     ld a, [hl+]                                   ; $46C2
     call FrameCorner_DrawBottomRight              ; $46C3
@@ -1540,11 +1750,11 @@ CameraFrame_Type21::
 ; C: frame type 22 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type22::
-    ld de, $6e5b                                  ; $46C9
+    ld de, Mode04_StateTable + $189               ; $46C9
     call FrameAnim_StepC                          ; $46CC
     ld a, [hl+]                                   ; $46CF
     call FrameCorner_DrawBottomLeft               ; $46D0
-    ld de, $6e5b                                  ; $46D3
+    ld de, Mode04_StateTable + $189               ; $46D3
     call FrameAnim_StepD                          ; $46D6
     ld a, [hl+]                                   ; $46D9
     call FrameCorner_DrawBottomRight              ; $46DA
@@ -1563,7 +1773,7 @@ CameraFrame_Type22::
 ; C: frame type 23 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type23::
-    ld de, $6e5b                                  ; $46E0
+    ld de, Mode04_StateTable + $189               ; $46E0
     call FrameAnim_StepD                          ; $46E3
     ld a, [hl+]                                   ; $46E6
     call FrameCorner_DrawBottomRight              ; $46E7
@@ -1945,11 +2155,13 @@ Mode12_State00::
     ld [wMenu07_CursorUpdate_D8F4], a             ; $48D1
     call Copy_FarInline                           ; $48D4
 
-    db $00, $40, $1d, $00, $80, $00, $16
+    dwb Gfx_1D_4000_Mode12_SlideShow_State00
+    db $00, $80, $00, $16
 
     call Copy_FarInline                           ; $48DE
 
-    db $00, $79, $25, $00, $98, $40, $02
+    dwb Map_25_7900_Mode12_SlideShow_State00
+    db $00, $98, $40, $02
 
     push af                                       ; $48E8
     ld a, MUSIC_SLIDE_SHOW                        ; $48E9
@@ -2064,7 +2276,8 @@ Mode12_State02::
     ld [wObjResult], a                            ; $497D
     call Copy_FarInline                           ; $4980
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     push af                                       ; $498A
     ld a, MUSIC_SLIDE_SHOW_12_02                  ; $498B
@@ -2356,7 +2569,8 @@ Mode13_StateTable::
 ; (`StrawberryCh_ChannelPieceTbl`); the pieces sit in banks $35-$3F and a few others.
 ; -- cross-references, generated from the code --
 ; Data: 936 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $11 state $00, mode $11 state $04
+; Listed in: StrawberryCh_ChannelPieceTbl
 ; ================================================================================================================
 ; C: 3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by
 ; FrameCorner_Draw; split from Mode13_StateTable (owner 2026-12-15)
@@ -2687,13 +2901,13 @@ StrawberryCh_PieceRecords::
 ; C: one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from
 ; Mode13_StateTable (owner 2026-12-15)
 StrawberryCh_ChannelPieceTbl::
-    dw $4bb7
-    dw $4b4b
-    dw $4aeb
-    dw $4b7b
-    dw $4aa3
-    dw $4c17
-    dw $4d97
+    dw StrawberryCh_PieceRecords + $114
+    dw StrawberryCh_PieceRecords + $A8
+    dw StrawberryCh_PieceRecords + $48
+    dw StrawberryCh_PieceRecords + $D8
+    dw StrawberryCh_PieceRecords
+    dw StrawberryCh_PieceRecords + $174
+    dw StrawberryCh_PieceRecords + $2F4
 
 
 ; ================================================================================================================
@@ -2732,16 +2946,70 @@ StrawberryCh_SetCornerTable::
 ; C: read in the runs by StrawberryCh_PageAddr, StrawberryCh_PickRandomPage; first read on the screen
 ; Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz)
 StrawberryCh_PageAddr_Tbl4E70::
-    db $15, $6f, $15, $6f, $15, $6f, $15, $6f, $15, $6f, $15, $6f, $15, $6f, $15, $6f
-    db $7f, $6f, $7f, $6f, $7f, $6f, $7f, $6f, $7f, $6f, $7f, $6f, $7f, $6f, $7f, $6f
-    db $c6, $6f, $c6, $6f, $db, $6f, $db, $6f, $db, $6f, $db, $6f, $a4, $70, $a4, $70
-    db $c3, $70, $c3, $70, $c3, $70, $c3, $70, $c3, $70, $c3, $70, $c3, $70, $c3, $70
-    db $e7, $70, $e7, $70, $fc, $70, $fc, $70, $e3, $71, $e3, $71, $b0, $73, $b0, $73
-    db $cf, $73, $cf, $73, $cf, $73, $cf, $73, $cf, $73, $cf, $73, $cf, $73, $cf, $73
-    db $79, $75, $79, $75, $79, $75, $79, $75, $79, $75, $79, $75, $79, $75, $79, $75
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $243
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2AD
+    dw Mode04_StateTable + $2F4
+    dw Mode04_StateTable + $2F4
+    dw Mode04_StateTable + $309
+    dw Mode04_StateTable + $309
+    dw Mode04_StateTable + $309
+    dw Mode04_StateTable + $309
+    dw Mode04_StateTable + $3D2
+    dw Mode04_StateTable + $3D2
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $3F1
+    dw Mode04_StateTable + $415
+    dw Mode04_StateTable + $415
+    dw Mode04_StateTable + $42A
+    dw Mode04_StateTable + $42A
+    dw Mode04_StateTable + $511
+    dw Mode04_StateTable + $511
+    dw Mode04_StateTable + $6DE
+    dw Mode04_StateTable + $6DE
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $6FD
+    dw Mode04_StateTable + $8A7
+    dw Mode04_StateTable + $8A7
+    dw Mode04_StateTable + $8A7
+    dw Mode04_StateTable + $8A7
+    dw Mode04_StateTable + $8A7
+    dw Mode04_StateTable + $8A7
+    dw Mode04_StateTable + $8A7
+    dw Mode04_StateTable + $8A7
     dw StrawberryCh_PageAddr_Tbl4E70
-    db $80, $4e, $90, $4e, $a0, $4e, $b0, $4e, $c0, $4e, $d0, $4e, $08, $08, $08, $08
-    db $08, $08, $08
+    dw StrawberryCh_PageAddr_Tbl4E70 + $10
+    dw StrawberryCh_PageAddr_Tbl4E70 + $20
+    dw StrawberryCh_PageAddr_Tbl4E70 + $30
+    dw StrawberryCh_PageAddr_Tbl4E70 + $40
+    dw StrawberryCh_PageAddr_Tbl4E70 + $50
+    dw StrawberryCh_PageAddr_Tbl4E70 + $60
+    db $08, $08, $08, $08, $08, $08, $08
 
 
 ; ================================================================================================================
@@ -2893,7 +3161,8 @@ Mode11_State00::
     call Stat_SetTileToggleAt4F                   ; $4F98
     call Copy_FarInline                           ; $4F9B
 
-    db $00, $5c, $25, $00, $86, $00, $0a
+    dwb Gfx_25_5C00_Mode11_StrawberryChannel_State00
+    db $00, $86, $00, $0a
 
     ld de, wMode11_State00_DFDF                   ; $4FA5
     ld hl, $9800                                  ; $4FA8
@@ -3414,11 +3683,13 @@ jr_007_51e5:
     ld [wStrawberryCh_DotTick_D92C], a            ; $51E7
     call Copy_FarInline                           ; $51EA
 
-    db $00, $5c, $25, $00, $86, $00, $0a
+    dwb Gfx_25_5C00_Mode11_StrawberryChannel_State00
+    db $00, $86, $00, $0a
 
     call Copy_FarInline                           ; $51F4
 
-    db $f0, $75, $31, $00, $98, $40, $02
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $40, $02
 
     call Serial_SetFarCallback                    ; $51FE
 
@@ -4902,23 +5173,28 @@ Puzzle15_DispatchB_JumpTbl5AC4::
 Puzzle15_LoadGfx::
     call Copy_FarInline                           ; $5ACA
 
-    db $00, $6a, $24, $00, $80, $00, $08
+    dwb Gfx_24_6A00_Puzzle15_LoadGfx
+    db $00, $80, $00, $08
 
     call Copy_FarInline                           ; $5AD4
 
-    db $00, $70, $24, $c0, $81, $40, $00
+    dwb Gfx_24_7000_Puzzle15_LoadGfx
+    db $c0, $81, $40, $00
 
     call Copy_FarInline                           ; $5ADE
 
-    db $00, $72, $24, $00, $96, $00, $02
+    dwb Gfx_24_7200_Puzzle15_LoadGfx
+    db $00, $96, $00, $02
 
     call Copy_FarInline                           ; $5AE8
 
-    db $00, $72, $24, $00, $ce, $00, $02
+    dwb Gfx_24_7200_Puzzle15_LoadGfx
+    db $00, $ce, $00, $02
 
     call Copy_FarInline                           ; $5AF2
 
-    db $20, $78, $26, $00, $98, $40, $02
+    dwb Map_26_7820_Puzzle15_LoadGfx
+    db $00, $98, $40, $02
 
     push af                                       ; $5AFC
     ld a, MUSIC_FIFTEEN_PUZZLE                    ; $5AFD
@@ -5848,7 +6124,7 @@ Scratch_PrizeTable::
     and a                                         ; $5F08
     jr nz, jr_007_5f0f                            ; $5F09
 
-    ld hl, $5f41                                  ; $5F0B
+    ld hl, Scratch_PrizeTable_Tbl5F21 + $20       ; $5F0B
     ret                                           ; $5F0E
 
 
@@ -5871,7 +6147,7 @@ Scratch_PrizeTableB::
     and a                                         ; $5F16
     jr nz, jr_007_5f0f                            ; $5F17
 
-    ld hl, $5f51                                  ; $5F19
+    ld hl, Scratch_PrizeTable_Tbl5F21 + $30       ; $5F19
     ret                                           ; $5F1C
 
 
@@ -5883,7 +6159,7 @@ Scratch_PrizeTableB::
 ; -- cross-references, generated from the code --
 ; Data: 76 bytes
 ; Shown on: mode $10 state $00, mode $10 state $01
-; Address taken by: Scratch_PickCardArt, Scratch_PrizeTable, Scratch_ReloadCardArt
+; Address taken by: Scratch_PickCardArt, Scratch_PrizeTable, Scratch_PrizeTableB, Scratch_ReloadCardArt
 ; ================================================================================================================
 ; C: named by the code of Scratch_PrizeTable (07:5F0F); read in the runs by Scratch_DealSpots, Scratch_PickCardArt;
 ; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz)
@@ -6140,11 +6416,13 @@ Mode10_State00::
     ; Tiles and map; the music and the LCD.
     call Copy_FarInline                           ; $60AB
 
-    db $00, $4e, $23, $00, $80, $50, $0d
+    dwb Gfx_23_4E00_Mode10_ScratchCard_State02
+    db $00, $80, $50, $0d
 
     call Copy_FarInline                           ; $60B5
 
-    db $00, $7b, $13, $00, $98, $40, $02
+    dwb Map_13_7B00_Mode10_ScratchCard_State00
+    db $00, $98, $40, $02
 
     push af                                       ; $60BF
     ld a, MUSIC_SCRATCH_CARD                      ; $60C0
@@ -6219,11 +6497,13 @@ Mode10_State01::
     call Far_Call                                 ; $612D
     call Copy_FarInline                           ; $6130
 
-    db $00, $4e, $23, $00, $80, $50, $0d
+    dwb Gfx_23_4E00_Mode10_ScratchCard_State02
+    db $00, $80, $50, $0d
 
     call Copy_FarInline                           ; $613A
 
-    db $00, $7b, $13, $00, $98, $40, $02
+    dwb Map_13_7B00_Mode10_ScratchCard_State00
+    db $00, $98, $40, $02
 
     ; The cursor on the first spot still to scratch; the music and the LCD.
     ld b, BANK(Scratch_FirstMarkedSpot)           ; $6144
@@ -6635,14 +6915,12 @@ KittHost_TextStep_Tbl637F::
 ; KittHost_TextStep since the puzzle runs of 2026-11-14 (tools/kitty_puzzle.py); was Mode0E_State00_Tbl668C_Entry6395,
 ; never read
 KittHost_TextStep_Tbl6395::
-    db $fd, $04, $21, $3f, $13, $02
-    dw ObjScript_02_7B7B_Mode0B_NameCardEdit_State10
-    db $86, $86, $86, $86, $86, $86, $86, $fd, $fa, $f9, $f8, $b4, $d0, $db, $db, $86
-    db $9d, $80, $8f, $84, $68, $7b, $ff, $fd, $0e, $2b, $05, $28, $86, $56, $7d, $61
-    db $68, $eb, $1e, $01, $86, $86, $fd, $05, $2f, $0d, $01, $86, $04, $21, $3f, $13
-    db $02, $7b, $ff, $fd, $11, $33, $05, $28, $86, $00, $0f, $28, $0b, $07, $86, $86
-    db $86, $86, $fd, $4f, $5a, $76, $7d, $4f, $86, $32, $03, $28, $44, $2a, $25, $27
-    db $ff
+    db $fd, $04, $21, $3f, $13, $02, $7b, $7b, $86, $86, $86, $86, $86, $86, $86, $fd
+    db $fa, $f9, $f8, $b4, $d0, $db, $db, $86, $9d, $80, $8f, $84, $68, $7b, $ff, $fd
+    db $0e, $2b, $05, $28, $86, $56, $7d, $61, $68, $eb, $1e, $01, $86, $86, $fd, $05
+    db $2f, $0d, $01, $86, $04, $21, $3f, $13, $02, $7b, $ff, $fd, $11, $33, $05, $28
+    db $86, $00, $0f, $28, $0b, $07, $86, $86, $86, $86, $fd, $4f, $5a, $76, $7d, $4f
+    db $86, $32, $03, $28, $44, $2a, $25, $27, $ff
 
 
 ; ================================================================================================================
@@ -6742,11 +7020,11 @@ jr_007_6580:
 Jump_007_65c2:
     ld hl, wKittHost_TextStep_D947                ; $65C2
     inc [hl]                                      ; $65C5
-    ld a, $00                                     ; $65C6
+    ld a, Gfx_11_4000_Mode0B_NameCardEdit_State08 & $FF ; $65C6
     ld [wMode14_State01_D8EF], a                  ; $65C8
-    ld a, $40                                     ; $65CB
+    ld a, (Gfx_11_4000_Mode0B_NameCardEdit_State08 >> 8) & $FF ; $65CB
     ld [wMode14_State01_D8F0], a                  ; $65CD
-    ld a, $11                                     ; $65D0
+    ld a, BANK(Gfx_11_4000_Mode0B_NameCardEdit_State08) ; $65D0
     ld [wMode14_State01_D8F1], a                  ; $65D2
     jr jr_007_6580                                ; $65D5
 
@@ -6761,11 +7039,11 @@ Jump_007_65c2:
 Jump_007_65d7:
     ld hl, wKittHost_TextStep_D947                ; $65D7
     inc [hl]                                      ; $65DA
-    ld a, $00                                     ; $65DB
+    ld a, (Gfx_12_5FE0_Mode0B_NameCardEdit_State08 + $20) & $FF ; $65DB
     ld [wMode14_State01_D8EF], a                  ; $65DD
-    ld a, $60                                     ; $65E0
+    ld a, ((Gfx_12_5FE0_Mode0B_NameCardEdit_State08 + $20) >> 8) & $FF ; $65E0
     ld [wMode14_State01_D8F0], a                  ; $65E2
-    ld a, $12                                     ; $65E5
+    ld a, BANK(Gfx_12_5FE0_Mode0B_NameCardEdit_State08) ; $65E5
     ld [wMode14_State01_D8F1], a                  ; $65E7
     jr jr_007_6580                                ; $65EA
 
@@ -6958,8 +7236,8 @@ KittHost_NextTextByte::
 ; Mode0E_State00_Tbl668C
 ; -- cross-references, generated from the code --
 ; Data: 156 bytes
-; Shown on: mode $0E state $00
-; Address taken by: Mode0E_State00
+; Shown on: mode $0E state $00, mode $0E state $01
+; Address taken by: Mode0E_State00, Mode0E_State01
 ; ================================================================================================================
 ; C: named by the code of Mode0E_State00 (07:67A8); read in the runs by KittHost_NextTextByte, KittHost_TextStep;
 ; first read on the screen Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz)
@@ -7008,15 +7286,16 @@ KittHost_InitScreen::
     ld [wKittHost_TextStep_D946], a               ; $6743
     ld [wKittHost_TextStep_D947], a               ; $6746
     ld [wKittHost_TextStep_D948], a               ; $6749
-    ld a, $00                                     ; $674C
+    ld a, Gfx_11_4000_Mode0B_NameCardEdit_State08 & $FF ; $674C
     ld [wMode14_State01_D8EF], a                  ; $674E
-    ld a, $40                                     ; $6751
+    ld a, (Gfx_11_4000_Mode0B_NameCardEdit_State08 >> 8) & $FF ; $6751
     ld [wMode14_State01_D8F0], a                  ; $6753
-    ld a, $11                                     ; $6756
+    ld a, BANK(Gfx_11_4000_Mode0B_NameCardEdit_State08) ; $6756
     ld [wMode14_State01_D8F1], a                  ; $6758
     call Copy_FarInline                           ; $675B
 
-    db $80, $5f, $13, $00, $80, $00, $18
+    dwb Gfx_13_5F80_KittHost_InitScreen
+    db $00, $80, $00, $18
 
     ld hl, $9480                                  ; $6765
     ld de, $0000                                  ; $6768
@@ -7054,13 +7333,14 @@ Mode0E_State00::
     pop af                                        ; $6789
     call Copy_FarInline                           ; $678A
 
-    db $00, $6e, $1b, $00, $98, $40, $02
+    dwb Map_1B_6E00_Mode0E_KittGamesHost_State00
+    db $00, $98, $40, $02
 
     call Lcd_SetupInline                          ; $6794
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
 
-    ld de, $66c0                                  ; $67A2
+    ld de, Mode0E_State00_Tbl668C + $34           ; $67A2
     call KittHost_SetTextPtr                      ; $67A5
     ld de, Mode0E_State00_Tbl668C                 ; $67A8
     call KittHost_SetTablePtr                     ; $67AB
@@ -7092,19 +7372,21 @@ Mode0E_State01::
     pop af                                        ; $67C0
     call Copy_FarInline                           ; $67C1
 
-    db $80, $77, $13, $00, $88, $80, $03
+    dwb Gfx_13_7780_Mode0E_KittGamesHost_State01
+    db $00, $88, $80, $03
 
     call Copy_FarInline                           ; $67CB
 
-    db $00, $76, $1b, $00, $98, $40, $02
+    dwb Map_1B_7600_Mode0E_KittGamesHost_State01
+    db $00, $98, $40, $02
 
     call Lcd_SetupInline                          ; $67D5
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
 
-    ld de, $66f4                                  ; $67E3
+    ld de, Mode0E_State00_Tbl668C + $68           ; $67E3
     call KittHost_SetTextPtr                      ; $67E6
-    ld de, $66a6                                  ; $67E9
+    ld de, Mode0E_State00_Tbl668C + $1A           ; $67E9
     call KittHost_SetTablePtr                     ; $67EC
     ei                                            ; $67EF
     ld b, MODE_KITT_GAMES_HOST                    ; $67F0
@@ -8265,11 +8547,13 @@ Mode04_State00::
     call Lcd_Off                                  ; $6C17
     call Copy_FarInline                           ; $6C1A
 
-    db $00, $58, $16, $00, $80, $00, $18
+    dwb Gfx_16_5800_Mode04_PlayMenu_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $6C24
 
-    db $00, $70, $1a, $00, $98, $00, $04
+    dwb Map_1A_7000_Mode04_PlayMenu_State00
+    db $00, $98, $00, $04
 
     ld a, [wMode04_State01_D8F8]                  ; $6C2E
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6C31
@@ -8400,8 +8684,9 @@ Mode04_PlayMenu::
 ; Mode04_StateTable
 ; Hello Kitty Pocket Camera: State table of mode $04, read by $0189 with hFF8E.
 ; -- cross-references, generated from the code --
-; Address taken by: Mode04_PlayMenu
-; Listed in: CameraFrame_Type00to03_Tbl4501
+; Address taken by: CameraFrame_Type04, CameraFrame_Type05, CameraFrame_Type06, CameraFrame_Type08,
+;     CameraFrame_Type09, CameraFrame_Type10, CameraFrame_Type12, CameraFrame_Type13 (+ 10 more)
+; Listed in: CameraFrame_Type00to03_Tbl4501, StrawberryCh_PageAddr_Tbl4E70
 ; ================================================================================================================
 ; C: state table of mode $04, read by $0189 with hFF8E
 Mode04_StateTable::

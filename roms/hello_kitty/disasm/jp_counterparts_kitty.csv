@@ -832,8 +832,14 @@ bank,addr,name,tag,layer,relation,jp_name,jp_addr,basis
 03,73B0,OamList_03_73B0_Mode02_TakePhotos_State06,C,data,none,,,
 03,73C4,Leftover_03_73C4,I,data_left,none,,,
 03,7418,OamList_03_7418_Mode06_Printing_State0A,C,data,none,,,
-04,4000,Cam_PopcountTable256,C,data,same,Cam_PopcountTable256,0A:7300,"data, the same 1536 bytes"
-04,4600,Cam_ReduceTbl_Lo,C,data,same,Cam_ReduceTbl_Lo,0A:7900,"data, the same 512 bytes"
+04,4000,Cam_PopcountTable256,C,data,same,Cam_PopcountTable256,0A:7300,"data, the same 256 bytes"
+04,4100,Cam_BitReverseTbl,C,hand 2026-12-17,same,Cam_BitReverseTbl,0A:7400,"data, the same 256 bytes"
+04,4200,Cam_ZoomX2_HiTbl,C,hand 2026-12-17,same,Cam_ZoomX2_HiTbl,0A:7500,"data, the same 256 bytes"
+04,4300,Cam_ZoomX2_LoTbl,C,hand 2026-12-17,same,Cam_ZoomX2_LoTbl,0A:7600,"data, the same 256 bytes"
+04,4400,Cam_ZoomX2Mirror_HiTbl,C,hand 2026-12-17,same,Cam_ZoomX2Mirror_HiTbl,0A:7700,"data, the same 256 bytes"
+04,4500,Cam_ZoomX2Mirror_LoTbl,C,hand 2026-12-17,same,Cam_ZoomX2Mirror_LoTbl,0A:7800,"data, the same 256 bytes"
+04,4600,Cam_ReduceTbl_Lo,C,data,same,Cam_ReduceTbl_Lo,0A:7900,"data, the same 256 bytes"
+04,4700,Cam_ReduceTbl_Hi,C,hand 2026-12-17,same,Cam_ReduceTbl_Hi,0A:7A00,"data, the same 256 bytes"
 04,4800,Cam_ExposureShiftTable,C,hand 2026-11-22,same,Cam_ExposureShiftTable,0A:7B00,"data, the same 160 bytes"
 04,48A0,Cam_ORegSAR_Table_Above,C,hand 2026-11-22,none,,,
 04,48A1,Cam_ORegister_SAR_Tail_Tbl48A1,C,data,differs,Cam_ORegSAR_Table_Above,0A:7BA0+1,"data, the same 63 bytes"

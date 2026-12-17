@@ -9,7 +9,8 @@ SECTION "ROM Bank $015", ROMX[$4000], BANK[$15]
 ; Gfx_15_4000_Mode03_ViewAlbum_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 76 tiles (1216 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $03 state $00, mode $03 state $01
+; Listed in: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State00
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
@@ -104,7 +105,8 @@ Gfx_15_5500_Album_LoadTilesBank15::
 ; Gfx_15_5800_Mode00_BootAndTitle_State00
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $00 state $06
+; Listed in: Mode00_State06
 ; ================================================================================================================
 ; C: read in the runs by Copy_DEtoHL; first read on the screen Mode00_BootAndTitle_State00
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

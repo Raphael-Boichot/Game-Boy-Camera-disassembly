@@ -204,11 +204,13 @@ Mode00_State01::
     call Far_Call                                 ; $40DC
     call Copy_FarInline                           ; $40DF
 
-    db $00, $74, $24, $00, $8e, $00, $0a
+    dwb Gfx_24_7400_Mode00_BootAndTitle_State01
+    db $00, $8e, $00, $0a
 
     call Copy_FarInline                           ; $40E9
 
-    db $30, $78, $31, $00, $98, $40, $02
+    dwb Gfx_31_7830_Mode00_BootAndTitle_State01
+    db $00, $98, $40, $02
 
     call Serial_SetFarCallback                    ; $40F3
 
@@ -423,11 +425,13 @@ Mode00_State04::
     call Far_Call                                 ; $4207
     call Copy_FarInline                           ; $420A
 
-    db $00, $78, $1e, $00, $90, $00, $08
+    dwb Gfx_1E_7800_Mode00_BootAndTitle_State04
+    db $00, $90, $00, $08
 
     call Copy_FarInline                           ; $4214
 
-    db $70, $67, $31, $00, $98, $40, $02
+    dwb Gfx_31_6770_Mode00_BootAndTitle_State04
+    db $00, $98, $40, $02
 
     call Serial_SetFarCallback                    ; $421E
 
@@ -498,15 +502,18 @@ Mode00_State06::
     call Far_Call                                 ; $4276
     call Copy_FarInline                           ; $4279
 
-    db $00, $58, $15, $00, $80, $00, $18
+    dwb Gfx_15_5800_Mode00_BootAndTitle_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $4283
 
-    db $00, $7c, $2e, $00, $98, $80, $00
+    dwb Map_2E_7C00_Mode00_BootAndTitle_State06
+    db $00, $98, $80, $00
 
     call Copy_FarInline                           ; $428D
 
-    db $40, $7e, $2e, $80, $98, $c0, $01
+    dwb Map_2E_7E40_Mode00_BootAndTitle_State06
+    db $80, $98, $c0, $01
 
     call Serial_SetFarCallback                    ; $4297
 
@@ -708,11 +715,13 @@ Mode0D_State00::
     call Far_Call                                 ; $4399
     call Copy_FarInline                           ; $439C
 
-    db $f0, $64, $31, $00, $80, $00, $03
+    dwb Gfx_31_64F0_Cam_CalibScreenTiles
+    db $00, $80, $00, $03
 
     call Copy_FarInline                           ; $43A6
 
-    db $f0, $69, $31, $00, $98, $40, $02
+    dwb Map_31_69F0_Cam_CalibSanityCheck
+    db $00, $98, $40, $02
 
     ; SRAM bank 2: the bytes at $AFF0, $AFF1, $AFFC and $AFFD printed in hexadecimal; the bank put back.
     ldh a, [hSram_Format_FF8C]                    ; $43B0
@@ -937,11 +946,13 @@ Mode0D_State03::
     call Far_Call                                 ; $44B3
     call Copy_FarInline                           ; $44B6
 
-    db $f0, $64, $31, $00, $80, $00, $03
+    dwb Gfx_31_64F0_Cam_CalibScreenTiles
+    db $00, $80, $00, $03
 
     call Copy_FarInline                           ; $44C0
 
-    db $40, $71, $31, $00, $98, $40, $02
+    dwb Map_31_7140_Cam_FactoryCalibration
+    db $00, $98, $40, $02
 
     call Serial_SetFarCallback                    ; $44CA
 
@@ -1081,11 +1092,13 @@ Mode01_State00::
     ; The menu's tiles and map.
     call Copy_FarInline                           ; $454E
 
-    db $00, $58, $17, $00, $80, $00, $18
+    dwb Gfx_17_5800_Mode01_MainMenu_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $4558
 
-    db $70, $7a, $31, $00, $98, $40, $02
+    dwb Map_31_7A70_Mode01_MainMenu_State00
+    db $00, $98, $40, $02
 
     ; The cursor at the remembered item; the frame callback, LCD, palettes and key repeat.
     ld a, [wMode01_State02_D8F5]                  ; $4562
@@ -1322,11 +1335,13 @@ Mode01_State03::
     call Far_Call                                 ; $46C2
     call Copy_FarInline                           ; $46C5
 
-    db $00, $58, $17, $00, $80, $00, $18
+    dwb Gfx_17_5800_Mode01_MainMenu_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $46CF
 
-    db $70, $7a, $31, $00, $98, $40, $02
+    dwb Map_31_7A70_Mode01_MainMenu_State00
+    db $00, $98, $40, $02
 
     ld a, [wMode01_State05_D8F6]                  ; $46D9
     ld [wMenu07_CursorUpdate_D8F4], a             ; $46DC
@@ -1643,11 +1658,13 @@ Mode02_State00::
     call Mem_FillWord                             ; $49AE
     call Copy_FarInline                           ; $49B1
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $49BB
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     ; Brightness 7, contrast 8, dither mode 1, the normal lens (8), step 0.
     ld a, $07                                     ; $49C5
@@ -1900,11 +1917,13 @@ Mode02_State04::
 jr_005_4b32:
     call Copy_FarInline                           ; $4B32
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $4B3C
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Copy_FarInline                           ; $4B46
 
@@ -3233,12 +3252,21 @@ Mode02_StateTable::
 ; C: the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and
 ; copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable (owner 2026-12-15)
 Stamp_CursorTbls::
-    db $1e, $5a, $50, $6b, $c0, $03, $c0, $03, $e0, $01, $04, $45, $05, $06, $00, $00
-    db $3e, $5a, $50, $6d, $00, $03, $00, $03, $00, $01, $2c, $45, $04, $04, $00, $00
-    dw ObjScript_02_598B_Mode0E_KittGamesHost_State08 + $DB
-    db $50, $6e, $00, $03, $80, $01, $80, $00, $2c, $45, $04, $02, $00, $00, $a6, $5a
-    db $50, $6f, $80, $02, $40, $01, $40, $00, $40, $45, $02, $02, $00, $00, $06, $5b
-    db $50, $70, $40, $01, $a0, $00, $20, $00, $40, $45, $01, $02, $00, $00
+    dw Stamp_CursorUpdate_Tbl5A14 + $A
+    dw Map_23_6B50_Mode05_StampWindow_State00
+    db $c0, $03, $c0, $03, $e0, $01, $04, $45, $05, $06, $00, $00
+    dw Stamp_CursorUpdate_Tbl5A14 + $2A
+    dw Map_23_6D50_Mode05_StampWindow_State06
+    db $00, $03, $00, $03, $00, $01, $2c, $45, $04, $04, $00, $00
+    dw Stamp_CursorUpdate_Tbl5A14 + $52
+    dw Map_23_6D50_Mode05_StampWindow_State06 + $100
+    db $00, $03, $80, $01, $80, $00, $2c, $45, $04, $02, $00, $00
+    dw Stamp_CursorUpdate_Tbl5A14 + $92
+    dw Map_23_6D50_Mode05_StampWindow_State06 + $200
+    db $80, $02, $40, $01, $40, $00, $40, $45, $02, $02, $00, $00
+    dw Stamp_CursorUpdate_Tbl5A14 + $F2
+    dw Map_23_6D50_Mode05_StampWindow_State06 + $300
+    db $40, $01, $a0, $00, $20, $00, $40, $45, $01, $02, $00, $00
 
 
 ; ================================================================================================================
@@ -4569,6 +4597,7 @@ Jump_005_59e1:
 ; -- cross-references, generated from the code --
 ; Data: binary (1094 bytes, INCBIN)
 ; Address taken by: Blit_MakePatchEntry, Stamp_CursorUpdate
+; Listed in: Stamp_CursorTbls
 ; ================================================================================================================
 ; C: named by the code of Stamp_CursorUpdate (05:58FE); read in the runs by Blit_MakePatchEntry, Stamp_CursorUpdate;
 ; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz)
@@ -4948,15 +4977,18 @@ Mode05_State00::
     call Far_Call                                 ; $5FDD
     call Copy_FarInline                           ; $5FE0
 
-    db $00, $66, $25, $00, $86, $00, $0a
+    dwb Gfx_25_6600_Mode05_StampWindow_State00
+    db $00, $86, $00, $0a
 
     call Copy_FarInline                           ; $5FEA
 
-    db $50, $67, $23, $00, $98, $00, $04
+    dwb Map_23_6750_Mode05_StampWindow_State00
+    db $00, $98, $00, $04
 
     call Copy_FarInline                           ; $5FF4
 
-    db $50, $6b, $23, $00, $9c, $20, $01
+    dwb Map_23_6B50_Mode05_StampWindow_State00
+    db $00, $9c, $20, $01
 
     call Stat_SetTileToggleCAt1F                  ; $5FFE
     ld a, $90                                     ; $6001
@@ -6289,11 +6321,13 @@ Mode03_State0A::
     call Far_Call                                 ; $6611
     call Copy_FarInline                           ; $6614
 
-    db $00, $5c, $26, $00, $84, $00, $09
+    dwb Gfx_26_5C00_Mode03_ViewAlbum_State0A
+    db $00, $84, $00, $09
 
     call Copy_FarInline                           ; $661E
 
-    db $50, $63, $23, $00, $9c, $00, $01
+    dwb Map_23_6350_Mode03_ViewAlbum_State0A
+    db $00, $9c, $00, $01
 
     ; Two more copies chosen by the photo number's parity.
     ld a, [wMode03_State02_D933]                  ; $6628
@@ -6302,22 +6336,26 @@ Mode03_State0A::
 
     call Copy_FarInline                           ; $662F
 
-    db $00, $60, $0d, $00, $80, $00, $04
+    dwb Gfx_0D_6000_Mode03_ViewAlbum_State0A
+    db $00, $80, $00, $04
 
     call Copy_FarInline                           ; $6639
 
-    db $50, $5b, $23, $00, $98, $40, $02
+    dwb Map_23_5B50_Mode03_ViewAlbum_State0A
+    db $00, $98, $40, $02
 
     jr jr_005_6659                                ; $6643
 
 jr_005_6645:
     call Copy_FarInline                           ; $6645
 
-    db $00, $64, $0d, $00, $80, $60, $04
+    dwb Gfx_0D_6400_Mode03_ViewAlbum_State0A
+    db $00, $80, $60, $04
 
     call Copy_FarInline                           ; $664F
 
-    db $50, $5f, $23, $00, $98, $40, $02
+    dwb Map_23_5F50_Mode03_ViewAlbum_State0A
+    db $00, $98, $40, $02
 
     ; The photo number and the text line drawn; the cursor's start.
 jr_005_6659:
@@ -6677,16 +6715,125 @@ TakePhotos_DrawRowsRightWin::
 ; ================================================================================================================
 ; Src_05_68D7_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
-; Data: binary (422 bytes, INCBIN)
+; Data: 422 bytes
 ; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
 ;     mode $03 state $04 (+ 20 more)
 ; Address taken by: FrameRec_LoadMap, FrameRec_LoadMapScreenOff, FrameRec_LoadMapWin, FrameRec_LoadTiles,
 ;     FrameRec_LoadTilesScreenOff, FrameRec_SetRecords
+; Listed in: FrameRec_LoadMap_Tbl6AC5
 ; ================================================================================================================
 ; C: read in the runs by Map_Write5PlusA0Safe, FrameRec_LoadMap, FrameRec_LoadTiles; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 Src_05_68D7_Mode02_TakePhotos_State01::
-    INCBIN "data/bank_05/Src_05_68D7_Mode02_TakePhotos_State01.bin" ; $68D7, 422 bytes
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe
+    db $fe, $fe, $fe, $fe, $fe, $fe, $fe, $fe, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+    dw Gfx_31_6C50_Mode02_TakePhotos_State01 + $20
+    db BANK(Gfx_31_6C50_Mode02_TakePhotos_State01)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $3C0
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_30_7808_Mode02_TakePhotos_State08 + $378
+    db BANK(Gfx_30_7808_Mode02_TakePhotos_State08)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $338
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dwb Gfx_32_7EC0_Mode02_TakePhotos_State08
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $2B0
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_31_4E00_Mode11_StrawberryChannel_State07 + $1110
+    db BANK(Gfx_31_4E00_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $448
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dwb Gfx_33_7210_Mode02_TakePhotos_State01
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $5E0
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Map_31_7380_Mode02_TakePhotos_State08 + $20
+    db BANK(Map_31_7380_Mode02_TakePhotos_State08)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $558
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2D_4000_Mode11_StrawberryChannel_State07 + $3420
+    db BANK(Gfx_2D_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $4D0
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Leftover_2F_61E0_Tiles + $200
+    db BANK(Leftover_2F_61E0_Tiles)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $228
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dwb Gfx_2C_7CD0_Mode02_TakePhotos_State01
+    dwb Src_31_7EF0_Mode02_TakePhotos_State01
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $2B80
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $1A0
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dwb Gfx_23_7D50_Mode02_TakePhotos_State08
+    dw Src_31_7EF0_Mode02_TakePhotos_State01 + $88
+    db BANK(Src_31_7EF0_Mode02_TakePhotos_State01)
+    dw Frame_30_5180_Mode02_TakePhotos_State01 + $2680
+    db BANK(Frame_30_5180_Mode02_TakePhotos_State01)
+    dw Gfx_35_6A00_Mode11_StrawberryChannel_State07 + $E00
+    db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
+    dwb Gfx_2F_5C00_Mode02_TakePhotos_State08
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3F70
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dwb Gfx_35_7F70_Mode02_TakePhotos_State08
+    dw Gfx_35_6A00_Mode11_StrawberryChannel_State07 + $E88
+    db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
+    dw Gfx_31_4E00_Mode11_StrawberryChannel_State07 + $E00
+    db BANK(Gfx_31_4E00_Mode11_StrawberryChannel_State07)
+    dw Gfx_35_6A00_Mode11_StrawberryChannel_State07 + $F98
+    db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
+    dwb Gfx_2D_7C20_Mode02_TakePhotos_State08
+    dw Gfx_35_6A00_Mode11_StrawberryChannel_State07 + $F10
+    db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
+    dw Gfx_30_7808_Mode02_TakePhotos_State08 + $6C8
+    db BANK(Gfx_30_7808_Mode02_TakePhotos_State08)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3D50
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dwb Gfx_0C_7F80_Mode02_TakePhotos_State08
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3CC8
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_36_4000_Mode11_StrawberryChannel_State07 + $3800
+    db BANK(Gfx_36_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3DD8
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $2200
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3EE8
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $34D0
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3E60
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $3030
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Gfx_35_6A00_Mode11_StrawberryChannel_State07 + $1020
+    db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
+    dw Gfx_24_7400_Mode00_BootAndTitle_State01 + $A00
+    db BANK(Gfx_24_7400_Mode00_BootAndTitle_State01)
+    dw Src_35_7BB8_Mode06_Printing_State0D + $198
+    db BANK(Src_35_7BB8_Mode06_Printing_State0D)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $B0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $BB8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+
 
 ; ================================================================================================================
 ; Leftover_05_6A7D
@@ -6696,9 +6843,38 @@ Src_05_68D7_Mode02_TakePhotos_State01::
 ; ================================================================================================================
 ; I: leftover: 48 bytes (05:6A7D-6AAC) that no run reads or executes and that no code names (owner rule 2026-11-11)
 Leftover_05_6A7D::
-    db $e0, $7f, $1d, $b8, $7c, $33, $e0, $7f, $1d, $b8, $7c, $33, $e0, $7f, $1d, $b8
-    db $7c, $33, $e0, $7f, $1d, $b8, $7c, $33, $e0, $7f, $1d, $b8, $7c, $33, $f0, $7f
-    db $1d, $c8, $7d, $33, $e0, $7f, $1d, $b8, $7c, $33, $e0, $7f, $1d, $b8, $7c, $33
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $B0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $BB8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
 
 
 ; ================================================================================================================
@@ -6710,10 +6886,21 @@ Leftover_05_6A7D::
 ; C: read in the runs by FrameRec_LoadTiles, FrameRec_LoadMap; first read on the screen Mode02_TakePhotos_State09
 ; (trace/read_screens_kitty*.npz)
 FrameRec_LoadTiles_Tbl6AAD::
-    db $20, $7e, $10, $60, $7e, $35
+    dw Gfx_10_5EE0_Mode05_StampWindow_State06 + $1F40
+    db BANK(Gfx_10_5EE0_Mode05_StampWindow_State06)
+    dwb Gfx_35_7E60_Mode02_TakePhotos_State01
+    dwb Leftover_33_6C40_Tiles
+    dw Src_35_7BB8_Mode06_Printing_State0D + $220
+    db BANK(Src_35_7BB8_Mode06_Printing_State0D)
+    dw Gfx_2F_6B70_Mode0A_NameCard_State01 + $12A0
+    db BANK(Gfx_2F_6B70_Mode0A_NameCard_State01)
+    dw Gfx_35_7E60_Mode02_TakePhotos_State01 + $88
+    db BANK(Gfx_35_7E60_Mode02_TakePhotos_State01)
+    dw Gfx_27_4000_Mode11_StrawberryChannel_State07 + $3000
+    db BANK(Gfx_27_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_35_6A00_Mode11_StrawberryChannel_State07 + $1130
+    db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
 
-    db $40, $6c, $33, $d8, $7d, $35, $10, $7e, $2f, $e8, $7e, $35, $00, $70, $27, $30
-    db $7b, $35
 
 
 ; ================================================================================================================
@@ -6725,21 +6912,145 @@ FrameRec_LoadTiles_Tbl6AAD::
 ; C: read in the runs by FrameRec_LoadMap, FrameRec_LoadTiles, FrameRec_LoadTilesScreenOff; first read on the screen
 ; Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)
 FrameRec_LoadMap_Tbl6AC5::
-    db $30, $6f, $2f, $a8, $7a, $35, $10, $7b, $27, $b8, $7b, $35, $b0, $76, $2f, $c8
-    db $7c, $35, $f0, $5f, $2f, $40, $7c, $35, $10, $62, $31, $30, $7c, $33, $e0, $7f
-    db $1d, $b8, $7c, $33, $e0, $7f, $1d, $b8, $7c, $33, $e0, $7f, $1d, $d7, $68, $05
-    db $e0, $7f, $1d, $b8, $7c, $33, $e0, $7f, $1d, $b8, $7c, $33, $f0, $7f, $1d, $5f
-    db $69, $05, $20, $74, $2b, $40, $7d, $33, $30, $79, $2b, $20, $7b, $33, $10, $6f
-    db $2b, $00, $79, $33, $30, $79, $2a, $78, $78, $33, $00, $6a, $2b, $88, $79, $33
-    db $10, $6f, $2d, $98, $7a, $33, $00, $6a, $2d, $10, $7a, $33, $10, $53, $2c, $50
-    db $7e, $33, $00, $4e, $2c, $a8, $7a, $34, $10, $6f, $28, $20, $7a, $34, $00, $6a
-    db $28, $30, $7b, $34, $20, $74, $28, $40, $7c, $34, $00, $6a, $2a, $b8, $7b, $34
-    db $30, $79, $29, $98, $79, $34, $20, $74, $2a, $60, $7f, $33, $10, $6f, $2a, $d8
-    db $7e, $33, $00, $6a, $29, $00, $78, $34, $30, $79, $28, $10, $79, $34, $20, $74
-    db $29, $88, $78, $34, $10, $6f, $29, $a8, $7b, $33
+    dw Gfx_2F_6B70_Mode0A_NameCard_State01 + $3C0
+    db BANK(Gfx_2F_6B70_Mode0A_NameCard_State01)
+    dw Gfx_35_6A00_Mode11_StrawberryChannel_State07 + $10A8
+    db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
+    dw Gfx_27_75E0_Mode0A_NameCard_State03 + $530
+    db BANK(Gfx_27_75E0_Mode0A_NameCard_State03)
+    dwb Src_35_7BB8_Mode06_Printing_State0D
+    dw Gfx_2F_6B70_Mode0A_NameCard_State01 + $B40
+    db BANK(Gfx_2F_6B70_Mode0A_NameCard_State01)
+    dw Src_35_7BB8_Mode06_Printing_State0D + $110
+    db BANK(Src_35_7BB8_Mode06_Printing_State0D)
+    dw Gfx_2F_5C00_Mode02_TakePhotos_State08 + $3F0
+    db BANK(Gfx_2F_5C00_Mode02_TakePhotos_State08)
+    dw Src_35_7BB8_Mode06_Printing_State0D + $88
+    db BANK(Src_35_7BB8_Mode06_Printing_State0D)
+    dw Gfx_31_4E00_Mode11_StrawberryChannel_State07 + $1410
+    db BANK(Gfx_31_4E00_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $A20
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dwb Src_05_68D7_Mode02_TakePhotos_State01
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $A0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $AA8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_1D_7F40_Mode0B_NameCardEdit_State0A + $B0
+    db BANK(Gfx_1D_7F40_Mode0B_NameCardEdit_State0A)
+    dw Src_05_68D7_Mode02_TakePhotos_State01 + $88
+    db BANK(Src_05_68D7_Mode02_TakePhotos_State01)
+    dw Gfx_2B_4000_Mode11_StrawberryChannel_State07 + $3420
+    db BANK(Gfx_2B_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $B30
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2B_4000_Mode11_StrawberryChannel_State07 + $3930
+    db BANK(Gfx_2B_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $910
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2B_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_2B_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $6F0
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $3930
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $668
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2B_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_2B_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $778
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2D_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_2D_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $888
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2D_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_2D_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $800
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $1310
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $C40
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2C_4000_Mode02_TakePhotos_State01 + $E00
+    db BANK(Gfx_2C_4000_Mode02_TakePhotos_State01)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3AA8
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_28_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_28_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3A20
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_28_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_28_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3B30
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_28_4000_Mode11_StrawberryChannel_State07 + $3420
+    db BANK(Gfx_28_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3C40
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3BB8
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_29_4000_Mode11_StrawberryChannel_State07 + $3930
+    db BANK(Gfx_29_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3998
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $3420
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $D50
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $CC8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_29_4000_Mode11_StrawberryChannel_State07 + $2A00
+    db BANK(Gfx_29_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3800
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_28_4000_Mode11_StrawberryChannel_State07 + $3930
+    db BANK(Gfx_28_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3910
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_29_4000_Mode11_StrawberryChannel_State07 + $3420
+    db BANK(Gfx_29_4000_Mode11_StrawberryChannel_State07)
+    dw Frame_34_4000_Mode02_TakePhotos_State01 + $3888
+    db BANK(Frame_34_4000_Mode02_TakePhotos_State01)
+    dw Gfx_29_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_29_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $998
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $CC8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $CC8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $CC8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
+    dw Gfx_2A_4000_Mode11_StrawberryChannel_State07 + $2F10
+    db BANK(Gfx_2A_4000_Mode11_StrawberryChannel_State07)
+    dw Gfx_33_7210_Mode02_TakePhotos_State01 + $CC8
+    db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
 
-    db $10, $6f, $2a, $d8, $7e, $33, $10, $6f, $2a, $d8, $7e, $33, $10, $6f, $2a, $d8
-    db $7e, $33, $10, $6f, $2a, $d8, $7e, $33
 
 
 ; ================================================================================================================
@@ -6769,11 +7080,13 @@ Mode03_State06::
     call Far_Call                                 ; $6BAB
     call Copy_FarInline                           ; $6BAE
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $6BB8
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     xor a                                         ; $6BC2
     ld [wAlbumText_CursorUpdate_D98C], a          ; $6BC3
@@ -7585,11 +7898,13 @@ Mode03_State00::
     ; Objects and scripts cleared; the album's tiles and the icon column's map.
     call Copy_FarInline                           ; $6F91
 
-    db $00, $40, $15, $00, $80, $00, $18
+    dwb Gfx_15_4000_Mode03_ViewAlbum_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $6F9B
 
-    db $40, $62, $22, $00, $9c, $00, $04
+    dwb Gfx_22_6240_Mode03_ViewAlbum_State00
+    db $00, $9c, $00, $04
 
     ld a, [wAlbum_SlotOp6D18_D932]                ; $6FA5
     ld [wMode03_State02_D933], a                  ; $6FA8
@@ -7598,14 +7913,16 @@ Mode03_State00::
 
     call Copy_FarInline                           ; $6FAE
 
-    db $40, $5a, $22, $00, $98, $00, $04
+    dwb Map_22_5A40_Mode03_ViewAlbum_State00
+    db $00, $98, $00, $04
 
     jr jr_005_6fc4                                ; $6FB8
 
 jr_005_6fba:
     call Copy_FarInline                           ; $6FBA
 
-    db $40, $5e, $22, $00, $98, $00, $04
+    dwb Map_22_5E40_Mode03_ViewAlbum_State01
+    db $00, $98, $00, $04
 
     ; The icon cursor, the return point, the stamp window's variables.
 jr_005_6fc4:
@@ -7748,15 +8065,18 @@ Mode03_State01::
     ; Objects and scripts cleared; the album's tiles and the icon column's map.
     call Copy_FarInline                           ; $70C7
 
-    db $00, $40, $15, $00, $80, $00, $18
+    dwb Gfx_15_4000_Mode03_ViewAlbum_State00
+    db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $70D1
 
-    db $40, $5e, $22, $00, $98, $00, $04
+    dwb Map_22_5E40_Mode03_ViewAlbum_State01
+    db $00, $98, $00, $04
 
     call Copy_FarInline                           ; $70DB
 
-    db $40, $62, $22, $00, $9c, $00, $04
+    dwb Gfx_22_6240_Mode03_ViewAlbum_State00
+    db $00, $9c, $00, $04
 
     ld a, [wMode03_State02_D933]                  ; $70E5
     and a                                         ; $70E8
@@ -7764,14 +8084,16 @@ Mode03_State01::
 
     call Copy_FarInline                           ; $70EB
 
-    db $40, $5a, $22, $00, $98, $00, $04
+    dwb Map_22_5A40_Mode03_ViewAlbum_State00
+    db $00, $98, $00, $04
 
     jr jr_005_7101                                ; $70F5
 
 jr_005_70f7:
     call Copy_FarInline                           ; $70F7
 
-    db $40, $5e, $22, $00, $98, $00, $04
+    dwb Map_22_5E40_Mode03_ViewAlbum_State01
+    db $00, $98, $00, $04
 
     ; The icon cursor, the return point, the stamp window's variables.
 jr_005_7101:
@@ -8175,11 +8497,13 @@ Mode03_State04::
     call Far_Call                                 ; $7331
     call Copy_FarInline                           ; $7334
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $733E
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleAt4F                   ; $7348
     call Serial_SetFarCallback                    ; $734B
@@ -8362,11 +8686,13 @@ Mode03_State0C::
     call Far_Call                                 ; $743C
     call Copy_FarInline                           ; $743F
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $7449
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleAt4F                   ; $7453
     call Serial_SetFarCallback                    ; $7456
@@ -8543,11 +8869,13 @@ Mode03_State10::
     call Far_Call                                 ; $7517
     call Copy_FarInline                           ; $751A
 
-    db $50, $73, $23, $00, $86, $00, $04
+    dwb Gfx_23_7350_Mode02_TakePhotos_State00
+    db $00, $86, $00, $04
 
     call Copy_FarInline                           ; $7524
 
-    db $f0, $75, $31, $00, $98, $00, $04
+    dwb Gfx_31_75F0_Mode02_TakePhotos_State00
+    db $00, $98, $00, $04
 
     call Stat_SetTileToggleAt4F                   ; $752E
     call Serial_SetFarCallback                    ; $7531

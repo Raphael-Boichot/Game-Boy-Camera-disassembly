@@ -20,7 +20,8 @@ Gfx_0E_4000_Mode05_StampWindow_State06::
 ; Gfx_0E_6800_Mode06_Printing_State18
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Shown on: mode $06 state $18, mode $06 state $19
+; Listed in: Mode06_State18, Mode06_State19
 ; ================================================================================================================
 ; C: named by the code of Mode06_State18, Mode06_State19 (01:7226 01:7283); read in the runs by Copy_DEtoHL; first
 ; read on the screen Mode14_MessageScreen_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
