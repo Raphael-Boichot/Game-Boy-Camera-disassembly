@@ -917,7 +917,7 @@ shutil.rmtree(_rc, ignore_errors=True)
 for _opt, _rp in (('--rom', A.rom), ('--rom-us', A.rom_us), ('--rom-gold', A.rom_gold), ('--rom-kitty', A.rom_kitty), ('--rom-proto', A.rom_proto)):
     if not _rp or not os.path.exists(_rp): continue
     _b = open(_rp, 'rb').read(); _h, _m5 = hashlib.sha256(_b).hexdigest(), hashlib.md5(_b).hexdigest()
-    (ok if re.search(r'SHA-256 `%s`, md5 `%s`' % (_h, _m5), _RD) else bad)('romhash', '%s: SHA-256 %s... and md5 %s in the hash list under the ROM table of README.md' % (_opt, _h[:12], _m5))
+    (ok if re.search(r'SHA-256 `%s`\s*\n- md5 `%s`' % (_h, _m5), _RD) else bad)('romhash', '%s: SHA-256 %s... and md5 %s in the hash list under the ROM table of README.md' % (_opt, _h[:12], _m5))
 # ------------------------------------------------------------------ files and section references
 miss = []
 for _f, _t in RDOCS:                       # a link is relative to the file that holds it
