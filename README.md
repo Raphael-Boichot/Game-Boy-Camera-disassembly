@@ -16,6 +16,8 @@ So, here is the project. Like all my previous work, it will be improved step by 
 ### Project summary
 **The ROMs and their levels** (levels: `HOWTO_NEW_ROM.md` section 0; what is left for each level, and in which order: [`ROADMAP.md`](ROADMAP.md)). The ROMs are not in the repository (the owner supplies them outside it); each is rebuilt byte-exact from its source tree (Building, below). What each ROM holds is on four pages: [ROM layout](docs/rom_layout.md), [ROM coverage](docs/rom_coverage.md), [Unused content and trivia](docs/unused_and_trivia.md), [Screens reached in BGB](docs/screens_bgb.md).
 
+*Levels* (each one needs the ones before it; full definitions and tests in `HOWTO_NEW_ROM.md` section 0): **L0** the disassembly reassembles to the original ROM, byte for byte; **L1** every byte is typed (code, data, text, padding); **L2** all code is proven by tracing and observed running in emulators; **L3** every routine and asset has a name with its evidence; **L4** RAM variables and constants are named in the source; **L5** a source tree that can be built and edited; **L6** full understanding: comments, texts decoded, names validated.
+
 | ROM | Folder | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|---|---|
 | Pocket Camera (Japan) (Rev A) (SGB Enhanced) | [`roms/jp_rev_a/`](roms/jp_rev_a/) | done | done | done | done | done | done | partial |
@@ -117,7 +119,6 @@ Every public source the project used since the start, in one place, grouped by a
 - Vas Crabb, MAME `src/devices/bus/gameboy/camera.cpp`: the MAC-GBD window and a simple sensor model (§9, §18.12).
 - Matt Currie, [mgbdis](https://github.com/mattcurrie/mgbdis) (commit 95d951a): the disassembler (§1.1).
 - beware, [BGB](https://bgb.bircd.org/) 1.5.x: the emulator behind every "BGB" check (§16.6, §17).
-- [Untoxa](https://github.com/untoxa), [gb-photo](https://github.com/untoxa/gb-photo), a homebrew camera program: one of the real camera saves studied (`2022-03-05`) was written by it, which explains its `SAVE` settings block and its photos without checksums (§3.8); nothing of gb-photo is used by the project.
 - Yuko Sasaki for help in Japanese cryptic pun translations
 
 **Nintendo and community references**
