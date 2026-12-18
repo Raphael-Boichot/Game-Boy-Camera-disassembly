@@ -1,6 +1,6 @@
 # SRAM execution proof-of-concept files
 
-See the repository-root [`how_to_ACE.md`](../../../how_to_ACE.md) for the full analysis, construction details, BGB procedure, expected debugger state, and limitations.
+See the folder-root [`how_to_ACE.md`](../../../how_to_ACE.md) for the full analysis, construction details, BGB procedure, expected debugger state, and limitations.
 
 Files in this directory:
 
