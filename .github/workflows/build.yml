@@ -1,0 +1,30 @@
+# Rebuild the five source trees with rgbds 1.0.4 and compare each build's md5 with the original ROM (make check).
+# No ROM image is needed and none is produced as an artifact: the built ROMs stay on the runner.
+# The full consistency checker (tools/check_repo_consistency.py) needs the five ROMs and runs locally (CONTRIBUTING.md).
+name: Byte-exact builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  make-check:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [jp_rev_a, us_eu, gold, hello_kitty, prototype_debagame]
+    steps:
+      - uses: actions/checkout@v4
+      - name: rgbds 1.0.4
+        run: |
+          mkdir -p "$RUNNER_TEMP/rgbds"
+          curl -sSL https://github.com/gbdev/rgbds/releases/download/v1.0.4/rgbds-linux-x86_64.tar.xz | tar -xJ -C "$RUNNER_TEMP/rgbds"
+          "$RUNNER_TEMP/rgbds/rgbasm" -V
+      - name: make check TREE=${{ matrix.tree }}
+        run: make check TREE=${{ matrix.tree }} RGBDS="$RUNNER_TEMP/rgbds/"

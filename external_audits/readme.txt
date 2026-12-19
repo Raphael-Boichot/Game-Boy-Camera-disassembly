@@ -17,11 +17,11 @@ Treated (by Claude, with the date; do not come back on these):
   Already in place, nothing to do: generated-source headers and the guard against hand edits (ChatGPT A2: every .asm / .inc says it is generated, and the checker fails on a stale tree); the simultaneous-press link case is already labelled "observed but not logged" (§14, ChatGPT P1); every coverage figure already gives the organic / forced split (ChatGPT E2; the review mixed the v6 and v8 merges); the README FIXME example line is the owner's (Mistral); "every open point is settled" sits next to the open items 16-21 and the list of what the ROMs cannot tell (ChatGPT A4).
   Not errors: the reviews' own slips (Grok and Mistral describe the repository correctly; Mistral's "349+ commits" and "December 18" are its own).
   Left to the owner (decisions, not inconsistencies):
-  * CI on GitHub running the five make check builds, a badge, and release tags (Grok, Mistral; also asked on 2026-12-05 and 2026-12-13).
-  * A short "start here for humans" page (Mistral; CONTRIBUTING.md already says it is the human entry point).
-  * A threat-model sentence in research/Glitch_festival (local, single player; matters only if the crashes are reported to emulator authors) (Mistral). It could go with ROADMAP item 19.
-  * An evidence schema with separate fields for origin, method and confidence (ChatGPT A1, R2), beyond the harmonised C / I / ? above.
-  * Sensor: tag each parameter of the core's sensor model as measured, datasheet, fitted or inferred (S1); a manifest per capture with the raw file's hash, instrument settings and probe map (S2, P3); clock alignment between recordings (S4); decoder version and command line per derived file (S5). S3 (more cameras, temperature, repeat sweeps) needs new hardware work. It could go with ROADMAP item 20.
-  * Coverage: a fourth class "not exercised because the peripheral model cannot produce the state" (E3), and one command that rebuilds the coverage report with a manifest of hashes (E4).
-  * Link and printer: replayable fixtures (cancel, unplug, timeout, malformed bytes, simultaneous press) with expected SRAM hashes (P2-P4).
-  * Pinning the Python packages, the BGB build and the core revision in one place (A3); BGB's md5 is already in CLAUDE.md.
+  * CI on GitHub and release tags (Grok, Mistral; also asked on 2026-12-05 and 2026-12-13). Owner: yes. Done 2026-12-19: .github/workflows/build.yml runs the five make check builds; first tag v1.0-L5. No badge.
+  * A short "start here for humans" page (Mistral). Owner: no; CONTRIBUTING.md is that page.
+  * A threat-model sentence in research/Glitch_festival (local, single player; matters only if the crashes are reported to emulator authors) (Mistral). Owner: yes, part of ROADMAP item 19.
+  * An evidence schema with separate fields for origin, method and confidence (ChatGPT A1, R2), beyond the harmonised C / I / ? above. Owner: no.
+  * Sensor: tag each parameter of the core's sensor model as measured, datasheet, fitted or inferred (S1); a manifest per capture with the raw file's hash, instrument settings and probe map (S2, P3); clock alignment between recordings (S4); decoder version and command line per derived file (S5). S3 (more cameras, temperature, repeat sweeps) needs new hardware work. Owner: only the parameter table (S1), part of ROADMAP item 20; the rest no.
+  * Coverage: a fourth class "not exercised because the peripheral model cannot produce the state" (E3), and one command that rebuilds the coverage report with a manifest of hashes (E4). Owner: no.
+  * Link and printer: replayable fixtures (cancel, unplug, timeout, malformed bytes, simultaneous press) with expected SRAM hashes (P2-P4). Owner: no.
+  * Pinning the Python packages, the BGB build and the core revision in one place (A3); BGB's md5 is already in CLAUDE.md. Owner: no.

@@ -15,7 +15,7 @@ make check TREE=prototype_debagame  # the DEBAGAME prototype (no rgbfix: its hea
 # or RGBDS=/path/to/rgbds/ make check, with the trailing slash
 ```
 
-Each line ends with `OK` when the build is byte-identical to the original (tested on a clean clone : about 2 seconds per tree).
+Each line ends with `OK` when the build is byte-identical to the original (tested on a clean clone : about 2 seconds per tree). GitHub Actions runs the same five lines on every push to `main` and on every pull request (`.github/workflows/build.yml`); the built ROMs are not kept.
 
 ## The ROMs, for everything else
 
