@@ -42,7 +42,8 @@ bad = 0
 for nm, im in pics.items():
     buf = io.BytesIO(); im.resize((im.width * 2, im.height * 2), Image.NEAREST).save(buf, 'PNG'); p = os.path.join(OUT, nm)
     if a.check:
-        if not os.path.exists(p) or open(p, 'rb').read() != buf.getvalue(): print('differs:', p); bad += 1
+        big = Image.open(buf)     # pixels, not PNG bytes: those depend on the Pillow / zlib version (SETUP.md)
+        if not os.path.exists(p) or (open(p, 'rb').read() != buf.getvalue() and not (lambda q, m: Image.open(q).convert('RGB').size == m.size and Image.open(q).convert('RGB').tobytes() == m.convert('RGB').tobytes())(p, big)): print('differs:', p); bad += 1
     else:
         os.makedirs(OUT, exist_ok=True); open(p, 'wb').write(buf.getvalue())
 print('proto_reconstruct: %d pictures%s' % (len(pics), ' (check)' if a.check else ''))

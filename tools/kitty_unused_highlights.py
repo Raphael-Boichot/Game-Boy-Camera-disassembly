@@ -33,5 +33,5 @@ for cap, i in items:
     d.text((x, 8), cap, fill=(0, 0, 0), font=F); im.paste(i.resize((i.width * S, i.height * S), Image.NEAREST), (x, 30)); x += max(i.width * S, 180) + GAP
 buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
 if a.check:
-    ok = os.path.exists(OUT) and open(OUT, 'rb').read() == buf.getvalue(); print('kitty_unused_highlights: %s' % ('fresh' if ok else 'differs: ' + OUT)); sys.exit(0 if ok else 1)
+    ok = os.path.exists(OUT) and (open(OUT, 'rb').read() == buf.getvalue() or (lambda q, m: Image.open(q).convert('RGB').size == m.size and Image.open(q).convert('RGB').tobytes() == m.convert('RGB').tobytes())(OUT, im)); print('kitty_unused_highlights: %s' % ('fresh' if ok else 'differs: ' + OUT)); sys.exit(0 if ok else 1)
 open(OUT, 'wb').write(buf.getvalue()); print('kitty_unused_highlights: %s' % OUT)

@@ -2,7 +2,7 @@
 
 ## 19. How the camera drives its sensor: a guide to the registers, the offset search, the calibration vector and the auto-exposure
 
-> **What this section is.** A reading guide to one mechanism, from power-on to a photo, written for someone who knows the Game Boy but not the M64282FP. It adds no new measurement: every statement comes from §18 (registers, bus recordings, BGB), §6 (the vector in SRAM), §10 (the metering) or §18.13 (the second camera and the other recordings), where the evidence, the addresses and the checks are. Tags as everywhere: **C** = traced in the ROM and reproduced on the bus and/or in BGB, **I** = inferred, **?** = not established. Addresses are Japanese Rev A.
+> **What this section is.** A reading guide to one mechanism, from power-on to a photo, written for someone who knows the Game Boy but not the M64282FP. It adds no new measurement: every statement comes from §18 (registers, bus recordings, BGB), §6 (the vector in SRAM), §10 (the metering) or §18.13 (the second camera and the other recordings), where the evidence, the addresses and the checks are. Tags are those of [CONTRIBUTING.md](../CONTRIBUTING.md#evidence-rules) ("Evidence rules"): **C** = confirmed, here traced in the ROM (code) and reproduced on the real bus (hardware) and/or in BGB; **I** = inferred; **?** = not established. Addresses are Japanese Rev A.
 
 ### 19.1 The chain: CPU, MAC-GBD, sensor
 

@@ -107,10 +107,15 @@ def _draw(img, title, subtitle, sections):
         if img is not None: d.line([(PAD, y), (W - PAD, y)], fill=col, width=3); d.text((PAD, y + 6), head, fill=col, font=FB)
         y = (_rows if isinstance(items[0][1], list) else _flow)(items, y + 30, d, img)   # (heading, [items]) groups: aligned rows
     return y
+def _same_pixels(path, im):
+    """The PNG bytes depend on the Pillow / zlib version (SETUP.md): compare the pixels."""
+    old = Image.open(path).convert('RGB')
+    return old.size == im.size and old.tobytes() == im.convert('RGB').tobytes()
+
 def sheet(title, subtitle, sections, out, check=False, tag='sheet'):
     H = _draw(None, title, subtitle, sections) + PAD
     im = Image.new('RGB', (W, H), (255, 255, 255)); _draw(im, title, subtitle, sections)
     buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
     if check:
-        ok = os.path.exists(out) and open(out, 'rb').read() == buf.getvalue(); print('%s: %s' % (tag, 'fresh' if ok else 'differs: ' + out)); return 0 if ok else 1
+        ok = os.path.exists(out) and (open(out, 'rb').read() == buf.getvalue() or _same_pixels(out, im)); print('%s: %s' % (tag, 'fresh' if ok else 'differs: ' + out)); return 0 if ok else 1
     open(out, 'wb').write(buf.getvalue()); print('%s: %s (%d x %d)' % (tag, out, W, H)); return 0

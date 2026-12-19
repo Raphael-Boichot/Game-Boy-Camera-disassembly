@@ -2,7 +2,7 @@
 
 ## 17. Printing in BGB (printer helper), the print features, and the BGB coverage re-trace
 
-Evidence tags as before: **C** = reproduced in BGB (or code-traced and reproduced in the core), **I** = inferred, **?** = not established. Everything in 17.1-17.6 was produced with BGB 1.5.x under Wine, headless, with the **Game Boy Printer helper** of 17.1 attached through BGB's link; the printed pages are the helper's output (`roms/jp_rev_a/experiments/bgb_printer/`).
+Evidence tags are those of [CONTRIBUTING.md](../CONTRIBUTING.md#evidence-rules) ("Evidence rules"): **C** = confirmed, here mostly reproduced in BGB, or code-traced and reproduced in the core, or seen on the owner's printers (hardware); **I** = inferred; **?** = not established. Everything in 17.1-17.6 was produced with BGB 1.5.x under Wine, headless, with the **Game Boy Printer helper** of 17.1 attached through BGB's link; the printed pages are the helper's output (`roms/jp_rev_a/experiments/bgb_printer/`).
 
 ### 17.1 A printer for BGB: `tools/jp/bgb_printer.py` (C)
 

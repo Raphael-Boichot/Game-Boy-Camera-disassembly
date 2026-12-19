@@ -17,6 +17,8 @@ if [ ! -f "$TC/mgbdis/mgbdis.py" ]; then git clone -q https://github.com/mattcur
 (cd "$TC/mgbdis" && git checkout -q 95d951a) && echo "mgbdis: $(cd "$TC/mgbdis" && git log --oneline -1)"
 # capstone 5.0.7 (Python): the 16-bit x86 decode of the prototype's PC-memory proof (tools/proto_names.py step 5b)
 python3 -c "import capstone" 2>/dev/null || pip install -q --break-system-packages capstone==5.0.7 || echo "pip install capstone failed"
+# the generated sheets (tools/asset_sheet.py) draw their Japanese captions with Noto Sans CJK when it is installed, DejaVu otherwise
+[ -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ] || (apt-get update -q >/dev/null 2>&1; DEBIAN_FRONTEND=noninteractive apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1) || echo "apt install fonts-noto-cjk failed"
 # 2. ROMs: from the session attachments (/mnt/user-data) or a folder given as ROM_SRC (e.g. the project files fetched with the Projects tool);
 #    no Game Boy Camera ROM is in the repository (owner, 2026-11-03).  BGB still comes from the owner's pack.
 declare -A MD5=([pocketcamera_jp.gb]=fdcfe686cf4df461e870b6e53b2b5a8b [gbcam_us.gb]=42d2f65e2549be9d1d126a6828b5d1c1 [gbcam_gold.gb]=b2999cfb6dacb439f501a71f30f91762
@@ -30,7 +32,7 @@ need=0; for n in "${!MD5[@]}"; do [ -f "$ROMDIR/$n" ] || need=1; done
 if [ $need = 1 ]; then
   tmp=$(mktemp -d); find /mnt/user-data ${ROM_SRC:-} -maxdepth 3 \( -name '*.gb' -o -name '*bgb.exe' \) -exec cp {} "$tmp/" \; 2>/dev/null
   [ -f "$ROMDIR/bgb.exe" ] || ls "$tmp"/*bgb.exe >/dev/null 2>&1 || (cd "$tmp" && unzip -q -o -j "$REPO/source/Source_material/Source_material.zip" 'bgb.exe')
-  for f in $(find "$tmp" -name '*.gb'); do m=$(md5sum "$f" | cut -d' ' -f1); for n in "${!MD5[@]}"; do [ "${MD5[$n]}" = "$m" ] && cp "$f" "$ROMDIR/$n"; done; done
+  while IFS= read -r -d '' f; do m=$(md5sum "$f" | cut -d' ' -f1); for n in "${!MD5[@]}"; do [ "${MD5[$n]}" = "$m" ] && cp "$f" "$ROMDIR/$n"; done; done < <(find "$tmp" -name '*.gb' -print0)   # file names with spaces (the project files' names)
   [ -f "$ROMDIR/bgb.exe" ] || cp "$(find "$tmp" -name '*bgb.exe' | head -1)" "$ROMDIR/bgb.exe" 2>/dev/null
   rm -rf "$tmp"
 fi
