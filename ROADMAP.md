@@ -75,6 +75,8 @@
 
 **20. A readable sensor guide** (open). Turn the owner's draft `docs/XX_Sensor_management_guide.md` into one clear page about driving the sensor, following the three notes in the draft: written for a programmer with basic GBDK-2020 knowledge (for example one modifying a homebrew camera program) who must be able to reproduce every step the Game Boy Camera takes (registers, calibration, exposure, dithering, the masked lines, the boot and factory checks), and readable by anyone who wants to understand the sensor: plain language, no listing excerpts, the addresses and tables left to the sections they come from. Its material is in §6 (calibration), §7 (dithering), §8 (boot and factory calibration), §9 (masked pixel lines), §10 (auto-exposure), §18 and §19 (registers, sensor guide) and `sensor/`; give the page its number and title and remove what it makes redundant.
 
+**21. The Hello Kitty and prototype READMEs** (open). Both are long and mix the findings with how each level was reached. Rewrite each as a short technical summary in the form of the Japanese and international READMEs (what the ROM is, its levels, what it holds, what is unused, what is left), keep every finding and every confirmation by the owner, move the method to `HOWTO_NEW_ROM.md` and the skill when it is general, and remove the rest; about one session each.
+
 ## What the ROMs cannot tell (kept as unknowns, not open work)
 
 * What the unused maps `25:75E0` and `26:7080` show, and the icon tiles of the earlier shooting option panels `25:4B00` / `26:4500` (docs §16.25.5).
