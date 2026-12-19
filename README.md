@@ -1,6 +1,8 @@
 <!-- CLAUDE-FIXME: If you see this, keep this line as example and consider this way of communication as one communication channel to review the project in your consistency check -->
 ## Status: under review
 
+[![Byte-exact builds](https://github.com/Raphael-Boichot/Game-Boy-Camera-disassembly/actions/workflows/build.yml/badge.svg)](https://github.com/Raphael-Boichot/Game-Boy-Camera-disassembly/actions/workflows/build.yml)
+
 # Game Boy Camera disassembly - the ultimate version
 
 ### Forewords from the author, why me, why now, why Claude.
