@@ -1297,7 +1297,7 @@ The first route writes the mode through the table, so a search for `ld a,$0F` fi
 
 | id | international | Japanese (reading, I) | set by |
 |---|---|---|---|
-| `$00`-`$03` | Print error #01-#04 | プリントエラー #01-#04 | `Mode1D_Abort` (00:351E): printer status bit 7 (low battery) -> #01; no answer (status `$FF`, or a device id other than `$81`: both branches give the same id) -> #02; bit 5 (paper jam) -> #03; bit 6 (other error: head temperature or the printer's SRAM test, the printer firmware notes `GB_Printer_Protocol_from_ROM.md` §6 (claude.ai project of this repository, not a file here)) -> #04 |
+| `$00`-`$03` | Print error #01-#04 | プリントエラー #01-#04 | `Mode1D_Abort` (00:351E): printer status bit 7 (low battery) -> #01; no answer (status `$FF`, or a device id other than `$81`: both branches give the same id) -> #02; bit 5 (paper jam) -> #03; bit 6 (other error: the head temperature out of range; the printer's SRAM test can set it too, but a printer that fails it never leaves its power-on lockout and answers `FF`, i.e. #02: [`Printer_protocol.md`](https://github.com/Raphael-Boichot/Game-Boy-Printer-disassembly/blob/main/Printer_protocol.md) §6) -> #04 |
 | `$04` | who are you running from? | にげてどうする (what good is running away?) | RUN! (`Mode01_State09_RunInit`), 30 % of the runs |
 | `$05` | album is empty. | なにもはいってない (nothing in it) | bank 7 |
 | `$06` | create animation!! | アニメつくってね (make an animation) | bank 3 |
