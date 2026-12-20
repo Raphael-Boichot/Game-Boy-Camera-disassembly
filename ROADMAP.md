@@ -69,6 +69,5 @@
 
 ## What the ROMs cannot tell (kept as unknowns, not open work)
 
-* What the unused maps `25:75E0` and `26:7080` show, and the icon tiles of the earlier shooting option panels `25:4B00` / `26:4500` (docs §16.25.5).
 * The order of the prototype's own build and the build of the bank-`0x11` records (`roms/prototype_debagame/README.md`, The older builds).
 * The developers' design intent where the code does not say it (for example the odd starts of the metering loop, §10).
