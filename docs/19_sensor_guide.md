@@ -10,7 +10,67 @@ The Game Boy Camera uses a Mitsubishi M64282FP CMOS sensor. Its artefacts and th
 
 *Figure (C for the positions, from the ROM bytes; `tools/jp/sensor_guide_figs.py`).* What the camera reads in each capture. Square A (tile 0) is read by the gain probe, the five boot searches and the threshold scans of the factory calibration and of the sanity check; square B (tile 8) only by the twelve offset searches that open the factory calibration and the sanity check (§19.3). The blue rows are the 168 reads of the auto-exposure metering (§19.8). Lines 122-127 are masked pixels: on a real sensor they read a flat saturated level, not black (one owner frame, §9); nothing reads them. The detailed map with the SRAM addresses is in §18.3. On the right, for comparison, the prototype `DEBAGAME` (C, its code): 224 metering reads spread evenly over lines 0-111, all counted once, and a black-level probe of one whole tile in the middle of the picture (§19.9).
 
-### 19.1 The camera in a nutshell
+### 19.1 The hardware: CPU, MAC-GBD, sensor
+
+```mermaid
+flowchart LR
+  CPU["Game Boy CPU<br/>(the camera's code: ROM bank 0x0A)"] -- "writes 0xA000-0xA035<br/>(RAM bank 0x10)" --> MAC["MAC-GBD<br/>(camera chip in the cartridge)"]
+  MAC -- "8 sensor registers,<br/>serial, at each capture" --> SEN["M64282FP sensor<br/>128 x 128 analog pixels"]
+  SEN -- "analog pixel voltages" --> MAC
+  MAC -- "each pixel compared with<br/>3 thresholds of the 4x4 matrix<br/>= 2-bit pixels in SRAM bank 0" --> CPU
+```
+
+* The program never talks to the sensor. It selects RAM bank `0x10`, writes five registers and a 48-byte **matrix** into the MAC-GBD, starts a capture by writing `0x03` to `0xA000`, and waits until bit 0 of `0xA000` reads 0 (C, code and hardware; §18.2).
+* The MAC-GBD sends the eight sensor registers (the program supplies five; P, M and X go out as `01 / 00 / 01` every time), lets the sensor expose, reads the analog pixels and **turns each one into 2 bits by comparing it with three thresholds** taken from the matrix (16 cells x 3 thresholds, the cell of a pixel at (x, y) being 4 (y mod 4) + (x mod 4)). The result lands as Game Boy tiles in SRAM bank 0 (C, code and hardware; §18.2, §18.12).
+* So the camera sees through a comparator. Every measurement the camera makes is a question of the form *is this pixel's voltage below this threshold?*, and every adjustment is a register change that moves the voltages.
+
+**The registers.**
+
+| MAC-GBD address | sensor register | what it sets | values the camera uses |
+|---|---|---|---|
+| `0xA000` | (control) | write `0x03` to start a capture; bit 0 reads 1 while the capture runs | `0x03` at every capture |
+| `0xA001` | reg 1: N, VH, G | edge mode and analog gain (gain index G; the camera uses G = 0-5, 8 and 10) | `0x20 \| G` H-edge, `0xE0 \| G` 2-D edge, `0x0A` plain positive image at G = 10; `0x00-0x02` in the gain probe |
+| `0xA002-0xA003` | reg 2-3: C | exposure time, big-endian: C x 15.26 µs (datasheet: C x 16 µs) | `0x0010` = 0.244 ms (0.256 ms) for every measurement; `0x0010-0xFFFF` (up to 1.0 s) in the live view |
+| `0xA004` | reg 7: E, I, V | edge ratio E, invert I, reference voltage V (x 0.5 V) | V = 3 (1.5 V) in normal use, 5 in the gain probe; E = 0 live, E = 2 in some measurements; I = 0 |
+| `0xA005` | reg 0: Z, O | zero-point mode Z and **offset O**: 5 bits of magnitude and a sign bit, 32 mV a step | `0x80 \| O` (Z = 10) everywhere; `0xA0` = 0 V, `0xBF` = +0.99 V, `0x9F` = −0.99 V; Z = 00 once per gain-probe trial |
+| `0xA006-0xA035` | (the MAC-GBD's matrix) | the 48 thresholds of the 2-bit quantiser | one value in all 48 bytes for every measurement; a dither ramp for pictures |
+
+A **register set** below means one combination of reg 1, reg 7 and reg 0 used together; a **register set** of the live view is one register set with its range of exposures (C, code; §18.2, §18.6). The datasheet names, the conversions and the points where the datasheet is wrong are in §18.2 and §18.8.
+
+![The sensor registers field by field, coloured by who sets each field and when, and the 16-byte calibration record coloured by use](../sensor/sensor_guide_registers.png)
+
+*Figure (C, code and hardware; `tools/jp/sensor_guide_figs.py`).* Every field of the eight sensor registers and of the MAC-GBD: constant, sent by the MAC-GBD, set by the register set, found at every power-on (O and V, one pair per register set), changing every frame (C and the matrix), or never used (I). Below, the calibration record of §19.5: the five vector bytes used at every boot by a camera whose gain probe gives G = 0 (every camera recorded), the seven used only if it gives G > 0, the tolerances and the checksum.
+
+**The offset O in one sentence (I, from the datasheet and the recordings):** O shifts the analog output of every pixel before the comparator; it decides where black sits against the matrix thresholds. Its right value depends on the sensor unit (camera 1 runs around `0xA2-0xA9`, camera 2 around `0xA7-0xAF`, §18.13), on the gain and on the edge mode, which is why the camera searches it.
+
+**The frame (C, code and hardware; §9, §18.3).** A capture fills `0xA000-0xAFFF` of RAM bank 0 with 16 x 16 tiles of 8 x 8 two-bit pixels: 128 lines. Lines 0-7 (the first tile row) are never shown; the camera reads its 12 test pixels there. Lines 8-119 are the photo (128 x 112). Lines 120-127 are not shown either; on a real sensor lines 122-127 read a flat saturated level (the owner's frame, §9). The metering never reads below line 103.
+
+**How long a capture takes (C, hardware; §18.16).** 32,441 + 16 C machine cycles from the start when N = 1, 512 more when N = 0 (one machine cycle = 1 / 1,048,576 s): about 31 ms for a 0.244 ms measuring capture.
+
+**The basic calls in GBDK-2020** (used by every block below):
+
+```c
+#include <gb/gb.h>
+#include <stdint.h>
+
+#define CAM ((volatile uint8_t *)0xA000)   /* RAM bank 0x10: the MAC-GBD registers  */
+#define PIC ((volatile uint8_t *)0xA000)   /* RAM bank 0: the last captured frame    */
+
+static uint8_t reg7_copy;                  /* the camera keeps a copy of reg 7: the V steps of 19.4 start from it */
+
+void cam_open(void)                 { ENABLE_RAM; SWITCH_RAM(0x10); }
+void cam_set_exposure(uint16_t C)   { CAM[2] = C >> 8; CAM[3] = (uint8_t)C; }
+void cam_set_reg7(uint8_t r7)       { CAM[4] = r7; reg7_copy = r7; }
+void cam_fill_matrix(uint8_t t)     { for (uint8_t i = 0x06; i < 0x36; i++) CAM[i] = t; }   /* a flat matrix */
+uint8_t offset_reg(int8_t O)        { return 0x80 | (O >= 0 ? 0x20 | O : -O); }            /* Z = 10, O in 32 mV steps, -31..+31 */
+
+void cam_capture(void) {
+    CAM[0] = 0x03;                  /* start; bits 2-1 = 01, as the camera always writes */
+    while (CAM[0] & 0x01) ;         /* busy until the frame is in RAM bank 0 */
+}
+```
+
+### 19.2 The camera in a nutshell
 
 ```mermaid
 flowchart LR
@@ -77,66 +137,6 @@ Then the 12 bytes and their checksum are written to both copies (bank 2 `0xAFF2-
 The five (V, O) pairs of lines 8-12 go to WRAM `0xD5C1-0xD5CA` and nowhere else: nothing of the boot is saved, and the next power-on starts again at V = 3. The live view uses them in 2-D edge mode with E = 0 for register sets 1-3 (reg 1 `0xE0 | G`, `0xE4` / `0xE5`, `0xE8`), not in the H-edge mode of lines 9-11 (I: 0.244 ms is below the datasheet's minimum for the 2-D modes). When the live view starts, it runs lines 1-7 once more (`0A:50AA`), not lines 8-12.
 
 **What a program needs (advice).** To mimic the camera, a program needs the factory calibration on demand, limited to the 5 register sets actually used (lines 1, 5, 9, 11, 12 and 13, 17, 21, 23, 24 of the first table), the O search at every boot (lines 8-12 of the second) and the auto-exposure. The sanity check is pointless for a sensor that passed Nintendo's quality check. All of it must keep the camera's SRAM format.
-### 19.2 The hardware: CPU, MAC-GBD, sensor
-
-```mermaid
-flowchart LR
-  CPU["Game Boy CPU<br/>(the camera's code: ROM bank 0x0A)"] -- "writes 0xA000-0xA035<br/>(RAM bank 0x10)" --> MAC["MAC-GBD<br/>(camera chip in the cartridge)"]
-  MAC -- "8 sensor registers,<br/>serial, at each capture" --> SEN["M64282FP sensor<br/>128 x 128 analog pixels"]
-  SEN -- "analog pixel voltages" --> MAC
-  MAC -- "each pixel compared with<br/>3 thresholds of the 4x4 matrix<br/>= 2-bit pixels in SRAM bank 0" --> CPU
-```
-
-* The program never talks to the sensor. It selects RAM bank `0x10`, writes five registers and a 48-byte **matrix** into the MAC-GBD, starts a capture by writing `0x03` to `0xA000`, and waits until bit 0 of `0xA000` reads 0 (C, code and hardware; §18.2).
-* The MAC-GBD sends the eight sensor registers (the program supplies five; P, M and X go out as `01 / 00 / 01` every time), lets the sensor expose, reads the analog pixels and **turns each one into 2 bits by comparing it with three thresholds** taken from the matrix (16 cells x 3 thresholds, the cell of a pixel at (x, y) being 4 (y mod 4) + (x mod 4)). The result lands as Game Boy tiles in SRAM bank 0 (C, code and hardware; §18.2, §18.12).
-* So the camera sees through a comparator. Every measurement the camera makes is a question of the form *is this pixel's voltage below this threshold?*, and every adjustment is a register change that moves the voltages.
-
-**The registers.**
-
-| MAC-GBD address | sensor register | what it sets | values the camera uses |
-|---|---|---|---|
-| `0xA000` | (control) | write `0x03` to start a capture; bit 0 reads 1 while the capture runs | `0x03` at every capture |
-| `0xA001` | reg 1: N, VH, G | edge mode and analog gain (gain index G; the camera uses G = 0-5, 8 and 10) | `0x20 \| G` H-edge, `0xE0 \| G` 2-D edge, `0x0A` plain positive image at G = 10; `0x00-0x02` in the gain probe |
-| `0xA002-0xA003` | reg 2-3: C | exposure time, big-endian: C x 15.26 µs (datasheet: C x 16 µs) | `0x0010` = 0.244 ms (0.256 ms) for every measurement; `0x0010-0xFFFF` (up to 1.0 s) in the live view |
-| `0xA004` | reg 7: E, I, V | edge ratio E, invert I, reference voltage V (x 0.5 V) | V = 3 (1.5 V) in normal use, 5 in the gain probe; E = 0 live, E = 2 in some measurements; I = 0 |
-| `0xA005` | reg 0: Z, O | zero-point mode Z and **offset O**: 5 bits of magnitude and a sign bit, 32 mV a step | `0x80 \| O` (Z = 10) everywhere; `0xA0` = 0 V, `0xBF` = +0.99 V, `0x9F` = −0.99 V; Z = 00 once per gain-probe trial |
-| `0xA006-0xA035` | (the MAC-GBD's matrix) | the 48 thresholds of the 2-bit quantiser | one value in all 48 bytes for every measurement; a dither ramp for pictures |
-
-A **register set** below means one combination of reg 1, reg 7 and reg 0 used together; a **register set** of the live view is one register set with its range of exposures (C, code; §18.2, §18.6). The datasheet names, the conversions and the points where the datasheet is wrong are in §18.2 and §18.8.
-
-![The sensor registers field by field, coloured by who sets each field and when, and the 16-byte calibration record coloured by use](../sensor/sensor_guide_registers.png)
-
-*Figure (C, code and hardware; `tools/jp/sensor_guide_figs.py`).* Every field of the eight sensor registers and of the MAC-GBD: constant, sent by the MAC-GBD, set by the register set, found at every power-on (O and V, one pair per register set), changing every frame (C and the matrix), or never used (I). Below, the calibration record of §19.5: the five vector bytes used at every boot by a camera whose gain probe gives G = 0 (every camera recorded), the seven used only if it gives G > 0, the tolerances and the checksum.
-
-**The offset O in one sentence (I, from the datasheet and the recordings):** O shifts the analog output of every pixel before the comparator; it decides where black sits against the matrix thresholds. Its right value depends on the sensor unit (camera 1 runs around `0xA2-0xA9`, camera 2 around `0xA7-0xAF`, §18.13), on the gain and on the edge mode, which is why the camera searches it.
-
-**The frame (C, code and hardware; §9, §18.3).** A capture fills `0xA000-0xAFFF` of RAM bank 0 with 16 x 16 tiles of 8 x 8 two-bit pixels: 128 lines. Lines 0-7 (the first tile row) are never shown; the camera reads its 12 test pixels there. Lines 8-119 are the photo (128 x 112). Lines 120-127 are not shown either; on a real sensor lines 122-127 read a flat saturated level (the owner's frame, §9). The metering never reads below line 103.
-
-**How long a capture takes (C, hardware; §18.16).** 32,441 + 16 C machine cycles from the start when N = 1, 512 more when N = 0 (one machine cycle = 1 / 1,048,576 s): about 31 ms for a 0.244 ms measuring capture.
-
-**The basic calls in GBDK-2020** (used by every block below):
-
-```c
-#include <gb/gb.h>
-#include <stdint.h>
-
-#define CAM ((volatile uint8_t *)0xA000)   /* RAM bank 0x10: the MAC-GBD registers  */
-#define PIC ((volatile uint8_t *)0xA000)   /* RAM bank 0: the last captured frame    */
-
-static uint8_t reg7_copy;                  /* the camera keeps a copy of reg 7: the V steps of 19.4 start from it */
-
-void cam_open(void)                 { ENABLE_RAM; SWITCH_RAM(0x10); }
-void cam_set_exposure(uint16_t C)   { CAM[2] = C >> 8; CAM[3] = (uint8_t)C; }
-void cam_set_reg7(uint8_t r7)       { CAM[4] = r7; reg7_copy = r7; }
-void cam_fill_matrix(uint8_t t)     { for (uint8_t i = 0x06; i < 0x36; i++) CAM[i] = t; }   /* a flat matrix */
-uint8_t offset_reg(int8_t O)        { return 0x80 | (O >= 0 ? 0x20 | O : -O); }            /* Z = 10, O in 32 mV steps, -31..+31 */
-
-void cam_capture(void) {
-    CAM[0] = 0x03;                  /* start; bits 2-1 = 01, as the camera always writes */
-    while (CAM[0] & 0x01) ;         /* busy until the frame is in RAM bank 0 */
-}
-```
-
 ### 19.3 The one measurement: a flat matrix and 12 pixels (C, code)
 
 To measure, the camera fills the whole matrix with one value `t` (a **flat matrix**). All three thresholds of every cell are then equal, so every pixel comes out either **black** (value 3, both bit planes set) or **white** (0): the capture is a one-bit picture of "is the voltage below `t`?". The camera then reads only **12 pixels** of it and counts the black ones.

@@ -168,8 +168,8 @@ The project notes (formerly one README) are split into one file per section; the
 | 18.15 | &nbsp;&nbsp;[Why the vector has 12 bytes for 5 register sets, and which gain each register set uses](18_sensor_registers.md#1815-why-the-vector-has-12-bytes-for-5-register-sets-and-which-gain-each-register-set-uses-) | `18_sensor_registers.md` |
 | 18.16 | &nbsp;&nbsp;[The raw sensor-bus captures: timing, and the cores' model (C, real)](18_sensor_registers.md#1816-the-raw-sensor-bus-captures-timing-and-the-cores-model--c-real) | `18_sensor_registers.md` |
 | 19 | [The Game Boy Camera and its sensor: how the camera drives the M64282FP, and how to do the same](19_sensor_guide.md#19-the-game-boy-camera-and-its-sensor-how-the-camera-drives-the-m64282fp-and-how-to-do-the-same) | `19_sensor_guide.md` |
-| 19.1 | &nbsp;&nbsp;[The camera in a nutshell](19_sensor_guide.md#191-the-camera-in-a-nutshell) | `19_sensor_guide.md` |
-| 19.2 | &nbsp;&nbsp;[The hardware: CPU, MAC-GBD, sensor](19_sensor_guide.md#192-the-hardware-cpu-mac-gbd-sensor) | `19_sensor_guide.md` |
+| 19.1 | &nbsp;&nbsp;[The hardware: CPU, MAC-GBD, sensor](19_sensor_guide.md#191-the-hardware-cpu-mac-gbd-sensor) | `19_sensor_guide.md` |
+| 19.2 | &nbsp;&nbsp;[The camera in a nutshell](19_sensor_guide.md#192-the-camera-in-a-nutshell) | `19_sensor_guide.md` |
 | 19.3 | &nbsp;&nbsp;[The one measurement: a flat matrix and 12 pixels (C, code)](19_sensor_guide.md#193-the-one-measurement-a-flat-matrix-and-12-pixels-c-code) | `19_sensor_guide.md` |
 | 19.4 | &nbsp;&nbsp;[The offset search, step by step (C, code and hardware)](19_sensor_guide.md#194-the-offset-search-step-by-step-c-code-and-hardware) | `19_sensor_guide.md` |
 | 19.5 | &nbsp;&nbsp;[The calibration vector (C for the layout, I for the meaning)](19_sensor_guide.md#195-the-calibration-vector-c-for-the-layout-i-for-the-meaning) | `19_sensor_guide.md` |
