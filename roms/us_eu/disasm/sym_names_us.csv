@@ -26,8 +26,8 @@ bank,addr,name,conf,note,source
 00,03a6,Call_InlineTable3_Return,C,restores the bank,port JP 00:03A6
 00,03ad,Lcd_Off,C,waits for VBlank (LY=$91) then clears LCDC bit 7,port JP 00:03AD
 00,03cb,Lcd_On,C,,port JP 00:03CB
-00,03d4,Unused_Irq_DisableVBlank,I,"unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Irq_DisableVBlank (00:03D4) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
-00,03db,Unused_Irq_EnableVBlank,I,"unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Irq_EnableVBlank (00:03DB) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+00,03d4,Unused_Irq_DisableVBlank,I,unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Irq_DisableVBlank (00:03D4) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
+00,03db,Unused_Irq_EnableVBlank,I,unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Irq_EnableVBlank (00:03DB) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 00,03e2,OamDma_InstallRoutine,C,copies 10 bytes from OamDma_RomImage to HRAM $FF80,port JP 00:03E2
 00,03f0,OamDma_RomImage,C,the code copied to HRAM: ld a,port JP 00:03F0
 00,03fa,Vram_WaitHBlank,C,waits STAT mode 0 then a short delay,port JP 00:03FA
@@ -41,18 +41,18 @@ bank,addr,name,conf,note,source
 00,049c,Vram_CopyFromBankAuto,C,LCD off: Mem_CopyFromBank; LCD on: Vram_CopyFromBank,port JP 00:0479
 00,04a9,Border_CopyFrameAddTile_LcdOff,C,"copies a 20-tile-wide screen map (HL source, bank in A or SRAM bit; DE = VRAM $98xx) adding C to every tile number, 32-tile row stride in VRAM; no STAT wait (LCD off); callers 08:5079 (border picker, C = $90)",port JP 00:0486
 00,0516,Border_CopyFrameAddTile_Safe,C,same copy as Border_CopyFrameAddTile_LcdOff with STAT waits (LCD on); callers 08:50C1 and 08:50F2 (border picker),port JP 00:04F3
-00,05a2,Unused_Delay_Short,I,"unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Delay_Short (00:057F) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+00,05a2,Unused_Delay_Short,I,unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Delay_Short (00:057F) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 00,05a9,Vram_CopyFromBank4_Padded,C,"banked copy to VRAM, 4 bytes per HBlank, BC bytes: HL < $8000 maps the ROM bank A (restored at the end), HL >= $8000 writes A to the SRAM bank register $4000; waits with Vram_WaitHBlankInBand and pads every 4-byte burst with NOPs; a 2-byte tail. New in this build (no JP counterpart); called by the animation editor in bank 03 (wPhotoImage, 16 bytes); code read",hand (port)
 00,061b,Vram_CopyFromBank_4,C,"4 bytes per HBlank window. L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes 07 10 20 (roms/jp_rev_a/experiments/l3_names/)",port JP 00:0586
 00,068d,Vram_CopyFromBank,C,bank-aware VRAM copy during display: 6 bytes per HBlank window,port JP 00:05F8
-00,0734,Unused_Vram_CopyFromBank_8,I,"unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_CopyFromBank_8 (00:069F) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+00,0734,Unused_Vram_CopyFromBank_8,I,unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_CopyFromBank_8 (00:069F) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 00,0794,Vram_ClearSafe,C,zero BC bytes of VRAM at HL,port JP 00:06FF
 00,07b6,Vram_FillFFSafe,C,fill BC bytes of VRAM with $FF,port JP 00:0721
 00,07d9,Vram_WriteByteSafe,C,A -> [HL] after an HBlank sync,port JP 00:0744
-00,07e6,Unused_Vram_OrByteSafe,I,"unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_OrByteSafe (00:0751) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
-00,07f7,Unused_Vram_AndByteSafe,I,"unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_AndByteSafe (00:0762) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
-00,0808,Unused_Vram_ReadByteSafe,I,"unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_ReadByteSafe (00:0773) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
-00,0816,Unused_Vram_CopyViaVBlank,I,"unreferenced; posts the word-copy request in chunks and waits for each. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_CopyViaVBlank (00:0781) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+00,07e6,Unused_Vram_OrByteSafe,I,unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_OrByteSafe (00:0751) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
+00,07f7,Unused_Vram_AndByteSafe,I,unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_AndByteSafe (00:0762) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
+00,0808,Unused_Vram_ReadByteSafe,I,unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_ReadByteSafe (00:0773) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
+00,0816,Unused_Vram_CopyViaVBlank,I,unreferenced; posts the word-copy request in chunks and waits for each. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_CopyViaVBlank (00:0781) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 00,0881,Irq_VBlank_CopyRequest,C,executes the word-copy request at $FFCB-$FFCF,port JP 00:07EC
 00,08a1,Vram_FillViaVBlank,C,posts the zero-fill request in chunks,port JP 00:080C
 00,08fd,Irq_VBlank_FillRequest,C,executes the zero-fill request at $FFD1-$FFD4,port JP 00:0868
@@ -166,10 +166,10 @@ bank,addr,name,conf,note,source
 00,1ca6,Prn_QueuePrint,C,"developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the same; alias, I for this ROM); builds the PRINT body from sheets / margin / palette / intensity",port JP 00:1BA4
 00,1cf6,Prn_AddToChecksumDE,C,DE += A,port JP 00:1BF4
 00,1cfd,Prn_QueueData,C,"developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same; alias, I for this ROM)",port JP 00:1BFB
-00,1d31,Unused_Prn_QueueBreak,I,"Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+00,1d31,Unused_Prn_QueueBreak,I,Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 00,1d3e,Prn_QueueInquiry,C,"developers' name PREPAREPACKET5 (the prototype's older builds, printer library at 2C:700A, the code the same; alias, I for this ROM)",port JP 00:1C3C
 00,1d4b,Prn_QueueDataEnd,C,"developers' name PREPAREPACKET6 (the prototype's older builds, printer library at 2C:7017, the code 91 % the same; alias, I for this ROM)",port JP 00:1C49
-00,1d58,Unused_Prn_Ret,I,"Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+00,1d58,Unused_Prn_Ret,I,Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 00,1d59,Prn_StartTransmit,C,"developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same; alias, I for this ROM); starts the queued packet and sends the first sync byte",port JP 00:1C57
 00,1d95,Sgb_SendPacket,C,A = bank; HL = packets (16 bytes each,port JP 00:1C93
 00,1de0,Sgb_Delay,C,,port JP 00:1CDE
@@ -243,7 +243,7 @@ bank,addr,name,conf,note,source
 00,2f10,Link_QueueCommand,C,sends the command byte $40 + slot (or the $EF cancel),port JP 00:2E0E
 00,2f43,Link_QueuePageRequest,C,sends the command byte $80 + slot,port JP 00:2E41
 00,2f6a,Link_UpdateInfoByte,C,ORs own photo count / album-full bits into the info byte,port JP 00:2E68
-00,2f84,Unused_Delay_BC,I,"dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+00,2f84,Unused_Delay_BC,I,dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 00,2f8a,Unused_Str_MainPass,I,"ASCII 'MAIN PASS',0 right after Delay_BC; no immediate load of its address in the trace; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Str_MainPass (00:2E88) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
 00,2f94,Main_Entry,C,far-jumped from the reset code; runs the self-test,port JP 00:2E92
 00,302f,Main_Loop,C,mode dispatcher + OAM hide + sticky keys + wait vblank,port JP 00:2F2D
@@ -523,7 +523,7 @@ bank,addr,name,conf,note,source
 01,5a63,OamList_B01_4000_E5,C,OAM list E5 of the table 4000,port JP 01:5A83
 01,5aa4,OamList_B01_4000_E6,C,OAM list E6 of the table 4000,port JP 01:5AC4
 01,5ae5,OamList_B01_4000_E7,C,"OAM list E7 of the table 4000; C: entry $E7 of OamPtrTbl_B01_4000 points here, as in the Japanese build (bytes changed, role kept)",checked: port JP 01:5B05; content differs: 2 of 17 bytes
-01,5aea,OamList_01_5AEA_EditMenu_DrawBlinker,C,"OAM metasprite list (bank 01 is all sprite layout); EditMenu_DrawBlinker reads all of it in this build (coverage read sites)",hand (L3 code / tables: listing and coverage read)
+01,5aea,OamList_01_5AEA_EditMenu_DrawBlinker,C,OAM metasprite list (bank 01 is all sprite layout); EditMenu_DrawBlinker reads all of it in this build (coverage read sites),hand (L3 code / tables: listing and coverage read)
 01,5afa,OamList_B01_4000_E8,C,OAM list E8 of the table 4000,port JP 01:5B16
 01,5aff,OamList_B01_4000_E9,C,OAM list E9 of the table 4000,port JP 01:5B1B
 01,5b04,OamList_B01_4000_EA,C,OAM list EA of the table 4000,port JP 01:5B20
@@ -2389,7 +2389,7 @@ bank,addr,name,conf,note,source
 06,61da,Shoot_DrawOptionPanel,C,"L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:61D7
 06,6217,Shoot_RestoreViewScreen,C,tilemap 24:7960 back to the BG,port JP 06:6214
 06,6257,Shoot_DrawBrightnessMark,C,L3 same: the readers here (Mode14_State01_LiveView) are the readers of the same name in the Japanese listing,checked: checked4: port JP 06:6254; routine differs: 14 of 33 JP instructions not paired as same code
-06,6275,Shoot_DrawContrastMark,C,"draws the CONTRAST mark at X = ((row - 1) x 200 + 16) / 32 + $25 from wCamContrastRow (renamed from Shoot_BrightnessMarkAddr); called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones (code_map same / operand)",hand (L3 code / tables: listing and coverage read)
+06,6275,Shoot_DrawContrastMark,C,draws the CONTRAST mark at X = ((row - 1) x 200 + 16) / 32 + $25 from wCamContrastRow (renamed from Shoot_BrightnessMarkAddr); called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones (code_map same / operand),hand (L3 code / tables: listing and coverage read)
 06,629a,Shoot_DrawVariantIcon,C,icon of the effect for variants >= 11,port JP 06:6296
 06,62c6,Shoot_DrawIconBits,C,"L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62C2
 06,62d9,Shoot_DrawVariantIcon_Tbl62D9,C,"auto: 66 bytes, bytes; referenced by Shoot_DrawVariantIcon. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 06:62D5
@@ -3295,7 +3295,7 @@ bank,addr,name,conf,note,source
 0a,4b6a,Cam_ORegister_SAR_Search,C,"from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)",port JP 0A:4B6A
 0a,4bec,Cam_ORegister_SAR_Tail,C,"from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)",port JP 0A:4BEC
 0a,4c30,Cam_PixelTestHelper,C,"from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 205 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)",port JP 0A:4C30
-0a,4c53,Unused_Cam_PixelTest_Bit3Count,I,"tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+0a,4c53,Unused_Cam_PixelTest_Bit3Count,I,tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 0a,4c6c,Cam_FactoryMeasure2,C,from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 0A:4C6C
 0a,4e44,Cam_ThresholdConverge,C,from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 0A:4E44
 0a,4ee3,Cam_ThresholdConverge_Up,C,from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 0A:4EE3
@@ -3445,8 +3445,8 @@ bank,addr,name,conf,note,source
 0a,7c60,Cam_DitherRamp_ParamsB,C,"from the previous .sym (camera / sensor code. L3 pass: read in BGB in 205 replay(s) of the organic corpus, modes 00 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 0A:7C60
 0a,7ca0,Cam_DitherRamp_ParamsUnused,I,from the previous .sym (camera / sensor code; L3 unref: no routine of this build names it; evidence I: the Japanese label Cam_DitherRamp_ParamsUnused (0A:7CA0) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 0a,7ce0,Cam_FarStub_CalibSanityCheck,C,from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator (coverage/results/merged_state/cov.npz),port JP 0A:7CE0
-0a,7ce6,Unused_Cam_FarStub_GainProbe,I,"from the previous .sym (camera / sensor code. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Cam_FarStub_GainProbe (0A:7CE6) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
-0a,7cec,Unused_Cam_FarStub_FactoryMeasure1,I,"far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Cam_FarStub_FactoryMeasure1 (0A:7CEC) is I; that something is never used rests on the absence of evidence (the Japanese convention)",hand: evidence
+0a,7ce6,Unused_Cam_FarStub_GainProbe,I,from the previous .sym (camera / sensor code. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Cam_FarStub_GainProbe (0A:7CE6) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
+0a,7cec,Unused_Cam_FarStub_FactoryMeasure1,I,far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Cam_FarStub_FactoryMeasure1 (0A:7CEC) is I; that something is never used rests on the absence of evidence (the Japanese convention),hand: evidence
 0a,7cf2,Cam_FarStub_BuildDitherMatrix,C,,port JP 0A:7CF2
 0a,7cf8,Cam_FarStub_MainDispatch,C,"from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)",port JP 0A:7CF8
 0a,7cfe,Cam_FarStub_DispatchEffect,C,far call target of 06:781F,port JP 0A:7CFE
@@ -3972,7 +3972,7 @@ bank,addr,name,conf,note,source
 1f,437c,Sfx1_Init_3B_EraseAnim,C,"channel-1 effect init handler of ids 3B (table $41FA). Named after the caller of its id (SFX1_ERASE_ANIM, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).",port JP 1F:437C
 1f,4384,Sfx1_Step_3B_EraseAnim,C,"channel-1 effect step handler of ids 3B (table $4276). Named after the caller of its id (SFX1_ERASE_ANIM, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).",port JP 1F:4384
 1f,4391,Sfx1_Data_4391,C,inline data of the channel-1 handlers (register block / sequence),port JP 1F:4391
-1f,439b,Sfx1_Init_28_Shutter,C,"channel-1 effect init handler of id 28: the shutter sound (by ear: sure)",port JP 1F:439B
+1f,439b,Sfx1_Init_28_Shutter,C,channel-1 effect init handler of id 28: the shutter sound (by ear: sure),port JP 1F:439B
 1f,43a3,Sfx1_Step_28_Shutter,C,channel-1 effect step handler of id 28: the shutter sound,port JP 1F:43A3
 1f,43b8,Sfx1_Data_43B8,C,inline data of the channel-1 handlers (register block / sequence),port JP 1F:43B8
 1f,43c2,Sfx1_Init_2A_ChooseC,C,"channel-1 effect init handler of ids 2A (table $41FA). Named after the caller of its id (SFX1_CHOOSE_C, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).",port JP 1F:43C2

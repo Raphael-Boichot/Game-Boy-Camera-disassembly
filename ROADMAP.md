@@ -13,7 +13,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass, the names review (items 16, 23) |
+| L6 | partial | the commenting pass (item 16) |
 
 ## Game Boy Camera (USA, Europe)
 
@@ -25,7 +25,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass, the names review (items 16, 23) |
+| L6 | partial | the commenting pass (item 16) |
 
 ## Game Boy Camera Gold (USA)
 
@@ -37,7 +37,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass, the names review (items 16, 23) |
+| L6 | partial | the commenting pass (item 16) |
 
 ## Pocket Camera (Hello Kitty)
 
@@ -49,7 +49,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass, the names review (items 16, 23) |
+| L6 | partial | the commenting pass (item 16) |
 
 ## Pocket Camera Prototype (Japan) ("DEBAGAME")
 
@@ -61,7 +61,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass, the names review (items 16, 23) |
+| L6 | partial | the commenting pass (item 16) |
 
 ## Open work
 
