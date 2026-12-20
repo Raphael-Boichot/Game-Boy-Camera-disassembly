@@ -83,8 +83,8 @@ def play1(rom, path, mask):
     if out.returncode: sys.exit(out.stderr[-500:])
     return out.stdout.split()
 def play(rom, only=None, mask='0'):
-    """One process per path: the core keeps state that gb_reset does not clear (the frame-phase accumulator of tick_hw while the LCD is
-    off, a static of coverage/src/gbcov.c), so a path replayed after another can end differently; a new process starts it at 0."""
+    """One process per path, a few at a time. (Until 2026-12-20 the core kept the frame-phase accumulator of tick_hw while the LCD is off
+    as a static that gb_reset did not clear, so a path replayed after another could end differently; it is now in the state.)"""
     with concurrent.futures.ThreadPoolExecutor(a.jobs) as ex:
         res = list(ex.map(lambda p: play1(rom, p, mask), only.split(',') if only else PATHS))
     return dict((r[0], r[1:]) for r in res if r)

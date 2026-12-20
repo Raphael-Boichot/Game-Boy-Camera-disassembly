@@ -71,6 +71,7 @@ typedef struct {
   uint8_t pr_rx_next; uint8_t pr_attached; uint32_t pr_bytes;
   uint8_t pr_unproc, pr_printing;      /* real-trace model (gb_printer_model(1)) */
   uint16_t pr_n[16];                   /* packets answered so far, per command (counted from gb_attach_printer) */
+  uint32_t lcdoff_acc;                 /* cycles towards the next frame while the LCD is off */
 } GB;
 static GB g;
 static uint32_t cur_fetch_pc_bank;
@@ -311,7 +312,7 @@ static void tick_hw(int cyc){
     while(g.line_cycle>=456){ g.line_cycle-=456; g.ly++; if(g.ly==144){ req(0); vblanks++; } if(g.ly>153){ g.ly=0; g.frame++; } lcd_stat_eval(); }
     lcd_stat_eval();
   } else { /* LCD off: frames still counted by cycle */
-    static uint32_t acc=0; acc+=cyc; if(acc>=70224){ acc-=70224; g.frame++; }
+    g.lcdoff_acc+=cyc; if(g.lcdoff_acc>=70224){ g.lcdoff_acc-=70224; g.frame++; }   /* in the state: cleared by gb_reset, kept by snapshots (a static before 2026-12-20, which made a path replayed in the same process end differently) */
   }
 }
 
