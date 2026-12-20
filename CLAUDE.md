@@ -101,8 +101,8 @@ This file holds the rules and the layout. Numbers and findings live in `docs/` (
 * Link cable (§14, `link_protocol/`), printer (§16.16, §17), Album B and the unlock gates (§15, §16.18), stamps and CoroCoro (§16.8, §16.9, §16.12), credits and parlor (§16.22), really unused assets (§16.24, §16.25).
   The owner's answers are in `roms/jp_rev_a/disasm/owner_answers_jp.csv`.
 * Never-run code is closed as far as keys, saves and WRAM / SRAM pokes go (§16.21, §16.26); the proven-dead pieces stay evidence I; the 45 dead roots are assembled as code tagged unused, prefix `Unused_` (owner, 2026-10-26). Lessons for forcing: `HOWTO_NEW_ROM.md` §6.
-* Open work: the commenting pass only (`ROADMAP.md` item 16, a pilot on the Japanese camera and sensor routines first): a comment layer per build
-  (for example `disasm/comments_<rom>.csv`: label or address, place, text, tag) that `tools/make_source.py` merges into the generated source, carried to
-  the other builds through the byte map where the bytes are equal (like the names), with checker rules. The `.asm` files stay generated: never comment
-  them by hand (a rebuild erases it). The pass also checks the decoded texts and puts the names still tagged `?` or I to the owner.
+* Open work (`ROADMAP.md`): item 16, the commenting pass (a comment layer per build, `roms/<rom>/disasm/comments_<tag>.csv`: label or address, place, text, tag,
+  that `tools/make_source.py` merges into the generated source, carried to the other builds through the byte map where the bytes are equal, with checker
+  rules; the `.asm` files stay generated: never comment them by hand, a rebuild erases it; left: the optional step comments on routines under 40 instructions);
+  item 22, the decoded texts checked against each ROM's own character table; item 23, the names still tagged `?` or I put to the owner group by group.
 * Every open point of the docs was settled or closed by the owner from 2026-11-23 to 2026-11-30 (the last verdicts: song `0x32`, sfx4 `0x05`); what the ROMs cannot tell is listed at the end of `ROADMAP.md`.

@@ -14,7 +14,7 @@ MD5 `0a323bddc4f0159cea76cf44ed0c1a3c`, 1 MiB, cartridge type `0xFC` (Pocket Cam
 | L3 | done | `disasm/sym_names_kitty.csv`: <!--f:kitty.names-->2,164 names (C <!--f:kitty.names.C-->2,074 / I <!--f:kitty.names.I-->90 / ? <!--f:kitty.names.Q-->0), every routine entry and data block named, the I names all settled (`disasm/sym_settled_unused_kitty.csv`), <!--f:kitty.doubts-->0 doubts |
 | L4 | done | `wram/`, `sram/`, `disasm/ram_names_kitty.csv` (<!--f:kitty.ram-->478 RAM names), the constants `disasm/const_*_kitty.csv`; all written by `tools/kitty_l4.py` |
 | L5 | done | `src/`: `make TREE=hello_kitty check` builds the ROM byte-exact; written by `tools/make_source.py --tree hello_kitty`; relocation tested on the 22 banks that can move |
-| L6 | partial | the character set (`disasm/charset_kitty.csv`); every doubt settled by organic runs; left: the commenting pass (`ROADMAP.md` item 16), which also checks the texts and puts to the owner the data names whose only context is their reading engine |
+| L6 | partial | the character set (`disasm/charset_kitty.csv`); every doubt settled by organic runs; left: the commenting pass, the check of the decoded texts and the names review, which puts to the owner the data names whose only context is their reading engine (`ROADMAP.md` items 16, 22, 23) |
 
 | Path | What it is |
 |---|---|
@@ -134,4 +134,4 @@ C, code; checked on six saves the game writes in the core (`tools/kitty_sram_sav
 
 ## Left
 
-The commenting pass (`ROADMAP.md` item 16); the music data, still to compare with the Japanese songs; the roles of the sound effects and of the songs no screen plays (the sound ids that only data holds: object-script sound commands, the key-prompt tables `06:5DFA-06:5F7F`); the never-read object scripts and sprite layouts of banks `0x02` / `0x03` are not sorted; the record book with exactly 100 photos taken (above).
+The commenting pass, the decoded texts and the names review (`ROADMAP.md` items 16, 22, 23); the music data, still to compare with the Japanese songs; the roles of the sound effects and of the songs no screen plays (the sound ids that only data holds: object-script sound commands, the key-prompt tables `06:5DFA-06:5F7F`); the never-read object scripts and sprite layouts of banks `0x02` / `0x03` are not sorted; the record book with exactly 100 photos taken (above).
