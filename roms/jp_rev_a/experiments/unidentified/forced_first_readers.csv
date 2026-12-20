@@ -2,7 +2,7 @@ bank,addr,bytes,name,tier,read_any_run,read_organic,read_forced_only,reader1,rea
 0C,5800,832,Gfx_0C_5800_AnimEdMenuLabelsAlt,shown,832,256,576,00:0636,Vram_CopyFromBank,90,00:0639,Vram_CopyFromBank,89,00:0630,Vram_CopyFromBank,88
 0C,68D0,864,Gfx_0C_68D0_AnimEdKanaStrips,shown,864,480,384,00:17E8,Prn_SendPacketByte,117,00:0639,Vram_CopyFromBank,45,00:061D,Vram_CopyFromBank,45
 0C,7E20,352,Gfx_0C_7E20_Album_LoadNumeralTile_Aux,shown,352,320,32,00:17E8,Prn_SendPacketByte,31,00:0636,Vram_CopyFromBank,1,,,0
-0D,7000,1632,Gfx_0D_7000_FillPatternTiles,never shown,1632,0,1632,00:17E8,Prn_SendPacketByte,1254,00:0B1F,Vq_RunStream,206,00:0B02,Vq_RunStream,85
+0D,7000,1632,Unused_TCRF_MagicBankTile_Gfx,never shown,1632,0,1632,00:17E8,Prn_SendPacketByte,1254,00:0B1F,Vq_RunStream,206,00:0B02,Vq_RunStream,85
 10,7420,128,Gfx_10_7420_DjTitle_LoadNumeralTile_Aux,shown,128,96,32,00:061D,Vram_CopyFromBank,5,00:0620,Vram_CopyFromBank,5,00:0630,Vram_CopyFromBank,5
 10,78E8,8,DjPrintFont_10_78E8_Slots2Eto30,scrap,8,0,8,00:17E8,Prn_SendPacketByte,8,,,0,,,0
 10,7A08,8,DjPrintFont_10_7A08_Slots40to42,scrap,8,0,8,00:1647,Gfx_Copy16FromBank10,1,00:164A,Gfx_Copy16FromBank10,1,00:164D,Gfx_Copy16FromBank10,1

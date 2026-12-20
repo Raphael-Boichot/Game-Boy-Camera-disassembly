@@ -1,6 +1,6 @@
 | span | bytes | label | tier | what the replays saw |
 |---|---|---|---|---|
-| `0D:7000` | 1632 | `Gfx_0D_7000_FillPatternTiles` | never shown | never on screen; read only in forced runs |
+| `0D:7000` | 1632 | `Unused_TCRF_MagicBankTile_Gfx` | never shown | never on screen; read only in forced runs |
 | `0D:7660` | 384 | `Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx` | TCRF label | never on screen; read only in forced runs |
 | `10:7A80` | 32 | `Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx` | TCRF label | never on screen; read only in forced runs |
 | `10:7B80` | 32 | `Unused_TCRF_SoundPrintModulationIcon_BottomRow_Gfx` | TCRF label | never on screen; read only in forced runs |

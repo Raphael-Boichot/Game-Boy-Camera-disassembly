@@ -40,8 +40,10 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 0A,4C53,4C6C,25,Unused_Cam_PixelTest_Bit3Count,data,not_tcrf,,,
 0A,7CE6,7CEC,6,Unused_Cam_FarStub_GainProbe,data,not_tcrf,,,
 0A,7CEC,7CF2,6,Unused_Cam_FarStub_FactoryMeasure1,data,not_tcrf,,,
-0D,7000,7660,1632,Gfx_0D_7000_FillPatternTiles,data,not_tcrf,,,
+0D,7000,7500,1280,Unused_TCRF_MagicBankTile_Gfx,data,tcrf,https://tcrf.net/Game_Boy_Camera,Magic Bank,an unused tile in the Magic bank
+0D,7500,7660,352,Unused_Gfx_0D_7500_CrossTiles,data,not_tcrf,,,
 0D,7660,77E0,384,Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx,data,tcrf,https://tcrf.net/Game_Boy_Camera,Unused Graphics,"the four kanji 'Middle, Before, After, Have'"
+0D,7800,7900,256,Unused_TCRF_MagicBankTile_Gfx_Part7800,data,tcrf,https://tcrf.net/Game_Boy_Camera,Magic Bank,an unused tile in the Magic bank
 10,7A80,7AA0,32,Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx,data,tcrf,https://tcrf.net/Game_Boy_Camera,Game Boy Printer,unused SOUND print modulation icon
 10,7B80,7BA0,32,Unused_TCRF_SoundPrintModulationIcon_BottomRow_Gfx,data,tcrf,https://tcrf.net/Game_Boy_Camera,Game Boy Printer,unused SOUND print modulation icon
 11,5800,7000,6144,Unused_TCRF_HandNewspaperFrames_Gfx,data,tcrf,https://tcrf.net/Game_Boy_Camera,Unused Graphic Bank 11,a hand flipping through a newspaper

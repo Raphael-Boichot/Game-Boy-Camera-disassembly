@@ -2,7 +2,7 @@ bank,addr,bytes,name,kind,tier,info_tiles,tiles_on_screen_stable,stable_in_organ
 0C,5800,832,Gfx_0C_5800_AnimEdMenuLabelsAlt,Gfx,shown,48,16,16,0,1538,832,256,,
 0C,68D0,864,Gfx_0C_68D0_AnimEdKanaStrips,Gfx,shown,31,28,28,0,26850,864,480,,
 0C,7E20,352,Gfx_0C_7E20_Album_LoadNumeralTile_Aux,Gfx,shown,22,20,20,0,65535,352,320,,
-0D,7000,1632,Gfx_0D_7000_FillPatternTiles,Gfx,never shown,102,0,0,0,0,1632,0,,
+0D,7000,1632,Unused_TCRF_MagicBankTile_Gfx,Gfx,never shown,102,0,0,0,0,1632,0,,
 0F,5800,122,Gfx_0F_5800_UserMap_LoadPlanetTiles_Aux,Gfx,shown,7,7,7,0,20706,122,122,,
 0F,5904,84,Gfx_0F_5904_Unref,Gfx,shown,5,5,5,0,20758,84,84,,
 0F,596C,6,Data_0F_596C,Data,other,0,0,0,0,0,6,6,,

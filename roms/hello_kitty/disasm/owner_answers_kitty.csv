@@ -1,3 +1,4 @@
 key,item,label_on_the_page,owner_answer,owner_confidence,time_utc
 names_g7,"85 names (68 leftovers, 17 names of the modes only forcing reaches), 10 MODE_ constants of those modes, 5 sound ids named after the one screen that requests them","names review of 2026-12-20 (ROADMAP item 23), group 7",retag C after some BGB replay (the sound ids: the ones heard in a BGB replay of normal play),,2026-12-20T13:46
 names_g9,327 RAM names named after the routines that touch them,"names review of 2026-12-20 (ROADMAP item 23), group 9",keep I,,2026-12-20T13:46
+names_g7_sounds,"sound ids 0x1E, 0x34, 0x36 (SFX1_EXCHANGE_1E, SFX1_MENU07_34, SFX1_TAKE_PHOTOS_36), recorded from BGB replays","names review of 2026-12-20 (ROADMAP item 23), the WAV clips",confirms the names (heard),,2026-12-20T14:31

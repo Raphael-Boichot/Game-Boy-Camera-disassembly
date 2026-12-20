@@ -3534,9 +3534,11 @@
 0d:6d00 Gfx_0D_6D00_Icon06_4786
 0d:6e00 Gfx_0D_6E00_Icon06_4786
 0d:6f00 Gfx_0D_6F00_Icon06_4786
-0d:7000 Gfx_0D_7000_FillPatternTiles
+0d:7000 Unused_TCRF_MagicBankTile_Gfx
+0d:7500 Unused_Gfx_0D_7500_CrossTiles
 0d:7660 Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx
 0d:77e0 Gfx_0D_77E0_FillPatternTiles_Cont
+0d:7800 Unused_TCRF_MagicBankTile_Gfx_Part7800
 0d:7900 Gfx_0D_7900_Mode0F_State05_ConfirmInit
 0e:4000 Gfx_0E_4000_MsgStrip
 0e:4280 Gfx_0E_4280_MsgStrip

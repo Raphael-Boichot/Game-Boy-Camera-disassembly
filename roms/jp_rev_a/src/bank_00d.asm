@@ -335,16 +335,28 @@ Gfx_0D_6F00_Icon06_478F::
     INCBIN "data/bank_0d/Gfx_0D_6F00_Icon06_478F.2bpp" ; $6F00, 256 bytes
 
 ; ================================================================================================================
-; Gfx_0D_7000_FillPatternTiles
+; Unused_TCRF_MagicBankTile_Gfx
 ; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 102 tiles (1632 bytes, INCBIN)
+; Data: 2bpp tiles, 80 tiles (1280 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: dot, crosshatch and dither fill tiles plus a few glyph pieces (by eye); owner (review page, by eye): the span
-; matches the TCRF "Magic bank tile" picture (a dither tile that occurs at many offsets of 0D:7000-765F, README 16.24,
-; not a TCRF checklist item). No loader in either ROM (re-checked: no ...
-Gfx_0D_7000_FillPatternTiles::
-    INCBIN "data/bank_0d/Gfx_0D_7000_FillPatternTiles.2bpp" ; $7000, 1632 bytes
+; C: one 8 x 8 dither tile (colour 1 with two 2 x 2 holes) repeated 80 times over 7000-74FF, the second run 7800-78FF
+; repeats it 16 times; the TCRF "Unused Magic Bank Tile" picture is this tile at 2x, pixel-exact after a palette fold
+; (tcrf_check/tools/tcrf_exact_match.py); no loader in either ROM (no ...
+Unused_TCRF_MagicBankTile_Gfx::
+    INCBIN "data/bank_0d/Unused_TCRF_MagicBankTile_Gfx.2bpp" ; $7000, 1280 bytes
+
+; ================================================================================================================
+; Unused_Gfx_0D_7500_CrossTiles
+; -- cross-references, generated from the code --
+; Data: binary (352 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; I: 22 copies of one 8 x 8 cross tile (an X of colour 3, 7500-765F; 8 more copies sit at 76E0-76FF and 7700-775F,
+; between the rows of the kanji strip); not in TCRF; no loader in either ROM, no organic read; owner 2026-12-20 (names
+; review, group 4): the TCRF picture is this tile, and the cross tile is ...
+Unused_Gfx_0D_7500_CrossTiles::
+    INCBIN "data/bank_0d/Unused_Gfx_0D_7500_CrossTiles.bin" ; $7500, 352 bytes
 
 ; ================================================================================================================
 ; Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx
@@ -361,12 +373,24 @@ Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx::
 ; ================================================================================================================
 ; Gfx_0D_77E0_FillPatternTiles_Cont
 ; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 18 tiles (288 bytes, INCBIN)
+; Data: 2bpp tiles, 2 tiles (32 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: continues the span of Gfx_0D_7000_FillPatternTiles (the label before the TCRF-unused block)
+; I: two tiles (a corner piece and a diagonal piece) between the kanji strip and the second run of the magic-bank tile
+; at 7800; no loader in either ROM, no organic read
 Gfx_0D_77E0_FillPatternTiles_Cont::
-    INCBIN "data/bank_0d/Gfx_0D_77E0_FillPatternTiles_Cont.2bpp" ; $77E0, 288 bytes
+    INCBIN "data/bank_0d/Gfx_0D_77E0_FillPatternTiles_Cont.2bpp" ; $77E0, 32 bytes
+
+; ================================================================================================================
+; Unused_TCRF_MagicBankTile_Gfx_Part7800
+; -- cross-references, generated from the code --
+; Data: binary (256 bytes, INCBIN)
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; C: the second run of Unused_TCRF_MagicBankTile_Gfx: the same dither tile 16 times (7800-78FF); owner 2026-12-20
+; (names review, group 4): the TCRF picture is this tile, and the cross tile is not in TCRF: C
+Unused_TCRF_MagicBankTile_Gfx_Part7800::
+    INCBIN "data/bank_0d/Unused_TCRF_MagicBankTile_Gfx_Part7800.bin" ; $7800, 256 bytes
 
 ; ================================================================================================================
 ; Gfx_0D_7900_Mode0F_State05_ConfirmInit

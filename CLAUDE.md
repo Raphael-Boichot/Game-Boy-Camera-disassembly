@@ -93,7 +93,7 @@ This file holds the rules and the layout. Numbers and findings live in `docs/` (
 * Do not recompute what the README already states; check the section list at the top and §16.10 first (§12, the open questions, was closed on 2026-11-23: nothing left open).
 
 ## Where things stand (pointers, not numbers)
-* Disassembly levels L0-L6 and the measured counts: docs §1.3. The symbol file (§1.1.1) types every ROM byte and carries 5,349 names tagged C / I / ? (5,269 / 80 / 0); 0 doubtful rows are listed with evidence
+* Disassembly levels L0-L6 and the measured counts: docs §1.3. The symbol file (§1.1.1) types every ROM byte and carries 5,351 names tagged C / I / ? (5,271 / 80 / 0); 0 doubtful rows are listed with evidence
   in `roms/jp_rev_a/disasm/sym_unconclusive_jp.md`. L4 is done as defined by the how-to (798 RAM names in §2.13; the `MODE_*`, key-mask, hardware-flag and sound-id constants in §2.14; the state constants `STATE_NN_*` of the 34 modes), L5 (committed buildable tree) is done (`roms/jp_rev_a/src/`, §1.4); L6 is partial (the name / comment charset and the ROM tables written in it: the keyboard pages and the voiced-mark maps, §16.27; the international / Gold set: `roms/us_eu/disasm/charset_us.csv`).
 * Coverage of the Japanese ROM: §13 (core), §16.14-§16.21 and §16.26 (later runs, forcing), `roms/jp_rev_a/assets/witness_jp.csv`, the map `jp_rom_reachability_map.png`. The international and Gold ROMs have a static trace (`roms/us_eu/trace/trace_us.json`, `roms/gold/trace/trace_gold.json`, 0 unresolved) and their own runs in the core
   (`coverage/tools/coverage_run.py` with `GBCAM_ROM` / `GBCAM_TRACE` / `GBCAM_ROOTS` / `GBCAM_SYM` set to the build: `roms/us_eu/trace/cov_us_runs.npz`, `roms/gold/trace/cov_gold_runs.npz`; SETUP.md); behavioural parity was checked in BGB (§16.11, §16.12).
@@ -104,6 +104,6 @@ This file holds the rules and the layout. Numbers and findings live in `docs/` (
 * Open work (`ROADMAP.md`): item 16, the commenting pass (a comment layer per build, `roms/<rom>/disasm/comments_<tag>.csv`: label or address, place, text, tag,
   that `tools/make_source.py` merges into the generated source, carried to the other builds through the byte map where the bytes are equal, with checker
   rules; the `.asm` files stay generated: never comment them by hand, a rebuild erases it; left: the optional step comments on routines under 40 instructions);
-  item 23, the names still tagged `?` or I put to the owner group by group. The decoded texts are checked against each ROM's own table by `tools/text_check.py`
+  the names tagged I were put to the owner group by group on 2026-12-20 (keys `names_g*` of each build's `disasm/owner_answers_<tag>.csv`; item 23, closed). The decoded texts are checked against each ROM's own table by `tools/text_check.py`
   (checker line `texts`, docs §16.27): rerun it after any change to a charset, a text table or a quoted text.
 * Every open point of the docs was settled or closed by the owner from 2026-11-23 to 2026-11-30 (the last verdicts: song `0x32`, sfx4 `0x05`); what the ROMs cannot tell is listed at the end of `ROADMAP.md`.
