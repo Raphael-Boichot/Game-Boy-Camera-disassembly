@@ -66,6 +66,7 @@ The work is produced by AI (Claude), from reading the code and running it in emu
 | Path | What it is |
 |---|---|
 | [`docs/19_sensor_guide.md`](docs/19_sensor_guide.md) | **The sensor guide**: what the camera does with its M64282FP sensor (factory calibration, sanity check, boot re-calibration, auto-exposure, dither matrix) and how to do the same in GBDK-2020, with C code for every step |
+| [`docs/unused_and_trivia.md`](docs/unused_and_trivia.md) | **Unused content and trivia**, ROM by ROM: the sheet of the assets the build never shows, the highlights among them, and the hidden screens, button combinations and codes, each checked in the code or in BGB |
 | [`docs/`](docs/) | the project notes: the four pages of what each ROM holds (linked above), then one file per section (memory maps, SRAM, boot, sensor, link cable, printing, coverage, TCRF, menus and the international ROM), mapped by [`docs/index.md`](docs/index.md) |
 | [`docs/21_pandocs_crosscheck.md`](docs/21_pandocs_crosscheck.md) | **Crosschecking with Pan Docs (gbdev)**: every claim of the project checked against [Pan Docs](https://gbdev.io/pandocs/) (camera, printer, link): where they agree, what the project corrected, and where the project's evidence differs from Pan Docs |
 | [`tools/`](tools/) | the pipeline: static tracer, symbol-file builder, source generator, RAM / constant / state / charmap generators, comment layers, doubts list, consistency checker |
