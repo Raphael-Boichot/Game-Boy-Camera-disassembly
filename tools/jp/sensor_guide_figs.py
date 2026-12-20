@@ -1,7 +1,7 @@
 """The three figures of the sensor guide (docs §19): the sensor surface, the registers and the calibration record, and the calibration in pictures.
 
   sensor_guide_surface.png    the 128 x 128 frame as it lands in SRAM: the 12 + 12 test pixels (tiles 0 and 8), the 168 metering reads (taken from the
-                              ROM bytes by sensor_meter_lib.py), the shown photo, the hidden lines and the saturated lines 122-127 (one owner frame, §9)
+                              ROM bytes by sensor_meter_lib.py), the shown photo, the hidden lines and the saturated lines 122-127 (one real frame, §9)
   sensor_guide_registers.png  every field of the sensor registers and of the MAC-GBD, coloured by who sets it and when; the 16-byte calibration record,
                               coloured by use (vector bytes used at boot for G = 0, used only for G > 0, sanity-check only, checksum)
   sensor_guide_calibration.png the factory calibration (parts 1 and 2, in the dark) and the boot search, as voltage pictures (schematic: the levels are
@@ -73,9 +73,9 @@ def surface():
            Patch(fc=BLUE2, label='auto-exposure metering, 48 reads of 8 pixels (centre), counted once'),
            Patch(fc=PHOTO, ec='#26466d', label='shown photo (lines 8-119)'),
            Patch(fc=LGREY, label='captured, not shown (lines 0-7, 120-121)'),
-           Patch(fc='#fbe3e0', ec=RED, hatch='////', label='masked lines 122-127: a flat saturated level,\nnot black (one owner frame, §9)')]
+           Patch(fc='#fbe3e0', ec=RED, hatch='////', label='masked lines 122-127: a flat saturated level,\nnot black (one real frame, §9)')]
     fig.legend(handles=leg, loc='upper left', bbox_to_anchor=(0.455, 0.47), fontsize=8.5, frameon=False, labelspacing=0.9)
-    fig.text(0.46, 0.05, 'Positions: C (ROM bytes; pixel test 0A:4C30, metering 0A:4FBD-5090).\nSaturation of lines 122-127: C for one owner frame (§9).',
+    fig.text(0.46, 0.05, 'Positions: C (ROM bytes; pixel test 0A:4C30, metering 0A:4FBD-5090).\nSaturation of lines 122-127: C for one real frame (§9).',
              fontsize=7.5, color=GREY)
     if PROTO:                                                          # the prototype DEBAGAME, from the code it runs (docs §18.14)
         q = open(PROTO, 'rb').read()

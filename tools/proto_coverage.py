@@ -4,7 +4,7 @@
   tools/proto_coverage.py PROTO.gb OUT_DIR [--minutes 20] [--seed 1] [--save SAVE.sav]
 
 The core never reads the cartridge header (its Pocket Camera mapper is built in), so it runs the image as dumped (md5 19b50a5f...,
-owner's rule: the BGB copy is for BGB only). Starts from SAVE (default: 128 KiB of $00). A corpus of emulator snapshots
+rule: the BGB copy is for BGB only). Starts from SAVE (default: 128 KiB of $00). A corpus of emulator snapshots
 grows whenever a run executes or reads ROM bytes never seen before; each step restores a random entry and plays 1-6 random inputs
 (single taps of the 8 keys, holds, chords of two keys) with waits. Writes to OUT_DIR, every 3 minutes and at the end:
   cov.npz      exec (1 per ROM byte executed as an instruction byte), dread (1 per ROM byte read as data),
@@ -15,7 +15,7 @@ grows whenever a run executes or reads ROM bytes never seen before; each step re
                the step that reached the value added nothing new to the corpus.
   corpus.jsonl the input history of each corpus entry (frames of key bytes from a cold boot, in the core's mask: direction keys
                in the low nibble, buttons high; a BGB demo byte has the nibbles swapped)
-Saves are never committed (they hold photos, CLAUDE.md); the owner's prototype save comes from the session attachments.
+Saves are never committed (they hold photos, CLAUDE.md); the prototype save comes from the session attachments.
 The core is not the judge for pictures (CLAUDE.md): screenshots come from BGB with the BGB copy.
 """
 import sys, os, json, time, random, argparse, csv, hashlib

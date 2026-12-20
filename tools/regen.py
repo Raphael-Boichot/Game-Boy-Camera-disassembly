@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate every derived file of a ROM, in dependency order, with one command (owner: "something fishy with updating").
+"""Regenerate every derived file of a ROM, in dependency order, with one command ("something fishy with updating").
 
   tools/regen.py --kitty KITTY.gb --jp JP.gb [--from STEP] [--dry]
   tools/regen.py --proto PROTO.gb
@@ -40,7 +40,7 @@ def kitty_steps(K, J):
         ('sym', lambda: [PY, 'tools/sym_build.py', K, '--names', KD + 'disasm/sym_names_kitty.csv', '--types', KD + 'disasm/sym_types_kitty.csv', '--trace', KD + 'trace/trace_kitty.json',
                          '--out', KD + 'pocketcamera_kitty.sym', '--report']),
         ('doubts', lambda: [PY, 'tools/kitty_doubts.py']),
-        ('jp_counterparts', lambda: [PY, 'tools/kitty_jp_counterparts.py', K, J]),     # the Japanese counterpart of each name (owner's validation)
+        ('jp_counterparts', lambda: [PY, 'tools/kitty_jp_counterparts.py', K, J]),     # the Japanese counterpart of each name (validation)
         ('l4', lambda: [PY, 'tools/kitty_l4.py', K, J]),                      # RAM / SRAM tables, RAM names, constants, the save checks
         ('red_classes', lambda: [PY, 'tools/kitty_red_classes.py', K]),
         ('red_classify', lambda: [PY, 'tools/red_classify.py', '--tag', 'kitty', K, '--out', KD + 'trace/red_kitty.csv']),
@@ -86,7 +86,7 @@ def proto_steps(Q):
     ]
 
 def map_steps():
-    """Every layout and reachability map of the ROMs given, drawn by the two shared tools (owner: one set of rules for every map:
+    """Every layout and reachability map of the ROMs given, drawn by the two shared tools (one set of rules for every map:
     the same kind has the same colour in every ROM, a kind with no byte in a ROM leaves its legend, a few bytes read <0.1 %, never 0.0 %)."""
     st = []
     if a.jp:

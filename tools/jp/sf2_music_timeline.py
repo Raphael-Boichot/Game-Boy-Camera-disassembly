@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """What music runs during each wave of Space Fever II: the key log of tools/jp/sf2_sound.py replayed in the core, the running song ($DD69)
-and the wave ($D863) read every frame (owner: "go as you proposed"; docs §16.24, the owner's "main theme" of song $32).
+and the wave ($D863) read every frame ("go as you proposed"; docs §16.24, the "main theme" of song $32).
 
   tools/jp/sf2_music_timeline.py SAVE_DIR [--report roms/jp_rev_a/experiments/sf2/sf2_music_timeline.csv]      (GBCAM_ROM = the Japanese ROM)
 
 SAVE_DIR holds the corpus root saves (the synthetic unlocking saves, unl_*.sav). Writes the runs of equal (song, wave, mode:state):
-first frame, frames, song id ($00 = none), wave, mode:state. A log, not a listening test (owner rule: no ear review).
+first frame, frames, song id ($00 = none), wave, mode:state. A log, not a listening test (no ear review).
 """
 import argparse, csv, glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)

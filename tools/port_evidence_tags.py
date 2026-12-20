@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evidence tags of another build follow the Japanese convention (owner: "proceed by evidences").
+"""Evidence tags of another build follow the Japanese convention ("proceed by evidences").
 
   tools/port_evidence_tags.py TREE SUFFIX [--dry]      (env ROM_US / ROM_GOLD / ROM_JP: the ROMs, default /root/work/roms)
 

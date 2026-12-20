@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The light response of the M64283FP, read from its Japanese datasheet (owner: "a sensor with a very similar light behaviour
+"""The light response of the M64283FP, read from its Japanese datasheet ("a sensor with a very similar light behaviour
 as the M64282FP; the datasheet contains exposure in lumens examples").
 
   tools/sensor_curve_extract.py "Mitsubishi Integrated Circuit M64283FP Image Sensor (Original in Japanese).pdf" [--out sensor/m64283fp_sensitivity_curve.csv]
 
-The PDF is in the owner's repository github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam, folder "Docs and research/Bibliography"
+The PDF is in the repository github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam, folder "Docs and research/Bibliography"
 (not copied here). Page 20, 特性曲線 (characteristic curves), first graph: 感度特性 (sensitivity), clamp off, 25 C, infrared-cut filter;
 measuring conditions on the page: Vdd = 5 V, CLK = 500 kHz, Vref = 1.5 V, gain 04h (20 dB); x = 入射光照度 (incident illuminance, lx,
 log), y = 出力電圧 - 黒レベル (output voltage minus the black level, mV, log); one series per exposure (蓄積時間): 16 us, 128 us, 1 ms,

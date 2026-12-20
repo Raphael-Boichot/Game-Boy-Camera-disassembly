@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The other bus-analyser recordings of the owner's sensor repository (docs §18.13), decoded and summarised.
+"""The other bus-analyser recordings of the sensor repository (docs §18.13), decoded and summarised.
 
 Source: github.com/Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor, folders `Research on real camera 2024`
 (camera 1: the unit of §18.4-18.6, plus the Hello Kitty ROM, the prototype ROM and a zeroed calibration vector) and `Research on real Camera`
@@ -8,7 +8,7 @@ decoded from the probe wires (the wire order of camera 2 differs, the export han
 
 usage: sensor_more_recordings.py DIR_2024 DIR_CAMERA2 OUTDIR [--saves DIR]
   the workbooks are in the repository : sensor/recordings/camera1_2024 and sensor/recordings/camera2; the four saves of the
-  2024 folder (the calibration vectors) stay in the owner's sensor repository (no save in git): --saves points at that folder (default DIR_2024)
+  2024 folder (the calibration vectors) stay in the sensor repository (no save in git): --saves points at that folder (default DIR_2024)
   -> OUTDIR/<camera>_<recording>.csv (idx, reg0, reg1, C, P, M, X, reg7), OUTDIR/calibration_vectors.csv (the vectors of the saves of the 2024
      folder) and a report on stdout: offset per band in live view, the groups of the factory runs, the band switches."""
 import sys, os, csv, collections

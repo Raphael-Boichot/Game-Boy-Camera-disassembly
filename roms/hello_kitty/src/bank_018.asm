@@ -108,11 +108,11 @@ Gfx_18_5800_Unused_Mode18_State00::
 ; ================================================================================================================
 ; Leftover_18_7001
 ; Hello Kitty Pocket Camera: Leftover: 4095 bytes (18:7001-7FFF) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 4095 bytes (18:7001-7FFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 4095 bytes (18:7001-7FFF) that no run reads or executes and that no code names
 Leftover_18_7001::
     db $00, $3f, $00, $3f, $1f, $30, $1f, $3f, $10, $3f, $13, $3f, $13, $3f, $10, $3d
     db $12, $3f, $12, $3e, $13, $3b, $17, $3e, $17, $7b, $24, $6e, $3d, $7f, $37, $00

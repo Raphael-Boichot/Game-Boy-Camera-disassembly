@@ -10,7 +10,7 @@ Inputs
   trace      trace/trace_jp.json: `code` = {"BB:AAAA": instruction length} of every instruction proven by the static trace
 Segmentation
   1. every contiguous run of proven instructions is a `.code` block (not inside 00:0000-014F: mgbdis' default vectors and header block stay)
-  2. every other byte is data: a run of 16 or more $00 bytes (or 4+ at the end of a bank) is `.padding`, the rest `.data` ($FF runs included: $FF is never padding, owner)
+  2. every other byte is data: a run of 16 or more $00 bytes (or 4+ at the end of a bank) is `.padding`, the rest `.data` ($FF runs included: $FF is never padding)
   3. the rows of the types csv carve their range out of the above and replace it (so a table gets its width, a string its `.text`)
 Checks (the script aborts on any of them)
   * a label inside a code run must sit on a proven instruction start;  * two labels must not share a name;

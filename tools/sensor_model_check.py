@@ -5,7 +5,7 @@
 
 1. Boot: the Japanese ROM booted in the core with the model, the save sensor/calibration_saves/CE10245109_calibration_in_dark.sav with
    camera 1's recorded vector written in (7E 7D 7D 80 7D 7C 7D 7B 7C 7B 79 6A, docs §18.13; checksums Σ + $0D, XOR + $23), a uniform scene:
-   the lens covered, then the player's light (the boot runs in it, owner), through gbcov.face_lux (18 % grey): each search's captures (reg 0 values) against camera 1's boot on the real bus
+   the lens covered, then the player's light (the boot runs in it), through gbcov.face_lux (18 % grey): each search's captures (reg 0 values) against camera 1's boot on the real bus
    (sensor/sar_check_real.txt, "== boot").
 2. Factory calibration: the blank save (128 KiB of $AA) in the dark: the 12 offset searches against camera 1's calibration on the bus
    ("== calibration"), the 12 threshold scans, and the vector it stores against camera 1's.
@@ -49,7 +49,7 @@ sav = with_vector(os.path.join(SV, 'CE10245109_calibration_in_dark.sav'), CAM1)
 SCENES = [('lens covered', 0.0, None)] + [(nm, float(G.face_lux(sc, light=li)), sc) for nm, sc, li in (
     ('room, LED, 300 lx', 300, 'led'), ('room, incandescent, 300 lx', 300, 'incandescent'), ('by a window, daylight, 1,000 lx', 1000, 'daylight'),
     ('outdoors, overcast, 10,000 lx', 10000, 'daylight'), ('outdoors, sun, 100,000 lx', 100000, 'daylight'))]
-for name, lux, sc in SCENES:                                  # the boot runs in the player's light (owner)
+for name, lux, sc in SCENES:                                  # the boot runs in the player's light
     gr = run(a.jp, sav, lux, 300); n = sum(len(g[1]) for g in gr)
     se = [g for g in gr if g[0][0] != 0x00 and not (g[0][0] in (1, 2) and g[0][1] == 5)][:5 + 4]
     exact = 0; lines = []

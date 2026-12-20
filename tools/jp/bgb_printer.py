@@ -4,7 +4,7 @@ program is the other end of the "link cable".  It answers every sync1 (master by
 protocol: magic 88 33, command (01 INIT, 02 PRINT, 04 DATA, 0F INQUIRY), compression flag, 16-bit length, data, 16-bit checksum, then the replies 81 (device id)
 and the status byte.  Image data (2bpp tiles, 20 per row) are collected and written as PNG pages when PRINT arrives; every packet is logged.
 Library:  PrinterServer(port, outdir).start() ... .stop() ; CLI: bgb_printer.py PORT OUTDIR   (runs until killed; BGB side: -connect 127.0.0.1:PORT)
-Status replies follow the owner's captures of a real printer (see Printer.packet_done)."""
+Status replies follow the captures of a real printer (see Printer.packet_done)."""
 import socket, struct, sys, os, json, threading, time
 PKT = 8
 def pkt(b1, b2=0, b3=0, b4=0, i1=0): return struct.pack('<BBBBI', b1, b2, b3, b4, i1)
@@ -48,7 +48,7 @@ class Printer:
             self.packet_done(ok); rx = self.status; self.state = 0
         return rx
     def packet_done(self, ok):
-        """Reply status model taken from real printer traces (the owner's Arduino captures of the Game Boy Camera printing, Game_Boy_Camera*.txt):
+        """Reply status model taken from real printer traces (the Arduino captures of the Game Boy Camera printing, Game_Boy_Camera*.txt):
         INIT 00; first DATA 00, DATA after DATA 08; INQUIRY 00 (clears the flag); PRINT 08; then INQUIRY 06 for a while, 04 twice, then 00."""
         c = self.cmd; flag = self.unproc
         rec = dict(t=round(time.time() - T0, 3), cmd=c, comp=self.comp, len=self.len, checksum_ok=ok)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The fast calibration sanity check with real values (owner: "use the real CHECK values taken from the factory saves"): the
-check screen of the Japanese ROM run in the project's core with its sensor model, lens covered (the check is made in the dark, owner
+"""The fast calibration sanity check with real values ("use the real CHECK values taken from the factory saves"): the
+check screen of the Japanese ROM run in the project's core with its sensor model, lens covered (the check is made in the dark
 2026-11-23), from a factory-fresh save (docs §11: the tolerance bytes 1B 13 and the factory vector, as the camera left the factory).
 
   tools/jp/calib_screens_core.py JP.gb FACTORY.sav [OUTDIR]   (default roms/jp_rev_a/experiments/secret/)
@@ -11,7 +11,7 @@ check screen of the Japanese ROM run in the project's core with its sensor model
                                    checksum at $04FF2 and $11FF2, sensor/calibration_saves/, §18.13), the tolerance bytes kept: what a retail
                                    camera would show after a calibration made in strong light
 Every button except B held through power-on (the core's key byte $DF = $FFA1 $FD), 2,500 frames, the background layer drawn from VRAM.
-The saves are not in the repository (the factory saves are the owner's, kept private); only the four printed bytes of each come out here.
+The saves are not in the repository (the factory saves are kept private); only the four printed bytes of each come out here.
 The new readings are the sensor model's (I: a model of the sensor, docs §19.12), the stored bytes and the verdict rule are the ROM's (C).
 """
 import os, sys

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unlocking saves for the Pocket Camera / Game Boy Camera: a Python port of the owner's Data_injector.m + checksum.m (Raphael Boichot, 2022,
+"""Unlocking saves for the Pocket Camera / Game Boy Camera: a Python port of the Data_injector.m + checksum.m (Raphael Boichot, 2022,
 github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves), as used for this project's saves_unl/unl_<camera>.sav.
 
 usage: make_unlocked_saves.py OUTDIR SAVE [SAVE...] [--hello-kitty] [--calibrate] [--force]

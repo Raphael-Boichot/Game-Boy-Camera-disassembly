@@ -36,7 +36,7 @@ Leftover_20_4001_AsmSource::
 ; ================================================================================================================
 ; I: leftover PC memory: 3 bytes; the first 3 of the 4 bytes of the 32-bit value $C1FAF000 at 20:4100; every bank from
 ; $07 to $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
-; address of the PC's system memory, not Game Boy data: the owner's ...
+; address of the PC's system memory, not Game Boy data: the PC-memory ...
 Leftover_20_4100_PcRam::
     db $00, $f0, $fa
 
@@ -3756,7 +3756,7 @@ Leftover_20_7841_Stream1::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes and its payload, 1 bytes: 01 00 FF 3F 01 00 = type 1, bank $00, load address
 ; $3FFF, $0001 (1) data bytes after it (equal to this build's bytes there); a record of a build's image as a download
-; stream, in a chain of 7 records (owner: part of the surrounding ...
+; stream, in a chain of 7 records (part of the surrounding assets)
 Leftover_20_7C05_LoadRecord::
     db $01, $00, $ff, $3f, $01, $00, $00
 
@@ -3769,7 +3769,7 @@ Leftover_20_7C05_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes and its payload, 1 bytes: 01 01 00 40 01 00 = type 1, bank $01, load address
 ; $4000, $0001 (1) data bytes after it (equal to this build's bytes there); a record of a build's image as a download
-; stream, in a chain of 7 records (owner: part of the surrounding ...
+; stream, in a chain of 7 records (part of the surrounding assets)
 Leftover_20_7C0C_LoadRecord::
     db $01, $01, $00, $40, $01, $00, $01, $01, $01, $01, $40, $fa, $03
 

@@ -6518,7 +6518,7 @@ Shoot_DrawBrightnessMark::
 ; Reads: wCamContrastRow
 ; ================================================================================================================
 ; C: draws the CONTRAST mark at X = ((row - 1) x 200 + 16) / 32 + $25 from wCamContrastRow (renamed from
-; Shoot_BrightnessMarkAddr, owner); called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones
+; Shoot_BrightnessMarkAddr); called by Mode14_State01_LiveView; 18 of its 19 instructions are the Japanese ones
 ; (code_map same / operand)
 Shoot_DrawContrastMark::
     ld a, [wCamContrastRow]                       ; $6275
@@ -6669,7 +6669,7 @@ jr_006_6330:
 ; saves it through Mode14_State02_SaveQuestion_JumpTbl6388 (Japanese ROM) by variant (up to $12 `Shoot_SavePhoto`,
 ; a photo; $13 / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B
 ; drops it (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from
-; Mode14_State02_Shutter, owner).
+; Mode14_State02_Shutter).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_DrawSaveQuestionJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant

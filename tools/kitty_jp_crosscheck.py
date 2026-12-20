@@ -3,7 +3,7 @@
 
   tools/kitty_jp_crosscheck.py [--check]          writes roms/hello_kitty/trace/jp_crosscheck_kitty.csv
 
-The owner asked whether each never-run piece had first been tried the way the Japanese ROM solved it. For every piece of
+Was each never-run piece first tried the way the Japanese ROM solved it? For every piece of
 trace/red_kitty.csv, the routine it lies in is looked up in disasm/match_jp_kitty.csv (same code, every Kitty copy) and
 disasm/similar_jp_kitty.csv (edited copies, ratio >= 0.9); the piece is moved by its offset into the Japanese routine and the
 Japanese fate of those bytes is read: executed in the Japanese runs (trace/cov_jp_runs.npz), or the Japanese verdict

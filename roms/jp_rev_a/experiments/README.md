@@ -3,7 +3,7 @@
 AI slop, do not trust until human validation.
 
 The results of the runs, probes and checks made on the Japanese Rev A ROM (and its international twin where a folder compares them),
-moved here from `tcrf_check/assets/`  (owner: `tcrf_check/` keeps TCRF material only). The scripts that write them are in
+moved here from `tcrf_check/assets/`  (`tcrf_check/` keeps TCRF material only). The scripts that write them are in
 [`tools/jp/`](../../../tools/jp/); the sensor recordings and calibration saves are in [`sensor/`](../../../sensor/). The docs section of each
 folder is given where it is read (`docs/index.md`).
 

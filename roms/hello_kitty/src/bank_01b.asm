@@ -455,7 +455,7 @@ Gfx_1B_6900_Mode00_BootAndTitle_State08::
 ; Data: 94 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 94 bytes (1B:69A2-69FF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 94 bytes (1B:69A2-69FF) that no run reads or executes and that no code names
 Leftover_1B_69A2::
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
@@ -479,11 +479,11 @@ Gfx_1B_6A00_Mode00_BootAndTitle_State08::
 ; ================================================================================================================
 ; Leftover_1B_6AA2
 ; Hello Kitty Pocket Camera: Leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code names
 Leftover_1B_6AA2::
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
@@ -510,11 +510,11 @@ Gfx_1B_6B00_Mode00_BootAndTitle_State00::
 ; ================================================================================================================
 ; Leftover_1B_6BA2
 ; Hello Kitty Pocket Camera: Leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code names
 Leftover_1B_6BA2::
     db $00
 
@@ -546,7 +546,7 @@ Gfx_1B_6C00_Mode00_BootAndTitle_State08::
 ; Data: 94 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 94 bytes (1B:6CA2-6CFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 94 bytes (1B:6CA2-6CFF) that no run reads or executes and that no code names
 Leftover_1B_6CA2::
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
@@ -573,7 +573,7 @@ Gfx_1B_6D00_Mode00_BootAndTitle_State07::
 ; Data: 94 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 94 bytes (1B:6DA2-6DFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 94 bytes (1B:6DA2-6DFF) that no run reads or executes and that no code names
 Leftover_1B_6DA2::
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
     db $00, $42, $00, $24, $00, $18, $00, $18, $00, $24, $00, $42, $00, $00, $00, $00
@@ -602,7 +602,7 @@ Map_1B_6E00_Mode0E_KittGamesHost_State00::
 ; Data: binary (448 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 448 bytes (1B:7040-71FF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 448 bytes (1B:7040-71FF) that no run reads or executes and that no code names
 Leftover_1B_7040::
     INCBIN "data/bank_1b/Leftover_1B_7040.bin" ; $7040, 448 bytes
 
@@ -623,7 +623,7 @@ Map_1B_7200_Mode0E_KittGamesHost_State08::
 ; Data: binary (352 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 352 bytes (1B:74A0-75FF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 352 bytes (1B:74A0-75FF) that no run reads or executes and that no code names
 Leftover_1B_74A0::
     INCBIN "data/bank_1b/Leftover_1B_74A0.bin" ; $74A0, 352 bytes
 
@@ -646,7 +646,7 @@ Map_1B_7600_Mode0E_KittGamesHost_State01::
 ; Data: binary (448 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 448 bytes (1B:7840-79FF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 448 bytes (1B:7840-79FF) that no run reads or executes and that no code names
 Leftover_1B_7840::
     INCBIN "data/bank_1b/Leftover_1B_7840.bin" ; $7840, 448 bytes
 
@@ -664,11 +664,11 @@ Map_1B_7A00_Mode0E_KittGamesHost_State14::
 ; ================================================================================================================
 ; Leftover_1B_7CA0
 ; Hello Kitty Pocket Camera: Leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code names
 Leftover_1B_7CA0::
     db $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef
     db $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef, $ef

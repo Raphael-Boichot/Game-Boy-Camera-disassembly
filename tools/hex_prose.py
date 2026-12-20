@@ -1,4 +1,4 @@
-"""Hexadecimal numbers in the prose of the docs and READMEs are written 0x00, not $00 (owner, 2026-12-20).
+"""Hexadecimal numbers in the prose of the docs and READMEs are written 0x00, not $00 (2026-12-20).
 
 What is prose: every hand-written Markdown file of docs/, the top-level .md files, skills/*/SKILL.md and every README.md, outside
   * fenced code blocks, except ```mermaid (a diagram's labels are prose) and the untagged blocks that are not mostly assembly

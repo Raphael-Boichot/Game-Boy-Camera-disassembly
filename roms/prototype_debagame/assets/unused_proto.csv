@@ -12,8 +12,8 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 02,6F93,70F1,350,Leftover_02_6F93_Gfx_01_4001_FNTOOE1_VariantPart4A13,data,not_tcrf,,,
 02,70F1,7581,1168,Leftover_02_70F1_Gfx_01_4001_FNTOOE1_Part4B71,data,not_tcrf,,,
 02,7581,7FFF,2686,Unused_TCRF_EditorUI_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,UI elements for some sort of editor
-03,7481,76C1,576,Map_03_7481_BG_F_SCR,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
-03,76C1,7AC1,1024,Map_03_76C1_BG_EDIT,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
+03,7481,76C1,576,Map_03_7481_BG_F_SCR,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
+03,76C1,7AC1,1024,Map_03_76C1_BG_EDIT,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
 03,7AC1,7FFF,1342,Map_03_7AC1_BG_EDITW,data,not_tcrf,,,
 04,4001,4100,255,Leftover_04_4001_PcRam,data,not_tcrf,,,
 04,4BF0,7FFF,13327,Leftover_04_4BF0_PcRam,data,not_tcrf,,,
@@ -1109,8 +1109,8 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 2F,5801,5A41,576,Leftover_2F_5801_Map_03_5801_BG_MOVIE,data,not_tcrf,,,
 2F,5A41,7241,6144,Leftover_2F_5A41_Gfx_03_5A41_CONF2,data,not_tcrf,,,
 2F,7241,7481,576,Leftover_2F_7241_Map_03_7241_BG_CONF,data,not_tcrf,,,
-2F,7481,76C1,576,Leftover_2F_7481_Map_03_7481_BG_F_SCR,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
-2F,76C1,7AC1,1024,Leftover_2F_76C1_Map_03_76C1_BG_EDIT,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
+2F,7481,76C1,576,Leftover_2F_7481_Map_03_7481_BG_F_SCR,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
+2F,76C1,7AC1,1024,Leftover_2F_76C1_Map_03_76C1_BG_EDIT,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
 2F,7AC1,7FFF,1342,Leftover_2F_7AC1_Map_03_7AC1_BG_EDITW,data,not_tcrf,,,
 30,4001,4100,255,Leftover_30_4001_AsmSource,data,not_tcrf,,,
 30,4100,4104,4,Leftover_30_4100_PcRam,data,not_tcrf,,,
@@ -1120,7 +1120,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 30,5C01,6A01,3584,Unused_TCRF_FacePhoto2_KAO_2_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 30,6A01,7801,3584,Unused_TCRF_FacePhoto3_KAO_3_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 30,7801,7A00,511,Leftover_30_7801_PcRam,data,not_tcrf,,,
-30,7A00,7AC1,193,Leftover_30_7A00_Map_03_76C1_BG_EDIT_Part7A00,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
+30,7A00,7AC1,193,Leftover_30_7A00_Map_03_76C1_BG_EDIT_Part7A00,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
 30,7AC1,7FFF,1342,Leftover_30_7AC1_Map_03_7AC1_BG_EDITW,data,not_tcrf,,,
 31,4001,4100,255,Leftover_31_4001_AsmSource,data,not_tcrf,,,
 31,4100,4104,4,Leftover_31_4100_PcRam,data,not_tcrf,,,
@@ -1130,7 +1130,7 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 31,5C01,6A01,3584,Leftover_31_5C01_Unused_TCRF_FacePhoto9_HOI_L_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 31,6A01,7801,3584,Leftover_31_6A01_Unused_TCRF_FacePhoto10_HOI_R_Gfx,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 31,7801,7A00,511,Leftover_31_7801_PcRam,data,not_tcrf,,,
-31,7A00,7AC1,193,Leftover_31_7A00_Map_03_76C1_BG_EDIT_Part7A00,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
+31,7A00,7AC1,193,Leftover_31_7A00_Map_03_76C1_BG_EDIT_Part7A00,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
 31,7AC1,7FFF,1342,Leftover_31_7AC1_Map_03_7AC1_BG_EDITW,data,not_tcrf,,,
 32,4001,4100,255,Leftover_32_4001_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6F12,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"fourteen full-size pictures (ten photos, four drawings of a face), and the copies of them"
 32,4100,4104,4,Leftover_32_4100_PcRam,data,not_tcrf,,,
@@ -1560,8 +1560,8 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 3A,683D,6943,262,Leftover_3A_683D_Gfx_01_4001_FNTOOE1_Part47FD,data,not_tcrf,,,
 3A,6943,7241,2302,Leftover_3A_6943_Gfx_03_5A41_CONF2_Part6943,data,not_tcrf,,,
 3A,7241,7481,576,Leftover_3A_7241_Map_03_7241_BG_CONF,data,not_tcrf,,,
-3A,7481,76C1,576,Leftover_3A_7481_Map_03_7481_BG_F_SCR,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
-3A,76C1,7AC1,1024,Leftover_3A_76C1_Map_03_76C1_BG_EDIT,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map, owner)"
+3A,7481,76C1,576,Leftover_3A_7481_Map_03_7481_BG_F_SCR,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
+3A,76C1,7AC1,1024,Leftover_3A_76C1_Map_03_76C1_BG_EDIT,data,tcrf,https://tcrf.net/Proto:Game_Boy_Camera,Unused Graphics,"the tile maps of the editor UI: their ids $80-$FF draw Unused_TCRF_EditorUI_Gfx (02:7581); BG_F_SCR drawn with it is the picture TCRF shows (an asset goes with its tile map)"
 3A,7AC1,7FFF,1342,Leftover_3A_7AC1_Map_03_7AC1_BG_EDITW,data,not_tcrf,,,
 3B,4001,7FFF,16382,Leftover_3B_4001_PcRam,data,not_tcrf,,,
 3C,4001,7FFF,16382,Leftover_3C_4001_PcRam,data,not_tcrf,,,

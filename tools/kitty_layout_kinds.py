@@ -110,8 +110,8 @@ if __name__ == '__main__':
         if not (1 <= q[5] < 0x40 and 0x40 <= q[4] < 0x80 and 1 <= q[2] < 0x40 and 0x40 <= q[1] < 0x80): break
         put7(off(q[5], q[3] | q[4] << 8), 136, 2); i += 1
     put7(off(5, 0x69E7), 6 * i, 7)
-    # rule 6, the owner's kinds by eye: for the layout map only (tools/kitty_data_names.py keeps the evidence of rules 0-4 for the names)
-    _ok = ~code                    # runs of $00 / $FF inside these ranges are part of the assets (the owner's reading of the whole range)
+    # rule 6, the kinds by eye: for the layout map only (tools/kitty_data_names.py keeps the evidence of rules 0-4 for the names)
+    _ok = ~code                    # runs of $00 / $FF inside these ranges are part of the assets (the reading of the whole range)
     KK = {'T_UI': 1, 'MAP': 2, 'SOUND': 3, 'OAM': 4, 'T_FRM': 5, 'PALT': 6, 'TBL': 7, 'T_STP': 8, 'OTHER': 9}
     for r in csv.DictReader(open(os.path.join(KD, 'assets', 'layout_kind_owner_kitty.csv'), encoding='utf-8')):
         b = int(r['bank'], 16); o0, o1 = off(b, int(r['start'], 16)), off(b, int(r['end'], 16))

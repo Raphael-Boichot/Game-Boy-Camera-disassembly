@@ -5,7 +5,7 @@ Inputs : display_union.npz (disp, fr, fro, snd = union of display_replay.py / di
          the coverage file (organic / forced ROM reads; COV env, default merged_v8/cov.npz), the ROM.
 Verdict of a graphic span: the tiles are 'on screen' when a byte of the tile row is fetched by the PPU model in >= STABLE (15) distinct frames
 (a screen being loaded flashes tiles for 1-3 frames; those do not count).  organic = no state poke in the lineage of the run.
-  TCRF         = a label Unused_TCRF_* (graphics the owner supplied from TCRF, located in the ROM)
+  TCRF         = a label Unused_TCRF_* (graphics documented by TCRF, located in the ROM)
   never shown  = no stable frame at all, and never read in an organic run
   forced only  = stable frames only in forced runs (no organic route found)
 An unused tile map is drawn right beside the tile set it uses: the column 'tileset' of unused_manual.csv names that set as a span (BB:AAAA-BBBB), or says
@@ -235,7 +235,7 @@ for p in pairs:
     p['h'] = 24 + max(16 * len(p['tcap']) + p['timg'].height, 16 * len(p['mcap']) + img.height, 16 * len(p['lines'])) + 22
 pairs_h = sum(p['h'] for p in pairs)
 by = collections.OrderedDict()
-for t, ttl, sub in (('TCRF', 'TCRF-documented unused graphics located in this ROM (sym labels Unused_TCRF_*)', 'purple = labelled from the images the owner supplied from TCRF; (?) = candidate (partial pixel match); ORGANIC = the tile was on screen in a run without state pokes'),
+for t, ttl, sub in (('TCRF', 'TCRF-documented unused graphics located in this ROM (sym labels Unused_TCRF_*)', 'purple = labelled from the TCRF images; (?) = candidate (partial pixel match); ORGANIC = the tile was on screen in a run without state pokes'),
                     ('never shown', 'Never on screen and never read in an organic run', 'red = no stable frame in 37,370 replayed menu states and the stamp-menu walks, and only the forced runs ever read it (graphics; the two maps of this tier are in the first block, beside their tile set)'),
                     ('forced only', 'On screen only when state variables are forced', 'amber = shown by forced runs only; no organic route found, so probably not reachable on a real camera\nthe four frames are the second collar set of the main-menu ball head animation: each is drawn under its used twin F0-F3, the eye is the same, the collar fits the back body (docs §16.24)')):
     by[t] = ([r for r in rows if r['tier'] == t], ttl, sub)

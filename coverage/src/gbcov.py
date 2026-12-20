@@ -140,7 +140,7 @@ def printer_tlog(maxn=65536):                   # every byte the printer stand-i
 # 1.4 mV/(lx ms) on the curve with the filter (100-1,000 mV), about 7 (C, both from the datasheet; the curve's light taken as halogen, I);
 # black-body spectra through a silicon response and an infrared-cut edge at 650-700 nm give 4.5-9 for halogen (2,856-3,200 K), 2-3 for
 # daylight (5,500-6,500 K) (I, computed); white LED and fluorescent light carry almost no infrared (1, I).
-# The values live in sensor/lens_model.csv (owner: the hypotheses written somewhere and easy to edit): edit them there;
+# The values live in sensor/lens_model.csv (the hypotheses written somewhere and easy to edit): edit them there;
 # the figures below are the fallback when the file is missing.
 LENS = {'focal_mm': 3.5, 'aperture_mm': 1.78, 'transmission': 0.9, 'reflectance': 0.18,
         'ir_halogen': 7.0, 'ir_incandescent': 7.0, 'ir_daylight': 2.5, 'ir_led': 1.0, 'ir_fluorescent': 1.0}
@@ -151,7 +151,7 @@ if os.path.exists(_LF):
 IR_FACTOR = {k[3:]: v for k, v in LENS.items() if k.startswith('ir_')}
 def face_lux(scene_lux, reflectance=None, transmission=None, light='daylight', aperture_mm=None, focal_mm=None):
     """The scene of the sensor model from the illuminance of the scene (docs §19.12): what the datasheet curve would see at the sensor
-    face. The lens of the owner's figures: 3.5 mm (35 mm equivalent, crop factor 10), aperture opening 1.78 mm (measured by the owner), f/1.97; transmission 90 % (plastic lens, I); the infrared factor of the light (IR_FACTOR). Reflectance: 18 % grey
+    face. The lens of the figures: 3.5 mm (35 mm equivalent, crop factor 10), aperture opening 1.78 mm (measured ), f/1.97; transmission 90 % (plastic lens, I); the infrared factor of the light (IR_FACTOR). Reflectance: 18 % grey
     by default (objects reflect infrared differently, foliage much more: not modelled). Defaults: sensor/lens_model.csv."""
     reflectance = LENS['reflectance'] if reflectance is None else reflectance
     transmission = LENS['transmission'] if transmission is None else transmission

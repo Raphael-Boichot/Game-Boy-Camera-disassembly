@@ -680,9 +680,8 @@ Mode0E_State03_PickPhoto::
 ; ================================================================================================================
 ; Mode0E_State04_PickDone
 ; Exchange state 4: B in the picker (`wAbResult` 2) leaves; a receiver goes straight to state 6. A sender: the
-; link buffer cleared, the picked photo and the owner's sex and blood type (`wLinkPeerGenderBlood`, sent with the
-; photo) loaded, the photo shown with the confirmation dialog (tile-data split at line $54, STAT handler 1), fade
-; in.
+; link buffer cleared, the picked photo and the sex and blood type (`wLinkPeerGenderBlood`, sent with the photo)
+; loaded, the photo shown with the confirmation dialog (tile-data split at line $54, STAT handler 1), fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
 ; Reads: wAbResult, wOwnerGenderBlood, wPhotoIndex, wSavedDc52
@@ -706,7 +705,7 @@ Mode0E_State04_PickDone::
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $43E5
     ldh [hLcdcShadow], a                          ; $43E7
 
-    ; A sender: the link buffer cleared, the photo and the owner's sex and blood type loaded.
+    ; A sender: the link buffer cleared, the photo and the sex and blood type loaded.
     ld hl, wLinkBuffer                            ; $43E9
     ld bc, $1000                                  ; $43EC
     call Mem_Zero                                 ; $43EF
@@ -1121,8 +1120,8 @@ jr_007_4717:
 
 ; ================================================================================================================
 ; Mode0E_State0D_PickSecond
-; Exchange state $0D (responder that sends): loads the photo the initiator asked for, with the owner's sex and
-; blood type, into the link buffer and shows it with the confirmation dialog, as state 4 does.
+; Exchange state $0D (responder that sends): loads the photo the initiator asked for, with the sex and blood type,
+; into the link buffer and shows it with the confirmation dialog, as state 4 does.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Mem_Zero, Oam_ClearShadow, Owner_Load_Far, Pal_FadeIn, Photo_LoadImage_Far
 ; Reads: wOwnerGenderBlood, wPhotoIndex
@@ -10605,8 +10604,8 @@ MainMenu_StepIconAnimators_Next::
 ; Address taken by: Mode00_State02_Item1_View
 ; ================================================================================================================
 ; C: draws the upper icon of main-menu item 1 (VIEW): called by Mode00_State02_Item1_View; at the Japanese address of
-; MainMenu_DrawUpperItem0, swapped because SHOOT and VIEW swapped places on the international main menu (owner: the
-; name follows the item); twin of MainMenu_DrawUpperItem0 (metasprite $21 ...
+; MainMenu_DrawUpperItem0, swapped because SHOOT and VIEW swapped places on the international main menu (the name
+; follows the item); twin of MainMenu_DrawUpperItem0 (metasprite $21 at ...
 MainMenu_DrawUpperItem1::
     ld hl, MainMenu_UpperItem1_AnimTbl            ; $794E
     ld b, $03                                     ; $7951
@@ -10665,7 +10664,7 @@ MainMenu_UpperItem1_AnimTbl::
 ; Address taken by: Mode00_State01_Item0_Shoot
 ; ================================================================================================================
 ; C: draws the upper icon of main-menu item 0 (SHOOT): called by Mode00_State01_Item0_Shoot; at the Japanese address
-; of MainMenu_DrawUpperItem1, swapped (owner: the name follows the item)
+; of MainMenu_DrawUpperItem1, swapped (the name follows the item)
 MainMenu_DrawUpperItem0::
     ld hl, MainMenu_UpperItem0_AnimTbl            ; $7984
     ld b, $03                                     ; $7987
@@ -11170,8 +11169,8 @@ MainMenu_SlideA_Step::
 ; Address taken by: Mode00_State01_Item0_Shoot
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6B80, 6D80, 6F80, 7180 (frames 1-4 of the 10-frame camera ball head animation 16:6980-7D7F,
-; forward sweep; owner: the animation shown when Up / Down is pressed on the main camera menu); used by the callers
-; 07:7297, 72B6, 72D8
+; forward sweep; the animation shown when Up / Down is pressed on the main camera menu); used by the callers 07:7297,
+; 72B6, 72D8
 MainMenu_SlideA_Tbl0::
     dwb Gfx_16_6B80_MainMenu_BallHeadAnim_F1
     dwb Gfx_16_6D80_MainMenu_BallHeadAnim_F2

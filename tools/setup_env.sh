@@ -20,11 +20,11 @@ python3 -c "import capstone" 2>/dev/null || pip install -q --break-system-packag
 # the generated sheets (tools/asset_sheet.py) draw their Japanese captions with Noto Sans CJK when it is installed, DejaVu otherwise
 [ -f /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc ] || (apt-get update -q >/dev/null 2>&1; DEBIAN_FRONTEND=noninteractive apt-get install -y -q fonts-noto-cjk >/dev/null 2>&1) || echo "apt install fonts-noto-cjk failed"
 # 2. ROMs: from the session attachments (/mnt/user-data) or a folder given as ROM_SRC (e.g. the project files fetched with the Projects tool);
-#    no Game Boy Camera ROM is in the repository (owner, 2026-11-03).  BGB still comes from the owner's pack.
+#    no Game Boy Camera ROM is in the repository (2026-11-03).  BGB still comes from the pack.
 declare -A MD5=([pocketcamera_jp.gb]=fdcfe686cf4df461e870b6e53b2b5a8b [gbcam_us.gb]=42d2f65e2549be9d1d126a6828b5d1c1 [gbcam_gold.gb]=b2999cfb6dacb439f501a71f30f91762
                 [pocketcamera_kitty.gb]=0a323bddc4f0159cea76cf44ed0c1a3c [pocketcamera_proto.gb]=19b50a5f67ef4f0d015e7d813370756e
                 [pocketcamera_proto_bgb.gb]=1d8097de3497db8b182bcd2a984b6063)
-# the prototype twice (owner, 2026-11-08): pocketcamera_proto.gb is the image as dumped (attachment GBD-IMPACT8M.gb) and is the one the
+# the prototype twice (2026-11-08): pocketcamera_proto.gb is the image as dumped (attachment GBD-IMPACT8M.gb) and is the one the
 # disassembly and every tool other than BGB use; pocketcamera_proto_bgb.gb (GBD-IMPACT8M_FIX.gb = "Pocket Camera Prototype (Japan).gb")
 # only differs in six header bytes (mapper, ROM / RAM size, both checksums) so that BGB accepts it: BGB runs only
 need=0; for n in "${!MD5[@]}"; do [ -f "$ROMDIR/$n" ] || need=1; done
@@ -50,7 +50,7 @@ if [ "${1:-}" != "--no-wine" ]; then
   [ -d "$WINEPREFIX/drive_c/windows/syswow64" ] || timeout 120 xvfb-run -a wineboot -i >/dev/null 2>&1
   mkdir -p "$BGB_DIR"; [ -f "$BGB_DIR/bgb.exe" ] || cp "$ROMDIR/bgb.exe" "$BGB_DIR/bgb.exe"
   [ -f "$BGB_DIR/bgb.ini" ] || { (cd "$BGB_DIR" && unzip -q -o -j "$REPO/source/Source_material/Source_material.zip" '*bgb.ini' 2>/dev/null) || true; }
-  # the owner's ini has SystemMode=3 (automatic = Super Game Boy for this ROM): the harness expects plain Game Boy (0) unless a tool passes -setting SystemMode=N
+  # the ini has SystemMode=3 (automatic = Super Game Boy for this ROM): the harness expects plain Game Boy (0) unless a tool passes -setting SystemMode=N
   [ -f "$BGB_DIR/bgb.ini" ] && sed -i 's/^SystemMode=.*/SystemMode=0/' "$BGB_DIR/bgb.ini"
   [ -f "$BGB_DIR/bgb.ini" ] && echo "bgb: $BGB_DIR (bgb.exe md5 $(md5sum "$BGB_DIR/bgb.exe" | cut -c1-32))" || echo "BGB INI MISSING"
   # smoke test through the harness itself (a real demo file; -demoplay /dev/null gives no screenshot)

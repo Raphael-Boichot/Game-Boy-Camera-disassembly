@@ -20,14 +20,14 @@ BankNumber_36_4000::
 ; Leftover_36_4001_PcRam
 ; DEBAGAME prototype: Leftover PC memory: 1023 bytes (36:4001-43FF), a leftover run that holds 2 strings of the
 ; development PC's RAM (WINDOWS VMM 4.0 / PIFMGR.DLL ...); nothing in this build reads, runs or explains it; only
-; those proofs are proven, the rest of the run is taken as the same memory (owner: any sign of PC memory makes the
-; run PC memory). (I)
+; those proofs are proven, the rest of the run is taken as the same memory (any sign of PC memory makes the run PC
+; memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover PC memory: 1023 bytes (36:4001-43FF), a leftover run that holds 2 strings of the development PC's RAM
 ; (WINDOWS VMM 4.0 / PIFMGR.DLL ...); nothing in this build reads, runs or explains it; only those proofs are proven,
-; the rest of the run is taken as the same memory (owner: any sign of PC ...
+; the rest of the run is taken as the same memory (any sign of PC memory ...
 Leftover_36_4001_PcRam::
     db $c0, $8e, $00, $f0
 
@@ -265,7 +265,7 @@ Leftover_36_5DD3_Unused_TCRF_FacePhoto3_KAO_3_Gfx_Part75EF::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes and its payload, 1 bytes: 01 04 FF 7F 01 00 = type 1, bank $04, load address
 ; $7FFF, $0001 (1) data bytes after it (equal to this build's bytes there); a record of a build's image as a download
-; stream, in a chain of 18 records (owner: part of the surrounding ...
+; stream, in a chain of 18 records (part of the surrounding assets)
 Leftover_36_5FE5_LoadRecord::
     db $01, $04, $ff, $7f, $01, $00, $04
 
@@ -278,7 +278,7 @@ Leftover_36_5FE5_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes and its payload, 1 bytes: 01 05 00 40 01 00 = type 1, bank $05, load address
 ; $4000, $0001 (1) data bytes after it (equal to this build's bytes there); a record of a build's image as a download
-; stream, in a chain of 18 records (owner: part of the surrounding ...
+; stream, in a chain of 18 records (part of the surrounding assets)
 Leftover_36_5FEC_LoadRecord::
     db $01, $05, $00, $40, $01, $00, $05
 
@@ -291,7 +291,7 @@ Leftover_36_5FEC_LoadRecord::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 01 40 FA 03 = type 1, bank $05, load address $4001, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_5FF3_LoadRecord::
     db $01, $05, $01, $40, $fa, $03
 
@@ -316,7 +316,7 @@ Leftover_36_5FF9_Unused_TCRF_FacePhoto7_HOI_U_Gfx_Part4001::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 FB 43 FA 03 = type 1, bank $05, load address $43FB, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_63F3_LoadRecord::
     db $01, $05, $fb, $43, $fa, $03
 
@@ -341,7 +341,7 @@ Leftover_36_63F9_Unused_TCRF_FacePhoto7_HOI_U_Gfx_Part43FB::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 F5 47 FA 03 = type 1, bank $05, load address $47F5, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_67F3_LoadRecord::
     db $01, $05, $f5, $47, $fa, $03
 
@@ -366,7 +366,7 @@ Leftover_36_67F9_Unused_TCRF_FacePhoto7_HOI_U_Gfx_Part47F5::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 EF 4B 12 02 = type 1, bank $05, load address $4BEF, $0212 (530) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_6BF3_LoadRecord::
     db $01, $05, $ef, $4b, $12, $02
 
@@ -391,7 +391,7 @@ Leftover_36_6BF9_Unused_TCRF_FacePhoto7_HOI_U_Gfx_Part4BEF::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 01 4E FA 03 = type 1, bank $05, load address $4E01, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_6E0B_LoadRecord::
     db $01, $05, $01, $4e, $fa, $03
 
@@ -416,7 +416,7 @@ Leftover_36_6E11_Unused_TCRF_FacePhoto8_HOI_D_Gfx_Part4E01::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 FB 51 FA 03 = type 1, bank $05, load address $51FB, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_720B_LoadRecord::
     db $01, $05, $fb, $51, $fa, $03
 
@@ -441,7 +441,7 @@ Leftover_36_7211_Unused_TCRF_FacePhoto8_HOI_D_Gfx_Part51FB::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 F5 55 FA 03 = type 1, bank $05, load address $55F5, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_760B_LoadRecord::
     db $01, $05, $f5, $55, $fa, $03
 
@@ -466,7 +466,7 @@ Leftover_36_7611_Unused_TCRF_FacePhoto8_HOI_D_Gfx_Part55F5::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 05 EF 59 12 02 = type 1, bank $05, load address $59EF, $0212 (530) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 18 records (owner: part of the surrounding assets)
+; 18 records (part of the surrounding assets)
 Leftover_36_7A0B_LoadRecord::
     db $01, $05, $ef, $59, $12, $02
 

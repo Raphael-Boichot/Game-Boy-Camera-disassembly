@@ -1,4 +1,4 @@
-Raw sensor-bus captures of cameras 1 and 2 (sensor/recordings/*/*.sal, the owner) against sensor/*_rows.csv and the cores' sensor model
+Raw sensor-bus captures of cameras 1 and 2 (sensor/recordings/*/*.sal) against sensor/*_rows.csv and the cores' sensor model
 (tools/sensor_sal_check.py; written by it).
 
 camera1_2024/00_forced                               209 captures, 210 workbook rows (more_recordings/cam1_00_save.csv): 209 equal, register for register, in order

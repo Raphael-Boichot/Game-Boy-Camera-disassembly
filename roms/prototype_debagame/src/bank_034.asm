@@ -35,7 +35,7 @@ Leftover_34_4001_Unused_TCRF_FacePhoto10_HOI_R_Gfx_Part6F11::
 ; ================================================================================================================
 ; I: leftover PC memory: 3 bytes; 3 of the 4 bytes of the 32-bit value $C219F000 at 34:4100; every bank from $07 to
 ; $3F holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an
-; address of the PC's system memory, not Game Boy data: the owner's PC-memory ...
+; address of the PC's system memory, not Game Boy data: the PC-memory ...
 Leftover_34_4101_PcRam::
     db $f0, $19, $c2
 
@@ -359,7 +359,7 @@ Leftover_34_7A01_Unused_TCRF_FaceDrawing3_FACE7_Gfx_Part68F1::
 ; ================================================================================================================
 ; I: leftover load-record header, 6 bytes: 01 06 01 6A FA 03 = type 1, bank $06, load address $6A01, $03FA (1018) data
 ; bytes after it (equal to this build's bytes there); a record of a build's image as a download stream, in a chain of
-; 2 records (owner: part of the surrounding assets)
+; 2 records (part of the surrounding assets)
 Leftover_34_7B11_LoadRecord::
     db $01, $06, $01, $6a, $fa, $03
 

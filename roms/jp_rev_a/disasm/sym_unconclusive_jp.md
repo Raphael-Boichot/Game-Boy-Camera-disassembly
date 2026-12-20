@@ -1,6 +1,6 @@
 # Unconclusive names of the Pocket Camera (Japan) Rev A symbol file
 
-Generated from `sym_names_jp.csv` by `tools/make_doubts.py` (companion: `sym_unconclusive_jp.csv`, same rows with evidence and "what would settle it"). It lists every label whose name is a guess I could not settle from the code, the README, the WRAM map, TCRF, the Spriters Resource sheets or the bank pictures, plus the `I` (inferred) names in the groups below that deserve a second look. **Nothing here blocks the disassembly**: the `.sym` is complete (every ROM byte is typed and every routine or table has a name) and builds the exact ROM; the names below are the ones most likely to be renamed later.
+Generated from `sym_names_jp.csv` by `tools/make_doubts.py` (companion: `sym_unconclusive_jp.csv`, same rows with evidence and "what would settle it"). It lists every label whose name is a guess not settled from the code, the README, the WRAM map, TCRF, the Spriters Resource sheets or the bank pictures, plus the `I` (inferred) names in the groups below that deserve a second look. **Nothing here blocks the disassembly**: the `.sym` is complete (every ROM byte is typed and every routine or table has a name) and builds the exact ROM; the names below are the ones most likely to be renamed later.
 
 Reading the names: `Gfx_BB_AAAA_*` = 2bpp tile data, `Map_BB_AAAA_*` = tile map rows (32 bytes per row, 20 visible), `Src_BB_AAAA_*` = data loaded through a far pointer whose destination class is not known, `*_Aux` = same family as the neighbouring named asset (consumer not found), `*_Unref` = no neighbouring consumer at all, `Data_BB_AAAA` = small unread block.
 
@@ -17,12 +17,12 @@ Bank pictures of the unresolved data: `sym_unconclusive_banks/bank_BB.png` (ever
 | hand name, unconfirmed | 0 | 0 | a check of the guess |
 | mode state | 0 | 0 | the screen / state names seen in the real game (compare with TCRF or Funtography) |
 | effect slot | 0 | 0 | which visible effect each slot gives |
-| SFX tag | 0 | 0 | nothing from the owner: sounds are tagged by caller |
+| SFX tag | 0 | 0 | nothing: sounds are tagged by caller |
 | Run minigame | 0 | 0 | variable roles during play |
 | keyboard / glyph | 0 | 0 | which glyph page each loader fills |
 | main-menu slide | 0 | 0 | which transition each slide is |
 | arrow drawing | 0 | 0 | which cursor / arrow each routine draws |
-| dead code | 0 | 0 | whether the code or data is truly unused, or for a TCRF graphic the owner's check of the match |
+| dead code | 0 | 0 | whether the code or data is truly unused, or for a TCRF graphic the check of the match |
 
 Not counted above: 95 rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C for the four ball-head frames) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.
 

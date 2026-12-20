@@ -618,7 +618,7 @@ Src_1D_7AC0_Tbl539D_23::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (same bank/neighbour of Tbl539D); classified from its content - see
-; sym_unconclusive. Owner (review page): graphic, by eye; looks like an ennemy in Space fever.
+; sym_unconclusive. Review page: graphic, by eye; looks like an ennemy in Space fever.
 Gfx_1D_7B41_Tbl539D_Aux::
     INCBIN "data/bank_1d/Gfx_1D_7B41_Tbl539D_Aux.bin" ; $7B41, 63 bytes
 

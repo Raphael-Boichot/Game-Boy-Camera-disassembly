@@ -126,7 +126,7 @@ def tail_unexpected(b, with_zeros=False):
 
 
 def is_battery_loss(b, threshold=0.75):
-    """Rule given by the project owner: a 0x00 where a genuine camera keeps 0xAA means the SRAM was blanked by a battery
+    """Rule: a 0x00 where a genuine camera keeps 0xAA means the SRAM was blanked by a battery
     loss (the battery has been replaced; the SRAM chip comes back as 00, not as the factory AA fill).
     Applied here as: >= 75 % of the 2079 never-written bytes are 0x00.
     Boot-seed corollary: a blank chip reads seed 00 and seed_next(0x00) = 0x95 = the 2nd value of the AA cycle, so the seed

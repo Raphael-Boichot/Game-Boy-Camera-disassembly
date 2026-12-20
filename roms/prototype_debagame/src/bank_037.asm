@@ -20,13 +20,13 @@ BankNumber_37_4000::
 ; Leftover_37_4001_PcRam
 ; DEBAGAME prototype: Leftover PC memory: 335 bytes (37:4001-414F), a leftover run that shares a 16-byte piece (at
 ; 37:4001) with the PC memory at 1A:6001 (Leftover_1A_4200_PcRam); nothing in this build reads, runs or explains
-; it (owner: a similarity with PC memory elsewhere makes the run PC memory). (I)
+; it (a similarity with PC memory elsewhere makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover PC memory: 335 bytes (37:4001-414F), a leftover run that shares a 16-byte piece (at 37:4001) with the PC
-; memory at 1A:6001 (Leftover_1A_4200_PcRam); nothing in this build reads, runs or explains it (owner: a similarity
-; with PC memory elsewhere makes the run PC memory)
+; memory at 1A:6001 (Leftover_1A_4200_PcRam); nothing in this build reads, runs or explains it (a similarity with PC
+; memory elsewhere makes the run PC memory)
 Leftover_37_4001_PcRam::
     db $00, $7d, $00, $06, $00, $00, $a0, $04, $08, $00, $a0, $80, $5f, $01, $10, $a0
     db $5f, $01, $10, $c0, $5f, $01, $10, $e0, $5f, $01, $10, $00, $60, $01, $10, $20

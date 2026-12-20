@@ -146,7 +146,7 @@ Map_02_6341_BGPROTEC::
 ; ================================================================================================================
 ; I: PROGRAM in both old symbol tables at this bank and address: 128 tiles (2048 bytes), the first 4 drawn (an
 ; outline) and 124 blank (02:6581-6D80); this build neither copies nor reads them (L2 runs); unused tiles, not
-; documented by TCRF (owner)
+; documented by TCRF
 Unused_PROGRAM_Gfx::
     INCBIN "data/bank_02/Unused_PROGRAM_Gfx.2bpp" ; $6581, 2048 bytes
 

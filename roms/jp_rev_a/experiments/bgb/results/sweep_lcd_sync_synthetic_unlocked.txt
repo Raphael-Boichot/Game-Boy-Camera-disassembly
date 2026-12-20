@@ -1,4 +1,4 @@
-# 2026-11-22. The 16 sweep paths that the explorer started from the owner's unlocked saves (15 unl_CE10238211, 1 unl_PC10696894), replayed
+# 2026-11-22. The 16 sweep paths that the explorer started from the unlocked saves (15 unl_CE10238211, 1 unl_PC10696894), replayed
 # from a synthetic stand-in (tools/jp/make_synthetic_unlocked_save.py: new camera, 30 photos of the core's sensor, counters 99, CoroCoro tag).
 # Command: GBCAM_ROM=JP.gb BGB_LCD_SYNC=1 BGB_LCD_FREE_SHIFT=2 BGB_SAV_OVERRIDE=unl_synth.sav tools/jp/bgb_sig.py coverage/v8/unlock_fuzz/f1_organic/corpus.jsonl JP.gb OUT SIG...
 # Same keys as the corpus entries; one demo for both (one byte per V-Blank start of the core); 'core' = my core's end on that demo.

@@ -2311,9 +2311,9 @@ jr_00a_4c4f:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused (owner
-; decision, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:4C53; evidence I: the
-; Japanese label Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; that ...
+; I: tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused
+; (README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:4C53; evidence I: the Japanese
+; label Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; that something is never ...
 Unused_Cam_PixelTest_Bit3Count::
     inc b                                         ; $4C53
 
@@ -10359,8 +10359,8 @@ Cam_FarStub_CalibSanityCheck::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code. Dead-code root: nothing calls it; assembled as code tagged unused
-; (owner decision, README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:7CE6; evidence
-; I: the Japanese label Unused_Cam_FarStub_GainProbe (0A:7CE6) is I; that ...
+; (README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:7CE6; evidence I: the Japanese
+; label Unused_Cam_FarStub_GainProbe (0A:7CE6) is I; that something is ...
 Unused_Cam_FarStub_GainProbe::
     call Cam_ExposureBandSelect                   ; $7CE6
     jp Far_Call_Return                            ; $7CE9
@@ -10375,9 +10375,9 @@ Unused_Cam_FarStub_GainProbe::
 ; Calls: Cam_FactoryMeasure1
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision,
-; README 13.6).; L3 unref: no routine of this build names it; bytes equal to us_eu 0A:7CEC; evidence I: the Japanese
-; label Unused_Cam_FarStub_FactoryMeasure1 (0A:7CEC) is I; that something is ...
+; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3
+; unref: no routine of this build names it; bytes equal to us_eu 0A:7CEC; evidence I: the Japanese label
+; Unused_Cam_FarStub_FactoryMeasure1 (0A:7CEC) is I; that something is never used ...
 Unused_Cam_FarStub_FactoryMeasure1::
     call Cam_FactoryMeasure1                      ; $7CEC
     jp Far_Call_Return                            ; $7CEF

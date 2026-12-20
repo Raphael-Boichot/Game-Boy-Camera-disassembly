@@ -12,7 +12,7 @@ Japanese ROM's convention:
   * Src_BB_AAAA_<context>                           copied by a copy routine, the destination not seen (kind not settled);
   * <Consumer>_Tbl<AAAA>, <Consumer>_JumpTbl<AAAA> a table read by one routine / an inline jump table after its call;
   * the Japanese name, own address, when the block is a unique exact copy of a named Japanese block (16 bytes or more);
-  * Leftover_BB_AAAA (owner rule, tag I, final): never-read stretches (32 bytes or more, not padding) cut out of a block,
+  * Leftover_BB_AAAA (rule, tag I, final): never-read stretches (32 bytes or more, not padding) cut out of a block,
     and blocks nothing reads; the read bytes after such a stretch get `<name of the block>_PartAAAA`.
 The context, in this order: the routine whose code names the address (`ld rr,nn` / `ld a,[nn]` / an inline argument; the bank from
 the routine's own bank or a constant bank load just before), the screen the bytes are first read on (trace/read_screens_kitty.npz,
@@ -142,7 +142,7 @@ def run(names, D, rom, jp, T, put):
                 lefts.append((s0, e0))
             i = j
         for s0, e0 in lefts:
-            put(*key(s0), 'Leftover_%02X_%04X' % key(s0), 'I', 'leftover: %d bytes (%s-%04X) that no run reads or executes and that no code names (owner rule)' % (
+            put(*key(s0), 'Leftover_%02X_%04X' % key(s0), 'I', 'leftover: %d bytes (%s-%04X) that no run reads or executes and that no code names' % (
                 e0 - s0, hx(s0), ((e0 - 1) & 0x3FFF) | (0x4000 if s0 >= 0x4000 else 0)), 'data_left'); st['leftover'] += 1
             k0 = e0
             while k0 < e and not (read[k0] or expl[k0]): k0 += 1

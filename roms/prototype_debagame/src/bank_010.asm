@@ -303,9 +303,9 @@ Leftover_10_41A7_StreamA0::
 ; Data: binary (15871 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 15871 bytes: structured array of unknown kind (owner: set aside as typed data of unknown kind): part of the first
-; of the two arrays of 381 columns laid through the image before the bank heads (banks $08-$10, one value a byte,
-; mostly $00 / $01 / $03 / $80 / $81; tools/proto_grids.py, README, the two ...
+; I: 15871 bytes: structured array of unknown kind (set aside as typed data of unknown kind): part of the first of the
+; two arrays of 381 columns laid through the image before the bank heads (banks $08-$10, one value a byte, mostly $00
+; / $01 / $03 / $80 / $81; tools/proto_grids.py, README, the two ...
 Leftover_10_4200_Grid381Binary::
     INCBIN "data/bank_10/Leftover_10_4200_Grid381Binary.bin" ; $4200, 15871 bytes
 

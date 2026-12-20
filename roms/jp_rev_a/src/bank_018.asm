@@ -99,7 +99,7 @@ Gfx_18_5C70_Mode1E_State00_Init::
 ; ================================================================================================================
 ; C: TCRF unused graphic: outlined Japanese text of the margin-print option (12 tiles); never stably on screen (README
 ; 16.24). L3 pass: copied to VRAM with the block around it (read in BGB in 1 replay(s) of the organic corpus, modes
-; 1E) but never displayed, as TCRF says; the verdict stays final I; owner ...
+; 1E) but never displayed, as TCRF says; the verdict stays final I; names ...
 Unused_TCRF_MarginPrint_OutlinedText_Gfx::
     INCBIN "data/bank_18/Unused_TCRF_MarginPrint_OutlinedText_Gfx.2bpp" ; $5F90, 192 bytes
 
@@ -262,7 +262,7 @@ Gfx_18_7D60_Mode0F_State05_ConfirmInit::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (same bank/neighbour of Mode0F_State04_LeaveSelected); classified
-; from its content - see sym_unconclusive. Owner (review page): graphic, by eye.
+; from its content - see sym_unconclusive. Review page: graphic, by eye.
 Gfx_18_7D80_Mode0F_State04_LeaveSelected_Aux::
     INCBIN "data/bank_18/Gfx_18_7D80_Mode0F_State04_LeaveSelected_Aux.2bpp" ; $7D80, 256 bytes
 

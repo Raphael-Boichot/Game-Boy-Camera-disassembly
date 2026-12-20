@@ -76,8 +76,8 @@ TileGap_1A_5160::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; Review page: graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Gfx_1A_5182_Unref::
     db $06, $0f, $07, $0f, $1b, $0c, $18, $0c, $0c, $18, $00, $00, $00, $00, $20, $70
     db $60, $f0, $f8, $f0, $b8, $70, $18, $30, $10, $38, $00, $00, $00, $00, $00, $00
@@ -260,8 +260,8 @@ Unused_TCRF_PhotoOption_BCancel_Gfx::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; Review page: graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Gfx_1A_7E00_Unref::
     db $cf, $cf, $cf, $cf, $cf, $cf, $c1, $c0, $c1, $c0, $cf, $cf, $cf, $cf, $cf, $cf
     db $ff, $ff, $ff, $ff, $ff, $ff, $7f, $03, $7f, $03, $ff, $ff, $ff, $ff, $ff, $ff

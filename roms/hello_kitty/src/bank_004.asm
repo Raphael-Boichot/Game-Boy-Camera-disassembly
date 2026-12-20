@@ -119,8 +119,8 @@ Cam_ReduceTbl_Hi::
 ; Address taken by: Cam_MainDispatch
 ; ================================================================================================================
 ; C: the same 160 bytes as the Japanese Cam_ExposureShiftTable (0A:7B00); the camera code of this ROM is the Japanese
-; one (owner): Cam_MainDispatch (04:4A3E, the copy of the Japanese code of Cam_MainDispatch that reads it at 0A:402F)
-; reads [$4800 + level], level 0-$9F (ld bc, $4800, 04:4A6B); labels ...
+; one: Cam_MainDispatch (04:4A3E, the copy of the Japanese code of Cam_MainDispatch that reads it at 0A:402F) reads
+; [$4800 + level], level 0-$9F (ld bc, $4800, 04:4A6B); labels placed at ...
 Cam_ExposureShiftTable::
     db $02, $03, $03, $03, $04, $03, $04, $04, $04, $04, $04, $04, $04, $04, $04, $04
     db $04, $04, $04, $05, $04, $05, $05, $05, $05, $05, $06, $05, $06, $06, $06, $07
@@ -143,8 +143,8 @@ Cam_ExposureShiftTable::
 ; Address taken by: Cam_ORegister_SAR_Tail
 ; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_ORegSAR_Table_Above (0A:7BA0); the camera code of this ROM is the Japanese
-; one (owner): Cam_ORegister_SAR_Tail (04:564A, the Japanese 0A:4BEC, which reads it at 0A:4C0F) reads [$48A0 + (A005
-; & $3F)] when the picture has bright samples (ld hl, $48a0, 04:566D)
+; one: Cam_ORegister_SAR_Tail (04:564A, the Japanese 0A:4BEC, which reads it at 0A:4C0F) reads [$48A0 + (A005 & $3F)]
+; when the picture has bright samples (ld hl, $48a0, 04:566D)
 Cam_ORegSAR_Table_Above::
     db $b0
 
@@ -170,7 +170,7 @@ Cam_ORegister_SAR_Tail_Tbl48A1::
 ; Address taken by: Cam_ORegister_SAR_Tail
 ; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_ORegSAR_Table_Below (0A:7BE0); the camera code of this ROM is the Japanese
-; one (owner): Cam_ORegister_SAR_Tail reads [$48E0 + (A005 & $3F)] when it has none (ld hl, $48e0, 04:5672)
+; one: Cam_ORegister_SAR_Tail reads [$48E0 + (A005 & $3F)] when it has none (ld hl, $48e0, 04:5672)
 Cam_ORegSAR_Table_Below::
     db $90, $82, $83, $84, $86, $86, $87, $88, $8c, $8a, $8b, $8c, $8e, $8e, $8f, $90
     db $98, $92, $93, $94, $96, $96, $97, $98, $9c, $9a, $9b, $9c, $9e, $9e, $9f, $9f
@@ -189,8 +189,8 @@ Cam_ORegSAR_Table_Below::
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_DitherRamp_ParamsA (0A:7C20), 16 sets of 4 bytes; the camera code of this
-; ROM is the Japanese one (owner): Cam_BuildDitherMatrix (04:4CF8, the Japanese code that reads it in
-; Cam_BuildDitherMatrix at 0A:42C5) copies set C, the contrast row $DA1F (1-16, START + ...
+; ROM is the Japanese one: Cam_BuildDitherMatrix (04:4CF8, the Japanese code that reads it in Cam_BuildDitherMatrix at
+; 0A:42C5) copies set C, the contrast row $DA1F (1-16, START + Left / ...
 Cam_DitherRamp_ParamsA::
     db $80, $8f, $d0, $e6, $82, $90, $c8, $e3, $84, $90, $c0, $e0, $85, $91, $b8, $dd
     db $86, $91, $b1, $db, $87, $92, $aa, $d8
@@ -210,7 +210,7 @@ Cam_DitherRamp_ParamsA::
 ; Address taken by: Cam_BuildDitherMatrix
 ; ================================================================================================================
 ; C: the same 64 bytes as the Japanese Cam_DitherRamp_ParamsB (0A:7C60); the camera code of this ROM is the Japanese
-; one (owner): Cam_BuildDitherMatrix takes $4960 + 4 (C - 1) for the other gain ($DA0A)
+; one: Cam_BuildDitherMatrix takes $4960 + 4 (C - 1) for the other gain ($DA0A)
 Cam_DitherRamp_ParamsB::
     db $80, $94, $dc, $ff, $82, $95, $d2, $ff, $84, $96, $ca, $ff, $86, $96, $c4, $ff
     db $88, $97, $be, $ff, $8a, $97, $b8, $ff, $8b, $98, $b2, $f5
@@ -227,8 +227,8 @@ Cam_DitherRamp_ParamsB::
 ; Data: 64 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 64 bytes (04:49A0-49DF) that no run reads and that no code names (owner rule): the same bytes as the
-; Japanese Cam_DitherRamp_ParamsUnused (0A:7CA0), unused there too
+; I: leftover: 64 bytes (04:49A0-49DF) that no run reads and that no code names: the same bytes as the Japanese
+; Cam_DitherRamp_ParamsUnused (0A:7CA0), unused there too
 Leftover_04_49A0_Cam_DitherRamp_ParamsUnused::
     db $87, $98, $b7, $ff, $88, $98, $b6, $ff, $89, $97, $b3, $ff, $8a, $97, $b0, $fa
     db $8b, $97, $ae, $f0, $8c, $96, $ab, $e6, $8d, $96, $aa, $dc, $8e, $96, $a4, $d4
@@ -254,13 +254,13 @@ Cam_CalibSanityCheck_Measure_Far::
 
 ; ================================================================================================================
 ; Cam_BuildDitherMatrix_Far
-; Hello Kitty Pocket Camera: Far wrapper of 04:4CF8; renamed with 04:4CF8 (owner); was Cam_LoadRegisterSet_Far.
+; Hello Kitty Pocket Camera: Far wrapper of 04:4CF8; renamed with 04:4CF8; was Cam_LoadRegisterSet_Far.
 ; -- cross-references, generated from the code --
 ; Calls: Cam_BuildDitherMatrix
 ; Address taken by: Mode02_State00, Mode02_State01, Mode02_State0A, Mode0B_State03, Mode0B_State04,
 ;     Mode0F_State04, Mode0F_State0C
 ; ================================================================================================================
-; C: far wrapper of 04:4CF8; renamed with 04:4CF8 (owner); was Cam_LoadRegisterSet_Far
+; C: far wrapper of 04:4CF8; renamed with 04:4CF8; was Cam_LoadRegisterSet_Far
 Cam_BuildDitherMatrix_Far::
     call Cam_BuildDitherMatrix                    ; $49F2
     jp Far_Return                                 ; $49F5
@@ -402,7 +402,7 @@ Cam_LiveInit_Far::
 ; ================================================================================================================
 ; C: Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3,
 ; at most $9F); runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese
-; name (0A:4000, the same code), owner; was Cam_PopcountLevel
+; name (0A:4000, the same code); was Cam_PopcountLevel
 Cam_MainDispatch::
     push af                                       ; $4A3E
 
@@ -900,8 +900,7 @@ jr_004_4ceb:
 ; Takes the address of: wDitherParams
 ; ================================================================================================================
 ; C: camera registers (bank $10): picks the 4-byte register set C of 04:4920 or 04:4960 by B against $DA09 / $DA0A;
-; code read; runs at boot (the camera checks); the Japanese name (0A:42BA, the same code), owner; was
-; Cam_LoadRegisterSet
+; code read; runs at boot (the camera checks); the Japanese name (0A:42BA, the same code); was Cam_LoadRegisterSet
 Cam_BuildDitherMatrix::
     ld a, $10                                     ; $4CF8
     ldh [hSram_Format_FF8C], a                    ; $4CFA

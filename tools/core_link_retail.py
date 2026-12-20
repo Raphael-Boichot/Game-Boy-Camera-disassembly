@@ -92,7 +92,7 @@ SCEN = [  # name, initiator (save, keys), responder (save, keys), free frames, c
     ('send_to_full', ('CE10785322', SEND), ('CE10238211', WAIT), 2500, None),
     ('cable_pulled', ('CE10785322', SEND), ('CE10063189', WAIT), 2500, 'data'),
     ('no_partner', ('CE10785322', SEND), None, 1500, None),
-    # (after the owner's capture of real Game Boys, docs §14.10) the receiver browses page after page with the D-pad
+    # (after the capture of real Game Boys, docs §14.10) the receiver browses page after page with the D-pad
     ('receive_scroll', ('CE10063189', COMMON + [('Right', 8, 40), ('A', 8, 600)] + taps('Right', 30, 260) + [('A', 8, 600), ('A', 8, 600)]),
                        ('CE10238211', WAIT + taps('-', 1, 900) + taps('A', 40, 300)), 3000, None),
     ('receive_cable_pulled', ('CE10063189', RECV), ('CE10785322', RESP_A), 2500, 'data'),

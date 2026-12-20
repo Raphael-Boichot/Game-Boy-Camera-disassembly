@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A Game Genie code that puts the unused 8th wild frame back in the picker (international and Gold ROMs; owner's note).
+"""A Game Genie code that puts the unused 8th wild frame back in the picker (international and Gold ROMs; note).
 
   tools/jp/wild_frame8_gg.py ROM [--shot OUT.png]
 

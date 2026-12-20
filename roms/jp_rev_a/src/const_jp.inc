@@ -55,7 +55,7 @@ DEF MUSIC_SHUTTERBUG           EQU $04 ; C music: SHUTTERBUG menu (Mode16 init a
 DEF MUSIC_MAIN_MENU            EQU $05 ; C music: main menu (Mode00 init); also hot-spot sound list (#52: song 20 of the hot-spot sound pick
 DEF MUSIC_SHOOT_INTRO_A        EQU $06 ; C music: SHOOT parlor, intro page A (Mode01 state 00)
 DEF MUSIC_SHOOT_INTRO_B        EQU $07 ; C music: SHOOT parlor, intro page B (Mode01 state 03)
-DEF MUSIC_TIMER_PRINT_OPTIONS_ALIAS_08 EQU $08 ; C music: same data as song 0D, requested by nothing; owner by ear: waiting loop before / after the 
+DEF MUSIC_TIMER_PRINT_OPTIONS_ALIAS_08 EQU $08 ; C music: same data as song 0D, requested by nothing; by ear: waiting loop before / after the severa
 DEF MUSIC_SHOW_MENU            EQU $09 ; C music: SHOW menu: slide show / animation / hot-spot (Mode0B init)
 DEF MUSIC_DOODLE_MENU          EQU $0a ; C music: Doodle menu: STAMP / PAINT (Mode04 init)
 DEF MUSIC_EDIT_MENU            EQU $0b ; C music: Edit menu: ALBUM / ANIMATION (Mode05 init)
@@ -75,7 +75,7 @@ DEF MUSIC_SLIDESHOW_TUNE_09    EQU $18 ; C music: in no code path: only the slid
 DEF MUSIC_JAMBO_NINTENDO_ALIAS_19 EQU $19 ; C music: same data as song 2A; only the slide-show player list (#10); also hot-spot sound list (#42
 DEF MUSIC_TIMER_PRINT_OPTIONS_ALIAS_1A EQU $1a ; C music: same data as song 0D; only the slide-show player list (#11); also hot-spot sound list (#43
 DEF MUSIC_SLIDESHOW_TUNE_12    EQU $1b ; C music: in no code path: only the slide-show player list (#12); also hot-spot sound list (#44: son
-DEF MUSIC_BEETHOVEN_5TH_INTRO  EQU $1c ; C music: same data as song 47; only the slide-show player list (#13); owner by ear, on 47: Beethove
+DEF MUSIC_BEETHOVEN_5TH_INTRO  EQU $1c ; C music: same data as song 47; only the slide-show player list (#13); by ear, on 47: Beethoven 5th 
 DEF MUSIC_SLIDESHOW_TUNE_14    EQU $1d ; C music: in no code path: only the slide-show player list (#14); also hot-spot sound list (#46: son
 DEF MUSIC_TITLE_ALIAS_1E       EQU $1e ; C music: same data as song 01; only the slide-show player list (#15); also hot-spot sound list (#47
 DEF MUSIC_HOTSPOT_SONG_16      EQU $1f ; C music: only the hot-spot sound list (#48): song 16 of the hot-spot sound picker, which shows entr
@@ -86,18 +86,18 @@ DEF MUSIC_ANIMATION_EDITOR     EQU $23 ; C music: animation editor (Mode12 init)
 DEF MUSIC_STAMP                EQU $24 ; C music: STAMP tool (Mode11 setup)
 DEF MUSIC_PAINT                EQU $25 ; C music: PAINT tool (Mode10 setup); also slide-show player list (#32)
 DEF MUSIC_TRANSFER_SEND        EQU $26 ; C music: print engine transfer screen, send init (Mode1D state 02)
-DEF MUSIC_TRANSFER_PRINT       EQU $27 ; C music: print job: waiting jingle while the printer prints (Mode1D state 05); owner by ear: jingle
-DEF MUSIC_WHO_ARE_YOU_RUNNING_FROM_1 EQU $28 ; C music: shared result / error screen, tune 1 of 4; owner by ear: "Who are you running from 1" (sur
+DEF MUSIC_TRANSFER_PRINT       EQU $27 ; C music: print job: waiting jingle while the printer prints (Mode1D state 05); by ear: jingle durin
+DEF MUSIC_WHO_ARE_YOU_RUNNING_FROM_1 EQU $28 ; C music: shared result / error screen, tune 1 of 4; by ear: "Who are you running from 1" (sure)
 DEF MUSIC_TOTAKA_TUNE          EQU $29 ; C music: shared result / error screen, tune 2 of 4; also the NG verdict of the fast calibration san
-DEF MUSIC_JAMBO_NINTENDO       EQU $2a ; C music: shared result / error screen, tune 4 of 4; owner by ear: "Jambo Nintendo !" (sure)
+DEF MUSIC_JAMBO_NINTENDO       EQU $2a ; C music: shared result / error screen, tune 4 of 4; by ear: "Jambo Nintendo !" (sure)
 DEF MUSIC_BALL_GAME_OVER       EQU $2b ; C music: BALL game over (Mode20 state 06); also hot-spot sound list (#64: song 32 of the hot-spot s
 DEF MUSIC_BALL_MENU            EQU $2c ; C music: BALL menu (Mode20 state 00)
-DEF MUSIC_BALL_BGM_2           EQU $2d ; C music: BALL in-game music, second pick of the list at 05:781B; owner by ear: "Ball BGM" (sure)
+DEF MUSIC_BALL_BGM_2           EQU $2d ; C music: BALL in-game music, second pick of the list at 05:781B; by ear: "Ball BGM" (sure)
 DEF MUSIC_BALL_BGM_1           EQU $2e ; C music: BALL in-game music, first pick of the list at 05:781B; also slide-show player list (#21); 
 DEF MUSIC_DJ_TITLE             EQU $2f ; C music: D.J. title (Mode1F state 00)
-DEF MUSIC_WHO_ARE_YOU_RUNNING_FROM_2 EQU $30 ; C music: shared result / error screen, tune 3 of 4; owner by ear: "Who are you running from 2" (sur
+DEF MUSIC_WHO_ARE_YOU_RUNNING_FROM_2 EQU $30 ; C music: shared result / error screen, tune 3 of 4; by ear: "Who are you running from 2" (sure)
 DEF MUSIC_SPACE_FEVER_START    EQU $31 ; C music: Space Fever II start (Mode07 state 01)
-DEF MUSIC_SPACE_FEVER_MAIN     EQU $32 ; C music: Space Fever II main theme: restarted when a boss is gone (SpaceFever_Boss_EndA); owner by 
+DEF MUSIC_SPACE_FEVER_MAIN     EQU $32 ; C music: Space Fever II main theme: restarted when a boss is gone (SpaceFever_Boss_EndA); by ear: m
 DEF MUSIC_SLIDESHOW_TUNE_23    EQU $33 ; C music: in no code path: only the slide-show player list (#23); also hot-spot sound list (#55: son
 DEF MUSIC_USER_SCREENS         EQU $34 ; C music: USER section (Mode08 init); also slide-show player list (#22); also hot-spot sound list (#
 DEF MUSIC_RECORD_HI_SCORE      EQU $35 ; C music: record and hi-score screens (Mode08 states 0C and 0F)
@@ -115,11 +115,11 @@ DEF MUSIC_RUN_RESULT_SETUP     EQU $40 ; C music: RUN! RUN! RUN!: result setup a
 DEF MUSIC_RUN_RESULT           EQU $41 ; C music: RUN! RUN! RUN!: result screen (Mode21 state 0C); also slide-show player list (#7)
 DEF MUSIC_SPACE_FEVER_BOSS     EQU $42 ; C music: Space Fever II boss fight (SpaceFever_Boss_Init); also slide-show player list (#30); also 
 DEF MUSIC_RUN_RACE_SCENE       EQU $43 ; C music: RUN! RUN! RUN!: race scene init (Mode21 state 02); also slide-show player list (#16)
-DEF MUSIC_LINK_EXCHANGE_SETUP  EQU $44 ; C music: link exchange setup (Mode0E states 06 and 0A); same data as 11, owner by ear: credits, sho
+DEF MUSIC_LINK_EXCHANGE_SETUP  EQU $44 ; C music: link exchange setup (Mode0E states 06 and 0A); same data as 11, by ear: credits, short
 DEF MUSIC_ERASE_JINGLE         EQU $45 ; C music: photo erase (Mode0F_EraseJingleTiles)
 DEF MUSIC_USER_MAP_SCROLL_OUT  EQU $46 ; C music: USER map scroll-out (UserMap_ScrollOut)
-DEF MUSIC_BEETHOVEN_5TH_INTRO_ALIAS_47 EQU $47 ; C music: same data as song 1C, requested by nothing; owner by ear: Beethoven 5th symphony intro
-DEF MUSIC_ERROR_MESSAGE_INCOMPLETE EQU $48 ; I music: no caller and no list; owner by ear: the error message tune, incomplete; final: no request
+DEF MUSIC_BEETHOVEN_5TH_INTRO_ALIAS_47 EQU $47 ; C music: same data as song 1C, requested by nothing; by ear: Beethoven 5th symphony intro
+DEF MUSIC_ERROR_MESSAGE_INCOMPLETE EQU $48 ; I music: no caller and no list; by ear: the error message tune, incomplete; final: no request site,
 DEF MUSIC_HOLD                 EQU $fe ; C music: engine control: this frame runs effect 1 only, the song and effects 3 and 4 do not advance
 DEF MUSIC_STOP                 EQU $ff ; C music: engine control: stop the song (Snd_RequestSong -> Snd_StopSong)
 DEF SFX1_KEY_LEFT_RIGHT        EQU $01 ; C sfx1: Left and Right in the shared key helper Snd_KeyBlips; many editors use it as their plain t
@@ -141,8 +141,8 @@ DEF SFX1_TAG_DIGITS_JINGLE     EQU $10 ; C sfx1: plays the four digits of the ta
 DEF SFX1_CONFIRM               EQU $11 ; C sfx1: animation editor sort choice; Start on the print screen
 DEF SFX1_PANEL_OPEN            EQU $12 ; C sfx1: a panel slides open (pen menu, palette, D.J. panel, dialogs: 8 sites); same data as 1D
 DEF SFX1_PANEL_CLOSE           EQU $13 ; C sfx1: a panel slides shut (same panels as 12)
-DEF SFX1_HOTSPOT_SOUND_01      EQU $14 ; C sfx1: only the hot-spot sound list (#1); owner by ear: hot spot related (sure)
-DEF SFX1_HOTSPOT_SOUND_02      EQU $15 ; C sfx1: only the hot-spot sound list (#2); owner by ear: hot spot related (sure)
+DEF SFX1_HOTSPOT_SOUND_01      EQU $14 ; C sfx1: only the hot-spot sound list (#1); by ear: hot spot related (sure)
+DEF SFX1_HOTSPOT_SOUND_02      EQU $15 ; C sfx1: only the hot-spot sound list (#2); by ear: hot spot related (sure)
 DEF SFX1_OPTION_CHANGE         EQU $16 ; C sfx1: A on a slide-show option, a key of the name keyboard or the animation loop count; RUN cele
 DEF SFX1_HOTSPOT_SOUND_04      EQU $17 ; C sfx1: only the hot-spot sound list (#4)
 DEF SFX1_HOTSPOT_SOUND_05      EQU $18 ; C sfx1: only the hot-spot sound list (#5)
@@ -157,18 +157,18 @@ DEF SFX1_STEP_FAST             EQU $20 ; C sfx1: direction keys on a counter or 
 DEF SFX1_STEP_VALUE            EQU $21 ; C sfx1: direction keys stepping a photo or stock value, a toggle, a keyboard page
 DEF SFX1_DIRECTION_KEY         EQU $22 ; C sfx1: direction keys in the animation tools menu, the print density and the comment editor
 DEF SFX1_BALL_POINT            EQU $23 ; C sfx1: BALL: a point is scored (Ball_AddPoint); same data as 2B
-DEF SFX1_UNREQUESTED_24_FALLING_TONE EQU $24 ; I sfx1: no caller and no list: named by its channel and id only (owner rule: no ear review); owner
+DEF SFX1_UNREQUESTED_24_FALLING_TONE EQU $24 ; I sfx1: no caller and no list: named by its channel and id only (no ear review); by ear: Space Fev
 DEF SFX1_SPACE_FEVER_START     EQU $25 ; C sfx1: Space Fever II: the game starts (SpaceFever_Wave0_Init)
-DEF SFX1_SPACE_FEVER_BOSS_DEATH EQU $26 ; C sfx1: Space Fever II: the boss is destroyed (SpaceFever_BossHit); owner by ear: boss death; same
+DEF SFX1_SPACE_FEVER_BOSS_DEATH EQU $26 ; C sfx1: Space Fever II: the boss is destroyed (SpaceFever_BossHit); by ear: boss death; same data 
 DEF SFX1_SPACE_FEVER_WAVE0_END EQU $27 ; C sfx1: Space Fever II: the opening wave is over, wave state 2 follows (SpaceFever_Wave0_Play)
-DEF SFX1_SHUTTER_SOUND_1       EQU $28 ; C sfx1: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); owner by ear: shutt
+DEF SFX1_SHUTTER_SOUND_1       EQU $28 ; C sfx1: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter sou
 DEF SFX1_CHOOSE_B              EQU $29 ; C sfx1: A in the LINK menu and in the Edit menu
 DEF SFX1_CHOOSE_C              EQU $2a ; C sfx1: A in the VIEW menu; B in the animation range browse
 DEF SFX1_BALL_POINT_ALIAS_2B   EQU $2b ; C sfx1: same data as 23, requested by nothing
 DEF SFX1_DJ_PERFORM_SE_1       EQU $2c ; C sfx1: D.J. performance screen, sound effect 1 of 9 (list at 05:554D)
 DEF SFX1_DJ_PERFORM_SE_2       EQU $2d ; C sfx1: D.J. performance screen, sound effect 2 of 9
 DEF SFX1_DJ_PERFORM_SE_3       EQU $2e ; C sfx1: D.J. performance screen, sound effect 3 of 9; also hot-spot sound list (#15)
-DEF SFX1_DJ_PERFORM_SE_4       EQU $2f ; C sfx1: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear: unsure
+DEF SFX1_DJ_PERFORM_SE_4       EQU $2f ; C sfx1: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure
 DEF SFX1_RUN_CELEBRATION       EQU $30 ; C sfx1: RUN! RUN! RUN!: celebration (Run_Celebration); also D.J. performance sound effect 5 of 9
 DEF SFX1_DJ_PERFORM_SE_6       EQU $31 ; C sfx1: D.J. performance screen, sound effect 6 of 9
 DEF SFX1_DJ_PERFORM_SE_7       EQU $32 ; C sfx1: D.J. performance screen, sound effect 7 of 9
@@ -182,15 +182,15 @@ DEF SFX1_MENU_CHOOSE           EQU $39 ; C sfx1: A on an entry of the SHOOT parl
 DEF SFX1_PICK_PHOTO            EQU $3a ; C sfx1: photo picker choose, delete browse, link photo pick; same data as 19
 DEF SFX1_ERASE_ANIM            EQU $3b ; C sfx1: photo erase animation (EraseAnim_Run); the engine adds sfx4 06 when it ends
 DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE EQU $3c ; C sfx1: Space Fever II: B during play makes the ship explode (07:5623); stops the song and posts s
-DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3D EQU $3d ; C sfx1: same data as 3C, requested by nothing; owner by ear: player death jingle in Space Fever II
-DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3E EQU $3e ; C sfx1: same data as 3C, requested by nothing; owner by ear: player death jingle in Space Fever II
+DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3D EQU $3d ; C sfx1: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II
+DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3E EQU $3e ; C sfx1: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II
 DEF SFX3_MAIN_MENU_SHOOT       EQU $01 ; C sfx3: main menu: the cursor goes to SHOOT (Mode00_State01_Item0_Shoot); also hot-spot sound list
 DEF SFX3_MAIN_MENU_VIEW_ARCADE EQU $02 ; C sfx3: main menu: Mode00 items VIEW and Arcade, return to the upper page; link exchange bars half
 DEF SFX3_SPACE_FEVER_BOSS_HIT  EQU $03 ; C sfx3: Space Fever II: the boss is hit (SpaceFever_BossHit)
-DEF SFX3_UNREQUESTED_04        EQU $04 ; I sfx3: no caller and no list: named by its channel and id only (owner rule: no ear review); owner
+DEF SFX3_UNREQUESTED_04        EQU $04 ; I sfx3: no caller and no list: named by its channel and id only (no ear review); by ear: unsure; n
 DEF SFX3_SHUTTER_SOUND_3       EQU $05 ; C sfx3: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound l
 DEF SFX3_SHUTTER_SOUND_2       EQU $06 ; C sfx3: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24)
-DEF SFX3_UNREQUESTED_07        EQU $07 ; I sfx3: no caller and no list: named by its channel and id only (owner rule: no ear review); no an
+DEF SFX3_UNREQUESTED_07        EQU $07 ; I sfx3: no caller and no list: named by its channel and id only (no ear review); no answer; final:
 DEF SFX3_DELETE_DIALOG_FIRST   EQU $08 ; C sfx3: hot-spot editor delete dialog: A on the first choice (Mode1A_State0A_DeleteDialog)
 DEF SFX3_DELETE_DIALOG_SECOND  EQU $09 ; C sfx3: hot-spot editor delete dialog: A on the second choice
 DEF SFX3_SHUTTER_SOUND_3_ALIAS_0A EQU $0a ; C sfx3: same data as 05, requested by nothing
@@ -198,7 +198,7 @@ DEF SFX4_STAMP_COMMIT          EQU $01 ; C sfx4: STAMP: a stamp is put on the ph
 DEF SFX4_DEATH_NOISE           EQU $02 ; C sfx4: posted by the engine right after the song stop of sfx1 3C, 3D and 3E
 DEF SFX4_SHUTTER_SOUND_4       EQU $03 ; C sfx4: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26
 DEF SFX4_RUN_HURDLE_HIT        EQU $04 ; C sfx4: RUN! RUN! RUN!: the runner hits a hurdle (Run_HurdleCollision); the engine also posts it f
-DEF SFX4_ERASE_ANIM            EQU $05 ; C sfx4: photo erase animation (EraseAnim_Run, with sfx1 3B); the owner confirmed the function : th
+DEF SFX4_ERASE_ANIM            EQU $05 ; C sfx4: photo erase animation (EraseAnim_Run, with sfx1 3B); the function is confirmed: the photo 
 DEF SFX4_ERASE_ANIM_TAIL       EQU $06 ; C sfx4: posted by the engine when sfx1 3B (photo erase animation) ends
 DEF SFX4_SPACE_FEVER_FIRE_SHOTS EQU $07 ; C sfx4: Space Fever II: the ship fires (SpaceFever_FireShots)
 DEF SFX4_SPACE_FEVER_PLAYER_DEATH EQU $08 ; C sfx4: Space Fever II: the ship is hit by an enemy or a bullet (SpaceFever_PlayerDie, SpaceFever_

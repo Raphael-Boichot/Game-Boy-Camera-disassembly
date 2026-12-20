@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The fifteen texts of the result / error screen, international and Japanese, side by side (docs §16.32; README highlights;
-owner: "use a red outline for the unused set").
+the unused set has a red outline).
 
   tools/jp/result_messages_sheet.py JP_ROM INTL_ROM [OUT.png]   (default roms/jp_rev_a/experiments/unused/result_messages_jp_vs_intl.png)
 

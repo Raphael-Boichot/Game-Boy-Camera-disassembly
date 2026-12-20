@@ -62,7 +62,7 @@ Map_13_7B00_Mode10_ScratchCard_State00::
 ; Data: binary (396 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 396 bytes (13:7D74-7EFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 396 bytes (13:7D74-7EFF) that no run reads or executes and that no code names
 Leftover_13_7D74::
     INCBIN "data/bank_13/Leftover_13_7D74.bin" ; $7D74, 396 bytes
 

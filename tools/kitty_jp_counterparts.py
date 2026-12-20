@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Japanese counterpart of every Hello Kitty name, for the owner's validation of names (owner: "for the names
+"""The Japanese counterpart of every Hello Kitty name, for the validation of names ("for the names
 waiting for my validation, check counterpart in japanese rom too").
 
   tools/kitty_jp_counterparts.py KITTY.gb JP.gb [--out roms/hello_kitty/disasm/jp_counterparts_kitty.csv]
@@ -14,7 +14,7 @@ For each name of disasm/sym_names_kitty.csv (its block: up to the next name, in 
 then the relation: same (the Kitty name is the Japanese one), same_but_address (the same but for its own address), jp_adds_detail
 (the Japanese name is the Kitty one plus a suffix: its use in the Japanese game), ambiguous (a code match shared by several copies,
 twin routines that differ only in their addresses, or under 16 bytes: perhaps not the counterpart), differs (to review), none.
-The verdict is the owner's; this table only gives the counterparts (C: byte equality and the matches are measured).
+The verdict is a review's; this table only gives the counterparts (C: byte equality and the matches are measured).
 """
 import argparse, csv, os, re, bisect, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)

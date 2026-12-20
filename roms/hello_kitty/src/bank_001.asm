@@ -2123,7 +2123,7 @@ Script_01_510A_Mode0F_FifteenPuzzle_State0A::
 ; Shown on: mode $0F state $08
 ; Listed in: Map_01_50B8_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
-; I: leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names
 Leftover_01_5198::
     dw Script_SetD97C
     db $08, $00

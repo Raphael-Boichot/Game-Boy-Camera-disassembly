@@ -478,11 +478,11 @@ Gfx_10_5900_Mode0A_NameCard_State02::
 ; ================================================================================================================
 ; Leftover_10_5A03
 ; Hello Kitty Pocket Camera: Leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code names
 Leftover_10_5A03::
     db $00
 

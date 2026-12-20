@@ -2,7 +2,7 @@
 
 The tools were written for a working tree laid out as <ROOT>/{package/coverage/src, package/trace/trace_jp.json, saves, saves_unl}
 (CLAUDE.md). In the repository the core is coverage/src and the Japanese trace roms/jp_rev_a/trace/trace_jp.json; the saves are the
-owner's and stay outside it. Each function returns the first path that exists; GBCAM_ROOT (the old working root, default the parent of
+and stay outside it. Each function returns the first path that exists; GBCAM_ROOT (the old working root, default the parent of
 tcrf_check) and GBCAM_SAVES (a folder of .sav files) override.
 """
 import os

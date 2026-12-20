@@ -20,7 +20,7 @@ that the ROM writes or accepts in SRAM but that it never range-checks when it re
 Nothing here is linked from the top-level `README.md` yet.
 
 Rules: a glitch save must pass the ROM's own checks (`Magic` + checksums), otherwise the boot reformats the block and nothing happens;
-every save is built from a synthetic camera (no real photo, no owner picture); BGB is the judge for screens, the core is used only where
+every save is built from a synthetic camera (no real photo, no real picture); BGB is the judge for screens, the core is used only where
 BGB cannot run (said in the entry). Saves, BMPs and per-run files stay out of git: every result is rebuilt by the commands below.
 
 **Start here: [`HOW_TO_TRIGGER.md`](HOW_TO_TRIGGER.md)** — every glitch with the bytes to change, the buttons to press and what you see,

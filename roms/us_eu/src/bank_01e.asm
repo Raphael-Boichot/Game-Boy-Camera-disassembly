@@ -338,8 +338,8 @@ Gfx_1E_7CF0_ResultScreen_Substate0_Init::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; Review page: graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is never used
+; rests on the absence of evidence (the Japanese convention)
 Gfx_1E_7D00_Unref::
     db $00, $00, $00, $00, $00, $00, $00, $01, $00, $02, $00, $02, $00, $04, $00, $04
     db $00, $1f, $00, $60, $04, $8e, $1f, $0e, $0a, $1b, $3b, $11, $11, $31, $60, $3f

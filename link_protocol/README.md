@@ -1,6 +1,6 @@
 # link_protocol — the Game Link photo exchange: emulator logs and real captures
 
-Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of real Game Boys** (a camera-to-camera session and a camera-to-printer session, section below), and `sniff_logs/`, byte logs between **two emulated cameras** (this section).
+Two kinds of logs: `real_datalogs/`, **logic-analyser captures of real Game Boys** (a camera-to-camera session and a camera-to-printer session, section below), and `sniff_logs/`, byte logs between **two emulated cameras** (this section).
 
 **What the emulator logs are.** Byte logs of the photo exchange between **two emulated cameras**: two instances of the project's link-capable emulator core (`coverage/src/gbcov8.c`, API `gb_run_link` / `gb_link_*`) joined by a modelled cable. They are **not captures of a physical Game Link Cable**. The protocol write-up is docs §14 of the findings README.
 
@@ -47,9 +47,9 @@ Two kinds of logs: `real_datalogs/`, the owner's **logic-analyser captures of re
 * On real hardware the exchange is now recorded byte by byte (`real_datalogs/`, below): every byte value and every phase of the emulator logs appear there, in the same order (docs §14.10).
 * On screen the exchange is LINK > TRANSFER > SEND / RECEIVE (Japanese つうしん > こうかん > あげる / もらう), the end screens read sent / received + GOOD (あげました / もらいました + よろしい).
 
-## real_datalogs — logic-analyser captures of real Game Boys (the owner)
+## real_datalogs — logic-analyser captures of real Game Boys
 
-The owner probed the link port of a camera (`SOUT`: its serial out, `SIN`: its serial in, `CLOCK`) with a Saleae logic analyser at 24 MHz and kept the raw captures, `Game_Boy_Camera_picture_exchange.sal` (two real cameras, 308 s of exchanges) and `Game_Boy_Camera_print_sessions.sal` (a camera and a Pocket Printer, 181 s, eight print jobs). `tools/sal_read.py` reads `.sal` files without the Saleae software (the format is not documented: reverse-engineered here and self-checked on every chunk), and `tools/real_link_logs.py` turns the two captures into byte logs and a report:
+The link port of a camera was probed (`SOUT`: its serial out, `SIN`: its serial in, `CLOCK`) with a Saleae logic analyser at 24 MHz and kept the raw captures, `Game_Boy_Camera_picture_exchange.sal` (two real cameras, 308 s of exchanges) and `Game_Boy_Camera_print_sessions.sal` (a camera and a Pocket Printer, 181 s, eight print jobs). `tools/sal_read.py` reads `.sal` files without the Saleae software (the format is not documented: reverse-engineered here and self-checked on every chunk), and `tools/real_link_logs.py` turns the two captures into byte logs and a report:
 
     python3 tools/real_link_logs.py        # -> real_datalogs/{picture_exchange_bytes,picture_exchange_bursts,print_sessions_packets}.csv, report.txt
 

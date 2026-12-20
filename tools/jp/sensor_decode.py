@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decode the three bus-analyser recordings of the M64282FP register loads (Excel files of the owner) and group them like the ROM does.
+"""Decode the three bus-analyser recordings of the M64282FP register loads (Excel files) and group them like the ROM does.
 
 The workbooks (Sheet1) hold one row per capture; columns M..BX (index 12..75) are the 64 raw register bits in the order the sensor receives them:
 register 1 (001), 2 (010), 3 (011), 4 (100 = P), 5 (101 = M), 6 (110 = X), 7 (111), 0 (000).  Trailing all-zero rows are padding.

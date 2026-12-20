@@ -131,7 +131,7 @@ def scan_const(b, ad, reg):
         cur = pred.get(cur)
     return None, path
 
-def inline_table(b, tab, why, owner):
+def inline_table(b, tab, why):
     """read an inline word table at (b, tab): stop at the lowest target seen, at 64 entries, at a word that is not code space."""
     lo = 0x10000; out = []; i = tab
     while len(out) < 64 and i + 1 < (0x4000 if tab < 0x4000 else 0x8000) and i < lo:

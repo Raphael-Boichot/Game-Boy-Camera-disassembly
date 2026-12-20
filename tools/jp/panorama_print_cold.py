@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Can PANORAMA PRINT (mode $18) be opened before any 4-shot panorama sequence, and what does it read then? (owner: "go as you
+"""Can PANORAMA PRINT (mode $18) be opened before any 4-shot panorama sequence, and what does it read then? ("go as you
 proposed"; docs §2 `$D7EE-$D7F1`).
 
   tools/jp/panorama_print_cold.py      (GBCAM_ROM = the Japanese ROM)

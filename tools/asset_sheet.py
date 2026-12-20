@@ -1,4 +1,4 @@
-"""One style for the unused-asset sheets of every ROM (owner: compact, the same for all): a title, a subtitle, then sections
+"""One style for the unused-asset sheets of every ROM (compact, the same for all): a title, a subtitle, then sections
 (a coloured rule and a heading), each a flow of items (a caption, an address line, the picture at x2). The pictures use the project's
 four greys (tools/gb_palette.py: BGB screenshots are converted). Used by tools/proto_unused_sheet.py and tools/kitty_unused_sheet.py.
 
@@ -64,7 +64,7 @@ def _wrap(d, text, font, width):
         else: lines[-1] = t
     return lines
 def _flow(items, y, d, img):
-    """Skyline packing (owner: a compact arrangement with as little empty area as possible): the items, tallest first, each
+    """Skyline packing (a compact arrangement with as little empty area as possible): the items, tallest first, each
     placed at the lowest free spot of the section (left first); a caption wraps to the width of its picture (at least 190 px)."""
     boxes = []
     for k, (cap, adr, im) in enumerate(items):
@@ -90,7 +90,7 @@ def _flow(items, y, d, img):
             img.paste(im2, (X, Y + th))
     return y + max(sky) - G + 12
 def _rows(groups, y, d, img):
-    """Compact but aligned by category (owner): one block per category, its small heading, then its items packed as in
+    """Compact but aligned by category: one block per category, its small heading, then its items packed as in
     _flow (tallest first, same-size items kept in the given order) within the block only; the next category starts below."""
     for sub, items in groups:
         if not items: continue

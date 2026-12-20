@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Decode the owner's logic-analyser captures of the link port (link_protocol/real_datalogs/*.sal) into byte logs, and
+"""Decode the logic-analyser captures of the link port (link_protocol/real_datalogs/*.sal) into byte logs, and
 check them against docs §14 (camera to camera) and §17 (camera to printer).
 
   tools/real_link_logs.py [--dir link_protocol/real_datalogs] [--out DIR]
@@ -38,7 +38,7 @@ def decode(path, gap=200e-6):
     return out
 
 
-rep = ['Logic-analyser captures of the link port, real Game Boys (the owner), decoded by tools/real_link_logs.py.', '']
+rep = ['Logic-analyser captures of the link port, real Game Boys, decoded by tools/real_link_logs.py.', '']
 # ---------------------------------------------------------------- camera to camera
 B = decode(os.path.join(a.dir, 'Game_Boy_Camera_picture_exchange.sal'))
 burst = [0]

@@ -62,7 +62,7 @@ Map_20_7A60_Mode06_Printing_State02::
 ; Data: 128 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 128 bytes (20:7B80-7BFF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 128 bytes (20:7B80-7BFF) that no run reads or executes and that no code names
 Leftover_20_7B80::
     db $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f
     db $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f, $9f

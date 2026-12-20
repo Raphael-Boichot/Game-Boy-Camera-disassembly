@@ -1442,7 +1442,7 @@ jr_009_4637:
 
 ; ================================================================================================================
 ; CommentCard_DrawGender_Far
-; Comment card: the owner's sex.
+; Comment card: the sex.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub0_Init, Mode1C_State08_PrintJob_CommentCard
 ; Calls: Vram_CopyFromBankAuto
@@ -3361,8 +3361,8 @@ jr_009_5138:
 ; Address taken by: Mode08_State17_CreditsDancingMan
 ; ================================================================================================================
 ; C: 4 records {lo,hi,bank,duration=8}: frames of the dance of Kentaro Nishimura (credited CORDINATOR (sic) and SOUND
-; COMPOSER; the 'Miyamoto' attribution found on the web is an error, owner) of the short credits (22:4500, 22:4970,
-; 27:4000, 22:4970; 0x470 bytes each) used by ...
+; COMPOSER; the 'Miyamoto' attribution found on the web is an error) of the short credits (22:4500, 22:4970, 27:4000,
+; 22:4970; 0x470 bytes each) used by Mode08_State17_CreditsDancingMan
 Credits_NishimuraDanceFrameTbl::
     dwb Gfx_22_4500_CreditsNishimuraDanceFrame00
     db $08
@@ -4620,7 +4620,7 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
 ; ================================================================================================================
 ; OwnerCard_LoadDigitPairTiles
 ; Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called
-; for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, owner: nothing of the blood type).
+; for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, nothing of the blood type).
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
 ; Calls: OwnerCard_LoadDigitTiles

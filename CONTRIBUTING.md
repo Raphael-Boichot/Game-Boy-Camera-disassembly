@@ -56,19 +56,19 @@ It rebuilds every generated file and compares it with the committed one, compare
 
 Every finding carries a tag.
 
-* **C**, confirmed, and **the sentence says by what**: `code` (read in the ROM's straight-line code or tables), `core` (run in the project's own emulator, `coverage/src/`), `BGB` (run in the BGB emulator), `hardware` (the owner's cameras, bus recordings, printers or saves). Add `forced` when the run poked RAM, set a register or patched the ROM to get there: a forced run shows that code works, not that a player can reach it. Example: "C (BGB, forced: `0xD581` poked)". The rule applies to new text ; older text usually says it in words.
+* **C**, confirmed, and **the sentence says by what**: `code` (read in the ROM's straight-line code or tables), `core` (run in the project's own emulator, `coverage/src/`), `BGB` (run in the BGB emulator), `hardware` (real cameras, bus recordings, printers or saves). Add `forced` when the run poked RAM, set a register or patched the ROM to get there: a forced run shows that code works, not that a player can reach it. Example: "C (BGB, forced: `0xD581` poked)". The rule applies to new text ; older text usually says it in words.
 * **I**, inferred: say from what. Every negative claim ("never read", "unused", "cannot run", "unreachable") is **I** unless a proof covers it, and says what was searched and how ("no reference found by the scan of direct operands; a computed jump is not excluded"). "Not observed" is not "cannot occur".
 * **?**, open: say what would settle it.
 
-Never guess an address or a value. A figure is recomputed before it is quoted. A statement that turns out wrong is corrected in place; git keeps the history.
+Never guess an address or a value. A figure is recomputed before it is quoted. A statement that turns out wrong is corrected in place; git keeps the history. The text stays factual: no record of who asked or answered what (no "owner's request", "owner's verdict" or quoted discussion); a finding stands on its evidence, and an observation on a real unit is tagged `hardware`.
 
 **Writing numbers and register names.** In prose (the docs, the READMEs, the figures) hexadecimal is written `0x00`; the assembly, its comments and the CSV tables keep the rgbasm form (`db $00`), and so does an inline quote of an instruction (`ld a, [$D5CE]`). `tools/hex_prose.py --fix` converts a page and the checker's `hexprose` line fails on a `$` number in prose. The sensor registers and their fields are written in capitals everywhere: O, G, C, V, E, I, Z, N, VH, P, M, X (for example the exposure C, not e; the gain G that the boot's probe picks, not g).
 
 ## What stays out of the repository
 
-* ROM images (above), and the owner's material in `source/` stays as it is.
+* ROM images (above), and the source material in `source/` stays as it is.
 * Save files: they hold photos (the exception: the photo-free calibration examples in `sensor/calibration_saves/`). Save files lent for one analysis are described in words, never stored.
-* Photos of people taken with the owner's cameras, and anything derived from them that shows them (numbers derived from them are fine).
+* Photos of people taken with real cameras, and anything derived from them that shows them (numbers derived from them are fine).
 * TCRF content: the repository links to the TCRF pages, it does not copy them (`tcrf_check/TCRF_SOURCES.md`).
 
 ## Known limits of the tools
@@ -76,7 +76,7 @@ Never guess an address or a value. A figure is recomputed before it is quoted. A
 * The project's emulator core draws the VIEW-screen band and one stamp slot wrongly (`docs/15_tcrf_and_unlocks.md`, §15.8): use BGB for every screenshot.
 * The core keeps one internal value across resets inside a process, so a batch of replays can differ from the same replays run one per process (docs §16.6, row 1).
 * BGB's camera sensor is a made-up picture that does not behave like a sensor (docs §18, "Where this comes from"): it reproduces the code path, not decisions that depend on the image.
-* The sensor recordings are in the repository as the owner's workbooks (`sensor/recordings/`); their raw logic-analyser captures (`.sal`) stay in his sensor repository.
+* The sensor recordings are in the repository as workbooks (`sensor/recordings/`); their raw logic-analyser captures (`.sal`) stay in the separate sensor repository.
 * In this project's sandbox a linked BGB run (printer helper) needs `BGB_HF=-headless` and `PRN_SYNC3_PERIOD=0.002`, and no Xvfb or Wine process left over from an earlier run (docs §17.1).
 
 ## Where to read next

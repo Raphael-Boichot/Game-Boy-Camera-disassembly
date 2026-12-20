@@ -47,8 +47,8 @@ Gfx_15_4490_MainMenu_LoadBackground_Cont::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: TCRF unused graphic: circled X, copy 2 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
-; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; owner
-; 2026-12-20 (names review, group 3): C, TCRF and the BGB display check ...
+; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; names
+; review, group 3: C, TCRF and the BGB display check agree that it is never ...
 Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx::
     INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx.2bpp" ; $4500, 16 bytes
 
@@ -70,8 +70,8 @@ Gfx_15_4510_MainMenu_LoadBackground_Cont::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: TCRF unused graphic: circled X, copy 3 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
-; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; owner
-; 2026-12-20 (names review, group 3): C, TCRF and the BGB display check ...
+; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; names
+; review, group 3: C, TCRF and the BGB display check agree that it is never ...
 Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx::
     INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx.2bpp" ; $4580, 16 bytes
 
@@ -212,7 +212,7 @@ Gfx_15_5000_MainMenu_DrawUpperItem2::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (same bank/neighbour of MainMenu_DrawUpperItem2); classified from
-; its content - see sym_unconclusive. Owner (review page): graphic, by eye.
+; its content - see sym_unconclusive. Review page: graphic, by eye.
 Gfx_15_5200_MainMenu_DrawUpperItem2_Aux::
     INCBIN "data/bank_15/Gfx_15_5200_MainMenu_DrawUpperItem2_Aux.2bpp" ; $5200, 512 bytes
 
@@ -235,7 +235,7 @@ Gfx_15_5400_Mode00_State00_Init::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (same bank/neighbour of SlidePlay_ReadKeys); classified from its
-; content - see sym_unconclusive. Owner (review page): graphic, by eye.
+; content - see sym_unconclusive. Review page: graphic, by eye.
 Gfx_15_5500_SlidePlay_ReadKeys_Aux::
     INCBIN "data/bank_15/Gfx_15_5500_SlidePlay_ReadKeys_Aux.2bpp" ; $5500, 256 bytes
 

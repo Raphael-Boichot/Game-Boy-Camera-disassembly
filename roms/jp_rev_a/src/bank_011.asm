@@ -144,8 +144,8 @@ Gfx_11_5600_MainMenu_DrawUpperItem1::
 ; attr $10, tile T of slot j = 11:5800+$200*j+16*(T-$50)); frames 0 1 3 7 8 equal the TCRF picture pixel for
 ; pixel, frames 5 and 6 within 3 px (frame 2 has an extra top row there, frame 4 is clipped and lacks its bottom
 ; tile row), and every non-blank cell of that picture is a tile of this span; read only in forced runs; no code
-; that draws list $BA or loads these slots was found; owner: yes (confirmed: "11:5700 is exactly the TCRF image
-; with the tiles reorganised"; the picture is a hand-made assembly of these tiles, README 16.24).
+; that draws list $BA or loads these slots was found; yes (confirmed: "11:5700 is exactly the TCRF image with the
+; tiles reorganised"; the picture is a hand-made assembly of these tiles, README 16.24).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

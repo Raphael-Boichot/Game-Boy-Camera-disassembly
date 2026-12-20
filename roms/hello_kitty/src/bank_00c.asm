@@ -21,11 +21,11 @@ Gfx_0C_4000_Mode05_StampWindow_State06::
 ; ================================================================================================================
 ; Leftover_0C_7880
 ; Hello Kitty Pocket Camera: Leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names
 Leftover_0C_7880::
     db $7f, $4a, $7f, $4a, $ff, $ee, $7f, $42, $ff, $e2, $7f, $70, $1f, $1f, $00, $00
     db $7f, $4e, $7f, $48, $ff, $ee, $7f, $42, $ff, $ee, $7f, $70, $1f, $1f, $00, $00
@@ -88,7 +88,7 @@ Gfx_0C_7A40_Mode03_ViewAlbum_State0B::
 ; Data: 128 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 128 bytes (0C:7A60-7ADF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 128 bytes (0C:7A60-7ADF) that no run reads or executes and that no code names
 Leftover_0C_7A60::
     db $01, $03, $07, $03, $02, $06, $06, $06, $07, $07, $06, $06, $06, $06, $00, $00
     db $80, $c0, $e0, $c0, $40, $60, $60, $60, $e0, $e0, $60, $60, $60, $60, $00, $00
@@ -118,7 +118,7 @@ Gfx_0C_7AE0_Mode03_ViewAlbum_State0B::
 ; Data: 59 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 59 bytes (0C:7B05-7B3F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 59 bytes (0C:7B05-7B3F) that no run reads or executes and that no code names
 Leftover_0C_7B05::
     db $00, $03, $03, $04, $06, $04, $04, $04, $06, $03, $03, $3c, $7c, $0c, $1c, $1c
     db $34, $f4, $e4, $20, $64, $20, $20, $20, $60, $c0, $c0, $00, $00, $01, $01, $01
@@ -140,11 +140,11 @@ Gfx_0C_7B40_Mode03_ViewAlbum_State0B::
 ; ================================================================================================================
 ; Leftover_0C_7B51
 ; Hello Kitty Pocket Camera: Leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code names
 Leftover_0C_7B51::
     db $00, $2d, $1e, $12, $33, $33, $33, $33, $33, $33, $33, $12, $33, $2d, $1e, $00
     db $00, $1c, $0c, $3c, $3c, $38, $3c, $1c, $08, $08, $18, $18, $18, $18, $18, $00
@@ -191,7 +191,7 @@ Gfx_0C_7CE0_Mode0C_RecordBook_State01::
 ; Data: 160 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 160 bytes (0C:7D80-7E1F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 160 bytes (0C:7D80-7E1F) that no run reads or executes and that no code names
 Leftover_0C_7D80::
     db $00, $ff, $00, $ff, $0c, $f3, $00, $f3, $10, $e3, $08, $e3, $28, $c3, $48, $93
     db $08, $93, $3a, $81, $00, $81, $08, $f3, $08, $f3, $00, $ff, $00, $ff, $00, $ff
@@ -233,7 +233,7 @@ Src_0C_7E80_Prn_SendPacketByte::
 ; Data: 191 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 191 bytes (0C:7EC1-7F7F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 191 bytes (0C:7EC1-7F7F) that no run reads or executes and that no code names
 Leftover_0C_7EC1::
     db $00, $24, $24, $24, $7e, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $42, $42, $42
     db $42, $3a, $7a, $3a, $3a, $0a, $0a, $0a, $0a, $04, $0e, $04, $04, $00, $00, $00

@@ -181,8 +181,8 @@ Gfx_16_7180_MainMenu_BallHeadAnim_F4::
 ; Listed in: MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 5 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl3 step 4 only. Owner: assets of the camera ball head
-; animation that plays when Up / Down is pressed on the main camera menu ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl3 step 4 only. Assets of the camera ball head animation
+; that plays when Up / Down is pressed on the main camera menu (SHOOT, ...
 Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref::
     INCBIN "data/bank_16/Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref.2bpp" ; $7380, 512 bytes
 
@@ -193,8 +193,8 @@ Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref::
 ; Listed in: MainMenu_SlideA_Tbl2, MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 6 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 1 and Tbl3 step 3. Owner: assets of the camera
-; ball head animation that plays when Up / Down is pressed on the main ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 1 and Tbl3 step 3. Assets of the camera ball head
+; animation that plays when Up / Down is pressed on the main camera ...
 Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref::
     INCBIN "data/bank_16/Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref.2bpp" ; $7580, 512 bytes
 
@@ -205,8 +205,8 @@ Gfx_16_7580_MainMenu_BallHeadAnim_F6_Unref::
 ; Listed in: MainMenu_SlideA_Tbl2, MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 7 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 2 and Tbl3 step 2. Owner: assets of the camera
-; ball head animation that plays when Up / Down is pressed on the main ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 2 and Tbl3 step 2. Assets of the camera ball head
+; animation that plays when Up / Down is pressed on the main camera ...
 Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref::
     INCBIN "data/bank_16/Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref.2bpp" ; $7780, 512 bytes
 
@@ -217,8 +217,8 @@ Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref::
 ; Listed in: MainMenu_SlideA_Tbl2, MainMenu_SlideA_Tbl3
 ; ================================================================================================================
 ; I: frame 8 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
-; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 3 and Tbl3 step 1. Owner: assets of the camera
-; ball head animation that plays when Up / Down is pressed on the main ...
+; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 3 and Tbl3 step 1. Assets of the camera ball head
+; animation that plays when Up / Down is pressed on the main camera ...
 Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref::
     INCBIN "data/bank_16/Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref.2bpp" ; $7980, 512 bytes
 

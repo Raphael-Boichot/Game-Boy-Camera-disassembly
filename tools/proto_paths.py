@@ -5,7 +5,7 @@
 
 Every path is the exact joypad byte of every frame from a cold boot, in the core's mask (directions in the low nibble, buttons high, as
 tools/proto_coverage.py records them), written as run-length tokens `kk*n` (n frames of key byte kk), and the save it starts from: `blank`
-(128 KiB of $00) or `owner` (the owner's prototype save, PROTOTYPE_SAVE_DATA.sav of the session attachments; never committed). Kinds:
+(128 KiB of $00) or `owner` (the prototype save, PROTOTYPE_SAVE_DATA.sav of the session attachments; never committed). Kinds:
   menu    the 13 menu paths of trace/menu_paths_proto.csv (tools/proto_bgb_scenarios.py), with that script's timings: 400 free frames after
           the boot, a key held 4 frames (the `A(30 frames)` of MOVIE TEST 30), then 90 frames after the first A, 20 after Up / Down, 120 after
           any other key;

@@ -1,6 +1,6 @@
 # 20. TCRF's regional differences, item by item against the ROMs
 
-The owner sent TCRF's page [Game Boy Camera/Regional Differences](https://tcrf.net/Game_Boy_Camera/Regional_Differences) (screenshots and a PDF). This file lists every difference that page describes and, for each, where the international ROM (`roms/us_eu/`) has it and what the disassembly says. It is the work list for the international ROM's text summary of differences.
+TCRF's page [Game Boy Camera/Regional Differences](https://tcrf.net/Game_Boy_Camera/Regional_Differences) lists the regional differences. This file lists every difference that page describes and, for each, where the international ROM (`roms/us_eu/`) has it and what the disassembly says. It is the work list for the international ROM's text summary of differences.
 
 Status: **located** (the ROM address and the code or table are named, tag C), **seen** (BGB screenshot), **known** (only TCRF so far), **open** (to look for).
 

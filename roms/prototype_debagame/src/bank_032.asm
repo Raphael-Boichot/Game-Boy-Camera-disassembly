@@ -51,7 +51,7 @@ Leftover_32_4001_Unused_TCRF_FaceDrawing4_FACE8_Gfx_Part6F12::
 ; ================================================================================================================
 ; I: leftover PC memory: 4 bytes; all 4 bytes of the 32-bit value $C1DC1000 at 32:4100; every bank from $07 to $3F
 ; holds such a value at offset $100, each a different multiple of $1000 between $C1BE0000 and $C2650000 (an address of
-; the PC's system memory, not Game Boy data: the owner's PC-memory ...
+; the PC's system memory, not Game Boy data: the PC-memory principle); in ...
 Leftover_32_4100_PcRam::
     db $00, $10, $dc, $c1
 

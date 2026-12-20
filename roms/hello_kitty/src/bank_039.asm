@@ -27,7 +27,7 @@ Frame_39_4000_Mode02_TakePhotos_State01::
 ; Listed in: StrawberryCh_PieceRecords
 ; ================================================================================================================
 ; C: Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (39:6A00, 6D80, 7100,
-; 7480); the run evidence started 8 bytes later (owner)
+; 7480); the run evidence started 8 bytes later
 Gfx_39_6A00_StrawberryCh_Pieces::
     db $55, $aa, $aa, $55, $55, $aa, $aa, $55, $55, $aa, $aa, $55, $55, $aa, $aa, $55
     db $15, $ea, $aa, $55, $55, $aa, $ae, $51, $55, $aa, $aa, $55, $55, $aa, $aa, $55

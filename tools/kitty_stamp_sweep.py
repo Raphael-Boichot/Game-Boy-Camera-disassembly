@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hello Kitty L6: every stamp of the stamp window selected, page by page, by key presses only (owner: "On the
+"""Hello Kitty L6: every stamp of the stamp window selected, page by page, by key presses only ("On the
 stamps window, just scroll the stamps pages to reach all of them").
 
   tools/kitty_stamp_sweep.py KITTY.gb [--out roms/hello_kitty/trace/cov_kitty_stamps.npz] [--report roms/hello_kitty/trace/stamp_sweep_kitty.csv]

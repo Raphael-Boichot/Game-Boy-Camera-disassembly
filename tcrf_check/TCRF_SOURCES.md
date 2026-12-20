@@ -1,6 +1,6 @@
 # TCRF: where the content is
 
-The repository holds **no TCRF content** (owner): no copy of TCRF's pages, pictures or listings. Where a name, a note or
+The repository holds **no TCRF content**: no copy of TCRF's pages, pictures or listings. Where a name, a note or
 a document credits TCRF, the content is on the pages below. TCRF is credited only for what these pages show; what they do not show is
 "unused, not documented by TCRF" (`roms/<folder>/assets/unused_<tag>.csv`, `tools/unused_table.py`; the TCRF section of each block is
 in `tcrf_check/tcrf_documented.csv`).
@@ -15,5 +15,5 @@ in `tcrf_check/tcrf_documented.csv`).
 
 The tools that compare a ROM with a TCRF picture (`tcrf_check/tools/tcrf_exact_match.py`, `tcrf_check/tools/tcrf_cell_rebuild.py`, `tcrf_check/tools/run_star_pair.py`)
 take the picture as an argument: save it from the page first. Their earlier comparison pictures, which embedded TCRF images, were
-removed  together with the owner's copies of the pages (`source/Unused_graphics_TCRF/`, still in the git history before
+removed  together with the copies of the pages (`source/Unused_graphics_TCRF/`, still in the git history before
 that date).

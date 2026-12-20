@@ -7,7 +7,7 @@ US.npz / JP.npz: tools/jp/display_replay.py run on the same corpus in the displa
   GBCOV_LIB=.../libgbcov_display.so GBCAM_ROM=gbcam_us.gb GBCAM_TRACE=roms/us_eu/trace/trace_us.json GBCAM_SAV_ALL=synthetic.sav \\
       python3 tools/jp/display_replay.py coverage/v8/unlock_fuzz/f1_organic/corpus.jsonl US.npz
   GBCOV_LIB=... GBCAM_ROM=pocketcamera_jp.gb GBCAM_SAV_ALL=synthetic.sav python3 tools/jp/display_replay.py (same corpus) JP.npz
-(synthetic.sav: tools/jp/make_synthetic_unlocked_save.py; the owner's unlocked saves of the corpus are not kept). For every block of
+(synthetic.sav: tools/jp/make_synthetic_unlocked_save.py; the unlocked saves of the corpus are not kept). For every block of
 roms/us_eu/assets/never_reached_us.csv found in the international ROM (same address or moved), the bytes on screen in 15 organic frames or
 more (the rule of docs §16.24) in each ROM. The Japanese run is the control: the same key paths on the ROM the corpus was made on.
 """

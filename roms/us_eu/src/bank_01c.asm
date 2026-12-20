@@ -397,7 +397,7 @@ Gfx_1C_5BE0_Mode09_State02_PhotoArrows::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (same bank/neighbour of Mode09_State02_PhotoArrows); classified from
-; its content - see sym_unconclusive. Owner (review page): graphic, by eye.
+; its content - see sym_unconclusive. Review page: graphic, by eye.
 Gfx_1C_5C20_Mode09_State02_PhotoArrows_Aux::
     INCBIN "data/bank_1c/Gfx_1C_5C20_Mode09_State02_PhotoArrows_Aux.2bpp" ; $5C20, 64 bytes
 

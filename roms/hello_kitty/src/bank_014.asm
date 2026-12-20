@@ -46,7 +46,7 @@ Map_14_7000_Mode02_TakePhotos_State08::
 ; ================================================================================================================
 ; I: leftover: 1024 bytes (14:7400-77FF), a BG map of 32 x 32, rows 4-17 holding tile numbers $00-$7F then $00-$5F in
 ; columns 4-19, by its layout (rows of 32 bytes, 20 columns used, the rest $FF: tile number 255, the $FF runs are map
-; data, owner); no run reads it and no code names it
+; data); no run reads it and no code names it
 Leftover_14_7400_Map::
     INCBIN "data/bank_14/Leftover_14_7400_Map.tilemap" ; $7400, 1024 bytes
 

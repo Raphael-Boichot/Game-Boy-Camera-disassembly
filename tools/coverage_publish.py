@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the item 14 coverage of one ROM into its folder (ROADMAP item 14; owner: the new runs and the old ones, "new ∪ old").
+"""Publish the item 14 coverage of one ROM into its folder (ROADMAP item 14; the new runs and the old ones, "new ∪ old").
 
   tools/coverage_publish.py TAG MERGED.npz
 

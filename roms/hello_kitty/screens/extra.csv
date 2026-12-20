@@ -1,6 +1,6 @@
 mode,state,picture,how,parent,key,note
 00,02,extra_00_02.png,"Select + Start held at power-on: throw away all the save data? (A: yes, Sram_Format, then the copyright screen; B: no, the title screen; tools/kitty_sram_saves.py --bgb)",,,
-05,06,extra_05_06.png,"album stamp icon (the second icon of the binder), A: the stamp screen over the photo (owner)",03:02,Down A (stamp icon),
+05,06,extra_05_06.png,"album stamp icon (the second icon of the binder), A: the stamp screen over the photo",03:02,Down A (stamp icon),
 06,1F,extra_06_1F.png,printing a photo with the printer helper on the link,02:06,START (printer on the link),
 06,21,extra_06_21.png,printing a photo with the printer helper on the link,06:1F,wait,
 06,24,extra_06_24.png,"printing with the printer kept busy (PRN_POLLS), A starts the game",06:21,A (printer kept busy),
@@ -25,8 +25,8 @@ mode,state,picture,how,parent,key,note
 14,01-3,extra_14_01_3.png,"print without a printer: record 2 of 06:4464 (3F:4000)",,,
 14,01-4,extra_14_01_4.png,"print without a printer: record 3 of 06:4464 (3D:6A00)",,,
 06,06,extra_06_06.png,album print: A on a wild frame shows the photo in it,06:04,A,
-02,01-L,extra_02_01_lens.png,"live view, Down Down: おもしろレンズ Ⓐ, the lens chooser; the ? lens (owner)",02:01,Down Down,
-02,01-S1,extra_02_01_show1.png,"A on the ? lens: a Hello Kitty slide show in the live view frame (still mode $02 state $01; owner)",02:01-L,A (? lens),
+02,01-L,extra_02_01_lens.png,"live view, Down Down: おもしろレンズ Ⓐ, the lens chooser; the ? lens",02:01,Down Down,
+02,01-S1,extra_02_01_show1.png,"A on the ? lens: a Hello Kitty slide show in the live view frame (still mode $02 state $01)",02:01-L,A (? lens),
 02,01-S2,extra_02_01_show2.png,the slide show a few seconds later,,,
 02,01-S3,extra_02_01_show3.png,the slide show later still,,,
 05,06-W,extra_05_06_w.png,"START: the stamp window, 8 pages (Right Right to the tabs, Up / Down); screens/stamps_kitty.png",05:06,START,

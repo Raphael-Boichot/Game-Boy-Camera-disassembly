@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A real album Copy in the core, for the copy-badge test of the editor save-back (owner: "go as you proposed"; docs §16.19).
+"""A real album Copy in the core, for the copy-badge test of the editor save-back ("go as you proposed"; docs §16.19).
 
   tools/jp/editor_copy_real.py NO_PHOTO_UNLOCKED_SAVE FULL_UNLOCKED_SAVE OUT.sav      (GBCAM_ROM = the Japanese ROM)
   then: tools/jp/editor_copy_flag.py OUTDIR --sav OUT.sav --starts 10:09

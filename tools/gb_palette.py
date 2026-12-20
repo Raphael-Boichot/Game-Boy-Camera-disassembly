@@ -1,4 +1,4 @@
-"""One palette for every Game Boy picture of the repository (owner): the four grey levels the project's own renders use
+"""One palette for every Game Boy picture of the repository: the four grey levels the project's own renders use
 (white, light grey $AA, dark grey $55, black). gray(img) maps BGB's default greens (the screenshots of roms/*/screens/ as BGB saved
 them) to these greys and leaves every other colour as it is; the screenshots themselves are kept as recorded."""
 from PIL import Image

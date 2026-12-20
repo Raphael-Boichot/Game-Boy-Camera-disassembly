@@ -48,7 +48,7 @@ The symbol file is **ported from the Japanese tables** (method, counts and level
 
 Build the ROM from the tree: `make TREE=us_eu check` (rgbds 1.0.4 in `PATH` or `RGBDS=`). Regenerate the tree after a table change: `make source TREE=us_eu ROM=gbcam_us.gb`.
 
-Rebuild everything (the ROM is not in the repository: supplied by the owner outside it, md5 `42d2f65e2549be9d1d126a6828b5d1c1`; rgbds 1.0.4 via `RGBDS=`):
+Rebuild everything (the ROM is not in the repository: supplied outside it, md5 `42d2f65e2549be9d1d126a6828b5d1c1`; rgbds 1.0.4 via `RGBDS=`):
 
 ```bash
 python3 tools/port_build.py pocketcamera_jp.gb gbcam_us.gb --mgbdis /path/to/mgbdis.py     # md5 42d2f65e2549be9d1d126a6828b5d1c1 three times (plain, --tables, --const)

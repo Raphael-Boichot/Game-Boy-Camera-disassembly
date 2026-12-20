@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A synthetic stand-in for the owner's unlocked saves: a new camera, 30 photos, every counter at its maximum (Japanese ROM, core;).
+"""A synthetic stand-in for the unlocked saves: a new camera, 30 photos, every counter at its maximum (Japanese ROM, core;).
 
   tools/jp/make_synthetic_unlocked_save.py JP.gb OUT.sav [--photos 30]
 
@@ -8,7 +8,7 @@ vector of twelve $7C with its checksum, as tools/jp/owner_id_first_boot.py), fir
 SHOOT, then (shutter, save) N + 1 times (the first A only opens the viewfinder) with the core's synthetic sensor, B back
 to the main menu; then the unlock of tools/jp/make_unlock_saves.py: 10BB-10CC = $99, CoroCoro tag AA 56 56 53 at
 01FFC-01FFF, settings block checksum and echo recomputed. The same bytes on every run (one process: the core keeps a
-static across g.reset, docs §16.6 row 1). Used for the BGB sweep paths that the explorer had started from the owner's
+static across g.reset, docs §16.6 row 1). Used for the BGB sweep paths that the explorer had started from the real
 unlocked saves (docs §16.6 row 1).
 """
 import argparse, os, sys

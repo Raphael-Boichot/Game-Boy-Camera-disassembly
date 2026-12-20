@@ -548,7 +548,7 @@ Sfx1_Data_4363::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 04 (table $41FA). Named after the caller of its id (SFX1_KEY_B,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_04_KeyB::
     ld a, $06                                     ; $4368
     ld hl, Sfx1_Data_4363                         ; $436A
@@ -593,7 +593,7 @@ Sfx1_Data_4377::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 3B (table $41FA). Named after the caller of its id (SFX1_ERASE_ANIM,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_3B_EraseAnim::
     ld a, $10                                     ; $437C
     ld hl, Sfx1_Data_4377                         ; $437E
@@ -611,7 +611,7 @@ Sfx1_Init_3B_EraseAnim::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 3B (table $4276). Named after the caller of its id (SFX1_ERASE_ANIM,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_3B_EraseAnim::
     call Snd_Sfx_TickCounter                      ; $4384
     and a                                         ; $4387
@@ -638,12 +638,12 @@ Sfx1_Data_4391::
 ; ================================================================================================================
 ; Sfx1_Init_28_Shutter
 ; Channel-1 sound effect init handler of $28 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); owner by ear:
-; shutter sound (sure).
+; and counters. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter
+; sound (sure).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
-; C: channel-1 effect init handler of id 28: the shutter sound (owner, by ear: sure)
+; C: channel-1 effect init handler of id 28: the shutter sound (by ear: sure)
 Sfx1_Init_28_Shutter::
     ld a, $06                                     ; $439B
     ld hl, Sfx1_Data_4391                         ; $439D
@@ -654,8 +654,8 @@ Sfx1_Init_28_Shutter::
 ; ================================================================================================================
 ; Sfx1_Step_28_Shutter
 ; Channel-1 sound effect step handler of $28 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); owner by ear:
-; shutter sound (sure).
+; until it stops. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter
+; sound (sure).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -698,7 +698,7 @@ Sfx1_Data_43B8::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2A (table $41FA). Named after the caller of its id (SFX1_CHOOSE_C,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_2A_ChooseC::
     ld a, $06                                     ; $43C2
     ld hl, Sfx1_Data_43B8                         ; $43C4
@@ -716,7 +716,7 @@ Sfx1_Init_2A_ChooseC::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 2A (table $4276). Named after the caller of its id (SFX1_CHOOSE_C,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_2A_ChooseC::
     call Snd_Sfx_TickCounter                      ; $43CA
     and a                                         ; $43CD
@@ -747,11 +747,11 @@ Sfx1_Data_43DF::
 ; ================================================================================================================
 ; Sfx1_Init_24_LoopTone
 ; Channel-1 sound effect init handler of $24 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $24: no caller and no list: named by its channel and id only (owner rule: no ear review); owner
-; by ear: Space Fever II probably, uncertain; its neighbours 25-27 are Space Fever II; the handlers
-; (Sfx1_Init_24_LoopTone, Sfx1_Step_24_LoopTone) make a falling tone of about 910 Hz that retriggers every 21
-; frames and never stops by itself (BGB, 45 s), which fits no named moment; final: no request site, in none of the
-; six sound lists (all 64 hot-spot entries included) and never run in an organic run of the v8 corpus.
+; and counters. Id $24: no caller and no list: named by its channel and id only (no ear review); by ear: Space
+; Fever II probably, uncertain; its neighbours 25-27 are Space Fever II; the handlers (Sfx1_Init_24_LoopTone,
+; Sfx1_Step_24_LoopTone) make a falling tone of about 910 Hz that retriggers every 21 frames and never stops by
+; itself (BGB, 45 s), which fits no named moment; final: no request site, in none of the six sound lists (all 64
+; hot-spot entries included) and never run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -768,11 +768,11 @@ Sfx1_Init_24_LoopTone::
 ; ================================================================================================================
 ; Sfx1_Step_24_LoopTone
 ; Channel-1 sound effect step handler of $24 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $24: no caller and no list: named by its channel and id only (owner rule: no ear review);
-; owner by ear: Space Fever II probably, uncertain; its neighbours 25-27 are Space Fever II; the handlers
-; (Sfx1_Init_24_LoopTone, Sfx1_Step_24_LoopTone) make a falling tone of about 910 Hz that retriggers every 21
-; frames and never stops by itself (BGB, 45 s), which fits no named moment; final: no request site, in none of the
-; six sound lists (all 64 hot-spot entries included) and never run in an organic run of the v8 corpus.
+; until it stops. Id $24: no caller and no list: named by its channel and id only (no ear review); by ear: Space
+; Fever II probably, uncertain; its neighbours 25-27 are Space Fever II; the handlers (Sfx1_Init_24_LoopTone,
+; Sfx1_Step_24_LoopTone) make a falling tone of about 910 Hz that retriggers every 21 frames and never stops by
+; itself (BGB, 45 s), which fits no named moment; final: no request site, in none of the six sound lists (all 64
+; hot-spot entries included) and never run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -806,14 +806,14 @@ Sfx1_Data_43F7::
 ; Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath
 ; Channel-1 sound effect init handler of $1E, $26 (the init table at `Sfx1_InitTbl`): starts the effect: its
 ; registers and counters. Id $1E: A in the Special menu, animation range browse, split / fusion confirm, link
-; handshake; same data as 26; id $26: Space Fever II: the boss is destroyed (SpaceFever_BossHit); owner by ear:
-; boss death; same data as 1E.
+; handshake; same data as 26; id $26: Space Fever II: the boss is destroyed (SpaceFever_BossHit); by ear: boss
+; death; same data as 1E.
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
-; C: channel-1 effect init handler of ids 1E 26 (table $41FA). Owner (review page, by ear): sfx1 26: used - boss death
-; in space fever; the name BossHit comes from the caller SpaceFever_BossHit (id 26); name kept, the sounds agree on
-; Space Fever. Requested 12 times from frame 2799 in the Space Fever II ...
+; C: channel-1 effect init handler of ids 1E 26 (table $41FA). Review page, by ear: sfx1 26: used - boss death in
+; space fever; the name BossHit comes from the caller SpaceFever_BossHit (id 26); name kept, the sounds agree on Space
+; Fever. Requested 12 times from frame 2799 in the Space Fever II key-log ...
 Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath::
     ld a, $08                                     ; $4401
     ld hl, Sfx1_Data_43F7                         ; $4403
@@ -824,8 +824,8 @@ Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath::
 ; ================================================================================================================
 ; Sfx1_Step_26_SpaceFeverBossDeath
 ; Channel-1 sound effect step handler of $26 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $26: Space Fever II: the boss is destroyed (SpaceFever_BossHit); owner by ear: boss death;
-; same data as 1E.
+; until it stops. Id $26: Space Fever II: the boss is destroyed (SpaceFever_BossHit); by ear: boss death; same
+; data as 1E.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Writes: wSndSfx4
@@ -833,7 +833,7 @@ Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 26 (table $4276). Named after the caller of its id
-; (SFX1_SPACE_FEVER_BOSS_DEATH, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_SPACE_FEVER_BOSS_DEATH, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_26_SpaceFeverBossDeath::
     call Snd_Sfx_TickCounter                      ; $4409
     and a                                         ; $440C
@@ -876,7 +876,7 @@ Sfx1_Data_4427::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 25 (table $41FA). Named after the caller of its id (SFX1_SPACE_FEVER_START,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_25_SpaceFeverStart::
     ld a, $07                                     ; $4431
     ld hl, Sfx1_Data_4427                         ; $4433
@@ -894,7 +894,7 @@ Sfx1_Init_25_SpaceFeverStart::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 25 (table $4276). Named after the caller of its id (SFX1_SPACE_FEVER_START,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_25_SpaceFeverStart::
     call Snd_Sfx_TickCounter                      ; $4439
     and a                                         ; $443C
@@ -934,7 +934,7 @@ Sfx1_Data_4452::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 27 (table $41FA). Named after the caller of its id
-; (SFX1_SPACE_FEVER_WAVE0_END, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_SPACE_FEVER_WAVE0_END, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_27_SpaceFeverWave0End::
     ld a, $02                                     ; $4457
     ld hl, Sfx1_Data_4452                         ; $4459
@@ -963,7 +963,7 @@ Sfx1_Data_445F::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0E (table $41FA). Named after the caller of its id (SFX1_CHOOSE_D,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_0E_ChooseD::
     call Sfx1_IsRunning26                         ; $4464
     ret z                                         ; $4467
@@ -985,7 +985,7 @@ Sfx1_Init_0E_ChooseD::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 0E (table $4276). Named after the caller of its id (SFX1_CHOOSE_D,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_0E_ChooseD::
     ld hl, wSndSfx1 + $4                          ; $4475
     ld a, [hl]                                    ; $4478
@@ -1046,8 +1046,7 @@ Sfx1_Init_1A::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 1A 1E (table $4276). Named after the caller of its ids
-; (SFX1_HOTSPOT_SOUND_07, SFX1_CHOOSE, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by
-; ear).
+; (SFX1_HOTSPOT_SOUND_07, SFX1_CHOOSE, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_1A_1E_HotspotSound07_Choose::
     call Snd_Sfx_TickCounter                      ; $44A1
     and a                                         ; $44A4
@@ -1092,7 +1091,7 @@ Sfx1_Data_44C0::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 03 (table $41FA). Named after the caller of its id (SFX1_KEY_A,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_03_KeyA::
     ld a, $04                                     ; $44CA
     ld hl, Sfx1_Data_44C0                         ; $44CC
@@ -1110,7 +1109,7 @@ Sfx1_Init_03_KeyA::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 03 (table $4276). Named after the caller of its id (SFX1_KEY_A,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_03_KeyA::
     call Snd_Sfx_TickCounter                      ; $44D2
     and a                                         ; $44D5
@@ -1153,7 +1152,7 @@ Sfx1_Data_44EE::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0B (table $41FA). Named after the caller of its id (SFX1_BEEP_REFUSED,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_0B_BeepRefused::
     ld a, $03                                     ; $44F3
     ld hl, Sfx1_Data_44EE                         ; $44F5
@@ -1209,8 +1208,7 @@ Sfx1_Data_4509::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 1B (table $41FA). Named after the caller of its id
-; (SFX1_SPACE_FEVER_MENU_PICK_GAME, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by
-; ear).
+; (SFX1_SPACE_FEVER_MENU_PICK_GAME, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_1B_SpaceFeverMenuPickGame::
     ld a, $83                                     ; $4511
     ld [wSndSfx1 + $7], a                         ; $4513
@@ -1230,8 +1228,7 @@ Sfx1_Init_1B_SpaceFeverMenuPickGame::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 1B (table $4276). Named after the caller of its id
-; (SFX1_SPACE_FEVER_MENU_PICK_GAME, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by
-; ear).
+; (SFX1_SPACE_FEVER_MENU_PICK_GAME, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_1B_SpaceFeverMenuPickGame::
     call Snd_Sfx_TickCounter                      ; $451E
     and a                                         ; $4521
@@ -1263,7 +1260,7 @@ Sfx1_Data_452A::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 16 (table $41FA). Named after the caller of its id (SFX1_OPTION_CHANGE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_16_OptionChange::
     ld a, $87                                     ; $4530
     ld [wSndSfx1 + $7], a                         ; $4532
@@ -1283,7 +1280,7 @@ Sfx1_Init_16_OptionChange::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 16 (table $4276). Named after the caller of its id (SFX1_OPTION_CHANGE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_16_OptionChange::
     call Snd_Sfx_TickCounter                      ; $453D
     and a                                         ; $4540
@@ -1309,17 +1306,17 @@ Sfx1_Data_4549::
 ; Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle
 ; Channel-1 sound effect init handler of $3C, $3D, $3E (the init table at `Sfx1_InitTbl`): starts the effect: its
 ; registers and counters. Id $3C: Space Fever II: B during play makes the ship explode (07:5623); stops the song
-; and posts sfx4 02; 3D and 3E are the same data, heard by the owner as the player death jingle; id $3D: same data
-; as 3C, requested by nothing; owner by ear: player death jingle in Space Fever II; id $3E: same data as 3C,
-; requested by nothing; owner by ear: player death jingle in Space Fever II.
+; and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C,
+; requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by
+; nothing; by ear: player death jingle in Space Fever II.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_StopSong
 ; Writes: wSndSfx1, wSndSfx4
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
-; C: channel-1 effect init handler of ids 3C 3D 3E (table $41FA). Owner (review page, by ear): sfx1 3D: used - death
-; in Ball or Space fever; ids 3D and 3E share this handler; owner for 3E: death in Ball or space fever (used). Named
-; after the caller of its ids (SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE, ...
+; C: channel-1 effect init handler of ids 3C 3D 3E (table $41FA). Review page, by ear: sfx1 3D: used - death in Ball
+; or Space fever; ids 3D and 3E share this handler; by ear for 3E: death in Ball or space fever (used). Named after
+; the caller of its ids (SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE, ...
 Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle::
     call Snd_StopSong                             ; $4554
     ld a, SFX4_DEATH_NOISE                        ; $4557
@@ -1336,17 +1333,17 @@ Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle::
 ; Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle
 ; Channel-1 sound effect step handler of $3C, $3D, $3E (the step table at `Sfx1_StepTbl`): runs one frame of the
 ; effect, until it stops. Id $3C: Space Fever II: B during play makes the ship explode (07:5623); stops the song
-; and posts sfx4 02; 3D and 3E are the same data, heard by the owner as the player death jingle; id $3D: same data
-; as 3C, requested by nothing; owner by ear: player death jingle in Space Fever II; id $3E: same data as 3C,
-; requested by nothing; owner by ear: player death jingle in Space Fever II.
+; and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C,
+; requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by
+; nothing; by ear: player death jingle in Space Fever II.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 3C 3D 3E (table $4276). Named after the caller of its ids
 ; (SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE, SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3D,
-; SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3E, sound_names_jp.csv; owner rule: sounds are tagged by function /
-; caller, ...
+; SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3E, sound_names_jp.csv; sounds are tagged by function / caller, not by
+; ear).
 Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle::
     call Snd_Sfx_TickCounter                      ; $4569
     and a                                         ; $456C
@@ -1447,7 +1444,7 @@ Sfx1_Data_45B7::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 29 (table $41FA). Named after the caller of its id (SFX1_CHOOSE_B,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_29_ChooseB::
     ld a, $04                                     ; $45C1
     ld hl, Sfx1_Data_45B7                         ; $45C3
@@ -1465,7 +1462,7 @@ Sfx1_Init_29_ChooseB::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 29 (table $4276). Named after the caller of its id (SFX1_CHOOSE_B,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_29_ChooseB::
     call Snd_Sfx_TickCounter                      ; $45C9
     and a                                         ; $45CC
@@ -1511,7 +1508,7 @@ Sfx1_Data_45E8::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 05 (table $41FA). Named after the caller of its id (SFX1_KEY_START,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_05_KeyStart::
     ld a, $05                                     ; $45F7
     ld hl, Sfx1_Data_45E8                         ; $45F9
@@ -1529,7 +1526,7 @@ Sfx1_Init_05_KeyStart::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 05 (table $4276). Named after the caller of its id (SFX1_KEY_START,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_05_KeyStart::
     call Snd_Sfx_TickCounter                      ; $45FF
     and a                                         ; $4602
@@ -1581,7 +1578,7 @@ Sfx1_Data_4627::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0A (table $41FA). Named after the caller of its id
-; (SFX1_MAIN_MENU_PAGE_TURN, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_MAIN_MENU_PAGE_TURN, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_0A_MainMenuPageTurn::
     ld a, $04                                     ; $463E
     ld hl, Sfx1_Data_4627                         ; $4640
@@ -1599,7 +1596,7 @@ Sfx1_Init_0A_MainMenuPageTurn::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 0A (table $4276). Named after the caller of its id
-; (SFX1_MAIN_MENU_PAGE_TURN, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_MAIN_MENU_PAGE_TURN, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_0A_MainMenuPageTurn::
     call Snd_Sfx_TickCounter                      ; $4646
     and a                                         ; $4649
@@ -1654,7 +1651,7 @@ Sfx1_Data_4670::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 02 (table $41FA). Named after the caller of its id (SFX1_KEY_UP_DOWN,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_02_KeyUpDown::
     ld a, $05                                     ; $467A
     ld hl, Sfx1_Data_4670                         ; $467C
@@ -1672,7 +1669,7 @@ Sfx1_Init_02_KeyUpDown::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 02 (table $4276). Named after the caller of its id (SFX1_KEY_UP_DOWN,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_02_KeyUpDown::
     call Snd_Sfx_TickCounter                      ; $4682
     and a                                         ; $4685
@@ -1709,7 +1706,7 @@ Sfx1_Data_4697::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 20 (table $41FA). Named after the caller of its id (SFX1_STEP_FAST,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_20_StepFast::
     ld a, $03                                     ; $469C
     ld hl, Sfx1_Data_4697                         ; $469E
@@ -1736,7 +1733,7 @@ Sfx1_Data_46A4::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 21 (table $41FA). Named after the caller of its id (SFX1_STEP_VALUE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_21_StepValue::
     ld a, $03                                     ; $46A9
     ld hl, Sfx1_Data_46A4                         ; $46AB
@@ -1763,7 +1760,7 @@ Sfx1_Data_46B1::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 22 (table $41FA). Named after the caller of its id (SFX1_DIRECTION_KEY,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_22_DirectionKey::
     ld a, $03                                     ; $46B6
     ld hl, Sfx1_Data_46B1                         ; $46B8
@@ -1791,7 +1788,7 @@ Sfx1_Data_46BE::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 23 2B (table $41FA). Named after the caller of its ids (SFX1_BALL_POINT,
-; SFX1_BALL_POINT_ALIAS_2B, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; SFX1_BALL_POINT_ALIAS_2B, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_23_2B_BallPoint::
     ld a, $03                                     ; $46C3
     ld hl, Sfx1_Data_46BE                         ; $46C5
@@ -1819,7 +1816,7 @@ Sfx1_Data_46CB::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 01 (table $41FA). Named after the caller of its id (SFX1_KEY_LEFT_RIGHT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_01_KeyLeftRight::
     ld a, $03                                     ; $46D0
     ld hl, Sfx1_Data_46CB                         ; $46D2
@@ -1901,7 +1898,7 @@ Sfx1_10_DigitIdx::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 10 (table $41FA). Named after the caller of its id (SFX1_TAG_DIGITS_JINGLE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_10_TagDigitsJingle::
     call Sfx1_10_DigitPtr0                        ; $4745
     ld a, $08                                     ; $4748
@@ -1919,7 +1916,7 @@ Sfx1_Init_10_TagDigitsJingle::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 10 (table $4276). Named after the caller of its id (SFX1_TAG_DIGITS_JINGLE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_10_TagDigitsJingle::
     call Snd_Sfx_TickCounter                      ; $474D
     and a                                         ; $4750
@@ -2069,8 +2066,7 @@ Sfx1_Data_47AA::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 06 0D (table $41FA). Named after the caller of its ids (SFX1_KEY_SELECT,
-; SFX1_SPACE_FEVER_BIG_ENEMY_KILL, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by
-; ear).
+; SFX1_SPACE_FEVER_BIG_ENEMY_KILL, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill::
     call Sfx1_IsRunning26                         ; $47B4
     ret z                                         ; $47B7
@@ -2093,8 +2089,7 @@ Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 06 0D (table $4276). Named after the caller of its ids (SFX1_KEY_SELECT,
-; SFX1_SPACE_FEVER_BIG_ENEMY_KILL, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by
-; ear).
+; SFX1_SPACE_FEVER_BIG_ENEMY_KILL, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill::
     call Snd_Sfx_TickCounter                      ; $47C0
     and a                                         ; $47C3
@@ -2138,7 +2133,7 @@ Sfx1_Data_47D9::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 09 (table $41FA). Named after the caller of its id (SFX1_MAIN_MENU_PAGE_UP,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_09_MainMenuPageUp::
     ld a, $04                                     ; $47EC
     ld hl, Sfx1_Data_47D9                         ; $47EE
@@ -2156,7 +2151,7 @@ Sfx1_Init_09_MainMenuPageUp::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 09 (table $4276). Named after the caller of its id (SFX1_MAIN_MENU_PAGE_UP,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_09_MainMenuPageUp::
     call Snd_Sfx_TickCounter                      ; $47F4
     and a                                         ; $47F7
@@ -2210,13 +2205,13 @@ Sfx1_Data_481A::
 ; ================================================================================================================
 ; Sfx1_Init_14_HotspotSound01
 ; Channel-1 sound effect init handler of $14 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $14: only the hot-spot sound list (#1); owner by ear: hot spot related (sure).
+; and counters. Id $14: only the hot-spot sound list (#1); by ear: hot spot related (sure).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
-; C: channel-1 effect init handler of id 14: hot-spot related (owner, by ear: sure). Named after the caller of its id
-; (SFX1_HOTSPOT_SOUND_01, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; C: channel-1 effect init handler of id 14: hot-spot related (by ear: sure). Named after the caller of its id
+; (SFX1_HOTSPOT_SOUND_01, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_14_HotspotSound01::
     ld a, $40                                     ; $481F
     ld [wSndSfx1 + $6], a                         ; $4821
@@ -2229,14 +2224,14 @@ Sfx1_Init_14_HotspotSound01::
 ; ================================================================================================================
 ; Sfx1_Step_14_HotspotSound01
 ; Channel-1 sound effect step handler of $14 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $14: only the hot-spot sound list (#1); owner by ear: hot spot related (sure).
+; until it stops. Id $14: only the hot-spot sound list (#1); by ear: hot spot related (sure).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of id 14 (hot spot). Named after the caller of its id (SFX1_HOTSPOT_SOUND_01,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_14_HotspotSound01::
     call Snd_Sfx_TickCounter                      ; $482C
     and a                                         ; $482F
@@ -2268,13 +2263,13 @@ Sfx1_Data_483F::
 ; ================================================================================================================
 ; Sfx1_Init_15_HotspotSound02
 ; Channel-1 sound effect init handler of $15 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $15: only the hot-spot sound list (#2); owner by ear: hot spot related (sure).
+; and counters. Id $15: only the hot-spot sound list (#2); by ear: hot spot related (sure).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
-; C: channel-1 effect init handler of id 15: hot-spot related (owner, by ear: sure). Named after the caller of its id
-; (SFX1_HOTSPOT_SOUND_02, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; C: channel-1 effect init handler of id 15: hot-spot related (by ear: sure). Named after the caller of its id
+; (SFX1_HOTSPOT_SOUND_02, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_15_HotspotSound02::
     ld a, $60                                     ; $4844
     ld [wSndSfx1 + $6], a                         ; $4846
@@ -2287,14 +2282,14 @@ Sfx1_Init_15_HotspotSound02::
 ; ================================================================================================================
 ; Sfx1_Step_15_HotspotSound02
 ; Channel-1 sound effect step handler of $15 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $15: only the hot-spot sound list (#2); owner by ear: hot spot related (sure).
+; until it stops. Id $15: only the hot-spot sound list (#2); by ear: hot spot related (sure).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of id 15 (hot spot). Named after the caller of its id (SFX1_HOTSPOT_SOUND_02,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_15_HotspotSound02::
     call Snd_Sfx_TickCounter                      ; $4851
     and a                                         ; $4854
@@ -2363,7 +2358,7 @@ Sfx1_18_Data::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 12 1D (table $41FA). Named after the caller of its ids (SFX1_PANEL_OPEN,
-; SFX1_PANEL_OPEN_ALIAS_1D, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; SFX1_PANEL_OPEN_ALIAS_1D, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_12_1D_PanelOpen::
     ld a, $06                                     ; $487E
     ld hl, Sfx1_Data_4886 + $5                    ; $4880
@@ -2392,7 +2387,7 @@ Sfx1_Data_4886::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0C (table $41FA). Named after the caller of its id
-; (SFX1_SPACE_FEVER_ENEMY_KILL, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_SPACE_FEVER_ENEMY_KILL, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_0C_SpaceFeverEnemyKill::
     call Sfx1_IsRunning26                         ; $4890
     ret z                                         ; $4893
@@ -2423,7 +2418,7 @@ Sfx1_Data_489C::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 07 (table $41FA). Named after the caller of its id (SFX1_MAIN_MENU_MOVE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_07_MainMenuMove::
     ld a, $04                                     ; $48A1
     ld hl, Sfx1_Data_489C                         ; $48A3
@@ -2551,13 +2546,13 @@ Sfx1_Data_4911::
 ; ================================================================================================================
 ; Sfx1_Init_2F
 ; Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear: unsure.
+; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
-; C: channel-1 effect init handler of ids 2F (table $41FA). Owner (review page, by ear): sfx1 2F: unsure; listed as
-; the D.J. performance screen SE 4 (05:554D).
+; C: channel-1 effect init handler of ids 2F (table $41FA). Review page, by ear: sfx1 2F: unsure; listed as the D.J.
+; performance screen SE 4 (05:554D).
 Sfx1_Init_2F::
     ld a, $f0                                     ; $491B
     ld [wSndSfx1 + $7], a                         ; $491D
@@ -2570,7 +2565,7 @@ Sfx1_Init_2F::
 ; ================================================================================================================
 ; Sfx1_Step_2F
 ; Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); owner by ear: unsure.
+; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -2899,7 +2894,7 @@ Sfx1_Data_4A76::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 30 (table $41FA). Named after the caller of its id (SFX1_RUN_CELEBRATION,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_30_RunCelebration::
     ld a, $b0                                     ; $4A7B
     ld [wSndSfx1 + $6], a                         ; $4A7D
@@ -2921,7 +2916,7 @@ Sfx1_Init_30_RunCelebration::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 30 (table $4276). Named after the caller of its id (SFX1_RUN_CELEBRATION,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_30_RunCelebration::
     call Snd_Sfx_TickCounter                      ; $4A8B
     and a                                         ; $4A8E
@@ -3019,7 +3014,7 @@ Sfx1_Data_4AC5::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 38 (table $41FA). Named after the caller of its id (SFX1_CURSOR_MOVE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_38_CursorMove::
     ld a, $87                                     ; $4AD4
     ld [wSndSfx1 + $7], a                         ; $4AD6
@@ -3039,7 +3034,7 @@ Sfx1_Init_38_CursorMove::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 38 (table $4276). Named after the caller of its id (SFX1_CURSOR_MOVE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_38_CursorMove::
     call Snd_Sfx_TickCounter                      ; $4AE1
     and a                                         ; $4AE4
@@ -3072,7 +3067,7 @@ Sfx1_Data_4AEC::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 37 (table $41FA). Named after the caller of its id (SFX1_COPY_BROWSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_37_CopyBrowse::
     ld a, $86                                     ; $4AFB
     ld [wSndSfx1 + $7], a                         ; $4AFD
@@ -3091,7 +3086,7 @@ Sfx1_Init_37_CopyBrowse::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 37 (table $4276). Named after the caller of its id (SFX1_COPY_BROWSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_37_CopyBrowse::
     call Snd_Sfx_TickCounter                      ; $4B08
     and a                                         ; $4B0B
@@ -3123,7 +3118,7 @@ Sfx1_Data_4B12::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 39 (table $41FA). Named after the caller of its id (SFX1_MENU_CHOOSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_39_MenuChoose::
     ld a, $87                                     ; $4B24
     ld [wSndSfx1 + $7], a                         ; $4B26
@@ -3143,7 +3138,7 @@ Sfx1_Init_39_MenuChoose::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 39 (table $4276). Named after the caller of its id (SFX1_MENU_CHOOSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_39_MenuChoose::
     call Snd_Sfx_TickCounter                      ; $4B31
     and a                                         ; $4B34
@@ -3175,7 +3170,7 @@ Sfx1_Data_4B3B::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 36 (table $41FA). Named after the caller of its id (SFX1_PAGE_STEP,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_36_PageStep::
     ld a, $87                                     ; $4B4A
     ld [wSndSfx1 + $7], a                         ; $4B4C
@@ -3195,7 +3190,7 @@ Sfx1_Init_36_PageStep::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 36 (table $4276). Named after the caller of its id (SFX1_PAGE_STEP,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_36_PageStep::
     call Snd_Sfx_TickCounter                      ; $4B57
     and a                                         ; $4B5A
@@ -3225,7 +3220,7 @@ Sfx1_Data_4B61::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 35 (table $41FA). Named after the caller of its id (SFX1_RUN_JUMP,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_35_RunJump::
     ld a, $87                                     ; $4B71
     ld [wSndSfx1 + $7], a                         ; $4B73
@@ -3244,7 +3239,7 @@ Sfx1_Init_35_RunJump::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 35 (table $4276). Named after the caller of its id (SFX1_RUN_JUMP,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_35_RunJump::
     call Snd_Sfx_TickCounter                      ; $4B7E
     and a                                         ; $4B81
@@ -3306,7 +3301,7 @@ Sfx1_Data_4B9F::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 0F (table $41FA). Named after the caller of its id
-; (SFX1_SPACE_FEVER_TARGET_KILL, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_SPACE_FEVER_TARGET_KILL, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_0F_SpaceFeverTargetKill::
     ld a, $03                                     ; $4BB3
     ld hl, Sfx1_Data_4B9F                         ; $4BB5
@@ -3324,7 +3319,7 @@ Sfx1_Init_0F_SpaceFeverTargetKill::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 0F (table $4276). Named after the caller of its id
-; (SFX1_SPACE_FEVER_TARGET_KILL, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_SPACE_FEVER_TARGET_KILL, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_0F_SpaceFeverTargetKill::
     call Snd_Sfx_TickCounter                      ; $4BBB
     and a                                         ; $4BBE
@@ -3359,7 +3354,7 @@ Sfx1_Data_4BCC::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 11 (table $41FA). Named after the caller of its id (SFX1_CONFIRM,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_11_Confirm::
     ld a, $03                                     ; $4BDB
     ld hl, Sfx1_Data_4BCC                         ; $4BDD
@@ -3377,7 +3372,7 @@ Sfx1_Init_11_Confirm::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 11 (table $4276). Named after the caller of its id (SFX1_CONFIRM,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_11_Confirm::
     call Snd_Sfx_TickCounter                      ; $4BE3
     and a                                         ; $4BE6
@@ -3432,7 +3427,7 @@ Sfx1_Data_4C04::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 13 (table $41FA). Named after the caller of its id (SFX1_PANEL_CLOSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_13_PanelClose::
     ld a, $03                                     ; $4C16
     ld hl, Sfx1_Data_4C04                         ; $4C18
@@ -3450,7 +3445,7 @@ Sfx1_Init_13_PanelClose::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 13 (table $4276). Named after the caller of its id (SFX1_PANEL_CLOSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_13_PanelClose::
     call Snd_Sfx_TickCounter                      ; $4C1E
     and a                                         ; $4C21
@@ -3491,8 +3486,7 @@ Sfx1_Data_4C37::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 19 3A (table $41FA). Named after the caller of its ids
-; (SFX1_COMPOSE_LAYOUT_KEY, SFX1_PICK_PHOTO, sound_names_jp.csv; owner rule: sounds are tagged by function / caller,
-; not by ear).
+; (SFX1_COMPOSE_LAYOUT_KEY, SFX1_PICK_PHOTO, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_19_3A_ComposeLayoutKey_PickPhoto::
     ld a, $02                                     ; $4C48
     ld hl, Sfx1_Data_4C37                         ; $4C4A
@@ -3511,8 +3505,7 @@ Sfx1_Init_19_3A_ComposeLayoutKey_PickPhoto::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 19 3A (table $4276). Named after the caller of its ids
-; (SFX1_COMPOSE_LAYOUT_KEY, SFX1_PICK_PHOTO, sound_names_jp.csv; owner rule: sounds are tagged by function / caller,
-; not by ear).
+; (SFX1_COMPOSE_LAYOUT_KEY, SFX1_PICK_PHOTO, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto::
     call Snd_Sfx_TickCounter                      ; $4C50
     and a                                         ; $4C53
@@ -3552,7 +3545,7 @@ Sfx1_Data_4C69::
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 08 (table $41FA). Named after the caller of its id
-; (SFX1_MAIN_MENU_PAGE_DOWN, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_MAIN_MENU_PAGE_DOWN, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Init_08_MainMenuPageDown::
     ld a, [Sfx1_Data_4C69 + $3]                   ; $4C6E
     ld hl, Sfx1_Data_4C69                         ; $4C71
@@ -3573,7 +3566,7 @@ Sfx1_Init_08_MainMenuPageDown::
 ; Listed in: Sfx1_StepTbl
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 08 (table $4276). Named after the caller of its id
-; (SFX1_MAIN_MENU_PAGE_DOWN, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX1_MAIN_MENU_PAGE_DOWN, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_08_MainMenuPageDown::
     call Snd_Sfx_TickCounter                      ; $4C7C
     and a                                         ; $4C7F
@@ -3704,14 +3697,14 @@ Sfx4_Data_4D14::
 ; ================================================================================================================
 ; Sfx4_Init_05_EraseAnim
 ; Channel-4 sound effect init handler of $05 (the init table at `Sfx4_InitTbl`): starts the effect: its registers
-; and counters. Id $05: photo erase animation (EraseAnim_Run, with sfx1 3B); the owner confirmed the function :
-; the photo erase sound, not a Space Fever II sound (his by-ear guess ).
+; and counters. Id $05: photo erase animation (EraseAnim_Run, with sfx1 3B); the function is confirmed: the photo
+; erase sound, not a Space Fever II sound (a by-ear guess).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 05 (table $431A). The name EraseAnim comes from the caller EraseAnim_Run
-; (04:5165, the only request site); the owner confirmed it : the photo erase sound, not a Space Fever II one (his by-
-; ear guess withdrawn). Named after the caller of its id (SFX4_ERASE_ANIM, ...
+; (04:5165, the only request site); confirmed: the photo erase sound, not a Space Fever II one (a by-ear guess
+; withdrawn). Named after the caller of its id (SFX4_ERASE_ANIM, ...
 Sfx4_Init_05_EraseAnim::
     ldh a, [rDIV]                                 ; $4D35
     and $03                                       ; $4D37
@@ -3841,7 +3834,7 @@ Sfx4_Data_4D8F::
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 01 (table $431A). Named after the caller of its id (SFX4_STAMP_COMMIT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Init_01_StampCommit::
     ld a, $07                                     ; $4D93
     ld hl, Sfx4_Data_4D8F                         ; $4D95
@@ -3859,7 +3852,7 @@ Sfx4_Init_01_StampCommit::
 ; Listed in: Sfx4_StepTbl
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 01 (table $433E). Named after the caller of its id (SFX4_STAMP_COMMIT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_01_StampCommit::
     call Snd_Sfx_TickCounter                      ; $4D9B
     and a                                         ; $4D9E
@@ -4006,7 +3999,7 @@ Sfx4_Data_4E15::
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 07 (table $431A). Named after the caller of its id
-; (SFX4_SPACE_FEVER_FIRE_SHOTS, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX4_SPACE_FEVER_FIRE_SHOTS, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Init_07_SpaceFeverFireShots::
     ld a, $01                                     ; $4E2E
     ld hl, Sfx4_Data_4E15                         ; $4E30
@@ -4024,7 +4017,7 @@ Sfx4_Init_07_SpaceFeverFireShots::
 ; Listed in: Sfx4_StepTbl
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 07 (table $433E). Named after the caller of its id
-; (SFX4_SPACE_FEVER_FIRE_SHOTS, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX4_SPACE_FEVER_FIRE_SHOTS, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_07_SpaceFeverFireShots::
     call Snd_Sfx_TickCounter                      ; $4E36
     and a                                         ; $4E39
@@ -4066,7 +4059,7 @@ Sfx4_Data_4E4E::
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 0A (table $431A). Named after the caller of its id (SFX4_LINK_CHOOSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Init_0A_LinkChoose::
     ld a, $18                                     ; $4E56
     ld hl, Sfx4_Data_4E4E + $4                    ; $4E58
@@ -4089,7 +4082,7 @@ jr_01f_4e5e:
 ; Listed in: Sfx4_StepTbl
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 0A (table $433E). Named after the caller of its id (SFX4_LINK_CHOOSE,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_0A_LinkChoose::
     ld hl, wSndSfx4 + $4                          ; $4E64
     ld a, [hl]                                    ; $4E67
@@ -4123,7 +4116,7 @@ Sfx4_Data_4E73::
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 12 (table $431A). Named after the caller of its id (SFX4_MUSIC_SELECT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Init_12_MusicSelect::
     ld a, $03                                     ; $4E7B
     ld hl, Sfx4_Data_4E73 + $4                    ; $4E7D
@@ -4141,7 +4134,7 @@ Sfx4_Init_12_MusicSelect::
 ; Listed in: Sfx4_StepTbl
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 12 (table $433E). Named after the caller of its id (SFX4_MUSIC_SELECT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_12_MusicSelect::
     call Snd_Sfx_TickCounter                      ; $4E83
     and a                                         ; $4E86
@@ -4185,7 +4178,7 @@ Sfx4_Data_4E9C::
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 04 (table $431A). Named after the caller of its id (SFX4_RUN_HURDLE_HIT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Init_04_RunHurdleHit::
     ld a, $08                                     ; $4EA4
     ld hl, Sfx4_Data_4E9C + $4                    ; $4EA6
@@ -4204,7 +4197,7 @@ Sfx4_Init_04_RunHurdleHit::
 ; Listed in: Sfx4_StepTbl
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 04 (table $433E). Named after the caller of its id (SFX4_RUN_HURDLE_HIT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_04_RunHurdleHit::
     call Snd_Sfx_TickCounter                      ; $4EAC
     and a                                         ; $4EAF
@@ -4247,7 +4240,7 @@ Sfx4_Data_4EC5::
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 11 (table $431A). Named after the caller of its id (SFX4_RUN_FLAG_HEIGHT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Init_11_RunFlagHeight::
     ld a, $0c                                     ; $4EC9
     ld hl, Sfx4_Data_4EC5                         ; $4ECB
@@ -4265,7 +4258,7 @@ Sfx4_Init_11_RunFlagHeight::
 ; Listed in: Sfx4_StepTbl
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 11 (table $433E). Named after the caller of its id (SFX4_RUN_FLAG_HEIGHT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_11_RunFlagHeight::
     call Snd_Sfx_TickCounter                      ; $4ED1
     and a                                         ; $4ED4
@@ -4303,7 +4296,7 @@ Sfx4_Data_4EE6::
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 08 (table $431A). Named after the caller of its id
-; (SFX4_SPACE_FEVER_PLAYER_DEATH, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX4_SPACE_FEVER_PLAYER_DEATH, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Init_08_SpaceFeverPlayerDeath::
     call Snd_StopSong                             ; $4EEA
     ld a, $60                                     ; $4EED
@@ -4524,9 +4517,8 @@ Sfx4_Data_4F7A::
 ; ================================================================================================================
 ; Sfx3_Init_07
 ; Channel-3 sound effect init handler of $07 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
-; and counters. Id $07: no caller and no list: named by its channel and id only (owner rule: no ear review); no
-; answer from the owner; final: no request site, in none of the six sound lists and never run in an organic run of
-; the v8 corpus.
+; and counters. Id $07: no caller and no list: named by its channel and id only (no ear review); no answer; final:
+; no request site, in none of the six sound lists and never run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51B5
 ; Writes: wSndSfx3
@@ -4570,9 +4562,8 @@ Sfx3_StepAdvance::
 ; ================================================================================================================
 ; Sfx3_Step_07
 ; Channel-3 sound effect step handler of $07 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
-; until it stops. Id $07: no caller and no list: named by its channel and id only (owner rule: no ear review); no
-; answer from the owner; final: no request site, in none of the six sound lists and never run in an organic run of
-; the v8 corpus.
+; until it stops. Id $07: no caller and no list: named by its channel and id only (no ear review); no answer;
+; final: no request site, in none of the six sound lists and never run in an organic run of the v8 corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_StepAdvance
 ; Writes: wSndSfx3
@@ -4644,8 +4635,8 @@ Sfx3_09_DeleteDialogSecond_Data::
 ; Listed in: Sfx3_StepTbl
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 09 (table $4306). Named after the caller of its id
-; (SFX3_DELETE_DIALOG_SECOND, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).; C:
-; the routine is executed in this build's coverage run and at most a quarter of its Japanese ...
+; (SFX3_DELETE_DIALOG_SECOND, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).; C: the routine
+; is executed in this build's coverage run and at most a quarter of its Japanese instructions ...
 Sfx3_Step_09_DeleteDialogSecond::
     ld hl, wSndSfx3 + $4                          ; $4FD8
     inc [hl]                                      ; $4FDB
@@ -4673,7 +4664,7 @@ Sfx3_Step_09_DeleteDialogSecond::
 ; Listed in: Sfx3_InitTbl
 ; ================================================================================================================
 ; C: channel-3 effect init handler of ids 09 (table $42F2). Named after the caller of its id
-; (SFX3_DELETE_DIALOG_SECOND, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX3_DELETE_DIALOG_SECOND, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Init_09_DeleteDialogSecond::
     call Sfx3_Begin_Wave51F5                      ; $4FEE
     ld hl, Sfx3_09_DeleteDialogSecond_Data        ; $4FF1
@@ -4711,8 +4702,8 @@ Sfx3_08_DeleteDialogFirst_Data::
 ; Listed in: Sfx3_StepTbl
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 08 (table $4306). Named after the caller of its id
-; (SFX3_DELETE_DIALOG_FIRST, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).; C:
-; the routine is executed in this build's coverage run and at most a quarter of its Japanese ...
+; (SFX3_DELETE_DIALOG_FIRST, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).; C: the routine
+; is executed in this build's coverage run and at most a quarter of its Japanese instructions are ...
 Sfx3_Step_08_DeleteDialogFirst::
     ld hl, wSndSfx3 + $4                          ; $5000
     inc [hl]                                      ; $5003
@@ -4755,7 +4746,7 @@ jr_01f_5014:
 ; Listed in: Sfx3_InitTbl
 ; ================================================================================================================
 ; C: channel-3 effect init handler of ids 08 (table $42F2). Named after the caller of its id
-; (SFX3_DELETE_DIALOG_FIRST, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX3_DELETE_DIALOG_FIRST, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Init_08_DeleteDialogFirst::
     call Sfx3_Begin_Wave51E5                      ; $5029
     ld hl, Sfx3_08_DeleteDialogFirst_Data         ; $502C
@@ -4783,7 +4774,7 @@ Sfx3_Data_5032::
 ; Listed in: Sfx3_StepTbl
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 03 (table $4306). Named after the caller of its id
-; (SFX3_SPACE_FEVER_BOSS_HIT, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX3_SPACE_FEVER_BOSS_HIT, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_03_SpaceFeverBossHit::
     ld hl, wSndSfx3 + $4                          ; $5037
     inc [hl]                                      ; $503A
@@ -4820,7 +4811,7 @@ jr_01f_504e:
 ; Listed in: Sfx3_InitTbl
 ; ================================================================================================================
 ; C: channel-3 effect init handler of ids 03 (table $42F2). Named after the caller of its id
-; (SFX3_SPACE_FEVER_BOSS_HIT, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX3_SPACE_FEVER_BOSS_HIT, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Init_03_SpaceFeverBossHit::
     call Sfx3_Begin_Wave51D5                      ; $5051
     ld a, $f0                                     ; $5054
@@ -4851,7 +4842,7 @@ Sfx3_Data_505F::
 ; Listed in: Sfx3_StepTbl
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 02 (table $4306). Named after the caller of its id
-; (SFX3_MAIN_MENU_VIEW_ARCADE, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX3_MAIN_MENU_VIEW_ARCADE, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_02_MainMenuViewArcade::
     ld hl, wSndSfx3 + $4                          ; $5064
     inc [hl]                                      ; $5067
@@ -4897,7 +4888,7 @@ jr_01f_5085:
 ; Listed in: Sfx3_InitTbl
 ; ================================================================================================================
 ; C: channel-3 effect init handler of ids 02 (table $42F2). Named after the caller of its id
-; (SFX3_MAIN_MENU_VIEW_ARCADE, sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; (SFX3_MAIN_MENU_VIEW_ARCADE, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Init_02_MainMenuViewArcade::
     call Sfx3_Begin_Wave5205                      ; $5088
     ld a, $e0                                     ; $508B
@@ -4921,9 +4912,9 @@ Sfx3_Data_5096::
 ; ================================================================================================================
 ; Sfx3_Step_04
 ; Channel-3 sound effect step handler of $04 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
-; until it stops. Id $04: no caller and no list: named by its channel and id only (owner rule: no ear review);
-; owner by ear: unsure; no answer ; final: no request site, in none of the six sound lists and never run in an
-; organic run of the v8 corpus.
+; until it stops. Id $04: no caller and no list: named by its channel and id only (no ear review); by ear: unsure;
+; no answer ; final: no request site, in none of the six sound lists and never run in an organic run of the v8
+; corpus.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4950,9 +4941,9 @@ Sfx3_Step_04::
 ; ================================================================================================================
 ; Sfx3_Step_04_WriteNR33
 ; Channel-3 sound effect step handler of $04 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
-; until it stops. Id $04: no caller and no list: named by its channel and id only (owner rule: no ear review);
-; owner by ear: unsure; no answer ; final: no request site, in none of the six sound lists and never run in an
-; organic run of the v8 corpus.
+; until it stops. Id $04: no caller and no list: named by its channel and id only (no ear review); by ear: unsure;
+; no answer ; final: no request site, in none of the six sound lists and never run in an organic run of the v8
+; corpus.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sfx3_Step_01_MainMenuShoot
 ; ================================================================================================================
@@ -4970,15 +4961,15 @@ jr_01f_50b2:
 ; ================================================================================================================
 ; Sfx3_Init_04
 ; Channel-3 sound effect init handler of $04 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
-; and counters. Id $04: no caller and no list: named by its channel and id only (owner rule: no ear review); owner
-; by ear: unsure; no answer ; final: no request site, in none of the six sound lists and never run in an organic
-; run of the v8 corpus.
+; and counters. Id $04: no caller and no list: named by its channel and id only (no ear review); by ear: unsure;
+; no answer ; final: no request site, in none of the six sound lists and never run in an organic run of the v8
+; corpus.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51E5
 ; Writes: wSndSfx3
 ; Listed in: Sfx3_InitTbl
 ; ================================================================================================================
-; C: channel-3 effect init handler of ids 04 (table $42F2). Owner (review page, by ear): sfx3 04: unsure.
+; C: channel-3 effect init handler of ids 04 (table $42F2). Review page, by ear: sfx3 04: unsure.
 Sfx3_Init_04::
     call Sfx3_Begin_Wave51E5                      ; $50B6
     ld a, $60                                     ; $50B9
@@ -5009,7 +5000,7 @@ Sfx3_Data_50C4::
 ; Listed in: Sfx3_StepTbl
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 01 (table $4306). Named after the caller of its id (SFX3_MAIN_MENU_SHOOT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_01_MainMenuShoot::
     ld hl, wSndSfx3 + $4                          ; $50C9
     inc [hl]                                      ; $50CC
@@ -5043,7 +5034,7 @@ Sfx3_Step_01_MainMenuShoot::
 ; Listed in: Sfx3_InitTbl
 ; ================================================================================================================
 ; C: channel-3 effect init handler of ids 01 (table $42F2). Named after the caller of its id (SFX3_MAIN_MENU_SHOOT,
-; sound_names_jp.csv; owner rule: sounds are tagged by function / caller, not by ear).
+; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Init_01_MainMenuShoot::
     call Sfx3_Begin_Wave5205                      ; $50E2
     ld a, $10                                     ; $50E5
@@ -7615,8 +7606,8 @@ Song46_UserMapScrollOut_Pat592D::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 2D. Owner (review page, by ear): music 2D: Ball BGM (sure); C: the Japanese bytes with
-; relocated pointers only (every differing byte is in a word that maps through the byte map)
+; C: header of song id 2D. Review page, by ear: music 2D: Ball BGM (sure); C: the Japanese bytes with relocated
+; pointers only (every differing byte is in a word that maps through the byte map)
 Song2D_Hdr::
     db $12
     db $8b
@@ -7925,8 +7916,8 @@ Song2D_Pat59CE::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song ids 19 2A. Owner (review page, by ear): music 2A: Jambo Nintendo ! (sure); C: the Japanese bytes
-; with relocated pointers only (every differing byte is in a word that maps through the byte map)
+; C: header of song ids 19 2A. Review page, by ear: music 2A: Jambo Nintendo ! (sure); C: the Japanese bytes with
+; relocated pointers only (every differing byte is in a word that maps through the byte map)
 Song19_Hdr::
     db $fc
     db $8b
@@ -8328,9 +8319,8 @@ Song45_EraseJingle_Pat5AF5::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 30. Owner (review page, by ear): music 30: Who are you running from 2 / error message (sure);
-; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
-; map)
+; C: header of song id 30. Review page, by ear: music 30: Who are you running from 2 / error message (sure); C: the
+; Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map)
 Song30_Hdr::
     db $fc
     db $82
@@ -10093,9 +10083,9 @@ Song1B_Pat603B::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song ids 11 44. Owner (review page, by ear): music 44: used - credits, short; the header is shared with
-; id 11; the callers of 44 are Mode0E_State06_ExchangeSetup / State0A_ExchangeSetupB, so the same tune is used both
-; for the short credits and in the link exchange; name kept.; C: the ...
+; C: header of song ids 11 44. Review page, by ear: music 44: used - credits, short; the header is shared with id 11;
+; the callers of 44 are Mode0E_State06_ExchangeSetup / State0A_ExchangeSetupB, so the same tune is used both for the
+; short credits and in the link exchange; name kept.; C: the Japanese ...
 Song11_Jingle_Hdr::
     db $00
     db $76
@@ -17379,9 +17369,9 @@ Song33_Pat7130::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 32. Owner (review page, by ear): music 32: used - Space fever main theme during gameplay; NOT
-; the same as the name, which comes from the callers SpaceFever_Boss_EndA (2 static callers): the owner hears the main
-; theme, the callers sit at the boss end; name kept, to be settled. The ...
+; C: header of song id 32. Review page, by ear: music 32: used - Space fever main theme during gameplay; NOT the same
+; as the name, which comes from the callers SpaceFever_Boss_EndA (2 static callers): by ear it is the main theme, the
+; callers sit at the boss end; name kept, to be settled. The request in ...
 Song32_SpaceFeverMainAfterBoss_Hdr::
     db $00
     db $8b
@@ -18901,9 +18891,8 @@ Song24_Stamp_Pat749B::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 28. Owner (review page, by ear): music 28: Who are you running from 1 / error message (sure);
-; C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte
-; map)
+; C: header of song id 28. Review page, by ear: music 28: Who are you running from 1 / error message (sure); C: the
+; Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map)
 Song28_Hdr::
     db $00
     db $82
@@ -18962,9 +18951,9 @@ Song28_Trk2List::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song ids 08 0D 1A. Owner (review page, by ear): music 08: used - Printer waiting jingle during multiple
-; print selection; kept: the name comes from the screens that call ids 08 / 0D / 1A.; C: the Japanese bytes with
-; relocated pointers only (every differing byte is in a word that maps ...
+; C: header of song ids 08 0D 1A. Review page, by ear: music 08: used - Printer waiting jingle during multiple print
+; selection; kept: the name comes from the screens that call ids 08 / 0D / 1A.; C: the Japanese bytes with relocated
+; pointers only (every differing byte is in a word that maps through the ...
 Song08_TimerPrintOpt_Hdr::
     db $00
     db $8b
@@ -19248,9 +19237,9 @@ Song04_Shutterbug_Pat7550::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 27. Owner (review page, by ear): music 27: used - jingle during waiting time when the game boy
-; printer is busy printing; consistent with the caller Mode1D_State05_SendPrint.; C: the Japanese bytes with relocated
-; pointers only (every differing byte is in a word that maps through ...
+; C: header of song id 27. Review page, by ear: music 27: used - jingle during waiting time when the game boy printer
+; is busy printing; consistent with the caller Mode1D_State05_SendPrint.; C: the Japanese bytes with relocated
+; pointers only (every differing byte is in a word that maps through the byte ...
 Song27_TransferPrint_Hdr::
     db $00
     db $8b
@@ -21078,9 +21067,9 @@ Song2E_Pat7AAD::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song ids 1C 47. Owner (review page, by ear): music 47: unused - classical music theme (mozart ?); id 47
-; shares this header with id 1C; 47 is only in the slide-show music list (#13).; C: the Japanese bytes with relocated
-; pointers only (every differing byte is in a word that maps through ...
+; C: header of song ids 1C 47. Review page, by ear: music 47: unused - classical music theme (mozart ?); id 47 shares
+; this header with id 1C; 47 is only in the slide-show music list (#13).; C: the Japanese bytes with relocated
+; pointers only (every differing byte is in a word that maps through the byte ...
 Song1C_Hdr::
     db $00
     db $9b
@@ -22593,8 +22582,8 @@ Song22_Pat7EE8::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 1F. Owner (review page, by ear): music 1F: From space Fever (likely); C: the Japanese bytes
-; with relocated pointers only (every differing byte is in a word that maps through the byte map)
+; C: header of song id 1F. Review page, by ear: music 1F: From space Fever (likely); C: the Japanese bytes with
+; relocated pointers only (every differing byte is in a word that maps through the byte map)
 Song1F_Hdr::
     db $00
     db $76
@@ -22716,9 +22705,9 @@ Song1F_Pat7F20::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 48. Owner (review page, by ear): music 48: known - error message, incomplete; confirmed the
-; earlier answer (error message, incomplete).; C: the Japanese bytes with relocated pointers only (every differing
-; byte is in a word that maps through the byte map)
+; C: header of song id 48. Review page, by ear: music 48: known - error message, incomplete; confirmed the earlier
+; answer (error message, incomplete).; C: the Japanese bytes with relocated pointers only (every differing byte is in
+; a word that maps through the byte map)
 Song48_ErrorIncomplete_Hdr::
     db $00
     db $8b
@@ -22739,9 +22728,9 @@ Song48_ErrorIncomplete_Hdr::
 ; Data: 2 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop). Owner (review page, by ear): music 48:
-; known - error message, incomplete.; C: the Japanese bytes with relocated pointers only (every differing byte is in a
-; word that maps through the byte map)
+; C: pattern list of track 2 (word hi $00 = song end; $FFxx + word = loop). Review page, by ear: music 48: known -
+; error message, incomplete.; C: the Japanese bytes with relocated pointers only (every differing byte is in a word
+; that maps through the byte map)
 Song48_ErrorIncomplete_Trk2List::
     db $3b
     db $7f
@@ -22753,9 +22742,9 @@ Song48_ErrorIncomplete_Trk2List::
 ; Data: 4 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop). Owner (review page, by ear): music 48:
-; known - error message, incomplete.; C: the Japanese bytes with relocated pointers only (every differing byte is in a
-; word that maps through the byte map)
+; C: pattern list of track 1 (word hi $00 = song end; $FFxx + word = loop). Review page, by ear: music 48: known -
+; error message, incomplete.; C: the Japanese bytes with relocated pointers only (every differing byte is in a word
+; that maps through the byte map)
 Song48_ErrorIncomplete_Trk1List::
     db $47
     db $7f

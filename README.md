@@ -16,7 +16,7 @@ Then, parallel to all this, LLMs arrived. By early 2026, they had become reliabl
 So, here is the project. Like all my previous work, it will be improved step by step—and as always, take it for what it is: free, passionate, and built for the love of documenting cryptic things. Not satisfied by the project because you consider it as a fake hacking because of A.I.? Just move on. I have no interest in turning this into a pissing contest.
 
 ### Project summary
-**The ROMs and their levels** (levels: `HOWTO_NEW_ROM.md` section 0; what is left for each level, and in which order: [`ROADMAP.md`](ROADMAP.md)). The ROMs are not in the repository (the owner supplies them outside it); each is rebuilt byte-exact from its source tree (Building, below). What each ROM holds is on four pages: [ROM layout](docs/rom_layout.md), [ROM coverage](docs/rom_coverage.md), [Unused content and trivia](docs/unused_and_trivia.md), [Screens reached in BGB](docs/screens_bgb.md).
+**The ROMs and their levels** (levels: `HOWTO_NEW_ROM.md` section 0; what is left for each level, and in which order: [`ROADMAP.md`](ROADMAP.md)). The ROMs are not in the repository (they are supplied outside it); each is rebuilt byte-exact from its source tree (Building, below). What each ROM holds is on four pages: [ROM layout](docs/rom_layout.md), [ROM coverage](docs/rom_coverage.md), [Unused content and trivia](docs/unused_and_trivia.md), [Screens reached in BGB](docs/screens_bgb.md).
 
 *Levels* (each one needs the ones before it; full definitions and tests in `HOWTO_NEW_ROM.md` section 0): **L0** the disassembly reassembles to the original ROM, byte for byte; **L1** every byte is typed (code, data, text, padding); **L2** all code is proven by a static trace (no unresolved jump) and the ROM is run in emulators to observe it (the share of instructions that ran is measured, not required to be 100 %); **L3** every routine and asset has a name with its evidence; **L4** RAM variables and constants are named in the source; **L5** a source tree that can be built and edited; **L6** full understanding: comments, texts decoded, names validated.
 
@@ -58,7 +58,7 @@ Pocket Camera Prototype (Japan) ("DEBAGAME"), the header-patched copy for BGB:
 
 This project so proposes a disassembly of the Game Boy Camera / Pocket Camera ROMs. The Japanese Rev A ROM is disassembled first; the international, Gold, Hello Kitty and prototype ROMs follow with the same tools. Work in progress, stay tuned.
 
-The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), with the owner's checks and answers; an address written `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen (`0x4000-0x7FFF` for banks 1 and up, `0x0000-0x3FFF` for bank 0; file offset `BB × 0x4000 + AAAA − 0x4000`, bank 0: `AAAA`); findings tagged **C** were confirmed in code, in BGB or by the owner on real hardware, **I** are inferred, **?** are open; a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), checked on real hardware; an address written `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen (`0x4000-0x7FFF` for banks 1 and up, `0x0000-0x3FFF` for bank 0; file offset `BB × 0x4000 + AAAA − 0x4000`, bank 0: `AAAA`); findings tagged **C** were confirmed in code, in BGB or on real hardware, **I** are inferred, **?** are open; a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
 ## Contents
@@ -70,11 +70,11 @@ The work is produced by AI (Claude), from reading the code and running it in emu
 | [`docs/19_sensor_guide.md`](docs/19_sensor_guide.md) | **The sensor guide**: what the camera does with its M64282FP sensor (factory calibration, sanity check, boot re-calibration, auto-exposure, dither matrix) and how to do the same in GBDK-2020, with C code for every step |
 | [`docs/21_pandocs_crosscheck.md`](docs/21_pandocs_crosscheck.md) | **Crosschecking with Pan Docs (gbdev)**: every claim of the project checked against [Pan Docs](https://gbdev.io/pandocs/) (camera, printer, link): where they agree, what the project corrected, and where the project's evidence differs from Pan Docs |
 | [`tools/`](tools/) | the pipeline: static tracer, symbol-file builder, source generator, RAM / constant / state / charmap generators, comment layers, doubts list, consistency checker |
-| [`sensor/`](sensor/) | the sensor: calibration saves, BGB sensor recordings, the owner's bus recordings of two real cameras with their raw logic-analyser captures (`recordings/`, docs §18.16) |
-| [`link_protocol/`](link_protocol/) | the Game Link Cable: the owner's logic-analyser captures of real Game Boys (`real_datalogs/`: two cameras, a camera and a printer; docs §14.10, §17.11) and byte logs between two emulated cameras (`sniff_logs/`) |
+| [`sensor/`](sensor/) | the sensor: calibration saves, BGB sensor recordings, bus recordings of two real cameras with their raw logic-analyser captures (`recordings/`, docs §18.16) |
+| [`link_protocol/`](link_protocol/) | the Game Link Cable: logic-analyser captures of real Game Boys (`real_datalogs/`: two cameras, a camera and a printer; docs §14.10, §17.11) and byte logs between two emulated cameras (`sniff_logs/`) |
 | [`coverage/`](coverage/) | the project's own emulator core, fuzzer and coverage results |
 | [`tcrf_check/`](tcrf_check/) | the checklist of what the TCRF pages document, the pictures that answer its rows, the picture-matching tools |
-| [`source/`](source/) | the owner's material: source pack, Spriters Resource sheets, the cameras' SRAM summary |
+| [`source/`](source/) | source material: source pack, Spriters Resource sheets, the cameras' SRAM summary |
 | [`research/`](research/) | side research beside the disassembly: [`Glitch_festival/`](research/Glitch_festival/) (glitches and crashes triggered by a save) and [`ROM_Chip_decapping/`](research/ROM_Chip_decapping/) (die photos of an MX23C8004 mask ROM, and the prototype ROM drawn on its cell layout) |
 | [`ROADMAP.md`](ROADMAP.md) | what is left for each ROM |
 | [`HOWTO_NEW_ROM.md`](HOWTO_NEW_ROM.md), [`skills/`](skills/) | the method (levels L0-L6) for the next ROM |

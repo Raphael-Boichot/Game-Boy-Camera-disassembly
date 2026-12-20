@@ -98,7 +98,7 @@ Map_23_6B50_Mode05_StampWindow_State00::
 ; Data: 224 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 224 bytes (23:6C70-6D4F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 224 bytes (23:6C70-6D4F) that no run reads or executes and that no code names
 Leftover_23_6C70::
     db $82, $83, $7e, $7e, $a0, $a1, $a2, $a3, $a4, $7e, $b9, $ba, $bb, $bc, $bd, $7e
     db $7e, $93, $94, $95, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff

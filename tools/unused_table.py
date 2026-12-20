@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The unused bytes of each ROM in two categories (owner): documented by TCRF, or not documented by TCRF.
+"""The unused bytes of each ROM in two categories: documented by TCRF, or not documented by TCRF.
 
   tools/unused_table.py [--tag jp|us|gold|kitty|proto ...] [--check]
 
@@ -9,10 +9,10 @@ label of the bank, as tools/rom_layout_map.py counts it), its kind (code: proven
              the page and its section (TCRF is credited only there: the repository holds no copy of TCRF's pages or pictures, only links)
   not_tcrf   unused in this build and not documented by TCRF: found by this project
 Unused = the name says so: `Unused_*` or `*_Unused*` (code or data this build never runs or reads, docs §16.24), `Leftover_*` (Hello Kitty and the
-prototype: bytes nothing in the build reads, owner rule), the names a TCRF row matches (they are unused by that row), and for
+prototype: bytes nothing in the build reads), the names a TCRF row matches (they are unused by that row), and for
 the Japanese ROM the really unused assets of docs §16.24 (roms/jp_rev_a/experiments/unidentified/really_unused.csv, tiers 'no loader', 'never
 shown', 'forced only'), and the prototype's assets named from the older builds' tables that this build neither copies nor reads.
-An asset goes with its tile map (owner): a map that draws the tiles of a TCRF-documented asset is tcrf (its row in
+An asset goes with its tile map: a map that draws the tiles of a TCRF-documented asset is tcrf (its row in
 tcrf_check/tcrf_documented.csv says which tiles it draws).
 A copy or part of a TCRF-documented block is tcrf; a variant (`_Variant`: an edited version, not the content TCRF shows) is not_tcrf.
 tools/rom_layout_map.py reads the table and outlines both categories on the layout picture of the ROM.

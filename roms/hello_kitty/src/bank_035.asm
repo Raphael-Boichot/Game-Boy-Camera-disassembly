@@ -342,11 +342,11 @@ Src_35_7BB8_Mode06_Printing_State0D::
 ; ================================================================================================================
 ; Leftover_35_7DDD
 ; Hello Kitty Pocket Camera: Leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code names
 Leftover_35_7DDD::
     db $00, $01, $02, $03, $04, $05, $06, $07, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $08, $09, $0a, $0b, $0c, $0d, $00, $00, $00, $00
@@ -372,11 +372,11 @@ Gfx_35_7E60_Mode02_TakePhotos_State01::
 ; ================================================================================================================
 ; Leftover_35_7EED
 ; Hello Kitty Pocket Camera: Leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code
-; names (owner rule). (I)
+; names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code names
 Leftover_35_7EED::
     db $00, $01, $02, $03, $04, $05, $06, $07, $08, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $09, $0a, $0b, $0c, $0d, $0e, $0f, $10, $00, $00, $00

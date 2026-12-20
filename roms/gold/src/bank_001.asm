@@ -6510,8 +6510,8 @@ OamList_B01_4000_E7::
 ; Data: 16 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: OAM metasprite list (bank 01 is all sprite layout, owner); EditMenu_DrawBlinker reads all of it in this build
-; (coverage read sites); same bytes at the same address in the international ROM
+; C: OAM metasprite list (bank 01 is all sprite layout); EditMenu_DrawBlinker reads all of it in this build (coverage
+; read sites); same bytes at the same address in the international ROM
 OamList_01_5AEA_EditMenu_DrawBlinker::
     db $1d, $2c, $10, $10
 

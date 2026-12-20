@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The owner's raw logic-analyser captures of the sensor bus (sensor/recordings/camera1_2024/*.sal and camera2/*.sal; added) against
+"""The raw logic-analyser captures of the sensor bus (sensor/recordings/camera1_2024/*.sal and camera2/*.sal; added) against
 this repository's sensor rows and the cores' sensor model.
 
   tools/sensor_sal_check.py [--out sensor/real_datalogs_captures.csv] [--report sensor/real_datalogs_check.txt]
@@ -67,13 +67,13 @@ def captures(path):
 W = csv.writer(open(a.out, 'w', newline=''), lineterminator='\n')
 W.writerow(['capture', 'n', 't_start_s', 'reg0', 'reg1', 'C', 'P', 'M', 'X', 'reg7', 'N', 'VH', 'reset_to_start_us', 'start_to_read_us', 'read_us',
             'read_xck', 'reset_to_read_end_mcycles_minus_16C', 'workbook_row_equal'])
-rep = ['Raw sensor-bus captures of cameras 1 and 2 (sensor/recordings/*/*.sal, the owner) against sensor/*_rows.csv and the cores\' sensor model',
+rep = ['Raw sensor-bus captures of cameras 1 and 2 (sensor/recordings/*/*.sal) against sensor/*_rows.csv and the cores\' sensor model',
        '(tools/sensor_sal_check.py; written by it).', '']
 allc = []
 for path in sorted(glob.glob(os.path.join(SD, 'recordings', '*', '*.sal'))):
     name = os.path.relpath(path, os.path.join(SD, 'recordings'))[:-4]; cap = captures(path); ref = rows_of(ROWS[name])
     eq = 0; tups = [tuple(k['regs'][r] for r in range(8)) for k in cap]
-    # the workbook may start later than the capture (the owner exported a window): the offset where its rows line up best
+    # the workbook may start later than the capture (a window was exported): the offset where its rows line up best
     off = max(range(max(1, len(cap) - len(ref) + 1)), key=lambda o: sum(x == y for x, y in zip(tups[o:], ref)))
     for i, k in enumerate(cap):
         g = k['regs']; C = (g[2] << 8) | g[3]; tup = tups[i]

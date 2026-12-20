@@ -1018,9 +1018,9 @@ Lcd_On::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
-; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Irq_DisableVBlank (00:03D4) is I;
-; that something is never used rests on the absence of evidence (the ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
+; routine of this build names it; evidence I: the Japanese label Unused_Irq_DisableVBlank (00:03D4) is I; that
+; something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Irq_DisableVBlank::
     ldh a, [rIE]                                  ; $03D4
     res 0, a                                      ; $03D6
@@ -1035,9 +1035,9 @@ Unused_Irq_DisableVBlank::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
-; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Irq_EnableVBlank (00:03DB) is I;
-; that something is never used rests on the absence of evidence (the ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
+; routine of this build names it; evidence I: the Japanese label Unused_Irq_EnableVBlank (00:03DB) is I; that
+; something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Irq_EnableVBlank::
     ldh a, [rIE]                                  ; $03DB
     set 0, a                                      ; $03DD
@@ -1648,9 +1648,9 @@ jr_000_0593:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
-; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Delay_Short (00:057F) is I; that
-; something is never used rests on the absence of evidence (the Japanese ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
+; routine of this build names it; evidence I: the Japanese label Unused_Delay_Short (00:057F) is I; that something is
+; never used rests on the absence of evidence (the Japanese convention)
 Unused_Delay_Short::
     ld a, $02                                     ; $05A2
 
@@ -2105,8 +2105,8 @@ jr_000_071b:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code
-; tagged unused (owner decision, README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Unused_Vram_CopyFromBank_8 (00:069F) is I; that something is ...
+; tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label
+; Unused_Vram_CopyFromBank_8 (00:069F) is I; that something is never used rests on ...
 Unused_Vram_CopyFromBank_8::
     bit 7, h                                      ; $0734
     jr nz, jr_000_0747                            ; $0736
@@ -2312,9 +2312,9 @@ jr_000_07dd:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
-; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_OrByteSafe (00:0751) is I;
-; that something is never used rests on the absence of evidence (the ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
+; routine of this build names it; evidence I: the Japanese label Unused_Vram_OrByteSafe (00:0751) is I; that something
+; is never used rests on the absence of evidence (the Japanese convention)
 Unused_Vram_OrByteSafe::
     push af                                       ; $07E6
     call Vram_WaitHBlank                          ; $07E7
@@ -2339,9 +2339,9 @@ jr_000_07ed:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
-; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_AndByteSafe (00:0762) is I;
-; that something is never used rests on the absence of evidence (the ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
+; routine of this build names it; evidence I: the Japanese label Unused_Vram_AndByteSafe (00:0762) is I; that
+; something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Vram_AndByteSafe::
     push af                                       ; $07F7
     call Vram_WaitHBlank                          ; $07F8
@@ -2366,9 +2366,9 @@ jr_000_07fe:
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).;
-; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Vram_ReadByteSafe (00:0773) is I;
-; that something is never used rests on the absence of evidence (the ...
+; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
+; routine of this build names it; evidence I: the Japanese label Unused_Vram_ReadByteSafe (00:0773) is I; that
+; something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Vram_ReadByteSafe::
     call Vram_WaitHBlank                          ; $0808
     call Vram_WaitHBlankLine                      ; $080B
@@ -2395,8 +2395,8 @@ jr_000_080e:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; posts the word-copy request in chunks and waits for each. Dead-code root: nothing calls it;
-; assembled as code tagged unused (owner decision, README 13.6).; L3 unref: no routine of this build names it;
-; evidence I: the Japanese label Unused_Vram_CopyViaVBlank (00:0781) is I; that ...
+; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the
+; Japanese label Unused_Vram_CopyViaVBlank (00:0781) is I; that something is never ...
 Unused_Vram_CopyViaVBlank::
     bit 7, h                                      ; $0816
     jr nz, jr_000_0829                            ; $0818
@@ -4415,7 +4415,7 @@ Gfx_WipeTile::
 ; Listed in: Irq_Serial_HandlerTable
 ; ================================================================================================================
 ; C: developers' name SIOINT (the prototype's older builds, printer library at 2C:6AD5, the code the same; alias, I
-; for this ROM, owner); serial interrupt body of the printer driver
+; for this ROM); serial interrupt body of the printer driver
 Prn_SerialIrq::
     push af                                       ; $0FAB
     ldh a, [rSC]                                  ; $0FAC
@@ -4452,7 +4452,7 @@ jr_000_0fc0:
 ; Takes the address of: wPrnPollCnt
 ; ================================================================================================================
 ; C: developers' name SIOWATCHDOG (the prototype's older builds, printer library at 2C:6AEC, the code 97 % the same;
-; alias, I for this ROM, owner); every 6th VBlank sends the status poll when the printer is idle
+; alias, I for this ROM); every 6th VBlank sends the status poll when the printer is idle
 Prn_VBlankPoll::
     ld a, [wPrnState]                             ; $0FC2
     cp $01                                        ; $0FC5
@@ -6396,7 +6396,7 @@ jr_000_186a:
 ; Reads: wPrnAbort, wPrnChkIdx, wPrnDataDone, wPrnHdrDone, wPrnState, wPrnSyncDone
 ; ================================================================================================================
 ; C: developers' name SIOPROC (the prototype's older builds, printer library at 2C:6B0B, the code the same; alias, I
-; for this ROM, owner); one serial IRQ step of the printer packet state machine
+; for this ROM); one serial IRQ step of the printer packet state machine
 Prn_SerialStep::
     ld a, [wPrnAbort]                             ; $1871
     and a                                         ; $1874
@@ -6454,7 +6454,7 @@ jr_000_18ac:
 ; Takes the address of: wPrnTxIdx
 ; ================================================================================================================
 ; C: developers' name PREAMBLETRANS (the prototype's older builds, printer library at 2C:6B49, the code the same;
-; alias, I for this ROM, owner); sends $88 $33
+; alias, I for this ROM); sends $88 $33
 Prn_SendSyncByte::
     ld hl, wPrnTxIdx                              ; $18AF
     ld c, [hl]                                    ; $18B2
@@ -6498,7 +6498,7 @@ Prn_SendSyncByte::
 ; Takes the address of: wPrnDataDone, wPrnHdrDone, wPrnTxIdx
 ; ================================================================================================================
 ; C: developers' name TRANSMIT (the prototype's older builds, printer library at 2C:6B6E, the code 95 % the same;
-; alias, I for this ROM, owner); sends one header/data byte and adds it to the checksum
+; alias, I for this ROM); sends one header/data byte and adds it to the checksum
 Prn_SendPacketByte::
     ; Send the byte, add it to the checksum.
     ld a, [wPrnTxIdx]                             ; $18D4
@@ -6619,7 +6619,7 @@ jr_000_1968:
 ; Writes: wPrnSrcPtr, wPrnTargetLen
 ; ================================================================================================================
 ; C: developers' name FORRETRY_DATATRANS (the prototype's older builds, printer library at 2C:6C0F, the code the same;
-; alias, I for this ROM, owner); restores length and pointer for the next section
+; alias, I for this ROM); restores length and pointer for the next section
 Prn_RestoreHeaderPtr::
     ld a, [wPrnHdrLen]                            ; $1975
     ld [wPrnTargetLen], a                         ; $1978
@@ -6642,7 +6642,7 @@ Prn_RestoreHeaderPtr::
 ; Takes the address of: wPrnChecksum, wPrnChkIdx
 ; ================================================================================================================
 ; C: developers' name TRANSCHECKSUM (the prototype's older builds, printer library at 2C:6C28, the code the same;
-; alias, I for this ROM, owner)
+; alias, I for this ROM)
 Prn_SendChecksumByte::
     ld c, a                                       ; $198E
     ld b, $00                                     ; $198F
@@ -6671,7 +6671,7 @@ Prn_SendChecksumByte::
 ; Takes the address of: wPrnTrailCnt
 ; ================================================================================================================
 ; C: developers' name TRANSDUMMY (the prototype's older builds, printer library at 2C:6C3F, the code the same; alias,
-; I for this ROM, owner); two dummy bytes after the checksum; reads device id
+; I for this ROM); two dummy bytes after the checksum; reads device id
 Prn_SendTrailerByte::
     ldh a, [rSB]                                  ; $19A5
     ld [wPrnDevId], a                             ; $19A7
@@ -6703,7 +6703,7 @@ Prn_SendTrailerByte::
 ; Writes: wPrinterPrevStatus, wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name GETPRINTERSTATUS (the prototype's older builds, printer library at 2C:6C59, the code 90 % the
-; same; alias, I for this ROM, owner); end of packet: stores the status byte and sets the engine state
+; same; alias, I for this ROM); end of packet: stores the status byte and sets the engine state
 Prn_ReceiveStatus::
     ld a, [wPrnPktType]                           ; $19BF
     ld [wPrnLastType], a                          ; $19C2
@@ -6821,7 +6821,7 @@ Prn_StopSerial2_Dead::
 ; Writes: wPrnDevId, wPrnState, wPrnStatus
 ; ================================================================================================================
 ; C: developers' name SIOINITIALIZE (the prototype's older builds, printer library at 2C:6CE5, the code 90 % the same;
-; alias, I for this ROM, owner); clears serial and state; status = $FF
+; alias, I for this ROM); clears serial and state; status = $FF
 Prn_EngineStop::
     xor a                                         ; $1A16
     ldh [rSB], a                                  ; $1A17
@@ -6844,7 +6844,7 @@ Prn_EngineStop::
 ; Writes: wPrnIrqSeen, wPrnTxBusy, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name SIOFLAGINIT (the prototype's older builds, printer library at 2C:6CFD, the code the same; alias,
-; I for this ROM, owner)
+; I for this ROM)
 Prn_ClearTxFlags::
     xor a                                         ; $1A29
     ld [wPrnTxPhase], a                           ; $1A2A
@@ -6862,7 +6862,7 @@ Prn_ClearTxFlags::
 ;     (+ 1 more)
 ; ================================================================================================================
 ; C: developers' name CLEARFLAGS (the prototype's older builds, printer library at 2C:6D07, the code 96 % the same;
-; alias, I for this ROM, owner)
+; alias, I for this ROM)
 Prn_ResetPacketState::
     xor a                                         ; $1A33
     ld [wPrnSyncDone], a                          ; $1A34
@@ -6892,7 +6892,7 @@ Prn_ResetPacketState::
 ; Reads: wPrnLastType, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name CONNECTPRN (the prototype's older builds, printer library at 2C:6D27, the code the same; alias,
-; I for this ROM, owner); queues the INITIALIZE command (A=0 ready)
+; I for this ROM); queues the INITIALIZE command (A=0 ready)
 Prn_SendInit::
     ld a, [wPrnTxBusy]                            ; $1A56
     and a                                         ; $1A59
@@ -6927,7 +6927,7 @@ jr_000_1a6b:
 ; Writes: wPrnLastType, wPrnPollCnt, wPrnState
 ; ================================================================================================================
 ; C: developers' name CHECKENDOFTRANS (the prototype's older builds, printer library at 2C:6D42, the code 81 % the
-; same; alias, I for this ROM, owner); completion routine: carry = packet must be re-sent
+; same; alias, I for this ROM); completion routine: carry = packet must be re-sent
 Prn_CheckTxDone::
     ld a, [wPrnTxPhase]                           ; $1A71
     cp $02                                        ; $1A74
@@ -7008,7 +7008,7 @@ jr_000_1ab0:
 ; Reads: wPrnBusySeen, wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name INSTRUCTPRN (the prototype's older builds, printer library at 2C:6D85, the code 94 % the same;
-; alias, I for this ROM, owner); queues the PRINT command; returns $F0 while busy
+; alias, I for this ROM); queues the PRINT command; returns $F0 while busy
 Prn_SendPrint::
     ld a, [wPrnState]                             ; $1AB4
     cp $01                                        ; $1AB7
@@ -7376,7 +7376,7 @@ jr_000_1c14:
 ; Reads: wPrnState, wPrnStatus, wPrnTxBusy
 ; ================================================================================================================
 ; C: developers' name NULTRANSPRN (the prototype's older builds, printer library at 2C:6EE9, the code the same; alias,
-; I for this ROM, owner); queues the INQUIRY command (status poll)
+; I for this ROM); queues the INQUIRY command (status poll)
 Prn_SendInquiry::
     ld a, [wPrnState]                             ; $1C20
     cp $01                                        ; $1C23
@@ -7423,7 +7423,7 @@ jr_000_1c3c:
 ; Writes: wPrnHasData, wPrnHdrLen, wPrnHdrPtr, wPrnPktType, wPrnSrcPtr, wPrnTargetLen, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name INITDATATRANS (the prototype's older builds, printer library at 2C:6F11, the code the same;
-; alias, I for this ROM, owner); A = type
+; alias, I for this ROM); A = type
 Prn_QueuePacket::
     ld [wPrnPktType], a                           ; $1C48
     ld a, d                                       ; $1C4B
@@ -7456,7 +7456,7 @@ Prn_QueuePacket::
 ; Address taken by: Prn_SendSyncByte, Prn_StartTransmit
 ; ================================================================================================================
 ; C: developers' name PREAMBLEDATA (the prototype's older builds, printer library at 2C:6F3C, the code the same;
-; alias, I for this ROM, owner); $88 $33
+; alias, I for this ROM); $88 $33
 Prn_SyncBytes::
     dw $3388
 
@@ -7469,7 +7469,7 @@ Prn_SyncBytes::
 ; Address taken by: Prn_QueueInit
 ; ================================================================================================================
 ; C: developers' name PACKET1 (the prototype's older builds, printer library at 2C:6F3E, the code the same; alias, I
-; for this ROM, owner); INITIALIZE packet
+; for this ROM); INITIALIZE packet
 Prn_PktInit::
     db $01, $00, $00, $00, $01, $00, $00, $00
 
@@ -7482,7 +7482,7 @@ Prn_PktInit::
 ; Address taken by: Prn_QueuePrint
 ; ================================================================================================================
 ; C: developers' name PACKET2 (the prototype's older builds, printer library at 2C:6F46, the code the same; alias, I
-; for this ROM, owner); PRINT header bytes
+; for this ROM); PRINT header bytes
 Prn_PktPrintHdr::
     db $02, $00, $04, $00
 
@@ -7495,7 +7495,7 @@ Prn_PktPrintHdr::
 ; Address taken by: Prn_QueueData, Prn_QueueDataEnd
 ; ================================================================================================================
 ; C: developers' name PACKET6 (the prototype's older builds, printer library at 2C:6F4A, the code the same; alias, I
-; for this ROM, owner); empty DATA packet (end of data)
+; for this ROM); empty DATA packet (end of data)
 Prn_PktDataEnd::
     db $04, $00, $00, $00, $04, $00, $00, $00
 
@@ -7507,7 +7507,7 @@ Prn_PktDataEnd::
 ; Address taken by: Unused_Prn_QueueBreak
 ; ================================================================================================================
 ; C: developers' name PACKET4 (the prototype's older builds, printer library at 2C:6F52, the code the same; alias, I
-; for this ROM, owner)
+; for this ROM)
 Prn_PktBreak::
     db $08, $00, $00, $00, $08, $00, $00, $00
 
@@ -7519,7 +7519,7 @@ Prn_PktBreak::
 ; Address taken by: Prn_QueueInquiry
 ; ================================================================================================================
 ; C: developers' name PACKET5 (the prototype's older builds, printer library at 2C:6F5A, the code the same; alias, I
-; for this ROM, owner)
+; for this ROM)
 Prn_PktInquiry::
     db $0f, $00, $00, $00, $0f, $00, $00, $00
 
@@ -7531,7 +7531,7 @@ Prn_PktInquiry::
 ; Called by: Prn_SendInit
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET1 (the prototype's older builds, printer library at 2C:6F62, the code the same;
-; alias, I for this ROM, owner)
+; alias, I for this ROM)
 Prn_QueueInit::
     ld a, $01                                     ; $1C99
     ld d, $00                                     ; $1C9B
@@ -7554,7 +7554,7 @@ Prn_QueueInit::
 ; Takes the address of: wPrnPktBuf
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the
-; same; alias, I for this ROM, owner); builds the PRINT body from sheets / margin / palette / intensity
+; same; alias, I for this ROM); builds the PRINT body from sheets / margin / palette / intensity
 Prn_QueuePrint::
     ld a, $02                                     ; $1CA6
     ld d, $00                                     ; $1CA8
@@ -7619,7 +7619,7 @@ Prn_AddToChecksumDE::
 ; Takes the address of: wPrnPktBuf
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same;
-; alias, I for this ROM, owner)
+; alias, I for this ROM)
 Prn_QueueData::
     ld a, l                                       ; $1CFD
     ld [wPrnDataPtr], a                           ; $1CFE
@@ -7654,9 +7654,8 @@ Prn_QueueData::
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendBreak_Dead
 ; ================================================================================================================
-; I: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).; evidence I: the
-; name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
-; convention)
+; I: Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is
+; unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Prn_QueueBreak::
     ld a, $04                                     ; $1D31
     ld d, $00                                     ; $1D33
@@ -7673,7 +7672,7 @@ Unused_Prn_QueueBreak::
 ; Called by: Prn_SendInquiry
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET5 (the prototype's older builds, printer library at 2C:700A, the code the same;
-; alias, I for this ROM, owner)
+; alias, I for this ROM)
 Prn_QueueInquiry::
     ld a, $05                                     ; $1D3E
     ld d, $00                                     ; $1D40
@@ -7691,7 +7690,7 @@ Prn_QueueInquiry::
 ; Called by: Prn_SendData_RetBusy
 ; ================================================================================================================
 ; C: developers' name PREPAREPACKET6 (the prototype's older builds, printer library at 2C:7017, the code 91 % the
-; same; alias, I for this ROM, owner)
+; same; alias, I for this ROM)
 Prn_QueueDataEnd::
     ld a, $06                                     ; $1D4B
     ld d, $01                                     ; $1D4D
@@ -7704,13 +7703,12 @@ Prn_QueueDataEnd::
 ; ================================================================================================================
 ; Unused_Prn_Ret
 ; Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as
-; code tagged unused (owner decision, README 13.6).
+; code tagged unused (README 13.6).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README 13.6).; evidence I: the
-; name says it is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese
-; convention)
+; I: Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is
+; unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
 Unused_Prn_Ret::
     ret                                           ; $1D58
 
@@ -7728,7 +7726,7 @@ Unused_Prn_Ret::
 ; Writes: wPrnLastType, wPrnState, wPrnTxBusy, wPrnTxIdx, wPrnTxPhase
 ; ================================================================================================================
 ; C: developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same;
-; alias, I for this ROM, owner); starts the queued packet and sends the first sync byte
+; alias, I for this ROM); starts the queued packet and sends the first sync byte
 Prn_StartTransmit::
     ld a, [wPrnState]                             ; $1D59
     cp $01                                        ; $1D5C
@@ -11501,13 +11499,13 @@ jr_000_2f76:
 ; ================================================================================================================
 ; Unused_Delay_BC
 ; Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls
-; it; assembled as code tagged unused (owner decision, README 13.6).
+; it; assembled as code tagged unused (README 13.6).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision, README
-; 13.6).; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; I: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I:
+; the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the
+; Japanese convention)
 Unused_Delay_BC::
     dec bc                                        ; $2F84
     ld a, b                                       ; $2F85

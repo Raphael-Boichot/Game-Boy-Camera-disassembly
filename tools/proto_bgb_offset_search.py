@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""When does the prototype DEBAGAME run its black-level search? (docs §18.14, §19.9; BGB, owner's request 2026-12-20)
+"""When does the prototype DEBAGAME run its black-level search? (docs §18.14, §19.9; BGB, request 2026-12-20)
 
   tools/proto_bgb_offset_search.py PROTO_BGB.gb [SCENARIO ...]
 

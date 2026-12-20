@@ -35,8 +35,8 @@ Gfx_27_4800_Mode1D_State01_LoadScreen::
 ; Listed in: Credits_NishimuraDanceFrameTbl
 ; ================================================================================================================
 ; C: frame 2 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
-; attribution found on the web is an error: owner) of the short credits: {lo,hi,bank,duration} table 09:5145 (4
-; records, 8 frames each), 0x470 bytes copied to $9000 by ...
+; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5145 (4 records, 8
+; frames each), 0x470 bytes copied to $9000 by Mode08_State17_CreditsDancingMan
 Gfx_27_4C00_CreditsNishimuraDanceFrame02::
     INCBIN "data/bank_27/Gfx_27_4C00_CreditsNishimuraDanceFrame02.2bpp" ; $4C00, 1136 bytes
 

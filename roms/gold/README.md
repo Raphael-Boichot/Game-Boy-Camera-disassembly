@@ -30,4 +30,4 @@ Differences with the international ROM (byte diff, `difflib` per bank):
 
 **Source tree (L5).** `src/` is written by `python3 tools/make_source.py --tree gold --rom gbcam_gold.gb --check` from `gbcam_gold.sym`, the name layers and the L4 tables of `disasm/` (the same preset as the international tree, with the Gold files; `disasm/rom_operands_gold.csv` is its operand report, `disasm/rom_operands_manual_gold.csv` the one hand decision carried from the international build). `make TREE=gold check` at the top of the repository builds it to md5 `b2999cfb6dacb439f501a71f30f91762`; `tools/check_repo_consistency.py --roundtrip` checks that the tree is fresh.
 
-The ROM is not in the repository (supplied by the owner outside it; md5 `b2999cfb6dacb439f501a71f30f91762`).
+The ROM is not in the repository (supplied outside it; md5 `b2999cfb6dacb439f501a71f30f91762`).

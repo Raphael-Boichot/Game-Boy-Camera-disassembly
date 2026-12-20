@@ -130,14 +130,14 @@ HalfBits_Table::
 ; Leftover_04_4BF0_PcRam
 ; DEBAGAME prototype: Leftover PC memory: 13327 bytes (04:4BF0-7FFE), a leftover run that holds 2 strings of the
 ; development PC's RAM (msime95.ini / C:\WINDOWS\SYSTEM\KERNEL32.DLL ...); nothing in this build reads, runs or
-; explains it; only those proofs are proven, the rest of the run is taken as the same memory (owner: any sign of
-; PC memory makes the run PC memory). (I)
+; explains it; only those proofs are proven, the rest of the run is taken as the same memory (any sign of PC
+; memory makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: leftover PC memory: 13327 bytes (04:4BF0-7FFE), a leftover run that holds 2 strings of the development PC's RAM
 ; (msime95.ini / C:\WINDOWS\SYSTEM\KERNEL32.DLL ...); nothing in this build reads, runs or explains it; only those
-; proofs are proven, the rest of the run is taken as the same memory (owner: ...
+; proofs are proven, the rest of the run is taken as the same memory (any ...
 Leftover_04_4BF0_PcRam::
     db $6d, $73, $69, $6d, $65, $39, $35, $2e, $69, $6e, $69
 

@@ -63,19 +63,19 @@ Gfx_1A_50A0_Mode1F_State06_SavePanel::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 49 bytes of tile-like data (starts with 3 zero bytes) after Gfx_1A_50A0 (0xC0 copied by Mode1F_State06_SavePanel)
-; and before the owner-reviewed graphic 5182; no copy reads it; was Data_1A_5160 + TileGap_1A_5163
+; and before the reviewed graphic 5182; no copy reads it; was Data_1A_5160 + TileGap_1A_5163
 TileGap_1A_5160::
     INCBIN "data/bank_1a/TileGap_1A_5160.bin" ; $5160, 34 bytes
 
 ; ================================================================================================================
 ; Gfx_1A_5182_Unref
 ; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.
+; Review page: graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.
+; Review page: graphic, by eye.
 Gfx_1A_5182_Unref::
     db $06, $0f, $07, $0f, $1b, $0c, $18, $0c, $0c, $18, $00, $00, $00, $00, $20, $70
     db $60, $f0, $f8, $f0, $b8, $70, $18, $30, $10, $38, $00, $00, $00, $00, $00, $00
@@ -255,12 +255,12 @@ Unused_TCRF_PhotoOption_BCancel_Gfx::
 ; ================================================================================================================
 ; Gfx_1A_7E00_Unref
 ; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.
+; Review page: graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.
+; Review page: graphic, by eye.
 Gfx_1A_7E00_Unref::
     db $cf, $cf, $cf, $cf, $cf, $cf, $c1, $c0, $c1, $c0, $cf, $cf, $cf, $cf, $cf, $cf
     db $ff, $ff, $ff, $ff, $ff, $ff, $7f, $03, $7f, $03, $ff, $ff, $ff, $ff, $ff, $ff

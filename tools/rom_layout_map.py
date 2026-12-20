@@ -34,7 +34,7 @@ NAMES = opt('--names', NAMES).split(','); TYPES = opt('--types', TYPES).split(',
 # label owns and no trace runs as NOT ANALYSED YET (instead of 'tables'), --outline none draws no outline, --note1 / --note2 replace the
 # two lines under the title; '--names none', '--types none' and '--map none' (every byte class R: no trace yet) are allowed
 # bank shape: --bank-tiles WxH (tiles; W x H = 1024, default 16x64, the format of the maps ) and --bank-cols (banks per
-# picture row, default 8: 8 rows of 8 banks, owner). 16 tiles is the width of the ROM's own tile sheets, so pictures stored in the ROM read as pictures; the
+# picture row, default 8: 8 rows of 8 banks). 16 tiles is the width of the ROM's own tile sheets, so pictures stored in the ROM read as pictures; the
 # earlier square banks are --bank-tiles 32x32 --bank-cols 8
 BTW, BTH = (int(x) for x in opt('--bank-tiles', '16x64').split('x')); assert BTW * BTH == 1024, 'a bank is 1,024 tiles'
 BCOLS = int(opt('--bank-cols', '8')); BROWS = 64 // BCOLS
@@ -43,7 +43,7 @@ UNCLAIMED = '--unclaimed' in a
 if UNCLAIMED: a.remove('--unclaimed')
 OUTLINE = opt('--outline', 'diff' if DIFF else 'reach'); NOTE1 = opt('--note1', None); NOTE2 = opt('--note2', None)
 NAMES = [x for x in NAMES if x != 'none']; TYPES = [x for x in TYPES if x != 'none']
-# the unused bytes in two categories (owner; tools/unused_table.py): documented by TCRF or not, outlined inside the tiles
+# the unused bytes in two categories (tools/unused_table.py): documented by TCRF or not, outlined inside the tiles
 UCATS = opt('--unused-cats', 'auto')
 if UCATS == 'auto':
     UCATS = 'none'
@@ -68,7 +68,7 @@ if RUNS: unreached = (cls == ord('U'))
 elif COV:
     _z = np.load(COV); unreached = ~((_z['dr'][:N] != 0) | (_z['ex'][:N] != 0))
 else: unreached = np.ones(N, bool)
-# $FF fill only where a coverage says no run read it (owner): elsewhere a $FF run keeps the kind of the block it is in
+# $FF fill only where a coverage says no run read it: elsewhere a $FF run keeps the kind of the block it is in
 fill_ok = unreached if READKNOWN else np.zeros(N, bool)
 BANKS = N // 0x4000
 def flat(b, ad): return b * 0x4000 + (ad - 0x4000 if b else ad)
@@ -115,7 +115,7 @@ if LKINDS:
                      ('SRC',   'Raw assembly code: the rest of the developers\' assembler source and its listings, in plain text (Leftover_*_AsmSource / _SrcListing)', (40, 40, 40)),
                      ('PCRAM', 'Leftover PC memory: RAM of the development PC (DOS environment, Windows names, x86 code, load-record headers) left by the build tool (Leftover_*_PcRam / _LoadRecord)', (0, 200, 180)),
                      ('LCODE', 'Leftover copies of code: routines of this or an older build that this build never runs (Leftover_*_<routine>)', (110, 100, 30)),
-                     ('ARRAY', 'Structured arrays of unknown kind: the two 381-column arrays laid through banks 0x08-0x10 (one value a byte) and 0x11-0x19 (one code 0x30-0x3F a byte) before the bank heads; typed as arrays, what they hold not known (owner; Leftover_*_Grid381Binary / _Grid381Digits)', (255, 150, 220))]
+                     ('ARRAY', 'Structured arrays of unknown kind: the two 381-column arrays laid through banks 0x08-0x10 (one value a byte) and 0x11-0x19 (one code 0x30-0x3F a byte) before the bank heads; typed as arrays, what they hold not known (Leftover_*_Grid381Binary / _Grid381Digits)', (255, 150, 220))]
 if UNCLAIMED:
     CATS.insert(len(CATS) - 1, ('NONE', 'NOT ANALYSED YET: no label, type row or trace says what these bytes are', (96, 112, 140)))
 KEY = {k: i for i, (k, _, _) in enumerate(CATS)}
@@ -163,7 +163,7 @@ def data_kind(name):
         if k != 'TBL': return k
         return 'T_UI' if re.search(r'_Gfx(_|$)', name) else ('MAP' if re.search(r'(Tilemap|_Map(_|$))', name) else 'TBL')
     p = prefix(name)
-    if p in ('Song', 'Sfx', 'Snd', 'DjSnd', 'DjTune'): return 'SOUND'                 # DjTune: the packed D.J. preset tunes (owner)
+    if p in ('Song', 'Sfx', 'Snd', 'DjSnd', 'DjTune'): return 'SOUND'                 # DjTune: the packed D.J. preset tunes
     if p in ('OamList', 'OamPtrTbl', 'ObjScript'): return 'OAM'                          # ObjScript: the Hello Kitty object engine's records
     if p == 'Frame': return 'T_FRM'                                                     # Frame_BB_AAAA_<context>: Hello Kitty print / camera frame tiles
     if p == 'AlbumB': return 'T_PHO' if re.search(r'_(Tiles|Thumb)$', name) else 'TBL'
@@ -175,17 +175,17 @@ def data_kind(name):
     if p in ('Map', 'BgMap'): return 'MAP'
     if re.search(r'(PalTrnData|Palettes)$', name): return 'PALT'                      # colour data: Sgb_PalTrnData, Sgb_BorderPalettes
     if p == 'Sgb': return 'T_UI' if 'BorderTiles' in name else ('MAP' if 'BorderMap' in name else 'TBL')
-    if p == 'Leftover':                       # Leftover_BB_AAAA[_<what>] (owner rule): bytes nothing in this build reads
+    if p == 'Leftover':                       # Leftover_BB_AAAA[_<what>]: bytes nothing in this build reads
         m = re.match(r'Leftover_[0-9A-F]{2}_[0-9A-F]{4}_(.+)$', name)
         if not m: return 'UNC'                                                           # kind not settled
         if m.group(1) in ('AsmSource', 'SrcListing'): return 'SRC' if LKINDS else 'UNC'
         if m.group(1) in ('PcRam', 'LoadRecord'): return 'PCRAM' if LKINDS else 'UNC'      # LoadRecord: a header of a download stream in the PC's memory
-        if m.group(1) == 'Tiles': return 'T_UI'                                           # Leftover_BB_AAAA_Tiles: 2bpp tiles of no known block (owner)
-        if m.group(1).startswith('Grid381'): return 'ARRAY' if LKINDS else 'UNC'          # the prototype's two 381-column arrays (owner)
+        if m.group(1) == 'Tiles': return 'T_UI'                                           # Leftover_BB_AAAA_Tiles: 2bpp tiles of no known block
+        if m.group(1).startswith('Grid381'): return 'ARRAY' if LKINDS else 'UNC'          # the prototype's two 381-column arrays
         base = re.sub(r'(_Variant(Part[0-9A-F]{4})?|_Part[0-9A-F]{4})$', '', m.group(1))      # a part or a variant of a block keeps the block's kind
         if base in CODENAMES: return 'LCODE' if LKINDS else 'UNC'                          # a copy of a routine: never run here
         return data_kind(base)                                                    # a copy of a named block keeps the block's kind
-    if p in ('Src', 'Data'): return 'UNC'                                   # Leftover_: bytes nothing reads (owner rule), kind not settled
+    if p in ('Src', 'Data'): return 'UNC'                                   # Leftover_: bytes nothing reads, kind not settled
     return 'TBL'
 
 # ---- labels ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -249,8 +249,8 @@ mark = np.full(N, 255, np.uint8)
 mark[cat == 3] = 3; mark[cat == 4] = 2; mark[(cat == 7) | ((cat == 2) & ~is_code)] = 1; mark[(cat == 6) | ((cat == 2) & is_code)] = 0
 if DIFF:                                             # outline = difference from the Japanese ROM: 0 code new or changed (black), 2 data that differs (blue)
     _d = np.load(DIFF)['diff']; mark = np.full(N, 255, np.uint8); mark[_d == 1] = 0; mark[(_d == 2) & (kind != KEY['PAD'])] = 2
-cmark = mark.copy()                                    # the csv keeps these counts whatever the outline (owner: differences in the csv, not in the picture)
-# the outline (owner): only the unused bytes, in three categories, on every map: 0 unused code (traced code that no run runs or
+cmark = mark.copy()                                    # the csv keeps these counts whatever the outline (differences in the csv, not in the picture)
+# the outline: only the unused bytes, in three categories, on every map: 0 unused code (traced code that no run runs or
 # that the names call unused, copies of routines that this build never runs, and the Japanese proven-dead code), 1 unused assets documented by
 # TCRF, 2 unused assets not documented by TCRF (roms/<folder>/assets/unused_<tag>.csv, tools/unused_table.py); code wins over data in a tile
 ust = np.zeros(N, np.uint8)
@@ -285,7 +285,7 @@ if CSVOUT:
         w.writerow(['total'] + [int(x) for x in tot_cat] + _cols(ck_tot))
 
 # ---- drawing: the whole ROM as 2bpp tiles, like rom_reach_map.py ---------------------------------------------------------------------------------------------------------------------------------
-# Layout (owner): 8 rows of 8 banks, each bank 16 x 64 tiles; the legend is ONE column above the banks, in large type, wrapped
+# Layout: 8 rows of 8 banks, each bank 16 x 64 tiles; the legend is ONE column above the banks, in large type, wrapped
 # to the page width, so that it reads on a screen.
 def font(sz, bold=False):
     for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else ''), '/usr/share/fonts/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else '')):
@@ -322,7 +322,7 @@ S = 2; GX, LEFT = 18, 40
 PW, PH = 8 * BTW * S, 8 * BTH * S                      # one bank in pixels
 W = LEFT + BCOLS * (PW + GX) + 22
 import reach_draw as _RD
-pct = lambda x: _RD.pct(x, N)                 # the common format of every map: a category with bytes never reads 0.0 % (owner)
+pct = lambda x: _RD.pct(x, N)                 # the common format of every map: a category with bytes never reads 0.0 %
 fmt = lambda x: format(int(x), ',')
 _scratch = ImageDraw.Draw(Image.new('L', (8, 8)))
 def wrap(text, fnt, maxw):
@@ -342,9 +342,9 @@ if NOTE1 is not None: subtitle = [NOTE1, NOTE2 or '']
 elif not DIFF: subtitle = ['Each bank = %d x %d tiles = 16,384 bytes, banks 0x00..0x3F left to right, top to bottom, 8 banks per row. The colour is the KIND of the bytes (symbol file labels and the coverage classes); the shade inside a colour is the tile pixel (2 bits), so graphics, text and code all stay visible. An outline marks the tiles (16 bytes) that hold unused bytes (legend: OUTLINE). Kind evidence per label: roms/jp_rev_a/disasm/sym_names_jp.csv (C / I / ?).' % (BTW, BTH)]
 else: subtitle = ['Each bank = %d x %d tiles = 16,384 bytes, banks 0x00..0x3F left to right, top to bottom, 8 banks per row. The colour is the KIND of the bytes (the symbol file ported from the Japanese tables and the static trace of this ROM: no emulator run of it exists). The shade is the tile pixel (2 bits). An outline marks the tiles (16 bytes) that hold unused bytes (legend: OUTLINE; the differences from the Japanese ROM are counted in the csv, docs 1.5). Kind evidence: roms/us_eu/disasm/sym_names_us*.csv.' % (BTW, BTH)]
 padtile = (kind.reshape(N // 0x4000, BTH, BTW, 16) == KEY['PAD']).all(3); n_padtile = int(padtile.sum())
-# the common rules of every map (owner): a category, a heading or a note with nothing to show in this ROM is left out
+# the common rules of every map: a category, a heading or a note with nothing to show in this ROM is left out
 if tot_cat[:11].sum(): LG.append(('head', 'CODE (traced instructions), by the function of the routine that owns them'))
-for i in range(11):                # a category with no byte in this ROM is left out of the legend (owner)
+for i in range(11):                # a category with no byte in this ROM is left out of the legend
     if tot_cat[i]: LG.append(('cat', i, fmt(tot_cat[i]) + ' B  ' + pct(tot_cat[i]), CATS[i][1]))
 if tot_cat[11:].sum(): LG.append(('head', 'DATA, by what the bytes are (identified even when no code calls them)'))
 for j in range(11, len(CATS)):
@@ -370,8 +370,8 @@ for e in LG:
     elif e[0] == 'note': lines = wrap(e[1], F3, TXW); lay.append((e, y, lines)); y += 35 * len(lines)
     else: lines = wrap(e[-1], F3, TXW - SW - CW - 30); lay.append((e, y, lines)); y += 35 * len(lines) + 4
 TOP = y + 40
-PADT = 70                                              # wide space above a bank header, narrow space under it: the header sits with its own bank (owner)
-_hdr_names = ['', '', '']                           # under a bank's number: its two largest kinds only (owner)
+PADT = 70                                              # wide space above a bank header, narrow space under it: the header sits with its own bank
+_hdr_names = ['', '', '']                           # under a bank's number: its two largest kinds only
 def _hdr_n(b):        # lines of outline counts under the two kinds of bank b (0 when the map has no outline)
     if not any(mk_bank[b][m] and n for m, n in enumerate(_hdr_names)): return 0
     return len(wrap('  '.join('%s %s' % (n, fmt(int(mk_bank[b][m]))) for m, n in enumerate(_hdr_names) if mk_bank[b][m] and n), FK, PW + GX - 6)[:2])

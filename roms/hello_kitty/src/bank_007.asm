@@ -2074,7 +2074,7 @@ Menu07_CursorUpdate_Tbl4812::
 ; Data: 107 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names
 Leftover_07_4829::
     db $00, $21, $09, $d9, $3e, $ff, $0e, $1e, $22, $0d, $20, $fc, $c3, $73, $01, $fa
     db $08, $d9, $a7, $20, $12, $21, $09, $d9, $fa, $32, $d9, $3c, $4f, $3e, $01, $22
@@ -2573,7 +2573,7 @@ Mode13_StateTable::
 ; Listed in: StrawberryCh_ChannelPieceTbl
 ; ================================================================================================================
 ; C: 3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by
-; FrameCorner_Draw; split from Mode13_StateTable (owner)
+; FrameCorner_Draw; split from Mode13_StateTable
 StrawberryCh_PieceRecords::
     dwb Gfx_39_6A00_StrawberryCh_Pieces
     db $80, $6d, $39
@@ -2899,7 +2899,7 @@ StrawberryCh_PieceRecords::
 ; Address taken by: StrawberryCh_SetCornerTable
 ; ================================================================================================================
 ; C: one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from
-; Mode13_StateTable (owner)
+; Mode13_StateTable
 StrawberryCh_ChannelPieceTbl::
     dw StrawberryCh_PieceRecords + $114
     dw StrawberryCh_PieceRecords + $A8
@@ -4533,7 +4533,7 @@ Puzzle15_DrawCell_Tbl55FB::
 ; Data: 32 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names
 Leftover_07_57DB::
     db $c0, $cb, $c0, $cc, $d0, $cb, $d0, $cc, $e0, $cb, $e0, $cc, $f0, $cb, $f0, $cc
     db $c0, $cd, $00, $cf, $d0, $cd, $10, $cf, $e0, $cd, $30, $cf, $f0, $cd, $80, $cf
@@ -4939,7 +4939,7 @@ Puzzle15_ScriptedKey_Tbl59AF::
 ; Data: 49 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names
 Leftover_07_59BE::
     db $00, $10, $10, $10, $80, $20, $20, $20, $80, $10, $10, $10, $80, $20, $20, $20
     db $00, $80, $80, $80, $10, $10, $10, $40, $40, $40, $20, $20, $80, $80, $10, $40

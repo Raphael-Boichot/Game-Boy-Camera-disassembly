@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Prototype (DEBAGAME): relocation check of roms/prototype_debagame/src/ in the core (the Hello Kitty tree has tools/kitty_relocation_check.py).
 
-  tools/proto_relocation_check.py [--banks 00,04 | all | every] [--path NAME] [--save OWNER.sav] [--out CSV]
+  tools/proto_relocation_check.py [--banks 00,04 | all | every] [--path NAME] [--save PROTO.sav] [--out CSV]
 
 Every bank of this ROM holds its own number at $4000 and $7FFF (bank 0: $3FFF), which the ROM self-test BANK_TEST (00:06F5) reads at those
 fixed addresses: they stay. For each bank asked (all of them at once with `all`; each of the 64 alone and then all at once with `every`), a copy of the tree gets 16 bytes inserted after the
 bank's first number byte (bank 0: before the code at $0150; the vectors and the header stay) and taken from the last padding block of 16
 bytes or more (bank 0: the 65 bytes after CHG_TIME_TBL_U, so the tables after it stay), so that everything in between moves; it is built
 (tools/make_source.py build, the image as dumped, no rgbfix), then every path of trace/paths_proto.csv (tools/proto_paths.py; the paths that
-start from the owner's save need --save, the others start from 128 KiB of $00) is replayed in the core on the original build and on the
+start from the save need --save, the others start from 128 KiB of $00) is replayed in the core on the original build and on the
 moved one, with 120 free frames after the keys, and the end is compared: GAME_SEQ ($C0A0) and an md5 of VRAM, OAM, the LCD registers and
 SRAM. A bank passes when every path ends the same. A bank with page-aligned tables (`ASSERT LOW(...) == 0`) moves by 256 bytes. A bank with no padding block that large is not moved. Needs rgbds on the PATH and the core
 library (coverage/build.sh). --out writes one row per bank (or `all`) with the bytes moved and the verdict.

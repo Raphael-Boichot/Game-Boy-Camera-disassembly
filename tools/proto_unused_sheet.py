@@ -11,8 +11,8 @@ Two parts, as the categories of assets/unused_proto.csv (tools/unused_table.py):
     arrow cursor;
   not documented by TCRF: the edited rows of photo 8 (bank $1D) and of photo 10 (bank $1C), the PROGRAM tiles, the settings-font
     glyph of bank $3A (反転 where bank $03 has パレット), the edited glyphs of the font copies (02:6EA1, 02:6F93 against FNTOOE1).
-Every picture is drawn from the ROM bytes (white / light grey / dark grey / black), x2, with its address, size and label; one row per category
-(owner), in the order photos 1-5, photos 6-10, drawings, interface; edited rows, tiles and glyphs.
+Every picture is drawn from the ROM bytes (white / light grey / dark grey / black), x2, with its address, size and label; one row per category,
+in the order photos 1-5, photos 6-10, drawings, interface; edited rows, tiles and glyphs.
 """
 import argparse, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import asset_sheet as A_

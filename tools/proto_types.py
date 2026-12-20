@@ -24,7 +24,7 @@ sym_types_proto.csv after the generated rows (a later row wins in sym_build.py),
      5. data   the OAM DMA stub 00:0317-0320, copied to HRAM $FFB6 at boot by 00:01A1 (it runs from HRAM, never from ROM).
      6. copy sources with a constant bank, source and length: 2bpp tiles (`data,16`, note `Gfx: ...`) when the destination is
         $8000-$97FF, tile-map rows (`data,32`, note `Map: ...`) when it is $9800-$9FFF, plain `data` otherwise.
-  --names    one label per typed block, with the Japanese ROM's prefixes (owner): Text_BB_AAAA (kind 1), OldSymbolTable_BB_AAAA (2),
+  --names    one label per typed block, with the Japanese ROM's prefixes: Text_BB_AAAA (kind 1), OldSymbolTable_BB_AAAA (2),
              BankNumber_BB_4000 / _7FFF (3), JumpTable_BB_AAAA (4), Data_00_0317 (5), Gfx_BB_AAAA / Map_BB_AAAA / Data_BB_AAAA (6); tag C:
              the kind is what the bytes are or what the traced code does with them. tools/proto_names.py adds the developers' names as suffixes.
   --rommap   the byte classes of the trace (bank,start,length,class: C code, T inline table, R the rest) for tools/status_maps.py.

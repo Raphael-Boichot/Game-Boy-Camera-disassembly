@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The unused assets of the three retail ROMs, one sheet each in the style of the Hello Kitty and prototype sheets (tools/asset_sheet.py,
-owner): roms/<folder>/assets/unused_sheet_<tag>.png.
+"""The unused assets of the three retail ROMs, one sheet each in the style of the Hello Kitty and prototype sheets (tools/asset_sheet.py):
+roms/<folder>/assets/unused_sheet_<tag>.png.
 
   tools/retail_unused_sheet.py --tag jp|us|gold ROM [--check]
 
@@ -69,7 +69,7 @@ if a.tag != 'jp':
     own.append(('name font: Japanese codes $01-$55 that the keyboard cannot type', '2A:4000 + (c - 1) x 32', glyphs(list(range(0x01, 0x56)))))
     own.append(('name font: the Japanese Latin block, codes $C9-$F5', '2A:4000 + (c - 1) x 32', glyphs(list(range(0xC9, 0xF6)))))
     for it in own[-2:]: cat[it[0]] = 'font'
-def groups(items, heads):   # compact but aligned by category (owner): one block per category, in this order
+def groups(items, heads):   # compact but aligned by category: one block per category, in this order
     key = lambda it: cat.get(it[0], cat.get(it[0] + it[1]))
     G = [(h, [it for it in items if key(it) == k]) for k, h in heads]; assert sum(len(x) for _, x in G) == len(items), [it[:2] for it in items if key(it) not in dict(heads)]
     return G

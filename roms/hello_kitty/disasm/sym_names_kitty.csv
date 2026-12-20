@@ -312,7 +312,7 @@ bank,addr,name,conf,note,source
 01,508A,Puzzle15_ScriptSetMapPtrPrev,C,script callback: Puzzle15_SetMapPtrPrev and the cell of Puzzle15_CellAddrPrev; runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
 01,50B8,Map_01_50B8_Mode0F_FifteenPuzzle_State0A,C,"read in the runs by Map_CopyRect, ScriptSlots_Run, ScriptSlots_Add; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
 01,510A,Script_01_510A_Mode0F_FifteenPuzzle_State0A,C,"read in the runs by ScriptSlots_Run, ScriptCmd_Jump, ScriptCmd_JumpByByte; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz)",data
-01,5198,Leftover_01_5198,I,leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names (owner rule),data_left
+01,5198,Leftover_01_5198,I,leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names,data_left
 01,522A,Script_LoadCounterD97B,C,script callback: hFFE9 = $D97B,hand
 01,5231,Script_SaveCounterD97B,C,script callback: $D97B = hFFE9,hand
 01,5238,Script_SetD97C,C,"script callback: $D97C = next byte, skip one",hand
@@ -443,31 +443,31 @@ bank,addr,name,conf,note,source
 01,769C,Mode06_StateTable,C,"state table of mode $06, read by $0189 with hFF8E",modes
 02,4000,Leftover_02_4000_ObjScript,C,"leftover: 8 bytes (02:4000-4007) an object script of the form of the next one (02:4008): two words, then the command $1F1E (ObjCmd_Jump) back to $4000, a loop; nothing points at it and no run reads it",hand
 02,4008,ObjScript_02_4008_Mode0F_FifteenPuzzle_State0A,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,40C8,Leftover_02_40C8,I,leftover: 72 bytes (02:40C8-410F) that no run reads or executes and that no code names (owner rule),data_left
+02,40C8,Leftover_02_40C8,I,leftover: 72 bytes (02:40C8-410F) that no run reads or executes and that no code names,data_left
 02,4110,ObjScript_02_4110_Mode00_BootAndTitle_State00,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,42F4,ObjScript_02_42F4_Mode01_MainMenu_State02,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,4310,ObjScript_02_4310_Mode01_MainMenu_State05,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode01_MainMenu_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4334,Leftover_02_4334,I,leftover: 36 bytes (02:4334-4357) that no run reads or executes and that no code names (owner rule),data_left
+02,4334,Leftover_02_4334,I,leftover: 36 bytes (02:4334-4357) that no run reads or executes and that no code names,data_left
 02,4358,ObjScript_02_4358_Mode02_TakePhotos_State01,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,4398,ObjScript_02_4398_Mode02_TakePhotos_State01,C,read in the runs by Object_RunAll; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
 02,43C4,ObjScript_02_43C4_Mode04_PlayMenu_State01,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4578,Leftover_02_4578,I,leftover: 72 bytes (02:4578-45BF) that no run reads or executes and that no code names (owner rule),data_left
+02,4578,Leftover_02_4578,I,leftover: 72 bytes (02:4578-45BF) that no run reads or executes and that no code names,data_left
 02,45C0,ObjScript_02_45C0_Mode06_Printing_State0D,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode06_Printing_State0D (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,45F4,ObjScript_02_45F4_Mode06_Printing_State1F,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4628,Leftover_02_4628,I,leftover: 44 bytes (02:4628-4653) that no run reads or executes and that no code names (owner rule),data_left
+02,4628,Leftover_02_4628,I,leftover: 44 bytes (02:4628-4653) that no run reads or executes and that no code names,data_left
 02,4654,ObjScript_02_4654_Mode07_Exchange_State02,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode07_Exchange_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4728,Leftover_02_4728,I,leftover: 104 bytes (02:4728-478F) that no run reads or executes and that no code names (owner rule),data_left
+02,4728,Leftover_02_4728,I,leftover: 104 bytes (02:4728-478F) that no run reads or executes and that no code names,data_left
 02,4790,ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode08_ExchangePhotoTrain_State05 (trace/read_screens_kitty*.npz)",data
 02,47B8,ObjScript_02_47B8_Mode08_ExchangePhotoTrain_State02,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode08_ExchangePhotoTrain_State02 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange)",data
 02,47EC,ObjScript_02_47EC_Mode09_ExchangeCommunicating_State07,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode09_ExchangeCommunicating_State07 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange)",data
-02,4824,Leftover_02_4824,I,leftover: 40 bytes (02:4824-484B) that no run reads or executes and that no code names (owner rule),data_left
+02,4824,Leftover_02_4824,I,leftover: 40 bytes (02:4824-484B) that no run reads or executes and that no code names,data_left
 02,484C,ObjScript_02_484C_AlbumText_ObjCursor,C,"named by the code of AlbumText_ObjCursor (02:7816); read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,48A8,ObjScript_02_48A8_Mode0B_NameCardEdit_State10,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,48EC,Leftover_02_48EC,I,leftover: 96 bytes (02:48EC-494B) that no run reads or executes and that no code names (owner rule),data_left
+02,48EC,Leftover_02_48EC,I,leftover: 96 bytes (02:48EC-494B) that no run reads or executes and that no code names,data_left
 02,494C,ObjScript_02_494C_Mode02_TakePhotos_State01,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4954,Leftover_02_4954,I,leftover: 96 bytes (02:4954-49B3) that no run reads or executes and that no code names (owner rule),data_left
+02,4954,Leftover_02_4954,I,leftover: 96 bytes (02:4954-49B3) that no run reads or executes and that no code names,data_left
 02,49B4,ObjScript_02_49B4_Mode02_TakePhotos_State06,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,49BC,Leftover_02_49BC,I,leftover: 88 bytes (02:49BC-4A13) that no run reads or executes and that no code names (owner rule),data_left
+02,49BC,Leftover_02_49BC,I,leftover: 88 bytes (02:49BC-4A13) that no run reads or executes and that no code names,data_left
 02,4A14,ObjScript_02_4A14_Mode02_TakePhotos_State06,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,4A34,ObjScript_02_4A34_Mode02_TakePhotos_State06,C,"read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,4A54,Obj_CopyD4ToD7,C,hFFD7 = hFFD4 (script command),hand
@@ -647,7 +647,7 @@ bank,addr,name,conf,note,source
 02,622E,Obj_BlockKeysHideWindow,C,"$D8D4 = 1, $D8D3 bit 7 cleared",hand
 02,6239,Obj_UnblockKeysShowWindow,C,"$D8D4 = 0, $D8D3 bit 7 set (script callback)",hand
 02,6246,ObjScript_02_6246_Mode03_ViewAlbum_State03,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,62AA,Leftover_02_62AA,I,leftover: 98 bytes (02:62AA-630B) that no run reads or executes and that no code names (owner rule),data_left
+02,62AA,Leftover_02_62AA,I,leftover: 98 bytes (02:62AA-630B) that no run reads or executes and that no code names,data_left
 02,630C,ObjScript_02_630C_Mode03_ViewAlbum_State03,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,636B,Album_ObjDrawIndexB,C,Photo_DrawNumber with [$D933] (script callback),hand
 02,637A,Album_ObjLoadSlot,C,"Photo_FindSlotA with [$D933], then a photo load (script callback); runs on its screen (03:03) in the core replays (port/entry_modes_kitty.csv); code read",hand
@@ -697,7 +697,7 @@ bank,addr,name,conf,note,source
 02,6E55,Printing_ObjMoveB,C,moves once the distance is 0 (script 02:6E87); runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read,hand
 02,6E63,Printing_ObjPosFromDAD6,C,y = [$DAD6] x $CC + $18; runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read,hand
 02,6E79,ObjScript_02_6E79_Mode06_Printing_State0D,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen Mode06_Printing_State0D (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6E95,Leftover_02_6E95,I,leftover: 106 bytes (02:6E95-6EFE) that no run reads or executes and that no code names (owner rule),data_left
+02,6E95,Leftover_02_6E95,I,leftover: 106 bytes (02:6E95-6EFE) that no run reads or executes and that no code names,data_left
 02,6EFF,ObjScript_02_6EFF_Mode06_Printing_State1F,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, ObjCmd_Jump; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,6F19,Obj_Ret6F19,C,ret,hand
 02,6F1A,ObjScript_02_6F1A_Mode06_Printing_State1F,C,read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz),data
@@ -779,7 +779,7 @@ bank,addr,name,conf,note,source
 02,7C3F,ObjScript_02_7C3F_Mode07_Exchange_State02,C,"read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_Jump; first read on the screen Mode07_Exchange_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,7C5F,Obj_SetD882Bit3,C,$D882 bit 3 set (script callback),hand
 02,7C68,ObjScript_02_7C68_Mode07_Exchange_State02,C,"read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_JumpByByte; first read on the screen Mode07_Exchange_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,7CB5,Leftover_02_7CB5,I,leftover: 274 bytes (02:7CB5-7DC6) that no run reads or executes and that no code names (owner rule),data_left
+02,7CB5,Leftover_02_7CB5,I,leftover: 274 bytes (02:7CB5-7DC6) that no run reads or executes and that no code names,data_left
 02,7DC7,ObjScript_02_7DC7_Mode08_ExchangePhotoTrain_State02,C,"read in the runs by Obj_SetD882Bit3, Object_RunAll, ObjCmd_SetFrac; first read on the screen Mode08_ExchangePhotoTrain_State02 (trace/read_screens_kitty*.npz)",data
 02,7DF0,ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05,C,"read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Obj_SetD882Bit3; first read on the screen Mode08_ExchangePhotoTrain_State05 (trace/read_screens_kitty*.npz)",data
 02,7E32,ObjScript_02_7E32_Mode0C_RecordBook_State01,C,"read in the runs by ObjCmd_CopyAtLine20, Object_CreateWithParam, Object_RunAll; first read on the screen Mode0C_RecordBook_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
@@ -791,7 +791,7 @@ bank,addr,name,conf,note,source
 02,7F23,Fade_StartOut,C,"keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 loaded from the palettes $D883-$D885 (the start of a fade out); code read",hand
 02,7F65,Fade_End,C,"$D8D4 = 0, mode hFF8D = hFFD4 and state hFF8E = hFFD2 of the fade object (script callback)",hand
 02,7F75,ObjScript_02_7F75_Mode00_BootAndTitle_State00,C,"read in the runs by Object_RunAll, ObjCmd_Wait, Object_CreateWithParam; first read on the screen Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,7F97,Leftover_02_7F97,I,leftover: 34 bytes (02:7F97-7FB8) that no run reads or executes and that no code names (owner rule),data_left
+02,7F97,Leftover_02_7F97,I,leftover: 34 bytes (02:7F97-7FB8) that no run reads or executes and that no code names,data_left
 02,7FB9,Obj_NullCallback,C,ret: the callback of objects that do nothing each frame,hand
 02,7FBA,ObjScript_02_7FBA_Puzzle15_ObjWaitMove,C,"named by the code of Puzzle15_ObjWaitMove, Scratch_ObjCountdown (02:50A5 02:568B); read in the runs by Object_RunAll; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,7FC2,Objects_ClearAll,C,"00:20D4, then the 16 object slots at $DAEE cleared (23 bytes each); called by every screen set-up",hand
@@ -800,37 +800,37 @@ bank,addr,name,conf,note,source
 03,40C8,Leftover_03_40C8_OamList,C,"leftover: 40 bytes (03:40C8-40EF) sprite layout of 10 records: two rows of five, tiles $00-$14; never drawn",hand
 03,40F0,Leftover_03_40F0_OamList,C,"leftover: 40 bytes (03:40F0-4117) sprite layout of 10 records: two rows of five, tiles $80-$94; never drawn",hand
 03,4118,OamList_03_4118_Mode0E_KittGamesHost_State13,C,read in the runs by Obj_DrawSprite; first read on the screen Mode0E_KittGamesHost_State13 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,4898,Leftover_03_4898,I,leftover: 72 bytes (03:4898-48DF) that no run reads or executes and that no code names (owner rule),data_left
+03,4898,Leftover_03_4898,I,leftover: 72 bytes (03:4898-48DF) that no run reads or executes and that no code names,data_left
 03,48E0,OamList_03_48E0_Mode12_SlideShow_State01,C,read in the runs by Obj_DrawSprite; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,5160,Leftover_03_5160,I,leftover: 96 bytes (03:5160-51BF) that no run reads or executes and that no code names (owner rule),data_left
+03,5160,Leftover_03_5160,I,leftover: 96 bytes (03:5160-51BF) that no run reads or executes and that no code names,data_left
 03,51C0,OamList_03_51C0_Mode02_TakePhotos_State01,C,read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,5208,Leftover_03_5208,I,leftover: 72 bytes (03:5208-524F) that no run reads or executes and that no code names (owner rule),data_left
+03,5208,Leftover_03_5208,I,leftover: 72 bytes (03:5208-524F) that no run reads or executes and that no code names,data_left
 03,5250,OamList_03_5250_Mode02_TakePhotos_State01,C,read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,5280,Leftover_03_5280,I,leftover: 96 bytes (03:5280-52DF) that no run reads or executes and that no code names (owner rule),data_left
+03,5280,Leftover_03_5280,I,leftover: 96 bytes (03:5280-52DF) that no run reads or executes and that no code names,data_left
 03,52E0,OamList_03_52E0_Mode02_TakePhotos_State01,C,read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,52F0,Leftover_03_52F0,I,leftover: 104 bytes (03:52F0-5357) that no run reads or executes and that no code names (owner rule),data_left
+03,52F0,Leftover_03_52F0,I,leftover: 104 bytes (03:52F0-5357) that no run reads or executes and that no code names,data_left
 03,5358,OamList_03_5358_Mode04_PlayMenu_State01,C,read in the runs by Obj_DrawSprite; first read on the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,5BF0,Leftover_03_5BF0,I,leftover: 332 bytes (03:5BF0-5D3B) that no run reads or executes and that no code names (owner rule),data_left
+03,5BF0,Leftover_03_5BF0,I,leftover: 332 bytes (03:5BF0-5D3B) that no run reads or executes and that no code names,data_left
 03,5D3C,OamList_03_5D3C_Mode06_Printing_State1F,C,read in the runs by Obj_DrawSprite; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,633C,Leftover_03_633C,I,leftover: 64 bytes (03:633C-637B) that no run reads or executes and that no code names (owner rule),data_left
+03,633C,Leftover_03_633C,I,leftover: 64 bytes (03:633C-637B) that no run reads or executes and that no code names,data_left
 03,637C,OamList_03_637C_Mode06_Printing_State19,C,"read in the runs by VramQueue_Run, Obj_DrawSprite, Map_CopyRect; first read on the screen Mode06_Printing_State19 (trace/read_screens_kitty*.npz)",data
-03,63DC,OamList_03_63DC_PrintGame_Kitty,C,"a frame of Kitty in the print fruit game: the loop 02:76CF of her script 02:7686 (PrintGame_ObjKitty, after A) shows 03:637C for $70 frames, then this one; read in the core when the printer stays busy as a real one does, at least 9 seconds for a regular image, owner (tools/kitty_rare_runs.py, print_game: 40 more busy replies, about 4 seconds); also drawn by mode $1B, never entered (forced run)",hand
+03,63DC,OamList_03_63DC_PrintGame_Kitty,C,"a frame of Kitty in the print fruit game: the loop 02:76CF of her script 02:7686 (PrintGame_ObjKitty, after A) shows 03:637C for $70 frames, then this one; read in the core when the printer stays busy as a real one does, at least 9 seconds for a regular image (tools/kitty_rare_runs.py, print_game: 40 more busy replies, about 4 seconds); also drawn by mode $1B, never entered (forced run)",hand
 03,63FC,OamList_03_63FC_Mode06_Printing_State2A,C,"sprite layouts read by Obj_DrawSprite: 03:63FC first read on the print game's result screen (06:2A; ObjScript_02_7725_PrintGame_ShowResult points to it, 02:7747), 03:641E-645B on the main menu (01:02), 03:645C on the exchange screens (trace/read_screens_kitty_paths.npz, _rare, _link); a hand label since the Kitty frame 03:63DC got its own",hand
-03,6524,Leftover_03_6524,I,leftover: 712 bytes (03:6524-67EB) that no run reads or executes and that no code names (owner rule); a hand label since the labels 03:63DC / 03:63FC are hand ones,hand
+03,6524,Leftover_03_6524,I,leftover: 712 bytes (03:6524-67EB) that no run reads or executes and that no code names; a hand label since the labels 03:63DC / 03:63FC are hand ones,hand
 03,67EC,OamList_03_67EC_Mode08_ExchangePhotoTrain_State05,C,read in the runs by Obj_DrawSprite; first read on the screen Mode08_ExchangePhotoTrain_State05 (trace/read_screens_kitty*.npz),data
-03,6A94,Leftover_03_6A94,I,leftover: 296 bytes (03:6A94-6BBB) that no run reads or executes and that no code names (owner rule),data_left
+03,6A94,Leftover_03_6A94,I,leftover: 296 bytes (03:6A94-6BBB) that no run reads or executes and that no code names,data_left
 03,6BBC,OamList_03_6BBC_Mode09_ExchangeCommunicating_State0A,C,read in the runs by Obj_DrawSprite; first read on the screen Mode09_ExchangeCommunicating_State0A (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange),data
-03,6C24,Leftover_03_6C24,I,leftover: 56 bytes (03:6C24-6C5B) that no run reads or executes and that no code names (owner rule),data_left
+03,6C24,Leftover_03_6C24,I,leftover: 56 bytes (03:6C24-6C5B) that no run reads or executes and that no code names,data_left
 03,6C5C,OamList_03_6C5C_Mode09_ExchangeCommunicating_State0A,C,read in the runs by Obj_DrawSprite; first read on the screen Mode09_ExchangeCommunicating_State0A (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,6EB8,Leftover_03_6EB8,I,leftover: 48 bytes (03:6EB8-6EE7) that no run reads or executes and that no code names (owner rule),data_left
+03,6EB8,Leftover_03_6EB8,I,leftover: 48 bytes (03:6EB8-6EE7) that no run reads or executes and that no code names,data_left
 03,6EE8,OamList_03_6EE8_Mode0B_NameCardEdit_State10,C,read in the runs by Obj_DrawSprite; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,6FB4,Leftover_03_6FB4,I,leftover: 404 bytes (03:6FB4-7147) that no run reads or executes and that no code names (owner rule),data_left
+03,6FB4,Leftover_03_6FB4,I,leftover: 404 bytes (03:6FB4-7147) that no run reads or executes and that no code names,data_left
 03,7148,OamList_03_7148_Mode02_TakePhotos_State01,C,read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,7188,Leftover_03_7188,I,leftover: 328 bytes (03:7188-72CF) that no run reads or executes and that no code names (owner rule),data_left
+03,7188,Leftover_03_7188,I,leftover: 328 bytes (03:7188-72CF) that no run reads or executes and that no code names,data_left
 03,72D0,OamList_03_72D0_Mode02_TakePhotos_State06,C,read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,72E4,Leftover_03_72E4,I,leftover: 204 bytes (03:72E4-73AF) that no run reads or executes and that no code names (owner rule),data_left
+03,72E4,Leftover_03_72E4,I,leftover: 204 bytes (03:72E4-73AF) that no run reads or executes and that no code names,data_left
 03,73B0,OamList_03_73B0_Mode02_TakePhotos_State06,C,read in the runs by Obj_DrawSprite; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-03,73C4,Leftover_03_73C4,I,leftover: 84 bytes (03:73C4-7417) that no run reads or executes and that no code names (owner rule),data_left
+03,73C4,Leftover_03_73C4,I,leftover: 84 bytes (03:73C4-7417) that no run reads or executes and that no code names,data_left
 03,7418,OamList_03_7418_Mode06_Printing_State0A,C,read in the runs by Obj_DrawSprite; first read on the screen Mode06_Printing_State0A (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
 04,4000,Cam_PopcountTable256,C,"the same 256 bytes as the Japanese Cam_PopcountTable256 (0A:7300); named by the code of Cam_CalibVector_VerifyChecksum, Cam_Calib_BootMeasureSeq, Cam_CountBrightSamples (04:4A43 04:4AB6 04:4C3F); read in the runs by Cam_PopcountSampleLoop_inner; first read on the screen Mode02_TakePhotos_State00 (trace/read_screens_kitty*.npz)",data
 04,4100,Cam_BitReverseTbl,C,"the 256-byte table at 04:4100, the same bytes as the Japanese Cam_BitReverseTbl (0A:7400; the 2 KB of 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move",hand
@@ -840,15 +840,15 @@ bank,addr,name,conf,note,source
 04,4500,Cam_ZoomX2Mirror_LoTbl,C,"the 256-byte table at 04:4500, the same bytes as the Japanese Cam_ZoomX2Mirror_LoTbl (0A:7800; the 2 KB of 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move",hand
 04,4600,Cam_ReduceTbl_Lo,C,the same 256 bytes as the Japanese Cam_ReduceTbl_Lo (0A:7900); read in the runs by Fx08_Reduce2xTile2x2_GroupTop; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz),data
 04,4700,Cam_ReduceTbl_Hi,C,"the 256-byte table at 04:4700, the same bytes as the Japanese Cam_ReduceTbl_Hi (0A:7A00; the 2 KB of 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move",hand
-04,4800,Cam_ExposureShiftTable,C,"the same 160 bytes as the Japanese Cam_ExposureShiftTable (0A:7B00); the camera code of this ROM is the Japanese one (owner): Cam_MainDispatch (04:4A3E, the copy of the Japanese code of Cam_MainDispatch that reads it at 0A:402F) reads [$4800 + level], level 0-$9F (ld bc, $4800, 04:4A6B); labels placed at the code's base: the run-cut labels 04:481E and 04:4853 and the end of 04:4600 merged",hand
-04,48A0,Cam_ORegSAR_Table_Above,C,"the same 64 bytes as the Japanese Cam_ORegSAR_Table_Above (0A:7BA0); the camera code of this ROM is the Japanese one (owner): Cam_ORegister_SAR_Tail (04:564A, the Japanese 0A:4BEC, which reads it at 0A:4C0F) reads [$48A0 + (A005 & $3F)] when the picture has bright samples (ld hl, $48a0, 04:566D)",hand
+04,4800,Cam_ExposureShiftTable,C,"the same 160 bytes as the Japanese Cam_ExposureShiftTable (0A:7B00); the camera code of this ROM is the Japanese one: Cam_MainDispatch (04:4A3E, the copy of the Japanese code of Cam_MainDispatch that reads it at 0A:402F) reads [$4800 + level], level 0-$9F (ld bc, $4800, 04:4A6B); labels placed at the code's base: the run-cut labels 04:481E and 04:4853 and the end of 04:4600 merged",hand
+04,48A0,Cam_ORegSAR_Table_Above,C,"the same 64 bytes as the Japanese Cam_ORegSAR_Table_Above (0A:7BA0); the camera code of this ROM is the Japanese one: Cam_ORegister_SAR_Tail (04:564A, the Japanese 0A:4BEC, which reads it at 0A:4C0F) reads [$48A0 + (A005 & $3F)] when the picture has bright samples (ld hl, $48a0, 04:566D)",hand
 04,48A1,Cam_ORegister_SAR_Tail_Tbl48A1,C,read in the runs by Cam_ORegister_SAR_Tail,data
-04,48E0,Cam_ORegSAR_Table_Below,C,"the same 64 bytes as the Japanese Cam_ORegSAR_Table_Below (0A:7BE0); the camera code of this ROM is the Japanese one (owner): Cam_ORegister_SAR_Tail reads [$48E0 + (A005 & $3F)] when it has none (ld hl, $48e0, 04:5672)",hand
-04,4920,Cam_DitherRamp_ParamsA,C,"the same 64 bytes as the Japanese Cam_DitherRamp_ParamsA (0A:7C20), 16 sets of 4 bytes; the camera code of this ROM is the Japanese one (owner): Cam_BuildDitherMatrix (04:4CF8, the Japanese code that reads it in Cam_BuildDitherMatrix at 0A:42C5) copies set C, the contrast row $DA1F (1-16, START + Left / Right in the camera view), from $4920 + 4 (C - 1)",hand
-04,4960,Cam_DitherRamp_ParamsB,C,the same 64 bytes as the Japanese Cam_DitherRamp_ParamsB (0A:7C60); the camera code of this ROM is the Japanese one (owner): Cam_BuildDitherMatrix takes $4960 + 4 (C - 1) for the other gain ($DA0A),hand
-04,49A0,Leftover_04_49A0_Cam_DitherRamp_ParamsUnused,I,"leftover: 64 bytes (04:49A0-49DF) that no run reads and that no code names (owner rule): the same bytes as the Japanese Cam_DitherRamp_ParamsUnused (0A:7CA0), unused there too",hand
+04,48E0,Cam_ORegSAR_Table_Below,C,"the same 64 bytes as the Japanese Cam_ORegSAR_Table_Below (0A:7BE0); the camera code of this ROM is the Japanese one: Cam_ORegister_SAR_Tail reads [$48E0 + (A005 & $3F)] when it has none (ld hl, $48e0, 04:5672)",hand
+04,4920,Cam_DitherRamp_ParamsA,C,"the same 64 bytes as the Japanese Cam_DitherRamp_ParamsA (0A:7C20), 16 sets of 4 bytes; the camera code of this ROM is the Japanese one: Cam_BuildDitherMatrix (04:4CF8, the Japanese code that reads it in Cam_BuildDitherMatrix at 0A:42C5) copies set C, the contrast row $DA1F (1-16, START + Left / Right in the camera view), from $4920 + 4 (C - 1)",hand
+04,4960,Cam_DitherRamp_ParamsB,C,the same 64 bytes as the Japanese Cam_DitherRamp_ParamsB (0A:7C60); the camera code of this ROM is the Japanese one: Cam_BuildDitherMatrix takes $4960 + 4 (C - 1) for the other gain ($DA0A),hand
+04,49A0,Leftover_04_49A0_Cam_DitherRamp_ParamsUnused,I,"leftover: 64 bytes (04:49A0-49DF) that no run reads and that no code names: the same bytes as the Japanese Cam_DitherRamp_ParamsUnused (0A:7CA0), unused there too",hand
 04,49E0,Cam_CalibSanityCheck_Measure_Far,C,far wrapper of Cam_CalibSanityCheck_Measure,hand
-04,49F2,Cam_BuildDitherMatrix_Far,C,far wrapper of 04:4CF8; renamed with 04:4CF8 (owner); was Cam_LoadRegisterSet_Far,hand
+04,49F2,Cam_BuildDitherMatrix_Far,C,far wrapper of 04:4CF8; renamed with 04:4CF8; was Cam_LoadRegisterSet_Far,hand
 04,49F8,Cam_PopcountLevelByIndex,C,"level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E; runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read",hand
 04,4A0D,Cam_PopcountLevelByIndex_Tbl4A0D,C,read in the runs by Cam_PopcountLevelByIndex; first read on the screen Mode02_TakePhotos_State00 (trace/read_screens_kitty*.npz),data
 04,4A17,Cam_ApplyEffectOrFrame,C,"A bit 7 set: CameraFrame_RunType (bank 7, the camera frames); else Cam_DispatchEffect (the image effects)",hand
@@ -856,14 +856,14 @@ bank,addr,name,conf,note,source
 04,4A2C,Cam_Calib_ValidityCheck_Far,C,far wrapper of Cam_Calib_ValidityCheck (keeps the SRAM bank),hand
 04,4A32,Cam_FullCalibration_Far,C,far wrapper of Cam_FullCalibration,hand
 04,4A38,Cam_LiveInit_Far,C,far wrapper of Cam_LiveInit,hand
-04,4A3E,Cam_MainDispatch,C,"Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3, at most $9F); runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (0A:4000, the same code), owner; was Cam_PopcountLevel",hand
+04,4A3E,Cam_MainDispatch,C,"Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3, at most $9F); runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (0A:4000, the same code); was Cam_PopcountLevel",hand
 04,4AF8,Cam_MainDispatch_EnterBand1,C,"same code as the Japanese Cam_MainDispatch_EnterBand1 (0A:40BA, 52 bytes, masked match)",port_jp
 04,4B2C,Cam_MainDispatch_Band1,C,"same code as the Japanese Cam_MainDispatch_Band1 (0A:40EE, 74 bytes, masked match)",port_jp
 04,4B76,Cam_MainDispatch_EnterBand0,C,"same code as the Japanese Cam_MainDispatch_EnterBand0 (0A:4138, 52 bytes, masked match)",port_jp
 04,4BAA,Cam_MainDispatch_Band2,C,"same code as the Japanese Cam_MainDispatch_Band2 (0A:416C, 139 bytes, masked match)",port_jp
 04,4C35,Cam_MainDispatch_Band3,C,"same code as the Japanese Cam_MainDispatch_Band3 (0A:41F7, 125 bytes, masked match)",port_jp
 04,4CB2,Cam_MainDispatch_Band4,C,"same code as the Japanese Cam_MainDispatch_Band4 (0A:4274, 57 bytes, masked match)",port_jp
-04,4CF8,Cam_BuildDitherMatrix,C,"camera registers (bank $10): picks the 4-byte register set C of 04:4920 or 04:4960 by B against $DA09 / $DA0A; code read; runs at boot (the camera checks); the Japanese name (0A:42BA, the same code), owner; was Cam_LoadRegisterSet",hand
+04,4CF8,Cam_BuildDitherMatrix,C,"camera registers (bank $10): picks the 4-byte register set C of 04:4920 or 04:4960 by B against $DA09 / $DA0A; code read; runs at boot (the camera checks); the Japanese name (0A:42BA, the same code); was Cam_LoadRegisterSet",hand
 04,4D46,Cam_Dither_RampB,C,"same code as the Japanese Cam_Dither_RampB (0A:4306, 262 bytes, masked match)",port_jp
 04,4E4C,Cam_Dither_Flat,C,"same code as the Japanese Cam_Dither_Flat (0A:440C, 27 bytes, masked match)",port_jp
 04,4E67,Cam_Dither_RampA,C,"same code as the Japanese Cam_Dither_RampA (0A:4427, 307 bytes, masked match)",port_jp
@@ -1051,9 +1051,9 @@ bank,addr,name,conf,note,source
 05,5244,Mode02_State0E,C,handler of state $0E of mode $02 (word 14 of Mode02_StateTable),modes
 05,52AB,Mode02_TakePhotos,C,ModeTable entry $02: BGB screens 02:01 (camera view) and 02:06 (photo taken),modes
 05,52B6,Mode02_StateTable,C,"state table of mode $02, read by $0189 with hFF8E",modes
-05,52D5,Stamp_CursorTbls,C,"the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable (owner)",hand
-05,5325,Stamp_VariantTbls,C,"8-byte variant records, four per category ($20 apart): the mask's address and bank and the two small-tile blocks of bank $0D, named by bytes 6-7 of a category record and copied to $D9DE by Stamp_SelectCategory; split from Mode02_StateTable (owner)",hand
-05,5425,Stamp_CategoryRecords,C,"the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by Stamp_SelectCategory with the category x 8; split from Mode02_StateTable (owner)",hand
+05,52D5,Stamp_CursorTbls,C,"the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable",hand
+05,5325,Stamp_VariantTbls,C,"8-byte variant records, four per category ($20 apart): the mask's address and bank and the two small-tile blocks of bank $0D, named by bytes 6-7 of a category record and copied to $D9DE by Stamp_SelectCategory; split from Mode02_StateTable",hand
+05,5425,Stamp_CategoryRecords,C,"the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by Stamp_SelectCategory with the category x 8; split from Mode02_StateTable",hand
 05,5465,Stamp_SelectCategory,C,copies the 8-byte record 05:5425 + 8 x [$D996] into $D9C6 and the 16 bytes at [$D9CA] into $D9CE; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand
 05,54D4,Stamp_LoadWindowMap,C,$100 bytes of map from [$D9D0] (bank $23) into the window map $9C00 (Vram_CopyHBlankFar); mode $05,hand
 05,54EA,Stamp_LoadWindowMapDefault,C,$100 bytes of map from 23:7150 into the window map $9C00; mode $05,hand
@@ -1062,12 +1062,12 @@ bank,addr,name,conf,note,source
 05,5556,Stamp_LoadSelected,C,"clears the four stamp buffers (00:01F2 x4), loads graphics and mask (05:559C, 05:55E2), Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer, Stamp_MirrorIfFlagged, then copies $C000 to $8A00 and $C1E0 to $8C00",hand
 05,559C,Stamp_LoadGfx,C,"the graphics of stamp [$D998 + $D996] from bank [$D9C8], offset [$D9C6], into $C3C0 (Copy_FarDEtoHL)",hand
 05,55E2,Stamp_LoadMask,C,the mask of the same stamp into $C5A0 when $D9E0 is neither 0 nor $FF (read in part); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand
-05,564E,Stamp_BuildGraphicsLayer,C,"copies the stamp tiles of $C3C0 into the work buffer $C000, [$D9DA] x [$D9DB] tiles, rows interleaved; mode $05 (stamp window) setup; the Japanese name (04:5AAD, the same code), owner; was Stamp_ArrangeGfx",hand
-05,5695,Stamp_BuildMaskLayer,C,"the same for the mask: $C5A0 into $C1E0, every byte complemented (cpl); the Japanese name (04:5AFB, the same code), owner; was Stamp_ArrangeMaskInverted",hand
+05,564E,Stamp_BuildGraphicsLayer,C,"copies the stamp tiles of $C3C0 into the work buffer $C000, [$D9DA] x [$D9DB] tiles, rows interleaved; mode $05 (stamp window) setup; the Japanese name (04:5AAD, the same code); was Stamp_ArrangeGfx",hand
+05,5695,Stamp_BuildMaskLayer,C,"the same for the mask: $C5A0 into $C1E0, every byte complemented (cpl); the Japanese name (04:5AFB, the same code); was Stamp_ArrangeMaskInverted",hand
 05,56E0,Stamp_MirrorIfFlagged,C,"when $D9E1 bit 5 is set: mirrors the four stamp buffers $C000, $C1E0 (05:56FF), $C3C0 (05:5768) and $C5A0 (05:57D1)",hand
-05,56FF,Stamp_MirrorSpriteTiles,C,"horizontal mirror of a buffer [$D9DA] tiles wide: each byte bit-reversed and swapped with its mirror position; the Japanese name (04:5E85, the same code), owner; was Stamp_MirrorGfx",hand
-05,5768,Stamp_MirrorGfxBuffer,C,"mirror of $C3C0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the same code), owner; was Stamp_MirrorSrcGfx",hand
-05,57D1,Stamp_MirrorMaskBuffer,C,"mirror of $C5A0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the same code), owner; was Stamp_MirrorSrcMask",hand
+05,56FF,Stamp_MirrorSpriteTiles,C,"horizontal mirror of a buffer [$D9DA] tiles wide: each byte bit-reversed and swapped with its mirror position; the Japanese name (04:5E85, the same code); was Stamp_MirrorGfx",hand
+05,5768,Stamp_MirrorGfxBuffer,C,"mirror of $C3C0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the same code); was Stamp_MirrorSrcGfx",hand
+05,57D1,Stamp_MirrorMaskBuffer,C,"mirror of $C5A0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the same code); was Stamp_MirrorSrcMask",hand
 05,583E,Stamp_CursorCallback,C,05:5844 then Far_Return,hand
 05,5844,Stamp_CursorUpdate,C,"object callback: position from $D9A9-$D9AA; in step $D994 = 0 shows it (00:222C), = 2 reads the D-pad ($D8DA) to move it; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read",hand
 05,5A14,Stamp_CursorUpdate_Tbl5A14,C,"named by the code of Stamp_CursorUpdate (05:58FE); read in the runs by Blit_MakePatchEntry, Stamp_CursorUpdate; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz)",data
@@ -1110,7 +1110,7 @@ bank,addr,name,conf,note,source
 05,6837,TakePhotos_DrawRowsLeftWin,C,"four 7-tile rows into the window map at $9C42, $9C62, $9E42, $9E62 (00:0ABE), and 2 tiles at $9C8D; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read",hand
 05,688B,TakePhotos_DrawRowsRightWin,C,the same from $9C49; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read,hand
 05,68D7,Src_05_68D7_Mode02_TakePhotos_State01,C,"read in the runs by Map_Write5PlusA0Safe, FrameRec_LoadMap, FrameRec_LoadTiles; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)",data
-05,6A7D,Leftover_05_6A7D,I,leftover: 48 bytes (05:6A7D-6AAC) that no run reads or executes and that no code names (owner rule),data_left
+05,6A7D,Leftover_05_6A7D,I,leftover: 48 bytes (05:6A7D-6AAC) that no run reads or executes and that no code names,data_left
 05,6AAD,FrameRec_LoadTiles_Tbl6AAD,C,"read in the runs by FrameRec_LoadTiles, FrameRec_LoadMap; first read on the screen Mode02_TakePhotos_State09 (trace/read_screens_kitty*.npz)",data
 05,6AC5,FrameRec_LoadMap_Tbl6AC5,C,"read in the runs by FrameRec_LoadMap, FrameRec_LoadTiles, FrameRec_LoadTilesScreenOff; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)",data
 05,6B97,Mode03_State06,C,handler of state $06 of mode $03 (word 6 of Mode03_StateTable),modes
@@ -1370,7 +1370,7 @@ bank,addr,name,conf,note,source
 07,471F,Menu07_CursorCallback,C,07:4725 then Far_Return,hand
 07,4725,Menu07_CursorUpdate,C,"menu cursor object: the D-pad picks the next item from the 8-byte item records, A selects (as 02:4CFD)",hand
 07,4812,Menu07_CursorUpdate_Tbl4812,C,read in the runs by Menu07_CursorUpdate; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz),data
-07,4829,Leftover_07_4829,I,leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names (owner rule),data_left
+07,4829,Leftover_07_4829,I,leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names,data_left
 07,4894,SlideShow_SetInterval,C,$D927 = byte [$D907] of 07:48A5; slide show settings (mode $12 state $02); runs on its screen (12:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
 07,48A5,SlideShow_SetInterval_Tbl48A5,C,named by the code of SlideShow_SetInterval (07:489A); read in the runs by SlideShow_SetInterval; first read on the screen Mode12_SlideShow_State02 (trace/read_screens_kitty*.npz),data
 07,48AA,Mode12_State00,C,handler of state $00 of mode $12 (word 0 of Mode12_StateTable),modes
@@ -1384,8 +1384,8 @@ bank,addr,name,conf,note,source
 07,4A93,Mode13_State00,C,handler of state $00 of mode $13 (word 0 of Mode13_StateTable),modes
 07,4A94,Mode13_BackToMainMenu13,I,ModeTable entry $13: forced: returns to mode 01 at once (no screen of its own),modes
 07,4A9F,Mode13_StateTable,C,"state table of mode $13, read by $0189 with hFF8E",modes
-07,4AA3,StrawberryCh_PieceRecords,C,"3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by FrameCorner_Draw; split from Mode13_StateTable (owner)",hand
-07,4E4B,StrawberryCh_ChannelPieceTbl,C,"one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from Mode13_StateTable (owner)",hand
+07,4AA3,StrawberryCh_PieceRecords,C,"3-byte records {address, bank} of the Strawberry Channel picture pieces ($380-byte quarters), read by FrameCorner_Draw; split from Mode13_StateTable",hand
+07,4E4B,StrawberryCh_ChannelPieceTbl,C,"one word per channel: where its run of piece records starts, read by StrawberryCh_SetCornerTable; split from Mode13_StateTable",hand
 07,4E59,StrawberryCh_SetCornerTable,C,$D92D-$D92E = word [$D92A] (the channel) of 07:4E4B: the corner pieces of the channel,hand
 07,4E70,StrawberryCh_PageAddr_Tbl4E70,C,"read in the runs by StrawberryCh_PageAddr, StrawberryCh_PickRandomPage; first read on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz)",data
 07,4EF5,StrawberryCh_PickRandomPage,C,$D92B = Rng_Scaled of byte [$D92A] of 07:4EEE: a random story page of the channel,hand
@@ -1427,7 +1427,7 @@ bank,addr,name,conf,note,source
 07,55AB,Puzzle15_CellAddrPrev,C,HL = $D960 + x + 4 y of $D972-$D973,hand
 07,55C1,Puzzle15_DrawCell,C,the piece of the cell at the cursor (value x 32 into 07:55FB) drawn into the map; runs on its screen (0F:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
 07,55FB,Puzzle15_DrawCell_Tbl55FB,C,named by the code of Puzzle15_DrawCell (07:55D3); read in the runs by Puzzle15_DrawCell; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
-07,57DB,Leftover_07_57DB,I,leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names (owner rule),data_left
+07,57DB,Leftover_07_57DB,I,leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names,data_left
 07,57FB,Puzzle15_PosRecord_Tbl57FB,C,named by the code of Puzzle15_PosRecord (07:582E); read in the runs by Puzzle15_PosRecord; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
 07,581B,Puzzle15_PosRecord,C,HL = 07:57FB + 2 x + 8 y of $D970-$D971,hand
 07,583B,Puzzle15_ScreenPosAddrPrev_Tbl583B,C,named by the code of Puzzle15_ScreenPosAddrPrev (07:5877); read in the runs by Puzzle15_CursorToCell; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
@@ -1445,7 +1445,7 @@ bank,addr,name,conf,note,source
 07,596F,Puzzle15_EmptyCellMapAddr,C,the map address of the empty cell from 07:58B1 by $D970-$D971; runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code read,hand
 07,5996,Puzzle15_ScriptedKey,C,"the next key of the shuffle script 07:59AF + 16 x A + [$D979] written into $D8D9 (new keys), $D979 + 1: the board is shuffled by played moves",hand
 07,59AF,Puzzle15_ScriptedKey_Tbl59AF,C,named by the code of Puzzle15_ScriptedKey (07:599B); read in the runs by Puzzle15_ScriptedKey; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
-07,59BE,Leftover_07_59BE,I,leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names (owner rule),data_left
+07,59BE,Leftover_07_59BE,I,leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names,data_left
 07,59EF,Mode0F_State02,C,handler of state $02 of mode $0F (word 2 of Mode0F_StateTable),modes
 07,5A10,Puzzle15_LoadPicture,C,"FrameCorner_DrawSet with $D97A, then copies; mode $0F state $01; runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code read",hand
 07,5A33,Mode0F_State03,C,handler of state $03 of mode $0F (word 3 of Mode0F_StateTable),modes
@@ -1581,20 +1581,20 @@ bank,addr,name,conf,note,source
 0B,4000,Gfx_0B_4000_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 0B,7F00,Gfx_0B_7F00_Mode0A_NameCard_State00,C,"named by the code of Mode0A_State00, Print_LoadItemPicture (06:5626 01:69AA); read in the runs by Copy_DEtoHL; first read on the screen Mode0A_NameCard_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 0C,4000,Gfx_0C_4000_Mode05_StampWindow_State06,C,"read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
-0C,7880,Leftover_0C_7880,I,leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names (owner rule),data_left
+0C,7880,Leftover_0C_7880,I,leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names,data_left
 0C,7920,Gfx_0C_7920_Mode02_TakePhotos_State06,C,"read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 0C,7A40,Gfx_0C_7A40_Mode03_ViewAlbum_State0B,C,read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-0C,7A60,Leftover_0C_7A60,I,leftover: 128 bytes (0C:7A60-7ADF) that no run reads or executes and that no code names (owner rule),data_left
+0C,7A60,Leftover_0C_7A60,I,leftover: 128 bytes (0C:7A60-7ADF) that no run reads or executes and that no code names,data_left
 0C,7AE0,Gfx_0C_7AE0_Mode03_ViewAlbum_State0B,C,read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-0C,7B05,Leftover_0C_7B05,I,leftover: 59 bytes (0C:7B05-7B3F) that no run reads or executes and that no code names (owner rule),data_left
+0C,7B05,Leftover_0C_7B05,I,leftover: 59 bytes (0C:7B05-7B3F) that no run reads or executes and that no code names,data_left
 0C,7B40,Gfx_0C_7B40_Mode03_ViewAlbum_State0B,C,read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-0C,7B51,Leftover_0C_7B51,I,leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code names (owner rule),data_left
+0C,7B51,Leftover_0C_7B51,I,leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code names,data_left
 0C,7C40,Gfx_0C_7C40_Mode0A_NameCard_State01,C,"read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode0A_NameCard_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 0C,7CE0,Gfx_0C_7CE0_Mode0C_RecordBook_State01,C,"read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode0C_RecordBook_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
-0C,7D80,Leftover_0C_7D80,I,leftover: 160 bytes (0C:7D80-7E1F) that no run reads or executes and that no code names (owner rule),data_left
+0C,7D80,Leftover_0C_7D80,I,leftover: 160 bytes (0C:7D80-7E1F) that no run reads or executes and that no code names,data_left
 0C,7E20,Gfx_0C_7E20_Mode06_Printing_State24,C,"read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode06_Printing_State24 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 0C,7E80,Src_0C_7E80_Prn_SendPacketByte,C,"read in the runs by Vram_CopyHBlank, Prn_SendPacketByte, VramQueue_Run",data
-0C,7EC1,Leftover_0C_7EC1,I,leftover: 191 bytes (0C:7EC1-7F7F) that no run reads or executes and that no code names (owner rule),data_left
+0C,7EC1,Leftover_0C_7EC1,I,leftover: 191 bytes (0C:7EC1-7F7F) that no run reads or executes and that no code names,data_left
 0C,7F80,Gfx_0C_7F80_Mode02_TakePhotos_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 0D,4000,Gfx_0D_4000_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 0D,4100,Gfx_0D_4100_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
@@ -1617,7 +1617,7 @@ bank,addr,name,conf,note,source
 0D,5200,Gfx_0D_5200_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 0D,5300,Gfx_0D_5300_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 0D,5400,Gfx_0D_5400_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-0D,54FF,Leftover_0D_54FF,I,leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code names (owner rule),data_left
+0D,54FF,Leftover_0D_54FF,I,leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code names,data_left
 0D,5D00,Gfx_0D_5D00_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 0D,5E00,Gfx_0D_5E00_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 0D,5F00,Gfx_0D_5F00_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
@@ -1701,7 +1701,7 @@ bank,addr,name,conf,note,source
 0F,4698,Sfx1_Init_01,C,Sfx1 init handler of the sound ids $01 (entries of Sfx1_InitTbl),hand
 0F,46AD,Sfx1_10_DigitRegs,C,the same 33 bytes as the Japanese Sfx1_10_DigitRegs (1F:46E5); read in the runs by Snd_Sfx_Start; first read on the screen Mode10_ScratchCard_State05 (trace/read_screens_kitty*.npz),data
 0F,46CE,Snd_0F_46CE_Mode10_ScratchCard_State05,C,read in the runs by Snd_Sfx_Start; first read on the screen Mode10_ScratchCard_State05 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py,data
-0F,46D3,Leftover_0F_46D3,I,leftover: 42 bytes (0F:46D3-46FC) that no run reads or executes and that no code names (owner rule),data_left
+0F,46D3,Leftover_0F_46D3,I,leftover: 42 bytes (0F:46D3-46FC) that no run reads or executes and that no code names,data_left
 0F,46FD,Sfx1_10_DigitIdx,C,the same 16 bytes as the Japanese Sfx1_10_DigitIdx (1F:4735); read in the runs by Sfx1_10_DigitPtr; first read on the screen Mode10_ScratchCard_State05 (trace/read_screens_kitty*.npz),data
 0F,470D,Sfx1_Init_10,C,Sfx1 init handler of the sound ids $10 (entries of Sfx1_InitTbl),hand
 0F,4715,Sfx1_Step_10,C,Sfx1 step handler of the Kitty sound ids $10; same code as the Japanese Sfx1_Step_10_TagDigitsJingle (its game role belongs to the Japanese ROM),hand
@@ -1886,9 +1886,9 @@ bank,addr,name,conf,note,source
 0F,572F,Snd_0F_572F_Mode00_BootAndTitle_State00,C,"read in the runs by Snd_Sfx_Lookup, Snd_Trk_FetchByte, Snd_Copy2; first read on the screen Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py",data
 0F,57D9,Snd_0F_57D9_Mode04_PlayMenu_State01,C,"read in the runs by Snd_Trk_FetchByte, Snd_Trk_LoadFirstPattern, Snd_Copy2; first read on the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py",data
 0F,5AA0,Snd_0F_5AA0_Mode05_StampWindow_State06,C,"read in the runs by Snd_Trk_FetchByte, Snd_Trk_LoadFirstPattern, Snd_Copy2; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py",data
-0F,6CC2,Leftover_0F_6CC2,I,leftover: 303 bytes (0F:6CC2-6DF0) that no run reads or executes and that no code names (owner rule),data_left
+0F,6CC2,Leftover_0F_6CC2,I,leftover: 303 bytes (0F:6CC2-6DF0) that no run reads or executes and that no code names,data_left
 0F,6DF1,Snd_0F_6DF1_Mode11_StrawberryChannel_State07,C,"read in the runs by Snd_Trk_FetchByte, Snd_Trk_LoadFirstPattern, Snd_Copy2; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange); kind SOUND from the evidence of tools/kitty_layout_kinds.py",data
-0F,7BB1,Leftover_0F_7BB1,I,leftover: 448 bytes (0F:7BB1-7D70) that no run reads or executes and that no code names (owner rule),data_left
+0F,7BB1,Leftover_0F_7BB1,I,leftover: 448 bytes (0F:7BB1-7D70) that no run reads or executes and that no code names,data_left
 0F,7D71,Snd_0F_7D71_Mode12_SlideShow_State01,C,"read in the runs by Snd_Trk_FetchByte, Snd_Copy2, Snd_Trk_LoadFirstPattern; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz); kind SOUND from the evidence of tools/kitty_layout_kinds.py",data
 10,4000,Gfx_10_4000_Mode0B_NameCardEdit_State04,C,"named by the code of Mode0B_State04, Mode02_State01, Mode0F_State0C (05:4AC4 06:52FF 06:5342); read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 10,5500,Gfx_10_5500_Mode02_TakePhotos_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
@@ -1896,14 +1896,14 @@ bank,addr,name,conf,note,source
 10,5700,Gfx_10_5700_Mode02_TakePhotos_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 10,5800,Src_10_5800_Mode09_ExchangeCommunicating_State04,C,read in the runs by Copy_DEtoHL; first read on the screen Mode09_ExchangeCommunicating_State04 (trace/read_screens_kitty*.npz),data
 10,5900,Gfx_10_5900_Mode0A_NameCard_State02,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State02 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-10,5A03,Leftover_10_5A03,I,leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code names (owner rule),data_left
+10,5A03,Leftover_10_5A03,I,leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code names,data_left
 10,5B00,Gfx_10_5B00_Mode03_ViewAlbum_State09,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State09 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 10,5C00,Gfx_10_5C00_Mode06_Printing_State0A,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State0A (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 10,5EE0,Gfx_10_5EE0_Mode05_StampWindow_State06,C,"read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 11,4000,Gfx_11_4000_Mode0B_NameCardEdit_State08,C,"read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen Mode0B_NameCardEdit_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 11,5FE0,Src_11_5FE0_Mode0B_NameCardEdit_State10,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz),data
-11,6000,Unused_Photo_EmptyPicture0_Gfx,I,"record 0 of the table 00:249D that Photo_LoadEmptyPicture (00:24A6) reads ({$6000, $11}: $800 bytes of tiles for $9000, then $600 for $8000): a full picture, Hello Kitty in a frame with the HelloKitty logo; never requested: all six calls (05:6045, 05:6C0C, 05:738E, 05:73FF, 06:67CA, 07:4A44) pass A = 1 (owner: full images); unused, not documented by TCRF",hand
-11,7000,Gfx_11_7000_Photo_LoadEmptyPicture,C,"record 1 of the table 00:249D ({$7000, $11}), loaded by Photo_LoadEmptyPicture (00:24A6) as $800 bytes of tiles at $9000 and $600 at $8000: the picture shown for a photo slot without a photo (Kitty with a teddy bear, しゃしんがない 'no photo'); every caller asks for it when Photo_FindSlotA (01:4D81) returns carry: the stamp window (Mode05_State00), the album (Mode03_State04, 05, 06), Mode09_State01 ([$D9FB]) and the slide show (Mode12_State03); no recorded run took that branch (code read, owner)",hand
+11,6000,Unused_Photo_EmptyPicture0_Gfx,I,"record 0 of the table 00:249D that Photo_LoadEmptyPicture (00:24A6) reads ({$6000, $11}: $800 bytes of tiles for $9000, then $600 for $8000): a full picture, Hello Kitty in a frame with the HelloKitty logo; never requested: all six calls (05:6045, 05:6C0C, 05:738E, 05:73FF, 06:67CA, 07:4A44) pass A = 1 (full images); unused, not documented by TCRF",hand
+11,7000,Gfx_11_7000_Photo_LoadEmptyPicture,C,"record 1 of the table 00:249D ({$7000, $11}), loaded by Photo_LoadEmptyPicture (00:24A6) as $800 bytes of tiles at $9000 and $600 at $8000: the picture shown for a photo slot without a photo (Kitty with a teddy bear, しゃしんがない 'no photo'); every caller asks for it when Photo_FindSlotA (01:4D81) returns carry: the stamp window (Mode05_State00), the album (Mode03_State04, 05, 06), Mode09_State01 ([$D9FB]) and the slide show (Mode12_State03); no recorded run took that branch (code read)",hand
 12,4000,Font8x16Thin_Bank12,C,"the thin 8x16 font of the name / comment text: 255 glyphs of 32 B (12:4000-5FDF), the glyph of character code c at 12:4000 + 32 (c - 1) in the order of the Japanese charset (disasm/charset_kitty.csv, tools/kitty_charset.py); named by the code: Text_SmallGlyphAddr (05:63EC) and Text_SmallGlyphAddrDA56 (05:650D) compute that address, Text_DrawSmallLine (05:6401) copies the glyphs of the 30 characters at $DA67 from bank $12 (Vram_CopyHBlankFar) into tiles $8100; called from 02:6396, 02:63AB, 05:7056, 05:7065, 05:7162; 4 glyphs read in the runs (until then a leftover, ""nothing points at them"")",hand
 12,5FE0,Gfx_12_5FE0_Mode0B_NameCardEdit_State08,C,"read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen Mode0B_NameCardEdit_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 12,7FE0,Src_12_7FE0_Mode03_ViewAlbum_State02,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz),data
@@ -1911,7 +1911,7 @@ bank,addr,name,conf,note,source
 13,5F80,Gfx_13_5F80_KittHost_InitScreen,C,named by the code of KittHost_InitScreen (07:675B); read in the runs by Copy_DEtoHL; first read on the screen Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 13,7780,Gfx_13_7780_Mode0E_KittGamesHost_State01,C,named by the code of Mode0E_State01 (07:67C1); read in the runs by Copy_DEtoHL; first read on the screen Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 13,7B00,Map_13_7B00_Mode10_ScratchCard_State00,C,"named by the code of Mode10_State00, Mode10_State01 (07:60B5 07:613A); read in the runs by Copy_DEtoHL, Vram_CopyHBlank; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
-13,7D74,Leftover_13_7D74,I,leftover: 396 bytes (13:7D74-7EFF) that no run reads or executes and that no code names (owner rule),data_left
+13,7D74,Leftover_13_7D74,I,leftover: 396 bytes (13:7D74-7EFF) that no run reads or executes and that no code names,data_left
 13,7F00,Map_13_7F00_Mode10_ScratchCard_State02,C,read in the runs by Map_CopyRect; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 13,7F40,Map_13_7F40_Mode10_ScratchCard_State02,C,read in the runs by Map_CopyRect; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 13,7F80,Map_13_7F80_Mode10_ScratchCard_State02,C,read in the runs by Map_CopyRect; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
@@ -1919,7 +1919,7 @@ bank,addr,name,conf,note,source
 14,4000,Gfx_14_4000_Mode17_PrintError_State00,I,"tiles copied to $8000 ($1800 bytes) by Mode17_State00 (06:40CD: Copy_FarInline 14:4000); read only in the forced run of mode $17, which nothing enters (tools/kitty_core_paths.py)",hand
 14,5800,Gfx_14_5800_PompompurinPicture,C,"tiles of the Pompompurin picture copied to $8000 by Unused_Mode18_State00 (06:4133, 6,144 bytes); no other loader",hand
 14,7000,Map_14_7000_Mode02_TakePhotos_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
-14,7400,Leftover_14_7400_Map,I,"leftover: 1024 bytes (14:7400-77FF), a BG map of 32 x 32, rows 4-17 holding tile numbers $00-$7F then $00-$5F in columns 4-19, by its layout (rows of 32 bytes, 20 columns used, the rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it",hand
+14,7400,Leftover_14_7400_Map,I,"leftover: 1024 bytes (14:7400-77FF), a BG map of 32 x 32, rows 4-17 holding tile numbers $00-$7F then $00-$5F in columns 4-19, by its layout (rows of 32 bytes, 20 columns used, the rest $FF: tile number 255, the $FF runs are map data); no run reads it and no code names it",hand
 14,7800,Leftover_14_7800_Map,I,"leftover: 1024 bytes (14:7800-7BFF) all $FF, the place of a BG map of 32 x 32 as in banks $15 and $19 (an empty map: tile number 255 everywhere); no run reads it and no code names it",hand
 14,7C00,Leftover_14_7C00_Map,I,"leftover: 1024 bytes (14:7C00-7FFF) all $FF, the place of a BG map of 32 x 32 as in banks $15 and $19 (an empty map: tile number 255 everywhere); no run reads it and no code names it",hand
 15,4000,Gfx_15_4000_Mode03_ViewAlbum_State00,C,read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
@@ -1937,10 +1937,10 @@ bank,addr,name,conf,note,source
 15,7C00,Map_15_7C00_Mode03_ViewAlbum_State03,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 16,4000,Leftover_16_4000_Tiles,I,"leftover: 6144 bytes (16:4000-57FF) 384 2bpp tiles, mostly blank, with parts of frames and of kana glyphs (seen as tiles); nothing points at them, never read",hand
 16,5800,Gfx_16_5800_Mode04_PlayMenu_State00,C,read in the runs by Copy_DEtoHL; first read on the screen Mode04_PlayMenu_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-16,7000,Map_16_7000_PhotoTrain_Page0,C,"the map of photo-train page 0: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 0 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read in the core link runs (trace/cov_kitty_link.npz: the 608 bytes 16:7000-725F, screen Mode08_ExchangePhotoTrain_State00); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255, owner)",hand
-16,7400,Map_16_7400_PhotoTrain_Page1,C,"the map of photo-train page 1: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 1 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read only in forced runs so far (a giver with more than one page of photos was not run); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255, owner)",hand
-16,7800,Map_16_7800_PhotoTrain_Page2,C,"the map of photo-train page 2: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 2 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read only in forced runs so far (a giver with more than two pages of photos was not run); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255, owner)",hand
-16,7C00,Map_16_7C00_PhotoTrain_Page3,C,"the map of photo-train page 3: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 3 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read only in forced runs so far (a giver with four pages of photos was not run); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255, owner)",hand
+16,7000,Map_16_7000_PhotoTrain_Page0,C,"the map of photo-train page 0: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 0 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read in the core link runs (trace/cov_kitty_link.npz: the 608 bytes 16:7000-725F, screen Mode08_ExchangePhotoTrain_State00); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255)",hand
+16,7400,Map_16_7400_PhotoTrain_Page1,C,"the map of photo-train page 1: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 1 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read only in forced runs so far (a giver with more than one page of photos was not run); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255)",hand
+16,7800,Map_16_7800_PhotoTrain_Page2,C,"the map of photo-train page 2: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 2 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read only in forced runs so far (a giver with more than two pages of photos was not run); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255)",hand
+16,7C00,Map_16_7C00_PhotoTrain_Page3,C,"the map of photo-train page 3: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16 at word 3 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to $9800 in Mode08_State00 (code); read only in forced runs so far (a giver with four pages of photos was not run); a BG map of 32 x 32 by its layout (20 columns used, the rest $FF: tile 255)",hand
 17,4000,Gfx_17_4000_Photos_LoadPage8,C,named by the code of Photos_LoadPage8 (01:4F54); read in the runs by Copy_DEtoHL; first read on the screen Mode0B_NameCardEdit_State0F (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 17,5800,Gfx_17_5800_Mode01_MainMenu_State00,C,read in the runs by Copy_DEtoHL; first read on the screen Mode01_MainMenu_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 17,7000,Gfx_17_7000_Mode08_ExchangePhotoTrain_State00,C,named by the code of Mode08_State00 (06:65DF); read in the runs by Copy_DEtoHL; first read on the screen Mode08_ExchangePhotoTrain_State00 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
@@ -1948,7 +1948,7 @@ bank,addr,name,conf,note,source
 18,4000,Frame_18_4000_Mode17_PrintError_State00,C,named by the code of Mode17_State00 (06:40CD); read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
 18,5180,Frame_18_5180_WildFrameSides,C,"the last $380 bytes (56 tiles) of print frame block 5 of table 01:687D: the left and right borders of a wild frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF, each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles copies the first $1180 bytes only",hand
 18,5800,Gfx_18_5800_Unused_Mode18_State00,C,"named by the code of Unused_Mode18_State00, Mode1B_State00 (06:4133 07:40A3); read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State23 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
-18,7001,Leftover_18_7001,I,leftover: 4095 bytes (18:7001-7FFF) that no run reads or executes and that no code names (owner rule),data_left
+18,7001,Leftover_18_7001,I,leftover: 4095 bytes (18:7001-7FFF) that no run reads or executes and that no code names,data_left
 19,4000,Frame_19_4000_Mode06_Printing_State07,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
 19,5180,Frame_19_5180_WildFrameSides,C,"the last $380 bytes (56 tiles) of print frame block 4 of table 01:687D: the left and right borders of a wild frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF, each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles copies the first $1180 bytes only",hand
 19,5800,Frame_19_5800_Mode06_Printing_State07,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
@@ -1973,23 +1973,23 @@ bank,addr,name,conf,note,source
 1B,5C00,Gfx_1B_5C00_Mode0B_NameCardEdit_State0E,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State0E (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 1B,5D00,Gfx_1B_5D00_Mode0B_NameCardEdit_State10,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 1B,6900,Gfx_1B_6900_Mode00_BootAndTitle_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode00_BootAndTitle_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-1B,69A2,Leftover_1B_69A2,I,leftover: 94 bytes (1B:69A2-69FF) that no run reads or executes and that no code names (owner rule),data_left
+1B,69A2,Leftover_1B_69A2,I,leftover: 94 bytes (1B:69A2-69FF) that no run reads or executes and that no code names,data_left
 1B,6A00,Gfx_1B_6A00_Mode00_BootAndTitle_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode00_BootAndTitle_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-1B,6AA2,Leftover_1B_6AA2,I,leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code names (owner rule),data_left
+1B,6AA2,Leftover_1B_6AA2,I,leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code names,data_left
 1B,6B00,Gfx_1B_6B00_Mode00_BootAndTitle_State00,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-1B,6BA2,Leftover_1B_6BA2,I,leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code names (owner rule),data_left
+1B,6BA2,Leftover_1B_6BA2,I,leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code names,data_left
 1B,6C00,Gfx_1B_6C00_Mode00_BootAndTitle_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode00_BootAndTitle_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-1B,6CA2,Leftover_1B_6CA2,I,leftover: 94 bytes (1B:6CA2-6CFF) that no run reads or executes and that no code names (owner rule),data_left
+1B,6CA2,Leftover_1B_6CA2,I,leftover: 94 bytes (1B:6CA2-6CFF) that no run reads or executes and that no code names,data_left
 1B,6D00,Gfx_1B_6D00_Mode00_BootAndTitle_State07,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode00_BootAndTitle_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
-1B,6DA2,Leftover_1B_6DA2,I,leftover: 94 bytes (1B:6DA2-6DFF) that no run reads or executes and that no code names (owner rule),data_left
+1B,6DA2,Leftover_1B_6DA2,I,leftover: 94 bytes (1B:6DA2-6DFF) that no run reads or executes and that no code names,data_left
 1B,6E00,Map_1B_6E00_Mode0E_KittGamesHost_State00,C,named by the code of Mode0E_State00 (07:678A); read in the runs by Copy_DEtoHL; first read on the screen Mode0E_KittGamesHost_State00 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
-1B,7040,Leftover_1B_7040,I,leftover: 448 bytes (1B:7040-71FF) that no run reads or executes and that no code names (owner rule),data_left
+1B,7040,Leftover_1B_7040,I,leftover: 448 bytes (1B:7040-71FF) that no run reads or executes and that no code names,data_left
 1B,7200,Map_1B_7200_Mode0E_KittGamesHost_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0E_KittGamesHost_State08 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
-1B,74A0,Leftover_1B_74A0,I,leftover: 352 bytes (1B:74A0-75FF) that no run reads or executes and that no code names (owner rule),data_left
+1B,74A0,Leftover_1B_74A0,I,leftover: 352 bytes (1B:74A0-75FF) that no run reads or executes and that no code names,data_left
 1B,7600,Map_1B_7600_Mode0E_KittGamesHost_State01,C,named by the code of Mode0E_State01 (07:67CB); read in the runs by Copy_DEtoHL; first read on the screen Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
-1B,7840,Leftover_1B_7840,I,leftover: 448 bytes (1B:7840-79FF) that no run reads or executes and that no code names (owner rule),data_left
+1B,7840,Leftover_1B_7840,I,leftover: 448 bytes (1B:7840-79FF) that no run reads or executes and that no code names,data_left
 1B,7A00,Map_1B_7A00_Mode0E_KittGamesHost_State14,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0E_KittGamesHost_State14 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
-1B,7CA0,Leftover_1B_7CA0,I,leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code names (owner rule),data_left
+1B,7CA0,Leftover_1B_7CA0,I,leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code names,data_left
 1B,7EF0,Gfx_1B_7EF0_Mode06_Printing_State0D,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State0D (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 1C,4000,Gfx_1C_4000_Mode05_StampWindow_State06,C,"read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 1C,61C0,Gfx_1C_61C0_MessageStrips,C,"the picture strips of messages 0 / 8, 1, 2 and 3 of the message screen (mode $14), $280 bytes each at 1C:57C0 + the offsets of 06:4450 ($0A00, $0C80, $0F00, $1180), copied to $8800 by Mode14_State00 (06:44E1); white kana on black; read in the core: message 0 in tools/kitty_rare_runs.py (album full on a copy), 1, 2, 3 and 8 in tools/kitty_core_link.py (no photo to give / to receive, cable pulled, receiving album full); screens/link_core_kitty.png",hand
@@ -2011,7 +2011,7 @@ bank,addr,name,conf,note,source
 20,7800,Map_20_7800_Mode06_Printing_State02,C,read in the runs by Copy_DEtoHL; first read on the screen Mode06_Printing_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 20,7860,Map_20_7860_Mode06_Printing_State0F,C,"named by the code of Mode06_State0F (01:6F09); read in the runs by Vram_CopyHBlank, Copy_DEtoHL; first read on the screen Mode06_Printing_State05 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
 20,7A60,Map_20_7A60_Mode06_Printing_State02,C,"named by the code of Mode06_State02, Mode06_State0F (01:6BA4 01:6F17); read in the runs by Copy_DEtoHL; first read on the screen Mode06_Printing_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
-20,7B80,Leftover_20_7B80,I,leftover: 128 bytes (20:7B80-7BFF) that no run reads or executes and that no code names (owner rule),data_left
+20,7B80,Leftover_20_7B80,I,leftover: 128 bytes (20:7B80-7BFF) that no run reads or executes and that no code names,data_left
 20,7C00,Map_20_7C00_Mode06_Printing_State07,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State07 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 21,4000,Gfx_21_4000_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 21,7800,Map_21_7800_Mode03_ViewAlbum_State03,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Data_21_4000 after a leftover stretch,data
@@ -2029,7 +2029,7 @@ bank,addr,name,conf,note,source
 22,7B40,Map_22_7B40_Mode0B_NameCardEdit_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State08 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 22,7C40,Map_22_7C40_Mode0B_NameCardEdit_State0C,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State0C (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 22,7D40,Map_22_7D40_Mode0B_NameCardEdit_State0A,C,"read in the runs by Vram_CopyHBlank, Map_CopyColumnToD810; first read on the screen Mode0B_NameCardEdit_State0A (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
-22,7FE0,Leftover_22_7FE0,I,leftover: 32 bytes (22:7FE0-7FFF) that no run reads or executes and that no code names (owner rule),data_left
+22,7FE0,Leftover_22_7FE0,I,leftover: 32 bytes (22:7FE0-7FFF) that no run reads or executes and that no code names,data_left
 23,4000,Gfx_23_4000_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 23,4E00,Gfx_23_4E00_Mode10_ScratchCard_State02,C,read in the runs by Copy_DEtoHL; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 23,5B50,Map_23_5B50_Mode03_ViewAlbum_State0A,C,"named by the code of Mode03_State0A (05:6639); read in the runs by Copy_DEtoHL, Img_ReduceHalf, Map_CopyRect; read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: album_even); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
@@ -2037,7 +2037,7 @@ bank,addr,name,conf,note,source
 23,6350,Map_23_6350_Mode03_ViewAlbum_State0A,C,named by the code of Mode03_State0A (05:661E); read in the runs by Copy_DEtoHL; first read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 23,6750,Map_23_6750_Mode05_StampWindow_State00,C,named by the code of Mode05_State00 (05:5FEA); read in the runs by Copy_DEtoHL; first read on the screen Mode05_StampWindow_State00 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 23,6B50,Map_23_6B50_Mode05_StampWindow_State00,C,named by the code of Mode05_State00 (05:5FF4); read in the runs by Copy_DEtoHL; first read on the screen Mode05_StampWindow_State00 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
-23,6C70,Leftover_23_6C70,I,leftover: 224 bytes (23:6C70-6D4F) that no run reads or executes and that no code names (owner rule),data_left
+23,6C70,Leftover_23_6C70,I,leftover: 224 bytes (23:6C70-6D4F) that no run reads or executes and that no code names,data_left
 23,6D50,Map_23_6D50_Mode05_StampWindow_State06,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 23,7150,Map_23_7150_Stamp_LoadWindowMapDefault,C,named by the code of Stamp_LoadWindowMapDefault (05:54EA); read in the runs by Vram_CopyHBlank; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 23,7350,Gfx_23_7350_Mode02_TakePhotos_State00,C,"named by the code of Mode02_State00, Mode02_State04, Mode03_State04 (05:49B1 05:4B32 05:7334); read in the runs by Copy_DEtoHL; first read on the screen Mode02_TakePhotos_State00 (trace/read_screens_kitty*.npz)",data
@@ -2068,7 +2068,7 @@ bank,addr,name,conf,note,source
 26,75E0,Map_26_75E0_Mode07_Exchange_State00,C,named by the code of Mode07_State00 (06:61C3); read in the runs by Copy_DEtoHL; first read on the screen Mode07_Exchange_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 26,7820,Map_26_7820_Puzzle15_LoadGfx,C,named by the code of Puzzle15_LoadGfx (07:5AF2); read in the runs by Copy_DEtoHL; first read on the screen Mode0F_FifteenPuzzle_State00 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 26,7840,Map_26_7840_Mode0F_FifteenPuzzle_State00,C,read in the runs by Copy_DEtoHL; first read on the screen Mode0F_FifteenPuzzle_State00 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
-26,7A60,Leftover_26_7A60,I,leftover: 448 bytes (26:7A60-7C1F) that no run reads or executes and that no code names (owner rule),data_left
+26,7A60,Leftover_26_7A60,I,leftover: 448 bytes (26:7A60-7C1F) that no run reads or executes and that no code names,data_left
 26,7C20,Map_26_7C20_Mode0A_NameCard_State01,C,"read in the runs by Map_CopyColumnToD810, Map_CopyRect, Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State01 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
 27,4000,Gfx_27_4000_Mode11_StrawberryChannel_State07,C,"read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 27,75E0,Gfx_27_75E0_Mode0A_NameCard_State03,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0A_NameCard_State03 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
@@ -2128,7 +2128,7 @@ bank,addr,name,conf,note,source
 31,7830,Gfx_31_7830_Mode00_BootAndTitle_State01,C,named by the code of Mode00_State01 (05:40E9); read in the runs by Copy_DEtoHL; first read on the screen Mode02_TakePhotos_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 31,7980,Map_31_7980_Mode00_BootAndTitle_State04,C,read in the runs by Copy_DEtoHL; first read on the screen Mode00_BootAndTitle_State04 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py; the rest of Map_31_7830 after a leftover stretch,data
 31,7A70,Map_31_7A70_Mode01_MainMenu_State00,C,"named by the code of Mode01_State00, Mode01_State03 (05:4558 05:46CF); read in the runs by Copy_DEtoHL; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
-31,7CB0,Leftover_31_7CB0,I,leftover: 576 bytes (31:7CB0-7EEF) that no run reads or executes and that no code names (owner rule),data_left
+31,7CB0,Leftover_31_7CB0,I,leftover: 576 bytes (31:7CB0-7EEF) that no run reads or executes and that no code names,data_left
 31,7EF0,Src_31_7EF0_Mode02_TakePhotos_State01,C,"read in the runs by MapRows_Copy13, Map_Write5PlusA0Safe, FrameRec_LoadMap; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)",data
 32,4000,Frame_32_4000_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
 32,7800,Map_32_7800_Mode1B_PrintingAppleGame_State00,C,named by the code of Mode1B_State00 (07:40AD); read in the runs by Vram_CopyHBlank; first read on the screen Mode06_Printing_State24 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
@@ -2136,7 +2136,7 @@ bank,addr,name,conf,note,source
 32,7C80,Map_32_7C80_Mode09_ExchangeCommunicating_State03,C,"named by the code of Mode09_State03, Exchange_InitScreen (06:685A 06:6A08); read in the runs by Copy_DEtoHL; first read on the screen Mode08_ExchangePhotoTrain_State00 (trace/read_screens_kitty*.npz); read in BGB by a read watchpoint (trace/bgb_reads_kitty.csv: exchange); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
 32,7EC0,Gfx_32_7EC0_Mode02_TakePhotos_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Map_32_7C80 after a leftover stretch,data
 33,4000,Frame_33_4000_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
-33,5C00,Gfx_33_5C00_ScratchCard_Art,C,"the scratch card's six pictures, $230 bytes each at $5C00, $5E30, $6060, $6290, $64C0, $66F0 (Scratch_PickCardArt via Scratch_PrizeTable_Tbl5F21 + $40); the run evidence started at 33:5CBA (owner)",hand
+33,5C00,Gfx_33_5C00_ScratchCard_Art,C,"the scratch card's six pictures, $230 bytes each at $5C00, $5E30, $6060, $6290, $64C0, $66F0 (Scratch_PickCardArt via Scratch_PrizeTable_Tbl5F21 + $40); the run evidence started at 33:5CBA",hand
 33,6A00,Map_33_6A00_Mode14_MessageScreen_State00,C,named by the code of Mode14_State00 (06:44E4); read in the runs by Copy_DEtoHL; first read on the screen Mode14_MessageScreen_State01 (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py,data
 33,6C40,Leftover_33_6C40_Tiles,I,"leftover: 528 bytes (33:6C40-6E4F), 33 tiles, white kana and Latin letters on black (STRAT ...), drawn as 2bpp tiles; the first tile all $FF (black); no run reads them and no code names them",hand
 33,6E50,Gfx_33_6E50_Mode0B_NameCardEdit_State0C,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode0B_NameCardEdit_State0C (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
@@ -2146,18 +2146,18 @@ bank,addr,name,conf,note,source
 35,4000,Frame_35_4000_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
 35,6A00,Gfx_35_6A00_Mode11_StrawberryChannel_State07,C,"read in the runs by Copy_Unrolled_B, MapRows_Copy13, Map_Write5PlusA0Safe; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py; the rest of Data_35_4000 after a leftover stretch",data
 35,7BB8,Src_35_7BB8_Mode06_Printing_State0D,C,"read in the runs by Map_Write5PlusA0Safe, FrameRec_LoadMap, Map_WritePairsPlusA0; first read on the screen Mode06_Printing_State0D (trace/read_screens_kitty*.npz)",data
-35,7DDD,Leftover_35_7DDD,I,leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code names (owner rule),data_left
+35,7DDD,Leftover_35_7DDD,I,leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code names,data_left
 35,7E60,Gfx_35_7E60_Mode02_TakePhotos_State01,C,"read in the runs by Map_Write5PlusA0Safe, FrameRec_LoadMap; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
-35,7EED,Leftover_35_7EED,I,leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code names (owner rule),data_left
+35,7EED,Leftover_35_7EED,I,leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code names,data_left
 35,7F70,Gfx_35_7F70_Mode02_TakePhotos_State08,C,read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 36,4000,Gfx_36_4000_Mode11_StrawberryChannel_State07,C,"read in the runs by Copy_Unrolled_B, Vram_CopyHBlank; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data
 37,4000,Gfx_37_4000_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 38,4000,Gfx_38_4000_Mode11_StrawberryChannel_State04,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 38,4E00,Frame_38_4E00_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py; the rest of Data_38_4000 after a leftover stretch,data
 39,4000,Frame_39_4000_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
-39,6A00,Gfx_39_6A00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (39:6A00, 6D80, 7100, 7480); the run evidence started 8 bytes later (owner)",hand
+39,6A00,Gfx_39_6A00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (39:6A00, 6D80, 7100, 7480); the run evidence started 8 bytes later",hand
 3A,4000,Frame_3A_4000_Mode02_TakePhotos_State01,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind T_FRM from the evidence of tools/kitty_layout_kinds.py,data
-3A,5C00,Gfx_3A_5C00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (3A:5C00 to 7480); the run evidence started at 3A:5D12 (owner)",hand
+3A,5C00,Gfx_3A_5C00_StrawberryCh_Pieces,C,"Strawberry Channel picture pieces, $380 bytes each, named by StrawberryCh_PieceRecords (3A:5C00 to 7480); the run evidence started at 3A:5D12",hand
 3B,4000,Gfx_3B_4000_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 3C,4000,Gfx_3C_4000_Mode11_StrawberryChannel_State07,C,read in the runs by Copy_Unrolled_B; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py,data
 3D,4000,Gfx_3D_4000_Mode11_StrawberryChannel_State07,C,"read in the runs by Copy_Unrolled_B, Copy_DEtoHL; first read on the screen Mode11_StrawberryChannel_State07 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py",data

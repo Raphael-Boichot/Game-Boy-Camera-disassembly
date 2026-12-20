@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Why the coverage runs never read the lateral strips of six wild frames, and whether the 48 blank tiles of each sheet are read (owner: "go as you proposed"; docs §16.24 (1)).
+"""Why the coverage runs never read the lateral strips of six wild frames, and whether the 48 blank tiles of each sheet are read ("go as you proposed"; docs §16.24 (1)).
 
   tools/jp/wild_strip_core_print.py [--report roms/jp_rev_a/experiments/never_read/wild_strip_core_print.csv]      (GBCAM_ROM = the Japanese ROM)
 

@@ -393,7 +393,7 @@ Gfx_17_54E0_Mode14_State00_Init::
 ; ================================================================================================================
 ; C: tile block (304 tiles, 4,864 bytes) of an unused one-page main menu: the map 25:7820 uses ids 0-233 of it and BGB
 ; draws the flow-chart menu with it (README 16.25); tiles 234-303 are line / arc fragments (by eye). Replaces the
-; owner's 'glyph strips of the SHOOT option menus' reading (by eye), which ...
+; 'glyph strips of the SHOOT option menus' reading (by eye), which the seam ...
 Gfx_17_5500_Unused_MainMenuTiles::
     INCBIN "data/bank_17/Gfx_17_5500_Unused_MainMenuTiles.2bpp" ; $5500, 4864 bytes
 

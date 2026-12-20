@@ -6622,7 +6622,7 @@ jr_006_632c:
 ; saves it through `Mode14_State02_SaveQuestion_JumpTbl6388` by variant (up to $12 `Shoot_SavePhoto`, a photo; $13
 ; / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it
 ; (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from
-; Mode14_State02_Shutter, owner).
+; Mode14_State02_Shutter).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_DrawSaveQuestionJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant

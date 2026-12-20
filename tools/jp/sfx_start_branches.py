@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Which sound requests run the two unexplained pieces of Snd_Sfx_Start (1F:520A): `1F:522A-522B` (pop hl ; ret: the end for a channel
-without a busy flag) and `1F:5234-523B` (the busy flag of the slot whose E = $75 at that point) (owner: "go as you proposed";
+without a busy flag) and `1F:5234-523B` (the busy flag of the slot whose E = $75 at that point) ("go as you proposed";
 docs §16.17).
 
   tools/jp/sfx_start_branches.py [--report roms/jp_rev_a/experiments/forced/sfx_start_branches.csv]      (GBCAM_ROM = the Japanese ROM)

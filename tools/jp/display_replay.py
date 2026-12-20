@@ -4,7 +4,7 @@ restoring the parent's snapshot for every child, and accumulate which ROM bytes 
 and the first node that did it.  Nodes marked tainted (state pokes somewhere in the lineage) run with the organic flag off.
 usage: display_replay.py CORPUS.jsonl OUT.npz [maxnodes]          (GBCAM_ROOT = the working root with saves/ and saves_unl/; the trace from paths.trace_jp(); build libgbcov_display.so first)
 Another ROM (the international replays): GBCAM_ROM = that ROM, GBCAM_TRACE = its trace (the known-code bitmap), GBCAM_SAV_ALL = one .sav used for
-every named save of the corpus (the owner's saves are not kept; tools/jp/make_synthetic_unlocked_save.py makes a stand-in); _zero / _ff stay as they are."""
+every named save of the corpus (the saves are not kept; tools/jp/make_synthetic_unlocked_save.py makes a stand-in); _zero / _ff stay as they are."""
 import sys, os, json, time, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np

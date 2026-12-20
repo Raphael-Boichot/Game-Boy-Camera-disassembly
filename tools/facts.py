@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The current figures of every ROM, computed from the repository's own files and tools (owner: "enforce consistency").
+"""The current figures of every ROM, computed from the repository's own files and tools ("enforce consistency").
 
   tools/facts.py [--rom-jp ROM] [--rom-us ROM] [--rom-gold ROM] [--rom-kitty ROM] [--rom-proto ROM] [--json]
   tools/facts.py --check FILE...     every number tagged <!--f:KEY--> (the tag right before the number) equals the fact KEY

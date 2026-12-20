@@ -86,7 +86,7 @@ for u, j in USMAP.items(): assert us[0x2C * 0x4000 + 0x2000 + 0x190 * (u - 1):][
 SC = 3; cw = 40 * SC + 16; ch = 40 * SC + 40; cols = 5
 S = Image.new('RGB', (max(cols * cw + 8, 780), 60 + 4 * ch + 20), BG); d = ImageDraw.Draw(S); d = ImageDraw.Draw(S)
 d.text((8, 6), 'The 20 Pokémon stamps of the Japanese ROM (2C:6000 + n x 190h)', fill=WHITE, font=FB)
-d.text((8, 28), 'names: given by the owner of the cameras; orange frame = also in the international ROM (6 stamps, same 400 bytes)', fill=YEL, font=F)
+d.text((8, 28), 'names: given  of the cameras; orange frame = also in the international ROM (6 stamps, same 400 bytes)', fill=YEL, font=F)
 inv = {j: u for u, j in USMAP.items()}
 for n in range(1, 21):
     x = 8 + ((n - 1) % cols) * cw; y = 50 + ((n - 1) // cols) * ch

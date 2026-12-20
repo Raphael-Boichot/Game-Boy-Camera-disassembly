@@ -268,7 +268,7 @@ Gfx_18_7D60_Mode0F_State05_ConfirmInit::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (same bank/neighbour of Mode0F_State04_LeaveSelected); classified
-; from its content - see sym_unconclusive. Owner (review page): graphic, by eye.
+; from its content - see sym_unconclusive. Review page: graphic, by eye.
 Gfx_18_7D80_Mode0F_State04_LeaveSelected_Aux::
     INCBIN "data/bank_18/Gfx_18_7D80_Mode0F_State04_LeaveSelected_Aux.2bpp" ; $7D80, 256 bytes
 

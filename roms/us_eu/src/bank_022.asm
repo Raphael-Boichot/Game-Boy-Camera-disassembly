@@ -26,8 +26,8 @@ Gfx_22_4000_CreditsGirlFrame03::
 ; Listed in: Credits_NishimuraDanceFrameTbl
 ; ================================================================================================================
 ; C: frame 0 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
-; attribution found on the web is an error: owner) of the short credits: {lo,hi,bank,duration} table 09:5145 (4
-; records, 8 frames each), 0x470 bytes copied to $9000 by ...
+; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5145 (4 records, 8
+; frames each), 0x470 bytes copied to $9000 by Mode08_State17_CreditsDancingMan
 Gfx_22_4500_CreditsNishimuraDanceFrame00::
     INCBIN "data/bank_22/Gfx_22_4500_CreditsNishimuraDanceFrame00.2bpp" ; $4500, 1136 bytes
 
@@ -39,8 +39,8 @@ Gfx_22_4500_CreditsNishimuraDanceFrame00::
 ; Listed in: Credits_NishimuraDanceFrameTbl
 ; ================================================================================================================
 ; C: frame 1 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
-; attribution found on the web is an error: owner) of the short credits: {lo,hi,bank,duration} table 09:5145 (4
-; records, 8 frames each), 0x470 bytes copied to $9000 by ...
+; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5145 (4 records, 8
+; frames each), 0x470 bytes copied to $9000 by Mode08_State17_CreditsDancingMan
 Gfx_22_4970_CreditsNishimuraDanceFrame01::
     INCBIN "data/bank_22/Gfx_22_4970_CreditsNishimuraDanceFrame01.2bpp" ; $4970, 1136 bytes
 

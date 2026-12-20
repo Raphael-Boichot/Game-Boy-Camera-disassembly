@@ -538,7 +538,7 @@ Map_31_7A70_Mode01_MainMenu_State00::
 ; Data: binary (576 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 576 bytes (31:7CB0-7EEF) that no run reads or executes and that no code names (owner rule)
+; I: leftover: 576 bytes (31:7CB0-7EEF) that no run reads or executes and that no code names
 Leftover_31_7CB0::
     INCBIN "data/bank_31/Leftover_31_7CB0.bin" ; $7CB0, 576 bytes
 

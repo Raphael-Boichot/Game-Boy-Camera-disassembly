@@ -23,7 +23,7 @@ import rom_reach_classes as RC
 _g = RC.build(ROM, MAP, ASSETS, WIT, REACH, UNUSED, REPO)
 rom, N, cls, pad, fill, C, wit, dead, red, forced, organic, ident, lat, sgb, stamp, unused, n_unused_spans, n_unused_tcrf, cat = (_g[k] for k in 'rom N cls pad fill C wit dead red forced organic ident lat sgb stamp unused n_unused_spans n_unused_tcrf cat'.split())
 # colours, the worst-of-two-bytes rule and the drawing: tools/reach_draw.py, shared with every other ROM's map (tools/reach_map.py)
-# categories: 0 organic, 1 forced, 2 red, 3 padding (never-reached $00 runs), 4 identified, 5 green, 6 dead, 7 really unused, 8 $FF fill (never padding: owner rule)
+# categories: 0 organic, 1 forced, 2 red, 3 padding (never-reached $00 runs), 4 identified, 5 green, 6 dead, 7 really unused, 8 $FF fill (never padding: rule)
 sys.path.insert(0, os.path.join(REPO, 'tools')); import reach_draw
 n = lambda m: int(m.sum())
 tot = N; nonpad = tot - n(pad)

@@ -8,7 +8,7 @@ Inputs, in roms/jp_rev_a/experiments/secret/:
   factory_calibration_wait_bgb.bmp / factory_calibration_end_bgb.bmp   BGB, save of $AA: STORE / PLEASE WAIT, then STORE / END
                                                                       (tools/jp/calib_screens_capture.py)
   calib_sanity_check_ok_core.png / calib_sanity_check_ng_core.png     the project's core with its sensor model, lens covered, every button
-                                                                      except B held (tools/jp/calib_screens_core.py; owner: the
+                                                                      except B held (tools/jp/calib_screens_core.py; the
                                                                       real CHECK values of a factory save): OK with a factory-fresh save as
                                                                       it is, NG with its tolerance bytes and the intense-light vector of
                                                                       camera CE10245109 (§18.13)
@@ -22,7 +22,7 @@ SC = 3
 def gray(fn):
     if fn.endswith('.png'):                                    # the core's screens are already in the four greys
         im = Image.open(os.path.join(A, fn)).convert('RGB'); return im.resize((im.width * SC, im.height * SC), Image.NEAREST)
-    """BGB's green palette -> the four Game Boy greys (owner): the screen colours, darkest to lightest, become 0 / 85 / 170 / 255"""
+    """BGB's green palette -> the four Game Boy greys: the screen colours, darkest to lightest, become 0 / 85 / 170 / 255"""
     im = Image.open(os.path.join(A, fn)).convert('RGB'); cols = sorted({c for c in im.getdata()}, key=lambda c: 299 * c[0] + 587 * c[1] + 114 * c[2])
     shade = {c: (0, 85, 170, 255)[round(3 * i / max(1, len(cols) - 1))] if len(cols) < 4 else (0, 85, 170, 255)[min(3, i)] for i, c in enumerate(cols)}
     out = Image.new('RGB', im.size); out.putdata([(shade[c],) * 3 for c in im.getdata()]); return out.resize((im.width * SC, im.height * SC), Image.NEAREST)

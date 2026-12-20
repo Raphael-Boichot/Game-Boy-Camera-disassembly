@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pictures of the prototype put back together from their pieces (owner): roms/prototype_debagame/assets/reconstructed/.
+"""Pictures of the prototype put back together from their pieces: roms/prototype_debagame/assets/reconstructed/.
 
   tools/proto_reconstruct.py PROTO.gb [--check]
 

@@ -22,8 +22,8 @@ BankNumber_11_4000::
 ; symbol tables as length-prefixed strings (LOOP_COUNT / LOOP_COUNT2 / MABIKI2 / MABIKI_BYTE), records of a symbol
 ; list held in memory; 34 records of the linker's symbol list as held in memory
 ; (disasm/leftover_symtab_mem_proto.csv; 34 in the whole leftover run); nothing in this build reads, runs or
-; explains it; only those proofs are proven, the rest of the run is taken as the same memory (owner: any sign of
-; PC memory makes the run PC memory). (I)
+; explains it; only those proofs are proven, the rest of the run is taken as the same memory (any sign of PC
+; memory makes the run PC memory). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -163,9 +163,9 @@ Leftover_11_4001_PcRam::
 ; Data: binary (7620 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 7620 bytes: structured array of unknown kind (owner: set aside as typed data of unknown kind): part of the second
-; of the two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code $30-$3F a
-; byte, the value 0-15; tools/proto_grids.py, README, the two arrays); ...
+; I: 7620 bytes: structured array of unknown kind (set aside as typed data of unknown kind): part of the second of the
+; two arrays of 381 columns laid through the image before the bank heads (banks $11-$19, one code $30-$3F a byte, the
+; value 0-15; tools/proto_grids.py, README, the two arrays); neither ...
 Leftover_11_493D_Grid381Digits::
     INCBIN "data/bank_11/Leftover_11_493D_Grid381Digits.bin" ; $493D, 7620 bytes
 
@@ -175,9 +175,9 @@ Leftover_11_493D_Grid381Digits::
 ; Data: binary (6398 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover array: 6398 bytes; structured array of unknown kind (owner): the second 381-column array (banks $11-$19,
+; I: leftover array: 6398 bytes; structured array of unknown kind: the second 381-column array (banks $11-$19,
 ; tools/proto_grids.py) runs on here, mostly the digit $30, single bytes $00 / $10 / $40 380-381 bytes apart (one a
-; row), and two runs of $20 and of $50 of nearly the same shape (289, 9, ...
+; row), and two runs of $20 and of $50 of nearly the same shape (289, 9, 1, 4, 2, ...
 Leftover_11_6701_Grid381Digits::
     INCBIN "data/bank_11/Leftover_11_6701_Grid381Digits.bin" ; $6701, 6398 bytes
 

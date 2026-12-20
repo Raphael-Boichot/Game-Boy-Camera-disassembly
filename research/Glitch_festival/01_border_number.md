@@ -74,7 +74,7 @@ way; so the print was run in the core (`tools/print_border_core.py`: real-trace 
 decoded by `bgb_printer.Printer`). Result for `$00`, `$13`, `$7C`: **it just prints**. Each run sends 6,114 bytes / 35 packets, one
 page, and returns to the preview `1C:03`. `$00` prints the Pocket Camera border, `$13` a repeated garbage pattern (not the same picture as
 on screen: the print builds its frame from `wPrintSrcTable` / `wPrintSrcTable2`, filled by `Border_FillPrintSource`), `$7C` an empty
-white frame (`print_core_jp_00_13_7C.png`, `print_core_XX.json`). No crash. Per the owner (2026-11-29), no further print tests.
+white frame (`print_core_jp_00_13_7C.png`, `print_core_XX.json`). No crash. No further print tests were made.
 
 ## Wild frames (C, code: no SRAM path)
 

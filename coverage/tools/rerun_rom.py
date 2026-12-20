@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One coverage recipe for every ROM (ROADMAP item 14; owner: "is the coverage tree consistent between roms?" — it was not).
+"""One coverage recipe for every ROM (ROADMAP item 14; "is the coverage tree consistent between roms?" — it was not).
 
   coverage/tools/rerun_rom.py TAG STAGE [--work DIR] [--minutes M]
   TAG   jp | us | gold | kitty | proto

@@ -15,7 +15,7 @@ Batches:
   state   the 65 (mode, state) pairs that own a never-run piece of trace/red_kitty.csv (TABLE, GATE or BEHIND; listed below): the mode reached by the first organic path of trace/paths_kitty.csv that enters it, then the state
           byte hMODE_STATE ($FF8E) poked 150 frames after the path entered that mode (a mode that no path of the list
           enters is poked itself from the main menu: $FF8D = mode, $FF8E = 0, 150 frames); 600 frames with A, B, Start, the arrows tapped.
-  sensor  the auto-exposure driven by a fake light (owner): in the live view, the live view with fun lens A, and
+  sensor  the auto-exposure driven by a fake light: in the live view, the live view with fun lens A, and
           the Strawberry Channel camera, the sensor's picture buffer (SRAM bank 0 $A100-$AEFF) overwritten every frame with a
           plane of one byte ($FF dark, $00 bright, $55, $AA, ramps both ways, a flicker), 1,200 frames, then A (a shot) and
           300 frames more; and the first boot (128 KiB of $00, the sensor calibration) under the same planes.
@@ -102,7 +102,7 @@ for (m, st), n in want.items():
     G.restore(snap[m][0]); G.L.gb_cov_clear(); G.poke(0xFF8E, st)
     for kk in [0] * 120 + PRESS + [0] * 300: G.keys(kk); G.run(1)
     G.keys(0); acc(); rows.append(['state', 'mode%02X_state%02X' % (m, st), '%s, 150 frames into mode $%02X: $FF8E = $%02X' % (snap[m][1], m, st), ms()])
-# sensor: the camera's picture buffer replaced by a plane of one byte value, every frame (owner: no need for real
+# sensor: the camera's picture buffer replaced by a plane of one byte value, every frame (no need for real
 # pictures, a byte plane is enough to drive the auto-exposure); bank 0 $A100-$AEFF of SRAM, where the sensor's capture lands
 SEQS = [('dark', [0xFF]), ('bright', [0x00]), ('grey55', [0x55]), ('greyAA', [0xAA]), ('dark_to_bright', [0xFF, 0xAA, 0x55, 0x00]),
         ('bright_to_dark', [0x00, 0x55, 0xAA, 0xFF]), ('flicker', [0x00, 0xFF] * 4)]
@@ -139,7 +139,7 @@ for band in range(12):
         G.restore(s0); G.L.gb_cov_clear(); sr = G.sram(); G.poke(0xDA08, band)
         for _ in range(600): G.run(1); sr[0x000:0xF00] = v
         acc(); rows.append(['gain', 'band%02X_plane%02X' % (band, v), 'live view: $DA08 = $%02X, SRAM $A000-$AEFF = $%02X every frame' % (band, v), ms()])
-# calib: the Japanese boot routes into the calibration, with the owner's byte plane over the 12 test pixels
+# calib: the Japanese boot routes into the calibration, with the byte plane over the 12 test pixels
 for route, sram, hold in (('factory_calibration', b'\xaa' * 0x20000, 0), ('quick_check', bytes(0x20000), core_mask(0xFF & ~BIT['B']))):
     for nm, plane in (('plane_FF', lambda f: 0xFF), ('plane_FF_then_00', lambda f: 0xFF if f < 1100 else 0x00)):
         G.load_rom(a.rom); G.reset(sram); G.L.gb_cov_clear(); G.L.gb_attach_printer(1)

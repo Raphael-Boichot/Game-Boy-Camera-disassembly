@@ -12,7 +12,7 @@ def fnt(sz, bold=True):
     q = '/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else '')
     return ImageFont.truetype(q, sz) if os.path.exists(q) else ImageFont.load_default(size=sz)
 S, M, GAP, ROWT = 3, 24, 24, 60
-BGB_GREY = {(20, 44, 56): 0, (84, 140, 112): 85, (172, 212, 144): 170, (232, 252, 204): 255}   # BGB's green palette -> the four Game Boy greys (owner)
+BGB_GREY = {(20, 44, 56): 0, (84, 140, 112): 85, (172, 212, 144): 170, (232, 252, 204): 255}   # BGB's green palette -> the four Game Boy greys
 def img(n):
     im = Image.open(os.path.join(A, n)).convert('RGB'); g = Image.new('L', im.size); g.putdata([BGB_GREY[c] for c in im.getdata()])
     return g.resize((160 * S, 144 * S), Image.NEAREST)

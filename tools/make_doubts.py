@@ -23,7 +23,7 @@ for i,(b,a) in enumerate(_k):
     if i+1<len(_k) and _k[i+1][0]==b: e=_k[i+1][1]
     nxt[('%02X'%b,'%04X'%a)]=blk.get(('%02X'%b,'%04X'%a),e-a)
 G=[ # group, regex on name, best guess, why doubtful, what settles it
- ('SFX tag','^Sfx\\d','sound-engine label of bank 1F that is not the handler of a named id (the handlers carry the caller name of their id, C)','no reader found','a BGB read watchpoint on the byte; sounds themselves are tagged by function / caller, never by ear (owner rule)'),
+ ('SFX tag','^Sfx\\d','sound-engine label of bank 1F that is not the handler of a named id (the handlers carry the caller name of their id, C)','no reader found','a BGB read watchpoint on the byte; sounds themselves are tagged by function / caller, never by ear'),
  ('dead code','^Unused_','code or data that no trace path and no table reaches (left over from earlier versions)','never executed in the static trace; purpose read from the instructions only','TCRF note, or a debugger test with a forced jump'),
  ('effect slot','^(Fx\\w*|HotSpotFx\\w*|FxShared\\w*)','effect routine of the bank-0A effect table (96 slots, docs §16.28) or helper of a bank-03 hot-spot effect','slot roles inferred from the first instructions, not from the visible screen effect','run each effect id in an emulator and look at the screen'),
  ('mode state','^Mode(01|0E|0F|15|16|18|1A|1C|1D|1F)_','state handler or helper of a screen mode','state purpose read from the data it writes; screen function partly guessed','play the screen in an emulator; match with the TCRF / Funtography screen name'),
@@ -36,9 +36,9 @@ G=[ # group, regex on name, best guess, why doubtful, what settles it
 ]
 out=[]
 def add(r,group,guess,why,settle):
-    if 'Owner (review page' in r['note'] and 'by eye' in r['note']:      # a by-eye answer settles the type, not the role
-        why='type confirmed by the owner (review page, by eye); role and consumer not found'
-        settle='the role only: the owner naming the picture from the bank image, or a reader caught by a BGB read watchpoint on the span over the organic corpus'
+    if 'eview page' in r['note'] and 'by eye' in r['note']:      # a by-eye answer settles the type, not the role
+        why='type confirmed by eye (review page); role and consumer not found'
+        settle='the role only: a name for the picture from the bank image, or a reader caught by a BGB read watchpoint on the span over the organic corpus'
     out.append(dict(bank=r['bank'],addr=r['addr'],name=r['name'],conf=r['conf'],group=group,size=nxt.get((r['bank'],r['addr']),''),best_guess=guess,evidence=r['note'],why_doubtful=why,what_would_settle_it=settle))
 for r in rows:
     n=r['name']; c=r['conf']; src=r['source']
@@ -48,7 +48,7 @@ for r in rows:
         kd=n.split('_')[0]
         owner=re.sub(r'_Aux$','',re.sub(r'^\w+?_[0-9A-F]{2}_[0-9A-F]{4}_','',n))
         add(r,'content-classified span','%s data placed next to %s; function = same family as its neighbour'%('tile map' if kd=='Map' else '2bpp tile',owner) if not n.endswith('_Unref') else '%s data with no neighbouring consumer'%('tile map' if kd=='Map' else '2bpp tile'),'type chosen from the bytes (map rows vs tiles), consumer not found','view the bank image, then find the reader with a breakpoint on the bank number write')
-    elif c=='?' or ('Owner (review page' in r['note'] and 'by eye' in r['note']):
+    elif c=='?' or ('eview page' in r['note'] and 'by eye' in r['note']):
         if src in ('assets','fix') and '(visual' in r['note']: add(r,'visually identified range',r['note'].split('(visual')[0].strip(' ;,.')[:120],'identified from the picture and the neighbouring assets only; no code reads it directly','check against the Spriters Resource sheet or a VRAM view while the screen runs')
         elif src=='assets': add(r,'far-pointer asset, extent unknown','data loaded through a banked copy helper; length not stated at the load site','end taken as the next pointer or asset','read the copy length at run time (breakpoint on the helper)')
         elif src=='auto': add(r,'auto-named table','table or word list found by pattern; no immediate reference','no code loads it directly (indexed or computed access)','breakpoint on reads of the address')
@@ -96,15 +96,15 @@ ASK={'inferred':'nothing: a BGB run or a proof of non-use','visually identified 
 'hand name, unconfirmed':'a check of the guess',
 'mode state':'the screen / state names seen in the real game (compare with TCRF or Funtography)',
 'effect slot':'which visible effect each slot gives',
-'SFX tag':'nothing from the owner: sounds are tagged by caller',
+'SFX tag':'nothing: sounds are tagged by caller',
 'Run minigame':'variable roles during play',
 'keyboard / glyph':'which glyph page each loader fills',
 'main-menu slide':'which transition each slide is',
 'arrow drawing':'which cursor / arrow each routine draws',
-'dead code':'whether the code or data is truly unused, or for a TCRF graphic the owner\'s check of the match'}
+'dead code':'whether the code or data is truly unused, or for a TCRF graphic the check of the match'}
 L=[]
 L.append('# Unconclusive names of the Pocket Camera (Japan) Rev A symbol file\n')
-L.append('Generated from `sym_names_jp.csv` by `tools/make_doubts.py` (companion: `sym_unconclusive_jp.csv`, same rows with evidence and "what would settle it"). It lists every label whose name is a guess I could not settle from the code, the README, the WRAM map, TCRF, the Spriters Resource sheets or the bank pictures, plus the `I` (inferred) names in the groups below that deserve a second look. **Nothing here blocks the disassembly**: the `.sym` is complete (every ROM byte is typed and every routine or table has a name) and builds the exact ROM; the names below are the ones most likely to be renamed later.\n')
+L.append('Generated from `sym_names_jp.csv` by `tools/make_doubts.py` (companion: `sym_unconclusive_jp.csv`, same rows with evidence and "what would settle it"). It lists every label whose name is a guess not settled from the code, the README, the WRAM map, TCRF, the Spriters Resource sheets or the bank pictures, plus the `I` (inferred) names in the groups below that deserve a second look. **Nothing here blocks the disassembly**: the `.sym` is complete (every ROM byte is typed and every routine or table has a name) and builds the exact ROM; the names below are the ones most likely to be renamed later.\n')
 L.append('Reading the names: `Gfx_BB_AAAA_*` = 2bpp tile data, `Map_BB_AAAA_*` = tile map rows (32 bytes per row, 20 visible), `Src_BB_AAAA_*` = data loaded through a far pointer whose destination class is not known, `*_Aux` = same family as the neighbouring named asset (consumer not found), `*_Unref` = no neighbouring consumer at all, `Data_BB_AAAA` = small unread block.\n')
 L.append('Bank pictures of the unresolved data: `sym_unconclusive_banks/bank_BB.png` (every 2bpp tile of the bank, 32 tiles per row, row label = address of the first tile; grey = typed and named, orange = unreferenced span (name ends `_Aux` / `_Unref`, listed in "content-classified span" unless settled as unused, as the four ball-head frames of bank 16 are), blue = other `?` assets).\n')
 L.append('| group | rows | bytes (of the block) | what would help |\n|---|---|---|---|')

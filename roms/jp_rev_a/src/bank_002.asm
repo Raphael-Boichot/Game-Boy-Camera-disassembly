@@ -7,8 +7,8 @@ SECTION "ROM Bank $002", ROMX[$4000], BANK[$2]
 
 ; ================================================================================================================
 ; Sram_MagicString
-; The 5 bytes "Magic" that mark a valid SRAM block (tag, settings, vector, owner), written and compared by the
-; routines below (docs §3).
+; The 5 bytes "Magic" that mark a valid SRAM block (tag, settings, vector), written and compared by the routines
+; below (docs §3).
 ; -- cross-references, generated from the code --
 ; Data: 1 bytes
 ; Shown on: mode $0E state $09 (Link-cable exchange - exchange done a), mode $0E state $11 (Link-cable exchange -

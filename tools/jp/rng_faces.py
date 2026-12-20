@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The camera's random numbers, simulated from the code: how often each face of the result screen comes up, and what the refill does
-(owner: "go as you proposed"; docs §16.24 Totaka's Song, §2 the RNG table).
+("go as you proposed"; docs §16.24 Totaka's Song, §2 the RNG table).
 
   tools/jp/rng_faces.py ROM [--report roms/jp_rev_a/experiments/easy_wins/totaka/rng_faces.csv]
 

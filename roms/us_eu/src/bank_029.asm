@@ -93,8 +93,8 @@ Gfx_29_6A80_StockFace6_Expr3::
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 7, expression 0 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/0); not in the Japanese ROM;
-; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the owner's "default Ball
-; head" in bank $29
+; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the "default Ball head" in
+; bank $29
 Gfx_29_6E00_StockFace7_Expr0::
     INCBIN "data/bank_29/Gfx_29_6E00_StockFace7_Expr0.2bpp" ; $6E00, 896 bytes
 
@@ -108,8 +108,8 @@ Gfx_29_6E00_StockFace7_Expr0::
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 7, expression 1 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/1); not in the Japanese ROM;
-; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the owner's "default Ball
-; head" in bank $29
+; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the "default Ball head" in
+; bank $29
 Gfx_29_7180_StockFace7_Expr1::
     INCBIN "data/bank_29/Gfx_29_7180_StockFace7_Expr1.2bpp" ; $7180, 896 bytes
 
@@ -123,8 +123,8 @@ Gfx_29_7180_StockFace7_Expr1::
 ; Listed in: StockFace_GfxTbl
 ; ================================================================================================================
 ; C: stock face set 7, expression 2 of 4 (56 tiles, $380 bytes; StockFace_GfxTbl entry 7/2); not in the Japanese ROM;
-; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the owner's "default Ball
-; head" in bank $29
+; used as: Ball, second face option, the drawn heads (Ball_PickGfxBank_Tbl7F4E = 0, 7, 8); the "default Ball head" in
+; bank $29
 Gfx_29_7500_StockFace7_Expr2::
     INCBIN "data/bank_29/Gfx_29_7500_StockFace7_Expr2.2bpp" ; $7500, 896 bytes
 

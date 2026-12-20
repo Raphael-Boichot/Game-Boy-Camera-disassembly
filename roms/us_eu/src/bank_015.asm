@@ -214,8 +214,8 @@ Gfx_15_5000_MainMenu_DrawUpperItem2::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (same bank/neighbour of MainMenu_DrawUpperItem2); classified from
-; its content - see sym_unconclusive. Owner (review page): graphic, by eye.; L3 shared: read here by
-; Mode00_State00_Init (134), Mode04_State00_Init (119), MainMenu_LoadBackground (100), ...
+; its content - see sym_unconclusive. Review page: graphic, by eye.; L3 shared: read here by Mode00_State00_Init
+; (134), Mode04_State00_Init (119), MainMenu_LoadBackground (100), ...
 Gfx_15_5200_MainMenu_DrawUpperItem2_Aux::
     INCBIN "data/bank_15/Gfx_15_5200_MainMenu_DrawUpperItem2_Aux.2bpp" ; $5200, 512 bytes
 

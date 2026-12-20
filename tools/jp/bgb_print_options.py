@@ -3,7 +3,7 @@
 
   tools/jp/bgb_print_options.py JP.gb OUTDIR [--jobs dens00,dens7F,...] [--port 8800] [--tail 2400]
 
-The save is made in my core, no owner save needed: the SRAM of a new camera (all $AA + a valid calibration record, as
+The save is made in the core, no real save needed: the SRAM of a new camera (all $AA + a valid calibration record, as
 tools/jp/owner_id_first_boot.py), first boot, A on the title at frame 500, SHOOT, five photos saved (the core's synthetic
 sensor), back to the main menu; the SRAM is written to OUTDIR/photos5.sav (re-made on every run, the same bytes each
 time). The blood-type jobs use a copy whose slot-1 tag (photo number 1) has F0D = $09 / $0E / $10 and a birth date

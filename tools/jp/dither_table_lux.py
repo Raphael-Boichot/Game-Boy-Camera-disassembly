@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Which scene brightness selects each dither table of bank $0A: the live view at a sweep of lights in the core's sensor model (owner: "you can test that"; docs §7, §18 table of the dither sources).
+"""Which scene brightness selects each dither table of bank $0A: the live view at a sweep of lights in the core's sensor model ("you can test that"; docs §7, §18 table of the dither sources).
 
   tools/jp/dither_table_lux.py [--report sensor/dither_table_lux.csv]      (GBCAM_ROM = the Japanese ROM)
 
 The code (§7): the matrix writer takes `0A:7C20` unless the active gain $D587 equals $D589 (the gain of band 2), then `0A:7C60`; `0A:7CA0` is
 read by no code. The run: a factory-calibrated synthetic save (the vector of tools/jp/wild_frame8_gg.py), power-on, A x 3 = the shooting
-screen (mode $14), a uniform daylight scene of L lux (gbcov.face_lux: 18 % grey, the owner's lens), 900 frames for the auto-exposure to
+screen (mode $14), a uniform daylight scene of L lux (gbcov.face_lux: 18 % grey, the lens), 900 frames for the auto-exposure to
 settle, the read coverage checked in 5-frame windows from power-on (the matrix is rewritten only when the band changes): which tables were read
 from power-on, the table read last (the one in use), and the gain $D587, $D588, $D589 at the end. Keys only; the light is the scene of the model.
 """

@@ -13,7 +13,7 @@ temporary folder (two copies of its globals), one per unit; this host runs them 
 and joins their transfers: a unit that starts a transfer with its own clock (SC = $81) gets the partner's SB, and the partner, if armed
 with the external clock (SC = $80), gets the byte, with the clock unit's remaining count, so both serial interrupts fall on the same
 cycle; a partner that arms later during the transfer gets it then; two clock units swap their bytes.
-Saves: both units start from the core-formatted SRAM with 999,999 Kitts (as tools/kitty_bgb_link.py); no owner save is used.
+Saves: both units start from the core-formatted SRAM with 999,999 Kitts (as tools/kitty_bgb_link.py); no real save is used.
 Keys: the taps of the BGB tools (8 frames held, 90 free; '-' = an idle tap; after a 700-frame boot); paths checked in the core:
 giver 'A A A A B Start Up A' = take a photo, keep it, the option menu (Start), Up, A: the exchange screen 07:02 with "あげる" (give)
 selected; receiver 'A Start Up A Right A' = the same screen, Right ("もらう"), A (the first A on the screen makes its unit the leader).

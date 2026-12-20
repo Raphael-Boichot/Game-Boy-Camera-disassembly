@@ -2311,8 +2311,8 @@ jr_00a_4c4f:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: the `inc b` that would count bit 3 of the tested byte in Cam_PixelTestHelper; never run, the `jr` at 0A:4C51
-; always jumps over it (the test counts 12 pixels, not 16; docs §10 A). Renamed (owner): it is not a tail of
-; Cam_FactoryMeasure2. Dead-code root: nothing calls it; assembled as code tagged ...
+; always jumps over it (the test counts 12 pixels, not 16; docs §10 A). Renamed: it is not a tail of
+; Cam_FactoryMeasure2. Dead-code root: nothing calls it; assembled as code tagged unused ...
 Unused_Cam_PixelTest_Bit3Count::
     inc b                                         ; $4C53
 
@@ -9895,8 +9895,8 @@ Cam_CalibSanityCheck_HexDigitWrite::
 ; Called by: Cam_CalibSanityCheck_HexDigitWrite
 ; ================================================================================================================
 ; C: writes the nibble in A at HL as a tile id with a plain write (LCD off); the tail of
-; Cam_CalibSanityCheck_HexDigitWrite. Renamed (owner): was _hi, which named the writer, not the nibble. from the
-; previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the ...
+; Cam_CalibSanityCheck_HexDigitWrite. Renamed: was _hi, which named the writer, not the nibble. from the previous .sym
+; (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs ...
 Cam_CalibSanityCheck_NibbleToTileLcdOff::
     ld [hl+], a                                   ; $6B61
     ret                                           ; $6B62
@@ -9928,9 +9928,9 @@ Cam_CalibSanityCheck_ByteToTiles::
 ; Called by: Cam_CalibSanityCheck, Cam_CalibSanityCheck_ByteToTiles
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: writes the nibble (or a sign tile) in A at HL with Vram_WriteByteSafe (LCD on). Renamed (owner): was _lo. from
-; the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs
-; of the core emulator (coverage/results/merged_state/cov.npz)
+; C: writes the nibble (or a sign tile) in A at HL with Vram_WriteByteSafe (LCD on). Renamed: was _lo. from the
+; previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of
+; the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_NibbleToTileSafe::
     call Vram_WriteByteSafe                       ; $6B6E
     inc hl                                        ; $6B71
@@ -10217,7 +10217,7 @@ Cam_FarStub_CalibSanityCheck::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code. Dead-code root: nothing calls it; assembled as code tagged unused
-; (owner decision, README 13.6).
+; (README 13.6).
 Unused_Cam_FarStub_GainProbe::
     call Cam_ExposureBandSelect                   ; $7CE6
     jp Far_Call_Return                            ; $7CE9
@@ -10232,8 +10232,7 @@ Unused_Cam_FarStub_GainProbe::
 ; Calls: Cam_FactoryMeasure1
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (owner decision,
-; README 13.6).
+; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).
 Unused_Cam_FarStub_FactoryMeasure1::
     call Cam_FactoryMeasure1                      ; $7CEC
     jp Far_Call_Return                            ; $7CEF

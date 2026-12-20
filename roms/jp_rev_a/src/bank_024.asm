@@ -334,8 +334,8 @@ Map_24_5500_PhotoPicker_PageTransitionPrev::
 ;     Unused_Link_LoadTiles (to $8ef0, $0100 bytes)
 ; ================================================================================================================
 ; C: the tile set of the two hidden calibration screens (hex digits at tile ids 0-15), the only code that runs and
-; loads it; also copied by the dead Unused_Link_LoadTiles, which gave the old name (renamed, owner). copied to
-; VRAM/WRAM by Unused_Link_LoadTiles, Cam_CalibSanityCheck, Cam_FactoryCalibration ...
+; loads it; also copied by the dead Unused_Link_LoadTiles, which gave the old name (renamed). copied to VRAM/WRAM by
+; Unused_Link_LoadTiles, Cam_CalibSanityCheck, Cam_FactoryCalibration ...
 Gfx_24_57E0_Cam_CalibScreenTiles::
     INCBIN "data/bank_24/Gfx_24_57E0_Cam_CalibScreenTiles.2bpp" ; $57E0, 256 bytes
 

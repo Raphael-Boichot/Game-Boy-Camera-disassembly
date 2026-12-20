@@ -451,12 +451,12 @@ Gfx_21_65C0_SaveDialog_Substate0_Init::
 ; ================================================================================================================
 ; Gfx_21_6AC7_Unref
 ; Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.
+; Review page: graphic, by eye.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Owner (review page): graphic, by eye.
+; Review page: graphic, by eye.
 Gfx_21_6AC7_Unref::
     db $01, $00, $02, $00, $02, $00, $04, $00, $04, $00, $1f, $00, $60, $04, $8e, $1f
     db $0e, $0a, $1b, $3b, $11, $11, $31, $60, $3f, $00, $00, $00, $c0, $00, $20, $00
@@ -481,7 +481,7 @@ Gfx_21_6AC7_Unref::
 ; Data: binary (47 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: small unread block of 47 bytes (was Data_21_6B91). Owner (review page): graphic, by eye.
+; C: small unread block of 47 bytes (was Data_21_6B91). Review page: graphic, by eye.
 Gfx_21_6B91_Unref::
     INCBIN "data/bank_21/Gfx_21_6B91_Unref.bin" ; $6B91, 47 bytes
 

@@ -4,7 +4,7 @@
 
 The authoritative, human-readable map is §3. This section is the **evidence** behind it: what was checked on
 which of the 33 saves in `saves/` (12 from factory-fresh cameras, 21 from used ones), what the numbers are, and what
-they cannot show. §11.9 adds 14 cameras dumped together with their own ROM. **Caution on provenance:** the owner's cameras went through injections of synthetic saves, battery replacements and save swaps, so the labels 'fresh' and 'used' describe the state of the SRAM, not a proven history. Everything here is reproducible with `tools/sram_analyze.py`
+they cannot show. §11.9 adds 14 cameras dumped together with their own ROM. **Caution on provenance:** these cameras went through injections of synthetic saves, battery replacements and save swaps, so the labels 'fresh' and 'used' describe the state of the SRAM, not a proven history. Everything here is reproducible with `tools/sram_analyze.py`
 (`python3 -I tools/sram_analyze.py all saves`; sub-commands `validity`, `classify`, `calib`, `settings`, `f34`).
 
 ### 11.1 Protected blocks: checksums and echoes
@@ -131,9 +131,9 @@ signature). It never creates the tag, so a camera without it stays `AA`.
 
 ### 11.9 The 14 cameras dumped with their own ROM (October 2026)
 
-The owner supplied, for each of 14 cartridges, a ROM dump (`.sgb`) and an SRAM dump (`.sav`): 11 international units (`CE…`) and 3 Japanese units (`PC…`). Some have a dead battery. `python3 -I tools/sram_analyze.py classify|calib|validity <dir>` was run on the 14 SRAM files; the ROMs were identified by md5 and header. `tools/cameras_summary.py` produces `source/cameras/cameras_summary.csv` (one line per camera: ROM md5, class, seed, owner ID, record), `tools/emu_calib_check.py` the emulator check of point 2.
+For each of 14 cartridges there is a ROM dump (`.sgb`) and an SRAM dump (`.sav`): 11 international units (`CE…`) and 3 Japanese units (`PC…`). Some have a dead battery. `python3 -I tools/sram_analyze.py classify|calib|validity <dir>` was run on the 14 SRAM files; the ROMs were identified by md5 and header. `tools/cameras_summary.py` produces `source/cameras/cameras_summary.csv` (one line per camera: ROM md5, class, seed, owner ID, record), `tools/emu_calib_check.py` the emulator check of point 2.
 
-**Provenance (from the owner).** These cameras have been through many experiments: injections of synthetic saves, battery replacements, save swaps. The SRAM of a cartridge is therefore **not necessarily what its own ROM wrote**, and the owner cannot say what was done to which unit. What the ROM does (code-traced; point 2 emulator-confirmed) is unaffected. Where a pattern *comes from* (factory, injection, swap, battery) is, for every unit below, a hypothesis at best, and the rest of this section is worded accordingly.
+**Provenance.** These cameras have been through many experiments: injections of synthetic saves, battery replacements, save swaps. The SRAM of a cartridge is therefore **not necessarily what its own ROM wrote**, and what was done to which unit is not known. What the ROM does (code-traced; point 2 emulator-confirmed) is unaffected. Where a pattern *comes from* (factory, injection, swap, battery) is, for every unit below, a hypothesis at best, and the rest of this section is worded accordingly.
 
 **ROMs.** All 11 `CE…` cartridges carry the same ROM, md5 `42d2f65e2549be9d1d126a6828b5d1c1` (title `GAMEBOYCAMERA`, mask-ROM version `0x014C` = 0, header checksum `0x9D`), byte-identical to the USA/EU ROM used in this README. All 3 `PC…` cartridges carry the JP Rev A (md5 `fdcfe686cf4df461e870b6e53b2b5a8b`, version 1). A ROM downloaded from the internet, `Pocket Camera (J) (V1.1) [S].gb`, is byte-identical to that Rev A (V1.1 is another name for header version 1); so are the two JP ROM files uploaded earlier. Across the 14 cartridges and the 3 downloaded or uploaded copies there is **one international and one Japanese ROM**. That does not prove that no other revision exists, only that none of the 14 units has it.
 
@@ -167,4 +167,4 @@ The owner supplied, for each of 14 cartridges, a ROM dump (`.sgb`) and an SRAM d
 
 ---
 
-**The 2005 save of `CE10550742` is not used as evidence (owner).** It is very old and probably full of read / write errors: its shifted calibration record, stray bytes, `00 39` / `80 44 2A 40` patterns and single-bit flips are not analysed further, and no conclusion of this repository rests on it.
+**The 2005 save of `CE10550742` is not used as evidence.** It is very old and probably full of read / write errors: its shifted calibration record, stray bytes, `00 39` / `80 44 2A 40` patterns and single-bit flips are not analysed further, and no conclusion of this repository rests on it.

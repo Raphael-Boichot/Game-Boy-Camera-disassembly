@@ -10,7 +10,7 @@ source blocks) — built by pattern-matching every call to the two banked-copy h
 pre-rendered to PNG in `roms/jp_rev_a/assets/atlas/` with an `INDEX.txt` cross-reference (bank, ROM address,
 length, VRAM destination, caller).
 
-Confirmed against the owner's documentation (PDFs) and rendered directly from the JP ROM:
+Confirmed against the source documentation (PDFs) and rendered directly from the JP ROM:
 
 - **Album B (30 pictures)**: `0x0DA000` + i×`0x1000`, matches TCRF's B01–B30 list exactly (rendered — see `roms/jp_rev_a/assets/albumB_jp.png`). Per-picture metadata footer confirmed at offset `0xF00-0xFFF` of each slot (magic bytes, user-ID echo, border index, hot-spot flags, checksum) matching the Inject-pictures documentation's field layout. B01-B21 carry a name (`F04-F0C`) and a comment (`F15-F2F`) in the game's character set, decoded in §16.27 (B22-B30 and all 30 slots of the international ROM have none).
 - **Wild frames (8)**: `0x0C4000` + i×`0x1800` (rendered — `roms/jp_rev_a/assets/wildframes_jp.png`); only wild-frame index 4 (the 5th) is byte-identical between JP and international, matching TCRF's note that frames 07/08 are CoroCoro-exclusive and everything else is region-swapped art.

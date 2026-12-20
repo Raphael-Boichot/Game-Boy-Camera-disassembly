@@ -326,10 +326,10 @@ if getattr(A, 'rom_proto', None) and os.path.isdir(_PR + 'src'):
             elif open(rp, 'rb').read() != rd(_PR + 'disasm/rom_operands_proto.csv').encode('utf-8'): bad('proto', _PR + 'disasm/rom_operands_proto.csv is not fresh')
             else: ok('proto', 'L5: roms/prototype_debagame/src/ fresh (%d files), builds md5 19b50a5f67ef4f0d015e7d813370756e (no rgbfix)' % len(a_))
     shutil.rmtree(_tmp, ignore_errors=True)
-# ------------------------------------------------------------------ unused bytes in two categories, documented by TCRF or not (tools/unused_table.py, owner)
+# ------------------------------------------------------------------ unused bytes in two categories, documented by TCRF or not (tools/unused_table.py)
 _m = subprocess.run([sys.executable, 'tools/unused_table.py', '--check'], capture_output=True, text=True, cwd=ROOT)
 (ok if not _m.returncode else bad)('unused', (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-400:])
-if os.path.isdir(os.path.join(ROOT, 'source', 'Unused_graphics_TCRF')): bad('tcrf', 'source/Unused_graphics_TCRF/ is back: the repository keeps no TCRF content, only links (tcrf_check/TCRF_SOURCES.md, owner)')
+if os.path.isdir(os.path.join(ROOT, 'source', 'Unused_graphics_TCRF')): bad('tcrf', 'source/Unused_graphics_TCRF/ is back: the repository keeps no TCRF content, only links (tcrf_check/TCRF_SOURCES.md)')
 if getattr(A, 'rom_proto', None):
     _m = subprocess.run([sys.executable, 'tools/proto_reconstruct.py', A.rom_proto, '--check'], capture_output=True, text=True, cwd=ROOT)
     (ok if not _m.returncode else bad)('proto', (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-300:])
@@ -401,10 +401,10 @@ else: ok('kinds', 'every farcopy of a Gfx_ / Sheet_ / Font_ block goes to tile m
 
 # ------------------------------------------------------------------ the screen trees (tools/make_screen_trees.py), the reachability maps in the ROM folders
 _main = open(os.path.join(ROOT, 'README.md')).read()
-_scr = open(os.path.join(ROOT, 'docs', 'screens_bgb.md')).read()      # the screen trees' page (owner: the README's ROM sections moved to four pages of docs/)
+_scr = open(os.path.join(ROOT, 'docs', 'screens_bgb.md')).read()      # the screen trees' page (the README's ROM sections moved to four pages of docs/)
 _cov = open(os.path.join(ROOT, 'docs', 'rom_coverage.md')).read()
 for _f in ('jp_rom_reachability_map.png', 'kitty_rom_reachability_map.png'):
-    if _f in _main: bad('maps', 'README.md shows %s: the reachability maps belong to the README of their ROM folder (owner) and to docs/rom_coverage.md' % _f)
+    if _f in _main: bad('maps', 'README.md shows %s: the reachability maps belong to the README of their ROM folder and to docs/rom_coverage.md' % _f)
 for _d, _f in (('jp_rev_a', 'jp_rom_reachability_map.png'),):
     if '](%s)' % _f not in open(os.path.join(ROOT, 'roms', _d, 'README.md')).read(): bad('maps', 'roms/%s/README.md does not show %s' % (_d, _f))
 for _d, _s in (('jp_rev_a', 'jp'), ('us_eu', 'us'), ('gold', 'gold'), ('hello_kitty', 'kitty'), ('prototype_debagame', 'proto')):
@@ -909,7 +909,7 @@ for _f, _title in (('jp_rev_a', 'Pocket Camera (Japan) (Rev A)'), ('us_eu', 'Gam
         _v = {_own.get(_l), _road.get(_l), _sum.get(_l)}
         if len(_v) != 1 or None in _v: bad('levels', '%s %s: README of the ROM says %s, ROADMAP.md %s, README.md summary %s' % (_f, _l, _own.get(_l), _road.get(_l), _sum.get(_l)))
 if len(FAIL) == _nf2: ok('levels', 'the levels of the five ROMs agree in their READMEs, ROADMAP.md and the README.md summary')
-# ------------------------------------------------------------------ the owner's logic-analyser captures: decoded again, the same files
+# ------------------------------------------------------------------ the logic-analyser captures: decoded again, the same files
 _rc = tempfile.mkdtemp(prefix='realcap_')
 _p1 = subprocess.run([sys.executable, 'tools/real_link_logs.py', '--out', _rc], capture_output=True, text=True, cwd=ROOT)
 _p2 = subprocess.run([sys.executable, 'tools/sensor_sal_check.py', '--out', os.path.join(_rc, 'cap.csv'), '--report', os.path.join(_rc, 'chk.txt')], capture_output=True, text=True, cwd=ROOT)
@@ -1589,8 +1589,8 @@ if A.roundtrip:
         shutil.rmtree(tmp, ignore_errors=True)
 
 print()
-# The owner's notes: an HTML comment "<!-- CLAUDE-FIXME: ... -->" in any tracked text file is a request to the assistant.
-# Each one is reported here as a warning until it is done and removed; the example of the README's first line is kept (owner) and skipped.
+# Notes in the files: an HTML comment "<!-- CLAUDE-FIXME: ... -->" in any tracked text file is a request to the assistant.
+# Each one is reported here as a warning until it is done and removed; the example of the README's first line is kept and skipped.
 _fx = 0
 for _f in subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, text=True).stdout.split('\n'):
     if not _f or not _f.endswith(('.md', '.txt', '.py', '.csv', '.asm', '.inc', '.html', '.c', '.h', '.sh', '.m')) or '/src/' in _f: continue
@@ -1600,7 +1600,7 @@ for _f in subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, t
         if 'keep this line as example' in _m.group(1) or _f.startswith('tools/check_repo_consistency') or '`' in _t[max(0, _m.start() - 6):_m.start()]: continue   # a note quoted in backticks is a description, not a note
         _fx += 1; warn('fixme', '%s:%d: %s' % (_f, _t.count('\n', 0, _m.start()) + 1, _m.group(1)[:160]))
 if not _fx: ok('fixme', 'no CLAUDE-FIXME note open (the README line 1 example excepted)')
-# Hexadecimal numbers in prose are written 0x00 (owner, 2026-12-20); the assembly, its comments and the CSV tables keep $ (tools/hex_prose.py).
+# Hexadecimal numbers in prose are written 0x00; the assembly, its comments and the CSV tables keep $ (tools/hex_prose.py).
 sys.path.insert(0, os.path.join(ROOT, 'tools')); import hex_prose as _hp
 _hx = [f for f in _hp.files() if _hp.convert(open(P(f), encoding='utf-8').read()) != open(P(f), encoding='utf-8').read()]
 if _hx: bad('hexprose', '%d file(s) write a $ number in prose (0x00 is the rule): %s; run tools/hex_prose.py --fix' % (len(_hx), ', '.join(_hx[:5])))
