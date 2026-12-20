@@ -82,7 +82,7 @@ flowchart LR
 ```
 
 1. **At the factory (C, code; §19.6).** A camera whose SRAM holds no calibration starts the **factory calibration** (STORE / PLEASE WAIT).
-   * It must run in the dark, lens covered. It measures twelve sensor configurations in two passes.
+   * It must run in the dark, lens covered (confirmed by datalogging). It measures twelve sensor configurations in two passes.
    * *Part 1:* twelve **offset searches** (of register O), one per configuration, read on square B. Each has its own register values fixed:
      * H-edge at G = 0, 1, 2, 3 with C = `0x0030`;
      * 2-D edge at G = 0, 1, 2, 3 with C = `0x0900`;
