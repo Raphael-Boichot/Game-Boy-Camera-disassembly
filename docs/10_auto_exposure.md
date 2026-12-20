@@ -55,8 +55,8 @@ def Cam_MainDispatch(setpoint):                      # setpoint = D59A, default 
 **The correction table** (`0A:7B00`, **160** bytes, not 256): the shifts run 2, 3, 3, 3, 4, … up to 9 at L = 34, are **16 (= no
 correction) for L = 35, 36, 37**, are 9 at L = 38 and fall to 5-6 around L = 44-49, 4-5 for L = 50-79 and 3 from L = 80 on. A
 shift `s` is a correction of 2^-s of the exposure per frame: 25 % at the extreme (`s` = 2, L = 0, a very bright picture), 12.5 %
-for L ≥ 80 (a very dark one), and a **dead register set of three levels around the setpoint** with tiny steps (`s` = 9, 0.2 %) just
-outside it. **I:** a proportional controller with a dead register set, shaped not to hunt. (`sensor/live_exposure_bands.png` shows the register sets and the exposure of a real
+for L ≥ 80 (a very dark one), and a **dead band of three levels around the setpoint** with tiny steps (`s` = 9, 0.2 %) just
+outside it. **I:** a proportional controller with a dead band, shaped not to hunt. (`sensor/live_exposure_bands.png` shows the register sets and the exposure of a real
 live recording.)
 
 The loop samples 168 tile rows of the frame every frame (centre-weighted, §B), divides the pixel sum by the BRIGHTNESS setpoint `0xD59A`, corrects the
