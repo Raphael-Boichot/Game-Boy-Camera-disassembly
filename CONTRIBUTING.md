@@ -56,11 +56,13 @@ It rebuilds every generated file and compares it with the committed one, compare
 
 Every finding carries a tag.
 
-* **C**, confirmed, and **the sentence says by what**: `code` (read in the ROM's straight-line code or tables), `core` (run in the project's own emulator, `coverage/src/`), `BGB` (run in the BGB emulator), `hardware` (the owner's cameras, bus recordings, printers or saves). Add `forced` when the run poked RAM, set a register or patched the ROM to get there: a forced run shows that code works, not that a player can reach it. Example: "C (BGB, forced: `$D581` poked)". The rule applies to new text ; older text usually says it in words.
+* **C**, confirmed, and **the sentence says by what**: `code` (read in the ROM's straight-line code or tables), `core` (run in the project's own emulator, `coverage/src/`), `BGB` (run in the BGB emulator), `hardware` (the owner's cameras, bus recordings, printers or saves). Add `forced` when the run poked RAM, set a register or patched the ROM to get there: a forced run shows that code works, not that a player can reach it. Example: "C (BGB, forced: `0xD581` poked)". The rule applies to new text ; older text usually says it in words.
 * **I**, inferred: say from what. Every negative claim ("never read", "unused", "cannot run", "unreachable") is **I** unless a proof covers it, and says what was searched and how ("no reference found by the scan of direct operands; a computed jump is not excluded"). "Not observed" is not "cannot occur".
 * **?**, open: say what would settle it.
 
 Never guess an address or a value. A figure is recomputed before it is quoted. A statement that turns out wrong is corrected in place; git keeps the history.
+
+**Writing numbers and register names.** In prose (the docs, the READMEs, the figures) hexadecimal is written `0x00`; the assembly, its comments and the CSV tables keep the rgbasm form (`db $00`), and so does an inline quote of an instruction (`ld a, [$D5CE]`). `tools/hex_prose.py --fix` converts a page and the checker's `hexprose` line fails on a `$` number in prose. The sensor registers and their fields are written in capitals everywhere: O, G, C, V, E, I, Z, N, VH, P, M, X (for example the exposure C, not e; the gain G that the boot's probe picks, not g).
 
 ## What stays out of the repository
 

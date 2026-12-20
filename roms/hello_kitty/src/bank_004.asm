@@ -451,7 +451,7 @@ jr_004_4a73:
     ld a, [bc]                                    ; $4A73
     ldh [hScratchB], a                            ; $4A74
 
-    ; HL = DE = the current exposure e (C1:C0).
+    ; HL = DE = the current exposure C (C1:C0).
     ld a, [wCamExposureShadow]                    ; $4A76
     ld h, a                                       ; $4A79
     ld d, a                                       ; $4A7A
@@ -483,7 +483,7 @@ jr_004_4a98:
     ld hl, $ffff                                  ; $4A98
     jr jr_004_4ab2                                ; $4A9B
 
-    ; L < 36 (too bright): e = e - (e >> s).
+    ; L < 36 (too bright): C = C - (C >> s).
 jr_004_4a9d:
     ldh a, [hScratchB]                            ; $4A9D
 
@@ -497,7 +497,7 @@ jr_004_4a9f:
     jr jr_004_4a9f                                ; $4AA8
 
 jr_004_4aaa:
-    ld a, d                                       ; $4AAA  DE = -(e >> s), two's complement
+    ld a, d                                       ; $4AAA  DE = -(C >> s), two's complement
     cpl                                           ; $4AAB
     ld d, a                                       ; $4AAC
     ld a, e                                       ; $4AAD
@@ -555,7 +555,7 @@ jr_004_4ab2:
 ; ================================================================================================================
 ; Cam_MainDispatch_EnterBand1
 ; Band 0 -> band 1: same gain (the boot's choice `wCamGainCommitted`), 2-D edge mode (reg 1 = gain | $E0: N = 1,
-; VH = 11), restart at e = $0048, reg 7 = V and reg 0 = O of band 1 from the boot results (`wCamBootV`,
+; VH = 11), restart at C = $0048, reg 7 = V and reg 0 = O of band 1 from the boot results (`wCamBootV`,
 ; `wCamBootO`). The dither matrix is not rebuilt (same gain). Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
@@ -588,8 +588,8 @@ Cam_MainDispatch_EnterBand1::
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band1
-; Band 1 (2-D edge mode at the boot's gain): e < $0031 goes back to band 0, e >= $1200 goes on to band 2 (gain
-; `wCamGainAlt`, 4 or 5, docs §18.15) at e = $0D80 with band 2's V and O, and the dither matrix is rebuilt for the
+; Band 1 (2-D edge mode at the boot's gain): C < $0031 goes back to band 0, C >= $1200 goes on to band 2 (gain
+; `wCamGainAlt`, 4 or 5, docs §18.15) at C = $0D80 with band 2's V and O, and the dither matrix is rebuilt for the
 ; new gain. In: HL = BC = the new exposure e.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
@@ -639,7 +639,7 @@ Cam_MainDispatch_Band1::
 
 ; ================================================================================================================
 ; Cam_MainDispatch_EnterBand0
-; Band 1 -> band 0: H-edge mode at the boot's gain (reg 1 = gain | $20: N = 0, VH = 01), restart at e = $001F, reg
+; Band 1 -> band 0: H-edge mode at the boot's gain (reg 1 = gain | $20: N = 0, VH = 01), restart at C = $001F, reg
 ; 7 / reg 0 of band 0. The dither matrix is not rebuilt (same gain). Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch_Band1
@@ -672,8 +672,8 @@ Cam_MainDispatch_EnterBand0::
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band2
-; Band 2 (2-D edge mode, gain `wCamGainAlt`): e < $0800 goes back to band 1 (e = $0B00), e >= $6000 goes on to
-; band 3 (gain 8 = 26 dB, e = $3500); both rebuild the dither matrix and write the exposure directly, then return.
+; Band 2 (2-D edge mode, gain `wCamGainAlt`): C < $0800 goes back to band 1 (C = $0B00), C >= $6000 goes on to
+; band 3 (gain 8 = 26 dB, C = $3500); both rebuild the dither matrix and write the exposure directly, then return.
 ; In: HL = the new exposure e. Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
@@ -751,8 +751,8 @@ jr_004_4bf7:
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band3
-; Band 3 (2-D edge mode, gain 8 = 26 dB): e < $2800 goes back to band 2 (e = $4500, dither matrix rebuilt), e >=
-; $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; e = $8500), without rebuilding the
+; Band 3 (2-D edge mode, gain 8 = 26 dB): C < $2800 goes back to band 2 (C = $4500, dither matrix rebuilt), C >=
+; $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; C = $8500), without rebuilding the
 ; matrix: bands 3 and 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e.
 ; Docs §10, §18.6.
 ; -- cross-references, generated from the code --
@@ -826,8 +826,8 @@ jr_004_4c75:
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band4
-; Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; e < $6000 goes back
-; to band 3 (reg 1 = $E8, e = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table
+; Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; C < $6000 goes back
+; to band 3 (reg 1 = $E8, C = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table
 ; for both bands). In: HL = the new exposure e. Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch

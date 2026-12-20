@@ -103,8 +103,8 @@ CATS = [
  ('PALT',  'Palettes: colour tables (the Super Game Boy palettes; Game Boy palettes are immediate bytes in code, named DMGPAL_* in the source)', (120, 60, 160)),
  ('TBL',   'Other tables and text: jump / lookup tables, print layout scripts, stamp masks, SGB packets, staff roll, parameters', (150, 168, 184)),
  ('UNC',   'UNCERTAIN: bytes not identified (kind or record format not settled)',                          (255, 0, 200)),
- ('FILL',  'Fill: runs of 16+ x $FF outside every typed asset that no run reads ($FF is never padding; read $FF runs keep the kind of their block)',                                   (236, 224, 200)),
- ('PAD',   'Padding: runs of 16+ x $00 that no run reached, outside every typed asset',                                                           (214, 214, 214)),
+ ('FILL',  'Fill: runs of 16+ x 0xFF outside every typed asset that no run reads (0xFF is never padding; read 0xFF runs keep the kind of their block)',                                   (236, 224, 200)),
+ ('PAD',   'Padding: runs of 16+ x 0x00 that no run reached, outside every typed asset',                                                           (214, 214, 214)),
 ]
 if DIFF or UNCLAIMED:
     _io = [k for k, _, _ in CATS].index('OTHER'); CATS[_io] = ('OTHER', 'Code with no function group', CATS[_io][2])
@@ -115,7 +115,7 @@ if LKINDS:
                      ('SRC',   'Raw assembly code: the rest of the developers\' assembler source and its listings, in plain text (Leftover_*_AsmSource / _SrcListing)', (40, 40, 40)),
                      ('PCRAM', 'Leftover PC memory: RAM of the development PC (DOS environment, Windows names, x86 code, load-record headers) left by the build tool (Leftover_*_PcRam / _LoadRecord)', (0, 200, 180)),
                      ('LCODE', 'Leftover copies of code: routines of this or an older build that this build never runs (Leftover_*_<routine>)', (110, 100, 30)),
-                     ('ARRAY', 'Structured arrays of unknown kind: the two 381-column arrays laid through banks $08-$10 (one value a byte) and $11-$19 (one code $30-$3F a byte) before the bank heads; typed as arrays, what they hold not known (owner; Leftover_*_Grid381Binary / _Grid381Digits)', (255, 150, 220))]
+                     ('ARRAY', 'Structured arrays of unknown kind: the two 381-column arrays laid through banks 0x08-0x10 (one value a byte) and 0x11-0x19 (one code 0x30-0x3F a byte) before the bank heads; typed as arrays, what they hold not known (owner; Leftover_*_Grid381Binary / _Grid381Digits)', (255, 150, 220))]
 if UNCLAIMED:
     CATS.insert(len(CATS) - 1, ('NONE', 'NOT ANALYSED YET: no label, type row or trace says what these bytes are', (96, 112, 140)))
 KEY = {k: i for i, (k, _, _) in enumerate(CATS)}
@@ -294,7 +294,7 @@ def font(sz, bold=False):
 F1, F2, F3, F3B, FB, FK = font(46, True), font(28), font(27), font(30, True), font(32, True), font(22)
 SHORT = {'SYS': 'system code', 'CAM': 'camera code', 'ALBUM': 'album code', 'EDIT': 'editor code', 'LINK': 'link code', 'PRINT': 'print code', 'GAME': 'game code', 'DJ': 'D.J. code',
          'UI': 'menu code', 'SND': 'sound code', 'OTHER': 'other code', 'SRC': 'raw assembly', 'TSRC': 'raw assembly (TCRF)', 'PCRAM': 'PC memory', 'LCODE': 'code copies', 'ARRAY': 'arrays (kind unknown)', 'T_UI': 'tile sets', 'T_STP': 'stamp tiles', 'T_FRM': 'frame tiles', 'T_PHO': 'stock photos', 'MAP': 'tile maps',
-         'OAM': 'sprite layouts', 'SOUND': 'sound data', 'TBL': 'tables / text', 'PALT': 'palettes', 'UNC': 'UNCERTAIN', 'FILL': '$FF fill', 'PAD': 'padding', 'NONE': 'not analysed'}
+         'OAM': 'sprite layouts', 'SOUND': 'sound data', 'TBL': 'tables / text', 'PALT': 'palettes', 'UNC': 'UNCERTAIN', 'FILL': '0xFF fill', 'PAD': 'padding', 'NONE': 'not analysed'}
 def ramp(c):                      # 4 shades of one colour: 0 = lightest ... 3 = darkest (the 2 bits of a tile pixel)
     mix = lambda t, k: tuple(int(round(255 * (1 - k) + v * k)) if t == 'w' else int(round(v * k)) for v in c)
     return [mix('w', 0.14), mix('w', 0.55), tuple(c), mix('b', 0.38)]
@@ -339,8 +339,8 @@ def wrap(text, fnt, maxw):
 LG = []          # entries: ('head', text) | ('cat', i, count, text) | ('mark', colour, count, text) | ('cross', count, text) | ('note', text)
 subtitle = []
 if NOTE1 is not None: subtitle = [NOTE1, NOTE2 or '']
-elif not DIFF: subtitle = ['Each bank = %d x %d tiles = 16,384 bytes, banks $00..$3F left to right, top to bottom, 8 banks per row. The colour is the KIND of the bytes (symbol file labels and the coverage classes); the shade inside a colour is the tile pixel (2 bits), so graphics, text and code all stay visible. An outline marks the tiles (16 bytes) that hold unused bytes (legend: OUTLINE). Kind evidence per label: roms/jp_rev_a/disasm/sym_names_jp.csv (C / I / ?).' % (BTW, BTH)]
-else: subtitle = ['Each bank = %d x %d tiles = 16,384 bytes, banks $00..$3F left to right, top to bottom, 8 banks per row. The colour is the KIND of the bytes (the symbol file ported from the Japanese tables and the static trace of this ROM: no emulator run of it exists). The shade is the tile pixel (2 bits). An outline marks the tiles (16 bytes) that hold unused bytes (legend: OUTLINE; the differences from the Japanese ROM are counted in the csv, docs 1.5). Kind evidence: roms/us_eu/disasm/sym_names_us*.csv.' % (BTW, BTH)]
+elif not DIFF: subtitle = ['Each bank = %d x %d tiles = 16,384 bytes, banks 0x00..0x3F left to right, top to bottom, 8 banks per row. The colour is the KIND of the bytes (symbol file labels and the coverage classes); the shade inside a colour is the tile pixel (2 bits), so graphics, text and code all stay visible. An outline marks the tiles (16 bytes) that hold unused bytes (legend: OUTLINE). Kind evidence per label: roms/jp_rev_a/disasm/sym_names_jp.csv (C / I / ?).' % (BTW, BTH)]
+else: subtitle = ['Each bank = %d x %d tiles = 16,384 bytes, banks 0x00..0x3F left to right, top to bottom, 8 banks per row. The colour is the KIND of the bytes (the symbol file ported from the Japanese tables and the static trace of this ROM: no emulator run of it exists). The shade is the tile pixel (2 bits). An outline marks the tiles (16 bytes) that hold unused bytes (legend: OUTLINE; the differences from the Japanese ROM are counted in the csv, docs 1.5). Kind evidence: roms/us_eu/disasm/sym_names_us*.csv.' % (BTW, BTH)]
 padtile = (kind.reshape(N // 0x4000, BTH, BTW, 16) == KEY['PAD']).all(3); n_padtile = int(padtile.sum())
 # the common rules of every map (owner): a category, a heading or a note with nothing to show in this ROM is left out
 if tot_cat[:11].sum(): LG.append(('head', 'CODE (traced instructions), by the function of the routine that owns them'))
@@ -353,11 +353,11 @@ if mk_tot[:3].sum() or n_padtile: LG.append(('head', 'OUTLINE: the tiles (16 byt
 if mk_tot[0]: LG.append(('mark', INK, fmt(mk_tot[0]) + ' B', 'unused code: routines this build never runs (Unused_* names%s), and copies of routines left in the ROM' % (', the proven-dead code of docs 16.15 / 16.21' if OUTLINE == 'reach' and not DIFF else '')))
 if mk_tot[1]: LG.append(('mark', UTC, fmt(mk_tot[1]) + ' B', 'unused assets documented by TCRF (the TCRF page and section of each block are in the table; tcrf_check/tcrf_documented.csv, links in tcrf_check/TCRF_SOURCES.md)'))
 if mk_tot[2]: LG.append(('mark', UNT, fmt(mk_tot[2]) + ' B', 'unused assets not documented by TCRF (found by this project: Unused_* and Leftover_* names%s)' % (', and the really unused assets of docs 16.24' if 'jp_rev_a' in UCATS else '')))
-if n_padtile: LG.append(('cross', fmt(n_padtile) if False else None, 'CROSS: a pure padding tile (all 16 bytes are never-reached $00 padding)'))
+if n_padtile: LG.append(('cross', fmt(n_padtile) if False else None, 'CROSS: a pure padding tile (all 16 bytes are never-reached 0x00 padding)'))
 notes = (['Grey-blue = not analysed yet: the colours replace it as names, types and a trace are added to this ROM.'] if UNCLAIMED and 'NONE' in KEY and tot_cat[KEY['NONE']] else []) + \
         ['Not outlined: every byte that this build uses or that no name calls unused, and padding.' + (' No emulator run of this ROM: the code colour is its static trace.' if DIFF else ''),
          'Per bank, under its number: the two largest kinds (padding excluded).']
-notes.insert(0, 'Padding rule: only runs of 16+ x $00 that no run reached (no run of this ROM: all of them) are padding; $FF is never padding: a $FF run that no run reads, outside the assets, is "fill"; one that is read keeps the kind of its block (no run of this ROM: no fill).')
+notes.insert(0, 'Padding rule: only runs of 16+ x 0x00 that no run reached (no run of this ROM: all of them) are padding; 0xFF is never padding: a 0xFF run that no run reads, outside the assets, is "fill"; one that is read keeps the kind of its block (no run of this ROM: no fill).')
 for n_ in notes: LG.append(('note', n_))
 TXW = W - LEFT - 20; SW = 150; CW = 250              # swatch width, count column width
 y = 18; title_lines = wrap(TITLE or 'Pocket Camera (Japan) Rev A: what is in each of the 64 banks (the ROM drawn as 2bpp tiles, code, data and padding alike)', F1, TXW)
@@ -437,7 +437,7 @@ for e, y0, lines in lay:
     for k_, l in enumerate(lines): d.text((LEFT + SW + CW + 30, y0 + 35 * k_), l, fill=INK, font=F3)
 for b in range(banks):
     gx = LEFT + (b % BCOLS) * (PW + GX); gy = ROWY[b // BCOLS] + PADT
-    d.text((gx, gy), '$%02X' % b, fill=INK, font=FB)
+    d.text((gx, gy), '0x%02X' % b, fill=INK, font=FB)
     pb = per_bank[b].copy(); pb[KEY['PAD']] = 0
     top2 = [i for i in np.argsort(-pb, kind='stable')[:2] if pb[i] >= 0x4000 // 100]
     for n_, i in enumerate(top2):

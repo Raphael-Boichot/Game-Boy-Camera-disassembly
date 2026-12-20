@@ -58,7 +58,7 @@ Pocket Camera Prototype (Japan) ("DEBAGAME"), the header-patched copy for BGB:
 
 This project so proposes a disassembly of the Game Boy Camera / Pocket Camera ROMs. The Japanese Rev A ROM is disassembled first; the international, Gold, Hello Kitty and prototype ROMs follow with the same tools. Work in progress, stay tuned.
 
-The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), with the owner's checks and answers; an address written `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen (`$4000-$7FFF` for banks 1 and up, `$0000-$3FFF` for bank 0; file offset `BB × $4000 + AAAA − $4000`, bank 0: `AAAA`); findings tagged **C** were confirmed in code, in BGB or by the owner on real hardware, **I** are inferred, **?** are open; a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), with the owner's checks and answers; an address written `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen (`0x4000-0x7FFF` for banks 1 and up, `0x0000-0x3FFF` for bank 0; file offset `BB × 0x4000 + AAAA − 0x4000`, bank 0: `AAAA`); findings tagged **C** were confirmed in code, in BGB or by the owner on real hardware, **I** are inferred, **?** are open; a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
 ## Contents
@@ -128,11 +128,11 @@ Every public source the project used since the start, in one place, grouped by a
 - [Game Boy Camera/Regional Differences](https://tcrf.net/Game_Boy_Camera/Regional_Differences), revision [1846909](https://tcrf.net/index.php?title=Game_Boy_Camera/Regional_Differences&oldid=1846909): the differences between the Japanese and international builds (§15).
 
 **gbdev community**
-- [Pan Docs](https://gbdev.io/pandocs/) ([Camera](https://gbdev.io/pandocs/Gameboy_Camera.html), [Printer](https://gbdev.io/pandocs/Gameboy_Printer.html), [SGB borders](https://gbdev.io/pandocs/SGB_Command_Border.html)): the `$A000` register and the SGB border layout; the whole of it cross-checked (§21).
+- [Pan Docs](https://gbdev.io/pandocs/) ([Camera](https://gbdev.io/pandocs/Gameboy_Camera.html), [Printer](https://gbdev.io/pandocs/Gameboy_Printer.html), [SGB borders](https://gbdev.io/pandocs/SGB_Command_Border.html)): the `0xA000` register and the SGB border layout; the whole of it cross-checked (§21).
 - rgbds 1.0.4 (`rgbasm`, `rgblink`, `rgbfix`): the assembler of every byte-exact rebuild (§1.1).
 
 **Other authors**
-- AntonioND, [gbcam-rev-engineer](https://github.com/AntonioND/gbcam-rev-engineer): measurements of the sensor registers, the P/M bits of `$A000` (§18.9).
+- AntonioND, [gbcam-rev-engineer](https://github.com/AntonioND/gbcam-rev-engineer): measurements of the sensor registers, the P/M bits of `0xA000` (§18.9).
 - [Andreas Hahne](https://github.com/HerrZatacke) (HerrZatacke): the sensor sniffing and the explanation of the dither matrix; [dither-pattern-gen](https://github.com/HerrZatacke/dither-pattern-gen) (`master` b153952): the dither-matrix cell order (§18.12).
 - [Cristofer Cruz](https://github.com/cristofercruz): the saves of Japanese cameras from a seller's box, so new and out of the factory (undisclosed at his request, but very precious for the disassembly and heavily analysed: §3, §11); [gb-camera-frames](https://github.com/cristofercruz/gb-camera-frames): the frame and wild-frame layout constants (§16.23).
 - Jonathan Traynor, "Secrets of the Pocket Camera" (jofamo.com, [Wayback copy of 2025-09-27](https://web.archive.org/web/20250927101352/https://www.jofamo.com/blog/secrets-of-the-pocket-camera)): claims on the Album B pictures, BGM 04, the P.VOICE and the character table (§16.27).

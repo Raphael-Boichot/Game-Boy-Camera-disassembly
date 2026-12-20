@@ -124,6 +124,6 @@ def draw(rom, cat, title, sub, items, note, out):
     for k_, l in enumerate(nl): d.text((LEFT, ynote + 35 * k_), l, fill=INK, font=f3)
     for b in range(banks):
         gx = LEFT + (b % BCOLS) * (PW + GX); gy = TOP + (b // BCOLS) * (PH + GY)
-        d.text((gx, gy + PADT), '$%02X' % b, fill=INK, font=fb)
+        d.text((gx, gy + PADT), '0x%02X' % b, fill=INK, font=fb)
     img.save(out, optimize=True)
     return img

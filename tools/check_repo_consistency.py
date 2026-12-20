@@ -9,6 +9,7 @@ What it checks (each line of the report is one check)
   names      sym_names_jp.csv: tags C / I / ?, duplicate names, a name that carries another address than its own (only `_Part<addr>` / `_Cont` may),
              a `Map_*` label on a `Gfx` type row (and `Gfx_*` on a `Map` row; the type rows are applied in order, the last row wins, as in sym_build.py)
   maps       the layout maps of the Gold, Hello Kitty and prototype ROMs exist and the README shows them; with --rom-gold / --rom-kitty / --rom-proto they are redrawn and compared
+  hexprose   the prose of docs/, the top-level .md files, SKILL.md and every README.md writes hexadecimal as 0x00, not $00 (tools/hex_prose.py)
   romhash    with each --rom*, the ROM's SHA-256 and md5 are those of the hash list under the ROM table of README.md
   realcap    the decoded captures of real hardware (link_protocol/real_datalogs/, sensor/real_datalogs_*) come out of the .sal files again
   trees      the screen trees of the Japanese, international, Hello Kitty and prototype ROMs (tools/make_screen_trees.py) are redrawn and compared, and docs/screens_bgb.md shows them; the reachability maps are shown in the README of their ROM folder, not in README.md
@@ -511,7 +512,7 @@ if A.rom_kitty:
         else: ok('kitty', 'unused-asset table and its README quote agree (%d items)' % len(_ua))
         # the never-read sprite layouts (tools/kitty_sprite_layouts.py): its counts quoted in the Kitty README
         _sl = list(csv.DictReader(open(KD + 'assets/sprite_layouts_unread_kitty.csv', encoding='utf-8'))); _sc = collections.Counter(r['class'] for r in _sl)
-        mm = re.search(r'([\d,]+) layouts \(([\d,]+) bytes\) are never read in the runs.*?; (\d+) are named only by object scripts of bank `\$02` that no run started.*?, (\d+) by words that a run read.*?, (\d+) only from code, (\d+) by nothing', _untag(open(KD + 'README.md', encoding='utf-8').read()), re.S)   # need= the sprite-layout paragraph
+        mm = re.search(r'([\d,]+) layouts \(([\d,]+) bytes\) are never read in the runs.*?; (\d+) are named only by object scripts of bank `0x02` that no run started.*?, (\d+) by words that a run read.*?, (\d+) only from code, (\d+) by nothing', _untag(open(KD + 'README.md', encoding='utf-8').read()), re.S)   # need= the sprite-layout paragraph
         want = (len(_sl), sum(int(r['bytes']) for r in _sl), _sc['unread-data-ref'], _sc['read-ref'], _sc['code-ref'], _sc['none'])
         if not mm: bad('kitty', 'roms/hello_kitty/README.md no longer quotes assets/sprite_layouts_unread_kitty.csv (need=N layouts (B bytes) are never read in the runs ... a ... b ... c only from code, d by nothing)')
         elif tuple(int(x.replace(',', '')) for x in mm.groups()) != want: bad('kitty', 'roms/hello_kitty/README.md: sprite layouts quoted %s, the table gives %s' % (mm.groups(), want))
@@ -793,7 +794,7 @@ for r in LB:
         n += quoted('layout totals', r'\| \*\*all\*\* \| \*\*([\d,]+)\*\* \| \*\*([\d,]+)\*\* \| \*\*([\d,]+)\*\* \|', lambda m: ((TOT_CODE, TOT_UNUSED, TOT_IDENT), tuple(num(m.group(i)) for i in (1, 2, 3))), docs=('README.md',), need=('README.md',))
         n += quoted('layout totals', r'red = unused data \(([\d,]+) B', lambda m: ((TOT_UNUSED,), (num(m.group(1)),)), docs=('README.md',), need=('README.md',))
         continue
-    mm = re.search(r'^\| `\$%s` \|[^|]*\| ([\d,]*) \| ([\d,]*) \|' % r['bank'].upper(), README, re.M)
+    mm = re.search(r'^\| `0x%s` \|[^|]*\| ([\d,]*) \| ([\d,]*) \|' % r['bank'].upper(), README, re.M)
     if mm and (num(mm.group(1) or '0'), num(mm.group(2) or '0')) != (int(r['unused_data']), int(r['unread_identified_data'])):
         bad('layout', 'README per-bank row $%s says unused %s / identified %s, roms/jp_rev_a/assets/layout_by_bank_jp.csv has %s / %s' % (r['bank'], mm.group(1), mm.group(2), r['unused_data'], r['unread_identified_data']))
 # yellow bytes need the ROM (rom_reach_map.py)
@@ -828,7 +829,7 @@ if A.rom:
         n += quoted('layout legend', r'\*\*Code\*\* \(([\d,]+) B, ', lambda m: ((K['SYS'] + K['CAM'] + K['ALBUM'] + K['EDIT'] + K['LINK'] + K['PRINT'] + K['GAME'] + K['DJ'] + K['UI'] + K['SND'] + K['OTHER'],), (num(m.group(1)),)), docs=('README.md',), need=('README.md',))
         n += quoted('layout legend', r'tile sets ([\d,]+) B \(\d+\.\d %: ([\d,]+) B screens, menus, fonts, sprites and the SGB border; ([\d,]+) B stamps; ([\d,]+) B print frames and photo borders; ([\d,]+) B the 30 stock photos',
                     lambda m: ((tiles, K['T_UI'], K['T_STP'], K['T_FRM'], K['T_PHO']), tuple(num(m.group(i)) for i in range(1, 6))), docs=('README.md',), need=('README.md',))
-        n += quoted('layout legend', r'tile maps ([\d,]+) B \(\d+\.\d %\), sprite layouts ([\d,]+) B, sound data ([\d,]+) B, palettes ([\d,]+) B \(.*?\), other tables and text ([\d,]+) B \(.*?\), \*\*uncertain ([\d,]+) B\*\*, `\$FF` fill ([\d,]+) B \(\d+\.\d %\), and padding ([\d,]+) B \(',
+        n += quoted('layout legend', r'tile maps ([\d,]+) B \(\d+\.\d %\), sprite layouts ([\d,]+) B, sound data ([\d,]+) B, palettes ([\d,]+) B \(.*?\), other tables and text ([\d,]+) B \(.*?\), \*\*uncertain ([\d,]+) B\*\*, `0xFF` fill ([\d,]+) B \(\d+\.\d %\), and padding ([\d,]+) B \(',
                     lambda m: ((K['MAP'], K['OAM'], K['SOUND'], K['PALT'], K['TBL'], K['UNC'], K['FILL'], K['PAD']), tuple(num(m.group(i)) for i in range(1, 9))), docs=('README.md',), need=('README.md',))
         n += quoted('layout legend', r'\(([\d,]+) tiles, ([\d,]+) B of the padding;', lambda m: ((int(pt.group(1)), int(pt.group(2))), (num(m.group(1)), num(m.group(2)))), docs=('README.md',), need=('README.md',))
         n += quoted('layout legend', r'unused code \(black, ([\d,]+) B\), unused assets documented by TCRF \(orange, ([\d,]+) B\), unused assets not documented by TCRF \(cyan, ([\d,]+) B\)',
@@ -853,7 +854,8 @@ ok('quoted', '%d quoted sentences checked' % n)
 # ------------------------------------------------------------------ sheet rows copied into the README
 rows_md = [l for l in md if l.startswith('| `') and l.count('|') >= 6]
 rd_lines = set(README.split('\n'))
-miss = [l.split('|')[1].strip() for l in rows_md if l not in rd_lines]
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import hex_prose as _hp0                       # the README copy writes hexadecimal 0x00 (prose rule)
+miss = [l.split('|')[1].strip() for l in rows_md if _hp0.convert_text(l) not in rd_lines]
 for s in miss: bad('sheet', 'README copy of the really_unused.md row %s is missing or differs: copy the row from roms/jp_rev_a/experiments/unidentified/really_unused.md' % s)
 if not miss: ok('sheet', '%d rows of really_unused.md are in the README verbatim' % len(rows_md))
 HAND_TAIL = [l for l in md if l.startswith('*Withdrawn after the L3 pass')]
@@ -1134,7 +1136,7 @@ if SO:
         pd_ = ('picture', '24-DA', 'desc', '2'); wd_ = ('whole', '00-F5', 'desc', '2'); wa_ = ('whole', '00-F5', 'asc', '2'); wr_ = ('whole', '00-F5', 'rot', '2')
         quoted('seam offsets', r'the best ratio of the best score to the median of the controls is ([\d.]+) \(picture `24-DA` descending, `2F:7FD2`: ([\d.]+) against ([\d.]+);',
                lambda m: ((round(min(rat), 2), sv(pd_, 'best_cost'), sv(pd_, 'control_median')), tuple(float(m.group(i)) for i in (1, 2, 3))), docs=('README.md',), need=('README.md',))
-        quoted('seam offsets', r'the whole map reaches ([\d.]+) descending \(`30:40A2`, controls ([\d.]+)-([\d.]+)\) and ([\d.]+) ascending \(`30:41D1`\), the `\$8800` order ([\d.]+) \(controls ([\d.]+)-([\d.]+)\)',
+        quoted('seam offsets', r'the whole map reaches ([\d.]+) descending \(`30:40A2`, controls ([\d.]+)-([\d.]+)\) and ([\d.]+) ascending \(`30:41D1`\), the `0x8800` order ([\d.]+) \(controls ([\d.]+)-([\d.]+)\)',
                lambda m: ((sv(wd_, 'best_cost'), round(sv(wd_, 'control_min'), 2), round(sv(wd_, 'control_max'), 2), sv(wa_, 'best_cost'), sv(wr_, 'best_cost'), round(sv(wr_, 'control_min'), 2), round(sv(wr_, 'control_max'), 2)),
                          tuple(float(m.group(i)) for i in range(1, 8))), docs=('README.md',), need=('README.md',))
         quoted('seam offsets', r'and 1bpp is at the level of its controls \(([\d.]+)-([\d.]+) against ([\d.]+)-([\d.]+)\)',
@@ -1200,7 +1202,7 @@ if A.rom:
     else:
         ok('headsets', 'F0-F4 / F5-F9 differ in %s of the 16 tiles $20-$2F only; seams: A on 16:5580 %d-%d (own %d) vs B %d-%d, B on 11:4000 %d-%d (own %d) vs A %d-%d; final body 11:4500 / 4A00 own %s, frames %d-%d'
            % ('/'.join(map(str, hs_n)), min(sa5), max(sa5), hs_a_own, min(sb5), max(sb5), min(sb4), max(sb4), hs_b_own, min(sa4), max(sa4), hs_fin_own[0], min(hs_fin_seams), max(hs_fin_seams)))
-    quoted('head sets', r'differ only inside the ids `\$20-\$2F` \((\d+) or (\d+) of those 16 tiles',
+    quoted('head sets', r'differ only inside the ids `0x20-0x2F` \((\d+) or (\d+) of those 16 tiles',
            lambda m: ((hs_n[0], hs_n[-1]), (int(m.group(1)), int(m.group(2)))), docs=('README.md',), need=('README.md',))
     quoted('head sets', r'costs (\d+)-(\d+) for the five frames of set A on `16:5580` \(the strip\'s own collar: (\d+)\) against (\d+)-(\d+) for set B, and (\d+)-(\d+) for set B on `11:4000` \(own collar: (\d+)\) against (\d+)-(\d+) for set A',
            lambda m: ((min(sa5), max(sa5), hs_a_own, min(sb5), max(sb5), min(sb4), max(sb4), hs_b_own, min(sa4), max(sa4)), tuple(int(m.group(i)) for i in range(1, 11))), docs=('README.md',), need=('README.md',))
@@ -1222,7 +1224,7 @@ if A.rom:
         bad('oamlist', 'a call of 00:24AF has a literal id %s in $A6-$BB, or an organic run reads one of those lists (%s): the README says nothing draws $BA' % (['%02X' % i for i in ol_s['asked']], ol_org))
     else:
         ok('oamlist', '%d calls of 00:24AF, none with a literal id $A6-$BB (the test finds %d sites for %d other ids, %d calls take the id from a table or RAM); %s' % (ol_s['calls'], ol_s['control_sites'], ol_s['control_ids'], ol_s['nolit'], ('organic reads of the 22 lists $A6-$BB: %d, lists unread in organic runs: %d of 249' % (ol_org[1], ol_org[0])) if ol_org else 'coverage file absent: organic part skipped'))
-    quoted('oam list', r'none of the (\d+) calls of `00:24AF` has `ld a, \$A6` to `\$BB` within 12 bytes before it, the same test finds (\d+) sites for (\d+) other ids, and (\d+) of the (\d+) calls take the id',
+    quoted('oam list', r'none of the (\d+) calls of `00:24AF` has `ld a, \$A6` to `0xBB` within 12 bytes before it, the same test finds (\d+) sites for (\d+) other ids, and (\d+) of the (\d+) calls take the id',
            lambda m: ((ol_s['calls'], ol_s['control_sites'], ol_s['control_ids'], ol_s['nolit'], ol_s['calls']), tuple(int(m.group(i)) for i in range(1, 6))), docs=('README.md',), need=('README.md',))
     if ol_org:
         quoted('oam list', r'\((\d+) of the (\d+) lists are unread in organic runs\)', lambda m: ((ol_org[0], 249), (int(m.group(1)), int(m.group(2)))), docs=('README.md',), need=('README.md',))
@@ -1589,5 +1591,10 @@ for _f in subprocess.run(['git', '-C', ROOT, 'ls-files'], capture_output=True, t
         if 'keep this line as example' in _m.group(1) or _f.startswith('tools/check_repo_consistency') or '`' in _t[max(0, _m.start() - 6):_m.start()]: continue   # a note quoted in backticks is a description, not a note
         _fx += 1; warn('fixme', '%s:%d: %s' % (_f, _t.count('\n', 0, _m.start()) + 1, _m.group(1)[:160]))
 if not _fx: ok('fixme', 'no CLAUDE-FIXME note open (the README line 1 example excepted)')
+# Hexadecimal numbers in prose are written 0x00 (owner, 2026-12-20); the assembly, its comments and the CSV tables keep $ (tools/hex_prose.py).
+sys.path.insert(0, os.path.join(ROOT, 'tools')); import hex_prose as _hp
+_hx = [f for f in _hp.files() if _hp.convert(open(P(f), encoding='utf-8').read()) != open(P(f), encoding='utf-8').read()]
+if _hx: bad('hexprose', '%d file(s) write a $ number in prose (0x00 is the rule): %s; run tools/hex_prose.py --fix' % (len(_hx), ', '.join(_hx[:5])))
+else: ok('hexprose', '%d Markdown files: hexadecimal written 0x00 in prose' % len(_hp.files()))
 print('%d failed, %d warnings, %d skipped' % (len(FAIL), len(WARN), len(SKIP)))
 sys.exit(1 if FAIL else 0)

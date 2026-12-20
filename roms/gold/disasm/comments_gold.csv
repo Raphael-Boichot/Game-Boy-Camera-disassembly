@@ -2981,38 +2981,38 @@ bank,addr,place,label,tag,text
 0A,4023,trailing,Cam_MainDispatch,C,dead load: A is reloaded at once
 0A,4029,trailing,Cam_MainDispatch,C,cap: 159 levels (the shift table has 160 entries)
 0A,402D,step,Cam_MainDispatch,C,"s = Cam_ExposureShiftTable[L] (0A:7B00): 2 for a very bright picture, 16 (no change) at L = 35-37, the dead band around the setpoint, 3 from L = 80 on."
-0A,403A,step,Cam_MainDispatch,C,HL = DE = the current exposure e (C1:C0).
+0A,403A,step,Cam_MainDispatch,C,HL = DE = the current exposure C (C1:C0).
 0A,4046,trailing,Cam_MainDispatch,C,"L < 36: the picture is too bright, shorten the exposure"
-0A,404A,step,Cam_MainDispatch,C,"L >= 36 (too dark): e = e + (e >> s), saturating at $FFFF."
-0A,4061,step,Cam_MainDispatch,C,L < 36 (too bright): e = e - (e >> s).
-0A,406E,trailing,Cam_MainDispatch,C,"DE = -(e >> s), two's complement"
+0A,404A,step,Cam_MainDispatch,C,"L >= 36 (too dark): C = C + (C >> s), saturating at $FFFF."
+0A,4061,step,Cam_MainDispatch,C,L < 36 (too bright): C = C - (C >> s).
+0A,406E,trailing,Cam_MainDispatch,C,"DE = -(C >> s), two's complement"
 0A,4076,step,Cam_MainDispatch,C,Select RAM bank $10 (the MAC-GBD registers) and keep the new exposure in its shadow.
 0A,4083,step,Cam_MainDispatch,C,"Band dispatch on the band id `wCamGainSel` (reg 1's gain field): `wCamGainAlt` = band 2, 8 = band 3, $0A = band 4; otherwise band 0 or 1, told apart by N (bit 7) of the reg 1 shadow."
-0A,40A2,step,Cam_MainDispatch,C,"Band 0 (H-edge mode, N = 0, VH = 01): e >= $0030 (0.732 ms) goes to band 1; below $0010 the exposure is held at $0010, the band's floor."
-0A,40A2,trailing,Cam_MainDispatch,C,HL + $FFD0 carries when e >= $0030
-0A,40AB,trailing,Cam_MainDispatch,C,carries when e >= $0010: no floor needed
-0A,40B2,trailing,Cam_MainDispatch,C,"e < $0010 here, so its high byte is already 0"
-0A,40BA,header,Cam_MainDispatch_EnterBand1,C,"Band 0 -> band 1: same gain (the boot's choice `wCamGainCommitted`), 2-D edge mode (reg 1 = gain | $E0: N = 1, VH = 11), restart at e = $0048, reg 7 = V and reg 0 = O of band 1 from the boot results (`wCamBootV`, `wCamBootO`). The dither matrix is not rebuilt (same gain). Docs §10, §18.6."
+0A,40A2,step,Cam_MainDispatch,C,"Band 0 (H-edge mode, N = 0, VH = 01): C >= $0030 (0.732 ms) goes to band 1; below $0010 the exposure is held at $0010, the band's floor."
+0A,40A2,trailing,Cam_MainDispatch,C,HL + $FFD0 carries when C >= $0030
+0A,40AB,trailing,Cam_MainDispatch,C,carries when C >= $0010: no floor needed
+0A,40B2,trailing,Cam_MainDispatch,C,"C < $0010 here, so its high byte is already 0"
+0A,40BA,header,Cam_MainDispatch_EnterBand1,C,"Band 0 -> band 1: same gain (the boot's choice `wCamGainCommitted`), 2-D edge mode (reg 1 = gain | $E0: N = 1, VH = 11), restart at C = $0048, reg 7 = V and reg 0 = O of band 1 from the boot results (`wCamBootV`, `wCamBootO`). The dither matrix is not rebuilt (same gain). Docs §10, §18.6."
 0A,40E3,trailing,Cam_MainDispatch_EnterBand1,C,Z = 10: zero-point calibration for a positive signal
-0A,40EE,header,Cam_MainDispatch_Band1,C,"Band 1 (2-D edge mode at the boot's gain): e < $0031 goes back to band 0, e >= $1200 goes on to band 2 (gain `wCamGainAlt`, 4 or 5, docs §18.15) at e = $0D80 with band 2's V and O, and the dither matrix is rebuilt for the new gain. In: HL = BC = the new exposure e."
-0A,40F2,trailing,Cam_MainDispatch_Band1,C,no carry: e < $0031
-0A,40FB,trailing,Cam_MainDispatch_Band1,C,"no carry: e < $1200, stay in band 1"
-0A,410C,trailing,Cam_MainDispatch_Band1,C,e = $0D80: only the shadow; Cam_MainDispatch_WriteExposure sends it
+0A,40EE,header,Cam_MainDispatch_Band1,C,"Band 1 (2-D edge mode at the boot's gain): C < $0031 goes back to band 0, C >= $1200 goes on to band 2 (gain `wCamGainAlt`, 4 or 5, docs §18.15) at C = $0D80 with band 2's V and O, and the dither matrix is rebuilt for the new gain. In: HL = BC = the new exposure e."
+0A,40F2,trailing,Cam_MainDispatch_Band1,C,no carry: C < $0031
+0A,40FB,trailing,Cam_MainDispatch_Band1,C,"no carry: C < $1200, stay in band 1"
+0A,410C,trailing,Cam_MainDispatch_Band1,C,C = $0D80: only the shadow; Cam_MainDispatch_WriteExposure sends it
 0A,412A,step,Cam_MainDispatch_Band1,C,Rebuild the dither matrix for the new band id (B) and the CONTRAST row (C).
-0A,4138,header,Cam_MainDispatch_EnterBand0,C,"Band 1 -> band 0: H-edge mode at the boot's gain (reg 1 = gain | $20: N = 0, VH = 01), restart at e = $001F, reg 7 / reg 0 of band 0. The dither matrix is not rebuilt (same gain). Docs §10, §18.6."
-0A,416C,header,Cam_MainDispatch_Band2,C,"Band 2 (2-D edge mode, gain `wCamGainAlt`): e < $0800 goes back to band 1 (e = $0B00), e >= $6000 goes on to band 3 (gain 8 = 26 dB, e = $3500); both rebuild the dither matrix and write the exposure directly, then return. In: HL = the new exposure e. Docs §10, §18.6."
-0A,4172,trailing,Cam_MainDispatch_Band2,C,no carry: e < $0800
-0A,417A,trailing,Cam_MainDispatch_Band2,C,"no carry: e < $6000, stay in band 2"
-0A,417D,step,Cam_MainDispatch_Band2,C,"To band 3: band id 8, reg 1 = $E8, e = $3500, V / O of band 3."
-0A,41B9,step,Cam_MainDispatch_Band2,C,"To band 1: the boot's gain, reg 1 = gain | $E0, e = $0B00, V / O of band 1."
-0A,41F7,header,Cam_MainDispatch_Band3,C,"Band 3 (2-D edge mode, gain 8 = 26 dB): e < $2800 goes back to band 2 (e = $4500, dither matrix rebuilt), e >= $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; e = $8500), without rebuilding the matrix: bands 3 and 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e. Docs §10, §18.6."
-0A,41FD,trailing,Cam_MainDispatch_Band3,C,no carry: e < $2800
-0A,4201,trailing,Cam_MainDispatch_Band3,C,HL + $4000 carries when e >= $C000
-0A,4205,trailing,Cam_MainDispatch_Band3,C,e < $C000: stay in band 3
-0A,4208,step,Cam_MainDispatch_Band3,C,"To band 4: band id and reg 1 = $0A, e = $8500, V / O of band 4; the matrix is kept."
-0A,4237,step,Cam_MainDispatch_Band3,C,"To band 2: band id `wCamGainAlt`, reg 1 = it | $E0, e = $4500, V / O of band 2, matrix rebuilt."
-0A,4274,header,Cam_MainDispatch_Band4,C,"Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; e < $6000 goes back to band 3 (reg 1 = $E8, e = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table for both bands). In: HL = the new exposure e. Docs §10, §18.6."
-0A,427A,trailing,Cam_MainDispatch_Band4,C,"carry: e >= $6000, stay in band 4"
+0A,4138,header,Cam_MainDispatch_EnterBand0,C,"Band 1 -> band 0: H-edge mode at the boot's gain (reg 1 = gain | $20: N = 0, VH = 01), restart at C = $001F, reg 7 / reg 0 of band 0. The dither matrix is not rebuilt (same gain). Docs §10, §18.6."
+0A,416C,header,Cam_MainDispatch_Band2,C,"Band 2 (2-D edge mode, gain `wCamGainAlt`): C < $0800 goes back to band 1 (C = $0B00), C >= $6000 goes on to band 3 (gain 8 = 26 dB, C = $3500); both rebuild the dither matrix and write the exposure directly, then return. In: HL = the new exposure e. Docs §10, §18.6."
+0A,4172,trailing,Cam_MainDispatch_Band2,C,no carry: C < $0800
+0A,417A,trailing,Cam_MainDispatch_Band2,C,"no carry: C < $6000, stay in band 2"
+0A,417D,step,Cam_MainDispatch_Band2,C,"To band 3: band id 8, reg 1 = $E8, C = $3500, V / O of band 3."
+0A,41B9,step,Cam_MainDispatch_Band2,C,"To band 1: the boot's gain, reg 1 = gain | $E0, C = $0B00, V / O of band 1."
+0A,41F7,header,Cam_MainDispatch_Band3,C,"Band 3 (2-D edge mode, gain 8 = 26 dB): C < $2800 goes back to band 2 (C = $4500, dither matrix rebuilt), C >= $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; C = $8500), without rebuilding the matrix: bands 3 and 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e. Docs §10, §18.6."
+0A,41FD,trailing,Cam_MainDispatch_Band3,C,no carry: C < $2800
+0A,4201,trailing,Cam_MainDispatch_Band3,C,HL + $4000 carries when C >= $C000
+0A,4205,trailing,Cam_MainDispatch_Band3,C,C < $C000: stay in band 3
+0A,4208,step,Cam_MainDispatch_Band3,C,"To band 4: band id and reg 1 = $0A, C = $8500, V / O of band 4; the matrix is kept."
+0A,4237,step,Cam_MainDispatch_Band3,C,"To band 2: band id `wCamGainAlt`, reg 1 = it | $E0, C = $4500, V / O of band 2, matrix rebuilt."
+0A,4274,header,Cam_MainDispatch_Band4,C,"Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; C < $6000 goes back to band 3 (reg 1 = $E8, C = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table for both bands). In: HL = the new exposure e. Docs §10, §18.6."
+0A,427A,trailing,Cam_MainDispatch_Band4,C,"carry: C >= $6000, stay in band 4"
 0A,42AD,header,Cam_MainDispatch_WriteExposure,C,"Common tail of the band handlers: copies the exposure shadow to the sensor registers C1:C0 ($A002/$A003). The MAC-GBD sends them with the next capture start ($A000 = $03), with the other registers. Docs §18.2."
 0A,42BA,header,Cam_BuildDitherMatrix,C,"Fills the MAC-GBD's 4x4 dither matrix ($A006-$A035: 16 cells x 3 thresholds, the 2-bit quantiser of the pixels) for the current band and CONTRAST setting (docs §7, §18.12). // In: B = the band id (`wCamGainSel`), C = the CONTRAST row 1-16 (`wCamContrastRow`). // Out: the four anchors of the row in `wDitherParams` ($D583-$D586), then the matrix written by the variant `wCamDitherMode` selects: 0 = `Cam_Dither_Flat` (option ベタぬり ON), 1 = `Cam_Dither_RampA` (Bayer 4x4, the ordinary live view), 2 = `Cam_Dither_RampB` (2x2 blocks of four levels, three SHOOT variants). Leaves RAM bank $10 selected. // Called by: the band switches of `Cam_MainDispatch`, `Cam_LiveInit`, and from bank 6 through `Cam_FarStub_BuildDitherMatrix` (`Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`)."
 0A,42BF,step,Cam_BuildDitherMatrix,C,Pick the anchor table: `Cam_DitherRamp_ParamsB` (0A:7C60) only for band 2's gain `wCamGainAlt`; `Cam_DitherRamp_ParamsA` (0A:7C20) for every other band. Two of the three tests lead to the same table.
