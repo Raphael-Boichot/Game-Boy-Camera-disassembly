@@ -7,7 +7,7 @@ last round. Clearing that up:
 
 ### A. The pixel test of the gain probe and the offset searches — 12 pixels in the first tile row, NOT the main metering
 
-`Cam_PixelTestHelper` (`0A:4C30`, called from the gain probe and from the offset search `Cam_ORegister_SAR_Search`) reads **four bytes** of the capture buffer at a fixed address (`[DE]`, `[DE+2]`, `[DE+4]`, `[DE+6]` with `DE = 0xA002` — tile 0, rows 1-4, plane 0 — or `0xA082` in part 1 of the factory calibration and of the fast calibration sanity check, §8) and counts the set bits in **columns 1-3 (bits 6-4)** of each byte: **12 pixels** (the test of bit 3 is jumped over at `0A:4C51`). It returns 1 when the count reaches 9 (8 in one pass of the threshold scan). The captures that feed it use a flat matrix (all 48 thresholds equal: `0x80`, the band references of the vector, or the value a threshold scan is trying, §7, §8), so it is a one-bit comparator read-out of the sensor, not photometry; these pixels lie in the first tile row of the frame buffer, the 8 lines above the 112-line photo (§18.3; the figure of §9 and §18.3 shows them next to the 168 metering reads).
+`Cam_PixelTestHelper` (`0A:4C30`, called from the gain probe and from the offset search `Cam_ORegister_SAR_Search`) reads **four bytes** of the capture buffer at a fixed address (`[DE]`, `[DE+2]`, `[DE+4]`, `[DE+6]` with `DE = 0xA002` — tile 0, rows 1-4, plane 0 — or `0xA082` in part 1 of the factory calibration and of the fast calibration sanity check, §8) and counts the set bits in **columns 1-3 (bits 6-4)** of each byte: **12 pixels** (the test of bit 3 is jumped over at `0A:4C51`). It returns 1 when the count reaches 9 (8 in one pass of the threshold scan). The captures that feed it use a flat matrix (all 48 thresholds equal: `0x80`, the register-set references of the vector, or the value a threshold scan is trying, §7, §8), so it is a one-bit comparator read-out of the sensor, not photometry; these pixels lie in the first tile row of the frame buffer, the 8 lines above the 112-line photo (§18.3; the figure of §9 and §18.3 shows them next to the 168 metering reads).
 
 ### B. The continuous fine-adjustment loop — the real metering: 168 sparse tile-row reads, centre-weighted
 
@@ -25,7 +25,7 @@ meaningful names, **as established in the sensor-register pass (§18.6)** and ch
 
 ```
 # ---- once per live-preview frame, after a capture completes (Cam_MainDispatch, A = 0xD59A) ----
-# start (Cam_LiveInit 0A:50AA, and again on every entry to the SHOOT live view): band 2, C = 0x1000 (62.5 ms; datasheet: 65.5 ms), setpoint 84
+# start (Cam_LiveInit 0A:50AA, and again on every entry to the SHOOT live view): register set 2, C = 0x1000 (62.5 ms; datasheet: 65.5 ms), setpoint 84
 # the bank-6 frame loop skips the whole step in parts 2-4 of a panorama (exposure frozen, §18.6)
 def Cam_MainDispatch(setpoint):                      # setpoint = D59A, default 84 (the BRIGHTNESS key)
     select_SRAM_bank(0)                              # the frame buffer, not general SRAM
@@ -40,30 +40,30 @@ def Cam_MainDispatch(setpoint):                      # setpoint = D59A, default 
     else:           C = C - (C >> s)
     # s = 16 (level 35, 36, 37): C >> 16 = 0, no change
 
-    # ---- the band state machine: only the current band's two thresholds are tested ----
+    # ---- the register-set state machine: only the current set's two thresholds are tested ----
     # G = 0xD588, the gain-probe winner of the boot (0-3); G2 = 0xD589 = 4 (G = 0, 1) or 5 (G = 2, 3)  (§18.15)
-    band 0 (reg1 0x20|G, H-edge):       C >= 0x0030 -> band 1, C = 0x0048;      C < 0x0010 -> C = 0x0010
-    band 1 (reg1 0xE0|G, 2-D edge):     C >= 0x1200 -> band 2, C = 0x0D80;      C < 0x0031 -> band 0, C = 0x001F
-    band 2 (reg1 0xE0|G2, 2-D edge):    C >= 0x6000 -> band 3, C = 0x3500;      C < 0x0800 -> band 1, C = 0x0B00
-    band 3 (reg1 0xE8, 2-D edge):       C >= 0xC000 -> band 4, C = 0x8500;      C < 0x2800 -> band 2, C = 0x4500
-    band 4 (reg1 0x0A,  positive):      (saturates at 0xFFFF);                 C < 0x6000 -> band 3, C = 0x8C00
-    # on a switch to band n: reg1 as above, reg7 = D5C1+n (V), reg0 = D5C6+n | 0x80 (O): the five boot results; dither matrix rebuilt
-    #   on 1->2, 2->1, 2->3, 3->2 only: 0<->1 keep the gain and bands 3, 4 both use table 0x7C20, so the matrix would not change (C)
+    set 0 (reg1 0x20|G, H-edge):       C >= 0x0030 -> set 1, C = 0x0048;      C < 0x0010 -> C = 0x0010
+    set 1 (reg1 0xE0|G, 2-D edge):     C >= 0x1200 -> set 2, C = 0x0D80;      C < 0x0031 -> set 0, C = 0x001F
+    set 2 (reg1 0xE0|G2, 2-D edge):    C >= 0x6000 -> set 3, C = 0x3500;      C < 0x0800 -> set 1, C = 0x0B00
+    set 3 (reg1 0xE8, 2-D edge):       C >= 0xC000 -> set 4, C = 0x8500;      C < 0x2800 -> set 2, C = 0x4500
+    set 4 (reg1 0x0A,  positive):      (saturates at 0xFFFF);                 C < 0x6000 -> set 3, C = 0x8C00
+    # on a switch to set n: reg1 as above, reg7 = D5C1+n (V), reg0 = D5C6+n | 0x80 (O): the five boot results; dither matrix rebuilt
+    #   on 1->2, 2->1, 2->3, 3->2 only: 0<->1 keep the gain and sets 3, 4 both use table 0x7C20, so the matrix would not change (C)
     write A002/A003 = C                              # the five registers go out with the next capture start
 ```
 
 **The correction table** (`0A:7B00`, **160** bytes, not 256): the shifts run 2, 3, 3, 3, 4, … up to 9 at L = 34, are **16 (= no
 correction) for L = 35, 36, 37**, are 9 at L = 38 and fall to 5-6 around L = 44-49, 4-5 for L = 50-79 and 3 from L = 80 on. A
 shift `s` is a correction of 2^-s of the exposure per frame: 25 % at the extreme (`s` = 2, L = 0, a very bright picture), 12.5 %
-for L ≥ 80 (a very dark one), and a **dead band of three levels around the setpoint** with tiny steps (`s` = 9, 0.2 %) just
-outside it. **I:** a proportional controller with a dead band, shaped not to hunt. (`sensor/live_exposure_bands.png` shows the bands and the exposure of a real
+for L ≥ 80 (a very dark one), and a **dead register set of three levels around the setpoint** with tiny steps (`s` = 9, 0.2 %) just
+outside it. **I:** a proportional controller with a dead register set, shaped not to hunt. (`sensor/live_exposure_bands.png` shows the register sets and the exposure of a real
 live recording.)
 
 The loop samples 168 tile rows of the frame every frame (centre-weighted, §B), divides the pixel sum by the BRIGHTNESS setpoint `0xD59A`, corrects the
-16-bit exposure by 2^-s of itself and hands over between **five sensor bands** (reg 1 / reg 7 / reg 0 sets, in datasheet terms in
-§18.6) when the exposure leaves the band's range. The loop does not compare the measurement with a target taken from the
-SRAM calibration vector: the vector does not enter the loop; it only decides, at boot, which V and offset O each band uses (§6, §18.4), through five of its 12 references chosen by the gain probe (§18.15). It still matters to the loop: the offsets set each band's black level, so a vector whose band references are far apart (a factory calibration made in the light) makes the picture jump at a band switch by more than the hysteresis, and the loop flips between two bands: the violent jittering seen on camera `CE10245109` (§18.13).
+16-bit exposure by 2^-s of itself and hands over between **five sensor register sets** (reg 1 / reg 7 / reg 0 sets, in datasheet terms in
+§18.6) when the exposure leaves the register set's range. The loop does not compare the measurement with a target taken from the
+SRAM calibration vector: the vector does not enter the loop; it only decides, at boot, which V and offset O each register set uses (§6, §18.4), through five of its 12 references chosen by the gain probe (§18.15). It still matters to the loop: the offsets set each register set's black level, so a vector whose register-set references are far apart (a factory calibration made in the light) makes the picture jump at a register-set switch by more than the hysteresis, and the loop flips between two register sets: the violent jittering seen on camera `CE10245109` (§18.13).
 
-**Gains (C for the code, §18.15).** Bands 0-2 run at the gain chosen by the boot's probe (14-18.5 dB for bands 0 and 1, 20 or 21.5 dB for band 2); bands 3 and 4 are 26 and 32 dB on every camera. The two real cameras of the bus recordings both took G = 0, so the 6 dB steps of the band switches 1→2, 2→3, 3→4 and the reload ratios of §18.6 are those of G = 0; with G = 1-3 the step 1→2 is 4.5 or 3 dB. The switch 0→1 keeps the gain and changes the mode (H-edge to 2-D edge, the datasheet's 0.768 ms limit, `0x0030` steps = 0.732 ms at the camera's clock).
+**Gains (C for the code, §18.15).** Register sets 0-2 run at the gain chosen by the boot's probe (14-18.5 dB for register sets 0 and 1, 20 or 21.5 dB for register set 2); register sets 3 and 4 are 26 and 32 dB on every camera. The two real cameras of the bus recordings both took G = 0, so the 6 dB steps of the register-set switches 1→2, 2→3, 3→4 and the reload ratios of §18.6 are those of G = 0; with G = 1-3 the step 1→2 is 4.5 or 3 dB. The switch 0→1 keeps the gain and changes the mode (H-edge to 2-D edge, the datasheet's 0.768 ms limit, `0x0030` steps = 0.732 ms at the camera's clock).
 
 ---

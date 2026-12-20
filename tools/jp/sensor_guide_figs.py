@@ -110,8 +110,8 @@ def surface():
 # who sets a field, and when
 K_FIX, K_MAC, K_BAND, K_BOOT, K_FRAME, K_OFF = '#d5d9df', '#eef0f3', YEL, ORA, RED, 'white'
 KIND = {K_FIX: 'constant: the same value in every capture', K_MAC: 'not written by the program: sent by the MAC-GBD',
-        K_BAND: 'set by the band of the live view (and by the gain probe: G of bands 0-2)',
-        K_BOOT: 'found at every power-on, one per band (the boot searches)',
+        K_BAND: 'set by the live register set (and by the gain probe: G of sets 0-2)',
+        K_BOOT: 'found at every power-on, one per register set (the boot searches)',
         K_FRAME: 'changes every frame (auto-exposure; dither with CONTRAST)', K_OFF: 'a feature the camera never uses (always 0)'}
 
 
@@ -124,21 +124,21 @@ def registers():
     for i in range(8):
         ax.text(3.0 + i + 0.5, -0.25, 'bit %d' % (7 - i), ha='center', fontsize=8, color=GREY)
     # rows: label, MAC-GBD address, fields (name, nbits, kind, value), note
-    rows = [('reg 0', '0xA005', [('Z', 2, K_FIX, '10'), ('O (offset)', 6, K_BOOT, 'O of the band')],
+    rows = [('reg 0', '0xA005', [('Z', 2, K_FIX, '10'), ('O (offset)', 6, K_BOOT, 'O of the register set')],
              'Z = 10 always (00 once per gain-probe trial). O: sign + 5 bits, 32 mV a step; searched in every measurement'),
             ('reg 1', '0xA001', [('N', 1, K_BAND, ''), ('VH', 2, K_BAND, ''), ('G (gain)', 5, K_BAND, 'G')],
-             'band 0: 0x20 | G (H-edge); band 1: 0xE0 | G (2-D edge); band 2: 0xE4 or 0xE5; band 3: 0xE8; band 4: 0x0A (positive, 32 dB)'),
+             'set 0: 0x20 | G (H-edge); set 1: 0xE0 | G (2-D edge); set 2: 0xE4 or 0xE5; set 3: 0xE8; set 4: 0x0A (positive, 32 dB)'),
             ('reg 2', '0xA002', [('C high byte (exposure)', 8, K_FRAME, 'C >> 8')], 'C x 15.26 µs; 0x0010 (0.244 ms) in every measurement'),
             ('reg 3', '0xA003', [('C low byte', 8, K_FRAME, 'C & 0xFF')], 'auto-exposure: 0x0010-0xFFFF (up to 1.0 s)'),
             ('reg 4', '-', [('P', 8, K_MAC, '0x01')], 'P and M follow bits 2-1 of 0xA000 (= 01)'),
             ('reg 5', '-', [('M', 8, K_MAC, '0x00')], ''),
             ('reg 6', '-', [('X', 8, K_MAC, '0x01')], ''),
             ('reg 7', '0xA004', [('E (edge ratio)', 4, K_BAND, '0'), ('I', 1, K_OFF, '0'), ('V', 3, K_BOOT, 'V')],
-             'E = 0 live, 2 in the searches of bands 1-3; V = 3 (1.5 V) normally, moved only by a search'),
+             'E = 0 live, 2 in the searches of sets 1-3; V = 3 (1.5 V) normally, moved only by a search'),
             ('control', '0xA000', [('-', 5, K_FIX, ''), ('P/M', 2, K_FIX, '01'), ('go', 1, K_FIX, '1')],
              '0x03 starts a capture; bit 0 reads 1 while it runs'),
             ('matrix', '0xA006-\n0xA035', [('48 thresholds: 16 cells x 3', 8, K_FRAME, '')],
-             'one flat value in every measurement; a dither ramp (band, CONTRAST) live')]
+             'one flat value in every measurement; a dither ramp (register set, CONTRAST) live')]
     for r, (lab, addr, fields, note) in enumerate(rows):
         y = r
         ax.text(0.0, y + 0.45, lab, fontsize=10, weight='bold', va='center', color=INK)
@@ -162,7 +162,7 @@ def registers():
     bx.text(0, -0.6, 'The calibration record in SRAM (bank 2, 0xAFF0-0xAFFF; echo of the last 14 bytes in bank 8): which bytes are used',
             fontsize=11, weight='bold', color=INK)
     cells = [('tol\n10', '#cfe3f5'), ('tol\n11', '#cfe3f5')]
-    use = {0: 'band 0', 4: 'band 1', 8: 'band 2', 10: 'band 3', 11: 'band 4'}
+    use = {0: 'set 0', 4: 'set 1', 8: 'set 2', 10: 'set 3', 11: 'set 4'}
     for k in range(12):
         cells.append(('v%d' % k + ('\n' + use[k] if k in use else ''), GREEN if k in use else '#d5d9df'))
     cells += [('sum', '#efe3f7'), ('xor', '#efe3f7')]
@@ -181,19 +181,19 @@ def registers():
 def calibration():
     fig, axs = plt.subplots(1, 4, figsize=(15, 6.6), dpi=150, gridspec_kw=dict(wspace=0.35))
     fig.subplots_adjust(left=0.04, right=0.99, top=0.80, bottom=0.17)
-    fig.text(0.04, 0.95, 'The calibration in pictures: one band, dark pixels against the comparator', fontsize=14, weight='bold', color=INK)
+    fig.text(0.04, 0.95, 'The calibration in pictures: one register set, dark pixels against the comparator', fontsize=14, weight='bold', color=INK)
     fig.text(0.04, 0.915, 'vertical: the voltage of the 12 test pixels at the comparator; a pixel reads black when it sits below the threshold t of the flat matrix. '
              'Schematic, not to scale.', fontsize=9.5, color=GREY)
     import random
     random.seed(3)
     spread = [random.gauss(0, 0.035) for _ in range(12)]
-    panels = [('1. Factory, part 1', 'in the dark, lens covered\nthe band\'s own long exposure', 'offset search', 0.50, 0.50, 'dark level\n+ dark current',
+    panels = [('1. Factory, part 1', 'in the dark, lens covered\nthe set\'s own long exposure', 'offset search', 0.50, 0.50, 'dark level\n+ dark current',
                't = 0x80', 'O found: dark level\nat t = 0x80', '#2b2f36'),
               ('2. Factory, part 2', 'in the dark, 0.244 ms\nkeeping the O of part 1', 'threshold scan', 0.38, 0.38, 'dark level\n(little dark current)',
                't = byte k (e.g. 0x7C)', 'the t where the pixels\nflip is stored: byte k', '#2b2f36'),
               ('3. Every power-on', 'in the player\'s light, 0.244 ms\nmatrix flat at byte k', 'offset search', 0.38, 0.38, 'dark level today\n(drifted)',
                't = byte k', 'O found again:\nthe factory O + drift', '#6b5a2e'),
-              ('4. Live view', 'the band\'s exposure,\nany light', 'no search', 0.36, None, 'black of the scene',
+              ('4. Live view', 'the set\'s exposure,\nany light', 'no search', 0.36, None, 'black of the scene',
                'dither thresholds', 'black sits where the\ndither matrix expects it', '#6b5a2e')]
     for ax, (title, cond, proc, lvl, t, lvlname, tname, result, bg) in zip(axs, panels):
         ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_xticks([]); ax.set_yticks([])
@@ -222,7 +222,7 @@ def calibration():
             ax.text(0.66, 0.60, 't moves\ndown from\n0x80', fontsize=8, color=MAG)
             ax.axhline(0.50, xmin=0.05, xmax=0.95, color=MAG, lw=0.8, ls=':')
         ax.text(0.5, -0.09, result, transform=ax.transAxes, ha='center', va='top', fontsize=9, color=INK)
-    for a, b, lab in ((0, 1, 'same O'), (1, 2, 'byte k in SRAM\n(written once)'), (2, 3, 'the band\'s V, O\n(in WRAM)')):
+    for a, b, lab in ((0, 1, 'same O'), (1, 2, 'byte k in SRAM\n(written once)'), (2, 3, 'the set\'s V, O\n(in WRAM)')):
         x0 = axs[a].get_position().x1; x1 = axs[b].get_position().x0
         fig.patches.append(FancyArrowPatch((x0 + 0.003, 0.50), (x1 - 0.003, 0.50), transform=fig.transFigure, arrowstyle='-|>', mutation_scale=16,
                                            color=INK, lw=1.4))

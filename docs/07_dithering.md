@@ -12,7 +12,7 @@ Traced fully to source. `Cam_BuildDitherMatrix`
   value. This is one of the three live-view dither variants (set by the option cross, `06:6753`).
   It is **not** what the boot and calibration test captures use: those fill `0xa006-0xa035` with
   one flat value through their own inline loops (`0a:4738`, `4783`, `47ba`, `47f1`, `4827`,
-  `4885`, `48a2`, `4968` and the three in `Cam_ThresholdConverge`, §18.3). All 48 cells equal means a binarized capture: each pixel is only above or below that one level, and the code reads 12 pixels of it. The level is `0x80` for the gain probe and the 12 offset searches of the factory calibration (part 1), a value moved from `0x80` one step per capture in its 12 threshold scans (part 2: the midpoint where 8 / 9 of the 12 pixels flip is the stored vector byte), and the five band references of the vector in the five offset searches of every ordinary boot (§8, §18.4, §18.15). The fast calibration sanity check runs parts 1 and 2 the same way. The prototype's `GET_OFFSET` already did this (one flat value, `0x55` "1 V" or `0x80`, and a black-pixel test, §18.14).
+  `4885`, `48a2`, `4968` and the three in `Cam_ThresholdConverge`, §18.3). All 48 cells equal means a binarized capture: each pixel is only above or below that one level, and the code reads 12 pixels of it. The level is `0x80` for the gain probe and the 12 offset searches of the factory calibration (part 1), a value moved from `0x80` one step per capture in its 12 threshold scans (part 2: the midpoint where 8 / 9 of the 12 pixels flip is the stored vector byte), and the five register-set references of the vector in the five offset searches of every ordinary boot (§8, §18.4, §18.15). The fast calibration sanity check runs parts 1 and 2 the same way. The prototype's `GET_OFFSET` already did this (one flat value, `0x55` "1 V" or `0x80`, and a black-pixel test, §18.14).
 - **`0xd59c == 1`** → `Cam_Dither_RampA` (`0A:4427`): a computed **linear 16-level ramp** from `0xd583` in steps of
   `swap($d584-$d583)`, written across the matrix in the interleaved group order I found last
   session (not simple ascending order — matches the hardware's expected scan order for the 4×4
@@ -33,14 +33,14 @@ Traced fully to source. `Cam_BuildDitherMatrix`
 ```
 B = 0xd587 (active gain index)   C = 0xd59b (CONTRAST setting 1-16, row = C-1)
 if B == 0xd588 (winner of the gain probe, 0-3):   table = 0x7C20
-elif B == 0xd589 (gain index of band 2, 4 or 5):  table = 0x7C60
+elif B == 0xd589 (gain index of register set 2, 4 or 5):  table = 0x7C60
 elif B == 0x08:                                   table = 0x7C20
 else:                                            table = 0x7C20   (default)
 ```
 
-So `0x7C20` serves bands 0, 1, 3 and 4 and **`0x7C60` only while the active gain is `0xd589`, i.e. in
-band 2** (2-D edge mode, gain index 4 / 5, exposures 53-347 ms (datasheet: 55-364 ms), §18.6): `0xd589` is 4 or 5 for
-every unit, and band 2 is the second band of the live view, not a bright-scene special case. Band 2 is the band of room light (100-300 lux of daylight-like light in the core's sensor model, `sensor/dither_table_lux.csv`, §18); what it gains from a table of its own is the developers' choice, not stated by the code (closed). The row index is the CONTRAST key
+So `0x7C20` serves register sets 0, 1, 3 and 4 and **`0x7C60` only while the active gain is `0xd589`, i.e. in
+register set 2** (2-D edge mode, gain index 4 / 5, exposures 53-347 ms (datasheet: 55-364 ms), §18.6): `0xd589` is 4 or 5 for
+every unit, and register set 2 is the second register set of the live view, not a bright-scene special case. Register set 2 is the register set of room light (100-300 lux of daylight-like light in the core's sensor model, `sensor/dither_table_lux.csv`, §18); what it gains from a table of its own is the developers' choice, not stated by the code (closed). The row index is the CONTRAST key
 (1-16, default 8): row 1 = `80 8F D0 E6` (thresholds spread over `0x80-0xE6`), row 8 = `89 92 A2 D2`,
 row 16 = `92 92 92 92` (a single flat threshold); all rows of the three tables are in
 `sensor/dither_tables.csv` and no sensor register is written by the key (§18.7).

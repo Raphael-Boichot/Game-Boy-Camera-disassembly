@@ -13,7 +13,7 @@ Three outcomes: (A) the project agreed, (B) the project was wrong or imprecise b
 | MAC-GBD map | registers in RAM bank `0x10`, `0xA000` control, `0xA001` = sensor reg 1, `0xA002/0xA003` = regs 2/3 (high, low), `0xA004` = reg 7, `0xA005` = reg 0, `0xA006-0xA035` = 16 cells × 3 thresholds (§18.2) | the same |
 | `0xA000` | bit 0 starts the capture and reads 1 while busy; bits 2-1 select P and M; the ROM writes `0x03` (§18.2) | the same (already cross-checked in §18.2) |
 | Sensor fields | N, VH, G (reg 1); E3, E (ratio 50 % … 500 %), I, V (reg 7); Z, O (reg 0); gains 14.0-51.5 dB with +6 dB for G4 (§18.2) | the same bit layout and gain table |
-| N = 1 and short exposures | band 1 (N = 1) leaves for band 0 below `0x0031` (§10) | "if N = 1, exposure should be ≥ `0x0030`" |
+| N = 1 and short exposures | register set 1 (N = 1) leaves for register set 0 below `0x0031` (§10) | "if N = 1, exposure should be ≥ `0x0030`" |
 | Matrix order | cell n at `0xA006 + 3n`, rows of four (§7) | "sorted by rows", cell `6 + (y·4 + x)·3`; the citation is now in §7 |
 | Photo in SRAM | the 112-line photo at `0xA100-0xAEFF` of RAM bank 0 (§18.3) | its sample code writes the picture at SRAM `0x100` |
 | Compression | the camera never compresses: `wPrnCompEnable` is never written, the compressed path is dead (§2) | "The GB Camera doesn't use it" |
@@ -45,7 +45,7 @@ Settled (owner): on each point below Pan Docs is wrong and the project's evidenc
 
 | # | Pan Docs says | The project shows | Evidence |
 |---|---|---|---|
-| 1 | Register 1: "The Game Boy Camera uses `0x00`, `0x04`, `0x08` and `0x0A`" (gains 14, 20, 26, 32 dB) | the gain probe at boot chooses G = 0-3, so bands 0-1 run at 14-18.5 dB and band 2 at 20 or 21.5 dB (G = 4 or 5); `0x08` and `0x0A` for bands 3 and 4 | bus recordings of a real camera and the ROM (§18.15, §10) |
+| 1 | Register 1: "The Game Boy Camera uses `0x00`, `0x04`, `0x08` and `0x0A`" (gains 14, 20, 26, 32 dB) | the gain probe at boot chooses G = 0-3, so register sets 0-1 run at 14-18.5 dB and register set 2 at 20 or 21.5 dB (G = 4 or 5); `0x08` and `0x0A` for register sets 3 and 4 | bus recordings of a real camera and the ROM (§18.15, §10) |
 | 2 | The controller "ignores the first 8 rows and the last 8 rows"; the sample code writes only lines 8-119, from SRAM `0x100` | the camera writes all 128 lines to `0xA000-0xAFFF`: the calibration reads lines 1-4 (`0xA002-0xA008`, `0xA082-0xA088`) at every boot, and a full frame of the owner's camera has data down to line 127 (lines 122-127 saturated). An emulator that follows the sample code leaves `0xA000-0xA0FF` unwritten, and the boot then measures stale data | ROM (§18.3), the owner's frame (§9) |
 | 3 | Game Boy Printer: "8 KiB of RAM … a maximum bitmap area of 160\*200 pixels between prints" | the firmware uses `0x1680` bytes = 9 bands = 160 × 144; a 10th data packet is acknowledged but not stored | the printer's ROM, run in an emulator (printer doc §7, §14) |
 | 4 | "The printer has a timeout of 100 ms for packets" | the idle reset clears the job after 12-13 main-loop ticks, 123-133 ms (124-125 ms on the owner's printer): a 100 ms pause before PRINT still prints, 140 ms does not | the printer firmware's timers and its 8 MHz crystal (printer doc §3, §9: 13 ticks of 10.24 ms), reproduced in its emulator (§14); the camera polls every 90 ms (§17.10) |
