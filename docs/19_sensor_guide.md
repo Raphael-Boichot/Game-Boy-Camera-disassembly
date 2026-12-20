@@ -2,7 +2,7 @@
 
 ## 19. The Game Boy Camera and its sensor: how the camera drives the M64282FP, and how to do the same
 
-> **What this page is.** The guide to the sensor of the Game Boy Camera, from power-on to a photo: what the camera does, why, and how to do exactly the same in your own program. It is written for a programmer who knows the Game Boy and a little C with GBDK-2020 (for example someone changing a homebrew camera program such as [gb-photo](https://github.com/untoxa/gb-photo)), and for anyone who wants to understand the sensor. The code blocks are C in the GBDK-2020 style, written for this page from the camera's routines and checked against them; they are not the camera's listing. Addresses, listings and the detailed evidence stay in the sections each paragraph names: §6 (the calibration record in SRAM), §7 (the dither matrix), §8 (the two hidden boot screens), §9 (the masked lines), §10 (the metering), §18 (the registers and the bus recordings of real cameras). Tags follow [CONTRIBUTING.md](../CONTRIBUTING.md#evidence-rules): **C** = confirmed, by the code (the ROM read), the core (the project's emulator), BGB or the hardware (the owner's cameras and bus recordings); **I** = inferred; **?** = open. Times are given at the camera's clock first, with the datasheet's nominal value in parentheses (§21.4).
+> **What this page is.** The guide to the sensor of the Game Boy Camera, from power-on to a photo: what the camera does, why, and how to do exactly the same in your own program. It is written for a programmer who knows the Game Boy and a little C with GBDK-2020 (for example someone changing a homebrew camera program such as [gb-photo](https://github.com/untoxa/gb-photo)), and for anyone who wants to understand the sensor. The code blocks are C in the GBDK-2020 style, written for this page from the camera's routines and checked against them (`tools/jp/sensor_guide_code_check.py`: the tables, the search rule and the metering pattern against the ROM and BGB, and one GBDK-2020 build of all the blocks); they are not the camera's listing. Addresses, listings and the detailed evidence stay in the sections each paragraph names: §6 (the calibration record in SRAM), §7 (the dither matrix), §8 (the two hidden boot screens), §9 (the masked lines), §10 (the metering), §18 (the registers and the bus recordings of real cameras). Tags follow [CONTRIBUTING.md](../CONTRIBUTING.md#evidence-rules): **C** = confirmed, by the code (the ROM read), the core (the project's emulator), BGB or the hardware (the owner's cameras and bus recordings); **I** = inferred; **?** = open. Times are given at the camera's clock first, with the datasheet's nominal value in parentheses (§21.4).
 
 The Game Boy Camera uses a Mitsubishi M64282FP CMOS sensor. Its artefacts and the ways to drive it have been covered by other projects, such as the [DashBoy Camera](https://github.com/Raphael-Boichot/Mitsubishi-M64282FP-dashcam). Driving the sensor is not hard, even with its poor datasheet. Knowing what the camera does with it is: the interesting part happens in the background and was first seen by [logging the sensor bus](https://github.com/Raphael-Boichot/Play-with-the-Game-Boy-Camera-Mitsubishi-M64282FP-sensor), and the [calibration vector](https://github.com/Raphael-Boichot/Inject-pictures-in-your-Game-Boy-Camera-saves) that the camera keeps in its SRAM was known long before what it means. The disassembly now gives the whole story, and this page tells it.
 
@@ -35,7 +35,7 @@ flowchart LR
 | `0xA005` | reg 0: Z, O | zero-point mode Z and **offset O**: 5 bits of magnitude and a sign bit, 32 mV a step | `0x80 \| O` (Z = 10) everywhere; `0xA0` = 0 V, `0xBF` = +0.99 V, `0x9F` = −0.99 V; Z = 00 once per gain-probe trial |
 | `0xA006-0xA035` | (the MAC-GBD's matrix) | the 48 thresholds of the 2-bit quantiser | one value in all 48 bytes for every measurement; a dither ramp for pictures |
 
-A **register set** below means one combination of reg 1, reg 7 and reg 0 used together; a **register set** of the live view is one register set with its range of exposures (C, code; §18.2, §18.6). The datasheet names, the conversions and the points where the datasheet is wrong are in §18.2 and §18.8.
+A **register set** below means one combination of reg 1, reg 7 and reg 0 used together; the live view has five of them, each with its own range of exposures (C, code; §18.2, §18.6). The datasheet names, the conversions and the points where the datasheet is wrong are in §18.2 and §18.8.
 
 ![The sensor registers field by field, coloured by who sets each field and when, and the 16-byte calibration record coloured by use](../sensor/sensor_guide_registers.png)
 
@@ -43,7 +43,7 @@ A **register set** below means one combination of reg 1, reg 7 and reg 0 used to
 
 **The offset O in one sentence (I, from the datasheet and the recordings):** O shifts the analog output of every pixel before the comparator; it decides where black sits against the matrix thresholds. Its right value depends on the sensor unit (camera 1 runs around `0xA2-0xA9`, camera 2 around `0xA7-0xAF`, §18.13), on the gain and on the edge mode, which is why the camera searches it.
 
-**The frame (C, code and hardware; §9, §18.3).** A capture fills `0xA000-0xAFFF` of RAM bank 0 with 16 x 16 tiles of 8 x 8 two-bit pixels: 128 lines. Lines 0-7 (the first tile row) are never shown; the camera reads its 12 test pixels there. Lines 8-119 are the photo (128 x 112). Lines 120-127 are not shown either; on a real sensor lines 122-127 read a flat saturated level (the owner's frame, §9). The metering never reads below line 103.
+**The frame (C, code and hardware; §9, §18.3).** A capture fills `0xA000-0xAFFF` of RAM bank 0 with 16 x 16 tiles of 8 x 8 two-bit pixels: 128 lines. Lines 0-7 (the first tile row) are never shown; the camera reads its 12 test pixels there. Lines 8-119 are the photo (128 x 112). Lines 120-127 are not shown either (lines 122-127: the masked pixels of the figure above).
 
 **How long a capture takes (C, hardware; §18.16).** 32,441 + 16 C machine cycles from the start when N = 1, 512 more when N = 0 (one machine cycle = 1 / 1,048,576 s): about 31 ms for a 0.244 ms measuring capture.
 
@@ -53,20 +53,43 @@ A **register set** below means one combination of reg 1, reg 7 and reg 0 used to
 #include <gb/gb.h>
 #include <stdint.h>
 
-#define CAM ((volatile uint8_t *)0xA000)   /* RAM bank 0x10: the MAC-GBD registers  */
-#define PIC ((volatile uint8_t *)0xA000)   /* RAM bank 0: the last captured frame    */
+/* The same CPU addresses reach two different things, chosen by the cartridge RAM bank:
+   bank 0x10 = the MAC-GBD registers, bank 0 = the last captured frame. */
+#define CAM ((volatile uint8_t *)0xA000)   /* RAM bank 0x10: CAM[0] control, CAM[1..5] registers, CAM[6..0x35] matrix */
+#define PIC ((volatile uint8_t *)0xA000)   /* RAM bank 0: the frame, 16 x 16 tiles of 16 bytes          */
 
-static uint8_t reg7_copy;                  /* the camera keeps a copy of reg 7: the V steps of 19.4 start from it */
+/* The MAC-GBD registers cannot be read back, so the camera keeps a copy of reg 7 (wCamA004Shadow);
+   the V steps of the offset search (19.4) start from that copy, not from the register. */
+static uint8_t reg7_copy;
 
-void cam_open(void)                 { ENABLE_RAM; SWITCH_RAM(0x10); }
-void cam_set_exposure(uint16_t C)   { CAM[2] = C >> 8; CAM[3] = (uint8_t)C; }
-void cam_set_reg7(uint8_t r7)       { CAM[4] = r7; reg7_copy = r7; }
-void cam_fill_matrix(uint8_t t)     { for (uint8_t i = 0x06; i < 0x36; i++) CAM[i] = t; }   /* a flat matrix */
-uint8_t offset_reg(int8_t O)        { return 0x80 | (O >= 0 ? 0x20 | O : -O); }            /* Z = 10, O in 32 mV steps, -31..+31 */
+void cam_open(void) {
+    ENABLE_RAM;                        /* cartridge RAM on (MBC register 0x0000 = 0x0A) */
+    SWITCH_RAM(0x10);                  /* bank 0x10: the camera registers */
+}
+
+void cam_set_exposure(uint16_t C) {    /* C x 15.26 us; 0x0010 = 0.244 ms for every measurement */
+    CAM[2] = C >> 8;                   /* reg 2: high byte */
+    CAM[3] = (uint8_t)C;               /* reg 3: low byte  */
+}
+
+void cam_set_reg7(uint8_t r7) {        /* reg 7 = E (bits 6-4), I (bit 3), V (bits 2-0) */
+    CAM[4] = r7;
+    reg7_copy = r7;
+}
+
+void cam_fill_matrix(uint8_t t) {      /* a flat matrix: all 48 thresholds = t, so every pixel is 0 or 3 */
+    for (uint8_t i = 0x06; i < 0x36; i++) CAM[i] = t;
+}
+
+uint8_t offset_reg(int8_t O) {         /* reg 0 for an offset O of -31..+31 steps of 32 mV */
+    /* bits 7-6 Z = 10 (zero-point clamp on), bit 5 = sign (1 = positive), bits 4-0 = |O|:
+       0xA0 = 0 V, 0xBF = +31 steps (+0.99 V), 0x9F = -31 steps (-0.99 V) */
+    return 0x80 | (O >= 0 ? 0x20 | O : -O);
+}
 
 void cam_capture(void) {
-    CAM[0] = 0x03;                  /* start; bits 2-1 = 01, as the camera always writes */
-    while (CAM[0] & 0x01) ;         /* busy until the frame is in RAM bank 0 */
+    CAM[0] = 0x03;                     /* bit 0 = start; bits 2-1 = 01 (P / M), as the camera always writes */
+    while (CAM[0] & 0x01) ;            /* bit 0 reads 1 until the frame is in RAM bank 0 (about 31 ms at 0.244 ms) */
 }
 ```
 
@@ -92,7 +115,7 @@ flowchart LR
      * always E = 0, V starting at 3 and the matrix flat at `0x80`.
 
      Each finds the offset O that puts the dark pixels, dark current of that long exposure included, exactly at `0x80`.
-   * *Part 2:* twelve **threshold scans**, one per configuration, at C = `0x0010` (0.244 ms), read on square A. Each keeps the V and O that its part-1 search found (configurations 5-11 in H-edge with E = 2 instead of 2-D edge, as at power-on). Each moves the flat matrix from `0x80` until 9 of the 12 pixels change, then on until 8 do; the midpoint is the configuration's **reference threshold**: the value of the flat matrix at which its dark pixels flip from black to white.
+   * *Part 2:* twelve **threshold scans**, one per configuration, at C = `0x0010` (0.244 ms), read on square A. Each keeps the V and O that its part-1 search found (configurations 5-11 in H-edge with E = 2 instead of 2-D edge, as at power-on). Each moves the flat matrix from `0x80` until the 9-of-12 test flips, then down until fewer than 8 pixels read black; the midpoint is the configuration's **reference threshold**: the value of the flat matrix at which its dark pixels flip from black to white.
    * Only the twelve reference thresholds are kept (the offsets O are not stored): the **calibration vector**, written twice in SRAM with a checksum (bank 2 `0xAFF2-0xAFFF`, bank 8 `0xBFF2-0xBFFF`). This page calls them *reference thresholds* everywhere (byte *k* of the vector is reference threshold *k*).
    * A camera reaches it only by holding every key at power-on, which needs modified hardware (the D-pad cannot press opposite directions), or with a blank record (twelve `0xAA` in both copies of the vector: bank 2 `0xAFF2-0xAFFD` and bank 8 `0xBFF2-0xBFFD`).
 2. **The sanity check (C, code; §19.6).**
@@ -109,34 +132,38 @@ flowchart LR
    * It corrects the exposure by a fraction of itself and, when the exposure leaves the range of the current register set, switches to the next one (five **register sets**, from H-edge G = 0 for daylight to positive G = 10 for darkness).
    * The picture itself is quantised to 2 bits by a 4 x 4 **dither matrix** chosen by the register set and the CONTRAST setting.
 
+![The calibration in four pictures: factory part 1, factory part 2, every power-on, live view; the 12 test pixels against the comparator threshold](../sensor/sensor_guide_calibration.png)
+
+*Figure (schematic, not to scale; `tools/jp/sensor_guide_figs.py`).* One register set through the whole chain. (1) At the factory, in the dark and at the register set's own long exposure, the offset search finds the O that puts the dark pixels, dark current included, at the threshold 0x80. (2) Keeping that O, a 0.244 ms capture has less dark current, so the same pixels sit lower; the threshold scan records where they flip: vector byte k. (3) At every power-on, in the player's light and at 0.244 ms, the matrix is set flat at byte k and the offset search finds the O again, the factory value plus the drift since. (4) The live view uses that V and O, so black sits where the dither matrix expects it. That the stored bytes sit at or below 0x80 is C (camera 1: 0x6A-0x80, §19.5); why they do, and what parts 1 and 2 mean, is I (§19.6).
+
 **The factory calibration, one test per line (C, code; §19.6).** In the dark, lens covered. Every line runs, in this order. *Fixed* values are set by the code; **searched** values are found by successive approximation (the offset search of §19.4: 8 captures; the threshold scan of §19.6: one capture per step). Reg 0 is Z = 10 (bits 7-6) plus O; the 12 test pixels are those of square A (tile 0) or B (tile 8).
 
 | # | test | reg 1 (fixed) | reg 7: E, V | reg 0: O | exposure C (fixed) | flat matrix | pixels | result |
 |---|---|---|---|---|---|---|---|---|
-| 1 | offset search 1 | `0x20` (H-edge, G = 0) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` | `0x80` (fixed) | B | O0, V0: kept for line 13, not stored |
-| 2 | offset search 2 | `0x21` (H-edge, G = 1) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` | `0x80` (fixed) | B | O1, V1: kept for line 14, not stored |
-| 3 | offset search 3 | `0x22` (H-edge, G = 2) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` | `0x80` (fixed) | B | O2, V2: kept for line 15, not stored |
-| 4 | offset search 4 | `0x23` (H-edge, G = 3) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` | `0x80` (fixed) | B | O3, V3: kept for line 16, not stored |
-| 5 | offset search 5 | `0xE0` (2-D edge, G = 0) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` | `0x80` (fixed) | B | O4, V4: kept for line 17, not stored |
-| 6 | offset search 6 | `0xE1` (2-D edge, G = 1) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` | `0x80` (fixed) | B | O5, V5: kept for line 18, not stored |
-| 7 | offset search 7 | `0xE2` (2-D edge, G = 2) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` | `0x80` (fixed) | B | O6, V6: kept for line 19, not stored |
-| 8 | offset search 8 | `0xE3` (2-D edge, G = 3) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` | `0x80` (fixed) | B | O7, V7: kept for line 20, not stored |
-| 9 | offset search 9 | `0xE4` (2-D edge, G = 4) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x2000` | `0x80` (fixed) | B | O8, V8: kept for line 21, not stored |
-| 10 | offset search 10 | `0xE5` (2-D edge, G = 5) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x2000` | `0x80` (fixed) | B | O9, V9: kept for line 22, not stored |
-| 11 | offset search 11 | `0xE8` (2-D edge, G = 8) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x3200` | `0x80` (fixed) | B | O10, V10: kept for line 23, not stored |
-| 12 | offset search 12 | `0x0A` (positive, G = 10) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x8000` | `0x80` (fixed) | B | O11, V11: kept for line 24, not stored |
-| 13 | threshold scan 1 | `0x20` | E = 0, V0 from line 1 (fixed) | O0 from line 1 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 0, stored: used at every boot for register set 0 |
-| 14 | threshold scan 2 | `0x21` | E = 0, V1 from line 2 (fixed) | O1 from line 2 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 1, stored: used only if the gain probe gives G > 0 |
-| 15 | threshold scan 3 | `0x22` | E = 0, V2 from line 3 (fixed) | O2 from line 3 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 2, stored: used only if the gain probe gives G > 0 |
-| 16 | threshold scan 4 | `0x23` | E = 0, V3 from line 4 (fixed) | O3 from line 4 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 3, stored: used only if the gain probe gives G > 0 |
-| 17 | threshold scan 5 | `0x20` (H-edge, E = 2 although line 5 was 2-D edge) | E = 2, V4 from line 5 (fixed) | O4 from line 5 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 4, stored: used at every boot for register set 1 |
-| 18 | threshold scan 6 | `0x21` (H-edge, E = 2 although line 6 was 2-D edge) | E = 2, V5 from line 6 (fixed) | O5 from line 6 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 5, stored: used only if the gain probe gives G > 0 |
-| 19 | threshold scan 7 | `0x22` (H-edge, E = 2 although line 7 was 2-D edge) | E = 2, V6 from line 7 (fixed) | O6 from line 7 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 6, stored: used only if the gain probe gives G > 0 |
-| 20 | threshold scan 8 | `0x23` (H-edge, E = 2 although line 8 was 2-D edge) | E = 2, V7 from line 8 (fixed) | O7 from line 8 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 7, stored: used only if the gain probe gives G > 0 |
-| 21 | threshold scan 9 | `0x24` (H-edge, E = 2 although line 9 was 2-D edge) | E = 2, V8 from line 9 (fixed) | O8 from line 9 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 8, stored: used at every boot for register set 2 |
-| 22 | threshold scan 10 | `0x25` (H-edge, E = 2 although line 10 was 2-D edge) | E = 2, V9 from line 10 (fixed) | O9 from line 10 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 9, stored: used only if the gain probe gives G > 0 |
-| 23 | threshold scan 11 | `0x28` (H-edge, E = 2 although line 11 was 2-D edge) | E = 2, V10 from line 11 (fixed) | O10 from line 11 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 10, stored: used at every boot for register set 3; compared by the sanity check |
-| 24 | threshold scan 12 | `0x0A` | E = 0, V11 from line 12 (fixed) | O11 from line 12 (fixed) | `0x0010` | **searched** (starts at `0x80`) | A | vector byte 11, stored: used at every boot for register set 4; compared by the sanity check |
+| 1 | offset search 1 | `0x20` (H-edge, G = 0) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` (0.732 ms) | `0x80` (fixed) | B | O0, V0: kept for line 13, not stored |
+| 2 | offset search 2 | `0x21` (H-edge, G = 1) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` (0.732 ms) | `0x80` (fixed) | B | O1, V1: kept for line 14, not stored |
+| 3 | offset search 3 | `0x22` (H-edge, G = 2) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` (0.732 ms) | `0x80` (fixed) | B | O2, V2: kept for line 15, not stored |
+| 4 | offset search 4 | `0x23` (H-edge, G = 3) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0030` (0.732 ms) | `0x80` (fixed) | B | O3, V3: kept for line 16, not stored |
+| 5 | offset search 5 | `0xE0` (2-D edge, G = 0) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` (35.2 ms) | `0x80` (fixed) | B | O4, V4: kept for line 17, not stored |
+| 6 | offset search 6 | `0xE1` (2-D edge, G = 1) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` (35.2 ms) | `0x80` (fixed) | B | O5, V5: kept for line 18, not stored |
+| 7 | offset search 7 | `0xE2` (2-D edge, G = 2) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` (35.2 ms) | `0x80` (fixed) | B | O6, V6: kept for line 19, not stored |
+| 8 | offset search 8 | `0xE3` (2-D edge, G = 3) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x0900` (35.2 ms) | `0x80` (fixed) | B | O7, V7: kept for line 20, not stored |
+| 9 | offset search 9 | `0xE4` (2-D edge, G = 4) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x2000` (125 ms) | `0x80` (fixed) | B | O8, V8: kept for line 21, not stored |
+| 10 | offset search 10 | `0xE5` (2-D edge, G = 5) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x2000` (125 ms) | `0x80` (fixed) | B | O9, V9: kept for line 22, not stored |
+| 11 | offset search 11 | `0xE8` (2-D edge, G = 8) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x3200` (195 ms) | `0x80` (fixed) | B | O10, V10: kept for line 23, not stored |
+| 12 | offset search 12 | `0x0A` (positive, G = 10) | E = 0, V = 3 (fixed; moves only if O cannot reach) | **searched** | `0x8000` (500 ms) | `0x80` (fixed) | B | O11, V11: kept for line 24, not stored |
+| 13 | threshold scan 1 | `0x20` | E = 0, V0 from line 1 (fixed) | O0 from line 1 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 0, stored: used at every boot for register set 0 |
+| 14 | threshold scan 2 | `0x21` | E = 0, V1 from line 2 (fixed) | O1 from line 2 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 1, stored: used only if the gain probe gives G > 0 |
+| 15 | threshold scan 3 | `0x22` | E = 0, V2 from line 3 (fixed) | O2 from line 3 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 2, stored: used only if the gain probe gives G > 0 |
+| 16 | threshold scan 4 | `0x23` | E = 0, V3 from line 4 (fixed) | O3 from line 4 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 3, stored: used only if the gain probe gives G > 0 |
+| 17 | threshold scan 5 | `0x20` (H-edge, E = 2 although line 5 was 2-D edge) | E = 2, V4 from line 5 (fixed) | O4 from line 5 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 4, stored: used at every boot for register set 1 |
+| 18 | threshold scan 6 | `0x21` (H-edge, E = 2 although line 6 was 2-D edge) | E = 2, V5 from line 6 (fixed) | O5 from line 6 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 5, stored: used only if the gain probe gives G > 0 |
+| 19 | threshold scan 7 | `0x22` (H-edge, E = 2 although line 7 was 2-D edge) | E = 2, V6 from line 7 (fixed) | O6 from line 7 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 6, stored: used only if the gain probe gives G > 0 |
+| 20 | threshold scan 8 | `0x23` (H-edge, E = 2 although line 8 was 2-D edge) | E = 2, V7 from line 8 (fixed) | O7 from line 8 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 7, stored: used only if the gain probe gives G > 0 |
+| 21 | threshold scan 9 | `0x24` (H-edge, E = 2 although line 9 was 2-D edge) | E = 2, V8 from line 9 (fixed) | O8 from line 9 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 8, stored: used at every boot for register set 2 |
+| 22 | threshold scan 10 | `0x25` (H-edge, E = 2 although line 10 was 2-D edge) | E = 2, V9 from line 10 (fixed) | O9 from line 10 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 9, stored: used only if the gain probe gives G > 0 |
+| 23 | threshold scan 11 | `0x28` (H-edge, E = 2 although line 11 was 2-D edge) | E = 2, V10 from line 11 (fixed) | O10 from line 11 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 10, stored: used at every boot for register set 3; compared by the sanity check |
+| 24 | threshold scan 12 | `0x0A` | E = 0, V11 from line 12 (fixed) | O11 from line 12 (fixed) | `0x0010` (0.244 ms) | **searched** (starts at `0x80`) | A | vector byte 11, stored: used at every boot for register set 4; compared by the sanity check |
 
 Then the 12 bytes and their checksum are written to both copies (bank 2 `0xAFF2-0xAFFF`, bank 8 `0xBFF2-0xBFFF`); the two tolerance bytes are not written. The sanity check runs lines 1-24 exactly the same way, then compares only the new bytes 10 and 11 with the stored ones and writes nothing.
 
@@ -160,6 +187,7 @@ Then the 12 bytes and their checksum are written to both copies (bank 2 `0xAFF2-
 The five (V, O) pairs of lines 8-12 go to WRAM `0xD5C1-0xD5CA` and nowhere else: nothing of the boot is saved, and the next power-on starts again at V = 3. The live view uses them in 2-D edge mode with E = 0 for register sets 1-3 (reg 1 `0xE0 | G`, `0xE4` / `0xE5`, `0xE8`), not in the H-edge mode of lines 9-11 (I: 0.244 ms is below the datasheet's minimum for the 2-D modes). When the live view starts, it runs lines 1-7 once more (`0A:50AA`), not lines 8-12.
 
 **What a program needs (advice).** To mimic the camera, a program needs the factory calibration on demand, limited to the 5 register sets actually used (lines 1, 5, 9, 11, 12 and 13, 17, 21, 23, 24 of the first table), the O search at every boot (lines 8-12 of the second) and the auto-exposure. The sanity check is pointless for a sensor that passed Nintendo's quality check. All of it must keep the camera's SRAM format.
+
 ### 19.3 The one measurement: a flat matrix and 12 pixels (C, code)
 
 To measure, the camera fills the whole matrix with one value `t` (a **flat matrix**). All three thresholds of every cell are then equal, so every pixel comes out either **black** (value 3, both bit planes set) or **white** (0): the capture is a one-bit picture of "is the voltage below `t`?". The camera then reads only **12 pixels** of it and counts the black ones.
@@ -169,17 +197,20 @@ To measure, the camera fills the whole matrix with one value `t` (a **flat matri
 **The test.** "Pass" means at least `H` of the 12 pixels are black, with `H` = 9 (8 in the second half of a threshold scan). A few bright or noisy pixels, up to 3, do not change the answer. Raising O lightens the output: after a pass the offset search raises O, after a fail it lowers it, so the search ends on **the highest O at which 9 of the 12 pixels still read black**. These are scene pixels, not shielded ones; the very short exposure (0.244 ms) stands in for darkness (I), until the light gets strong (§19.7).
 
 ```c
-#define TILE0 0x002   /* x 1-3, y 1-4: gain probe, boot searches, threshold scans */
-#define TILE8 0x082   /* x 65-67, y 1-4: offset searches of the factory calibration */
+#define TILE0 0x002   /* square A: tile 0, x 1-3, y 1-4: gain probe, boot searches, threshold scans */
+#define TILE8 0x082   /* square B: tile 8, x 65-67, y 1-4: offset searches of factory part 1      */
 
-uint8_t pixel_test(uint16_t at, uint8_t needed) {     /* 1 = at least `needed` of the 12 pixels are black */
+/* 1 when at least `needed` (9, or 8 in a threshold scan) of the 12 pixels read black. */
+uint8_t pixel_test(uint16_t at, uint8_t needed) {
     uint8_t n = 0;
-    SWITCH_RAM(0);
-    for (uint8_t r = 0; r < 4; r++) {
-        uint8_t b = PIC[at + 2 * r];                     /* plane 0 of pixel rows 1-4 (a flat matrix makes plane 1 equal) */
-        n += ((b >> 6) & 1) + ((b >> 5) & 1) + ((b >> 4) & 1);   /* columns 1, 2, 3 */
+    SWITCH_RAM(0);                                       /* the frame */
+    for (uint8_t r = 0; r < 4; r++) {                    /* pixel rows 1-4 of the tile */
+        uint8_t b = PIC[at + 2 * r];                     /* plane 0 of that row; with a flat matrix plane 1 is the same */
+        n += ((b >> 6) & 1)                              /* column 1 (bit 7 is column 0, skipped) */
+           + ((b >> 5) & 1)                              /* column 2 */
+           + ((b >> 4) & 1);                             /* column 3 (the ROM tests bit 3 too but never counts it) */
     }
-    SWITCH_RAM(0x10);
+    SWITCH_RAM(0x10);                                    /* back to the registers */
     return n >= needed;
 }
 ```
@@ -203,30 +234,47 @@ The search is a **successive approximation** on O: 8 captures when V does not mo
 The camera does step 3 with two 64-byte tables (§18.3); the rule above gives the same result as the tables on all 64 pass / fail paths (C, checked against the ROM tables for this page).
 
 ```c
-static void v_step(int8_t d) {                 /* V = reg 7 bits 2-0, E and I kept */
-    uint8_t r = reg7_copy;                     /* as the camera: from V = 7, + 1 would spill into bit 3 (I = invert) */
+/* One coarse step of V (reg 7 bits 2-0, 0.5 V a step), keeping E and I.
+   As the camera does it: from V = 7, + 1 carries into bit 3 (I, invert). */
+static void v_step(int8_t d) {
+    uint8_t r = reg7_copy;
     cam_set_reg7((r & 0xF8) | (uint8_t)((r & 0x07) + d));
 }
 
-int8_t offset_search(uint16_t tile) {          /* reg 1, exposure, reg 7 and the flat matrix are already set */
-    CAM[5] = 0xBF; cam_capture();                              /* step 1: O = +0.99 V */
+/* The offset search (Cam_ORegister_SAR_Search, 0A:4B6A). The caller has set reg 1, the exposure,
+   reg 7 and the flat matrix. Returns the highest O at which 9 of the 12 pixels still read black;
+   V, moved only when O alone cannot reach, is left in reg7_copy. */
+int8_t offset_search(uint16_t tile) {
+    /* Step 1: the most lift O can give. Still black? Then raise V until it is not, or V = 7. */
+    CAM[5] = 0xBF; cam_capture();                              /* O = +0.99 V */
     if (pixel_test(tile, 9)) {
-        for (;;) { v_step(+1); if ((reg7_copy & 7) == 7) break;
-                   cam_capture(); if (!pixel_test(tile, 9)) break; }
+        for (;;) {
+            v_step(+1);
+            if ((reg7_copy & 7) == 7) break;                   /* V = 7: no capture, go to step 3 */
+            cam_capture();
+            if (!pixel_test(tile, 9)) break;
+        }
     } else {
-        CAM[5] = 0x9F;                                         /* step 2: O = -0.99 V */
-        for (;;) { cam_capture(); if (pixel_test(tile, 9)) break;
-                   v_step(-1); if ((reg7_copy & 7) == 1) break; }
+        /* Step 2: the least lift. Still not black? Then lower V until it is, or V = 1. */
+        CAM[5] = 0x9F;                                         /* O = -0.99 V */
+        for (;;) {
+            cam_capture();
+            if (pixel_test(tile, 9)) break;
+            v_step(-1);
+            if ((reg7_copy & 7) == 1) break;                   /* V = 1: no capture, go to step 3 */
+        }
     }
-    int8_t O = 0;                                              /* step 3: six captures from O = 0 */
-    for (uint8_t step = 16; step; step >>= 1) {
+    /* Step 3: binary search on O from 0, six captures. The ROM follows two 64-byte tables
+       (0A:7BA0 after a pass, 0A:7BE0 after a fail); this rule gives the same result on all 64 paths. */
+    int8_t O = 0;
+    for (uint8_t step = 16; step; step >>= 1) {                /* captures 1-5: +-16, 8, 4, 2, 1 */
         CAM[5] = offset_reg(O); cam_capture();
-        O += pixel_test(tile, 9) ? (int8_t)step : -(int8_t)step;
+        O += pixel_test(tile, 9) ? (int8_t)step : -(int8_t)step;   /* black: more lift; not black: less */
     }
-    CAM[5] = offset_reg(O); cam_capture();
-    if (!pixel_test(tile, 9) && O > -31) O--;
-    CAM[5] = offset_reg(O);
-    return O;                                                  /* V is reg7_copy & 7 */
+    CAM[5] = offset_reg(O); cam_capture();                     /* capture 6 */
+    if (!pixel_test(tile, 9) && O > -31) O--;                  /* not black: one step down */
+    CAM[5] = offset_reg(O);                                    /* the result stays in reg 0 */
+    return O;
 }
 ```
 
@@ -264,73 +312,86 @@ The pass or fail of each capture is not on the bus; it is read from the next reg
 Then, whatever happened above, if the 12 vector bytes of **both** SRAM copies are `0xAA` (a camera never calibrated: `0xAA` is the blank-slot marker of this SRAM), the camera runs the factory calibration (§19.6) instead of the boot re-calibration. Every other case goes on to §19.7.
 
 ```c
-static uint8_t record_ok(volatile const uint8_t *p) {            /* p = the 12 bytes, then sum + 0x0D, xor + 0x23 */
+/* p = the 14 bytes after the two tolerance bytes: the 12 vector bytes, then the two checksum bytes.
+   Primary copy: SWITCH_RAM(2); record_ok((const uint8_t *)0xAFF2);
+   echo copy:    SWITCH_RAM(8); record_ok((const uint8_t *)0xBFF2); */
+static uint8_t record_ok(volatile const uint8_t *p) {
     uint8_t s = 0, x = 0;
-    for (uint8_t i = 0; i < 12; i++) { s += p[i]; x ^= p[i]; }
-    return p[12] == (uint8_t)(s + 0x0D) && p[13] == (uint8_t)(x + 0x23);
+    for (uint8_t i = 0; i < 12; i++) { s += p[i]; x ^= p[i]; }   /* sum and XOR of the 12 bytes */
+    return p[12] == (uint8_t)(s + 0x0D)                          /* checksum byte 1: sum + 0x0D */
+        && p[13] == (uint8_t)(x + 0x23);                         /* checksum byte 2: XOR + 0x23 */
 }
 ```
 
-**What each byte is.** Byte *k* is the flat threshold at which a dark frame flips in one register set, measured at the factory (§19.6): the **reference threshold** of that register set.
+**What each byte is.** Byte *k* is the reference threshold of configuration *k + 1* of the factory table (§19.2), which also says which power-on search uses it for each G.
 
-| bytes | register set measured (at 0.244 ms) | used at power-on by | for live register set |
-|---|---|---|---|
-| 0-3 | H-edge, E = 0, gain index 0 / 1 / 2 / 3 | search 1 (byte G, G = the gain probe's result) | register set 0 |
-| 4-7 | H-edge, E = 2, gain index 0 / 1 / 2 / 3 | search 2 (byte 4 + G) | register set 1 |
-| 8-9 | H-edge, E = 2, gain index 4 / 5 | search 3 (byte 8 if G ≤ 1, else 9) | register set 2 |
-| 10 | H-edge, E = 2, gain index 8 | search 4 | register set 3 |
-| 11 | plain positive image, gain index 10 | search 5 | register set 4 |
-
-Camera 1's vector: `7E 7D 7D 80 | 7D 7C 7D 7B 7C 7B 79 | 6A` (C, hardware; §18.13). The bytes differ by register set because each register set has its own dark level; bytes 10 and 11 (the two highest gains, labelled GAIN8 and GAINA on the sanity-check screen) are the ones the sanity check compares. Register sets 1-3 run in 2-D edge mode, but their references are measured in H-edge mode with E = 2: the 2-D modes need at least 0.768 ms of exposure by the datasheet, so the nearest allowed mode stands in (I; §18.4, §18.15).
+Camera 1's vector: `7E 7D 7D 80 | 7D 7C 7D 7B 7C 7B 79 | 6A` (C, hardware; §18.13). The bytes differ by register set because each register set has its own dark level; bytes 10 and 11 (the two highest gains, labelled GAIN8 and GAINA on the sanity-check screen) are the ones the sanity check compares.
 
 **So the reference thresholds change slowly, the offsets at every power-on (I):** the 12 bytes are written once, at the factory; the offsets are found again at each start against them.
 
 ### 19.6 The factory calibration and the fast calibration sanity check (C, code, BGB and hardware)
 
-**How a camera gets there (C, code and BGB; §8).** At power-on the camera reads the keys held: every key except B (`0xFD`) runs the sanity check, every key (`0xFF`) runs the factory calibration, and so does a blank calibration record (above). Both screens end in a loop that only a power cycle leaves.
+**How a camera gets there (C, code and BGB; §8).** The keys held at power-on are read as one byte: `0xFD` (every key but B) runs the sanity check, `0xFF` (every key) the factory calibration. Both screens end in a loop that only a power cycle leaves.
 
 **The factory calibration (STORE / PLEASE WAIT, then END).**
 
-*Part 1: twelve offset searches (§19.4)* with the matrix flat at `0x80`, reg 7 = `0x03` (E = 0, V = 3) and the test pixels of tile 8, one per configuration, at long exposures:
+The tests are lines 1-24 of the factory table (§19.2): part 1, twelve offset searches (§19.4) on square B; part 2, twelve threshold scans on square A. **The threshold scan:** it starts at `t = 0x80`. If 9 of 12 pixels read black there, it lowers `t` one step per capture until they do not (that `t` is t1); if not, it raises `t` until they do (t1). Then it goes on down from t1 until fewer than 8 read black (t2). The result is (t1 + t2) / 2: one vector byte. A scan lasts about `0x81 −` its result captures, which is how the vector was read back from a bus recording (11 of 12 bytes within 1, §18.13).
 
-| point | reg 1 | mode and gain | exposure (C) |
-|---|---|---|---|
-| 1-4 | `0x20-0x23` | H-edge, G = 0-3 | `0x0030` = 0.732 ms (0.768 ms, the datasheet's minimum for the edge modes) |
-| 5-8 | `0xE0-0xE3` | 2-D edge, G = 0-3 | `0x0900` = 35.2 ms (36.9 ms) |
-| 9-10 | `0xE4`, `0xE5` | 2-D edge, G = 4 and 5 | `0x2000` = 125 ms (131 ms) |
-| 11 | `0xE8` | 2-D edge, G = 8 | `0x3200` = 195 ms (205 ms) |
-| 12 | `0x0A` | positive, G = 10 | `0x8000` = 500 ms (524 ms) |
-
-*Part 2: twelve threshold scans*, at 0.244 ms and with the test pixels of tile 0, each with the V and O that its point found in part 1, in the register set of the vector byte it produces (table of §19.5). A scan starts at `t = 0x80`. If 9 of 12 pixels read black there, it lowers `t` one step per capture until they do not (that `t` is t1); if not, it raises `t` until they do (t1). Then it goes on down from t1 until fewer than 8 read black (t2). The result is (t1 + t2) / 2: one vector byte. A scan lasts about `0x81 −` its result captures, which is how the vector was read back from a bus recording (11 of 12 bytes within 1, §18.13).
-
-*Part 3:* the 12 bytes and their checksum go to both copies (§19.5). The two tolerance bytes are **not** written: after a calibration from a blank save they stay `0xAA 0xAA`.
+The two tolerance bytes are **not** written: after a calibration from a blank save they stay `0xAA 0xAA`.
 
 ```c
-static const uint8_t  p1_reg1[12] = {0x20,0x21,0x22,0x23, 0xE0,0xE1,0xE2,0xE3, 0xE4,0xE5, 0xE8, 0x0A};
-static const uint16_t p1_exp[12]  = {0x0030,0x0030,0x0030,0x0030, 0x0900,0x0900,0x0900,0x0900, 0x2000,0x2000, 0x3200, 0x8000};
-static const uint8_t  p2_reg1[12] = {0x20,0x21,0x22,0x23, 0x20,0x21,0x22,0x23,0x24,0x25,0x28, 0x0A};
-static const uint8_t  p2_e[12]    = {0x00,0x00,0x00,0x00, 0x20,0x20,0x20,0x20,0x20,0x20,0x20, 0x00};   /* E = 2 for bytes 4-10 */
+/* The twelve configurations of the factory calibration (lines 1-24 of the table of 19.2). */
+static const uint8_t  p1_reg1[12] = {0x20,0x21,0x22,0x23,      /* H-edge,   G = 0-3 */
+                                     0xE0,0xE1,0xE2,0xE3,      /* 2-D edge, G = 0-3 */
+                                     0xE4,0xE5,                /* 2-D edge, G = 4, 5 */
+                                     0xE8,                     /* 2-D edge, G = 8 */
+                                     0x0A};                    /* positive, G = 10 */
+static const uint16_t p1_exp[12]  = {0x0030,0x0030,0x0030,0x0030,  /* 0.732 ms */
+                                     0x0900,0x0900,0x0900,0x0900,  /* 35.2 ms */
+                                     0x2000,0x2000,                /* 125 ms */
+                                     0x3200,                       /* 195 ms */
+                                     0x8000};                      /* 500 ms */
+static const uint8_t  p2_reg1[12] = {0x20,0x21,0x22,0x23,      /* part 2: the 2-D edge points are measured */
+                                     0x20,0x21,0x22,0x23,      /* in H-edge (reg 1 bits 7-5 = 001), same G */
+                                     0x24,0x25,0x28,
+                                     0x0A};
+static const uint8_t  p2_e[12]    = {0x00,0x00,0x00,0x00,      /* reg 7 E bits: E = 0 */
+                                     0x20,0x20,0x20,0x20,0x20,0x20,0x20,   /* E = 2 for vector bytes 4-10 */
+                                     0x00};
 
+/* The threshold scan (Cam_ThresholdConverge, 0A:4E44): returns the flat value between the
+   8th and the 9th black pixel of the 12. Registers are already set by the caller. */
 uint8_t threshold_scan(uint16_t tile) {
     uint8_t t = 0x80, t1;
     cam_fill_matrix(t); cam_capture();
-    if (pixel_test(tile, 9)) { do { if (--t == 1) break; cam_fill_matrix(t); cam_capture(); } while (pixel_test(tile, 9)); }
-    else                     { do { if (++t == 0xFF) break; cam_fill_matrix(t); cam_capture(); } while (!pixel_test(tile, 9)); }
-    t1 = t;
-    do { if (--t == 0) break; cam_fill_matrix(t); cam_capture(); } while (pixel_test(tile, 8));
-    return (uint8_t)(((uint16_t)t1 + t) / 2);
+    if (pixel_test(tile, 9)) {                    /* black at 0x80: go down while 9 stay black */
+        do { if (--t == 1) break; cam_fill_matrix(t); cam_capture(); } while (pixel_test(tile, 9));
+    } else {                                      /* not black at 0x80: go up until 9 are black */
+        do { if (++t == 0xFF) break; cam_fill_matrix(t); cam_capture(); } while (!pixel_test(tile, 9));
+    }
+    t1 = t;                                       /* where the 9-of-12 test flipped */
+    do {                                          /* then down while at least 8 stay black */
+        if (--t == 0) break;
+        cam_fill_matrix(t); cam_capture();
+    } while (pixel_test(tile, 8));
+    return (uint8_t)(((uint16_t)t1 + t) / 2);     /* the midpoint: one vector byte */
 }
 
-void measure_vector(uint8_t vec[12]) {                 /* in the dark, lens covered */
+/* The whole measurement (Cam_FullCalibration, 0A:4947), in the dark, lens covered.
+   The factory calibration then writes vec and its checksum to both copies; the sanity check
+   only compares vec[10] and vec[11] with the stored bytes. */
+void measure_vector(uint8_t vec[12]) {
     uint8_t V[12]; int8_t O[12];
-    cam_fill_matrix(0x80);
-    for (uint8_t i = 0; i < 12; i++) {                 /* part 1 */
-        CAM[1] = p1_reg1[i]; cam_set_exposure(p1_exp[i]); cam_set_reg7(0x03);
-        O[i] = offset_search(TILE8); V[i] = reg7_copy & 7;
+    cam_fill_matrix(0x80);                        /* part 1 measures against 0x80 */
+    for (uint8_t i = 0; i < 12; i++) {           /* part 1: twelve offset searches, square B */
+        CAM[1] = p1_reg1[i]; cam_set_exposure(p1_exp[i]); cam_set_reg7(0x03);   /* E = 0, V = 3 */
+        O[i] = offset_search(TILE8);
+        V[i] = reg7_copy & 7;                     /* kept for part 2, never stored */
     }
-    for (uint8_t i = 0; i < 12; i++) {                 /* part 2 */
+    for (uint8_t i = 0; i < 12; i++) {           /* part 2: twelve threshold scans, square A, 0.244 ms */
         CAM[1] = p2_reg1[i]; cam_set_exposure(0x0010);
-        cam_set_reg7(V[i] | p2_e[i]); CAM[5] = offset_reg(O[i]);
+        cam_set_reg7(V[i] | p2_e[i]);             /* the V of part 1, with E */
+        CAM[5] = offset_reg(O[i]);                /* the O of part 1 */
         vec[i] = threshold_scan(TILE0);
     }
 }
@@ -354,59 +415,55 @@ void measure_vector(uint8_t vec[12]) {                 /* in the dark, lens cove
 
 **Do you need the factory calibration?** No, unless you want to recalibrate a camera on purpose, and then only in the dark. Never overwrite the record of someone's camera by accident: a photo program that writes SRAM must keep `0xAFF0-0xAFFF` of bank 2 and `0xBFF2-0xBFFF` of bank 8 (§3.3).
 
-![The calibration in four pictures: factory part 1, factory part 2, every power-on, live view; the 12 test pixels against the comparator threshold](../sensor/sensor_guide_calibration.png)
-
-*Figure (schematic, not to scale; `tools/jp/sensor_guide_figs.py`).* One register set through the whole chain. (1) At the factory, in the dark and at the register set's own long exposure, the offset search finds the O that puts the dark pixels, dark current included, at the threshold 0x80. (2) Keeping that O, a 0.244 ms capture has less dark current, so the same pixels sit lower; the threshold scan records where they flip: vector byte k. (3) At every power-on, in the player's light and at 0.244 ms, the matrix is set flat at byte k and the offset search finds the O again, the factory value plus the drift since. (4) The live view uses that V and O, so black sits where the dither matrix expects it. That the stored bytes sit at or below 0x80 is C (camera 1: 0x6A-0x80, §19.5); why they do, and what parts 1 and 2 mean, is I (§19.6).
-
 ### 19.7 The boot re-calibration (C, code and hardware)
 
 At every power-on with a usable vector, the camera runs the gain probe and five offset searches, all at 0.244 ms, then starts the live view, which runs the gain probe once more (58 captures on a real camera's bus, §18.4; about 1.8 s at the capture time of §19.2, I).
 
-**The gain probe.** For G = 0, 1, 2: reg 1 = G (positive image, no edge), exposure `0x0010`, V = 5 (2.5 V), matrix flat at `0xD5` (2.5 V, I), and an offset search; then one more capture with the offset found but the zero-point clamp off (Z = 00) and the matrix at `0x80` (1.5 V). If 9 of 12 pixels read black, that G is kept; if no trial passes, G = 3 (never tested). In words (I): how far does the dark output fall when the clamp is switched off? A sensor whose output does not fall by about 1 V at the lowest gain is given more gain. Register set 2's gain follows: G2 = 4 if G ≤ 1, else 5. Every real camera recorded took G = 0 (C, hardware), and so does the sensor model at every light (§19.10).
+**The gain probe** (lines 1-7 of the power-on table, §19.2; the matrix `0xD5` is 2.5 V, the V of the probe, I). In words (I): how far does the dark output fall when the clamp is switched off? A sensor whose output does not fall by about 1 V at the lowest gain is given more gain. Register set 2's gain follows: G2 = 4 if G ≤ 1, else 5. Every real camera recorded took G = 0 (C, hardware), and so does the sensor model at every light (§19.10).
 
-**The five searches.** Each fills the matrix with "its" vector byte, sets "its" register set and finds the (V, O) that puts the dark pixels at that reference; the five pairs become the registers of the five live register sets.
-
-| search | matrix (flat) | reg 1 | reg 7 | gives the (V, O) of |
-|---|---|---|---|---|
-| 1 | byte G | `0x20 \| G` (H-edge) | `0x03` (E = 0, V = 3) | register set 0 |
-| 2 | byte 4 + G | `0x20 \| G` | `0x23` (E = 2, V = 3) | register set 1 |
-| 3 | byte 8 (G ≤ 1) or 9 | `0x20 \| G2` | `0x23` | register set 2 |
-| 4 | byte 10 | `0x28` (G = 8) | `0x23` | register set 3 |
-| 5 | byte 11 | `0x0A` (positive, G = 10) | `0x03` | register set 4 |
+**The five searches** are lines 8-12 of the same table: each fills the matrix with its vector byte, sets its register set and finds the (V, O) that puts the dark pixels at that reference.
 
 ```c
-uint8_t G, G2, set_V[5]; int8_t set_O[5];
+uint8_t G, G2;                 /* the probed gain (0-3) and the gain of register set 2 (4 or 5) */
+uint8_t set_V[5];              /* V of each live register set, from the boot searches (WRAM 0xD5C1-0xD5C5) */
+int8_t  set_O[5];              /* O of each live register set (WRAM 0xD5C6-0xD5CA) */
 
-void gain_probe(void) {                   /* uses no vector byte */
+/* The gain probe (Cam_ExposureBandSelect, 0A:4859): lines 1-7 of the power-on table. Uses no vector byte. */
+void gain_probe(void) {
     for (G = 0; G < 3; G++) {
-        CAM[1] = G; cam_set_exposure(0x0010);
-        CAM[4] = 0x05;                       /* V = 2.5 V; the camera does not update reg7_copy here (19.4) */
-        cam_fill_matrix(0xD5);
+        CAM[1] = G;                          /* positive image, no edge operation, gain G */
+        cam_set_exposure(0x0010);
+        CAM[4] = 0x05;                       /* V = 5 (2.5 V); the camera does not update reg7_copy here (19.4) */
+        cam_fill_matrix(0xD5);               /* 0xD5 = 2.5 V (I) */
         int8_t O = offset_search(TILE0);
-        CAM[5] = offset_reg(O) & 0x7F;       /* Z = 00: the zero-point clamp off */
-        cam_fill_matrix(0x80); cam_capture();
-        if (pixel_test(TILE0, 9)) break;
-    }                                        /* G = 3 if no trial passed */
+        CAM[5] = offset_reg(O) & 0x7F;       /* same O, Z = 00: the zero-point clamp off */
+        cam_fill_matrix(0x80);               /* 1.5 V */
+        cam_capture();
+        if (pixel_test(TILE0, 9)) break;     /* 9 of 12 black: keep this G */
+    }                                        /* no trial passed: G = 3, untested */
     G2 = (G <= 1) ? 4 : 5;
 }
 
+/* One offset search against one vector byte (Cam_Calib_BootMeasureSeq, 0A:4724). */
 static void boot_search(uint8_t rset, uint8_t ref, uint8_t reg1, uint8_t reg7) {
-    cam_fill_matrix(ref); CAM[1] = reg1; cam_set_exposure(0x0010); cam_set_reg7(reg7);
+    cam_fill_matrix(ref);                    /* the matrix flat at the reference threshold */
+    CAM[1] = reg1;
+    cam_set_exposure(0x0010);
+    cam_set_reg7(reg7);                      /* V = 3, E = 0 or 2 */
     set_O[rset] = offset_search(TILE0);
     set_V[rset] = reg7_copy & 7;
 }
 
+/* Every power-on: lines 1-12 of the power-on table. */
 void boot_recalibration(const uint8_t vec[12]) {
     gain_probe();
-    boot_search(0, vec[G],                 0x20 | G,  0x03);
-    boot_search(1, vec[4 + G],             0x20 | G,  0x23);
-    boot_search(2, vec[(G <= 1) ? 8 : 9],  0x20 | G2, 0x23);
-    boot_search(3, vec[10],                0x28,      0x23);
-    boot_search(4, vec[11],                0x0A,      0x03);
+    boot_search(0, vec[G],                 0x20 | G,  0x03);   /* H-edge, E = 0 */
+    boot_search(1, vec[4 + G],             0x20 | G,  0x23);   /* H-edge, E = 2 (set 1 runs in 2-D edge) */
+    boot_search(2, vec[(G <= 1) ? 8 : 9],  0x20 | G2, 0x23);   /* H-edge, E = 2, G = 4 or 5 */
+    boot_search(3, vec[10],                0x28,      0x23);   /* H-edge, E = 2, G = 8 */
+    boot_search(4, vec[11],                0x0A,      0x03);   /* positive, G = 10 */
 }
 ```
-
-The live view's own start runs `gain_probe` again before it loads register set 2 (§19.8); the (V, O) pairs are not measured again until the next power-on (C, code).
 
 **What the recordings show (C, hardware; §18.13).** Both real cameras run each register set at its own offset, found by its boot search: camera 1 `0xA2 0xA3 0xA5 0xA9 0xA5`, camera 2 `0xA9 0xA9 0xAB 0xAF 0xA7`. The values differ per unit, the pattern does not: higher gain, higher offset; the positive mode lower. A changed reference moves its register set's offset: with camera 1's vector zeroed, the camera falls back to the default vector, whose byte 10 is `0x7D` instead of `0x79`, and register set 3 then ran at `0xAB` instead of `0xA9`, the other four unchanged.
 
@@ -425,7 +482,7 @@ The live view starts in **register set 2** with exposure `0x1000` (62.5 ms; 65.5
 3. **Correct.** s = the shift table at L; if L ≥ 36 the exposure grows by C / 2^s (at most `0xFFFF`), else it shrinks by C / 2^s. s = 16 for L = 35, 36, 37: no change, the dead band. Very bright pictures (s = 2) shrink by 25 % a frame, very dark ones (s = 3) grow by 12.5 %.
 4. **Change register set** when the new exposure leaves the register set's range: load the register set's reg 1, its V and O from the boot, and a new exposure that falls inside the new register set's range; rebuild the dither matrix when entering or leaving register set 2.
 
-| register set | reg 1 | register set | goes up when C ≥ | then C = | goes down when C < | then C = |
+| register set | reg 1 | mode, gain | goes up when C ≥ | then C = | goes down when C < | then C = |
 |---|---|---|---|---|---|---|
 | 0 | `0x20 \| G` | H-edge, G = 0-3 | `0x0030` (0.732 ms; 0.768) | `0x0048` (1.10 ms; 1.15) | (floor: C is held at `0x0010`) | |
 | 1 | `0xE0 \| G` | 2-D edge, G = 0-3 | `0x1200` (70.3 ms; 73.7) | `0x0D80` (52.7 ms; 55.3) | `0x0031` (0.75 ms; 0.78) | `0x001F` (0.47 ms; 0.50) |
@@ -436,6 +493,8 @@ The live view starts in **register set 2** with exposure `0x1000` (62.5 ms; 65.5
 In every register set reg 7 = the register set's V (E = 0, I = 0) and reg 0 = `0x80 |` the register set's O. The switch 0 → 1 keeps the gain and lengthens the exposure x 1.5; the switches 1 → 2, 2 → 3 and 3 → 4 raise the gain (G = 0 → 4 → 8 → 10 when the probe gave G = 0) and cut the exposure to 55-75 %, so exposure x gain rises by 10-50 %; every downward switch lowers it by 14-31 % (§18.6). This rule was checked on 207 of 207 live steps of a real camera's bus and 2,377 of 2,377 steps in BGB (C).
 
 ```c
+/* The exposure shift by metered level L (Cam_ExposureShiftTable, 0A:7B00): the exposure moves by C >> s.
+   s = 16 (no change) for L = 35-37, the dead band around the setpoint. */
 static const uint8_t shift_table[160] = {
      2, 3, 3, 3, 4, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 4, 5, 5, 5, 5, 5, 6, 5, 6, 6, 6, 7,
      7, 8, 9,16,16,16, 9, 8, 7, 7, 6, 6, 5, 6, 5, 5, 5, 5, 4, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
@@ -443,61 +502,76 @@ static const uint8_t shift_table[160] = {
      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
      3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3 };
 
-static const uint8_t gap1[12] = {20,20,4,20,20,4,20,4,20,20,4,79};   /* bytes skipped after each read */
-static const uint8_t gap2[8]  = {20,20,4,20,20,4,20,132};
+/* The metering pattern: bytes skipped after each 2-byte read (one 8-pixel tile row: plane 0, plane 1). */
+static const uint8_t gap1[12] = {20,20,4,20,20,4,20,4,20,20,4,79};   /* loop 1: 10 x 12 reads, counted twice */
+static const uint8_t gap2[8]  = {20,20,4,20,20,4,20,132};            /* loop 2:  6 x 8 reads, counted once */
 
 static uint8_t popcount(uint8_t b) { uint8_t n = 0; while (b) { n += b & 1; b >>= 1; } return n; }
 
-uint16_t meter(void) {                                 /* the larger, the darker */
+/* The metered sum: the larger, the darker. At most 6,912. */
+uint16_t meter(void) {
     uint16_t s1 = 0, s2 = 0, at = 0x320;               /* tile row 3, tile column 2 */
     SWITCH_RAM(0);
     for (uint8_t p = 0; p < 10; p++) for (uint8_t k = 0; k < 12; k++) {
-        s1 += popcount(PIC[at]) + 2 * popcount(PIC[at + 1]); at += 2 + gap1[k]; }
+        s1 += popcount(PIC[at]) + 2 * popcount(PIC[at + 1]);   /* sum of the 8 two-bit pixel values */
+        at += 2 + gap1[k];
+    }
     at = 0x540;                                         /* tile row 5, tile column 4 */
     for (uint8_t p = 0; p < 6; p++) for (uint8_t k = 0; k < 8; k++) {
-        s2 += popcount(PIC[at]) + 2 * popcount(PIC[at + 1]); at += 2 + gap2[k]; }
+        s2 += popcount(PIC[at]) + 2 * popcount(PIC[at + 1]);
+        at += 2 + gap2[k];
+    }
     SWITCH_RAM(0x10);
-    return 2 * s1 + s2;
+    return 2 * s1 + s2;                                 /* the box counts twice, the centre once */
 }
 
-void build_matrix(void);                              /* below */
-uint8_t rset, setpoint = 84, contrast = 8, dither_mode = 1;
-uint16_t C = 0x1000;
+void build_matrix(void);                                /* below */
+uint8_t rset;                                           /* current live register set, 0-4 */
+uint8_t setpoint = 84;                                  /* BRIGHTNESS: 12-192, Up = 12 less */
+uint8_t contrast = 8;                                   /* CONTRAST: row 1-16 of the anchor tables */
+uint8_t dither_mode = 1;                                /* 1 = Bayer ramp, 2 = 2 x 2 blocks, 0 = flat (19.8) */
+uint16_t C = 0x1000;                                    /* the exposure */
 
-static void set_band(uint8_t b, uint16_t new_C) {
+/* Switch to live register set b with exposure new_C (Cam_MainDispatch_*, 0A:40BA-425D). */
+static void set_register_set(uint8_t b, uint16_t new_C) {
     static const uint8_t fixed_reg1[5] = {0x20, 0xE0, 0xE0, 0xE8, 0x0A};
     uint8_t r1 = fixed_reg1[b];
-    if (b <= 1) r1 |= G; else if (b == 2) r1 |= G2;
-    uint8_t rebuild = (b == 2 || rset == 2);           /* 1 <-> 2 and 2 <-> 3 change the anchor table */
+    if (b <= 1) r1 |= G;                                /* sets 0 and 1: the probed gain */
+    else if (b == 2) r1 |= G2;                          /* set 2: G = 4 or 5 */
+    uint8_t rebuild = (b == 2 || rset == 2);            /* 1 <-> 2 and 2 <-> 3 change the anchor table */
     rset = b; C = new_C;
-    CAM[1] = r1; cam_set_reg7(set_V[b]); CAM[5] = offset_reg(set_O[b]);
+    CAM[1] = r1;
+    cam_set_reg7(set_V[b]);                             /* E = 0, the V of the boot search */
+    CAM[5] = offset_reg(set_O[b]);                      /* the O of the boot search */
     if (rebuild) build_matrix();
 }
 
-void live_start(void) {                                /* after boot_recalibration() */
-    gain_probe();                                      /* the camera probes again (G may change; V and O do not) */
+/* Entry to the live view (Cam_LiveInit, 0A:50AA), after boot_recalibration(). */
+void live_start(void) {
+    gain_probe();                                       /* the camera probes again (G may change; V and O do not) */
     rset = 2; setpoint = 84; contrast = 8; dither_mode = 1;
     CAM[1] = 0xE0 | G2; cam_set_reg7(set_V[2]); CAM[5] = offset_reg(set_O[2]);
-    C = 0x1000; cam_set_exposure(C);
+    C = 0x1000; cam_set_exposure(C);                    /* 62.5 ms */
     build_matrix();
 }
 
-void live_step(void) {                                 /* once per frame, after cam_capture() */
+/* Once per frame, after cam_capture(): meter, correct C, switch register set at the edges. */
+void live_step(void) {
     uint16_t sum = meter();
     uint8_t L = 0;
-    while (sum >= setpoint && L < 159) { sum -= setpoint; L++; }
+    while (sum >= setpoint && L < 159) { sum -= setpoint; L++; }   /* L = sum / setpoint, at most 159 */
     uint8_t s = shift_table[L];
     uint16_t d = (s >= 16) ? 0 : (C >> s);
-    if (L >= 36) C = (C > 0xFFFF - d) ? 0xFFFF : C + d;   /* too dark: longer */
+    if (L >= 36) C = (C > 0xFFFF - d) ? 0xFFFF : C + d;   /* too dark: longer, at most 0xFFFF */
     else         C = C - d;                               /* too bright: shorter */
-    switch (rset) {
-    case 0: if (C >= 0x0030) set_band(1, 0x0048); else if (C < 0x0010) C = 0x0010; break;
-    case 1: if (C <  0x0031) set_band(0, 0x001F); else if (C >= 0x1200) set_band(2, 0x0D80); break;
-    case 2: if (C <  0x0800) set_band(1, 0x0B00); else if (C >= 0x6000) set_band(3, 0x3500); break;
-    case 3: if (C <  0x2800) set_band(2, 0x4500); else if (C >= 0xC000) set_band(4, 0x8500); break;
-    case 4: if (C <  0x6000) set_band(3, 0x8C00); break;
+    switch (rset) {                                       /* the ranges of 19.8, with hysteresis */
+    case 0: if (C >= 0x0030) set_register_set(1, 0x0048); else if (C < 0x0010) C = 0x0010; break;
+    case 1: if (C <  0x0031) set_register_set(0, 0x001F); else if (C >= 0x1200) set_register_set(2, 0x0D80); break;
+    case 2: if (C <  0x0800) set_register_set(1, 0x0B00); else if (C >= 0x6000) set_register_set(3, 0x3500); break;
+    case 3: if (C <  0x2800) set_register_set(2, 0x4500); else if (C >= 0xC000) set_register_set(4, 0x8500); break;
+    case 4: if (C <  0x6000) set_register_set(3, 0x8C00); break;
     }
-    cam_set_exposure(C);                               /* goes out with the next capture */
+    cam_set_exposure(C);                                  /* goes out with the next capture */
 }
 ```
 
@@ -508,6 +582,7 @@ The `meter()` pattern above gives exactly the 168 addresses, in order, that BGB 
 **The dither matrix for pictures (C, code; §7, §18.12).** Each of the 16 cells gets three thresholds from four **anchors** a, b, c, d: threshold k of a cell at level r is `anchor[k] + floor(r x (anchor[k+1] − anchor[k]) / 16)`. The anchors are one row of a 16-row table: the row is the CONTRAST setting (1-16, default 8, Left / Right in the live view), the table is B in register set 2 and A in the other register sets. The level of each cell depends on the dither mode: mode 1 (the ordinary live view) is a 16-level ramp in 4 x 4 Bayer order; mode 2 (three special SHOOT variants, §18.7) four levels in 2 x 2 blocks of cells; mode 0 (the option ベタぬり ON) the same three thresholds a, b, c in every cell. Neither key writes a sensor register. A photo is a live frame (§18.7); in parts 2-4 of a panorama the exposure step is skipped, so the exposure stays frozen (§10).
 
 ```c
+/* Four anchors a, b, c, d per CONTRAST row (0A:7C20 and 0A:7C60). */
 static const uint8_t table_a[64] = {          /* CONTRAST rows 1-16: the register sets other than 2 */
     0x80,0x8F,0xD0,0xE6, 0x82,0x90,0xC8,0xE3, 0x84,0x90,0xC0,0xE0, 0x85,0x91,0xB8,0xDD,
     0x86,0x91,0xB1,0xDB, 0x87,0x92,0xAA,0xD8, 0x88,0x92,0xA5,0xD5, 0x89,0x92,0xA2,0xD2,
@@ -518,14 +593,16 @@ static const uint8_t table_b[64] = {          /* CONTRAST rows 1-16: register se
     0x88,0x97,0xBE,0xFF, 0x8A,0x97,0xB8,0xFF, 0x8B,0x98,0xB2,0xF5, 0x8C,0x98,0xAC,0xEB,
     0x8D,0x98,0xAA,0xDD, 0x8E,0x98,0xA8,0xD0, 0x8F,0x98,0xA6,0xC4, 0x90,0x98,0xA4,0xBA,
     0x92,0x98,0xA1,0xB1, 0x94,0x98,0x9D,0xA8, 0x96,0x98,0x99,0xA0, 0x98,0x98,0x98,0x98 };
-static const uint8_t level_bayer[16] = {0,12,3,15, 8,4,11,7, 2,14,1,13, 10,6,9,5};   /* mode 1, cells by rows */
-static const uint8_t level_block[16] = {0,0,12,12, 0,0,12,12, 8,8,4,4, 8,8,4,4};     /* mode 2 */
+/* The level r (0-15) of each of the 16 cells, cell n = 4 (y mod 4) + (x mod 4). */
+static const uint8_t level_bayer[16] = {0,12,3,15, 8,4,11,7, 2,14,1,13, 10,6,9,5};   /* mode 1: 4 x 4 Bayer */
+static const uint8_t level_block[16] = {0,0,12,12, 0,0,12,12, 8,8,4,4, 8,8,4,4};     /* mode 2: 2 x 2 blocks */
 
+/* Cam_BuildDitherMatrix (0A:42BA): threshold k of a cell at level r = anchor k + r x (anchor k+1 - anchor k) / 16. */
 void build_matrix(void) {
-    const uint8_t *a = (rset == 2 ? table_b : table_a) + 4 * (contrast - 1);
+    const uint8_t *a = (rset == 2 ? table_b : table_a) + 4 * (contrast - 1);   /* the row's 4 anchors */
     for (uint8_t n = 0; n < 16; n++) {
-        uint8_t r = dither_mode == 1 ? level_bayer[n] : dither_mode == 2 ? level_block[n] : 0;
-        for (uint8_t k = 0; k < 3; k++)
+        uint8_t r = dither_mode == 1 ? level_bayer[n] : dither_mode == 2 ? level_block[n] : 0;   /* mode 0: r = 0 */
+        for (uint8_t k = 0; k < 3; k++)                                         /* the cell's 3 thresholds */
             CAM[6 + 3 * n + k] = a[k] + (uint8_t)(((uint16_t)r * (uint8_t)(a[k + 1] - a[k])) >> 4);
     }
 }
@@ -557,7 +634,6 @@ The owner accepted the core's sensor model (§19.12) in place of tests on real c
 
 * **The sanity check's verdict.** With the tolerances `1B 13`, the intense-light vector of `CE10245109` gives NG and a dark vector OK, lens covered (differences `+41` / `+49` against `-04` / `+00`, `tools/jp/calib_screens_core.py`, §8); with `AA AA`, all three of its records give OK.
 * **The gain probe's winner.** With camera 1's vector the probe takes G = 0 at every light from lens covered to direct sun (`0xD588` = 0, `0xD589` = 4 after power-on), as on the recorded boots (§18.4). G > 0 needs a vector or a sensor that the probe's first trial fails; no recorded or synthetic camera does.
-* **Light on the 12 test pixels at boot.** No change up to 22 lx at the sensor face (a room at 300 lx), one offset one step off at 26 lx (daylight by a window), all five moved at 260 lx (overcast outdoors) (`sensor/model_check.txt`).
 * **Bit 1 of `0xA000` and the `0xD5` matrix of the gain probe** (§18.9): bit 1 is a P / M selector, `0xD5` is 2.5 V, the probe's reference voltage.
 * Not planned (owner: the jitter is observed and its vectors are known, §18.13): a bus recording of the jitter itself.
 
@@ -571,11 +647,11 @@ The owner accepted the core's sensor model (§19.12) in place of tests on real c
 | O (offset), Z | reg 0: a voltage added to the pixel output (32 mV steps); Z = 10 in all live and measuring captures |
 | V (Vref) | reg 7: the output node bias, 0.5 V steps; 3 = 1.5 V in normal use |
 | G, N, VH, E | reg 1 / reg 7: gain, edge mode and edge ratio |
-| register set | one combination of reg 1, reg 7 and reg 0 used together |
-| register set | one of the five live register sets, with its range of exposures |
+| register set | one combination of reg 1, reg 7 and reg 0 used together; the live view has five, each with its range of exposures |
 | offset search | the 8-capture successive approximation that finds O for one register set and one threshold |
 | threshold scan | the matrix sweep that finds the threshold between the 8th and 9th black pixel: one vector byte |
-| calibration vector | the 12 reference thresholds, one per register set, measured at the factory |
+| calibration vector | the 12 reference thresholds, one per factory configuration |
+| reference threshold | one byte of the vector: the flat-matrix value at which a configuration's dark pixels flip, measured at the factory |
 | gain probe | the power-on test that picks the gain G of register sets 0-1 (and so of register set 2) |
 | setpoint | the BRIGHTNESS setting, the divisor of the metered sum |
 
@@ -627,6 +703,4 @@ The owner's request: *"do a realistic sensor faker; all information regarding th
 | Factory calibration from the blank save, 0 lx | 163 captures (camera 2 in room light: 164); 8 of 12 offset searches end on camera 1's last capture, 12 of 12 within one step; vector `7E 7D 7E 7C 7D 7E 7D 7E 7C 7C 7C 6A` against camera 1's `7E 7D 7D 80 7D 7C 7D 7B 7C 7B 79 6A` (byte 11 exact; byte 3 is 4 off, byte 10 3) |
 | Hello Kitty cold boot | its `Cam_ORegSAR_Table_Above` (`04:48A0`) is read at every boot (5 bytes in the dark, 9 at 1,000 lx), as the real camera does (the step `A0 -> B0` of every real search is an Above step) |
 
-**Where each measurement is made** (C, owner). The factory calibration and its sanity check (docs §8) are made in the dark, the lens covered ("the factory calibration MUST be made with lens covered, nothing else"; settled by the experiments of 18.13, camera `CE10245109` calibrated in the dark, in intense light and in varying light); the boot's offset search runs at every power-on in the player's normal light ("no other choice for casual users"). The model agrees: with the lens above it spoils a factory calibration from about 2 lx at the face (about 190 lx in a room at 18 % grey under LED light, about 27 lx under incandescent bulbs: 443 captures, nothing stored), and already lowers its last bytes at 0.5-1 lx (vector bytes 8-11 `76 76 6B 00` / `71 71 53 00`): its 125-500 ms measurements at G = 4-10 saturate in any room light. Its boot, at 0.244 ms, gives the dark results in room light and moves only by a window or outdoors (table above).
-
-**What it settles.** With the model every boot reads Hello Kitty's copy of `Cam_ORegSAR_Table_Above` (`04:48A0`), as the real camera does; under the old picture every boot search took the same path and never read it. The model is the evidence for the real-camera questions of §19.10 and for the light limits of §19.7: the boot offsets stay those of the dark up to about 22 lx at the sensor face and move from about 26 lx on (table above), while a few lux at the face already spoil a factory calibration, whose 125-500 ms measurements saturate: it must be made with the lens covered (owner). Its negative-image rule for `0xA000` bits 2-1 = 00 applies only when N = 0 (§13.9). The lens and light values (focal length, aperture, transmission, reflectance, infrared factors) are in `sensor/lens_model.csv`, each with its tag and source, and `gbcov.face_lux` reads them from there: the hypotheses (transmission 90 %, the infrared factors) are accepted as working values and edited in that file (owner).
+**What the model adds on light** (I, the model; the rules themselves are in §19.6 and §19.7). With the lens above, a factory calibration is spoiled from about 2 lx at the sensor face (about 190 lx in a room at 18 % grey under LED light, about 27 lx under incandescent bulbs: 443 captures, nothing stored), and its last bytes already drop at 0.5-1 lx (vector bytes 8-11 `76 76 6B 00` / `71 71 53 00`): its 125-500 ms measurements at G = 4-10 saturate in any room light. Under the old synthetic picture every boot search took the same path and never read Hello Kitty's `Cam_ORegSAR_Table_Above`; the model reads it, as the real camera does (table above). Its negative-image rule for `0xA000` bits 2-1 = 00 applies only when N = 0 (§13.9). The lens and light values are in `sensor/lens_model.csv`, each with its tag and source, and `gbcov.face_lux` reads them from there: the hypotheses (transmission 90 %, the infrared factors) are working values accepted by the owner and edited in that file.
