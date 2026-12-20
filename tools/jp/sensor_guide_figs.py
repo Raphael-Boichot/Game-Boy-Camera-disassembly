@@ -7,7 +7,7 @@
   sensor_guide_calibration.png the factory calibration (parts 1 and 2, in the dark) and the boot search, as voltage pictures (schematic: the levels are
                               not to scale; the stored bytes at or below 0x80 are C, the reading is I, §19.6)
 
-usage: sensor_guide_figs.py ROM.gb OUTDIR"""
+usage: sensor_guide_figs.py ROM.gb OUTDIR [PROTO.gb]   (PROTO: the prototype as dumped, for the comparison panel of the surface figure)"""
 import os
 import sys
 import matplotlib
@@ -19,7 +19,7 @@ matplotlib.rcParams['font.family'] = ['Inter', 'DejaVu Sans']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sensor_meter_lib import meter_reads, where
 
-rom = open(sys.argv[1], 'rb').read(); outdir = sys.argv[2]
+rom = open(sys.argv[1], 'rb').read(); outdir = sys.argv[2]; PROTO = sys.argv[3] if len(sys.argv) > 3 else None
 os.makedirs(outdir, exist_ok=True)
 INK, GREY, LGREY = '#1d2530', '#8a929c', '#e6e8eb'
 BLUE1, BLUE2, PHOTO = '#1b5e9e', '#7db4de', '#eaf2fb'
@@ -29,8 +29,8 @@ MAG, ORA, RED, GREEN, YEL = '#d01c8b', '#e66101', '#c0392b', '#2e8b57', '#f2c14e
 def surface():
     reads = meter_reads(rom)
     assert len(reads) == 168 and sum(1 for l, _ in reads if l == 1) == 120
-    fig = plt.figure(figsize=(13, 8.2), dpi=150)
-    ax = fig.add_axes([0.05, 0.06, 0.52, 0.84])
+    fig = plt.figure(figsize=(17.5, 8.2), dpi=150)
+    ax = fig.add_axes([0.037, 0.06, 0.386, 0.84])
     ax.set_xlim(0, 128); ax.set_ylim(128, 0); ax.set_aspect('equal')
     ax.add_patch(Rectangle((0, 0), 128, 8, fc=LGREY, ec='none'))
     ax.add_patch(Rectangle((0, 8), 128, 112, fc=PHOTO, ec='none'))
@@ -53,19 +53,19 @@ def surface():
             bbox=dict(fc='#fbe3e0', ec='none', pad=0.6))
     ax.text(7, 4.6, 'A', fontsize=9, color=MAG, weight='bold', va='center')
     ax.text(71, 4.6, 'B', fontsize=9, color=ORA, weight='bold', va='center')
-    fig.text(0.05, 0.955, 'The sensor surface: what the camera reads in each 128 x 128 capture', fontsize=14, weight='bold', color=INK)
-    fig.text(0.05, 0.925, 'Pocket Camera (Japan) Rev A; the frame as it lands in SRAM bank 0, 0xA000-0xAFFF (16 x 16 tiles)', fontsize=9.5, color=GREY)
+    fig.text(0.037, 0.955, 'The sensor surface: what the camera reads in each 128 x 128 capture', fontsize=14, weight='bold', color=INK)
+    fig.text(0.037, 0.925, 'Pocket Camera (Japan) Rev A; the frame as it lands in SRAM bank 0, 0xA000-0xAFFF (16 x 16 tiles)', fontsize=9.5, color=GREY)
 
     # zoom of tiles 0 and 8: the 12 pixels
     for i, (title, x0, c) in enumerate((('A: tile 0 (x 0-7, lines 0-7)', 1, MAG), ('B: tile 8 (x 64-71, lines 0-7)', 1, ORA))):
-        z = fig.add_axes([0.62 + 0.18 * i, 0.60, 0.15, 0.25])
+        z = fig.add_axes([0.46 + 0.135 * i, 0.60, 0.11, 0.25])
         z.set_xlim(0, 8); z.set_ylim(8, 0); z.set_aspect('equal'); z.set_xticks([]); z.set_yticks([])
         for r in range(8):
             for col in range(8):
                 hit = 1 <= r <= 4 and 1 <= col <= 3
                 z.add_patch(Rectangle((col, r), 1, 1, fc=c if hit else 'white', ec='#b9bfc7', lw=0.6))
         z.set_title(title, fontsize=9, color=c, weight='bold')
-    fig.text(0.62, 0.565, '12 pixels: columns 1-3 of lines 1-4 (columns 0 and 4 are skipped).\n'
+    fig.text(0.46, 0.565, '12 pixels: columns 1-3 of lines 1-4 (columns 0 and 4 are skipped).\n'
              'A pass = at least 9 of the 12 read black (8 in the second half of a scan).', fontsize=8.5, color=INK, va='top')
     leg = [Patch(fc=MAG, ec=INK, label='A, tile 0: gain probe, the 5 boot offset searches,\nthe 12 threshold scans (factory calibration and sanity check, part 2)'),
            Patch(fc=ORA, ec=INK, label='B, tile 8: the 12 offset searches of the factory\ncalibration and of the sanity check (part 1)'),
@@ -74,9 +74,36 @@ def surface():
            Patch(fc=PHOTO, ec='#26466d', label='shown photo (lines 8-119)'),
            Patch(fc=LGREY, label='captured, not shown (lines 0-7, 120-121)'),
            Patch(fc='#fbe3e0', ec=RED, hatch='////', label='masked lines 122-127: a flat saturated level,\nnot black (one owner frame, §9)')]
-    fig.legend(handles=leg, loc='upper left', bbox_to_anchor=(0.61, 0.47), fontsize=8.5, frameon=False, labelspacing=0.9)
-    fig.text(0.62, 0.05, 'Positions: C (ROM bytes; pixel test 0A:4C30, metering 0A:4FBD-5090).\nSaturation of lines 122-127: C for one owner frame (§9).',
+    fig.legend(handles=leg, loc='upper left', bbox_to_anchor=(0.455, 0.47), fontsize=8.5, frameon=False, labelspacing=0.9)
+    fig.text(0.46, 0.05, 'Positions: C (ROM bytes; pixel test 0A:4C30, metering 0A:4FBD-5090).\nSaturation of lines 122-127: C for one owner frame (§9).',
              fontsize=7.5, color=GREY)
+    if PROTO:                                                          # the prototype DEBAGAME, from the code it runs (docs §18.14)
+        q = open(PROTO, 'rb').read()
+        assert q[0x3304:0x330A] == bytes.fromhex('010000' '1100a0'), 'Akarusa_Apply: BC = 0, DE = 0xA000 before SCREEN_CHECK'
+        assert q[0x33DA:0x33DE] == bytes.fromhex('3e1ce088'), 'SCREEN_CHECK: 28 rounds'
+        steps = []; pc = 0x33DE
+        for _ in range(8):                                             # call BIT_COUNT; ld hl, nn; add hl, de; ld d, h; ld e, l
+            assert q[pc:pc + 3] == bytes.fromhex('cd2e34') and q[pc + 3] == 0x21 and q[pc + 6:pc + 9] == bytes.fromhex('19545d'), hex(pc)
+            steps.append(q[pc + 4] | q[pc + 5] << 8); pc += 9
+        assert q[0x37BC:0x37BF] == bytes.fromhex('2170a7') and q[0x37BF:0x37C1] == bytes.fromhex('1e10'), 'CHECK_BLACK: 16 bytes at 0xA770'
+        de = 0xA000; preads = []
+        for _ in range(28):
+            for st in steps:
+                preads.append(de); de += 2 + st                        # BIT_COUNT reads 2 bytes (plane 0, plane 1)
+        assert len(preads) == 224
+        px = fig.add_axes([0.775, 0.32, 0.205, 0.44])
+        px.set_xlim(0, 128); px.set_ylim(128, 0); px.set_aspect('equal'); px.set_xticks(range(0, 129, 32)); px.set_yticks(range(0, 129, 32))
+        px.tick_params(labelsize=7)
+        px.add_patch(Rectangle((0, 0), 128, 128, fc='white', ec='none'))
+        for ad in preads:
+            x, y = where(ad); px.add_patch(Rectangle((x, y), 8, 1, fc='#5b8c3a', ec='none'))
+        x, y = where(0xA770); px.add_patch(Rectangle((x, y - (y % 8)), 8, 8, fc=MAG, ec=INK, lw=0.6))
+        for v in range(0, 129, 8):
+            px.axhline(v, color='#d8dce2', lw=0.3, zorder=0.5); px.axvline(v, color='#d8dce2', lw=0.3, zorder=0.5)
+        px.set_title('The prototype DEBAGAME, for comparison', fontsize=10, weight='bold', color=INK, loc='left')
+        fig.text(0.775, 0.275, '224 metering reads of 8 pixels (SCREEN_CHECK 00:33DA),\nlines 0-111, every tile once, all counted once\n'
+                 'black-level probe: the whole tile at 0xA770\n(x 56-63, y 56-63), all 64 pixels must read black\n(CHECK_BLACK 00:37B8)', fontsize=8, va='top', color=INK)
+        fig.text(0.775, 0.12, 'C (code of the prototype ROM as dumped).', fontsize=7.5, color=GREY)
     fig.savefig(os.path.join(outdir, 'sensor_guide_surface.png')); plt.close(fig)
 
 
