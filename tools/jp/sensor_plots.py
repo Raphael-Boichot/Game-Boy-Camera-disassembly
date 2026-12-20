@@ -10,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 BAND_COL = {'20': '#6a51a3', 'E0': '#2171b5', 'E4': '#238b45', 'E8': '#d94801', '0A': '#cb181d'}
-BAND_NAME = {'20': 'band 0: H-edge, G=0 (14 dB)', 'E0': 'band 1: 2-D edge, G<4 (14-18.5 dB)', 'E4': 'band 2: 2-D edge, G=4/5 (20/21.5 dB)', 'E8': 'band 3: 2-D edge, G=8 (26 dB)', '0A': 'band 4: positive, G=10 (32 dB)'}
+BAND_NAME = {'20': 'register set 0: H-edge, G=0', 'E0': 'register set 1: 2-D edge, G=0-3', 'E4': 'register set 2: 2-D edge, G=4/5', 'E8': 'register set 3: 2-D edge, G=8', '0A': 'register set 4: positive, G=10'}
 
 
 def rows(d, n):

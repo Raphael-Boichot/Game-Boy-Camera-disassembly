@@ -303,8 +303,8 @@ Cam_MainDispatch_EnterBand0::
 ; ================================================================================================================
 ; Cam_MainDispatch_Band2
 ; Band 2 (2-D edge mode, gain `wCamGainAlt`): C < $0800 goes back to band 1 (C = $0B00), C >= $6000 goes on to
-; band 3 (gain 8 = 26 dB, C = $3500); both rebuild the dither matrix and write the exposure directly, then return.
-; In: HL = the new exposure e. Docs §10, §18.6.
+; band 3 (gain 8, C = $3500); both rebuild the dither matrix and write the exposure directly, then return. In: HL
+; = the new exposure e. Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
 ; Calls: Cam_BuildDitherMatrix
@@ -384,10 +384,9 @@ jr_00a_41b9:
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band3
-; Band 3 (2-D edge mode, gain 8 = 26 dB): C < $2800 goes back to band 2 (C = $4500, dither matrix rebuilt), C >=
-; $C000 goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A = 32 dB; C = $8500), without rebuilding the
-; matrix: bands 3 and 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e.
-; Docs §10, §18.6.
+; Band 3 (2-D edge mode, gain 8): C < $2800 goes back to band 2 (C = $4500, dither matrix rebuilt), C >= $C000
+; goes on to band 4 (reg 1 = $0A: N = 0, VH = 00, gain $0A; C = $8500), without rebuilding the matrix: bands 3 and
+; 4 both use `Cam_DitherRamp_ParamsA`, so it would not change. In: HL = the new exposure e. Docs §10, §18.6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Cam_MainDispatch
 ; Calls: Cam_BuildDitherMatrix
@@ -461,7 +460,7 @@ jr_00a_4237:
 
 ; ================================================================================================================
 ; Cam_MainDispatch_Band4
-; Band 4 (positive mode, 32 dB): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; C < $6000 goes back
+; Band 4 (positive mode, G = 10): the exposure saturates at $FFFF (1.0 s) in Cam_MainDispatch; C < $6000 goes back
 ; to band 3 (reg 1 = $E8, C = $8C00, V / O of band 3), without rebuilding the dither matrix (the same anchor table
 ; for both bands). In: HL = the new exposure e. Docs §10, §18.6.
 ; -- cross-references, generated from the code --
@@ -1595,7 +1594,7 @@ jr_00a_47c0:
     res 7, a                                      ; $47E8
     ld [wCamBootO + $2], a                        ; $47EA
 
-    ; Search 4 (band 3): matrix = vector slot 10, H-edge mode at gain 8 (26 dB, reg 1 = $28), E = 2.
+    ; Search 4 (band 3): matrix = vector slot 10, H-edge mode at gain 8 (, reg 1 = $28), E = 2.
     ld a, [wCamCalibVector + $a]                  ; $47ED
     ld b, a                                       ; $47F0
     ld hl, $a006                                  ; $47F1
@@ -1624,7 +1623,7 @@ jr_00a_47f7:
     res 7, a                                      ; $481E
     ld [wCamBootO + $3], a                        ; $4820
 
-    ; Search 5 (band 4): matrix = vector slot 11, positive mode at gain $0A (32 dB, reg 1 = $0A), reg 7 = $03.
+    ; Search 5 (band 4): matrix = vector slot 11, positive mode at gain $0A (, reg 1 = $0A), reg 7 = $03.
     ld a, [wCamCalibVector + $b]                  ; $4823
     ld b, a                                       ; $4826
     ld hl, $a006                                  ; $4827
@@ -1849,7 +1848,7 @@ Cam_FullCalibration::
 ; Cam_FactoryMeasure1
 ; Part 1 of the factory calibration and of the fast sanity check (docs §18.5): 12 offset searches with the matrix
 ; flat at $80 (1.5 V), reg 7 = $03, at the 12 operating points: reg 1 = $20-$23 (H-edge, gains 0-3) at C = $0030;
-; $E0-$E3 (2-D edge, gains 0-3) at $0900; $E4, $E5 at $2000; $E8 at $3200; $0A (positive, 32 dB) at $8000. Each
+; $E0-$E3 (2-D edge, gains 0-3) at $0900; $E4, $E5 at $2000; $E8 at $3200; $0A (positive, G = 10) at $8000. Each
 ; point's V and O go to `wCamFactoryVo` (V at + 0..11, O at + 12..23), for part 2.
 ; In: hScratchC:hScratchD = the address of the test pixels. Called by: `Cam_FullCalibration`,
 ; `Cam_CalibSanityCheck_Measure` (and the unused stub `Unused_Cam_FarStub_FactoryMeasure1`).
@@ -2035,7 +2034,7 @@ jr_00a_496e:
     res 7, a                                      ; $4B00
     ld [wCamFactoryVo + $15], a                   ; $4B02
 
-    ; Point 11: 2-D edge mode at gain 8 (reg 1 = $E8, 26 dB), C = $3200 (195 ms).
+    ; Point 11: 2-D edge mode at gain 8 (reg 1 = $E8, G = 8), C = $3200 (195 ms).
     ld a, $e8                                     ; $4B05
     ld [$a001], a                                 ; $4B07
     ld [wCamA001Shadow], a                        ; $4B0A
@@ -2056,7 +2055,7 @@ jr_00a_496e:
     res 7, a                                      ; $4B32
     ld [wCamFactoryVo + $16], a                   ; $4B34
 
-    ; Point 12: positive mode at gain $0A (reg 1 = $0A, 32 dB), C = $8000 (500 ms).
+    ; Point 12: positive mode at gain $0A (reg 1 = $0A, G = 10), C = $8000 (500 ms).
     ld a, $0a                                     ; $4B37
     ld [$a001], a                                 ; $4B39
     ld [wCamA001Shadow], a                        ; $4B3C

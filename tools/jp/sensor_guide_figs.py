@@ -127,7 +127,7 @@ def registers():
     rows = [('reg 0', '0xA005', [('Z', 2, K_FIX, '10'), ('O (offset)', 6, K_BOOT, 'O of the register set')],
              'Z = 10 always (00 once per gain-probe trial). O: sign + 5 bits, 32 mV a step; searched in every measurement'),
             ('reg 1', '0xA001', [('N', 1, K_BAND, ''), ('VH', 2, K_BAND, ''), ('G (gain)', 5, K_BAND, 'G')],
-             'set 0: 0x20 | G (H-edge); set 1: 0xE0 | G (2-D edge); set 2: 0xE4 or 0xE5; set 3: 0xE8; set 4: 0x0A (positive, 32 dB)'),
+             'set 0: 0x20 | G (H-edge); set 1: 0xE0 | G (2-D edge); set 2: 0xE4 or 0xE5; set 3: 0xE8; set 4: 0x0A (positive, G = 10)'),
             ('reg 2', '0xA002', [('C high byte (exposure)', 8, K_FRAME, 'C >> 8')], 'C x 15.26 µs; 0x0010 (0.244 ms) in every measurement'),
             ('reg 3', '0xA003', [('C low byte', 8, K_FRAME, 'C & 0xFF')], 'auto-exposure: 0x0010-0xFFFF (up to 1.0 s)'),
             ('reg 4', '-', [('P', 8, K_MAC, '0x01')], 'P and M follow bits 2-1 of 0xA000 (= 01)'),
