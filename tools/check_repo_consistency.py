@@ -49,6 +49,8 @@ What it checks (each line of the report is one check)
   headsets   (with --rom) why the ball head animation is stored twice: the frames F0-F4 and F5-F9 differ only inside the ids $20-$2F (10 or 11 tiles of 16), set A meets the body strip 16:5580 (seam 47-48) and set B the strip 11:4000 (41-42), each twice worse on the other, F4 and F9 carry the collar tiles of their strip byte for byte; the README paragraph of 16.24 that quotes them
   roundtrip  (--roundtrip) mgbdis + rgbasm rebuild the ROM from the sym byte-exact, plain, after sym_fix.py --tables, and after sym_fix.py --tables --ram (RAM names; the listing keeps only the excluded numbers); the plain listing's own labels are counted (`jr_` / `Jump_` / `Call_`, quoted in the README L5 row)
   kinds      in the three source trees, a block named as tiles (Gfx_ / Sheet_ / Font_) is not copied by `farcopy` to the BG map ($9800-$9FFF), and a block named as a map (Map_ / BgMap_) is not copied below $9800 (the layout maps take the kind from the name:, bank $20)
+  texts      (with the ROMs) tools/text_check.py: every text decoded from character codes (Album B names and comments, the text tables of the trees, the prototype's screen texts) equals
+             what that ROM's own table gives, and the docs §16.27 table quotes them as decoded
   facts      every figure tagged <!--f:KEY--> in README.md, ROADMAP.md, the four ROM pages of docs/ and roms/*/README.md equals what tools/facts.py computes from the files (and the
              current figures of the roadmap's status tables carry a tag); every ROM with never-run code gives each piece a verdict
   source     (--roundtrip) roms/jp_rev_a/src/ is exactly what tools/make_source.py writes, and it builds the ROM byte-exact (PNG -> 2bpp, rgbasm, rgblink, rgbfix); the README sentence that quotes its counts
@@ -1324,6 +1326,13 @@ if A.rom:
 # text table (docs §16.27): roms/jp_rev_a/disasm/charmap_jp.inc must be what tools/charmap_jp.py makes from roms/jp_rev_a/disasm/charset_jp.csv
 r = subprocess.run([sys.executable, 'tools/charmap_jp.py', '--check'], capture_output=True, text=True)
 if r.returncode: bad('const', 'roms/jp_rev_a/disasm/charmap_jp.inc is stale: run tools/charmap_jp.py'); CN_BAD += 1
+# the decoded texts (ROADMAP item 22, docs §16.27): every text the repository decodes from character codes, decoded again from each ROM with its own table
+_ta = sum((['--' + k, v] for k, v in (('jp', A.rom), ('us', A.rom_us), ('gold', A.rom_gold), ('kitty', A.rom_kitty), ('proto', A.rom_proto)) if v), [])
+if _ta:
+    r = subprocess.run([sys.executable, 'tools/text_check.py'] + _ta, capture_output=True, text=True)
+    if r.returncode: bad('texts', 'tools/text_check.py finds a decoded text that differs from its ROM: ' + ' | '.join(l.strip() for l in r.stdout.splitlines()[:9]))
+    else: ok('texts', r.stdout.strip().splitlines()[-1] if r.stdout.strip() else '')
+else: skip('texts', 'no ROM given')
 for r in ST_ROWS:
     if r.name in NAMESET or r.name in {x.name for x in RAM_ROWS}: bad('const', '%s is also a ROM label or a RAM name' % r.name); CN_BAD += 1
 ST_TAGS = collections.Counter(r.tag for r in ST_ROWS)

@@ -104,5 +104,6 @@ This file holds the rules and the layout. Numbers and findings live in `docs/` (
 * Open work (`ROADMAP.md`): item 16, the commenting pass (a comment layer per build, `roms/<rom>/disasm/comments_<tag>.csv`: label or address, place, text, tag,
   that `tools/make_source.py` merges into the generated source, carried to the other builds through the byte map where the bytes are equal, with checker
   rules; the `.asm` files stay generated: never comment them by hand, a rebuild erases it; left: the optional step comments on routines under 40 instructions);
-  item 22, the decoded texts checked against each ROM's own character table; item 23, the names still tagged `?` or I put to the owner group by group.
+  item 23, the names still tagged `?` or I put to the owner group by group. The decoded texts are checked against each ROM's own table by `tools/text_check.py`
+  (checker line `texts`, docs §16.27): rerun it after any change to a charset, a text table or a quoted text.
 * Every open point of the docs was settled or closed by the owner from 2026-11-23 to 2026-11-30 (the last verdicts: song `0x32`, sfx4 `0x05`); what the ROMs cannot tell is listed at the end of `ROADMAP.md`.
