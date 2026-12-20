@@ -589,13 +589,13 @@ The `meter()` pattern above gives exactly the 168 addresses, in order, that BGB 
 **The dither matrix for pictures (C, code; §7, §18.12).** Each of the 16 cells gets three thresholds from four **anchors** a, b, c, d: threshold k of a cell at level r is `anchor[k] + floor(r x (anchor[k+1] − anchor[k]) / 16)`. The anchors are one row of a 16-row table: the row is the CONTRAST setting (1-16, default 8, Left / Right in the live view), the table is B in register set 2 and A in the other register sets. The level of each cell depends on the dither mode: mode 1 (the ordinary live view) is a 16-level ramp in 4 x 4 Bayer order; mode 2 (three special SHOOT variants, §18.7) four levels in 2 x 2 blocks of cells; mode 0 (the option ベタぬり ON) the same three thresholds a, b, c in every cell. Neither key writes a sensor register. A photo is a live frame (§18.7); in parts 2-4 of a panorama the exposure step is skipped, so the exposure stays frozen (§10).
 
 ```c
-/* Four anchors a, b, c, d per CONTRAST row (0A:7C20 and 0A:7C60). */
-static const uint8_t table_a[64] = {          /* CONTRAST rows 1-16: the register sets other than 2 */
+/* Four anchors a, b, c, d per CONTRAST row: 0A:7C20 "High Light" and 0A:7C60 "Low Light". */
+static const uint8_t high_light[64] = {       /* CONTRAST rows 1-16: the register sets other than 2 */
     0x80,0x8F,0xD0,0xE6, 0x82,0x90,0xC8,0xE3, 0x84,0x90,0xC0,0xE0, 0x85,0x91,0xB8,0xDD,
     0x86,0x91,0xB1,0xDB, 0x87,0x92,0xAA,0xD8, 0x88,0x92,0xA5,0xD5, 0x89,0x92,0xA2,0xD2,
     0x8A,0x92,0xA1,0xC8, 0x8B,0x92,0xA0,0xBE, 0x8C,0x92,0x9E,0xB4, 0x8D,0x92,0x9C,0xAC,
     0x8E,0x92,0x9B,0xA5, 0x8F,0x92,0x99,0xA0, 0x90,0x92,0x97,0x9A, 0x92,0x92,0x92,0x92 };
-static const uint8_t table_b[64] = {          /* CONTRAST rows 1-16: register set 2 */
+static const uint8_t low_light[64] = {        /* CONTRAST rows 1-16: register set 2 */
     0x80,0x94,0xDC,0xFF, 0x82,0x95,0xD2,0xFF, 0x84,0x96,0xCA,0xFF, 0x86,0x96,0xC4,0xFF,
     0x88,0x97,0xBE,0xFF, 0x8A,0x97,0xB8,0xFF, 0x8B,0x98,0xB2,0xF5, 0x8C,0x98,0xAC,0xEB,
     0x8D,0x98,0xAA,0xDD, 0x8E,0x98,0xA8,0xD0, 0x8F,0x98,0xA6,0xC4, 0x90,0x98,0xA4,0xBA,
@@ -606,7 +606,7 @@ static const uint8_t level_block[16] = {0,0,12,12, 0,0,12,12, 8,8,4,4, 8,8,4,4};
 
 /* Cam_BuildDitherMatrix (0A:42BA): threshold k of a cell at level r = anchor k + r x (anchor k+1 - anchor k) / 16. */
 void build_matrix(void) {
-    const uint8_t *a = (rset == 2 ? table_b : table_a) + 4 * (contrast - 1);   /* the row's 4 anchors */
+    const uint8_t *a = (rset == 2 ? low_light : high_light) + 4 * (contrast - 1);   /* the row's 4 anchors */
     for (uint8_t n = 0; n < 16; n++) {
         uint8_t r = dither_mode == 1 ? level_bayer[n] : dither_mode == 2 ? level_block[n] : 0;   /* mode 0: r = 0 */
         for (uint8_t k = 0; k < 3; k++)                                         /* the cell's 3 thresholds */
@@ -627,15 +627,17 @@ Row 1 spreads the thresholds over `0x80-0xE6` (the softest picture), row 16 is o
 
 **Hello Kitty (C, code, core and BGB; `roms/hello_kitty/README.md`).** Its sensor bank `0x04` is the Japanese bank `0x0A`: the same routines (the factory calibration and the sanity check are edited copies with ratios above 0.99) and the same tables (`04:4800-49DF` equals `0A:7B00-7CDF`). The same two boot entries reach the same two screens. Two differences matter here: BRIGHTNESS is kept as an index 1-16 (default 7) and turned into the setpoint by a table, `12, 24 ... 192` (index 7 = 84, the same values as the other builds), set with Up / Down while Start is held; and its erase-all (Select + Start at power-on, then A) writes `1B 13` to the tolerance bytes of the primary record, which no other build does. Its camera screens (taking photos, mode `0x02`; the name card's photo field, `0x0B`; the 15 puzzle's live camera, `0x0F`) rebuild the dither matrix through a far call that loads B with the gain code and then with the bank of the far stub, `0x04`, so `Cam_BuildDitherMatrix` sees B = 4: with G2 = 4 (every recorded camera) the matrix takes anchor table B in every register set, and with G2 = 5 table A (C, code). In BGB the taking-photos screen calls `Cam_BuildDitherMatrix` every frame with B = 4 (98 of its 102 calls in a 300-frame live view; the Japanese ROM builds the matrix only at the start and at the register-set switches, with the gain code), and in the core with the sensor model (G = 0, G2 = 4) its first threshold is table B's `0x8C` in register sets 1 to 4, where the Japanese ROM has table A's `0x89` in register sets 1, 3 and 4 (C, BGB and core; BGB's picture makes the gain probe end on G = 3, G2 = 5, so its matrix there is table A). Table B spreads the thresholds wider (row 8: `0x8C 0x98 0xAC 0xEB` against `0x89 0x92 0xA2 0xD2`), which gives a flatter picture outside register set 2; the Hello Kitty pictures show a lower contrast than the retail ROM's on the same real camera (hardware).
 
-**Which anchor table each build uses, by register set** (table A `0A:7C20` is the community's "High Light", table B `0A:7C60` its "Low Light", §18.12). The retail builds take it from the gain code in B (C, code, BGB and core); the Hello Kitty column is the result of B = 4, for G2 = 4, every recorded camera (C, code and core for register sets 1 to 4; register set 0 from the code only, the core runs did not reach it):
+**Which anchor table each build uses, by register set** (table A `0A:7C20` is the community's "High Light", `high_light` in the code of §19.8, and table B `0A:7C60` its "Low Light", `low_light`, §18.12). The names come from AntonioND's Game Boy Camera documentation (v1.1.1, repository `gbcam-rev-engineer`), whose "Matrix set 1 (high light)" and "Matrix set 2 (low light)" at its 16 contrast levels are exactly the matrices that tables A and B give at CONTRAST rows 1-16 with the ordinary dither variant (512 cells of 3 bytes, 0 differ; C, compared with the ROM tables for this page); that documentation does not say which register set uses which. The retail builds take it from the gain code in B (C, code, BGB and core); the Hello Kitty column is the result of B = 4, for G2 = 4, every recorded camera (C, code and core for register sets 1 to 4; register set 0 from the code only, the core runs did not reach it):
 
-| register set | reg 1 | Japanese, international, Gold | Hello Kitty |
-|---|---|---|---|
-| 0 | `0x20 \| G` | High Light (A) | Low Light (B) |
-| 1 | `0xE0 \| G` | High Light (A) | Low Light (B) |
-| 2 | `0xE0 \| G2` | Low Light (B) | Low Light (B) |
-| 3 | `0xE8` | High Light (A) | Low Light (B) |
-| 4 | `0x0A` | High Light (A) | Low Light (B) |
+| register set | reg 1 | exposure C kept in the register set | Japanese, international, Gold | Hello Kitty |
+|---|---|---|---|---|
+| 0 | `0x20 \| G` | `0x0010`-`0x002F` (0.24-0.72 ms) | High Light (A) | Low Light (B) |
+| 1 | `0xE0 \| G` | `0x0031`-`0x11FF` (0.75-70.3 ms) | High Light (A) | Low Light (B) |
+| 2 | `0xE0 \| G2` | `0x0800`-`0x5FFF` (31.3-375 ms) | Low Light (B) | Low Light (B) |
+| 3 | `0xE8` | `0x2800`-`0xBFFF` (156-750 ms) | High Light (A) | Low Light (B) |
+| 4 | `0x0A` | `0x6000`-`0xFFFF` (375-1,000 ms) | High Light (A) | Low Light (B) |
+
+The exposure ranges are those of the register-set switch table of §19.8 (C, code; C x 15.26 µs, the measured step, §19.1): C leaves a register set when it reaches the upper limit or falls below the lower one. The ranges of neighbouring register sets overlap, so one exposure can be found in two register sets, depending on the direction the light changed.
 
 The retail builds switch the table only when they enter or leave register set 2. In Hello Kitty the register-set switch (bank `0x04`) still builds the right table, and the camera screen rebuilds it with B = 4 on the next frame, so the right table lasts about one frame; with G2 = 5 (a gain probe that ends on G = 2 or 3) B = 4 matches no gain code and every register set takes High Light, register set 2 included (C, code).
 

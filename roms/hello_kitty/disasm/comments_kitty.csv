@@ -1410,6 +1410,7 @@ bank,addr,place,label,tag,text
 04,4AF0,trailing,Cam_MainDispatch,C,"C < $0010 here, so its high byte is already 0"
 04,4B06,step,Cam_MainDispatch_EnterBand1,C,"C = $0048 (1.10 ms), 1.5 times the $0030 at which register set 0 was left."
 04,4B2C,step,Cam_MainDispatch_Band1,C,"HL + $FFCF carries when C >= $0031 (0.75 ms); below, back to register set 0."
+04,4B2C,trailing,Cam_MainDispatch_Band1,C,"the number $FFCF, not an address: the label name is a wrong reading of the operand (C >= $0031)"
 04,4B30,trailing,Cam_MainDispatch_Band1,C,no carry: C < $0031
 04,4B33,step,Cam_MainDispatch_Band1,C,"HL + $EE00 carries when C >= $1200 (70.3 ms): on to register set 2; below, stay in register set 1."
 04,4B39,trailing,Cam_MainDispatch_Band1,C,"no carry: C < $1200, stay in register set 1"
@@ -1423,9 +1424,10 @@ bank,addr,place,label,tag,text
 04,4BBB,step,Cam_MainDispatch_Band2,C,"To register set 3: gain code 8, reg 1 = $E8, C = $3500, V / O of register set 3."
 04,4BF7,step,Cam_MainDispatch_Band2,C,"To register set 1: the boot's gain, reg 1 = gain | $E0, C = $0B00, V / O of register set 1."
 04,4C35,step,Cam_MainDispatch_Band3,C,"Keep C in BC. HL + $D800 carries when C >= $2800 (156 ms); below, back to register set 2."
+04,4C37,trailing,Cam_MainDispatch_Band3,C,"the number $D800, not an address: the label name is a wrong reading of the operand (HL + $D800 carries when C >= $2800)"
 04,4C3B,trailing,Cam_MainDispatch_Band3,C,no carry: C < $2800
 04,4C3D,step,Cam_MainDispatch_Band3,C,"From $C000 (750 ms): on to register set 4; below, stay in register set 3."
-04,4C3F,trailing,Cam_MainDispatch_Band3,C,HL + $4000 carries when C >= $C000
+04,4C3F,trailing,Cam_MainDispatch_Band3,C,"HL + $4000 carries when C >= $C000; the number $4000, not an address: the label name is a wrong reading of the operand"
 04,4C43,trailing,Cam_MainDispatch_Band3,C,C < $C000: stay in register set 3
 04,4C46,step,Cam_MainDispatch_Band3,C,"To register set 4: gain code and reg 1 = $0A, C = $8500, V / O of register set 4; the matrix is kept."
 04,4C75,step,Cam_MainDispatch_Band3,C,"To register set 2: gain code `wCamGainAlt`, reg 1 = it | $E0, C = $4500, V / O of register set 2, matrix rebuilt."

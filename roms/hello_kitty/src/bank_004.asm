@@ -614,7 +614,7 @@ Cam_MainDispatch_EnterBand1::
 ; C: same code as the Japanese Cam_MainDispatch_Band1 (0A:40EE, 74 bytes, masked match)
 Cam_MainDispatch_Band1::
     ; HL + $FFCF carries when C >= $0031 (0.75 ms); below, back to register set 0.
-    ld de, hCopyReqSrcDstCnt + $4                 ; $4B2C
+    ld de, hCopyReqSrcDstCnt + $4                 ; $4B2C  the number $FFCF, not an address: the label name is a wrong reading of the operand (C >= $0031)
     add hl, de                                    ; $4B2F
     jp nc, Cam_MainDispatch_EnterBand0            ; $4B30  no carry: C < $0031
 
@@ -793,14 +793,14 @@ Cam_MainDispatch_Band3::
     ; Keep C in BC. HL + $D800 carries when C >= $2800 (156 ms); below, back to register set 2.
     ld b, h                                       ; $4C35
     ld c, l                                       ; $4C36
-    ld de, wDoodleFromShutterbug                  ; $4C37
+    ld de, wDoodleFromShutterbug                  ; $4C37  the number $D800, not an address: the label name is a wrong reading of the operand (HL + $D800 carries when C >= $2800)
     add hl, de                                    ; $4C3A
     jr nc, jr_004_4c75                            ; $4C3B  no carry: C < $2800
 
     ; From $C000 (750 ms): on to register set 4; below, stay in register set 3.
     ld h, b                                       ; $4C3D
     ld l, c                                       ; $4C3E
-    ld de, Cam_PopcountTable256                   ; $4C3F  HL + $4000 carries when C >= $C000
+    ld de, Cam_PopcountTable256                   ; $4C3F  HL + $4000 carries when C >= $C000; the number $4000, not an address: the label name is a wrong reading of the operand
     add hl, de                                    ; $4C42
     jp nc, Jump_004_4ceb                          ; $4C43  C < $C000: stay in register set 3
 
