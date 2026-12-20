@@ -297,7 +297,7 @@ The pass or fail of each capture is not on the bus; it is read from the next reg
 
 ### 19.5 The calibration vector (C for the layout, I for the meaning)
 
-**Where (C, code; §6, §3.3).** Sixteen bytes at RAM bank 2 `0xAFF0-0xAFFF` (flat `.sav` offset `0x04FF0`, the unused tail of photo slot 3): two **tolerance bytes** of the sanity check (`1B 13` in retail saves), the **12 vector bytes** (`0xAFF2-0xAFFD`), and two checksum bytes. An echo of the last 14 bytes is at RAM bank 8 `0xBFF2-0xBFFF` (flat `0x11FF2`, the tail of photo slot 16). The checksum is simple: the sum of the 12 bytes plus `0x0D`, then their XOR plus `0x23`.
+**Where (C, code; §6, §3.3).** Sixteen bytes at RAM bank 2 `0xAFF0-0xAFFF` (flat `.sav` offset `0x04FF0`, the unused tail of photo slot 3): two **tolerance bytes** of the sanity check (`1B 13` in retail saves), the **12 vector bytes** (`0xAFF2-0xAFFD`), and two checksum bytes. A **backup copy** (the echo) of the last 14 bytes, the 12 vector bytes and the two checksum bytes, is at RAM bank 8 `0xBFF2-0xBFFF` (flat `0x11FF2`, the tail of photo slot 16); the tolerance bytes have no backup. The checksum is simple: the sum of the 12 bytes plus `0x0D`, then their XOR plus `0x23`.
 
 **How the camera reads it at power-on (C, code; §6).**
 
@@ -310,6 +310,13 @@ The pass or fail of each capture is not on the bus; it is read from the next reg
 | invalid | invalid | the same default vector, never written to SRAM |
 
 Then, whatever happened above, if the 12 vector bytes of **both** SRAM copies are `0xAA` (a camera never calibrated: `0xAA` is the blank-slot marker of this SRAM), the camera runs the factory calibration (§19.6) instead of the boot re-calibration. Every other case goes on to §19.7.
+
+**The two fallbacks, and what triggers each (C, code; §6).** `Cam_Calib_ValidityCheck` (`0A:45C9`) checks both copies at every power-on, before the boot re-calibration.
+
+* **The backup copy** in RAM bank 8 is used when the primary copy fails its checksum and the backup passes: the camera loads the backup and rewrites the primary from it (`0A:46B7`). The opposite repair, primary valid and backup invalid, rewrites the backup (`Cam_Calib_RepairPaths`, `0A:469F`). The two copies sit in two RAM banks, at the tails of photo slots 3 and 16, so a write that spoils one region of the SRAM (a corrupted save, a bad transfer) is likely to leave the other copy intact (I).
+* **The default vector** `7E 7F 7F 7F 7E 7D 7E 7E 7D 7E 7D 6A` is the fallback when no copy can be trusted: both copies invalid, or both valid with different checksum bytes (two different vectors, and the code does not choose). It is not a table: twelve `ld a, n` / `ld [wCamCalibVector + k], a` pairs (`0A:45CF-460A`) write it to WRAM `0xD5B5-0xD5C0`, and it is never written to SRAM, so the camera takes it again at every power-on until a calibration writes the record. The boot then re-calibrates against these 12 generic reference bytes instead of the camera's own.
+
+The only writer of both copies together is the factory calibration (§19.6), which runs only when the 12 vector bytes of both copies are `0xAA`: a save of `0x00` or `0xFF` bytes, as after a battery loss, takes the default vector and is never re-calibrated in the field (C, code and BGB: an SRAM of `0xFF` bytes gives the normal boot, 111 captures; both copies `0xAA` give the factory calibration).
 
 ```c
 /* p = the 14 bytes after the two tolerance bytes: the 12 vector bytes, then the two checksum bytes.
@@ -619,6 +626,18 @@ Row 1 spreads the thresholds over `0x80-0xE6` (the softest picture), row 16 is o
 **International and Gold (C, code).** The sensor code and its tables are byte for byte the Japanese ones at the same addresses (bank `0x0A` `0x4000-0x50FF` and `0x7B00-0x7CDF`, compared for this page); the code of the two hidden boot screens differs in 43 bytes, at the places of the addresses and banks of what it loads and calls (I, from their positions), and the BRIGHTNESS key is the same code at another address of bank 6 (§1.5, §16.1). Everything above applies unchanged.
 
 **Hello Kitty (C, code, core and BGB; `roms/hello_kitty/README.md`).** Its sensor bank `0x04` is the Japanese bank `0x0A`: the same routines (the factory calibration and the sanity check are edited copies with ratios above 0.99) and the same tables (`04:4800-49DF` equals `0A:7B00-7CDF`). The same two boot entries reach the same two screens. Two differences matter here: BRIGHTNESS is kept as an index 1-16 (default 7) and turned into the setpoint by a table, `12, 24 ... 192` (index 7 = 84, the same values as the other builds), set with Up / Down while Start is held; and its erase-all (Select + Start at power-on, then A) writes `1B 13` to the tolerance bytes of the primary record, which no other build does. Its camera screens (taking photos, mode `0x02`; the name card's photo field, `0x0B`; the 15 puzzle's live camera, `0x0F`) rebuild the dither matrix through a far call that loads B with the gain code and then with the bank of the far stub, `0x04`, so `Cam_BuildDitherMatrix` sees B = 4: with G2 = 4 (every recorded camera) the matrix takes anchor table B in every register set, and with G2 = 5 table A (C, code). In BGB the taking-photos screen calls `Cam_BuildDitherMatrix` every frame with B = 4 (98 of its 102 calls in a 300-frame live view; the Japanese ROM builds the matrix only at the start and at the register-set switches, with the gain code), and in the core with the sensor model (G = 0, G2 = 4) its first threshold is table B's `0x8C` in register sets 1 to 4, where the Japanese ROM has table A's `0x89` in register sets 1, 3 and 4 (C, BGB and core; BGB's picture makes the gain probe end on G = 3, G2 = 5, so its matrix there is table A). Table B spreads the thresholds wider (row 8: `0x8C 0x98 0xAC 0xEB` against `0x89 0x92 0xA2 0xD2`), which gives a flatter picture outside register set 2; the Hello Kitty pictures show a lower contrast than the retail ROM's on the same real camera (hardware).
+
+**Which anchor table each build uses, by register set** (table A `0A:7C20` is the community's "High Light", table B `0A:7C60` its "Low Light", §18.12). The retail builds take it from the gain code in B (C, code, BGB and core); the Hello Kitty column is the result of B = 4, for G2 = 4, every recorded camera (C, code and core for register sets 1 to 4; register set 0 from the code only, the core runs did not reach it):
+
+| register set | reg 1 | Japanese, international, Gold | Hello Kitty |
+|---|---|---|---|
+| 0 | `0x20 \| G` | High Light (A) | Low Light (B) |
+| 1 | `0xE0 \| G` | High Light (A) | Low Light (B) |
+| 2 | `0xE0 \| G2` | Low Light (B) | Low Light (B) |
+| 3 | `0xE8` | High Light (A) | Low Light (B) |
+| 4 | `0x0A` | High Light (A) | Low Light (B) |
+
+The retail builds switch the table only when they enter or leave register set 2. In Hello Kitty the register-set switch (bank `0x04`) still builds the right table, and the camera screen rebuilds it with B = 4 on the next frame, so the right table lasts about one frame; with G2 = 5 (a gain probe that ends on G = 2 or 3) B = 4 matches no gain code and every register set takes High Light, register set 2 included (C, code).
 
 **The prototype `DEBAGAME` (C for the code, I for the order of the versions; §18.13, §18.14).** It has none of the mechanism above: one register set (2-D edge, G = 4, offset `0x8B` = −0.35 V), no register-set switch, coarse exposure steps (x 0.5 to x 2), and exposures never below `0x0021` ("below `0x21` is unusable" in its source; its recording on camera 1 never goes below `0x0022`). Its ROM carries plain-text leftovers of the developers' sensor source with Japanese comments, in banks `0x1E-0x27`, and they show the idea in an earlier form:
 
