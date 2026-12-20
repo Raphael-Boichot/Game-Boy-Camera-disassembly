@@ -44,8 +44,6 @@ So it is a **sanity check of the stored calibration**: the sensor measured now, 
 
 **With a factory-fresh save, in the core (C for the bytes and the rule, I for the sensor model's readings; `tools/jp/calib_screens_core.py`, the README figure).** A factory-fresh save as it is (tolerance `1B 13`, stored GAIN8 / GAINA `78` / `6A`), lens covered: the model reads `7C` / `6A`, differences `-04` / `+00`, **OK**. The same save with the vector of `CE10245109`'s calibration in intense light (stored `BD` / `B3`): differences `+41` / `+49`, beyond `1B` / `13`, **NG**. In light (22 lx at the sensor face, a room at 300 lx under incandescent light) the factory save itself fails: the verdict comes after about 2,600 frames instead of about 875 in the dark, and it is **NG**, which agrees with the owner's rule that the check is made lens covered. No test on a real camera is needed (owner's verdict: the sensor model replaces the tests on real cameras).
 
-**Earlier text corrected.** This section used to say that the tolerance bytes are printed next to GAIN8 and the stored references next to GAINA, that STORE / PLEASE WAIT appears on ordinary boots, that the check is "a superset" of the calibration, and that BGB never shows the verdict. The screen code (`0A:6AB6-6B20`) and the BGB runs above show the layout given here; STORE / PLEASE WAIT appears only for the factory calibration; the check does not calibrate; the verdict comes after about 3,900 frames.
-
 ### Second hidden combo (Select+Start+Up) — RESOLVED: "erase ALL photos?" shortcut in the *erase* album
 
 **Short answer.** Select+Start+Up is a hidden shortcut that exists **only on the "erase a photo"

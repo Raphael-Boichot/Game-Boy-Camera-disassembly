@@ -167,19 +167,19 @@ The project notes (formerly one README) are split into one file per section; the
 | 18.14 | &nbsp;&nbsp;[The prototype's sensor source, left as plain text in its ROM](18_sensor_registers.md#1814-the-prototypes-sensor-source-left-as-plain-text-in-its-rom-) | `18_sensor_registers.md` |
 | 18.15 | &nbsp;&nbsp;[Why the vector has 12 bytes for 5 bands, and which gain each band uses](18_sensor_registers.md#1815-why-the-vector-has-12-bytes-for-5-bands-and-which-gain-each-band-uses-) | `18_sensor_registers.md` |
 | 18.16 | &nbsp;&nbsp;[The raw sensor-bus captures: timing, and the cores' model (C, real)](18_sensor_registers.md#1816-the-raw-sensor-bus-captures-timing-and-the-cores-model--c-real) | `18_sensor_registers.md` |
-| 19 | [How the camera drives its sensor: a guide to the registers, the offset search, the calibration vector and the auto-exposure](19_sensor_guide.md#19-how-the-camera-drives-its-sensor-a-guide-to-the-registers-the-offset-search-the-calibration-vector-and-the-auto-exposure) | `19_sensor_guide.md` |
-| 19.1 | &nbsp;&nbsp;[The chain: CPU, MAC-GBD, sensor](19_sensor_guide.md#191-the-chain-cpu-mac-gbd-sensor) | `19_sensor_guide.md` |
-| 19.2 | &nbsp;&nbsp;[The registers that matter](19_sensor_guide.md#192-the-registers-that-matter) | `19_sensor_guide.md` |
-| 19.3 | &nbsp;&nbsp;[The measuring trick: 12 pixels and a flat matrix (C)](19_sensor_guide.md#193-the-measuring-trick-12-pixels-and-a-flat-matrix-c) | `19_sensor_guide.md` |
-| 19.4 | &nbsp;&nbsp;[The offset search, step by step (C)](19_sensor_guide.md#194-the-offset-search-step-by-step-c) | `19_sensor_guide.md` |
+| 19 | [The Game Boy Camera and its sensor: how the camera drives the M64282FP, and how to do the same](19_sensor_guide.md#19-the-game-boy-camera-and-its-sensor-how-the-camera-drives-the-m64282fp-and-how-to-do-the-same) | `19_sensor_guide.md` |
+| 19.1 | &nbsp;&nbsp;[The camera in a nutshell](19_sensor_guide.md#191-the-camera-in-a-nutshell) | `19_sensor_guide.md` |
+| 19.2 | &nbsp;&nbsp;[The hardware: CPU, MAC-GBD, sensor](19_sensor_guide.md#192-the-hardware-cpu-mac-gbd-sensor) | `19_sensor_guide.md` |
+| 19.3 | &nbsp;&nbsp;[The one measurement: a flat matrix and 12 pixels (C, code)](19_sensor_guide.md#193-the-one-measurement-a-flat-matrix-and-12-pixels-c-code) | `19_sensor_guide.md` |
+| 19.4 | &nbsp;&nbsp;[The offset search, step by step (C, code and hardware)](19_sensor_guide.md#194-the-offset-search-step-by-step-c-code-and-hardware) | `19_sensor_guide.md` |
 | 19.5 | &nbsp;&nbsp;[The calibration vector (C for the layout, I for the meaning)](19_sensor_guide.md#195-the-calibration-vector-c-for-the-layout-i-for-the-meaning) | `19_sensor_guide.md` |
-| 19.6 | &nbsp;&nbsp;[The factory calibration (C)](19_sensor_guide.md#196-the-factory-calibration-c) | `19_sensor_guide.md` |
-| 19.7 | &nbsp;&nbsp;[The auto-exposure in live view (C)](19_sensor_guide.md#197-the-auto-exposure-in-live-view-c) | `19_sensor_guide.md` |
-| 19.8 | &nbsp;&nbsp;[What the calibration is for: register sets that join without a jump (I, with real-camera evidence)](19_sensor_guide.md#198-what-the-calibration-is-for-register-sets-that-join-without-a-jump-i-with-real-camera-evidence) | `19_sensor_guide.md` |
-| 19.9 | &nbsp;&nbsp;[Before the retail code: the prototype's own sensor source (C for the code, I for the order of the versions)](19_sensor_guide.md#199-before-the-retail-code-the-prototypes-own-sensor-source-c-for-the-code-i-for-the-order-of-the-versions) | `19_sensor_guide.md` |
-| 19.10 | &nbsp;&nbsp;[The former open points (all settled)](19_sensor_guide.md#1910-the-former-open-points-all-settled-) | `19_sensor_guide.md` |
-| 19.12 | &nbsp;&nbsp;[A realistic sensor in the core (the model I, its checks C)](19_sensor_guide.md#1912-a-realistic-sensor-in-the-core--the-model-i-its-checks-c) | `19_sensor_guide.md` |
+| 19.6 | &nbsp;&nbsp;[The factory calibration and the fast calibration sanity check (C, code, BGB and hardware)](19_sensor_guide.md#196-the-factory-calibration-and-the-fast-calibration-sanity-check-c-code-bgb-and-hardware) | `19_sensor_guide.md` |
+| 19.7 | &nbsp;&nbsp;[The boot re-calibration (C, code and hardware)](19_sensor_guide.md#197-the-boot-re-calibration-c-code-and-hardware) | `19_sensor_guide.md` |
+| 19.8 | &nbsp;&nbsp;[The live view: metering, auto-exposure, bands and the dither matrix (C, code, BGB and hardware)](19_sensor_guide.md#198-the-live-view-metering-auto-exposure-bands-and-the-dither-matrix-c-code-bgb-and-hardware) | `19_sensor_guide.md` |
+| 19.9 | &nbsp;&nbsp;[The other builds: international, Gold, Hello Kitty, and the prototype's own source](19_sensor_guide.md#199-the-other-builds-international-gold-hello-kitty-and-the-prototypes-own-source) | `19_sensor_guide.md` |
+| 19.10 | &nbsp;&nbsp;[What the sensor model settled in place of real-camera tests](19_sensor_guide.md#1910-what-the-sensor-model-settled-in-place-of-real-camera-tests) | `19_sensor_guide.md` |
 | 19.11 | &nbsp;&nbsp;[Glossary](19_sensor_guide.md#1911-glossary) | `19_sensor_guide.md` |
+| 19.12 | &nbsp;&nbsp;[A realistic sensor in the core (the model I, its checks C)](19_sensor_guide.md#1912-a-realistic-sensor-in-the-core-the-model-i-its-checks-c) | `19_sensor_guide.md` |
 | 20 | [TCRF's regional differences, item by item against the ROMs](20_tcrf_regional_differences.md#20-tcrfs-regional-differences-item-by-item-against-the-roms) | `20_tcrf_regional_differences.md` |
 | 21 | [The project against Pan Docs](21_pandocs_crosscheck.md#21-the-project-against-pan-docs) | `21_pandocs_crosscheck.md` |
 | 21.1 | &nbsp;&nbsp;[Agreement (A)](21_pandocs_crosscheck.md#211-agreement-a) | `21_pandocs_crosscheck.md` |
