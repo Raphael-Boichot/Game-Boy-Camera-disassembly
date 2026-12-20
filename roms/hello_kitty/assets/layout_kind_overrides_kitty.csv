@@ -73,10 +73,6 @@ bank,start,end,kind,ev,label,basis
 14,7800,7C00,MAP,I,Leftover_14_7800_Map,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 14,7C00,8000,MAP,I,Leftover_14_7C00_Map,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 16,4000,5800,T_UI,I,Leftover_16_4000_Tiles,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-16,7000,7400,MAP,I,Leftover_16_7000_Map,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-16,7400,7800,MAP,I,Leftover_16_7400_Map,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-16,7800,7C00,MAP,I,Leftover_16_7800_Map,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-16,7C00,8000,MAP,I,Leftover_16_7C00_Map,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 18,7001,8000,T_UI,I,Leftover_18_7001,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 1B,69A2,6A00,MAP,I,Leftover_1B_69A2,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 1B,6AA2,6B00,MAP,I,Leftover_1B_6AA2,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
@@ -91,12 +87,6 @@ bank,start,end,kind,ev,label,basis
 22,7FE0,8000,MAP,I,Leftover_22_7FE0,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 23,6C70,6D50,MAP,I,Leftover_23_6C70,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 26,7A60,7C20,MAP,I,Leftover_26_7A60,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-2F,61E0,63F0,T_UI,I,Leftover_2F_61E0_Tiles,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-2F,63F0,6520,T_UI,C,Leftover_2F_61E0_Tiles,seen in VRAM tile memory while the core corpora were replayed (tools/kitty_display_track.py)
-2F,6520,6530,T_UI,I,Leftover_2F_61E0_Tiles,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-2F,6530,6790,T_UI,C,Leftover_2F_61E0_Tiles,seen in VRAM tile memory while the core corpora were replayed (tools/kitty_display_track.py)
-2F,6790,67A0,T_UI,I,Leftover_2F_61E0_Tiles,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-2F,67A0,67B0,T_UI,C,Leftover_2F_61E0_Tiles,seen in VRAM tile memory while the core corpora were replayed (tools/kitty_display_track.py)
 31,7CB0,7EF0,MAP,I,Leftover_31_7CB0,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 31,7EF0,8000,MAP,C,Src_31_7EF0_Mode02_TakePhotos_State01,"loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)"
 33,6C40,6E50,T_UI,I,Leftover_33_6C40_Tiles,hand reading of the bytes (assets/leftover_kinds_kitty.csv)

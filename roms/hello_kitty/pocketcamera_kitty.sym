@@ -1936,10 +1936,10 @@
 15:7c00 Map_15_7C00_Mode03_ViewAlbum_State03
 16:4000 Leftover_16_4000_Tiles
 16:5800 Gfx_16_5800_Mode04_PlayMenu_State00
-16:7000 Leftover_16_7000_Map
-16:7400 Leftover_16_7400_Map
-16:7800 Leftover_16_7800_Map
-16:7c00 Leftover_16_7C00_Map
+16:7000 Map_16_7000_PhotoTrain_Page0
+16:7400 Map_16_7400_PhotoTrain_Page1
+16:7800 Map_16_7800_PhotoTrain_Page2
+16:7c00 Map_16_7C00_PhotoTrain_Page3
 17:4000 Gfx_17_4000_Photos_LoadPage8
 17:5800 Gfx_17_5800_Mode01_MainMenu_State00
 17:7000 Gfx_17_7000_Mode08_ExchangePhotoTrain_State00
@@ -2095,7 +2095,7 @@
 2e:7e40 Map_2E_7E40_Mode00_BootAndTitle_State06
 2f:4000 Frame_2F_4000_Mode02_TakePhotos_State01
 2f:5c00 Gfx_2F_5C00_Mode02_TakePhotos_State08
-2f:61e0 Leftover_2F_61E0_Tiles
+2f:61e0 Gfx_2F_61E0_Mode09_ExchangeCommunicating_State0C
 2f:67b0 Gfx_2F_67B0_Mode06_Printing_State18
 2f:6970 Gfx_2F_6970_Mode06_Printing_State18
 2f:69c0 Map_2F_69C0_Mode14_MessageScreen_State01

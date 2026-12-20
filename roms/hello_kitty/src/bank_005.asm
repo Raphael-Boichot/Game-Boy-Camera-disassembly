@@ -6768,8 +6768,8 @@ Src_05_68D7_Mode02_TakePhotos_State01::
     db BANK(Gfx_2D_4000_Mode11_StrawberryChannel_State07)
     dw Gfx_33_7210_Mode02_TakePhotos_State01 + $4D0
     db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
-    dw Leftover_2F_61E0_Tiles + $200
-    db BANK(Leftover_2F_61E0_Tiles)
+    dw Gfx_2F_61E0_Mode09_ExchangeCommunicating_State0C + $200
+    db BANK(Gfx_2F_61E0_Mode09_ExchangeCommunicating_State0C)
     dw Gfx_33_7210_Mode02_TakePhotos_State01 + $228
     db BANK(Gfx_33_7210_Mode02_TakePhotos_State01)
     dwb Gfx_2C_7CD0_Mode02_TakePhotos_State01

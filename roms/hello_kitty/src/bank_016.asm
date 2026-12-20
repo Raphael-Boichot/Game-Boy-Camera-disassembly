@@ -195,45 +195,49 @@ Gfx_16_5800_Mode04_PlayMenu_State00::
     INCBIN "data/bank_16/Gfx_16_5800_Mode04_PlayMenu_State00.2bpp" ; $5800, 6144 bytes
 
 ; ================================================================================================================
-; Leftover_16_7000_Map
+; Map_16_7000_PhotoTrain_Page0
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 1024 bytes (16:7000-73FF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
-Leftover_16_7000_Map::
-    INCBIN "data/bank_16/Leftover_16_7000_Map.tilemap" ; $7000, 1024 bytes
+; C: the map of photo-train page 0: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16
+; at word 0 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to
+; $9800 in Mode08_State00 (code); read in the core link runs ...
+Map_16_7000_PhotoTrain_Page0::
+    INCBIN "data/bank_16/Map_16_7000_PhotoTrain_Page0.tilemap" ; $7000, 1024 bytes
 
 ; ================================================================================================================
-; Leftover_16_7400_Map
+; Map_16_7400_PhotoTrain_Page1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 1024 bytes (16:7400-77FF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
-Leftover_16_7400_Map::
-    INCBIN "data/bank_16/Leftover_16_7400_Map.tilemap" ; $7400, 1024 bytes
+; C: the map of photo-train page 1: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16
+; at word 1 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to
+; $9800 in Mode08_State00 (code); read only in forced runs so far (a giver ...
+Map_16_7400_PhotoTrain_Page1::
+    INCBIN "data/bank_16/Map_16_7400_PhotoTrain_Page1.tilemap" ; $7400, 1024 bytes
 
 ; ================================================================================================================
-; Leftover_16_7800_Map
+; Map_16_7800_PhotoTrain_Page2
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 1024 bytes (16:7800-7BFF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
-Leftover_16_7800_Map::
-    INCBIN "data/bank_16/Leftover_16_7800_Map.tilemap" ; $7800, 1024 bytes
+; C: the map of photo-train page 2: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16
+; at word 2 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to
+; $9800 in Mode08_State00 (code); read only in forced runs so far (a giver ...
+Map_16_7800_PhotoTrain_Page2::
+    INCBIN "data/bank_16/Map_16_7800_PhotoTrain_Page2.tilemap" ; $7800, 1024 bytes
 
 ; ================================================================================================================
-; Leftover_16_7C00_Map
+; Map_16_7C00_PhotoTrain_Page3
 ; -- cross-references, generated from the code --
 ; Data: tile map, 32 rows of 32 (1024 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 1024 bytes (16:7C00-7FFF), a BG map of 32 x 32 by its layout (rows of 32 bytes, 20 columns used, the
-; rest $FF: tile number 255, the $FF runs are map data, owner); no run reads it and no code names it
-Leftover_16_7C00_Map::
-    INCBIN "data/bank_16/Leftover_16_7C00_Map.tilemap" ; $7C00, 1024 bytes
+; C: the map of photo-train page 3: PhotoTrain_LoadPageMap (06:6134) copies $260 bytes (19 rows of 32) from bank $16
+; at word 3 of PhotoTrain_LoadPageMap_Tbl6129 ($7000 / $7400 / $7800 / $7C00, page = [wMode07_StateTable_D9FC]) to
+; $9800 in Mode08_State00 (code); read only in forced runs so far (a giver ...
+Map_16_7C00_PhotoTrain_Page3::
+    INCBIN "data/bank_16/Map_16_7C00_PhotoTrain_Page3.tilemap" ; $7C00, 1024 bytes

@@ -32,17 +32,18 @@ Gfx_2F_5C00_Mode02_TakePhotos_State08::
     INCBIN "data/bank_2f/Gfx_2F_5C00_Mode02_TakePhotos_State08.2bpp" ; $5C00, 1504 bytes
 
 ; ================================================================================================================
-; Leftover_2F_61E0_Tiles
+; Gfx_2F_61E0_Mode09_ExchangeCommunicating_State0C
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 93 tiles (1488 bytes, INCBIN)
 ; Shown on: mode $02 state $00, mode $02 state $04, mode $02 state $09, mode $02 state $0B, mode $02 state $0D,
 ;     mode $03 state $04 (+ 18 more)
 ; Listed in: Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================
-; I: leftover: 512 bytes (2F:61E0-63DF), 32 tiles, white kana and icons on black, drawn as 2bpp tiles; their $FF rows
-; are black; no run reads them and no code names them
-Leftover_2F_61E0_Tiles::
-    INCBIN "data/bank_2f/Leftover_2F_61E0_Tiles.2bpp" ; $61E0, 1488 bytes
+; C: 32 tiles (2F:61E0-63DF, white kana and icons on black) inside the tile set of frame record $28: record $28 of the
+; frame table 05:69E7 is {2F:5FF0 tiles, 35:7C40 map}, and FrameRec_LoadTilesScreenOff (00:0942) copies its $5E0 bytes
+; (2F:5FF0-65CF) to $8A00 when Mode09_State0C (06:6B44, ld a,$28) ...
+Gfx_2F_61E0_Mode09_ExchangeCommunicating_State0C::
+    INCBIN "data/bank_2f/Gfx_2F_61E0_Mode09_ExchangeCommunicating_State0C.2bpp" ; $61E0, 1488 bytes
 
 ; ================================================================================================================
 ; Gfx_2F_67B0_Mode06_Printing_State18
