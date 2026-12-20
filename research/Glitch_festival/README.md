@@ -2,7 +2,16 @@
 
 The goal: find conditions to make the Game Boy Camera crash from inputs or particular SRAM files or both.
 
-Result: only crash conditions not able to perform ACE has been found to date. Next in machine generated content
+Result: crashes of every kind from a crafted save (entry 03), and — confirmed in BGB — **arbitrary code execution from SRAM**:
+the out-of-range hot-spot EFFECT dispatch can be made to jump into the camera's own battery SRAM and run chosen instructions
+(entry 03, `ACE_SRAM_POC/`). Every glitch is reached by a fully valid save and normal play.
+
+## Threat model
+
+The Game Boy Camera is a local, single-player device with no network: it takes outside data only from its sensor, the link cable
+and its battery-backed SRAM. A crash or even the code-execution path of entry 03 therefore matters only to someone who deliberately
+loads a **foreign (crafted) save**, above all in an emulator; a camera played normally cannot write or reach these values. The
+interest is in understanding the ROM, not in a remotely reachable vulnerability.
 
 -----------------------------------------------------------------
 
@@ -23,7 +32,7 @@ plus `tools/make_glitch_saves.py`, which builds one ready-to-play save per glitc
 |---|---|---|---|---|
 | 01 | photo tag `F54` (+ echo `FB0`): border number, 0-18 legal | `$12` puts the Album B frame on an ordinary photo (No. 19); `$13-$FF` garbage frames No. 20-255 from ROM/RAM bytes read as tiles; garbled digits past 99; the picker then walks the garbage values by hand and saves them | none found (JP, international, Gold: 694 BGB runs; print in the core) | [`01_border_number.md`](01_border_number.md) |
 | 02 | photo state vector `$11B2` (+ echo `$11D7`): photo number per slot | duplicates and junk count as photos; every photo number with no entry shows **slot 1** (ghosts, up to 30 copies); junk fills the album ("film full"); deleting a real photo brings back a hidden duplicate; a shot saved as photo 30 becomes photo 1 after a reboot | none found (JP, 109 BGB runs) | [`02_photo_vector.md`](02_photo_vector.md) |
-| 03 | photo tag `F4F-F53` (hot-spot JUMP, raw slot index) and `F4A-F4E` (hot-spot EFFECT, 0-6 legal) | a jump to a junk entry, to WRAM past the vector (`wMode`, `wCoroFlag`…) or to a raw byte ≥ `$80` lands on Album B stock pictures or garbage "photos"; an effect byte `$10-$7E` (or `+$80`) is dispatched through the bytes after a 17-word jump table | **yes**: effect bytes give soft resets, CPU running RAM/VRAM, hangs and a corrupted game mode (`$3D`); jumps never crash (JP, 283 BGB runs) | [`03_hotspot_jump_and_effect.md`](03_hotspot_jump_and_effect.md) |
+| 03 | photo tag `F4F-F53` (hot-spot JUMP, raw slot index) and `F4A-F4E` (hot-spot EFFECT, 0-6 legal) | a jump to a junk entry, to WRAM past the vector (`wMode`, `wCoroFlag`…) or to a raw byte ≥ `$80` lands on Album B stock pictures or garbage "photos"; an effect byte `$10-$7E` (or `+$80`) is dispatched through the bytes after a 17-word jump table | **yes, + ACE**: effect bytes give soft resets, CPU running RAM/VRAM, hangs and a corrupted game mode (`$3D`); effects `$5D`/`$DD` jump into SRAM — a crafted save runs chosen code there (confirmed in BGB, `ACE_SRAM_POC/`); jumps never crash (JP, 283 BGB runs) | [`03_hotspot_jump_and_effect.md`](03_hotspot_jump_and_effect.md) |
 | 04 | photo tag `F45-F49` (hot-spot SOUND, 0-63 legal) | the list lookup is unchecked (`$40-$7F` read code as {id, channel}), but the sound engine drops every stray id: silence | no (JP, 161 BGB runs, watchpoints) | [`04_hotspot_sound.md`](04_hotspot_sound.md) |
 | 05 | settings `$1060` (+ echo `$1139`): animation border, 0-18 legal | same unchecked loader as 01 on the animation player: Album B frame (`$12`), garbage frames; the editor's FRAME No. wraps to 7 bits and draws stray glyphs as tens digits from 100 | none found (JP, 240 BGB runs) | [`05_animation_border.md`](05_animation_border.md) |
 

@@ -58,6 +58,37 @@ So one SRAM byte gives the whole range from a harmless no-op to a reset, a hard 
 first real crash of the festival**. All the saves are valid (every block re-signed); the camera reaches them by normal play
 (VIEW → SHOW → HOT-SPOT → A on the hot spot).
 
+## The EFFECT byte runs SRAM bytes: arbitrary code execution (C, BGB + code)
+
+The sweep above records only the *end state* reached from ordinary photo data. Two of its values make the dispatch jump into the
+camera's own **battery SRAM**, and a crafted save can put chosen instructions there. This turns the crash into controlled arbitrary
+code execution (ACE). The proof-of-concept package is `ACE_SRAM_POC/` (`how_to_ACE.md`, `build_probe.py`, three test saves).
+
+**The chain (C, code):**
+
+* Effects `$5D` and `$DD` (and the whole range `$10-$7E`, `+$80` identical) compute `(effect + 1)·2` on 8 bits; for `$5D`/`$DD` that
+  is offset `$BC` into `HotSpot_EffectTbl` (`03:655D`), so the word is read from `03:6619` — not a table entry but the instruction
+  bytes `09 AF` (`add hl,bc`, `xor a`). Read little-endian they are `$AF09`, and `jp hl` jumps there (`effect_handlers_jp.csv`).
+* `$AF09` is in SRAM. Just before `HotSpot_RunEffect`, `HotSpot_LoadTargetPhoto` (`03:652B`) calls `Photo_LoadImage_Far` (`02:4C80`),
+  which selects the target slot's SRAM bank with `rRAMB` at `02:4C97` and copies `$0FB8` bytes from `$A000`. `Far_Call_Return`
+  (`00:08D0`) restores only the caller's ROM bank, **not** `rRAMB`. With the identity vector a JUMP index of `4` loads photo 4
+  (physical slot 5), which leaves **SRAM bank 3** mapped at `$A000-$BFFF` at the moment of the dispatch. Slot 5's tag area is
+  readable at `$AF09` and slot 6 begins at `$B000`; both are attacker-controlled save bytes. `Photo_LoadImage_Far` reads `$A000`
+  with no `rRAMG` enable of its own, so SRAM is readable (and, here, fetchable) on this path.
+
+**Confirmed in BGB (C, BGB, `ACE_SRAM_POC/build_probe.py`):** the probe save places the trampoline `C3 00 B0` (`jp $B000`) at the
+slot-5 tag offset `$F09` (CPU `$AF09`) and the payload `3E 42 EA A0 D4 18 FE` (`ld a,$42`; `ld [$D4A0],a`; `jr $B005`) at the start
+of slot 6 (CPU `$B000`). Played by the normal hot-spot path (`V A R A D D A A`, then A), both `$AF09` and `$B000` executed and WRAM
+`$D4A0` (`wUnusedD4A0`) became `$42`; the CPU then spun in SRAM at `$B005` (the run ends with the PC trapped in the V-Blank handler
+`$0040`, viewer frozen in `0C:04`). The `$5D` and `$DD` probes behaved identically. The control save (legal effect `$00`, same vector
+and payload bytes, no trampoline) left `$D4A0` at `$00` and executed neither address — so the execution is the invalid jump, not the
+save bytes being read some other way.
+
+So entry 03 is not only a crash: a crafted but fully valid save, reached by normal play, gives **controlled code execution from SRAM**
+— the first ACE of the festival. What stays unproven: a run on real hardware (only BGB and the core's mapper model were used; the
+core's `rd()` returns SRAM without testing `ramen`, its `wr()` gates writes on `ramen == $0A`, `coverage/src/gbcov.c`), and a useful
+unrestricted payload — this is a minimal diagnostic primitive, not a finished exploit.
+
 ## Not done
 
 * The other ROMs (international, Gold, Hello Kitty): same dispatch expected (I).

@@ -1,6 +1,6 @@
 # How to test the Game Boy Camera SRAM-execution / ACE hypothesis
 
-**Status: experimental proof of concept; not yet confirmed.** The package contains reproducible battery-save test cases for the Japanese Rev A Game Boy Camera ROM. The target is to determine whether the out-of-range hot-spot EFFECT dispatch can execute bytes stored in the camera's external SRAM. Do not describe this as a working ACE exploit until the execution trace and payload side effect have been observed in BGB (and ideally on real hardware).
+**Status: confirmed in BGB (2026-12-19); not yet tested on real hardware.** The package contains reproducible battery-save test cases for the Japanese Rev A Game Boy Camera ROM, which show that the out-of-range hot-spot EFFECT dispatch executes bytes stored in the camera's external SRAM. Playing the `$DD` and `$5D` probes by the normal hot-spot path, both `$AF09` and `$B000` executed and the payload wrote `$42` to WRAM `$D4A0`; the control (legal effect `$00`, no trampoline) did neither. The result and the merged finding are in the folder's `03_hotspot_jump_and_effect.md`. This is a code-execution primitive, not yet a full exploit, and it has not been run on hardware.
 
 ## 1. What the test is trying to prove
 
@@ -39,10 +39,10 @@ The marker address `$D4A0` is labelled `wUnusedD4A0` in `roms/jp_rev_a/disasm/ra
 - `effect_handlers_jp.csv` maps both `$5D` and `$DD` to table offset `$BC`, source `$03:$6619`, target `$AF09`.
 - The coverage emulator's `rd()` path returns data from the selected SRAM bank without testing `ramen`; its `wr()` path gates SRAM writes on `ramen == $0A` (`coverage/src/gbcov.c`). This supports the read-versus-write distinction in the project's model, but is not by itself a real-hardware test.
 
-### What remains unproven
+### Confirmed and what remains unproven
 
-- No BGB run of these **crafted** saves has yet been reported. The saves are generated and statically checked, but their intended instruction stream has not been observed executing.
-- The fact that `Photo_LoadImage_Far` reads SRAM without first enabling `rRAMG` is strong evidence that the Camera mapper makes SRAM readable in this path. Nevertheless, inspect the actual BGB mapper state and fetched bytes; do not assume a generic MBC rule.
+- **Confirmed in BGB (2026-12-19).** Running the `$DD` and `$5D` probes by the key path below, `$AF09` and `$B000` both executed and WRAM `$D4A0` became `$42`; the CPU then spun in SRAM (the run ends with the PC trapped in the V-Blank handler `$0040`, viewer frozen in `0C:04`). The control save executed neither address and left `$D4A0` at `$00`.
+- Still **not run on real hardware**: BGB and the project's core model both expose SRAM reads on this path (`Photo_LoadImage_Far` reads `$A000` with no `rRAMG` enable of its own), but a hardware test would confirm the mapper really makes the SRAM window fetchable.
 - The earlier sweep results are inconsistent for `$5D` and `$DD`: `results/hotspot/results.json` records `$5D` ending at PC `$0040` (mode `$19`) and `$DD` ending at PC `$AF4A`. The dispatch calculation gives both the same `$AF09` destination, but the EFFECT values leave different carry-flag states after `SLA A` (`$5D` has carry clear; `$DD` has carry set). The bytes at `$AF09` may therefore behave differently if they depend on flags. The POC trampoline `JP $B000` is unconditional, so it should ignore that difference once reached. Test both variants rather than assuming they are equivalent.
 - An SRAM bank change by an interrupt or other code between the target-photo load and the indirect jump should be checked in BGB. The normal call path does not restore `rRAMB`, but a live trace should still verify the selected bank at the moment of instruction fetch.
 - Execution from SRAM, if demonstrated, establishes a code-execution primitive. It does not by itself establish a useful unrestricted payload, persistence, or a full-featured exploit.
