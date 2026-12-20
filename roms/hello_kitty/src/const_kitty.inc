@@ -89,7 +89,7 @@ DEF SFX1_EXCHANGE_COMMUNICATING_17 EQU $17 ; I sfx1: every site in Mode09
 DEF SFX1_19                    EQU $19 ; C sfx1: an effect id of channel sfx1
 DEF SFX1_1A                    EQU $1a ; C sfx1: an effect id of channel sfx1
 DEF SFX1_1D                    EQU $1d ; C sfx1: an effect id of channel sfx1
-DEF SFX1_EXCHANGE_1E           EQU $1e ; I sfx1: every site in Mode07
+DEF SFX1_EXCHANGE_1E           EQU $1e ; C sfx1: every site in Mode07 (07:02 Exchange: give or receive, Left / Right between the two items)
 DEF SFX1_20                    EQU $20 ; C sfx1: an effect id of channel sfx1
 DEF SFX1_23                    EQU $23 ; C sfx1: an effect id of channel sfx1
 DEF SFX1_28                    EQU $28 ; C sfx1: an effect id of channel sfx1
@@ -97,9 +97,9 @@ DEF SFX1_29                    EQU $29 ; C sfx1: an effect id of channel sfx1
 DEF SFX1_2A                    EQU $2a ; C sfx1: an effect id of channel sfx1
 DEF SFX1_2F                    EQU $2f ; C sfx1: an effect id of channel sfx1
 DEF SFX1_31                    EQU $31 ; C sfx1: an effect id of channel sfx1
-DEF SFX1_MENU07_34             EQU $34 ; I sfx1: every site in Menu07
+DEF SFX1_MENU07_34             EQU $34 ; C sfx1: every site in Menu07_CursorUpdate (Left / Right on the slide-show settings 12:01); request
 DEF SFX1_35                    EQU $35 ; C sfx1: an effect id of channel sfx1
-DEF SFX1_TAKE_PHOTOS_36        EQU $36 ; I sfx1: every site in TakePhotos
+DEF SFX1_TAKE_PHOTOS_36        EQU $36 ; C sfx1: every site in TakePhotos (02:01, the lens picker: Up / Down); requested and heard in a BGB
 DEF SFX1_38                    EQU $38 ; C sfx1: an effect id of channel sfx1
 DEF SFX1_3A                    EQU $3a ; C sfx1: an effect id of channel sfx1
 DEF SFX1_3C                    EQU $3c ; C sfx1: an effect id of channel sfx1

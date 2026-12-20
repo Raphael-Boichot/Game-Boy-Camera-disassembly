@@ -303,7 +303,7 @@ Gfx_1C_58A0_Mode0C_State02_Setup::
 ; Data: 2bpp tiles, 32 tiles (512 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphics: the 8 extra hot-spot effect icons (32 tiles); on screen only in runs that force the effect
+; C: TCRF unused graphics: the 8 extra hot-spot effect icons (32 tiles); on screen only in runs that force the effect
 ; number above 7 (README 16.8, 16.24). L3 pass: copied to VRAM with the block around it (read in BGB in 33 replay(s)
 ; of the organic corpus, modes 0F) but never displayed, as TCRF says; the ...
 Unused_TCRF_HotSpotEffectIcons_Extra_Gfx::

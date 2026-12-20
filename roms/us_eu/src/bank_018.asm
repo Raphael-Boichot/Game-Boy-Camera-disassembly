@@ -61,7 +61,7 @@ Gfx_18_5470_Mode1E_State00_Init::
 ; Data: 2bpp tiles, 6 tiles (96 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: film roll with a B for the margin-print option (6 tiles); loaded with the option screen but
+; C: TCRF unused graphic: film roll with a B for the margin-print option (6 tiles); loaded with the option screen but
 ; never stably on screen (README 16.24). L3 pass: copied to VRAM with the block around it (read in BGB in 1 replay(s)
 ; of the organic corpus, modes 1E) but never displayed, as TCRF says; ...
 Unused_TCRF_MarginPrint_BFilmRoll_Gfx::
@@ -100,7 +100,7 @@ Gfx_18_5C70_Mode1E_State00_Init::
 ; Data: 2bpp tiles, 12 tiles (192 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: outlined Japanese text of the margin-print option (12 tiles); never stably on screen (README
+; C: TCRF unused graphic: outlined Japanese text of the margin-print option (12 tiles); never stably on screen (README
 ; 16.24). L3 pass: copied to VRAM with the block around it (read in BGB in 1 replay(s) of the organic corpus, modes
 ; 1E) but never displayed, as TCRF says; the verdict stays final I; L3 ...
 Unused_TCRF_MarginPrint_OutlinedText_Gfx::

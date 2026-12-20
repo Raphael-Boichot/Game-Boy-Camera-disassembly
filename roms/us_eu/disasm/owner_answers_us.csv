@@ -1,0 +1,4 @@
+key,item,label_on_the_page,owner_answer,owner_confidence,time_utc
+names_g1_5,84 names as in the Japanese ROM,"names review of 2026-12-20 (ROADMAP item 23), group 6",as the Japanese groups 1-5 (the 7 TCRF graphics C),,2026-12-20T13:46
+names_g6,"46 names of this build (16 dead routines, 30 unused data blocks)","names review of 2026-12-20 (ROADMAP item 23), group 6",keep I,,2026-12-20T13:46
+names_g9,55 unused RAM bytes tagged U,"names review of 2026-12-20 (ROADMAP item 23), group 9",keep U,,2026-12-20T13:46

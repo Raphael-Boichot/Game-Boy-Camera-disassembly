@@ -352,8 +352,9 @@ Gfx_0D_7000_FillPatternTiles::
 ; Data: 2bpp tiles, 24 tiles (384 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: the four kanji 中 前 後 持 as one strip of 16 tiles; pixel match against the TCRF image (15 of
-; 16 unique); never on screen (README 16.24)
+; C: TCRF unused graphic: the four kanji 中 前 後 持 as one strip of 16 tiles; pixel match against the TCRF image (15 of
+; 16 unique); never on screen (README 16.24); owner 2026-12-20 (names review, group 3): C, TCRF and the BGB display
+; check agree that it is never shown
 Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx::
     INCBIN "data/bank_0d/Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx.2bpp" ; $7660, 384 bytes
 

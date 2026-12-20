@@ -24,9 +24,9 @@ Bank pictures of the unresolved data: `sym_unconclusive_banks/bank_BB.png` (ever
 | arrow drawing | 0 | 0 | which cursor / arrow each routine draws |
 | dead code | 0 | 0 | whether the code or data is truly unused, or for a TCRF graphic the owner's check of the match |
 
-Not counted above: 102 rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C for the four ball-head frames) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.
+Not counted above: 95 rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C for the four ball-head frames) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.
 
-## settled as unused, final I (102)
+## settled as unused, final I (95)
 
 _Why not doubtful:_ the name and the kind are not in question and no reader can exist; nothing more can be learnt about them.
 
@@ -78,13 +78,6 @@ _Why not doubtful:_ the name and the kind are not in question and no reader can 
 | 0A:4C53 | `Unused_Cam_PixelTest_Bit3Count` | 25 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 0A:7CE6 | `Unused_Cam_FarStub_GainProbe` | 6 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 0A:7CEC | `Unused_Cam_FarStub_FactoryMeasure1` | 6 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
-| 0D:7660 | `Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx` | 384 | dead code | never on screen in organic runs (README 16.24); TCRF match confirmed by the owner by eye (owner_answers_jp.csv) |
-| 15:4480 | `Unused_TCRF_JapaneseMenuTile_CircledX_Gfx` | 16 | dead code | on screen only in forced runs (README 16.24); TCRF match confirmed by the owner by eye |
-| 15:4500 | `Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx` | 16 | dead code | never on screen in organic runs, on screen only in forced runs (README 16.24); TCRF match confirmed by the owner by eye |
-| 15:4580 | `Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx` | 16 | dead code | never on screen in organic runs, on screen only in forced runs (README 16.24); TCRF match confirmed by the owner by eye |
-| 18:5A50 | `Unused_TCRF_MarginPrint_BFilmRoll_Gfx` | 96 | dead code | loaded with the option screen, never stably on screen (README 16.24); TCRF match confirmed by the owner by eye |
-| 18:5F90 | `Unused_TCRF_MarginPrint_OutlinedText_Gfx` | 192 | dead code | never stably on screen (README 16.24); TCRF match confirmed by the owner by eye |
-| 1C:5920 | `Unused_TCRF_HotSpotEffectIcons_Extra_Gfx` | 512 | dead code | on screen only when the effect number is forced above 7 (README 16.8, 16.24); TCRF match confirmed by the owner by eye |
 | 1F:46DD | `Unused_Sfx1_Init_46DD` | 8 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv; no sound-effect table lists it |
 | 1F:4A61 | `Unused_Sfx1_Step_4A61` | 8 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv; no sound-effect table lists it |
 | 1F:4FBC | `Unused_Snd_SetFreeze` | 6 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv and the trace has 0 unresolved indirect jumps |

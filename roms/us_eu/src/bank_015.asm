@@ -23,7 +23,7 @@ Gfx_15_4000_MainMenu_LoadBackground::
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: the circled X tile of the Japanese main-menu bank (copy 1 of 3, same tile at 15:4500 and
+; C: TCRF unused graphic: the circled X tile of the Japanese main-menu bank (copy 1 of 3, same tile at 15:4500 and
 ; 15:4580); on screen only in forced runs (README 16.24). L3 pass: copied to VRAM with the block around it (read in
 ; BGB in 203 replay(s) of the organic corpus, modes 00) but never displayed, ...
 Unused_TCRF_JapaneseMenuTile_CircledX_Gfx::
@@ -46,7 +46,7 @@ Gfx_15_4490_MainMenu_LoadBackground_Cont::
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: circled X, copy 2 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
+; C: TCRF unused graphic: circled X, copy 2 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
 ; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; L3 unref:
 ; no routine of this build names it; evidence I: the Japanese label ...
 Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx::
@@ -69,7 +69,7 @@ Gfx_15_4510_MainMenu_LoadBackground_Cont::
 ; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: TCRF unused graphic: circled X, copy 3 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
+; C: TCRF unused graphic: circled X, copy 3 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
 ; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; L3 unref:
 ; no routine of this build names it; evidence I: the Japanese label ...
 Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx::

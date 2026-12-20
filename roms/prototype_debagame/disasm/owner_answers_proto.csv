@@ -1,0 +1,3 @@
+key,item,label_on_the_page,owner_answer,owner_confidence,time_utc
+names_g8,"1,075 leftovers (copies of older builds, load records, PC memory, assembler source text)","names review of 2026-12-20 (ROADMAP item 23), group 8",keep I,,2026-12-20T13:46
+names_g9,"37 RAM names (28 after the routines that touch them, 9 from the developers' symbol tables)","names review of 2026-12-20 (ROADMAP item 23), group 9",keep I,,2026-12-20T13:46

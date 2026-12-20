@@ -100,3 +100,9 @@ snd_sfx1_3D_review,channel-1 effect $3D,sound review page of 2026-10-18 (by ear;
 snd_sfx1_3E_review,channel-1 effect $3E,sound review page of 2026-10-18 (by ear; moved here from roms/jp_rev_a/experiments/sound_review/ on 2026-10-26),Player death jingle in space fever,,2026-10-18T20:04
 snd_music_08_review,song $08,sound review page of 2026-10-18 (by ear; moved here from roms/jp_rev_a/experiments/sound_review/ on 2026-10-26),"Before / after batch printing mode (image selection menu), waiting loop music.",,2026-10-18T20:04
 snd_music_47_review,song $47,sound review page of 2026-10-18 (by ear; moved here from roms/jp_rev_a/experiments/sound_review/ on 2026-10-26),Beethoven 5th symphony intro,,2026-10-18T20:04
+names_g1,"40 never-run code names (Unused_*, *_Dead)","names review of 2026-12-20 (ROADMAP item 23), group 1",keep I,,2026-12-20T13:46
+names_g2,"12 data blocks nobody reads (tables, MAIN PASS string, Album B footer, stray bytes)","names review of 2026-12-20 (ROADMAP item 23), group 2",keep I,,2026-12-20T13:46
+names_g3,"7 TCRF unused graphics (0D:7660, 15:4480 / 4500 / 4580, 18:5A50, 18:5F90, 1C:5920)","names review of 2026-12-20 (ROADMAP item 23), group 3",C (TCRF and the BGB display check agree),,2026-12-20T13:46
+names_g4,"16 tile blocks no copy reads (TileGap_*, 0D:7000, 0C:5800, 14:4000, two sheet tails)","names review of 2026-12-20 (ROADMAP item 23), group 4",show me 0D:7000 and 0C:5800 (pictures sent; the tags stay I until the answer),,2026-12-20T13:46
+names_g5,12 map rows never copied and unused maps,"names review of 2026-12-20 (ROADMAP item 23), group 5",keep I,,2026-12-20T13:46
+names_g9,55 unused RAM bytes tagged U,"names review of 2026-12-20 (ROADMAP item 23), group 9",keep U,,2026-12-20T13:46
