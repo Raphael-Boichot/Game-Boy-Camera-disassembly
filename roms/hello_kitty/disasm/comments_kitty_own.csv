@@ -761,13 +761,102 @@ bank,addr,place,label,tag,text
 04,49E0,header,Cam_CalibSanityCheck_Measure_Far,C,Hello Kitty Pocket Camera: Far wrapper of Cam_CalibSanityCheck_Measure.
 04,49F2,header,Cam_BuildDitherMatrix_Far,C,Hello Kitty Pocket Camera: Far wrapper of 04:4CF8; renamed with 04:4CF8; was Cam_LoadRegisterSet_Far.
 04,49F8,header,Cam_PopcountLevelByIndex,C,"Hello Kitty Pocket Camera: Level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E."
+04,49F8,step,Cam_PopcountLevelByIndex,C,"A = the BRIGHTNESS index 1-16: the setpoint is entry A - 1 of the 16-byte table that follows (12, 24 ... 192), then the auto-exposure step."
 04,4A17,header,Cam_ApplyEffectOrFrame,C,"Hello Kitty Pocket Camera: A bit 7 set: CameraFrame_RunType (bank 7, the camera frames); else Cam_DispatchEffect (the image effects)."
 04,4A26,header,Cam_DispatchEffect_Far,C,Hello Kitty Pocket Camera: Far wrapper of Cam_DispatchEffect.
 04,4A2C,header,Cam_Calib_ValidityCheck_Far,C,Hello Kitty Pocket Camera: Far wrapper of Cam_Calib_ValidityCheck (keeps the SRAM bank).
 04,4A32,header,Cam_FullCalibration_Far,C,Hello Kitty Pocket Camera: Far wrapper of Cam_FullCalibration.
 04,4A38,header,Cam_LiveInit_Far,C,Hello Kitty Pocket Camera: Far wrapper of Cam_LiveInit.
+04,4A3E,trailing,Cam_MainDispatch,C,"A = the BRIGHTNESS setpoint, from the index by `Cam_PopcountLevelByIndex`; kept on the stack while the frame is metered"
+04,4A49,trailing,Cam_MainDispatch,C,"the read pattern starts at $A320 (tile row 3, column 2)"
+04,4A4F,step,Cam_MainDispatch,C,"Level L = floor(sum / setpoint), by repeated subtraction, capped at 159; the remainder is dropped."
+04,4A86,step,Cam_MainDispatch,C,"L >= 36 (too dark): C = C + (C >> s), saturating at $FFFF."
+04,4AE0,step,Cam_MainDispatch,C,"Register set 0 (H-edge mode, N = 0, VH = 01): C >= $0030 (0.732 ms) goes to register set 1; below $0010 the exposure is held at $0010, the register set's floor."
+04,4AE0,trailing,Cam_MainDispatch,C,HL + $FFD0 carries when C >= $0030
+04,4AE9,trailing,Cam_MainDispatch,C,carries when C >= $0010: no floor needed
+04,4AF0,trailing,Cam_MainDispatch,C,"C < $0010 here, so its high byte is already 0"
+04,4B06,step,Cam_MainDispatch_EnterBand1,C,"C = $0048 (1.10 ms), 1.5 times the $0030 at which register set 0 was left."
+04,4B2C,step,Cam_MainDispatch_Band1,C,"HL + $FFCF carries when C >= $0031 (0.75 ms); below, back to register set 0."
+04,4B30,trailing,Cam_MainDispatch_Band1,C,no carry: C < $0031
+04,4B33,step,Cam_MainDispatch_Band1,C,"HL + $EE00 carries when C >= $1200 (70.3 ms): on to register set 2; below, stay in register set 1."
+04,4B39,trailing,Cam_MainDispatch_Band1,C,"no carry: C < $1200, stay in register set 1"
+04,4B3C,step,Cam_MainDispatch_Band1,C,"Register set 2: gain G2 (`wCamGainAlt`, 4 or 5) in 2-D edge mode, C = $0D80 (52.7 ms), V and O of register set 2 from its boot search."
+04,4B4A,trailing,Cam_MainDispatch_Band1,C,C = $0D80: only the shadow; Cam_MainDispatch_WriteExposure sends it
+04,4B84,step,Cam_MainDispatch_EnterBand0,C,C = $001F (0.47 ms).
+04,4BAA,step,Cam_MainDispatch_Band2,C,"Keep C in BC. HL + $F800 carries when C >= $0800 (31.3 ms); below, back to register set 1."
+04,4BB0,trailing,Cam_MainDispatch_Band2,C,no carry: C < $0800
+04,4BB2,step,Cam_MainDispatch_Band2,C,"HL + $A000 carries when C >= $6000 (375 ms): on to register set 3; below, stay in register set 2."
+04,4BB8,trailing,Cam_MainDispatch_Band2,C,"no carry: C < $6000, stay in register set 2"
+04,4BBB,step,Cam_MainDispatch_Band2,C,"To register set 3: gain code 8, reg 1 = $E8, C = $3500, V / O of register set 3."
+04,4BF7,step,Cam_MainDispatch_Band2,C,"To register set 1: the boot's gain, reg 1 = gain | $E0, C = $0B00, V / O of register set 1."
+04,4C35,step,Cam_MainDispatch_Band3,C,"Keep C in BC. HL + $D800 carries when C >= $2800 (156 ms); below, back to register set 2."
+04,4C3B,trailing,Cam_MainDispatch_Band3,C,no carry: C < $2800
+04,4C3D,step,Cam_MainDispatch_Band3,C,"From $C000 (750 ms): on to register set 4; below, stay in register set 3."
+04,4C3F,trailing,Cam_MainDispatch_Band3,C,HL + $4000 carries when C >= $C000
+04,4C43,trailing,Cam_MainDispatch_Band3,C,C < $C000: stay in register set 3
+04,4C46,step,Cam_MainDispatch_Band3,C,"To register set 4: gain code and reg 1 = $0A, C = $8500, V / O of register set 4; the matrix is kept."
+04,4C75,step,Cam_MainDispatch_Band3,C,"To register set 2: gain code `wCamGainAlt`, reg 1 = it | $E0, C = $4500, V / O of register set 2, matrix rebuilt."
+04,4CB2,step,Cam_MainDispatch_Band4,C,HL + $A000 carries when C >= $6000 (375 ms): stay in register set 4 (C is already capped at $FFFF by `Cam_MainDispatch`).
+04,4CB8,trailing,Cam_MainDispatch_Band4,C,"carry: C >= $6000, stay in register set 4"
+04,4CBA,step,Cam_MainDispatch_Band4,C,"Below $6000: back to register set 3, reg 1 = $E8 (2-D edge, G = 8), C = $8C00 (547 ms), V and O of register set 3. The matrix is kept: register sets 3 and 4 both use `Cam_DitherRamp_ParamsA`."
+04,4CF8,trailing,Cam_BuildDitherMatrix,C,RAM bank $10: the MAC-GBD registers and the matrix at $A006
+04,4E5D,step,Cam_Dither_Flat,C,"The same three thresholds into each of the 16 cells, $A006-$A035."
+04,4F9A,step,Cam_CalibSanityCheck_Measure,C,"Part 1: the 12 offset searches, with the pixel test on tile 8 ($A082)."
+04,4FA5,step,Cam_CalibSanityCheck_Measure,C,"Part 2: the 12 threshold scans, pixel test on tile 0 ($A002); their results are the new vector in `wCamCalibVector`."
+04,4FB0,step,Cam_CalibSanityCheck_Measure,C,|new slot 10 - stored $AFFC| and its sign (RAM bank 2: the primary record).
+04,4FD3,step,Cam_CalibSanityCheck_Measure,C,|new slot 11 - stored $AFFD| and its sign.
+04,4FEF,step,Cam_CalibSanityCheck_Measure,C,Pass when difference 1 <= [$AFF0] and difference 2 <= [$AFF1].
 04,5051,header,Cam_CalibVector_VerifyChecksum,C,"Hello Kitty Pocket Camera: SRAM bank 2: checksum of the 12 bytes from $AFF2 (sum + $0D, xor + $23) compared with the two bytes after them."
+04,5051,trailing,Cam_CalibVector_VerifyChecksum,C,RAM bank 2: the primary record
+04,5058,step,Cam_CalibVector_VerifyChecksum,C,"B = sum, C = xor of the 12 bytes."
+04,506C,trailing,Cam_CalibVector_VerifyChecksum,C,checksum byte 1 = sum + $0D
+04,5070,trailing,Cam_CalibVector_VerifyChecksum,C,checksum byte 2 = xor + $23
+04,5073,step,Cam_CalibVector_VerifyChecksum,C,Compare with the stored bytes $AFFE / $AFFF.
+04,507F,trailing,Cam_CalibVector_VerifyChecksum,C,`hScratchA` = 1: the primary is valid
+04,5085,step,Cam_CalibVector_VerifyChecksum,C,A checksum byte differs: the primary is invalid (`hScratchA` = 0).
+04,5089,step,Cam_CalibVector_VerifyChecksum,C,"B = sum, C = xor of the echo's 12 bytes (RAM bank 8, $BFF2), then its two checksum bytes."
+04,50AB,step,Cam_CalibVector_VerifyChecksum,C,Compare with the stored bytes $BFFE / $BFFF.
+04,50B7,step,Cam_CalibVector_VerifyChecksum,C,Echo valid: echo only -> repair the primary; both -> compare the checksum bytes.
+04,50BE,step,Cam_CalibVector_VerifyChecksum,C,Echo invalid: primary valid -> repair the echo; neither -> A = $FF.
+04,50C5,step,Cam_CalibVector_VerifyChecksum,C,"Both valid: the same checksum bytes -> load the primary, A = 0; different -> A = $FF (the pair is not resolved)."
+04,50D5,step,Cam_CalibVector_VerifyChecksum,C,"Same checksum bytes: load the primary into `wCamCalibVector`, A = 0."
+04,50E4,step,Cam_CalibVector_VerifyChecksum,C,A = $FF: no copy is used; the caller writes the default vector.
+04,50E7,step,Cam_CalibVector_VerifyChecksum,C,"Load the primary (RAM bank 2) into `wCamCalibVector`, its checksum bytes into `hScratchB` / `hScratchC`."
+04,50F4,step,Cam_CalibVector_VerifyChecksum,C,Write them over the echo (RAM bank 8). A = 0.
+04,5103,step,Cam_CalibVector_VerifyChecksum,C,"Echo good, primary bad: load the echo and write it over the primary ($AFF2, bank 2). A = 0."
+04,5110,step,Cam_CalibVector_VerifyChecksum,C,Write them over the primary (RAM bank 2). A = 0.
+04,5178,step,Cam_Calib_BootMeasureSeq,C,The gain probe; the pixel test reads tile 0 ($A002).
+04,5183,step,Cam_Calib_BootMeasureSeq,C,"Search 1 (register set 0): matrix = reference `wCamBootMatrixRef` (chosen by the probe), H-edge mode at the boot gain (reg 1 = gain | $20), C = $0010, reg 7 = $03 (E = 0, V = 3)."
+04,5191,trailing,Cam_Calib_BootMeasureSeq,C,"48 matrix bytes, $A006-$A035"
+04,519B,trailing,Cam_Calib_BootMeasureSeq,C,the capture-start shadow: $A000 = $02 | 1 at each capture
+04,52BA,step,Cam_ExposureBandSelect,C,"One trial: reg 1 = G (N = 0, VH = 00), C = $0010, reg 7 = $05 (V = 5 = 2.5 V), reg 0 = $80, matrix $D5 (2.5 V); then the offset search."
+04,5313,trailing,Cam_ExposureBandSelect,C,capture start: $A000 = $02 | 1
+04,5316,trailing,Cam_ExposureBandSelect,C,wait for the end of the capture: $A000 bit 0 = busy
+04,53A1,step,Cam_FullCalibration,C,"Part 1: the 12 offset searches, pixel test on tile 8 ($A082, square B)."
+04,53AC,step,Cam_FullCalibration,C,"Part 2: the 12 threshold scans, pixel test on tile 0 ($A002, square A): the 12 vector bytes. Then both SRAM copies with their checksums."
+04,53D1,step,Cam_FactoryMeasure1,C,"Point 1: reg 1 = $20, C = $0030 (0.732 ms, the datasheet's minimum for the edge modes), reg 7 = $03."
+04,5471,step,Cam_FactoryMeasure1,C,"Points 5-8: 2-D edge mode (reg 1 = $E0-$E3), C = $0900 (35.2 ms)."
+04,550C,step,Cam_FactoryMeasure1,C,"Points 9-10: 2-D edge mode at gains 4 and 5 (reg 1 = $E4, $E5), C = $2000 (125 ms)."
+04,5561,step,Cam_FactoryMeasure1,C,"Point 11: 2-D edge mode at gain 8 (reg 1 = $E8, G = 8), C = $3200 (195 ms)."
+04,5593,step,Cam_FactoryMeasure1,C,"Point 12: positive mode at gain $0A (reg 1 = $0A, G = 10), C = $8000 (500 ms)."
+04,55DD,trailing,Cam_ORegister_SAR_Search,C,capture start: $A000 = $02 | 1
+04,5656,step,Cam_ORegister_SAR_Tail,C,Capture and wait for its end ($A000 bit 0 back to 0).
 04,568E,header,Cam_CountBrightSamples,C,Hello Kitty Pocket Camera: SRAM bank 0: counts the bits 6-3 set over the samples at [hFFB5-hFFB6]; runs at boot (the camera checks).
+04,568E,step,Cam_CountBrightSamples,C,H = the count needed; SRAM bank 0 (the frame); DE = the first of the four bytes; B counts the black pixels.
+04,569E,trailing,Cam_CountBrightSamples,C,"4 bytes, every second byte (plane 0)"
+04,56A0,step,Cam_CountBrightSamples,C,"Columns 1, 2, 3 (bits 6, 5, 4) of plane 0 of this pixel row: with a flat matrix a set bit is a black pixel."
+04,56A1,trailing,Cam_CountBrightSamples,C,"column 1 (bit 7, column 0, is skipped)"
+04,56A6,trailing,Cam_CountBrightSamples,C,column 2
+04,56AB,trailing,Cam_CountBrightSamples,C,column 3
+04,56B2,trailing,Cam_CountBrightSamples,C,"bit 3 is tested but always jumped over: 3 pixels per byte, not 4"
+04,56B5,step,Cam_CountBrightSamples,C,Next pixel row: two bytes on (plane 0 of the next row).
+04,56BA,step,Cam_CountBrightSamples,C,"Pass when the count >= H: A = 1, else A = 0; RAM bank $10 again either way."
+04,56BB,trailing,Cam_CountBrightSamples,C,carry: fewer than H black pixels
+04,56D8,step,Cam_FactoryMeasure2,C,"Scan 1: reg 1 = $20, C = $0010, V and O of point 1 (Z = 10)."
+04,5AA1,step,Cam_PopcountSampleLoop,C,"Double the sum of loop 1, then loop 2: 6 passes of 8 reads from $A540."
+04,5B21,trailing,Cam_LiveInit,C,"the $A000 shadow: $02, bit 0 (start) is added at each capture"
+04,5B32,trailing,Cam_LiveInit,C,"C = $1000 (62.5 ms): C1 = $10, C0 = $00"
+04,5B55,step,Cam_LiveInit,C,"The live-view defaults: BRIGHTNESS index 7 (setpoint 84), dither variant 1, CONTRAST row 8; then the matrix for register set 2."
 04,61AC,header,Fx08_Reduce2xTile2x2,C,"Hello Kitty Pocket Camera: Entry $08 of the effect table 04:5E8A, the same entry as the Japanese 0A:573C Fx08_Reduce2xTile2x2 (the two tables pair one to one); same code shape."
 04,62AB,header,Fx09_Reduce2xQuadTL,C,"Hello Kitty Pocket Camera: Entry $09 of the effect table 04:5E8A, the same entry as the Japanese 0A:583B Fx09_Reduce2xQuadTL (the two tables pair one to one); same code shape."
 04,62B1,header,Fx0A_Reduce2xQuadTR,C,"Hello Kitty Pocket Camera: Entry $0A of the effect table 04:5E8A, the same entry as the Japanese 0A:5841 Fx0A_Reduce2xQuadTR (the two tables pair one to one); same code shape."
@@ -843,9 +932,15 @@ bank,addr,place,label,tag,text
 05,4482,header,FactoryCheck_PutHexByteVram,C,Hello Kitty Pocket Camera: 05:4408 through Vram_WriteByteSafe (screen on); called by Mode0D_State01.
 05,448D,header,FactoryCheck_PutHexDigitVram,C,Hello Kitty Pocket Camera: One digit tile through Vram_WriteByteSafe.
 05,4492,header,Mode0D_State02,C,Hello Kitty Pocket Camera: The check's result: A goes to the erase-all question (mode $00 state 1).
+05,4492,step,Mode0D_State02,C,A: to the erase-all question (mode $00 state 1); the result stays on screen until then.
 05,44A2,header,Mode0D_State03,C,"Hello Kitty Pocket Camera: The factory calibration (all eight keys at power-on, or a bad calibration found by the save check): two far copies, the LCD; a fade in to state 4 (PLEASE WAIT), the music."
+05,44A2,step,Mode0D_State03,C,"LCD off: objects and script slots cleared, then the tiles and the STORE / PLEASE WAIT map."
+05,44CA,step,Mode0D_State03,C,"The frame callback, the LCD, a fade in to state 4 and the music."
 05,44EE,header,Mode0D_State04,C,"Hello Kitty Pocket Camera: Runs the full calibration (`Cam_FullCalibration_Far`), then the END row (31:7380 to $9900) and its tune; state 5."
+05,44EE,step,Mode0D_State04,C,The 24 measurements and the write of both SRAM copies (`Cam_FullCalibration_Far`).
+05,44F6,step,Mode0D_State04,C,"The END row to $9900, its tune, then state 5."
 05,4510,header,Mode0D_State05,C,Hello Kitty Pocket Camera: The calibration done: A goes to the erase-all question (mode $00 state 1).
+05,4510,step,Mode0D_State05,C,A: to the erase-all question (mode $00 state 1).
 05,4520,header,Mode0D_FactoryCheck,C,Hello Kitty Pocket Camera: ModeTable entry $0D: BGB screens 0D:01-02 (quick factory check) and 0D:04-05 (factory calibration); boot conditions.
 05,4537,header,Mode01_State00,C,"Hello Kitty Pocket Camera: Main menu (TAKE / VIEW / PLAY: とる / みる / あそぶ), full set-up. Screen off, objects and script slots cleared; the tiles (17:5800, $1800 bytes to $8000) and the map (31:7A70 to $9800); the cursor at the item remembered in `wMode01_State02_D8F5`; the frame callback, the LCD and palettes, the key repeat. The menu's objects: the cursor script and six decorations, a pair beside each button; then a fade in to state 2 and the main menu music. BGB screen: roms/hello_kitty/screens/screen_01_02.png."
 05,454E,step,Mode01_State00,C,The menu's tiles and map.
@@ -874,6 +969,7 @@ bank,addr,place,label,tag,text
 05,49AE,step,Mode02_State00,C,Tiles cleared; the frame's tiles and map.
 05,49C5,step,Mode02_State00,C,"Brightness 7, contrast 8, dither mode 1, the normal lens (8), step 0."
 05,49E3,step,Mode02_State00,C,"The return point after a print: this mode, state 5."
+05,49F7,trailing,Mode02_State00,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
 05,4A16,step,Mode02_State00,C,"Two captures before the fade, so that the first picture is there."
 05,4A3A,step,Mode02_State00,C,Fade in; the music; the live view's callback.
 05,4A4F,header,Mode02_State02,C,Hello Kitty Pocket Camera: Empty (a plain `ret`).
@@ -882,7 +978,9 @@ bank,addr,place,label,tag,text
 05,4A61,step,Mode02_State01,C,The overlay's settings to the camera.
 05,4A82,step,Mode02_State01,C,"The lens's effect at its step, applied unless $FF."
 05,4A99,step,Mode02_State01,C,The capture started; the last picture to VRAM meanwhile.
+05,4AA5,trailing,Mode02_State01,C,capture start: the $A000 shadow with bit 0 set
 05,4ACA,step,Mode02_State01,C,Until the capture ends; then the exposure and the dither matrix.
+05,4AE1,trailing,Mode02_State01,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
 05,4AEA,header,Mode02_State05,C,"Hello Kitty Pocket Camera: The same after a print (the return point set in state 0): the picture saved before printing ($D400 and $CE00) back to $C000 and $C200 first, then as state 4."
 05,4B1B,header,Mode02_State04,C,"Hello Kitty Pocket Camera: The live view rebuilt around the picture already taken (after the album-full question): tiles and map of the frame, the picture ($C000 to $9000, $C800 to $8000), the music, the LCD, the frame objects, the default frame; a fade in to state 3, which asks Print / Keep / Cancel again."
 05,4B89,header,Mode02_State03,C,"Hello Kitty Pocket Camera: The shutter: 8 x 16 sprites, no key left over, the Print / Keep / Cancel prompt with its sounds (`KeyPrompt_LoadSounds` 0); state 6."
@@ -895,6 +993,8 @@ bank,addr,place,label,tag,text
 05,4CAF,header,Mode02_State08,C,"Hello Kitty Pocket Camera: Waits until the slide started by Left / Right ends (bit 7 of `wMode06_State0E_D8D3`), then back to the live view (state 1)."
 05,4CC3,header,Mode02_State09,C,"Hello Kitty Pocket Camera: Opens the exposure overlay (Start held in the live view): frame record $21, its tiles (23:7950, $300 bytes to $8C00), the key repeat, two objects, the overlay's callback (`TakePhotos_FrameCallback2`); state 1."
 05,4CF4,header,Mode02_State0A,C,Hello Kitty Pocket Camera: One exposure step with no capture: the exposure from the brightness (`Cam_PopcountLevelByIndex`) and the dither matrix from the contrast.
+05,4CF4,step,Mode02_State0A,C,"The exposure step without a capture (`Cam_PopcountLevelByIndex`, A = the BRIGHTNESS index), then the dither matrix."
+05,4D07,trailing,Mode02_State0A,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
 05,4D10,header,Unused_Mode02_State0C,C,"Hello Kitty Pocket Camera: Camera state $0C, which nothing sets: the plane masks set from `wUnused_Mode02_State0C_D930` (`Unused_TakePhotos_SetPlaneMasks`), then state 1."
 05,4DC1,header,TakePhotos_LoadFrameTiles,C,"Hello Kitty Pocket Camera: The tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by A; first run in mode $02 state $01 (camera view)."
 05,4DD4,step,TakePhotos_LoadFrameTiles,C,"The frame's record (8 bytes): source, bank, length; the tiles to $8800."
@@ -1173,9 +1273,12 @@ bank,addr,place,label,tag,text
 06,526A,step,Mode0B_State03,C,"The camera's map and window, and its tiles."
 06,5296,step,Mode0B_State03,C,The field open; the photo cursor's start.
 06,52B5,step,Mode0B_State03,C,Camera settings for the card photo; the dither matrix built.
+06,52CA,trailing,Mode0B_State03,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
 06,52D2,step,Mode0B_State03,C,"The field's objects, the frame callback, then the next state."
 06,52F0,header,Mode0B_State04,C,"Hello Kitty Pocket Camera: The photos field's live view, each frame: the last capture shrunk 2:1 from the sensor's SRAM bank (`NameCardEdit_ShrinkPhoto`, bank $10), the next capture started (bit 0 of $A000); its first $50 bytes copied to `wMode0B_State04_D400` with five rows of two $FF bytes, sent to $8BB0, the rest ($1E0 bytes of $C050) to $8C00; then, once the capture ends, the exposure (`Cam_PopcountLevelByIndex`) and the dither matrix."
+06,5307,trailing,Mode0B_State04,C,capture start: the $A000 shadow with bit 0 set
 06,5345,step,Mode0B_State04,C,Wait for the sensor to finish the capture started above.
+06,535F,trailing,Mode0B_State04,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
 06,536E,header,Mode0B_State05,C,"Hello Kitty Pocket Camera: A photo kept into one of the card's three photos (`wNameCardEdit_FieldAction_D980` 0-2): the shrunk picture at $C000 ($230 bytes) copied to $C230, $C460 or $C690 and to VRAM $9170, $93A0 or $95D0; back to the live view (state 4)."
 06,53D7,header,Mode0B_State06,C,Hello Kitty Pocket Camera: The photos field closed: the three card photos stored in the save (`Sram_StoreCardPhotos`); state 1.
 06,53F5,header,Mode0B_State08,C,"Hello Kitty Pocket Camera: The running state of the name, blood type, birthday and sex fields (states 8, $0A, $0C and $0E share it): waits for the field's objects to set the choice flag, then the state in `hMenuState`."
@@ -1466,6 +1569,7 @@ bank,addr,place,label,tag,text
 07,5A33,header,Mode0F_State03,C,"Hello Kitty Pocket Camera: Kind 1, an album photo (through `Puzzle15_DispatchA`, a jump table on the kind; states 2-4 of the state table are never set as states): the LCD; a random photo of the album (`Rng_Scaled` of the count, + 1) into `wPuzzlePicture`, its tiles loaded to $8800 (`Photo_FindSlotA`, `Photo_LoadTiles8800`)."
 07,5A5C,header,Puzzle15_InitScreen,C,Hello Kitty Pocket Camera: Lcd_SetupInline and the screen set-up of the 15 puzzle.
 07,5A7E,header,Mode0F_State04,C,"Hello Kitty Pocket Camera: Kind 2, the live camera (through `Puzzle15_DispatchA`, a jump table on the kind; states 2-4 of the state table are never set as states): the camera at brightness 7, contrast 8, dither mode 1, its dither matrix (`Cam_BuildDitherMatrix_Far`), the LCD, one capture (`Mode0F_State0C`)."
+07,5A98,trailing,Mode0F_State04,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
 07,5AB2,header,Puzzle15_DispatchA,C,Hello Kitty Pocket Camera: Jump by $D974 (inline table).
 07,5ABE,header,Puzzle15_DispatchB,C,Hello Kitty Pocket Camera: Jump by $D974 (inline table).
 07,5ACA,header,Puzzle15_LoadGfx,C,Hello Kitty Pocket Camera: Copy_FarInline of the puzzle graphics.
@@ -1494,6 +1598,7 @@ bank,addr,place,label,tag,text
 07,5D3C,header,Mode0F_State0A,C,Hello Kitty Pocket Camera: Playing a drawing or a photo (states $0A and $0B): an empty state; the objects slide the pieces and the frame callback checks the board (`Puzzle15_IsSolved`: solved goes to state $0D; B asks whether to stop).
 07,5D3D,header,Mode0F_State0C,C,"Hello Kitty Pocket Camera: The live camera under the puzzle, each frame: the camera settings applied (`Cam_ApplyEffectOrFrame`), the next capture started (bit 0 of $A000, SRAM bank $10), the last picture ($E00 bytes of $C000) sent to $8800, the capture waited for, then the exposure (`Cam_PopcountLevelByIndex`) and the dither matrix."
 07,5D7A,step,Mode0F_State0C,C,Wait for the capture to finish.
+07,5D94,trailing,Mode0F_State0C,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
 07,5D9D,header,Mode0F_State0D,C,"Hello Kitty Pocket Camera: Solved: the solved music; when `wPuzzleTimeLeft` is not 0, tile $7E at $9801 + that value; the solved picture's map (26:7840, $220 bytes to $9820), an object; state $0E."
 07,5DF5,header,Mode0F_State0E,C,Hello Kitty Pocket Camera: Waits for bit 0 of the choice flag; state $0F.
 07,5E04,header,Mode0F_State0F,C,"Hello Kitty Pocket Camera: The solved picture shown: A or B, a sound; the prize in `wMode0F_State0F_D93F` (BCD) is 20 plus 5 for each unit left on the time bar (`wPuzzleTimeLeft`, 16 at the start, one unit less every 15 seconds): 100 at most, 20 after about 4 minutes; back to the Kitt host (mode $0E state 0) with its line $20."

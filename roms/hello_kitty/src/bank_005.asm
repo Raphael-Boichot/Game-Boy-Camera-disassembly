@@ -910,6 +910,7 @@ FactoryCheck_PutHexDigitVram::
 ; ================================================================================================================
 ; C: handler of state $02 of mode $0D (word 2 of Mode0D_StateTable)
 Mode0D_State02::
+    ; A: to the erase-all question (mode $00 state 1); the result stays on screen until then.
     ld a, [wKeysNew]                              ; $4492
     bit PADB_A, a                                 ; $4495
     jr z, jr_005_44a1                             ; $4497
@@ -936,6 +937,7 @@ jr_005_44a1:
 ; ================================================================================================================
 ; C: handler of state $03 of mode $0D (word 3 of Mode0D_StateTable)
 Mode0D_State03::
+    ; LCD off: objects and script slots cleared, then the tiles and the STORE / PLEASE WAIT map.
     di                                            ; $44A2
     call Lcd_Off                                  ; $44A3
     ld b, BANK(Objects_ClearAll)                  ; $44A6
@@ -954,6 +956,7 @@ Mode0D_State03::
     dwb Map_31_7140_Cam_FactoryCalibration
     db $00, $98, $40, $02
 
+    ; The frame callback, the LCD, a fade in to state 4 and the music.
     call Serial_SetFarCallback                    ; $44CA
 
     dwb Frame_UpdateAll
@@ -985,9 +988,12 @@ Mode0D_State03::
 ; ================================================================================================================
 ; C: handler of state $04 of mode $0D (word 4 of Mode0D_StateTable)
 Mode0D_State04::
+    ; The 24 measurements and the write of both SRAM copies (`Cam_FullCalibration_Far`).
     ld b, BANK(Cam_FullCalibration_Far)           ; $44EE
     ld hl, Cam_FullCalibration_Far                ; $44F0
     call Far_Call                                 ; $44F3
+
+    ; The END row to $9900, its tune, then state 5.
     ld de, Map_31_7380_Mode02_TakePhotos_State08  ; $44F6
     ld hl, $9900                                  ; $44F9
     ld bc, $0020                                  ; $44FC
@@ -1013,6 +1019,7 @@ Mode0D_State04::
 ; ================================================================================================================
 ; C: handler of state $05 of mode $0D (word 5 of Mode0D_StateTable)
 Mode0D_State05::
+    ; A: to the erase-all question (mode $00 state 1).
     ld a, [wKeysNew]                              ; $4510
     bit PADB_A, a                                 ; $4513
     jr z, jr_005_451f                             ; $4515
@@ -1692,7 +1699,7 @@ Mode02_State00::
     ld c, a                                       ; $49F2
     ld a, [wCamGainSel]                           ; $49F3
     ld b, a                                       ; $49F6
-    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $49F7
+    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $49F7  B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
     ld hl, Cam_BuildDitherMatrix_Far              ; $49F9
     call Far_CallKeepA                            ; $49FC
     call Stat_SetTileToggleAt4F                   ; $49FF
@@ -1824,7 +1831,7 @@ jr_005_4a99:
     ld [rRAMB], a                                 ; $4A9D
     ld a, [wCamA000Shadow]                        ; $4AA0
     set 0, a                                      ; $4AA3
-    ld [$a000], a                                 ; $4AA5
+    ld [$a000], a                                 ; $4AA5  capture start: the $A000 shadow with bit 0 set
     ld de, $c000                                  ; $4AA8
     ld hl, $9000                                  ; $4AAB
     ld bc, $0800                                  ; $4AAE
@@ -1852,7 +1859,7 @@ jr_005_4ac7:
     ld c, a                                       ; $4ADC
     ld a, [wCamGainSel]                           ; $4ADD
     ld b, a                                       ; $4AE0
-    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $4AE1
+    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $4AE1  B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
     ld hl, Cam_BuildDitherMatrix_Far              ; $4AE3
     call Far_CallKeepA                            ; $4AE6
     ret                                           ; $4AE9
@@ -2237,6 +2244,8 @@ Mode02_State09::
 ; ================================================================================================================
 ; C: handler of state $0A of mode $02 (word 10 of Mode02_StateTable)
 Mode02_State0A::
+    ; The exposure step without a capture (`Cam_PopcountLevelByIndex`, A = the BRIGHTNESS index), then the dither
+    ; matrix.
     ld a, [wCamBrightnessSetpoint]                ; $4CF4
     ld b, BANK(Cam_PopcountLevelByIndex)          ; $4CF7
     ld hl, Cam_PopcountLevelByIndex               ; $4CF9
@@ -2245,7 +2254,7 @@ Mode02_State0A::
     ld c, a                                       ; $4D02
     ld a, [wCamGainSel]                           ; $4D03
     ld b, a                                       ; $4D06
-    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $4D07
+    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $4D07  B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
     ld hl, Cam_BuildDitherMatrix_Far              ; $4D09
     call Far_CallKeepA                            ; $4D0C
     ret                                           ; $4D0F

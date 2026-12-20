@@ -3990,7 +3990,7 @@ PARA_SET::
     ; Three captures started one after another, each awaited (bit 0 of $A000); the third read into the buffer.
     ld a, [wB_CNTR0]                              ; $0F28
     or $01                                        ; $0F2B
-    ld [$a000], a                                 ; $0F2D
+    ld [$a000], a                                 ; $0F2D  capture start: `wB_CNTR0` | 1
 
 jr_000_0f30:
     ld a, [$a000]                                 ; $0F30
@@ -4047,6 +4047,7 @@ jr_000_0f3f:
 ; ================================================================================================================
 ; C: GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, port/menu_paths_proto.csv)
 Seq06_MovieMain::
+    ; The test value `wTEST` as hex digits, then the keys.
     ld a, [wTEST]                                 ; $0F70
     call Obj_PutHexDigits                         ; $0F73
     ldh a, [hTRG1]                                ; $0F76
@@ -4062,6 +4063,7 @@ Seq06_MovieMain::
     jp Jump_000_0fb3                              ; $0F84
 
 
+    ; B: with bit 0 of the copy mode set, clear it; else back to the menu.
 jr_000_0f87:
     ld a, [wBUNKATU_MODE]                         ; $0F87
     bit 0, a                                      ; $0F8A
@@ -4079,6 +4081,7 @@ jr_000_0f96:
     ret                                           ; $0F9E
 
 
+    ; Select: the next copy mode (0-31) and its name.
 jr_000_0f9f:
     ld a, [wBUNKATU_MODE]                         ; $0F9F
     inc a                                         ; $0FA2
@@ -4093,6 +4096,7 @@ jr_000_0fa8:
     ret                                           ; $0FAE
 
 
+    ; Start: the configuration screen.
 jr_000_0faf:
     call MAKE_CONFIG                              ; $0FAF
     ret                                           ; $0FB2
@@ -4297,6 +4301,7 @@ jr_000_1077:
 ; ================================================================================================================
 ; C: developers' name: same code as GET_A_IMMAGE in the old build of table 2A at old 109A (49 bytes, masked match)
 GET_A_IMMAGE::
+    ; Interrupts off, RAM bank $10; wait for the capture in progress to end ($A000 bit 0).
     di                                            ; $1094
     ld a, $10                                     ; $1095
     ld [rRAMB], a                                 ; $1097
@@ -4306,10 +4311,15 @@ jr_000_109a:
     and $01                                       ; $109D
     jr nz, jr_000_109a                            ; $109F
 
+    ; The exposure step from the brightness `wAKARUSA` (`Akarusa_Apply`), then the picture copied by the copy mode
+    ; `wBUNKATU_MODE`.
     ld a, [wAKARUSA]                              ; $10A1
     call Akarusa_Apply                            ; $10A4
     ld a, [wBUNKATU_MODE]                         ; $10A7
     call ImageCopy_Dispatch                       ; $10AA
+
+    ; The next capture starts at once ($A000 = `wB_CNTR0` | 1); then the palette, and the wait for VBlank with
+    ; interrupts on.
     ld a, $10                                     ; $10AD
     ld [rRAMB], a                                 ; $10AF
     ld a, [wB_CNTR0]                              ; $10B2
@@ -11470,15 +11480,18 @@ jr_000_33de:
 ; (old 31B8 -> 3447), both matched by their code with the same shift +$28F, and 319F + $28F = 342E; code read: adds
 ; popcount(byte) + 2 x popcount(next byte) through BitCount_Table ...
 BIT_COUNT::
+    ; Plane 0 of the tile row: + the number of its set bits (`BitCount_Table`).
     ld h, HIGH(BitCount_Table)                    ; $342E
     ld a, [de]                                    ; $3430
     inc de                                        ; $3431
     ld l, a                                       ; $3432
-    ld l, [hl]                                    ; $3433
+    ld l, [hl]                                    ; $3433  L = the number of set bits of the byte
     ld h, $00                                     ; $3434
     add hl, bc                                    ; $3436
     ld b, h                                       ; $3437
     ld c, l                                       ; $3438
+
+    ; Plane 1: + twice the number of its set bits.
     ld h, HIGH(BitCount_Table)                    ; $3439
     ld a, [de]                                    ; $343B
     inc de                                        ; $343C
@@ -11766,6 +11779,7 @@ jr_000_34d6:
 ; C: code read: dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-mode camera register settings; called by
 ; PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and CONF_SET_OBJ (00:159C)
 ParaSet_ByMode::
+    ; B keeps A: its low nibble is the image mode (`wB_MODE`), its high nibble the E field of reg 7 in modes 1-6.
     ld b, a                                       ; $35BD
     and $0f                                       ; $35BE
     cp $00                                        ; $35C0
@@ -11814,19 +11828,20 @@ ParaSet_ByMode_Part35DF::
     ; The register values of this mode: each written to the sensor ($A001-$A005) and kept in `wB_CNTR0`-`wB_CNTR5`.
     ld a, $02                                     ; $35DF
     ld [wB_CNTR0], a                              ; $35E1
-    ld a, $04                                     ; $35E4
+    ld a, $04                                     ; $35E4  mode 0: reg 1 = $04, positive image, G = 4
     ld [$a001], a                                 ; $35E6
     ld [wB_CNTR1], a                              ; $35E9
-    ld a, $02                                     ; $35EC
+    ld a, $02                                     ; $35EC  reg 7 = $02: E = 0, V = 2
     ld [$a004], a                                 ; $35EE
     ld [wB_CNTR4], a                              ; $35F1
     ld a, [wB_CNTR5]                              ; $35F4
-    set 7, a                                      ; $35F7
+    set 7, a                                      ; $35F7  Z = 10
     ld [wB_CNTR5], a                              ; $35F9
     ld [$a005], a                                 ; $35FC
     ret                                           ; $35FF
 
 
+    ; Mode 1: $A000 command $02, reg 1 = $24 (H-edge, G = 4); reg 7 = E with V = 3 for E = 0-2, else V = 6; Z = 10.
 jr_000_3600:
     ld a, $02                                     ; $3600
     ld [wB_CNTR0], a                              ; $3602
@@ -11860,6 +11875,7 @@ jr_000_3622:
     ret                                           ; $3633
 
 
+    ; Mode 2: $A000 command $00, reg 1 = $C4 (N = 1, VH = 10, G = 4); reg 7 = E with V = 3; Z = 10.
 jr_000_3634:
     ld a, $00                                     ; $3634
     ld [wB_CNTR0], a                              ; $3636
@@ -11887,6 +11903,8 @@ jr_000_3634:
 ; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
 ; ================================================================================================================
 Jump_000_3658:
+    ; Mode 3: $A000 command $00, reg 1 = $E0 (2-D edge, G = 0); reg 7 = E with V = 3 for E = 0-2, 4 for E = 3, else 6;
+    ; Z = 10.
     ld a, $00                                     ; $3658
     ld [wB_CNTR0], a                              ; $365A
     ld a, $e0                                     ; $365D
@@ -11935,6 +11953,7 @@ jr_000_3682:
 ; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
 ; ================================================================================================================
 Jump_000_3694:
+    ; Mode 4: as mode 3 with reg 1 = $E4 (2-D edge, G = 4).
     ld a, $00                                     ; $3694
     ld [wB_CNTR0], a                              ; $3696
     ld a, $e4                                     ; $3699
@@ -11983,6 +12002,7 @@ jr_000_36be:
 ; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
 ; ================================================================================================================
 Jump_000_36d0:
+    ; Mode 5: as mode 3 with reg 1 = $E8 (2-D edge, G = 8).
     ld a, $00                                     ; $36D0
     ld [wB_CNTR0], a                              ; $36D2
     ld a, $e8                                     ; $36D5
@@ -12031,6 +12051,8 @@ jr_000_36fa:
 ; Writes: wB_CNTR0, wB_CNTR1, wB_CNTR4, wB_CNTR5
 ; ================================================================================================================
 Jump_000_370c:
+    ; Mode 6 and above: $A000 command $00, reg 1 = $E4 (2-D edge, G = 4), reg 7 = E with V = 3 and bit 7 (E3) set, reg
+    ; 0 = `wB_CNTR5` with Z = 00.
     ld a, $00                                     ; $370C
     ld [wB_CNTR0], a                              ; $370E
     ld a, $e4                                     ; $3711
@@ -12165,11 +12187,13 @@ jr_000_37ab:
 ; ================================================================================================================
 ; C: developers' name: same code as CHECK_BLACK in the old build of table 2A at old 3478 (32 bytes, exact match)
 CHECK_BLACK::
+    ; SRAM bank 0: the 16 bytes of the tile at $A770 (pixels x 56-63, y 56-63).
     xor a                                         ; $37B8
     ld [rRAMB], a                                 ; $37B9
     ld hl, $a770                                  ; $37BC
     ld e, $10                                     ; $37BF
 
+    ; Every byte must be $FF (both planes set: every pixel black).
 jr_000_37c1:
     ld a, [hl+]                                   ; $37C1
     cp $ff                                        ; $37C2
@@ -12178,6 +12202,7 @@ jr_000_37c1:
     dec e                                         ; $37C6
     jr nz, jr_000_37c1                            ; $37C7
 
+    ; All black: A = 1; else A = 0 (below). RAM bank $10 again either way.
     ld a, $10                                     ; $37C9
     ld [rRAMB], a                                 ; $37CB
     ld a, $01                                     ; $37CE
@@ -12205,6 +12230,7 @@ jr_000_37d1:
 ; ================================================================================================================
 ; C: developers' name: same code as OFFSET_DOWN in the old build of table 2A at old 3498 (52 bytes, exact match)
 OFFSET_DOWN::
+    ; Bit 5 set (a positive offset): one step down; from $20 (0 V) the next value is $01, bit 5 clear.
     ld a, [wB_CNTR5]                              ; $37D8
     bit 5, a                                      ; $37DB
     jr z, jr_000_37f0                             ; $37DD
@@ -12222,6 +12248,8 @@ jr_000_37ea:
     ld b, $00                                     ; $37EC
     jr jr_000_37fd                                ; $37EE
 
+    ; Bit 5 clear (a negative offset): one step more negative, up to $1F (-0.99 V), where B = 1 says the limit is
+    ; reached.
 jr_000_37f0:
     and $1f                                       ; $37F0
     cp $1f                                        ; $37F2
@@ -12234,6 +12262,7 @@ jr_000_37fa:
     inc a                                         ; $37FA
     ld b, $00                                     ; $37FB
 
+    ; Keep Z (bits 7-6), write reg 0 to `wB_CNTR5` and the sensor; A = B.
 jr_000_37fd:
     ld c, a                                       ; $37FD
     ld a, [wB_CNTR5]                              ; $37FE

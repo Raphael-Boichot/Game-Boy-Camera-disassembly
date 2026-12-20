@@ -6030,8 +6030,8 @@ jr_006_5f71:
 
 ; ================================================================================================================
 ; Cam_SetGainContrast
-; Builds the dither matrix for the current band and CONTRAST row through the far stub of bank $0A
-; (`Cam_FarStub_BuildDitherMatrix`). In: A, the band id and the row. Called by `Mode14_State00_Init`.
+; Builds the dither matrix for the current register set and CONTRAST row through the far stub of bank $0A
+; (`Cam_FarStub_BuildDitherMatrix`). In: A, the gain code and the row. Called by `Mode14_State00_Init`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State00_Init
 ; Calls: Cam_FarStub_BuildDitherMatrix
@@ -6040,6 +6040,7 @@ jr_006_5f71:
 ; ================================================================================================================
 ; C: A far call to bank 0A with gain and contrast row
 Cam_SetGainContrast::
+    ; C = the CONTRAST row, B = the gain of the current register set: the matrix is rebuilt in bank $0A.
     ld a, [wCamContrastRow]                       ; $5F7A
     ld c, a                                       ; $5F7D
     ld a, [wCamGainSel]                           ; $5F7E
@@ -6071,12 +6072,17 @@ Cam_SetGainContrast::
 ; ================================================================================================================
 ; C: live view loop: brightness; contrast; shutter; options; timer
 Mode14_State01_LiveView::
+    ; The last frame through the effect slot of the variant (`Shoot_SetupCapture`), then the next capture starts: the
+    ; sensor exposes while the CPU shows the last picture.
     call Shoot_SetupCapture                       ; $5F8D
     ld a, $10                                     ; $5F90
     ld [rRAMB], a                                 ; $5F92
     ld a, [wCamA000Shadow]                        ; $5F95
     set 0, a                                      ; $5F98
-    ld [$a000], a                                 ; $5F9A
+    ld [$a000], a                                 ; $5F9A  capture start: $A000 = $02 | 1
+
+    ; The variant's per-frame code and the Game Face mask, then the picture to VRAM: $9000, $8800, $8000, 14 rows of
+    ; 16 tiles.
     call Shoot_CallVariantHandler                 ; $5F9D
     ld a, [wShootVariant]                         ; $5FA0
     cp $15                                        ; $5FA3
@@ -6096,6 +6102,8 @@ Mode14_State01_LiveView::
     ld de, $8000                                  ; $5FC9
     ld bc, $0500                                  ; $5FCC
     call Vram_CopyFromBank                        ; $5FCF
+
+    ; Wait for the end of the capture ($A000 bit 0 back to 0).
     ld a, $10                                     ; $5FD2
     ld [rRAMB], a                                 ; $5FD4
 
@@ -6120,6 +6128,8 @@ jr_006_5fd7:
 
 jr_006_5fef:
     call Shoot_BrightnessKeys                     ; $5FEF
+
+    ; BRIGHTNESS (Up / Down) and CONTRAST (Left / Right), their marks and the icons.
     call Shoot_DrawBrightnessMark                 ; $5FF2
 
 jr_006_5ff5:
@@ -6127,6 +6137,9 @@ jr_006_5ff5:
     call Shoot_DrawContrastMark                   ; $5FF8
     call Shoot_DrawVariantIcon                    ; $5FFB
     call Shoot_DrawBurstIcon                      ; $5FFE
+
+    ; The auto-exposure step on the new frame (`Cam_MainDispatch`, A = the BRIGHTNESS setpoint); skipped in a panorama
+    ; ($13 / $14) once its first shot is taken, so the exposure stays frozen.
     ld a, [wShootVariant]                         ; $6001
     cp $13                                        ; $6004
     jr c, jr_006_6012                             ; $6006
@@ -6143,6 +6156,7 @@ jr_006_6012:
     ldh [hFarcallAArg], a                         ; $6015
     farcall Cam_FarStub_MainDispatch              ; $6017
 
+    ; The variant's phase keys (`Shoot_SetCaptureMode`); B leaves.
 jr_006_601f:
     call Shoot_SetCaptureMode                     ; $601F
     ldh a, [hKeysNewSticky]                       ; $6022
@@ -6302,6 +6316,7 @@ Shoot_CallVariantHandler_Tbl60DE::
 ; ================================================================================================================
 ; C: Up / Down changes the brightness set point
 Shoot_BrightnessKeys::
+    ; Up: the setpoint 12 lower, down to 12: a brighter picture.
     ldh a, [hKeysHeldSticky]                      ; $6136
     ld b, a                                       ; $6138
     ld a, [wCamBrightnessSetpoint]                ; $6139
@@ -6315,6 +6330,7 @@ Shoot_BrightnessKeys::
     sub $0c                                       ; $614A
     jr jr_006_615d                                ; $614C
 
+    ; Down: 12 higher, up to 192 ($C0): a darker picture.
 jr_006_614e:
     bit 7, b                                      ; $614E
     ret z                                         ; $6150
@@ -6343,6 +6359,7 @@ jr_006_615d:
 ; ================================================================================================================
 ; C: Left / Right changes contrast / gain
 Shoot_ContrastKeys::
+    ; Left: CONTRAST row - 1, down to 1.
     ldh a, [hKeysRepeatSticky]                    ; $6161
     ld b, a                                       ; $6163
     ld a, [wCamContrastRow]                       ; $6164
@@ -6356,6 +6373,7 @@ Shoot_ContrastKeys::
     dec a                                         ; $6175
     jr jr_006_6186                                ; $6176
 
+    ; Right: row + 1, up to 16.
 jr_006_6178:
     bit 4, b                                      ; $6178
     ret z                                         ; $617A
@@ -6366,6 +6384,7 @@ jr_006_6178:
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $617E
     inc a                                         ; $6185
 
+    ; Keep the row and rebuild the matrix for it and the gain of the current register set; no sensor register changes.
 jr_006_6186:
     ld [wCamContrastRow], a                       ; $6186
     ld c, a                                       ; $6189
@@ -6480,6 +6499,7 @@ Shoot_RestoreViewScreen::
 ; C: L3 same: the readers here (Mode14_State01_LiveView) are the readers of the same name in the Japanese listing;
 ; bytes equal to us_eu 06:6257
 Shoot_DrawBrightnessMark::
+    ; The CONTRAST mark (sprite list $35): X = ((row - 1) x 200 + 16) / 32 + $25, Y = $8A.
     ld a, [wCamBrightnessSetpoint]                ; $6257
     sub $0c                                       ; $625A
     ld l, $dd                                     ; $625C
@@ -7275,12 +7295,15 @@ jr_006_66e1:
 ; ================================================================================================================
 ; C
 Mode14_State05_OptionDither::
+    ; The dither panel's keys and cursor; A, B and Right close it.
     call Shoot_Options_ReadKeysA                  ; $66FA
     call Shoot_Options_DrawCursorA                ; $66FD
     ldh a, [hKeysNew]                             ; $6700
     and PADF_A | PADF_B | PADF_RIGHT              ; $6702
     ret z                                         ; $6704
 
+    ; A applies the choice (`Shoot_Options_RedrawArrowA` rebuilds the matrix); then the panel slides out over 16
+    ; frames.
     call Snd_KeyBlips                             ; $6705
     push af                                       ; $6708
     bit 0, a                                      ; $6709
@@ -7302,6 +7325,7 @@ jr_006_6716:
     dec b                                         ; $6721
     jr nz, jr_006_6716                            ; $6722
 
+    ; B or Right: back to the options page; A: back to the live view.
     pop af                                        ; $6724
     bit 0, a                                      ; $6725
     jr nz, jr_006_672f                            ; $6727
@@ -7330,6 +7354,7 @@ jr_006_672f:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowA::
+    ; Two frames of the arrow animation.
     ld hl, wArrowAnimFrame                        ; $6738
     inc [hl]                                      ; $673B
     call Oam_HideUnused                           ; $673C
@@ -7343,6 +7368,7 @@ jr_006_6740:
     cp $02                                        ; $674A
     jr nz, jr_006_6740                            ; $674C
 
+    ; A new choice becomes the dither variant (`wCamDitherMode`) and the matrix is rebuilt with it.
     ld a, [wChoiceCursorA]                        ; $674E
     ld hl, wShootRampSel                          ; $6751
     cp [hl]                                       ; $6754

@@ -125,10 +125,18 @@ bank,addr,place,label,tag,text
 00,0F0A,step,PARA_SET,C,The sensor registers of the mode; the black level found (`Sensor_FillDitherFlat`).
 00,0F18,step,PARA_SET,C,The dither matrix from the dither switch and the contrast.
 00,0F28,step,PARA_SET,C,"Three captures started one after another, each awaited (bit 0 of $A000); the third read into the buffer."
+00,0F2D,trailing,PARA_SET,C,capture start: `wB_CNTR0` | 1
 00,0F51,step,PARA_SET,C,"The palette, drawing on, VBlank interrupt, the MOVIE sequence, the STAT mode-0 source, LCD on."
 00,0F70,header,Seq06_MovieMain,C,"DEBAGAME prototype: MOVIE TEST, once a frame: `wTEST` shown; B clears bit 0 of the copy mode `wBUNKATU_MODE` when set, otherwise returns to the main menu; Select steps the copy mode ($00-$1F, wrapping); Start opens the settings (`MAKE_CONFIG`). While the picture is still being sent (VRAM pointer below $9600) the next $200 bytes go (`H_BLANK_TX`); once it is all sent, the keys held: A, once per press (`wIKKAI_FLAG`), the picture save (`MK_PIC_SAVE`); Down / Up the brightness `wAKARUSA` by 2 (0-$A8); Left / Right the contrast `wCONTRAST` by 1 (1-$83) with the matrix rebuilt; then the next picture (`GET_A_IMMAGE`) and its first part sent. GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, port/menu_paths_proto.csv)."
+00,0F70,step,Seq06_MovieMain,C,"The test value `wTEST` as hex digits, then the keys."
+00,0F87,step,Seq06_MovieMain,C,"B: with bit 0 of the copy mode set, clear it; else back to the menu."
+00,0F9F,step,Seq06_MovieMain,C,Select: the next copy mode (0-31) and its name.
+00,0FAF,step,Seq06_MovieMain,C,Start: the configuration screen.
 00,101F,header,Seq06_MovieMain_Part101F,C,"DEBAGAME prototype: Right held on MOVIE TEST: the contrast + 1 (up to $83), shown and the matrix rebuilt; Left, Up and Down follow (contrast - 1, brightness + 2 / - 2); all end by taking the next picture. Continuation of Seq06_MovieMain after a data label or a never-traced byte."
 00,1094,header,GET_A_IMMAGE,C,"DEBAGAME prototype: Takes one picture: waits for the capture, the exposure from the brightness `wAKARUSA` (`Akarusa_Apply`), the picture copied by the copy mode `wBUNKATU_MODE` (`ImageCopy_Dispatch`), the next capture started, the palette operation of `wPALETTE` (`CHANGE_PALETTE`), then waits for the VBlank (`WAIT_DONE_VBLNK`). Developers' name: same code as GET_A_IMMAGE in the old build of table 2A at old 109A (49 bytes, masked match)."
+00,1094,step,GET_A_IMMAGE,C,"Interrupts off, RAM bank $10; wait for the capture in progress to end ($A000 bit 0)."
+00,10A1,step,GET_A_IMMAGE,C,"The exposure step from the brightness `wAKARUSA` (`Akarusa_Apply`), then the picture copied by the copy mode `wBUNKATU_MODE`."
+00,10AD,step,GET_A_IMMAGE,C,"The next capture starts at once ($A000 = `wB_CNTR0` | 1); then the palette, and the wait for VBlank with interrupts on."
 00,10C5,header,CHANGE_PALETTE,C,"DEBAGAME prototype: Changes the picture's $E00 bytes at `wB_ADR` by its two bit planes (each tile row is a pair of bytes): 0 nothing; 1 every byte inverted; 2 the first byte of each pair = NOT (first XOR second); 3 the two bytes swapped; 4 first = NOT first, second = second XOR the old first; 5 first = first XOR second. Developers' name: same code as CHANGE_PALETTE in the old build of table 2A at old 10CB (97 bytes, exact match)."
 00,10CB,step,CHANGE_PALETTE,C,1: every byte of the $E00 inverted.
 00,10CF,step,CHANGE_PALETTE,C,2: the first byte of each pair = NOT (first XOR second).
@@ -282,6 +290,9 @@ bank,addr,place,label,tag,text
 00,33DE,step,SCREEN_CHECK,C,"Eight counts per round, $14 or $04 bytes apart."
 00,3426,step,SCREEN_CHECK,C,The next round.
 00,342E,header,BIT_COUNT,C,"DEBAGAME prototype: C: positional: in table $2A BIT_COUNT (old 319F) lies between SCREEN_CHECK (old 314B -> 33DA) and SET_DITH_MATRIX (old 31B8 -> 3447), both matched by their code with the same shift +$28F, and 319F + $28F = 342E: adds popcount(byte) + 2 x popcount(next byte) through BitCount_Table (04:4100) into BC, eight times per call from SCREEN_CHECK: the dark pixels of 2bpp rows (the routine the source text left in the ROM describes, docs §18.14)."
+00,342E,step,BIT_COUNT,C,Plane 0 of the tile row: + the number of its set bits (`BitCount_Table`).
+00,3433,trailing,BIT_COUNT,C,L = the number of set bits of the byte
+00,3439,step,BIT_COUNT,C,Plane 1: + twice the number of its set bits.
 00,3447,header,SET_DITH_MATRIX,C,"DEBAGAME prototype: Builds the 48 sensor thresholds: the contrast row C (1-131) of `CONTRAST_ROWS` (three bases `wS0`-`wS2` and three widths `wW0`-`wW2`) and the 16-byte order pattern B (`NO_DITHER_PAT` + 16 x B); for each of the three levels, threshold = base + width x pattern value, 16 values into `wB_TH000`...; then the 48 values written to the sensor's registers $A006-$A035 (SRAM bank $10) in the sensor's order (roms/prototype_debagame/README.md, Dither matrices). Developers' name: same code as SET_DITH_MATRIX in the old build of table 2A at old 31B8 (374 bytes, masked match)."
 00,3447,step,SET_DITH_MATRIX,C,The contrast row C (1-131): three bases and three widths into `wS0`-`wW2`.
 00,3467,step,SET_DITH_MATRIX,C,The order pattern B (16 bytes).
@@ -290,8 +301,18 @@ bank,addr,place,label,tag,text
 00,34C9,step,SET_DITH_MATRIX,C,Level 2.
 00,34F2,step,SET_DITH_MATRIX,C,"The 48 thresholds to the sensor's registers $A006-$A035, in the sensor's order."
 00,35BD,header,ParaSet_ByMode,C,"DEBAGAME prototype:: dispatches on the low nibble of A (cp 0, 1, 2, 3 ...) to per-mode camera register settings; called by PARA_SET (00:0F0D), Seq09_ConfigMain (00:1409, 00:1498) and CONF_SET_OBJ (00:159C)."
+00,35BD,step,ParaSet_ByMode,C,"B keeps A: its low nibble is the image mode (`wB_MODE`), its high nibble the E field of reg 7 in modes 1-6."
 00,35DF,header,ParaSet_ByMode_Part35DF,C,DEBAGAME prototype: Continuation of ParaSet_ByMode after a data label or a never-traced byte.
 00,35DF,step,ParaSet_ByMode_Part35DF,C,The register values of this mode: each written to the sensor ($A001-$A005) and kept in `wB_CNTR0`-`wB_CNTR5`.
+00,35E4,trailing,ParaSet_ByMode_Part35DF,C,"mode 0: reg 1 = $04, positive image, G = 4"
+00,35EC,trailing,ParaSet_ByMode_Part35DF,C,"reg 7 = $02: E = 0, V = 2"
+00,35F7,trailing,ParaSet_ByMode_Part35DF,C,Z = 10
+00,3600,step,ParaSet_ByMode_Part35DF,C,"Mode 1: $A000 command $02, reg 1 = $24 (H-edge, G = 4); reg 7 = E with V = 3 for E = 0-2, else V = 6; Z = 10."
+00,3634,step,ParaSet_ByMode_Part35DF,C,"Mode 2: $A000 command $00, reg 1 = $C4 (N = 1, VH = 10, G = 4); reg 7 = E with V = 3; Z = 10."
+00,3658,step,Jump_000_3658,C,"Mode 3: $A000 command $00, reg 1 = $E0 (2-D edge, G = 0); reg 7 = E with V = 3 for E = 0-2, 4 for E = 3, else 6; Z = 10."
+00,3694,step,Jump_000_3694,C,"Mode 4: as mode 3 with reg 1 = $E4 (2-D edge, G = 4)."
+00,36D0,step,Jump_000_36d0,C,"Mode 5: as mode 3 with reg 1 = $E8 (2-D edge, G = 8)."
+00,370C,step,Jump_000_370c,C,"Mode 6 and above: $A000 command $00, reg 1 = $E4 (2-D edge, G = 4), reg 7 = E with V = 3 and bit 7 (E3) set, reg 0 = `wB_CNTR5` with Z = 00."
 00,3732,header,Sensor_FillDitherFlat,C,"DEBAGAME prototype: Finds the black level for MOVIE TEST. SRAM bank $10 (the sensor registers): the 48 dither registers from $A006 all set to $80 when the mode `wB_MODE` is 6, to $55 otherwise; registers 2 and 3 to $00 / $21, register 5 to (`wB_CNTR5` & $C0) | $3F. Two captures to settle, then captures with the offset stepped down (`OFFSET_DOWN`) until `CHECK_BLACK` sees black or the offset cannot go lower; registers 2 and 3 put back from `wB_CNTR2` / `wB_CNTR3`."
 00,3737,step,Sensor_FillDitherFlat,C,"$80 for mode 6, $55 for the others, into the 48 dither registers."
 00,3752,step,Sensor_FillDitherFlat,C,"Registers 2 and 3 to $00 / $21, register 5 to its top two bits + $3F."
@@ -299,7 +320,13 @@ bank,addr,place,label,tag,text
 00,378B,step,Sensor_FillDitherFlat,C,"A capture, then black? Done. Otherwise the offset one step lower and again, until it cannot go lower."
 00,37AB,step,Sensor_FillDitherFlat,C,Registers 2 and 3 put back.
 00,37B8,header,CHECK_BLACK,C,"DEBAGAME prototype: Tests 16 bytes of SRAM bank 0 at $A770 (the picture): all $FF gives A = 1 (black), anything else A = 0; SRAM bank $10 selected again. Developers' name: same code as CHECK_BLACK in the old build of table 2A at old 3478 (32 bytes, exact match)."
+00,37B8,step,CHECK_BLACK,C,"SRAM bank 0: the 16 bytes of the tile at $A770 (pixels x 56-63, y 56-63)."
+00,37C1,step,CHECK_BLACK,C,Every byte must be $FF (both planes set: every pixel black).
+00,37C9,step,CHECK_BLACK,C,All black: A = 1; else A = 0 (below). RAM bank $10 again either way.
 00,37D8,header,OFFSET_DOWN,C,"DEBAGAME prototype: Steps the sensor's offset `wB_CNTR5` (bit 5 a sign, bits 0-4 a value): with bit 5 set the value goes down by 1 until it reaches 0, then becomes 1 with bit 5 clear; with bit 5 clear it goes up by 1 to $1F, where B returns 1 (the limit); the byte is written to the sensor ($A005). Developers' name: same code as OFFSET_DOWN in the old build of table 2A at old 3498 (52 bytes, exact match)."
+00,37D8,step,OFFSET_DOWN,C,"Bit 5 set (a positive offset): one step down; from $20 (0 V) the next value is $01, bit 5 clear."
+00,37F0,step,OFFSET_DOWN,C,"Bit 5 clear (a negative offset): one step more negative, up to $1F (-0.99 V), where B = 1 says the limit is reached."
+00,37FD,step,OFFSET_DOWN,C,"Keep Z (bits 7-6), write reg 0 to `wB_CNTR5` and the sensor; A = B."
 00,380C,header,ImageCopy_Dispatch,C,"DEBAGAME prototype: A (BUNKATU_MODE $C167, from GET_A_IMMAGE 00:10A7) and $1F, x2: jp through ImageCopy_ModeTable to one of 32 SRAM-to-WRAM copies."
 00,3D5A,header,CHG_TIME_TBL_U,C,"DEBAGAME prototype: Data: 104 bytes stepping down from $10, 7, 6 ... to a run of 1, then $41 bytes of padding: the shift table of `Akarusa_Apply` when the picture's count is above the brightness target (exposure + exposure >> n, n from the difference), the counterpart of `CHG_TIME_TBL_D`. Developers' name: the same bytes as the data label CHG_TIME_TBL_U in the old build of table 2A at old 38B6 (169 bytes, data match)."
 04,4500,header,HalfBits_Table,C,"DEBAGAME prototype: 256-byte table: entry n packs bits 1, 3, 5 and 7 of n into bits 0-3 (00 00 01 01 00 00 01 01 02 02 03 03 ...), checked on all 256 bytes; read by ImageCopy_Mode08 in the L2 runs: every other pixel kept, a 1/2 reduction."

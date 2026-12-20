@@ -3275,7 +3275,7 @@ Mode0B_State03::
     ld c, a                                       ; $52C5
     ld a, [wCamGainSel]                           ; $52C6
     ld b, a                                       ; $52C9
-    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $52CA
+    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $52CA  B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
     ld hl, Cam_BuildDitherMatrix_Far              ; $52CC
     call Far_CallKeepA                            ; $52CF
 
@@ -3324,7 +3324,7 @@ Mode0B_State04::
     ld [rRAMB], a                                 ; $52FF
     ld a, [wCamA000Shadow]                        ; $5302
     set 0, a                                      ; $5305
-    ld [$a000], a                                 ; $5307
+    ld [$a000], a                                 ; $5307  capture start: the $A000 shadow with bit 0 set
     ld de, $c000                                  ; $530A
     ld hl, wMode0B_State04_D400                   ; $530D
     ld bc, $0050                                  ; $5310
@@ -3367,7 +3367,7 @@ jr_006_5345:
     ld c, a                                       ; $535A
     ld a, [wCamGainSel]                           ; $535B
     ld b, a                                       ; $535E
-    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $535F
+    ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $535F  B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
     ld hl, Cam_BuildDitherMatrix_Far              ; $5361
     call Far_CallKeepA                            ; $5364
     pop af                                        ; $5367
