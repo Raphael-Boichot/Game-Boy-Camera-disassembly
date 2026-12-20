@@ -65,7 +65,7 @@ TREES['prototype_debagame'] = dict(dir=_PR, rom='pocketcamera_proto.gb', sym=os.
                           '--const-names', os.path.join(_PRD, 'const_names_proto.csv'), '--const-types', os.path.join(_PRD, 'const_types_proto.csv'),
                           '--const-tables', os.path.join(_PRD, 'const_tables_proto.csv'), '--const-sounds', os.path.join(_PRD, 'sound_names_proto.csv')],
                      cov=os.path.join(_PR, 'trace', 'cov_proto_runs.npz'), report=os.path.join(_PRD, 'rom_operands_proto.csv'),
-                     manual=None, readers={}, suffix='proto')
+                     manual=os.path.join(_PRD, 'rom_operands_manual_proto.csv'), readers={}, suffix='proto')
 _HK = os.path.join(REPO, 'roms', 'hello_kitty'); _HKD = os.path.join(_HK, 'disasm')     # Hello Kitty (L5): its own trace, names and L4 tables
 TREES['hello_kitty'] = dict(dir=_HK, rom='pocketcamera_kitty.gb', sym=os.path.join(_HK, 'pocketcamera_kitty.sym'), trace=os.path.join(_HK, 'trace', 'trace_kitty.json'),
                      names=[os.path.join(_HKD, 'sym_names_kitty.csv')], md5='0a323bddc4f0159cea76cf44ed0c1a3c', title='Pocket Camera Hello Kitty (Japan)',

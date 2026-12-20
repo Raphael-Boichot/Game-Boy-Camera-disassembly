@@ -48,45 +48,49 @@ Leftover_04_4001_PcRam::
 ; BitCount_Table
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: BIT_COUNT
 ; ================================================================================================================
 ; C: 256-byte popcount table (entry n = number of 1 bits of n), read by BIT_COUNT (00:3433, 00:343E) in the L2 runs
 BitCount_Table::
+    ASSERT LOW(BitCount_Table) == 0 ; read as a page: HIGH(BitCount_Table) with the index in the low byte
     INCBIN "data/bank_04/BitCount_Table.bin" ; $4100, 256 bytes
 
 ; ================================================================================================================
 ; BitReverse_Table
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: ImageCopy_Mode01, ImageCopy_Mode02
 ; ================================================================================================================
 ; C: 256-byte bit-reversal table ($01 -> $80, $02 -> $40 ...), read by ImageCopy_Mode01 in the L2 runs (a mirrored
 ; picture: I)
 BitReverse_Table::
+    ASSERT LOW(BitReverse_Table) == 0 ; read as a page: HIGH(BitReverse_Table) with the index in the low byte
     INCBIN "data/bank_04/BitReverse_Table.bin" ; $4200, 256 bytes
 
 ; ================================================================================================================
 ; BitDoubleHigh_Table
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: Jump_000_236c, Jump_000_24ae
 ; ================================================================================================================
 ; C: 256-byte table: entry n is the high nibble of n with each bit doubled (n = $10 -> $03, $20 -> $0C ...; 4 pixels
 ; -> 8), checked on all 256 bytes; read by ImageCopy_Mode06 with BitDouble_Table (the low nibble) in the L2 runs: the
 ; 2x horizontal zoom (was Zoom_TableA)
 BitDoubleHigh_Table::
+    ASSERT LOW(BitDoubleHigh_Table) == 0 ; read as a page: HIGH(BitDoubleHigh_Table) with the index in the low byte
     INCBIN "data/bank_04/BitDoubleHigh_Table.bin" ; $4300, 256 bytes
 
 ; ================================================================================================================
 ; BitDouble_Table
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: Jump_000_236c, Jump_000_24ae
 ; ================================================================================================================
 ; C: 256-byte table: entry n is the low nibble of n with each bit doubled ($01 -> $03, $02 -> $0C ...; 4 pixels -> 8),
 ; checked on all 256 bytes; read by ImageCopy_Mode06 with BitDoubleHigh_Table (the high nibble) in the L2 runs: the 2x
 ; zoom
 BitDouble_Table::
+    ASSERT LOW(BitDouble_Table) == 0 ; read as a page: HIGH(BitDouble_Table) with the index in the low byte
     INCBIN "data/bank_04/BitDouble_Table.bin" ; $4400, 256 bytes
 
 ; ================================================================================================================
@@ -95,11 +99,12 @@ BitDouble_Table::
 ; 02 02 03 03 ...), checked on all 256 bytes; read by ImageCopy_Mode08 in the L2 runs: every other pixel kept, a
 ; 1/2 reduction.
 ; -- cross-references, generated from the code --
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: ImageCopy_Common2AC0, ImageCopy_Common2C4B, ImageCopy_Mode08
 ; ================================================================================================================
 ; C: 256-byte table: entry n packs bits 1, 3, 5 and 7 of n into bits 0-3 (00 00 01 01 00 00 01 01 02 02 03 03 ...),
 ; checked on all 256 bytes; read by ImageCopy_Mode08 in the L2 runs: every other pixel kept, a 1/2 reduction
 HalfBits_Table::
+    ASSERT LOW(HalfBits_Table) == 0 ; read as a page: HIGH(HalfBits_Table) with the index in the low byte
     db $00, $00, $01, $01, $00, $00, $01, $01, $02, $02, $03, $03, $02, $02, $03, $03
     db $00, $00, $01, $01, $00, $00, $01, $01, $02, $02, $03, $03, $02, $02, $03, $03
     db $04, $04, $05, $05, $04, $04, $05, $05, $06, $06, $07, $07, $06, $06, $07, $07

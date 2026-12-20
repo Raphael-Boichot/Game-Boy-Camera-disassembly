@@ -1536,11 +1536,11 @@ jr_000_04ab:
 ; C: developers' name: same code as TITL_GAMEN in the old build of table 2A at old 04C0 and 35 at old 07BA (37 bytes,
 ; masked match)
 TITL_GAMEN::
-    ld hl, $4001                                  ; $04BA
+    ld hl, Gfx_01_4001_FNTOOE1                    ; $04BA
     ld de, $8000                                  ; $04BD
     ld bc, $1800                                  ; $04C0
     call DATA_MOV                                 ; $04C3
-    ld hl, $5801                                  ; $04C6
+    ld hl, Map_01_5801_TITLE1                     ; $04C6
     ld de, $9800                                  ; $04C9
     ld bc, $0240                                  ; $04CC
     call DATA_MOV                                 ; $04CF
@@ -7345,7 +7345,7 @@ ImageCopy_Mode01::
     ld de, wImageCopy_Mode01_D080                 ; $2001
 
     ; B: the bit-reverse table's page; 14 tile rows, 8 tiles each.
-    ld b, $42                                     ; $2004
+    ld b, HIGH(BitReverse_Table)                  ; $2004
     ld a, $0e                                     ; $2006
     ldh [hR0], a                                  ; $2008
 
@@ -7574,7 +7574,7 @@ jr_000_20d0:
 ImageCopy_Mode02::
     ld hl, $a100                                  ; $20DE
     ld de, wB_ADR                                 ; $20E1
-    ld b, $42                                     ; $20E4
+    ld b, HIGH(BitReverse_Table)                  ; $20E4
     ld a, $0e                                     ; $20E6
     ldh [hR0], a                                  ; $20E8
 
@@ -8308,13 +8308,13 @@ Jump_000_2368:
 Jump_000_236c:
     ld a, [hl+]                                   ; $236C
     ld c, a                                       ; $236D
-    ld b, $43                                     ; $236E
+    ld b, HIGH(BitDoubleHigh_Table)               ; $236E
     ld a, [bc]                                    ; $2370
     ld [de], a                                    ; $2371
     ld a, e                                       ; $2372
     add $10                                       ; $2373
     ld e, a                                       ; $2375
-    ld b, $44                                     ; $2376
+    ld b, HIGH(BitDouble_Table)                   ; $2376
     ld a, [bc]                                    ; $2378
     ld [de], a                                    ; $2379
     ld a, e                                       ; $237A
@@ -8322,13 +8322,13 @@ Jump_000_236c:
     ld e, a                                       ; $237D
     ld a, [hl+]                                   ; $237E
     ld c, a                                       ; $237F
-    ld b, $43                                     ; $2380
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2380
     ld a, [bc]                                    ; $2382
     ld [de], a                                    ; $2383
     ld a, e                                       ; $2384
     add $10                                       ; $2385
     ld e, a                                       ; $2387
-    ld b, $44                                     ; $2388
+    ld b, HIGH(BitDouble_Table)                   ; $2388
     ld a, [bc]                                    ; $238A
     ld [de], a                                    ; $238B
     ld a, e                                       ; $238C
@@ -8336,13 +8336,13 @@ Jump_000_236c:
     ld e, a                                       ; $238F
     ld a, [hl+]                                   ; $2390
     ld c, a                                       ; $2391
-    ld b, $43                                     ; $2392
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2392
     ld a, [bc]                                    ; $2394
     ld [de], a                                    ; $2395
     ld a, e                                       ; $2396
     add $10                                       ; $2397
     ld e, a                                       ; $2399
-    ld b, $44                                     ; $239A
+    ld b, HIGH(BitDouble_Table)                   ; $239A
     ld a, [bc]                                    ; $239C
     ld [de], a                                    ; $239D
     ld a, e                                       ; $239E
@@ -8350,13 +8350,13 @@ Jump_000_236c:
     ld e, a                                       ; $23A1
     ld a, [hl+]                                   ; $23A2
     ld c, a                                       ; $23A3
-    ld b, $43                                     ; $23A4
+    ld b, HIGH(BitDoubleHigh_Table)               ; $23A4
     ld a, [bc]                                    ; $23A6
     ld [de], a                                    ; $23A7
     ld a, e                                       ; $23A8
     add $10                                       ; $23A9
     ld e, a                                       ; $23AB
-    ld b, $44                                     ; $23AC
+    ld b, HIGH(BitDouble_Table)                   ; $23AC
     ld a, [bc]                                    ; $23AE
     ld [de], a                                    ; $23AF
     ld a, e                                       ; $23B0
@@ -8364,13 +8364,13 @@ Jump_000_236c:
     ld e, a                                       ; $23B3
     ld a, [hl+]                                   ; $23B4
     ld c, a                                       ; $23B5
-    ld b, $43                                     ; $23B6
+    ld b, HIGH(BitDoubleHigh_Table)               ; $23B6
     ld a, [bc]                                    ; $23B8
     ld [de], a                                    ; $23B9
     ld a, e                                       ; $23BA
     add $10                                       ; $23BB
     ld e, a                                       ; $23BD
-    ld b, $44                                     ; $23BE
+    ld b, HIGH(BitDouble_Table)                   ; $23BE
     ld a, [bc]                                    ; $23C0
     ld [de], a                                    ; $23C1
     ld a, e                                       ; $23C2
@@ -8378,13 +8378,13 @@ Jump_000_236c:
     ld e, a                                       ; $23C5
     ld a, [hl+]                                   ; $23C6
     ld c, a                                       ; $23C7
-    ld b, $43                                     ; $23C8
+    ld b, HIGH(BitDoubleHigh_Table)               ; $23C8
     ld a, [bc]                                    ; $23CA
     ld [de], a                                    ; $23CB
     ld a, e                                       ; $23CC
     add $10                                       ; $23CD
     ld e, a                                       ; $23CF
-    ld b, $44                                     ; $23D0
+    ld b, HIGH(BitDouble_Table)                   ; $23D0
     ld a, [bc]                                    ; $23D2
     ld [de], a                                    ; $23D3
     ld a, e                                       ; $23D4
@@ -8392,13 +8392,13 @@ Jump_000_236c:
     ld e, a                                       ; $23D7
     ld a, [hl+]                                   ; $23D8
     ld c, a                                       ; $23D9
-    ld b, $43                                     ; $23DA
+    ld b, HIGH(BitDoubleHigh_Table)               ; $23DA
     ld a, [bc]                                    ; $23DC
     ld [de], a                                    ; $23DD
     ld a, e                                       ; $23DE
     add $10                                       ; $23DF
     ld e, a                                       ; $23E1
-    ld b, $44                                     ; $23E2
+    ld b, HIGH(BitDouble_Table)                   ; $23E2
     ld a, [bc]                                    ; $23E4
     ld [de], a                                    ; $23E5
     ld a, e                                       ; $23E6
@@ -8406,13 +8406,13 @@ Jump_000_236c:
     ld e, a                                       ; $23E9
     ld a, [hl+]                                   ; $23EA
     ld c, a                                       ; $23EB
-    ld b, $43                                     ; $23EC
+    ld b, HIGH(BitDoubleHigh_Table)               ; $23EC
     ld a, [bc]                                    ; $23EE
     ld [de], a                                    ; $23EF
     ld a, e                                       ; $23F0
     add $10                                       ; $23F1
     ld e, a                                       ; $23F3
-    ld b, $44                                     ; $23F4
+    ld b, HIGH(BitDouble_Table)                   ; $23F4
     ld a, [bc]                                    ; $23F6
     ld [de], a                                    ; $23F7
     ld a, e                                       ; $23F8
@@ -8420,13 +8420,13 @@ Jump_000_236c:
     ld e, a                                       ; $23FB
     ld a, [hl+]                                   ; $23FC
     ld c, a                                       ; $23FD
-    ld b, $43                                     ; $23FE
+    ld b, HIGH(BitDoubleHigh_Table)               ; $23FE
     ld a, [bc]                                    ; $2400
     ld [de], a                                    ; $2401
     ld a, e                                       ; $2402
     add $10                                       ; $2403
     ld e, a                                       ; $2405
-    ld b, $44                                     ; $2406
+    ld b, HIGH(BitDouble_Table)                   ; $2406
     ld a, [bc]                                    ; $2408
     ld [de], a                                    ; $2409
     ld a, e                                       ; $240A
@@ -8434,13 +8434,13 @@ Jump_000_236c:
     ld e, a                                       ; $240D
     ld a, [hl+]                                   ; $240E
     ld c, a                                       ; $240F
-    ld b, $43                                     ; $2410
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2410
     ld a, [bc]                                    ; $2412
     ld [de], a                                    ; $2413
     ld a, e                                       ; $2414
     add $10                                       ; $2415
     ld e, a                                       ; $2417
-    ld b, $44                                     ; $2418
+    ld b, HIGH(BitDouble_Table)                   ; $2418
     ld a, [bc]                                    ; $241A
     ld [de], a                                    ; $241B
     ld a, e                                       ; $241C
@@ -8448,13 +8448,13 @@ Jump_000_236c:
     ld e, a                                       ; $241F
     ld a, [hl+]                                   ; $2420
     ld c, a                                       ; $2421
-    ld b, $43                                     ; $2422
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2422
     ld a, [bc]                                    ; $2424
     ld [de], a                                    ; $2425
     ld a, e                                       ; $2426
     add $10                                       ; $2427
     ld e, a                                       ; $2429
-    ld b, $44                                     ; $242A
+    ld b, HIGH(BitDouble_Table)                   ; $242A
     ld a, [bc]                                    ; $242C
     ld [de], a                                    ; $242D
     ld a, e                                       ; $242E
@@ -8462,13 +8462,13 @@ Jump_000_236c:
     ld e, a                                       ; $2431
     ld a, [hl+]                                   ; $2432
     ld c, a                                       ; $2433
-    ld b, $43                                     ; $2434
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2434
     ld a, [bc]                                    ; $2436
     ld [de], a                                    ; $2437
     ld a, e                                       ; $2438
     add $10                                       ; $2439
     ld e, a                                       ; $243B
-    ld b, $44                                     ; $243C
+    ld b, HIGH(BitDouble_Table)                   ; $243C
     ld a, [bc]                                    ; $243E
     ld [de], a                                    ; $243F
     ld a, e                                       ; $2440
@@ -8476,13 +8476,13 @@ Jump_000_236c:
     ld e, a                                       ; $2443
     ld a, [hl+]                                   ; $2444
     ld c, a                                       ; $2445
-    ld b, $43                                     ; $2446
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2446
     ld a, [bc]                                    ; $2448
     ld [de], a                                    ; $2449
     ld a, e                                       ; $244A
     add $10                                       ; $244B
     ld e, a                                       ; $244D
-    ld b, $44                                     ; $244E
+    ld b, HIGH(BitDouble_Table)                   ; $244E
     ld a, [bc]                                    ; $2450
     ld [de], a                                    ; $2451
     ld a, e                                       ; $2452
@@ -8490,13 +8490,13 @@ Jump_000_236c:
     ld e, a                                       ; $2455
     ld a, [hl+]                                   ; $2456
     ld c, a                                       ; $2457
-    ld b, $43                                     ; $2458
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2458
     ld a, [bc]                                    ; $245A
     ld [de], a                                    ; $245B
     ld a, e                                       ; $245C
     add $10                                       ; $245D
     ld e, a                                       ; $245F
-    ld b, $44                                     ; $2460
+    ld b, HIGH(BitDouble_Table)                   ; $2460
     ld a, [bc]                                    ; $2462
     ld [de], a                                    ; $2463
     ld a, e                                       ; $2464
@@ -8504,13 +8504,13 @@ Jump_000_236c:
     ld e, a                                       ; $2467
     ld a, [hl+]                                   ; $2468
     ld c, a                                       ; $2469
-    ld b, $43                                     ; $246A
+    ld b, HIGH(BitDoubleHigh_Table)               ; $246A
     ld a, [bc]                                    ; $246C
     ld [de], a                                    ; $246D
     ld a, e                                       ; $246E
     add $10                                       ; $246F
     ld e, a                                       ; $2471
-    ld b, $44                                     ; $2472
+    ld b, HIGH(BitDouble_Table)                   ; $2472
     ld a, [bc]                                    ; $2474
     ld [de], a                                    ; $2475
     ld a, e                                       ; $2476
@@ -8518,13 +8518,13 @@ Jump_000_236c:
     ld e, a                                       ; $2479
     ld a, [hl+]                                   ; $247A
     ld c, a                                       ; $247B
-    ld b, $43                                     ; $247C
+    ld b, HIGH(BitDoubleHigh_Table)               ; $247C
     ld a, [bc]                                    ; $247E
     ld [de], a                                    ; $247F
     ld a, e                                       ; $2480
     add $10                                       ; $2481
     ld e, a                                       ; $2483
-    ld b, $44                                     ; $2484
+    ld b, HIGH(BitDouble_Table)                   ; $2484
     ld a, [bc]                                    ; $2486
     ld [de], a                                    ; $2487
     inc e                                         ; $2488
@@ -8588,7 +8588,7 @@ Jump_000_24aa:
 Jump_000_24ae:
     ld a, [hl+]                                   ; $24AE
     ld c, a                                       ; $24AF
-    ld b, $43                                     ; $24B0
+    ld b, HIGH(BitDoubleHigh_Table)               ; $24B0
     ld a, [bc]                                    ; $24B2
     ld [de], a                                    ; $24B3
     inc e                                         ; $24B4
@@ -8597,7 +8597,7 @@ Jump_000_24ae:
     ld a, e                                       ; $24B7
     add $0e                                       ; $24B8
     ld e, a                                       ; $24BA
-    ld b, $44                                     ; $24BB
+    ld b, HIGH(BitDouble_Table)                   ; $24BB
     ld a, [bc]                                    ; $24BD
     ld [de], a                                    ; $24BE
     inc e                                         ; $24BF
@@ -8608,7 +8608,7 @@ Jump_000_24ae:
     ld e, a                                       ; $24C5
     ld a, [hl+]                                   ; $24C6
     ld c, a                                       ; $24C7
-    ld b, $43                                     ; $24C8
+    ld b, HIGH(BitDoubleHigh_Table)               ; $24C8
     ld a, [bc]                                    ; $24CA
     ld [de], a                                    ; $24CB
     inc e                                         ; $24CC
@@ -8617,7 +8617,7 @@ Jump_000_24ae:
     ld a, e                                       ; $24CF
     add $0e                                       ; $24D0
     ld e, a                                       ; $24D2
-    ld b, $44                                     ; $24D3
+    ld b, HIGH(BitDouble_Table)                   ; $24D3
     ld a, [bc]                                    ; $24D5
     ld [de], a                                    ; $24D6
     inc e                                         ; $24D7
@@ -8628,7 +8628,7 @@ Jump_000_24ae:
     ld e, a                                       ; $24DD
     ld a, [hl+]                                   ; $24DE
     ld c, a                                       ; $24DF
-    ld b, $43                                     ; $24E0
+    ld b, HIGH(BitDoubleHigh_Table)               ; $24E0
     ld a, [bc]                                    ; $24E2
     ld [de], a                                    ; $24E3
     inc e                                         ; $24E4
@@ -8637,7 +8637,7 @@ Jump_000_24ae:
     ld a, e                                       ; $24E7
     add $0e                                       ; $24E8
     ld e, a                                       ; $24EA
-    ld b, $44                                     ; $24EB
+    ld b, HIGH(BitDouble_Table)                   ; $24EB
     ld a, [bc]                                    ; $24ED
     ld [de], a                                    ; $24EE
     inc e                                         ; $24EF
@@ -8648,7 +8648,7 @@ Jump_000_24ae:
     ld e, a                                       ; $24F5
     ld a, [hl+]                                   ; $24F6
     ld c, a                                       ; $24F7
-    ld b, $43                                     ; $24F8
+    ld b, HIGH(BitDoubleHigh_Table)               ; $24F8
     ld a, [bc]                                    ; $24FA
     ld [de], a                                    ; $24FB
     inc e                                         ; $24FC
@@ -8657,7 +8657,7 @@ Jump_000_24ae:
     ld a, e                                       ; $24FF
     add $0e                                       ; $2500
     ld e, a                                       ; $2502
-    ld b, $44                                     ; $2503
+    ld b, HIGH(BitDouble_Table)                   ; $2503
     ld a, [bc]                                    ; $2505
     ld [de], a                                    ; $2506
     inc e                                         ; $2507
@@ -8668,7 +8668,7 @@ Jump_000_24ae:
     ld e, a                                       ; $250D
     ld a, [hl+]                                   ; $250E
     ld c, a                                       ; $250F
-    ld b, $43                                     ; $2510
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2510
     ld a, [bc]                                    ; $2512
     ld [de], a                                    ; $2513
     inc e                                         ; $2514
@@ -8677,7 +8677,7 @@ Jump_000_24ae:
     ld a, e                                       ; $2517
     add $0e                                       ; $2518
     ld e, a                                       ; $251A
-    ld b, $44                                     ; $251B
+    ld b, HIGH(BitDouble_Table)                   ; $251B
     ld a, [bc]                                    ; $251D
     ld [de], a                                    ; $251E
     inc e                                         ; $251F
@@ -8688,7 +8688,7 @@ Jump_000_24ae:
     ld e, a                                       ; $2525
     ld a, [hl+]                                   ; $2526
     ld c, a                                       ; $2527
-    ld b, $43                                     ; $2528
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2528
     ld a, [bc]                                    ; $252A
     ld [de], a                                    ; $252B
     inc e                                         ; $252C
@@ -8697,7 +8697,7 @@ Jump_000_24ae:
     ld a, e                                       ; $252F
     add $0e                                       ; $2530
     ld e, a                                       ; $2532
-    ld b, $44                                     ; $2533
+    ld b, HIGH(BitDouble_Table)                   ; $2533
     ld a, [bc]                                    ; $2535
     ld [de], a                                    ; $2536
     inc e                                         ; $2537
@@ -8708,7 +8708,7 @@ Jump_000_24ae:
     ld e, a                                       ; $253D
     ld a, [hl+]                                   ; $253E
     ld c, a                                       ; $253F
-    ld b, $43                                     ; $2540
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2540
     ld a, [bc]                                    ; $2542
     ld [de], a                                    ; $2543
     inc e                                         ; $2544
@@ -8717,7 +8717,7 @@ Jump_000_24ae:
     ld a, e                                       ; $2547
     add $0e                                       ; $2548
     ld e, a                                       ; $254A
-    ld b, $44                                     ; $254B
+    ld b, HIGH(BitDouble_Table)                   ; $254B
     ld a, [bc]                                    ; $254D
     ld [de], a                                    ; $254E
     inc e                                         ; $254F
@@ -8728,7 +8728,7 @@ Jump_000_24ae:
     ld e, a                                       ; $2555
     ld a, [hl+]                                   ; $2556
     ld c, a                                       ; $2557
-    ld b, $43                                     ; $2558
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2558
     ld a, [bc]                                    ; $255A
     ld [de], a                                    ; $255B
     inc e                                         ; $255C
@@ -8737,7 +8737,7 @@ Jump_000_24ae:
     ld a, e                                       ; $255F
     add $0e                                       ; $2560
     ld e, a                                       ; $2562
-    ld b, $44                                     ; $2563
+    ld b, HIGH(BitDouble_Table)                   ; $2563
     ld a, [bc]                                    ; $2565
     ld [de], a                                    ; $2566
     inc e                                         ; $2567
@@ -8749,7 +8749,7 @@ Jump_000_24ae:
     ld e, a                                       ; $256E
     ld a, [hl+]                                   ; $256F
     ld c, a                                       ; $2570
-    ld b, $43                                     ; $2571
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2571
     ld a, [bc]                                    ; $2573
     ld [de], a                                    ; $2574
     inc e                                         ; $2575
@@ -8758,7 +8758,7 @@ Jump_000_24ae:
     ld a, e                                       ; $2578
     add $0e                                       ; $2579
     ld e, a                                       ; $257B
-    ld b, $44                                     ; $257C
+    ld b, HIGH(BitDouble_Table)                   ; $257C
     ld a, [bc]                                    ; $257E
     ld [de], a                                    ; $257F
     inc e                                         ; $2580
@@ -8769,7 +8769,7 @@ Jump_000_24ae:
     ld e, a                                       ; $2586
     ld a, [hl+]                                   ; $2587
     ld c, a                                       ; $2588
-    ld b, $43                                     ; $2589
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2589
     ld a, [bc]                                    ; $258B
     ld [de], a                                    ; $258C
     inc e                                         ; $258D
@@ -8778,7 +8778,7 @@ Jump_000_24ae:
     ld a, e                                       ; $2590
     add $0e                                       ; $2591
     ld e, a                                       ; $2593
-    ld b, $44                                     ; $2594
+    ld b, HIGH(BitDouble_Table)                   ; $2594
     ld a, [bc]                                    ; $2596
     ld [de], a                                    ; $2597
     inc e                                         ; $2598
@@ -8789,7 +8789,7 @@ Jump_000_24ae:
     ld e, a                                       ; $259E
     ld a, [hl+]                                   ; $259F
     ld c, a                                       ; $25A0
-    ld b, $43                                     ; $25A1
+    ld b, HIGH(BitDoubleHigh_Table)               ; $25A1
     ld a, [bc]                                    ; $25A3
     ld [de], a                                    ; $25A4
     inc e                                         ; $25A5
@@ -8798,7 +8798,7 @@ Jump_000_24ae:
     ld a, e                                       ; $25A8
     add $0e                                       ; $25A9
     ld e, a                                       ; $25AB
-    ld b, $44                                     ; $25AC
+    ld b, HIGH(BitDouble_Table)                   ; $25AC
     ld a, [bc]                                    ; $25AE
     ld [de], a                                    ; $25AF
     inc e                                         ; $25B0
@@ -8809,7 +8809,7 @@ Jump_000_24ae:
     ld e, a                                       ; $25B6
     ld a, [hl+]                                   ; $25B7
     ld c, a                                       ; $25B8
-    ld b, $43                                     ; $25B9
+    ld b, HIGH(BitDoubleHigh_Table)               ; $25B9
     ld a, [bc]                                    ; $25BB
     ld [de], a                                    ; $25BC
     inc e                                         ; $25BD
@@ -8818,7 +8818,7 @@ Jump_000_24ae:
     ld a, e                                       ; $25C0
     add $0e                                       ; $25C1
     ld e, a                                       ; $25C3
-    ld b, $44                                     ; $25C4
+    ld b, HIGH(BitDouble_Table)                   ; $25C4
     ld a, [bc]                                    ; $25C6
     ld [de], a                                    ; $25C7
     inc e                                         ; $25C8
@@ -8829,7 +8829,7 @@ Jump_000_24ae:
     ld e, a                                       ; $25CE
     ld a, [hl+]                                   ; $25CF
     ld c, a                                       ; $25D0
-    ld b, $43                                     ; $25D1
+    ld b, HIGH(BitDoubleHigh_Table)               ; $25D1
     ld a, [bc]                                    ; $25D3
     ld [de], a                                    ; $25D4
     inc e                                         ; $25D5
@@ -8838,7 +8838,7 @@ Jump_000_24ae:
     ld a, e                                       ; $25D8
     add $0e                                       ; $25D9
     ld e, a                                       ; $25DB
-    ld b, $44                                     ; $25DC
+    ld b, HIGH(BitDouble_Table)                   ; $25DC
     ld a, [bc]                                    ; $25DE
     ld [de], a                                    ; $25DF
     inc e                                         ; $25E0
@@ -8849,7 +8849,7 @@ Jump_000_24ae:
     ld e, a                                       ; $25E6
     ld a, [hl+]                                   ; $25E7
     ld c, a                                       ; $25E8
-    ld b, $43                                     ; $25E9
+    ld b, HIGH(BitDoubleHigh_Table)               ; $25E9
     ld a, [bc]                                    ; $25EB
     ld [de], a                                    ; $25EC
     inc e                                         ; $25ED
@@ -8858,7 +8858,7 @@ Jump_000_24ae:
     ld a, e                                       ; $25F0
     add $0e                                       ; $25F1
     ld e, a                                       ; $25F3
-    ld b, $44                                     ; $25F4
+    ld b, HIGH(BitDouble_Table)                   ; $25F4
     ld a, [bc]                                    ; $25F6
     ld [de], a                                    ; $25F7
     inc e                                         ; $25F8
@@ -8869,7 +8869,7 @@ Jump_000_24ae:
     ld e, a                                       ; $25FE
     ld a, [hl+]                                   ; $25FF
     ld c, a                                       ; $2600
-    ld b, $43                                     ; $2601
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2601
     ld a, [bc]                                    ; $2603
     ld [de], a                                    ; $2604
     inc e                                         ; $2605
@@ -8878,7 +8878,7 @@ Jump_000_24ae:
     ld a, e                                       ; $2608
     add $0e                                       ; $2609
     ld e, a                                       ; $260B
-    ld b, $44                                     ; $260C
+    ld b, HIGH(BitDouble_Table)                   ; $260C
     ld a, [bc]                                    ; $260E
     ld [de], a                                    ; $260F
     inc e                                         ; $2610
@@ -8889,7 +8889,7 @@ Jump_000_24ae:
     ld e, a                                       ; $2616
     ld a, [hl+]                                   ; $2617
     ld c, a                                       ; $2618
-    ld b, $43                                     ; $2619
+    ld b, HIGH(BitDoubleHigh_Table)               ; $2619
     ld a, [bc]                                    ; $261B
     ld [de], a                                    ; $261C
     inc e                                         ; $261D
@@ -8898,7 +8898,7 @@ Jump_000_24ae:
     ld a, e                                       ; $2620
     add $0e                                       ; $2621
     ld e, a                                       ; $2623
-    ld b, $44                                     ; $2624
+    ld b, HIGH(BitDouble_Table)                   ; $2624
     ld a, [bc]                                    ; $2626
     ld [de], a                                    ; $2627
     inc e                                         ; $2628
@@ -8942,7 +8942,7 @@ jr_000_2637:
 ImageCopy_Mode08::
     ld de, wB_ADR                                 ; $2645
     ld hl, $a100                                  ; $2648
-    ld b, $45                                     ; $264B
+    ld b, HIGH(HalfBits_Table)                    ; $264B
     ld a, $07                                     ; $264D
     ldh [hR0], a                                  ; $264F
 
@@ -10076,7 +10076,7 @@ ImageCopy_Mode31_None::
 ; C: shared tail of the image-copy modes 9-12 (each sets DE and jumps here: jp $2AC0)
 ImageCopy_Common2AC0::
     ld hl, $a100                                  ; $2AC0
-    ld b, $45                                     ; $2AC3
+    ld b, HIGH(HalfBits_Table)                    ; $2AC3
     ld a, $07                                     ; $2AC5
     ldh [hR0], a                                  ; $2AC7
 
@@ -10420,7 +10420,7 @@ Unreached_00_2C4A::
 ; C: shared tail of the image-copy modes 17 and 18 (each sets DE and jumps here: jp $2C4B)
 ImageCopy_Common2C4B::
     ld hl, $a100                                  ; $2C4B
-    ld b, $45                                     ; $2C4E
+    ld b, HIGH(HalfBits_Table)                    ; $2C4E
     ld a, $07                                     ; $2C50
     ldh [hR0], a                                  ; $2C52
 
@@ -11470,7 +11470,7 @@ jr_000_33de:
 ; (old 31B8 -> 3447), both matched by their code with the same shift +$28F, and 319F + $28F = 342E; code read: adds
 ; popcount(byte) + 2 x popcount(next byte) through BitCount_Table ...
 BIT_COUNT::
-    ld h, $41                                     ; $342E
+    ld h, HIGH(BitCount_Table)                    ; $342E
     ld a, [de]                                    ; $3430
     inc de                                        ; $3431
     ld l, a                                       ; $3432
@@ -11479,7 +11479,7 @@ BIT_COUNT::
     add hl, bc                                    ; $3436
     ld b, h                                       ; $3437
     ld c, l                                       ; $3438
-    ld h, $41                                     ; $3439
+    ld h, HIGH(BitCount_Table)                    ; $3439
     ld a, [de]                                    ; $343B
     inc de                                        ; $343C
     ld l, a                                       ; $343D

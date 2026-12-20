@@ -76,13 +76,14 @@ Pocket Camera JP (docs §1.3; every count here is checked by the repository's co
 - **"Same name" is not "same bytes".** A counterpart table's `same` relation can rest on a near copy; carry step comments to another build only where the basis says the instructions are the same (exact, or masked with the rows that quote a 16-bit address left out).
 - **Read real-hardware captures before trusting a model's timing.** A logic-analyser capture of the link showed a feature the code was said not to support in practice (receiving by browsing the other camera's thumbnails worked with 2-6 frames to spare); the sensor bus showed a dead time the model lacked (512 M-cycles more when N = 0). The analyser's undocumented file format was readable after a few hours, with a self-check on every chunk.
 
-## Relocation lessons (to: the Hello Kitty tree)
+## Relocation lessons (the Hello Kitty and prototype trees)
 
 - **A byte-exact rebuild proves nothing about relocation.** Move each bank with end padding (16 bytes, 256 with page-aligned tables), rebuild, replay recorded play, compare the end; then move all of them at once (a bank not on the list can fail too).
 - **Compare reads frame by frame to find the culprit** (`tools/kitty_reloc_trace.py`): per frame, the set of ROM bytes read or run on both builds, the moved bank taken back by the shift; the first differing frame names the bytes and their readers. Compare whole sets, not first reads (an earlier read hides a later wrong one); hash per frame first, dump one frame after (memory). Same RAM but a different screen: compare the bank's read ranges over the whole path.
 - **Where numbers hide:** script-interpreter data (walk from the code's entry points and the runtime slot positions, argument counts from each command's code, a map's bank from the last command that sets it); inline arguments after a call; addresses built byte by byte (`Label & $FF`, `(Label >> 8) & $FF`, `BANK(Label)`); far-record tables and two-level tables; `ld de, $xxxx` handed to a callee (the classifier's undecided list is the to-do list); page-aligned tables read with `ld h, $41`, which need a label at each page.
 - **Take a pointer from its reader, never from its value.** Words labelled because they equalled a record address were all wrong; so are listing labels generated at a pointer's value in another bank.
 - **Type tables as byte rows** so that the hand record rows can rewrite their words (a `dw $xxxx` table was skipped by the rewriter).
+- **Keep the bytes read at fixed addresses** (the prototype's bank number at `$4000` / `$7FFF`, read by its bank self-test): insert after them and take the room from the bank's last padding block, wherever it lies; bank 0 moves from `$0150`. No recorded play? Record key paths first (menu paths, first history to each game state, coverage entries that add bytes). Read the code for page-table constants, not only the runs (many sites were never reached). Replay each path in a new process if the emulator keeps any state across its reset (this project's core does: same path, three runs, three ends).
 
 ## Discipline
 

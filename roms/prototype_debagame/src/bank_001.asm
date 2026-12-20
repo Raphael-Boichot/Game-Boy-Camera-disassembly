@@ -20,7 +20,7 @@ BankNumber_01_4000::
 ; Gfx_01_4001_FNTOOE1
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
-; Address taken by: MAKE_MENU
+; Address taken by: MAKE_MENU, TITL_GAMEN
 ; ================================================================================================================
 ; C: FNTOOE1 in both old symbol tables (same bank and address); this build copies the block here: Gfx: 2bpp tiles
 ; copied to VRAM by 00:04C3, 00:0560
@@ -31,7 +31,7 @@ Gfx_01_4001_FNTOOE1::
 ; Map_01_5801_TITLE1
 ; -- cross-references, generated from the code --
 ; Data: tile map, 18 rows of 32 (576 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; Address taken by: TITL_GAMEN
 ; ================================================================================================================
 ; C: TITLE1 in both old symbol tables (same bank and address); this build copies the block here: Map: tile-map rows
 ; copied to the BG map by 00:04CF
