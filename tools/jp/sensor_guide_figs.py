@@ -1,11 +1,9 @@
-"""The four figures of the sensor guide (docs §19): the sensor surface, the registers and the calibration record, and the calibration in pictures.
+"""The three figures of the sensor guide (docs §19): the sensor surface, the registers and the calibration record, and the calibration in pictures.
 
   sensor_guide_surface.png    the 128 x 128 frame as it lands in SRAM: the 12 + 12 test pixels (tiles 0 and 8), the 168 metering reads (taken from the
                               ROM bytes by sensor_meter_lib.py), the shown photo, the hidden lines and the saturated lines 122-127 (one owner frame, §9)
   sensor_guide_registers.png  every field of the sensor registers and of the MAC-GBD, coloured by who sets it and when; the 16-byte calibration record,
                               coloured by use (vector bytes used at boot for G = 0, used only for G > 0, sanity-check only, checksum)
-  sensor_guide_register_sets.png the boot, one line per register set tried in order (gain probe, five searches), one column per
-                              probe result G = 0-3 (reg 1 and the reference threshold used; G = 0 = every recorded camera)
   sensor_guide_calibration.png the factory calibration (parts 1 and 2, in the dark) and the boot search, as voltage pictures (schematic: the levels are
                               not to scale; the stored bytes at or below 0x80 are C, the reading is I, §19.6)
 
@@ -234,75 +232,5 @@ def calibration():
     fig.savefig(os.path.join(outdir, 'sensor_guide_calibration.png')); plt.close(fig)
 
 
-def register_sets():
-    """The boot, one line per register set it tries, in order; one column per gain-probe outcome G = 0-3 (G = 0: every recorded camera)."""
-    K_ALL, K_ALT, K_NOT, K_STEP = GREEN, '#f2f3f5', '#fbfbfc', '#d6d9de'
-    fig = plt.figure(figsize=(17.4, 10.3), dpi=150)
-    ax = fig.add_axes([0.02, 0.02, 0.96, 0.96]); ax.set_xlim(0, 174); ax.set_ylim(103, 0); ax.axis('off')
-    ax.text(1, 3, 'Every power-on: the register sets the camera tries, in the order it tries them',
-            fontsize=14, weight='bold', color=INK, va='center')
-    ax.text(1, 6.5, 'Pocket Camera (Japan) Rev A: gain probe Cam_ExposureBandSelect (0A:4859), then the five searches of Cam_Calib_BootMeasureSeq (0A:4724). '
-            'C = 0x0010 (0.244 ms) on every capture.', fontsize=9.5, color=GREY, va='center')
-    cols = [('#', 5), ('step', 22), ('sensor mode, E, V\n(reg 1 N VH, reg 7)', 33),
-            ('what happens, by the result G of the gain probe\n(reg 1 value; flat matrix = reference threshold)', 88), ('result kept', 24)]
-    x = [1]
-    for _, w in cols: x.append(x[-1] + w)
-    y0, hh, rh = 10, 7, 7.0
-    for (name, w), xl in zip(cols, x):
-        ax.text(xl + w / 2, y0 + hh / 2, name, ha='center', va='center', fontsize=9.5, weight='bold', color=INK)
-    gw = cols[3][1] / 4
-    for g in range(4):
-        ax.text(x[3] + g * gw + gw / 2, y0 + hh + 1.2, 'G = %d%s' % (g, ' (every recorded camera)' if g == 0 else ''),
-                ha='center', va='center', fontsize=8.5, weight='bold', color=GREEN if g == 0 else GREY)
-    y0 += 2.6
-    def box(xl, w, yy, fc, top, bot=None, tc=INK, ec=INK, ls='-'):
-        ax.add_patch(Rectangle((xl + 0.3, yy + 0.3), w - 0.6, rh - 0.6, fc=fc, ec=ec, lw=0.6, ls=ls))
-        if bot is None:
-            ax.text(xl + w / 2, yy + rh / 2, top, ha='center', va='center', fontsize=9, color=tc, weight='bold')
-        else:
-            ax.text(xl + w / 2, yy + rh * 0.36, top, ha='center', va='center', fontsize=9, color=tc, weight='bold')
-            ax.text(xl + w / 2, yy + rh * 0.70, bot, ha='center', va='center', fontsize=7.8, color=tc)
-    NR = ('not run', None)
-    rows = [
-        ('1', 'gain probe, trial G = 0', 'positive, 14 dB', 'reg 1 0x00, reg 7 0x05 (E = 0, V = 5)',
-         [('0x00: passes', 'search O, then Z = 00 test at 0x80'), ('0x00: fails', None), ('0x00: fails', None), ('0x00: fails', None)], 'G = 0 if it passes'),
-        ('2', 'gain probe, trial G = 1', 'positive, 15.5 dB', 'reg 1 0x01, reg 7 0x05', [NR, ('0x01: passes', None), ('0x01: fails', None), ('0x01: fails', None)], 'G = 1 if it passes'),
-        ('3', 'gain probe, trial G = 2', 'positive, 17 dB', 'reg 1 0x02, reg 7 0x05', [NR, NR, ('0x02: passes', None), ('0x02: fails', None)], 'G = 2 if it passes'),
-        ('-', 'G = 3 without a test', '(no capture)', '18.5 dB', [NR, NR, NR, ('G = 3 kept', 'if trials 0-2 all fail')], 'G = 3'),
-        ('4', 'search 1', 'H-edge 50 %, G', 'reg 7 0x03 (E = 0, V = 3)', [('0x20', 'byte 0'), ('0x21', 'byte 1'), ('0x22', 'byte 2'), ('0x23', 'byte 3')], 'O, V of live set 0'),
-        ('5', 'search 2', 'H-edge 100 %, G', 'reg 7 0x23 (E = 2, V = 3)', [('0x20', 'byte 4'), ('0x21', 'byte 5'), ('0x22', 'byte 6'), ('0x23', 'byte 7')], 'O, V of live set 1'),
-        ('6', 'search 3', 'H-edge 100 %, G2 = 4 or 5', 'reg 7 0x23', [('0x24', 'byte 8'), ('0x24', 'byte 8'), ('0x25', 'byte 9'), ('0x25', 'byte 9')], 'O, V of live set 2'),
-        ('7', 'search 4', 'H-edge 100 %, G = 8 (26 dB)', 'reg 7 0x23', [('0x28', 'byte 10')] * 4, 'O, V of live set 3'),
-        ('8', 'search 5', 'positive, G = 10 (32 dB)', 'reg 7 0x03', [('0x0A', 'byte 11')] * 4, 'O, V of live set 4'),
-    ]
-    for i, (n, step, mode, reg, cells, res) in enumerate(rows):
-        yy = y0 + hh + i * rh + (1.6 if i >= 4 else 0)
-        ax.text(x[0] + cols[0][1] / 2, yy + rh / 2, n, ha='center', va='center', fontsize=10, weight='bold', color=INK)
-        box(x[1], cols[1][1], yy, K_STEP, step)
-        box(x[2], cols[2][1], yy, K_STEP, mode, reg)
-        for g, (top, bot) in enumerate(cells):
-            if top == 'not run':
-                box(x[3] + g * gw, gw, yy, K_NOT, 'not run', tc='#b4bac2', ec='#c9ced6', ls='--')
-            else:
-                box(x[3] + g * gw, gw, yy, K_ALL if g == 0 else K_ALT, top, bot, tc='white' if g == 0 else INK)
-        box(x[4], cols[4][1], yy, '#fde3cf' if i >= 4 else YEL, res)
-    ax.plot([x[0], x[-1]], [y0 + hh + 4 * rh + 0.8] * 2, color=GREY, lw=0.8, ls=':')
-    ax.text(x[1] + 0.5, y0 + hh + 4 * rh + 0.8, ' the five offset searches (8 captures each; the matrix flat at the byte shown) ',
-            fontsize=8, color=GREY, va='center', bbox=dict(fc='white', ec='none', pad=0.5))
-    yl = y0 + hh + 9 * rh + 4.5
-    leg = [(K_ALL, 'what every recorded camera runs (the probe passes at G = 0): reference bytes 0, 4, 8, 10, 11'),
-           (K_ALT, 'what a camera would run if its probe gave G = 1, 2 or 3 (never recorded)'),
-           (YEL, 'the probe result G: decides reg 1 and the reference byte of searches 1-3'),
-           ('#fde3cf', 'found again at every power-on, kept in WRAM until power-off')]
-    for k, (c, t) in enumerate(leg):
-        xx, yy = 2 + (k % 2) * 86, yl + (k // 2) * 4.2
-        ax.add_patch(Rectangle((xx, yy - 1.2), 3, 2.4, fc=c, ec=INK, lw=0.6))
-        ax.text(xx + 4.5, yy, t, va='center', fontsize=9.5, color=INK)
-    ax.text(1, yl + 9.5, 'The live view does not use the modes of searches 2-4: sets 1-3 run in 2-D edge mode with E = 0 (reg 1 0xE0 | G, 0xE4 / 0xE5, 0xE8); the searches use '
-            'H-edge with E = 2 (I: 0.244 ms is below the 2-D minimum, §18.4).', fontsize=8.5, color=GREY, va='center')
-    ax.text(1, yl + 12.5, 'Bytes 1, 2, 3, 5, 6, 7 and 9 are measured at the factory for the gains a probe could pick; a camera whose probe gives G = 0 never reads them. '
-            'Then the live view runs the probe once more (0A:50AA) and starts in set 2. C: code and recordings (§18.4).', fontsize=8.5, color=GREY, va='center')
-    fig.savefig(os.path.join(outdir, 'sensor_guide_register_sets.png')); plt.close(fig)
-
-surface(); registers(); calibration(); register_sets()
+surface(); registers(); calibration()
 print('wrote', outdir)
