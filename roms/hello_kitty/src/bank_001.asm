@@ -1363,6 +1363,7 @@ Photo_FindSlot_Far::
     ld hl, wPhotoVectorRam                        ; $4D86
     ld b, $1e                                     ; $4D89
 
+    ; The first entry equal to A.
 jr_001_4d8b:
     cp [hl]                                       ; $4D8B
     jr z, jr_001_4d97                             ; $4D8C
@@ -1371,11 +1372,13 @@ jr_001_4d8b:
     dec b                                         ; $4D8F
     jr nz, jr_001_4d8b                            ; $4D90
 
+    ; None: carry.
     xor a                                         ; $4D92
     scf                                           ; $4D93
     jp Far_ReturnSramBank                         ; $4D94
 
 
+    ; Slot = 30 - B.
 jr_001_4d97:
     ld a, b                                       ; $4D97
     cpl                                           ; $4D98

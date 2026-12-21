@@ -71,6 +71,7 @@ ScrollEngine_Sub0_Reset::
 ; ================================================================================================================
 ; C: copy a band record from the bank-$29 script into the row buffer
 ScrollEngine_Sub1_FetchRow::
+    ; To the free row of the buffer, from the next row of the script.
     ld a, [wScrollBufWriteRow]                    ; $4026
     call ScrollEngine_RowToOffset                 ; $4029
     ld hl, wScrollRowBuf                          ; $402C
@@ -83,9 +84,13 @@ ScrollEngine_Sub1_FetchRow::
     ld a, $29                                     ; $403B
     pop de                                        ; $403D
     call ScrollEngine_CopyRowRecords              ; $403E
+
+    ; B: how many rows were copied.
     ld a, [wScrollSrcRow]                         ; $4041
     add b                                         ; $4044
     ld [wScrollSrcRow], a                         ; $4045
+
+    ; Drawing starts there.
     ld a, [wScrollBufWriteRow]                    ; $4048
     ld [wScrollDispRow], a                        ; $404B
     ld hl, wScrollSubstate                        ; $404E
@@ -106,6 +111,7 @@ ScrollEngine_Sub1_FetchRow::
 ; ================================================================================================================
 ; C
 ScrollEngine_Sub2_ReadRecord::
+    ; The 5 bytes before the text: flag, one unused, stop row, pause, type.
     ld a, [wScrollDispRow]                        ; $4053
     call ScrollEngine_RowToOffset                 ; $4056
     ld hl, wScrollRowBuf                          ; $4059
@@ -119,17 +125,21 @@ ScrollEngine_Sub2_ReadRecord::
     ld [wScrollRecPause], a                       ; $4067
     ld a, [hl+]                                   ; $406A
     ld [wScrollRecType], a                        ; $406B
+
+    ; Drawing starts at row $18, below the screen.
     ld a, $18                                     ; $406E
     ld [wScrollBgRow], a                          ; $4070
     ld a, [wScrollRecFlag]                        ; $4073
     and a                                         ; $4076
     jr nz, jr_009_407e                            ; $4077
 
+    ; Flag 0: one row of text.
     ld hl, wScrollSubstate                        ; $4079
     inc [hl]                                      ; $407C
     ret                                           ; $407D
 
 
+    ; Else two rows.
 jr_009_407e:
     ld a, $04                                     ; $407E
     ld [wScrollSubstate], a                       ; $4080
@@ -149,6 +159,7 @@ jr_009_407e:
 ; ================================================================================================================
 ; C
 ScrollEngine_Sub3_ScrollUp1::
+    ; Not at its row yet.
     call ScrollEngine_DrawRowUp1                  ; $4084
     ret nz                                        ; $4087
 
@@ -156,6 +167,7 @@ ScrollEngine_Sub3_ScrollUp1::
     and a                                         ; $408B
     jr nz, jr_009_409a                            ; $408C
 
+    ; A row without a type: the next one of the same page.
     ld a, [wScrollDispRow]                        ; $408E
     inc a                                         ; $4091
     ld [wScrollDispRow], a                        ; $4092
@@ -164,6 +176,7 @@ ScrollEngine_Sub3_ScrollUp1::
     ret                                           ; $4099
 
 
+    ; The page is complete: the pause.
 jr_009_409a:
     xor a                                         ; $409A
     ld [wScrollDispRow], a                        ; $409B
@@ -185,6 +198,7 @@ jr_009_409a:
 ; ================================================================================================================
 ; C
 ScrollEngine_Sub4_ScrollUp2::
+    ; Not at its row yet.
     call ScrollEngine_DrawRowUp2                  ; $40A4
     ret nz                                        ; $40A7
 
@@ -192,6 +206,7 @@ ScrollEngine_Sub4_ScrollUp2::
     and a                                         ; $40AB
     jr nz, jr_009_40bc                            ; $40AC
 
+    ; No type: the next one of the same page, two rows further.
     ld a, [wScrollDispRow]                        ; $40AE
     inc a                                         ; $40B1
     inc a                                         ; $40B2
@@ -201,6 +216,7 @@ ScrollEngine_Sub4_ScrollUp2::
     ret                                           ; $40BB
 
 
+    ; The page is complete: the pause.
 jr_009_40bc:
     xor a                                         ; $40BC
     ld [wScrollDispRow], a                        ; $40BD
@@ -221,6 +237,7 @@ jr_009_40bc:
 ; ================================================================================================================
 ; C: pause counter; script end sets C004
 ScrollEngine_Sub5_WaitOrEnd::
+    ; Any key ends the pause.
     ldh a, [hKeysHeld]                            ; $40C5
     and a                                         ; $40C7
     jr nz, jr_009_40e1                            ; $40C8
@@ -229,6 +246,7 @@ ScrollEngine_Sub5_WaitOrEnd::
     and a                                         ; $40CD
     jr z, jr_009_40e1                             ; $40CE
 
+    ; The pause is in units of 30 frames.
     ld hl, wScrollRecPause                        ; $40D0
     ld a, [wScrollDispRow]                        ; $40D3
     inc a                                         ; $40D6
@@ -243,6 +261,7 @@ jr_009_40dd:
     ret                                           ; $40E0
 
 
+    ; Type 1: the page leaves by the top.
 jr_009_40e1:
     xor a                                         ; $40E1
     ld [wScrollDispRow], a                        ; $40E2
@@ -255,6 +274,7 @@ jr_009_40e1:
     ret                                           ; $40F0
 
 
+    ; Type 2: straight to state 9.
 jr_009_40f1:
     cp $02                                        ; $40F1
     jr nz, jr_009_40fb                            ; $40F3
@@ -264,6 +284,7 @@ jr_009_40f1:
     ret                                           ; $40FA
 
 
+    ; Any other type: the end of the script.
 jr_009_40fb:
     ld a, $01                                     ; $40FB
     ld [wScrollScriptDone], a                     ; $40FD
@@ -295,6 +316,7 @@ ScrollEngine_Sub9_Nop::
 ; ================================================================================================================
 ; C
 ScrollEngine_Sub6_ReadRecordB::
+    ; The 5 bytes before the text: flag, one unused, stop row, pause, type.
     ld a, [wScrollDispRow]                        ; $4106
     call ScrollEngine_RowToOffset                 ; $4109
     ld hl, wScrollRowBuf                          ; $410C
@@ -308,17 +330,21 @@ ScrollEngine_Sub6_ReadRecordB::
     ld [wScrollRecPause], a                       ; $411A
     ld a, [hl+]                                   ; $411D
     ld [wScrollRecType], a                        ; $411E
+
+    ; Drawing starts at row $18, below the screen.
     ld a, $fc                                     ; $4121
     ld [wScrollStopRow], a                        ; $4123
     ld a, [wScrollRecFlag]                        ; $4126
     and a                                         ; $4129
     jr nz, jr_009_4131                            ; $412A
 
+    ; Flag 0: one row of text.
     ld hl, wScrollSubstate                        ; $412C
     inc [hl]                                      ; $412F
     ret                                           ; $4130
 
 
+    ; Else two rows.
 jr_009_4131:
     ld a, $08                                     ; $4131
     ld [wScrollSubstate], a                       ; $4133
@@ -338,6 +364,7 @@ jr_009_4131:
 ; ================================================================================================================
 ; C
 ScrollEngine_Sub7_ScrollUp1B::
+    ; Not at its row yet.
     call ScrollEngine_DrawRowUp1                  ; $4137
     ret nz                                        ; $413A
 
@@ -345,6 +372,7 @@ ScrollEngine_Sub7_ScrollUp1B::
     and a                                         ; $413E
     jr nz, jr_009_414d                            ; $413F
 
+    ; A row without a type: the next one of the same page.
     ld a, [wScrollDispRow]                        ; $4141
     inc a                                         ; $4144
     ld [wScrollDispRow], a                        ; $4145
@@ -353,6 +381,7 @@ ScrollEngine_Sub7_ScrollUp1B::
     ret                                           ; $414C
 
 
+    ; The page is complete: the pause.
 jr_009_414d:
     xor a                                         ; $414D
     ld [wScrollBufWriteRow], a                    ; $414E
@@ -373,6 +402,7 @@ jr_009_414d:
 ; ================================================================================================================
 ; C
 ScrollEngine_Sub8_ScrollUp2B::
+    ; Not at its row yet.
     call ScrollEngine_DrawRowUp2                  ; $4157
     ret nz                                        ; $415A
 
@@ -380,6 +410,7 @@ ScrollEngine_Sub8_ScrollUp2B::
     and a                                         ; $415E
     jr nz, jr_009_416f                            ; $415F
 
+    ; No type: the next one, two rows further.
     ld a, [wScrollDispRow]                        ; $4161
     inc a                                         ; $4164
     inc a                                         ; $4165
@@ -389,6 +420,7 @@ ScrollEngine_Sub8_ScrollUp2B::
     ret                                           ; $416E
 
 
+    ; The page is gone: the next one is read.
 jr_009_416f:
     xor a                                         ; $416F
     ld [wScrollBufWriteRow], a                    ; $4170
@@ -554,9 +586,12 @@ jr_009_41e3:
 ; ================================================================================================================
 ; C: BG row $9800 + 32 * ((C012-1) and $1F)
 ScrollEngine_DrawRowUp1::
+    ; One row higher.
     ld a, [wScrollBgRow]                          ; $41FF
     dec a                                         ; $4202
     ld [wScrollBgRow], a                          ; $4203
+
+    ; Its place in the map, and its text.
     and $1f                                       ; $4206
     call ScrollEngine_RowToOffset                 ; $4208
     ld hl, $9800                                  ; $420B
@@ -564,6 +599,8 @@ ScrollEngine_DrawRowUp1::
     push hl                                       ; $420F
     ld a, [wScrollDispRow]                        ; $4210
     call ScrollEngine_RowToOffset                 ; $4213
+
+    ; The text, then an empty row just below it.
     ld hl, wScrollRowBuf                          ; $4216
     add hl, bc                                    ; $4219
     xor a                                         ; $421A
@@ -575,6 +612,8 @@ ScrollEngine_DrawRowUp1::
     res 2, h                                      ; $4224
     ld bc, $0020                                  ; $4226
     call Vram_FillFFSafe                          ; $4229
+
+    ; Z when it is at its row.
     ld a, [wScrollBgRow]                          ; $422C
     ld hl, wScrollStopRow                         ; $422F
     cp [hl]                                       ; $4232
@@ -594,9 +633,12 @@ ScrollEngine_DrawRowUp1::
 ; ================================================================================================================
 ; C
 ScrollEngine_DrawRowUp2::
+    ; One row higher.
     ld a, [wScrollBgRow]                          ; $4234
     dec a                                         ; $4237
     ld [wScrollBgRow], a                          ; $4238
+
+    ; Its place in the map, and its text.
     and $1f                                       ; $423B
     call ScrollEngine_RowToOffset                 ; $423D
     ld hl, $9800                                  ; $4240
@@ -604,6 +646,8 @@ ScrollEngine_DrawRowUp2::
     push hl                                       ; $4244
     ld a, [wScrollDispRow]                        ; $4245
     call ScrollEngine_RowToOffset                 ; $4248
+
+    ; Two rows of text, then an empty one.
     ld hl, wScrollRowBuf                          ; $424B
     add hl, bc                                    ; $424E
     xor a                                         ; $424F
@@ -619,6 +663,8 @@ ScrollEngine_DrawRowUp2::
     res 2, h                                      ; $4262
     ld bc, $0020                                  ; $4264
     call Vram_FillFFSafe                          ; $4267
+
+    ; Z when it is at its row.
     ld a, [wScrollBgRow]                          ; $426A
     ld hl, wScrollStopRow                         ; $426D
     cp [hl]                                       ; $4270
@@ -759,6 +805,7 @@ CommentEditor_Sub0_Init::
 ; ================================================================================================================
 ; C: Start slides the panel in
 CommentEditor_Sub1_SlideIn::
+    ; Start: the panel comes in.
     ldh a, [hKeysNew]                             ; $4385
     bit PADB_START, a                             ; $4387
     jr z, jr_009_4398                             ; $4389
@@ -770,6 +817,7 @@ CommentEditor_Sub1_SlideIn::
     jp Far_Call_Return                            ; $4395
 
 
+    ; B: out.
 jr_009_4398:
     ldh a, [hKeysNew]                             ; $4398
     and PADF_B                                    ; $439A
@@ -796,6 +844,7 @@ jr_009_4398:
 ; ================================================================================================================
 ; C: character grid; cursor; delete and arrows
 CommentEditor_Sub2_Edit::
+    ; The keys and the sprites.
     call CommentEditor_ReadDirections             ; $43AA
     call CommentEditor_DispatchControl            ; $43AD
     call CommentEditor_DrawGridCursor             ; $43B0
@@ -805,6 +854,7 @@ CommentEditor_Sub2_Edit::
     bit PADB_B, a                                 ; $43BB
     jp z, Far_Call_Return                         ; $43BD
 
+    ; B: the panel goes, back to the card.
     call Oam_ClearShadow                          ; $43C0
     rst Rst08_WaitVBlank                          ; $43C3
     call CommentEditor_SlidePanelOut              ; $43C4
@@ -881,6 +931,7 @@ CommentEditor_CtrlGrid::
     bit PADB_A, a                                 ; $43F5
     ret z                                         ; $43F7
 
+    ; The character of this cell, into the comment.
     play_sfx1 SFX1_KEY_A                          ; $43F8
     ld a, [wCmtCursor]                            ; $43FF
     ld c, a                                       ; $4402
@@ -890,6 +941,8 @@ CommentEditor_CtrlGrid::
     ld a, [wCmtGridCell]                          ; $4409
     inc a                                         ; $440C
     ld [hl], a                                    ; $440D
+
+    ; Drawn; the caret goes on.
     call CommentEditor_DrawChar                   ; $440E
     jp CommentEditor_StepCursorRight              ; $4411
 
@@ -912,6 +965,7 @@ CommentEditor_CtrlDelete::
     bit PADB_A, a                                 ; $4416
     ret z                                         ; $4418
 
+    ; A blank in place of the character.
     play_sfx1 SFX1_CURSOR_MOVE                    ; $4419
     ld a, [wCmtCursor]                            ; $4420
     ld c, a                                       ; $4423
@@ -920,6 +974,8 @@ CommentEditor_CtrlDelete::
     add hl, bc                                    ; $4429
     xor a                                         ; $442A
     ld [hl], a                                    ; $442B
+
+    ; Drawn; the caret goes back, unless it is at the start.
     call CommentEditor_DrawChar                   ; $442C
     ld a, [wCmtCursor]                            ; $442F
     and a                                         ; $4432
@@ -1025,6 +1081,7 @@ CommentEditor_DrawTextCursor::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 CommentEditor_DrawCaret::
+    ; 9 characters per line.
     ld a, [wCmtCursor]                            ; $4474
     ld c, $62                                     ; $4477
 
@@ -1036,6 +1093,7 @@ jr_009_4479:
     inc c                                         ; $447F
     jr jr_009_4479                                ; $4480
 
+    ; 8 pixels per column; hidden 4 frames out of 16.
 jr_009_4482:
     swap c                                        ; $4482
     sla a                                         ; $4484
@@ -1066,6 +1124,7 @@ jr_009_4482:
 ; ================================================================================================================
 ; C
 CommentEditor_DrawGridCursor::
+    ; On a button.
     ld a, [wCmtCtrl]                              ; $449A
     and a                                         ; $449D
     jr z, jr_009_44a3                             ; $449E
@@ -1073,6 +1132,7 @@ CommentEditor_DrawGridCursor::
     dec a                                         ; $44A0
     jr jr_009_44bf                                ; $44A1
 
+    ; On the grid: column in A, row in C.
 jr_009_44a3:
     ld a, [wCmtGridCell]                          ; $44A3
     ld c, $00                                     ; $44A6
@@ -1085,6 +1145,7 @@ jr_009_44a8:
     inc c                                         ; $44AE
     jr jr_009_44a8                                ; $44AF
 
+    ; On the lower of the two rows shown.
 jr_009_44b1:
     ld b, a                                       ; $44B1
     ld a, [wCmtGridRow]                           ; $44B2
@@ -1099,6 +1160,7 @@ jr_009_44bc:
     ld a, b                                       ; $44BC
     add $03                                       ; $44BD
 
+    ; The place; two pictures, 8 frames each.
 jr_009_44bf:
     sla a                                         ; $44BF
     ld c, a                                       ; $44C1
@@ -1334,11 +1396,14 @@ jr_009_45ae:
 ; ================================================================================================================
 ; C: far: $CE00 thumbnail to VRAM $9600
 CommentCard_UploadThumbnail_Far::
+    ; Three rows of 4 tiles, and the upper half of the next tile.
     ld a, $00                                     ; $45B0
     ld hl, wThumbnail                             ; $45B2
     ld de, $9600                                  ; $45B5
     ld bc, $00c8                                  ; $45B8
     call Vram_CopyFromBankAuto                    ; $45BB
+
+    ; The upper half of the 3 others.
     ld a, $00                                     ; $45BE
     ld hl, wThumbnail + $d0                       ; $45C0
     ld de, $96d0                                  ; $45C3
@@ -1369,6 +1434,7 @@ CommentCard_UploadThumbnail_Far::
 ; ================================================================================================================
 ; C
 CommentEditor_DrawChar::
+    ; The character; 32 bytes of tiles per place.
     ld a, [wCmtCursor]                            ; $45EB
     ld c, a                                       ; $45EE
     ld b, $00                                     ; $45EF
@@ -1393,8 +1459,10 @@ CommentEditor_DrawChar::
     bit 3, d                                      ; $460E
     jr z, jr_009_4614                             ; $4610
 
+    ; Past $97FF the tiles go on at $8800.
     res 4, d                                      ; $4612
 
+    ; The glyph.
 jr_009_4614:
     pop af                                        ; $4614
     ld c, BANK(Sheet_MiscellaneousStampsJpn_2A_4000) ; $4615
@@ -1414,6 +1482,7 @@ jr_009_4614:
 ; ================================================================================================================
 ; C: far: tag_comment to $9700
 CommentCard_DrawComment_Far::
+    ; 30 characters.
     ld hl, wTagComment                            ; $461E
     ld de, $9700                                  ; $4621
     ld b, $1e                                     ; $4624
@@ -1425,6 +1494,8 @@ jr_009_4626:
     ld c, BANK(Sheet_MiscellaneousStampsJpn_2A_4000) ; $4629
     ld hl, Sheet_MiscellaneousStampsJpn_2A_4000   ; $462B
     call Glyph_LoadFromCharCode                   ; $462E
+
+    ; Past $97FF the tiles go on at $8800.
     bit 3, d                                      ; $4631
     jr z, jr_009_4637                             ; $4633
 
@@ -1450,6 +1521,7 @@ jr_009_4637:
 ; ================================================================================================================
 ; C: far
 CommentCard_DrawGender_Far::
+    ; 4 tiles per value.
     ld a, [wTagGenderBlood]                       ; $463F
     and $03                                       ; $4642
     swap a                                        ; $4644
@@ -1477,6 +1549,7 @@ CommentCard_DrawGender_Far::
 ; ================================================================================================================
 ; C: far
 CommentCard_DrawBlood_Far::
+    ; 4 tiles per value.
     ld a, [wTagGenderBlood]                       ; $465F
     srl a                                         ; $4662
     srl a                                         ; $4664
@@ -1531,6 +1604,7 @@ CommentCard_DrawBirthDate_Far::
 ; ================================================================================================================
 ; C: placeholder when all bytes are 0
 CommentCard_DrawNumber::
+    ; Is every byte 0?
     push bc                                       ; $46A5
     push hl                                       ; $46A6
     xor a                                         ; $46A7
@@ -1546,6 +1620,7 @@ jr_009_46a8:
     and a                                         ; $46AF
     jp nz, CommentCard_DrawNumber_NonZero         ; $46B0
 
+    ; Yes: a dash for each digit, two per byte.
     sla b                                         ; $46B3
 
 jr_009_46b5:
@@ -1572,12 +1647,15 @@ jr_009_46b5:
 ; ================================================================================================================
 ; C: far: tag_count_a / b as two digits
 CommentCard_DrawCounters_Far::
+    ; The first count: tens, then units.
     ld de, $95c0                                  ; $46C6
     ld a, [wTagCountA]                            ; $46C9
     call CommentCard_DivMod10                     ; $46CC
     push af                                       ; $46CF
     ld a, c                                       ; $46D0
     call CommentCard_DrawDigit                    ; $46D1
+
+    ; The second one.
     pop af                                        ; $46D4
     call CommentCard_DrawDigit                    ; $46D5
     ld a, [wTagCountB]                            ; $46D8
@@ -1641,6 +1719,7 @@ CommentCard_DrawDigit::
 ; ================================================================================================================
 ; C: far: tag_count_total
 CommentCard_DrawTotal_Far::
+    ; Tens in C, units in A.
     ld de, $9390                                  ; $4706
     ld hl, Gfx_21_5080_CommentCard_DrawDigit + $320 ; $4709
     ld a, [wTagCountTotal]                        ; $470C
@@ -1654,6 +1733,7 @@ jr_009_4711:
     inc c                                         ; $4717
     jr jr_009_4711                                ; $4718
 
+    ; An original has digits of another look than a copy.
 jr_009_471a:
     push af                                       ; $471A
     ld a, [wTagCopyFlag]                          ; $471B
@@ -1662,6 +1742,7 @@ jr_009_471a:
 
     ld hl, Gfx_21_5080_CommentCard_DrawDigit + $A0 ; $4721
 
+    ; The tens.
 jr_009_4724:
     ld a, c                                       ; $4724
     call CommentCard_DrawDigitB                   ; $4725
@@ -1671,6 +1752,7 @@ jr_009_4724:
 
     ld hl, Gfx_21_5080_CommentCard_DrawDigit + $1E0 ; $472E
 
+    ; The units.
 jr_009_4731:
     pop af                                        ; $4731
     call CommentCard_DrawDigitB                   ; $4732
@@ -1736,6 +1818,7 @@ jr_009_4764:
 ; ================================================================================================================
 ; C: far
 CommentCard_DrawPhotoNumber_Far::
+    ; Stock pictures start again at 1.
     ld de, $9540                                  ; $4775
     ld a, [wCmtPhotoIndex]                        ; $4778
     cp $1e                                        ; $477B
@@ -1743,6 +1826,7 @@ CommentCard_DrawPhotoNumber_Far::
 
     sub $1e                                       ; $477F
 
+    ; Tens in C, units in A.
 jr_009_4781:
     inc a                                         ; $4781
     ld c, $00                                     ; $4782
@@ -1755,6 +1839,7 @@ jr_009_4784:
     inc c                                         ; $478A
     jr jr_009_4784                                ; $478B
 
+    ; Each digit has its own set of tiles.
 jr_009_478d:
     push af                                       ; $478D
     ld a, c                                       ; $478E
@@ -1801,6 +1886,7 @@ CommentCard_DrawDigitC::
 ; ================================================================================================================
 ; C: far: tag_owner_name
 CommentCard_DrawOwnerName_Far::
+    ; 9 characters.
     ld hl, wTagOwnerName                          ; $47B6
     ld de, $8a60                                  ; $47B9
     ld b, $09                                     ; $47BC
@@ -1908,6 +1994,7 @@ jr_009_47f0:
 ; C: character code to glyph (bank in C): copies 32 B from HL + (A - 1) x 32 to DE (HL = font base: $4000 = the
 ; 256-slot font, $6000 = the small-kana table); advances DE via Vram_CopyFromBankAuto
 Glyph_LoadFromCharCode::
+    ; 32 bytes per glyph; code 1 is the first one.
     push bc                                       ; $4802
     dec a                                         ; $4803
     swap a                                        ; $4804
@@ -1938,10 +2025,12 @@ Glyph_LoadFromCharCode::
 ; ================================================================================================================
 ; C: sound $12; WY delta table
 CommentEditor_SlidePanelOut::
+    ; 36 frames.
     play_sfx1 SFX1_PANEL_OPEN                     ; $481C
     ld hl, Slide_WyDeltaTbl                       ; $4823
     ld b, $24                                     ; $4826
 
+    ; The panel goes down by the next step of the table.
 jr_009_4828:
     push bc                                       ; $4828
     push hl                                       ; $4829
@@ -1956,6 +2045,7 @@ jr_009_4828:
     cp $1d                                        ; $4834
     jr c, jr_009_483d                             ; $4836
 
+    ; For the first 8 frames the screen goes back one line too.
     ldh a, [hScyShadow]                           ; $4838
     dec a                                         ; $483A
     ldh [hScyShadow], a                           ; $483B
@@ -1978,10 +2068,12 @@ jr_009_483d:
 ; ================================================================================================================
 ; C: sound $13
 CommentEditor_SlidePanelIn::
+    ; 36 frames.
     play_sfx1 SFX1_PANEL_CLOSE                    ; $4841
     ld hl, Slide_WyDeltaTbl                       ; $4848
     ld b, $24                                     ; $484B
 
+    ; The panel goes up by the next step of the table.
 jr_009_484d:
     push bc                                       ; $484D
     push hl                                       ; $484E
@@ -1996,6 +2088,7 @@ jr_009_484d:
     cp $1d                                        ; $4859
     jr c, jr_009_4862                             ; $485B
 
+    ; For the first 8 frames the screen goes up one line too.
     ldh a, [hScyShadow]                           ; $485D
     inc a                                         ; $485F
     ldh [hScyShadow], a                           ; $4860
@@ -2018,6 +2111,7 @@ jr_009_4862:
 ; ================================================================================================================
 ; C: $A0 * page bytes from 2A:4000 to $8E60
 CommentEditor_LoadGridPage::
+    ; 5 characters per row of the grid.
     ld a, [wCmtGridRow]                           ; $4866
     ld bc, $00a0                                  ; $4869
     ld hl, Sheet_MiscellaneousStampsJpn_2A_4000   ; $486C
@@ -2029,6 +2123,7 @@ jr_009_4872:
     dec a                                         ; $4873
     jr nz, jr_009_4872                            ; $4874
 
+    ; Two rows: 10 characters of 32 bytes.
 jr_009_4876:
     ld a, BANK(Sheet_MiscellaneousStampsJpn_2A_4000) ; $4876
     ld de, $8e60                                  ; $4878
@@ -2100,6 +2195,7 @@ Mode08_StateTable::
 ; ================================================================================================================
 ; C
 Mode08_State00_Init::
+    ; The screen is still on: we come from a planet.
     ldh a, [rLCDC]                                ; $48B9
     bit 7, a                                      ; $48BB
     jr z, jr_009_48d4                             ; $48BD
@@ -2109,12 +2205,14 @@ Mode08_State00_Init::
     bit 1, a                                      ; $48C5
     jr z, jr_009_48d4                             ; $48C7
 
+    ; B: the main menu.
     ld a, MODE_MAIN_MENU                          ; $48C9
     ld [wMode], a                                 ; $48CB
     set_state STATE_00_INIT                       ; $48CE
     ret                                           ; $48D3
 
 
+    ; Display and palettes.
 jr_009_48d4:
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $48D4
     ldh [hLcdcShadow], a                          ; $48D6
@@ -2127,6 +2225,8 @@ jr_009_48d4:
     xor a                                         ; $48E7
     ldh [hScxShadow], a                           ; $48E8
     ldh [hScyShadow], a                           ; $48EA
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_0F_4000_Mode08_State00_Init, $9000, $0800 ; $48EC
     farcopy Mem_CopyFromBank, Gfx_0F_4800_Mode08_State00_Init, $8800, $0800 ; $48FA
     farcopy Mem_CopyFromBank, Gfx_0F_5000_Mode08_State00_Init, $8000, $0800 ; $4908
@@ -2135,6 +2235,8 @@ jr_009_48d4:
     ld bc, $01c0                                  ; $4927
     ld a, $ff                                     ; $492A
     call Mem_FillBc1                              ; $492C
+
+    ; The LCD on, the planet under the cursor.
     screen_on                                     ; $492F
     ld a, [wChoice4Cursor]                        ; $4938
     call UserMap_LoadPlanetTiles                  ; $493B
@@ -2157,12 +2259,14 @@ jr_009_48d4:
 ; ================================================================================================================
 ; C: four planets; Left/Right moves; A opens
 Mode08_State01_PlanetMap::
+    ; The keys and the sprites.
     call UserMap_ReadKeys                         ; $494D
     call UserMap_DrawSprites                      ; $4950
     ldh a, [hKeysNew]                             ; $4953
     and PADF_A | PADF_B | PADF_START              ; $4955
     ret z                                         ; $4957
 
+    ; A, B or Start, kept for the next state.
     ld [wAbResult], a                             ; $4958
     push af                                       ; $495B
     bit 0, a                                      ; $495C
@@ -2197,15 +2301,18 @@ Mode08_State02_PlanetOpen::
     bit 0, a                                      ; $4975
     jr nz, jr_009_4994                            ; $4977
 
+    ; B or Start: the map scrolls out.
     call UserMap_ScrollOut                        ; $4979
     ld a, [wAbResult]                             ; $497C
     bit 1, a                                      ; $497F
     jr z, jr_009_4989                             ; $4981
 
+    ; B was pressed meanwhile: the map again.
     set_state STATE_08_INIT                       ; $4983
     ret                                           ; $4988
 
 
+    ; The main menu.
 jr_009_4989:
     ld a, MODE_MAIN_MENU                          ; $4989
     ld [wMode], a                                 ; $498B
@@ -2213,6 +2320,7 @@ jr_009_4989:
     ret                                           ; $4993
 
 
+    ; A: the state of this planet.
 jr_009_4994:
     screen_off                                    ; $4994
     ld a, [wChoice4Cursor]                        ; $499A
@@ -2222,6 +2330,8 @@ jr_009_4994:
     add hl, bc                                    ; $49A3
     ld a, [hl]                                    ; $49A4
     ld [wState], a                                ; $49A5
+
+    ; The owner's card: is there anything on it?
     ld a, [wState]                                ; $49A8
     cp $03                                        ; $49AB
     ret nz                                        ; $49AD
@@ -2241,6 +2351,7 @@ jr_009_49be:
     and a                                         ; $49C3
     ret nz                                        ; $49C4
 
+    ; Name and all, empty: the editor first.
     set_state STATE_08_EDITOR_INIT                ; $49C5
     ret                                           ; $49CA
 
@@ -2274,6 +2385,7 @@ Mode08_State02_PlanetOpen_Tbl49CB::
 ; ================================================================================================================
 ; C: owner card (far 02:5054)
 Mode08_State03_CardInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $49CF
     ldh [hLcdcShadow], a                          ; $49D1
     ld a, DMGPAL_0123_NORMAL                      ; $49D3
@@ -2285,6 +2397,8 @@ Mode08_State03_CardInit::
     ldh [hScxShadow], a                           ; $49E1
     ldh [hScyShadow], a                           ; $49E3
     ldh [hFarcallAArg], a                         ; $49E5
+
+    ; The owner's data; tiles and map.
     farcall Owner_Load_Far                        ; $49E7
     farcopy Mem_CopyFromBank, Gfx_1A_5200_Mode08_State03_CardInit, $9000, $0800 ; $49EF
     farcopy Mem_CopyFromBank, Gfx_1A_5A00_Mode08_State03_CardInit, $8800, $0800 ; $49FD
@@ -2294,6 +2408,8 @@ Mode08_State03_CardInit::
     ld bc, $01c0                                  ; $4A2A
     ld a, $ff                                     ; $4A2D
     call Mem_FillBc1                              ; $4A2F
+
+    ; The raster split at line $50.
     ld a, $50                                     ; $4A32
     ldh [hLycShadowSplit1], a                     ; $4A34
     ldh [hSplit1Latch], a                         ; $4A36
@@ -2303,6 +2419,8 @@ Mode08_State03_CardInit::
     set 1, [hl]                                   ; $4A40
     ld a, $01                                     ; $4A42
     ldh [hStatHandlerIndex], a                    ; $4A44
+
+    ; The LCD on, the music, the four fields.
     screen_on                                     ; $4A46
     play_music MUSIC_OWNER_CARD                   ; $4A4F
     call OwnerCard_DrawOwnerId                    ; $4A56
@@ -2348,10 +2466,12 @@ Mode08_State04_CardShow::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_BlinkTitle::
+    ; One frame out of 8 is left out.
     ldh a, [hFrameCounter]                        ; $4A7D
     and $07                                       ; $4A7F
     ret z                                         ; $4A81
 
+    ; The beam is past the title: it can change without a flash.
 jr_009_4a82:
     ldh a, [rLY]                                  ; $4A82
     cp $30                                        ; $4A84
@@ -2361,11 +2481,13 @@ jr_009_4a82:
     bit 3, a                                      ; $4A8A
     jr nz, jr_009_4aab                            ; $4A8C
 
+    ; One version, 8 frames,
     farcopy Vram_CopyFromBank, Map_24_5AE0_Mode08_State03_CardInit, $9800, $0080 ; $4A8E
     farcopy Vram_CopyFromBank, Map_24_5D00_OwnerCard_BlinkTitle, $9a20, $0020 ; $4A9C
     ret                                           ; $4AAA
 
 
+    ; then the other.
 jr_009_4aab:
     farcopy Vram_CopyFromBank, Map_24_5D20_OwnerCard_BlinkTitle, $9800, $0080 ; $4AAB
     farcopy Vram_CopyFromBank, Map_24_5DA0_OwnerCard_BlinkTitle, $9a20, $0020 ; $4AB9
@@ -2412,6 +2534,7 @@ jr_009_4ae4:
 ; ================================================================================================================
 ; C: on-screen keyboard
 Mode08_State06_EditorInit::
+    ; Display and palettes.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4AFA
     ldh [hLcdcShadow], a                          ; $4AFC
     ld a, DMGPAL_0123_NORMAL                      ; $4AFE
@@ -2421,6 +2544,8 @@ Mode08_State06_EditorInit::
     ld [wPaletteTarget + $2], a                   ; $4B08
     ld a, $fc                                     ; $4B0B
     ldh [hScyShadow], a                           ; $4B0D
+
+    ; The cursor on the first key of the first page.
     xor a                                         ; $4B0F
     ldh [hScxShadow], a                           ; $4B10
     ld [wKbCursor], a                             ; $4B12
@@ -2429,6 +2554,8 @@ Mode08_State06_EditorInit::
     ld [wKbTabFrame], a                           ; $4B1B
     ld [wKbTabFrame + $1], a                      ; $4B1E
     ld [wKbTabFrame + $2], a                      ; $4B21
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_20_5B00_Mode08_State06_EditorInit, $9000, $0580 ; $4B24
     farcopy Mem_CopyFromBank, Gfx_20_6080_Mode08_State06_EditorInit, $8000, $0440 ; $4B32
     farcopy Mem_CopyFromBank, Gfx_20_67C0_Mode08_State06_EditorInit, $8440, $0020 ; $4B40
@@ -2437,9 +2564,13 @@ Mode08_State06_EditorInit::
     ld bc, $01c0                                  ; $4B5F
     ld a, $ff                                     ; $4B62
     call Mem_FillBc1                              ; $4B64
+
+    ; The LCD on, the music, the characters of the keys.
     screen_on                                     ; $4B67
     play_music MUSIC_OWNER_CARD                   ; $4B70
     call Kb_LoadGlyphSetA                         ; $4B77
+
+    ; The four fields.
     call OwnerCard_LoadNameGlyphsB                ; $4B7A
     call OwnerCard_LoadGenderTiles                ; $4B7D
     call OwnerCard_LoadBirthTiles                 ; $4B80
@@ -2548,6 +2679,7 @@ Mode08_State0B_SaveOwner::
 ; ================================================================================================================
 ; C: far 02:503F; draws the counters
 Mode08_State0C_RecordInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $4BDE
     ldh [hLcdcShadow], a                          ; $4BE0
     ld a, DMGPAL_0123_NORMAL                      ; $4BE2
@@ -2559,6 +2691,8 @@ Mode08_State0C_RecordInit::
     ldh [hScxShadow], a                           ; $4BF0
     ldh [hScyShadow], a                           ; $4BF2
     ldh [hFarcallAArg], a                         ; $4BF4
+
+    ; The counters; tiles and map.
     farcall Counters_Load_Far                     ; $4BF6
     farcopy Mem_CopyFromBank, Gfx_20_4E00_Mode08_State0C_RecordInit, $9000, $0800 ; $4BFE
     farcopy Mem_CopyFromBank, Gfx_20_5600_Mode08_State0C_RecordInit, $8800, $0500 ; $4C0C
@@ -2567,6 +2701,8 @@ Mode08_State0C_RecordInit::
     ld bc, $01c0                                  ; $4C2B
     ld a, $ff                                     ; $4C2E
     call Mem_FillBc1                              ; $4C30
+
+    ; The LCD on, the numbers, the music.
     screen_on                                     ; $4C33
     call Record_DrawCounters                      ; $4C3C
     call Pal_FadeIn                               ; $4C3F
@@ -2619,6 +2755,7 @@ Mode08_State0E_RecordLeave::
 ; ================================================================================================================
 ; C
 Mode08_State0F_HiScoreInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $4C64
     ldh [hLcdcShadow], a                          ; $4C66
     ld a, DMGPAL_0123_NORMAL                      ; $4C68
@@ -2630,6 +2767,8 @@ Mode08_State0F_HiScoreInit::
     ldh [hScxShadow], a                           ; $4C76
     ldh [hScyShadow], a                           ; $4C78
     ldh [hFarcallAArg], a                         ; $4C7A
+
+    ; The counters; tiles and map.
     farcall Counters_Load_Far                     ; $4C7C
     farcopy Mem_CopyFromBank, Gfx_20_4E00_Mode08_State0C_RecordInit, $9000, $0800 ; $4C84
     farcopy Mem_CopyFromBank, Gfx_20_5600_Mode08_State0C_RecordInit, $8800, $0500 ; $4C92
@@ -2638,6 +2777,8 @@ Mode08_State0F_HiScoreInit::
     ld bc, $01c0                                  ; $4CB1
     ld a, $ff                                     ; $4CB4
     call Mem_FillBc1                              ; $4CB6
+
+    ; The LCD on, the numbers, the music.
     screen_on                                     ; $4CB9
     call HiScore_DrawScores                       ; $4CC2
     call Pal_FadeIn                               ; $4CC5
@@ -2764,6 +2905,7 @@ jr_009_4d0e:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 6 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Mode08_CreditsReal::
+    ; Display, palettes, scroll, animation at its start.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4D86
     ldh [hLcdcShadow], a                          ; $4D88
     ld a, DMGPAL_0123_NORMAL                      ; $4D8A
@@ -2776,9 +2918,13 @@ Mode08_CreditsReal::
     ld [wCredAnimPhase], a                        ; $4D9A
     ld [wCredFrameTimer], a                       ; $4D9D
     ld [wCredStepCounter], a                      ; $4DA0
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_13_7000_Mode08_CreditsReal, $9000, $0800 ; $4DA3
     farcopy Mem_CopyFromBank, Gfx_13_7800_Mode08_CreditsReal, $8800, $0800 ; $4DB1
     farcopy Mem_CopyFromBank, Map_1C_7C60_Mode08_CreditsReal, $9800, $0240 ; $4DBF
+
+    ; The LCD on, the music.
     call Pal_AllWhite                             ; $4DCD
     call Lcd_On                                   ; $4DD0
     call Pal_FadeIn                               ; $4DD3
@@ -2985,10 +3131,12 @@ jr_009_4eba:
 ; ================================================================================================================
 ; C: 8 sprites with random dx/dy pairs
 Credits_DrawJitterSprites::
+    ; 8 sprites.
     ld hl, wCredJitter                            ; $4F6A
     ld de, Credits_JitterPosTbl                   ; $4F6D
     ld b, $08                                     ; $4F70
 
+    ; X with its shake, then Y and the picture.
 jr_009_4f72:
     push bc                                       ; $4F72
     ld a, [de]                                    ; $4F73
@@ -3034,12 +3182,14 @@ Credits_JitterPosTbl::
 ; ================================================================================================================
 ; C: 6 phases from table 09:4FC9
 Credits_DrawAnimSprite::
+    ; A new picture every 16 frames,
     ld a, [wCredSubDivider]                       ; $4F9D
     inc a                                         ; $4FA0
     and $0f                                       ; $4FA1
     ld [wCredSubDivider], a                       ; $4FA3
     jr nz, jr_009_4fb4                            ; $4FA6
 
+    ; out of 6.
     ld a, [wCredSpritePhase]                      ; $4FA8
     inc a                                         ; $4FAB
     cp $06                                        ; $4FAC
@@ -3050,6 +3200,7 @@ Credits_DrawAnimSprite::
 jr_009_4fb1:
     ld [wCredSpritePhase], a                      ; $4FB1
 
+    ; Its place.
 jr_009_4fb4:
     ld a, [wCredSpritePhase]                      ; $4FB4
     sla a                                         ; $4FB7
@@ -3385,6 +3536,7 @@ Credits_NishimuraDanceFrameTbl::
 ; ================================================================================================================
 ; C
 Credits_NextDancingFrame::
+    ; The next of 5 pictures.
     ld a, [wCredSpritePhase]                      ; $5155
     inc a                                         ; $5158
     cp $05                                        ; $5159
@@ -3392,6 +3544,7 @@ Credits_NextDancingFrame::
 
     xor a                                         ; $515D
 
+    ; Its full-screen map.
 jr_009_515e:
     ld [wCredSpritePhase], a                      ; $515E
     ld c, a                                       ; $5161
@@ -3462,6 +3615,7 @@ UserMap_ReadKeys::
     bit 5, b                                      ; $519E
     jr z, jr_009_51a7                             ; $51A0
 
+    ; Left: stops at 0.
     and a                                         ; $51A2
     ret z                                         ; $51A3
 
@@ -3472,11 +3626,13 @@ jr_009_51a7:
     bit 4, b                                      ; $51A7
     ret z                                         ; $51A9
 
+    ; Right: stops at 3.
     cp $03                                        ; $51AA
     ret z                                         ; $51AC
 
     inc a                                         ; $51AD
 
+    ; A sound and new tiles only on a change; goes on in the next routine.
 jr_009_51ae:
     ld hl, wChoice4Cursor                         ; $51AE
     cp [hl]                                       ; $51B1
@@ -3495,6 +3651,7 @@ jr_009_51ae:
 ; ================================================================================================================
 ; C
 UserMap_LoadPlanetTiles::
+    ; Planet 0.
     and a                                         ; $51BB
     jr nz, jr_009_51cd                            ; $51BC
 
@@ -3502,6 +3659,7 @@ UserMap_LoadPlanetTiles::
     ret                                           ; $51CC
 
 
+    ; Planet 1.
 jr_009_51cd:
     cp $01                                        ; $51CD
     jr nz, jr_009_51e0                            ; $51CF
@@ -3510,6 +3668,7 @@ jr_009_51cd:
     ret                                           ; $51DF
 
 
+    ; Planet 2.
 jr_009_51e0:
     cp $02                                        ; $51E0
     jr nz, jr_009_51f3                            ; $51E2
@@ -3518,6 +3677,7 @@ jr_009_51e0:
     ret                                           ; $51F2
 
 
+    ; Planet 3.
 jr_009_51f3:
     farcopy Vram_CopyFromBank, Gfx_0F_5C80_UserMap_LoadPlanetTiles, $8500, $0280 ; $51F3
     ret                                           ; $5201
@@ -3557,6 +3717,7 @@ UserMap_DrawSprites::
 ; ================================================================================================================
 ; C: four decorative sprites: tick; limit; phase
 UserMap_AnimateDecoSprites::
+    ; Four clocks, each with its own length.
     ld bc, wDecoTick                              ; $5219
     ld de, wDecoPhase                             ; $521C
     ld hl, UserMap_DecoLimitTbl                   ; $521F
@@ -3569,6 +3730,7 @@ jr_009_5224:
     cp [hl]                                       ; $5228
     jr c, jr_009_5231                             ; $5229
 
+    ; This one is over: the next of its 4 pictures.
     ld a, [de]                                    ; $522B
     inc a                                         ; $522C
     and $03                                       ; $522D
@@ -3584,6 +3746,7 @@ jr_009_5231:
     dec a                                         ; $5237
     jr nz, jr_009_5224                            ; $5238
 
+    ; The four sprites; the second has two pictures only.
     ld bc, $4550                                  ; $523A
     ld a, [wDecoPhase]                            ; $523D
     add $61                                       ; $5240
@@ -3627,6 +3790,7 @@ UserMap_DecoLimitTbl::
 ; ================================================================================================================
 ; C: sprite $6F/$71 at table 09:5293
 UserMap_DrawCursor::
+    ; The place of the planet; two pictures, 4 frames each.
     ld a, [wChoice4Cursor]                        ; $526D
     sla a                                         ; $5270
     ld c, a                                       ; $5272
@@ -3688,11 +3852,15 @@ UserMap_DrawCursor_PtrTbl529B::
 ; ================================================================================================================
 ; C: music $46; SCY ramp
 UserMap_ScrollOut::
+    ; The music; the sprites go.
     play_music MUSIC_USER_MAP_SCROLL_OUT          ; $529F
     call Oam_ClearShadow                          ; $52A6
     rst Rst08_WaitVBlank                          ; $52A9
+
+    ; 448 steps at most.
     ld bc, $01c0                                  ; $52AA
 
+    ; The strength of the noise falls with the count.
 jr_009_52ad:
     push bc                                       ; $52AD
     sla c                                         ; $52AE
@@ -3700,6 +3868,8 @@ jr_009_52ad:
     sla c                                         ; $52B2
     rl b                                          ; $52B4
     call Rng_Next                                 ; $52B6
+
+    ; A random start for each step. A or B stops it.
     ld c, a                                       ; $52B9
     call UserMap_ScrollStep                       ; $52BA
     pop bc                                        ; $52BD
@@ -3713,10 +3883,13 @@ jr_009_52ad:
     or b                                          ; $52C9
     jr nz, jr_009_52ad                            ; $52CA
 
+    ; The end: scroll and palette at 0,
 jr_009_52cc:
     xor a                                         ; $52CC
     ldh [hScyShadow], a                           ; $52CD
     ldh [hBgpShadow], a                           ; $52CF
+
+    ; written in a horizontal blank.
     ld hl, $ff42                                  ; $52D1
 
 jr_009_52d4:
@@ -3730,6 +3903,8 @@ jr_009_52d4:
     ld bc, $0002                                  ; $52DF
     call Wait_Frames                              ; $52E2
     call Lcd_Off                                  ; $52E5
+
+    ; The LCD is off now.
     ret                                           ; $52E8
 
 
@@ -3744,6 +3919,7 @@ jr_009_52d4:
 ; ================================================================================================================
 ; C
 UserMap_ScrollStep::
+    ; 4 times (B + 1) lines, twice.
     inc b                                         ; $52E9
     sla b                                         ; $52EA
     sla b                                         ; $52EC
@@ -3752,6 +3928,7 @@ jr_009_52ee:
     ld a, c                                       ; $52EE
     ldh [hScyShadow], a                           ; $52EF
 
+    ; Outside the vertical blank, in a horizontal blank:
 jr_009_52f1:
     ldh a, [rLY]                                  ; $52F1
     cp $90                                        ; $52F3
@@ -3761,6 +3938,7 @@ jr_009_52f1:
     and $03                                       ; $52F9
     jr nz, jr_009_52f1                            ; $52FB
 
+    ; another scroll on each line.
     ld a, c                                       ; $52FD
     ldh [rSCY], a                                 ; $52FE
     inc c                                         ; $5300
@@ -3801,19 +3979,26 @@ jr_009_530a:
 ; ================================================================================================================
 ; C: taken; erased; sent; received m/f; printed
 Record_DrawCounters::
+    ; Photos taken.
     ld hl, $986d                                  ; $530E
     ld a, [wCntTaken + $1]                        ; $5311
     call Record_DrawBcdByte                       ; $5314
+
+    ; Photos erased.
     ld a, [wCntTaken]                             ; $5317
     call Record_DrawBcdByte                       ; $531A
     ld hl, $98cd                                  ; $531D
     ld a, [wCntErased + $1]                       ; $5320
     call Record_DrawBcdByte                       ; $5323
+
+    ; Photos sent.
     ld a, [wCntErased]                            ; $5326
     call Record_DrawBcdByte                       ; $5329
     ld hl, $992d                                  ; $532C
     ld a, [wCntSent + $1]                         ; $532F
     call Record_DrawBcdByte                       ; $5332
+
+    ; Photos received, from men and from women.
     ld a, [wCntSent]                              ; $5335
     call Record_DrawBcdByte                       ; $5338
     ld hl, $998c                                  ; $533B
@@ -3822,6 +4007,8 @@ Record_DrawCounters::
     inc hl                                        ; $5344
     ld a, [wCntRecvB]                             ; $5345
     call Record_DrawBcdByte                       ; $5348
+
+    ; Photos printed.
     ld hl, $99ed                                  ; $534B
     ld a, [wCntPrinted + $1]                      ; $534E
     call Record_DrawBcdByte                       ; $5351
@@ -3876,6 +4063,7 @@ Record_DrawTallDigit::
 ; ================================================================================================================
 ; C: SPACE FEVER II; BALL; RUN
 HiScore_DrawScores::
+    ; SPACE FEVER II, 8 digits.
     ld hl, $986b                                  ; $5372
     ld a, [wBestShooter + $3]                     ; $5375
     call HiScore_DrawBcdByte                      ; $5378
@@ -3885,10 +4073,14 @@ HiScore_DrawScores::
     call HiScore_DrawBcdByte                      ; $5384
     ld a, [wBestShooter]                          ; $5387
     call HiScore_DrawBcdByte                      ; $538A
+
+    ; BALL, 4 digits.
     ld hl, $98cf                                  ; $538D
     ld a, [wBestBall + $1]                        ; $5390
     call HiScore_DrawBcdByte                      ; $5393
     ld a, [wBestBall]                             ; $5396
+
+    ; RUN!: the record is stored as 9999 - time.
     call HiScore_DrawBcdByte                      ; $5399
     ld hl, $992e                                  ; $539C
     ld a, [wBestRun + $1]                         ; $539F
@@ -4075,6 +4267,7 @@ Kb_GlyphListC::
 ; C: list in HL: entry n,g = n glyphs from slot g; entry $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from
 ; 2A:$4000 + 32 x slot copied to DE; lists A / B / C at 09:53D3 / 53F5 / 5417
 Kb_LoadGlyphList::
+    ; 0 ends the list.
     ld a, [hl+]                                   ; $5424
     and a                                         ; $5425
     ret z                                         ; $5426
@@ -4084,10 +4277,12 @@ Kb_LoadGlyphList::
     bit 7, c                                      ; $542A
     jr z, jr_009_5433                             ; $542C
 
+    ; Bit 7: one character, several times.
     res 7, c                                      ; $542E
     ld b, c                                       ; $5430
     ld c, $01                                     ; $5431
 
+    ; The glyphs of this entry.
 jr_009_5433:
     push hl                                       ; $5433
     ld a, [hl]                                    ; $5434
@@ -4106,6 +4301,7 @@ jr_009_5433:
     dec b                                         ; $544A
     jr nz, jr_009_5433                            ; $544B
 
+    ; The next entry.
     inc hl                                        ; $544D
     jr Kb_LoadGlyphList                           ; $544E
 
@@ -4144,15 +4340,18 @@ Kb_GlyphOffset::
 ; the slot, 0 ends): returns the character code of the key = slot + 1 (0 for the blank run, slot $FF); the only caller
 ; is Kb_Page0_Press (09:5BE9), which stores it in the name at $DA4D + ...
 Kb_FindCharInList::
+    ; C: the key, counted from 1.
     ld b, $00                                     ; $545F
     ld c, a                                       ; $5461
     inc c                                         ; $5462
 
+    ; 0 ends the list: no character.
 jr_009_5463:
     ld a, [hl]                                    ; $5463
     and a                                         ; $5464
     ret z                                         ; $5465
 
+    ; Is the key in this entry?
     ld a, b                                       ; $5466
     cp c                                          ; $5467
     jr nc, jr_009_5480                            ; $5468
@@ -4163,6 +4362,7 @@ jr_009_5463:
     cp c                                          ; $546E
     jr c, jr_009_5480                             ; $546F
 
+    ; A run of characters: the first one plus the place of the key in it.
     bit 7, [hl]                                   ; $5471
     jr nz, jr_009_547c                            ; $5473
 
@@ -4175,6 +4375,7 @@ jr_009_5463:
     ret                                           ; $547B
 
 
+    ; One character, repeated.
 jr_009_547c:
     inc hl                                        ; $547C
     ld a, [hl]                                    ; $547D
@@ -4182,6 +4383,7 @@ jr_009_547c:
     ret                                           ; $547F
 
 
+    ; No: the entry's length is added, and the next one is read.
 jr_009_5480:
     ld a, [hl]                                    ; $5480
     res 7, a                                      ; $5481
@@ -4221,6 +4423,7 @@ OwnerCard_DrawOwnerId::
 ; ================================================================================================================
 ; C
 OwnerCard_DrawDigits::
+    ; Is every byte 0?
     push bc                                       ; $5495
     push hl                                       ; $5496
     xor a                                         ; $5497
@@ -4236,6 +4439,7 @@ jr_009_5498:
     and a                                         ; $549F
     jp nz, OwnerCard_DrawNumber_NonZero           ; $54A0
 
+    ; Yes: the sign for "not set", two per byte.
     sla b                                         ; $54A3
 
 jr_009_54a5:
@@ -4267,6 +4471,7 @@ jr_009_54a5:
 ; ================================================================================================================
 ; C: owner_name to tiles at $8800
 OwnerCard_LoadNameGlyphs::
+    ; 9 characters.
     ld hl, wOwnerName                             ; $54BC
     ld de, $8800                                  ; $54BF
     ld b, $09                                     ; $54C2
@@ -4298,6 +4503,7 @@ jr_009_54c4:
 ; ================================================================================================================
 ; C: tiles at $9580
 OwnerCard_LoadNameGlyphsB::
+    ; 9 characters.
     ld hl, wOwnerName                             ; $54D5
     ld de, $9580                                  ; $54D8
     ld b, $09                                     ; $54DB
@@ -4329,6 +4535,7 @@ jr_009_54dd:
 ; ================================================================================================================
 ; C: table 09:5509
 OwnerCard_DrawGender::
+    ; The upper half of the sign.
     ld a, [wOwnerGenderBlood]                     ; $54EE
     and $03                                       ; $54F1
     ld c, a                                       ; $54F3
@@ -4338,6 +4545,8 @@ OwnerCard_DrawGender::
     ld a, [hl]                                    ; $54FA
     ld hl, $9911                                  ; $54FB
     call Vram_WriteByteSafe                       ; $54FE
+
+    ; The lower half.
     inc a                                         ; $5501
     ld hl, $9931                                  ; $5502
     call Vram_WriteByteSafe                       ; $5505
@@ -4369,6 +4578,7 @@ OwnerCard_DrawGender_Map5509::
 ; ================================================================================================================
 ; C
 OwnerCard_LoadGenderTiles::
+    ; 2 tiles per value.
     ld a, [wOwnerGenderBlood]                     ; $550C
     and $03                                       ; $550F
     swap a                                        ; $5511
@@ -4396,14 +4606,19 @@ OwnerCard_LoadGenderTiles::
 ; ================================================================================================================
 ; C
 OwnerCard_DrawBirthDate::
+    ; The year.
     ld de, $9967                                  ; $5528
     ld hl, wOwnerBirthYear                        ; $552B
     ld b, $02                                     ; $552E
     call OwnerCard_DrawBirthNumber                ; $5530
+
+    ; The month.
     ld de, $996c                                  ; $5533
     ld hl, wOwnerBirthMonth                       ; $5536
     ld b, $01                                     ; $5539
     call OwnerCard_DrawBirthNumber                ; $553B
+
+    ; The day.
     ld de, $996f                                  ; $553E
     ld hl, wOwnerBirthDay                         ; $5541
     ld b, $01                                     ; $5544
@@ -4421,6 +4636,7 @@ OwnerCard_DrawBirthDate::
 ; ================================================================================================================
 ; C
 OwnerCard_DrawBirthNumber::
+    ; Is every byte 0?
     push bc                                       ; $554A
     push hl                                       ; $554B
     xor a                                         ; $554C
@@ -4436,6 +4652,7 @@ jr_009_554d:
     and a                                         ; $5554
     jp nz, OwnerCard_DrawNumber_NonZero           ; $5555
 
+    ; Yes: the sign for "not set", two per byte.
     sla b                                         ; $5558
 
 jr_009_555a:
@@ -4492,6 +4709,7 @@ OwnerCard_LoadBirthTiles::
 ; ================================================================================================================
 ; C
 OwnerCard_LoadBirthNumberTiles::
+    ; Is every byte 0?
     push bc                                       ; $558D
     push hl                                       ; $558E
     xor a                                         ; $558F
@@ -4507,6 +4725,7 @@ jr_009_5590:
     and a                                         ; $5597
     jp nz, OwnerCard_LoadBirthNumberTiles_NonZero ; $5598
 
+    ; Yes: a dash for each digit, two per byte.
     sla b                                         ; $559B
 
 jr_009_559d:
@@ -4534,6 +4753,7 @@ jr_009_559d:
 ; ================================================================================================================
 ; C: table 09:55CD
 OwnerCard_DrawBloodType::
+    ; The upper cell.
     ld a, [wOwnerGenderBlood]                     ; $55AE
     srl a                                         ; $55B1
     and $0e                                       ; $55B3
@@ -4545,6 +4765,8 @@ OwnerCard_DrawBloodType::
     push hl                                       ; $55BD
     ld hl, $9972                                  ; $55BE
     call Vram_WriteByteSafe                       ; $55C1
+
+    ; The lower one.
     pop hl                                        ; $55C4
     ld a, [hl]                                    ; $55C5
     ld hl, $9992                                  ; $55C6
@@ -4577,6 +4799,7 @@ OwnerCard_DrawBloodType_Map55CD::
 ; ================================================================================================================
 ; C
 OwnerCard_LoadBloodTiles::
+    ; 4 tiles per value.
     ld a, [wOwnerGenderBlood]                     ; $55D7
     srl a                                         ; $55DA
     srl a                                         ; $55DC
@@ -4652,11 +4875,13 @@ OwnerCard_LoadDigitPairTiles::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_LoadDigitTiles::
+    ; The digit is stored plus 1; 0 means "not set".
     and a                                         ; $5618
     jr z, jr_009_561c                             ; $5619
 
     dec a                                         ; $561B
 
+    ; 2 tiles per digit.
 jr_009_561c:
     swap a                                        ; $561C
     ld c, a                                       ; $561E
@@ -4726,6 +4951,7 @@ OwnerCard_DrawDigitPair::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawDigit::
+    ; The digit is stored plus 1; 0 means "not set".
     ld h, d                                       ; $564D
     ld l, e                                       ; $564E
     and a                                         ; $564F
@@ -4733,6 +4959,7 @@ OwnerCard_DrawDigit::
 
     dec a                                         ; $5652
 
+    ; The upper half.
 jr_009_5653:
     push hl                                       ; $5653
     ld c, a                                       ; $5654
@@ -4742,6 +4969,8 @@ jr_009_5653:
     ld a, [hl]                                    ; $565B
     pop hl                                        ; $565C
     call Vram_WriteByteSafe                       ; $565D
+
+    ; The lower half.
     ld bc, $0020                                  ; $5660
     add hl, bc                                    ; $5663
     inc a                                         ; $5664
@@ -4909,6 +5138,7 @@ Kb_Page3_Draw_Tbl5790::
 ; ================================================================================================================
 ; C
 Kb_DrawTabs::
+    ; The sprite of this page; 4 pictures, 8 frames each.
     ld a, [wKbPage]                               ; $57B4
     ld c, a                                       ; $57B7
     ld b, $00                                     ; $57B8
@@ -4972,6 +5202,7 @@ Kb_DrawCursor::
     cp $04                                        ; $57E4
     jr z, jr_009_580b                             ; $57E6
 
+    ; The name: 8 pixels per character, hidden 4 frames out of 16.
     sla a                                         ; $57E8
     ld c, a                                       ; $57EA
     ld b, $00                                     ; $57EB
@@ -4995,6 +5226,7 @@ Kb_DrawCursor::
     ret                                           ; $580A
 
 
+    ; The birth date: a place per digit, from a table.
 jr_009_580b:
     ld a, [wKbCursor]                             ; $580B
     sla a                                         ; $580E
@@ -5060,6 +5292,7 @@ Kb_DrawCursor_Tbl5833::
 ; positions (x,y) $68/$74, $80/$74, $68/$84 given as immediate `ld bc`) and, for pages 0 and 1 only ($DA3D < 2), two
 ; more sprites: $8F at (x $50, y $7C) and $90 at (x $58, y $7C) (C)
 Kb_DrawTabPages::
+    ; The three tabs.
     ld c, $00                                     ; $5843
     call Kb_TabAnimFrame                          ; $5845
     add $91                                       ; $5848
@@ -5075,6 +5308,8 @@ Kb_DrawTabPages::
     add $95                                       ; $5862
     ld bc, $6884                                  ; $5864
     call Oam_AddMeta_B02_5272                     ; $5867
+
+    ; The two arrows, for the pages of the name only.
     ld a, [wKbPage]                               ; $586A
     cp $02                                        ; $586D
     ret nc                                        ; $586F
@@ -5098,6 +5333,7 @@ Kb_DrawTabPages::
 ; ================================================================================================================
 ; C
 Kb_TabAnimFrame::
+    ; The picture of this tab, and its duration.
     ld b, $00                                     ; $5881
     ld hl, wKbTabFrame                            ; $5883
     add hl, bc                                    ; $5886
@@ -5116,12 +5352,14 @@ Kb_TabAnimFrame::
     cp [hl]                                       ; $5899
     jr c, jr_009_58ac                             ; $589A
 
+    ; It is over. Frame 0 does not move on by itself.
     ld hl, wKbTabFrame                            ; $589C
     add hl, bc                                    ; $589F
     ld a, [hl]                                    ; $58A0
     and a                                         ; $58A1
     jr z, jr_009_58aa                             ; $58A2
 
+    ; The next one; after the last, frame 0.
     inc a                                         ; $58A4
     cp $07                                        ; $58A5
     jr c, jr_009_58aa                             ; $58A7
@@ -5166,6 +5404,7 @@ Kb_TabAnimFrame_Tbl58B4::
 ; ================================================================================================================
 ; C
 Kb_DrawKeyHighlight::
+    ; The place of the key; hidden 4 frames out of 16.
     ld a, [wKbKey]                                ; $58C2
     ld c, a                                       ; $58C5
     ld b, $00                                     ; $58C6
@@ -5450,6 +5689,7 @@ Kb_Page3_NavPosToIndexTbl::
 ; ================================================================================================================
 ; C
 Kb_NavigateGeneric::
+    ; The key's place in the grid: row and column in one byte.
     push bc                                       ; $5B39
     push de                                       ; $5B3A
     ld a, [wKbKey]                                ; $5B3B
@@ -5467,11 +5707,15 @@ Kb_NavigateGeneric::
     push af                                       ; $5B4B
     and $0f                                       ; $5B4C
     call Kb_NavigateHorizontal                    ; $5B4E
+
+    ; The column first, then the row.
     ld c, a                                       ; $5B51
     pop af                                        ; $5B52
     swap a                                        ; $5B53
     and $0f                                       ; $5B55
     call Kb_NavigateVertical                      ; $5B57
+
+    ; Which key is there? A sound only if it is another one.
     swap a                                        ; $5B5A
     or c                                          ; $5B5C
     ld c, a                                       ; $5B5D
@@ -5504,6 +5748,7 @@ Kb_NavigateVertical::
     bit 6, [hl]                                   ; $5B72
     jr z, jr_009_5b7a                             ; $5B74
 
+    ; Up: stops at the first row.
     and a                                         ; $5B76
     ret z                                         ; $5B77
 
@@ -5515,6 +5760,7 @@ jr_009_5b7a:
     bit 7, [hl]                                   ; $5B7A
     ret z                                         ; $5B7C
 
+    ; Down: stops at the last row.
     cp e                                          ; $5B7D
     ret z                                         ; $5B7E
 
@@ -5539,6 +5785,7 @@ Kb_NavigateHorizontal::
     bit 5, [hl]                                   ; $5B84
     jr z, jr_009_5b92                             ; $5B86
 
+    ; Left: some keys are wider, the step comes from the table.
     push af                                       ; $5B88
     ld a, d                                       ; $5B89
     swap a                                        ; $5B8A
@@ -5553,6 +5800,7 @@ jr_009_5b92:
     bit 4, [hl]                                   ; $5B92
     ret z                                         ; $5B94
 
+    ; Right: the same.
     push af                                       ; $5B95
     ld a, d                                       ; $5B96
     and $0f                                       ; $5B97
@@ -5932,10 +6180,13 @@ jr_009_5cd8:
 ; C: keys $4D and up, or the cursor past the ninth place: loads the sex page (map 23:7620 to $98C0, tiles 20:64C0 to
 ; $8800), cursor 0, sfx $16, state + 1 (branch target; code read)
 Kb_Page0_Press_ToPage1::
+    ; The map and the tiles of the page of the sex.
     farcopy Vram_CopyFromBank, Map_23_7620_Kb_Page0_Press, $98c0, $0140 ; $5CE0
     farcopy Vram_CopyFromBank, Gfx_20_64C0_OwnerCard_LoadGenderTiles, $8800, $0300 ; $5CEE
     xor a                                         ; $5CFC
     ld [wKbCursor], a                             ; $5CFD
+
+    ; From keys $3E-$40 the cursor lands on key 3, else on key 0.
     ld a, [wKbKey]                                ; $5D00
     cp $3e                                        ; $5D03
     jr c, jr_009_5d0f                             ; $5D05
@@ -5975,16 +6226,20 @@ Kb_Page1_PressSex::
     bit PADB_A, a                                 ; $5D26
     ret z                                         ; $5D28
 
+    ; 5 and up: forward.
     ld a, [wKbKey]                                ; $5D29
     cp $05                                        ; $5D2C
     jp nc, Kb_Page1_PressSex_ToPage2              ; $5D2E
 
+    ; 4: backward.
     cp $04                                        ; $5D31
     jp nc, Kb_Page1_PressSex_ToPage0              ; $5D33
 
+    ; 3: forward too.
     cp $03                                        ; $5D36
     jp nc, Kb_Page1_PressSex_ToPage2              ; $5D38
 
+    ; 0 to 2: the sex itself.
     ld a, [wOwnerGenderBlood]                     ; $5D3B
     and $fc                                       ; $5D3E
     ld hl, wKbKey                                 ; $5D40
@@ -6036,9 +6291,12 @@ Kb_Page1_PressSex_ToPage0::
 ; C: keys 3 and 5 and up of the sex page: loads the birth-date page (map 24:5DC0 to $98C0), key $0C when it was key 3,
 ; else 0 (branch target; code read)
 Kb_Page1_PressSex_ToPage2::
+    ; The map of the page of the birth date.
     farcopy Vram_CopyFromBank, Map_24_5DC0_Kb_Page1_PressSex, $98c0, $0140 ; $5D7B
     xor a                                         ; $5D89
     ld [wKbCursor], a                             ; $5D8A
+
+    ; From key 3 the cursor lands on key $0C, else on key 0.
     ld a, [wKbKey]                                ; $5D8D
     cp $03                                        ; $5D90
     jr nz, jr_009_5d98                            ; $5D92
@@ -6184,12 +6442,14 @@ Kb_Page2_PressBirthDate_CursorLeft::
     and a                                         ; $5E28
     jr z, jr_009_5e37                             ; $5E29
 
+    ; One digit back.
     dec a                                         ; $5E2B
     ld [wKbCursor], a                             ; $5E2C
     play_sfx1 SFX1_KEY_B                          ; $5E2F
     ret                                           ; $5E36
 
 
+    ; Already on the first: back to the page of the sex.
 jr_009_5e37:
     farcopy Vram_CopyFromBank, Map_23_7620_Kb_Page0_Press, $98c0, $0140 ; $5E37
     xor a                                         ; $5E45
@@ -6218,9 +6478,12 @@ jr_009_5e37:
 ; C: keys $10 and up, or the cursor past the eighth place: loads the blood-type page (map 24:5F40 to $98C0) (branch
 ; target; code read)
 Kb_Page2_PressBirthDate_ToPage3::
+    ; The map of the page of the blood type.
     farcopy Vram_CopyFromBank, Map_24_5F40_Kb_Page2_PressBirthDate, $98c0, $0140 ; $5E5F
     xor a                                         ; $5E6D
     ld [wKbCursor], a                             ; $5E6E
+
+    ; From keys $0C-$0E the cursor lands on key 6, else on key 0.
     ld a, [wKbKey]                                ; $5E71
     cp $0c                                        ; $5E74
     jr c, jr_009_5e80                             ; $5E76
@@ -6259,16 +6522,20 @@ Kb_Page3_PressBloodType::
     bit PADB_A, a                                 ; $5E97
     ret z                                         ; $5E99
 
+    ; $0C and up: the end of the card.
     ld a, [wKbKey]                                ; $5E9A
     cp $0c                                        ; $5E9D
     jp nc, Kb_Page3_PressBloodType_Confirm        ; $5E9F
 
+    ; $0B: backward.
     cp $0b                                        ; $5EA2
     jp nc, Kb_Page3_PressBloodType_ToPage2        ; $5EA4
 
+    ; 6 to $0A: nothing.
     cp $06                                        ; $5EA7
     jp nc, Kb_Page3_PressBloodType_Ret            ; $5EA9
 
+    ; 0 to 5: the blood type; the sex shares the byte.
     ld a, [wOwnerGenderBlood]                     ; $5EAC
     and $03                                       ; $5EAF
     ld c, a                                       ; $5EB1
@@ -6400,6 +6667,7 @@ Kb_BlinkBackground::
 ; ================================================================================================================
 ; C: owner_name[kb_cursor]
 Kb_WriteNameChar::
+    ; The character; 32 bytes of tiles per place.
     ld a, [wKbCursor]                             ; $5F1E
     ld c, a                                       ; $5F21
     ld b, $00                                     ; $5F22
@@ -6441,6 +6709,7 @@ Kb_WriteNameChar::
 ; ================================================================================================================
 ; C: Start+Select at power-on: A erases; B boots (README 16.18)
 Boot_EraseAllPrompt_Far::
+    ; The sensor's registers: a capture may still be running.
     push af                                       ; $5F4B
     ld a, $10                                     ; $5F4C
     ld [rRAMB], a                                 ; $5F4E
@@ -6450,6 +6719,7 @@ jr_009_5f54:
     bit 0, [hl]                                   ; $5F54
     jr nz, jr_009_5f54                            ; $5F56
 
+    ; Not a cold start, or not Select + Start: only the check of the save RAM.
     pop af                                        ; $5F58
     and a                                         ; $5F59
     jp nz, Boot_EraseAllPrompt_Far_Validate       ; $5F5A
@@ -6459,6 +6729,7 @@ jr_009_5f54:
     cp PADF_SELECT | PADF_START                   ; $5F62
     jp nz, Boot_EraseAllPrompt_Far_Validate       ; $5F64
 
+    ; Display and scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $5F67
     ldh [hLcdcShadow], a                          ; $5F69
     ld a, DMGPAL_0123_NORMAL                      ; $5F6B
@@ -6466,6 +6737,8 @@ jr_009_5f54:
     xor a                                         ; $5F70
     ldh [hScxShadow], a                           ; $5F71
     ldh [hScyShadow], a                           ; $5F73
+
+    ; The question.
     farcopy Mem_CopyFromBank, Gfx_0F_7B00_Boot_EraseAllPrompt_Far, $9000, $0500 ; $5F75
     farcopy Mem_CopyFromBank, Map_25_7A60_Boot_EraseAllPrompt_Far, $9800, $0240 ; $5F83
     call Pal_AllWhite                             ; $5F91
@@ -6473,6 +6746,7 @@ jr_009_5f54:
     call Sgb_MaskCancel                           ; $5F97
     call Pal_FadeIn                               ; $5F9A
 
+    ; B: start without erasing.
 jr_009_5f9d:
     rst Rst08_WaitVBlank                          ; $5F9D
     ldh a, [hKeysNew]                             ; $5F9E
@@ -6482,6 +6756,7 @@ jr_009_5f9d:
     bit PADB_A, a                                 ; $5FA4
     jr z, jr_009_5f9d                             ; $5FA6
 
+    ; A: everything is erased and set up again.
     ldh [hFarcallAArg], a                         ; $5FA8
     farcall Sram_FormatAll_Far                    ; $5FAA
     ldh [hFarcallAArg], a                         ; $5FB2
@@ -6569,6 +6844,7 @@ Mode21_StateTable::
 ; ================================================================================================================
 ; C
 Mode21_State00_Init::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $6005
     ldh [hLcdcShadow], a                          ; $6007
     ld a, DMGPAL_0123_NORMAL                      ; $6009
@@ -6581,6 +6857,8 @@ Mode21_State00_Init::
     ldh [hScyShadow], a                           ; $6019
     ld [wRunPickAnimCounter], a                   ; $601B
     ldh [hFarcallAArg], a                         ; $601E
+
+    ; There is a Game Face: the cursor goes to it.
     farcall GameFace_LoadTiles_Far                ; $6020
     ld a, [wGamefacePresent]                      ; $6028
     and a                                         ; $602B
@@ -6589,6 +6867,7 @@ Mode21_State00_Init::
     ld a, $02                                     ; $602E
     ld [wPickCharacter21], a                      ; $6030
 
+    ; The pose of this runner.
 jr_009_6033:
     ld a, [wPickCharacter21]                      ; $6033
     ld c, a                                       ; $6036
@@ -6608,13 +6887,18 @@ jr_009_6033:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Mode21_PickCharacterTbl::
+    ; The end of the lookup.
     add hl, bc                                    ; $603C
     ld a, [hl]                                    ; $603D
     ld [wRunPickPose], a                          ; $603E
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_12_5800_Mode21_State00_Init, $9000, $0800 ; $6041
     farcopy Mem_CopyFromBank, Gfx_12_6000_Mode21_State00_Init, $8800, $0800 ; $604F
     farcopy Mem_CopyFromBank, Gfx_12_6800_Mode21_State00_Init, $8000, $0800 ; $605D
     farcopy Mem_CopyFromBank, Map_25_5F60_Mode21_State00_Init, $9800, $0240 ; $606B
+
+    ; The raster split at line $48.
     ld a, $48                                     ; $6079
     ldh [hLycShadowSplit1], a                     ; $607B
     ldh [hSplit1Latch], a                         ; $607D
@@ -6624,6 +6908,8 @@ Mode21_PickCharacterTbl::
     set 1, [hl]                                   ; $6087
     ld a, $01                                     ; $6089
     ldh [hStatHandlerIndex], a                    ; $608B
+
+    ; The LCD on, the music.
     screen_on                                     ; $608D
     play_music MUSIC_RUN_PICK_CHARACTER           ; $6096
     call Pal_FadeIn                               ; $609D
@@ -6657,9 +6943,12 @@ Mode21_PickCharacterTbl2::
 ; ================================================================================================================
 ; C: Left/Right = D9F8; A confirms; B back
 Mode21_State01_PickCharacter::
+    ; No key while the runner is still turning.
     call Run_DrawPickCharacterSprite              ; $60A8
     cp $10                                        ; $60AB
     call nc, Mode21_PickCharacterKeys             ; $60AD
+
+    ; The last pose has not come yet.
     ld a, [wRunPickPose]                          ; $60B0
     res 7, a                                      ; $60B3
     cp $1a                                        ; $60B5
@@ -6669,6 +6958,7 @@ Mode21_State01_PickCharacter::
     bit 0, a                                      ; $60BB
     jr z, jr_009_60d4                             ; $60BD
 
+    ; A: the race.
     screen_off                                    ; $60BF
     stat_irq_off                                  ; $60C5
     next_state                                    ; $60CF
@@ -6679,6 +6969,7 @@ jr_009_60d4:
     bit 1, a                                      ; $60D4
     ret z                                         ; $60D6
 
+    ; B: the main menu.
     screen_off                                    ; $60D7
     stat_irq_off                                  ; $60DD
     ld a, MODE_MAIN_MENU                          ; $60E7
@@ -6867,6 +7158,7 @@ Mode21_State03_RaceSetup::
 ; ================================================================================================================
 ; C: ends with race counter D04F++
 Mode21_State04_LineUp::
+    ; The four of them move, and are drawn.
     call Run_MovePlayerX                          ; $6204
     call Run_MoveChickX                           ; $6207
     call Run_MoveMoleX                            ; $620A
@@ -6875,6 +7167,8 @@ Mode21_State04_LineUp::
     call Run_DrawChick                            ; $6213
     call Run_DrawMoleAndScene                     ; $6216
     call Run_DrawRunner3                          ; $6219
+
+    ; C: how many are not in place yet.
     ld c, $04                                     ; $621C
     call Run_PlaceRunner0                         ; $621E
     call Run_PlaceRunner1                         ; $6221
@@ -6884,10 +7178,12 @@ Mode21_State04_LineUp::
     and a                                         ; $622B
     ret nz                                        ; $622C
 
+    ; All there: the player's runner must stand too.
     ld a, [wRunState + $b]                        ; $622D
     cp $0d                                        ; $6230
     ret nz                                        ; $6232
 
+    ; The countdown. The race number decides if the chick is fast.
     play_music MUSIC_RUN_COUNTDOWN                ; $6233
     xor a                                         ; $623A
     ld [wRunStartDash], a                         ; $623B
@@ -6914,16 +7210,19 @@ Mode21_State04_LineUp::
 ; = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
 Run_PlaceRunner0::
+    ; Not there yet.
     ld a, [wRunPlayerPos]                         ; $624D
     ld hl, wRunPlayerPos + $1                     ; $6250
     or [hl]                                       ; $6253
     ret nz                                        ; $6254
 
+    ; There, and stopped before.
     dec c                                         ; $6255
     ld a, [wRunPlayerSpeedLevel]                  ; $6256
     and a                                         ; $6259
     ret z                                         ; $625A
 
+    ; It stops now, and stands.
     xor a                                         ; $625B
     ld [wRunPlayerSpeedLevel], a                  ; $625C
     ld [wRunPlayerAnimCounter], a                 ; $625F
@@ -6949,16 +7248,19 @@ Run_PlaceRunner0::
 ; = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
 Run_PlaceRunner1::
+    ; Not there yet.
     ld a, [wRunChickPos]                          ; $6270
     ld hl, wRunChickPos + $1                      ; $6273
     or [hl]                                       ; $6276
     ret nz                                        ; $6277
 
+    ; There, and stopped before.
     dec c                                         ; $6278
     ld a, [wRunChickSpeed]                        ; $6279
     and a                                         ; $627C
     ret z                                         ; $627D
 
+    ; It stops now, and stands.
     xor a                                         ; $627E
     ld [wRunChickSpeed], a                        ; $627F
     ld [wRunChickAnimCounter], a                  ; $6282
@@ -6984,16 +7286,19 @@ Run_PlaceRunner1::
 ; = $FF60 (player), $FF00 (chick), $FFA0 (mole) and $00A0 (fourth runner, speed $FF = -1, coming from the right) and
 ; Run_MovePlayerX/ChickX/MoleX/MoveRunner3X add the speed each frame; ...
 Run_PlaceRunner2::
+    ; Not there yet.
     ld a, [wRunMolePos]                           ; $6293
     ld hl, wRunMolePos + $1                       ; $6296
     or [hl]                                       ; $6299
     ret nz                                        ; $629A
 
+    ; There, and stopped before.
     dec c                                         ; $629B
     ld a, [wRunMoleSpeed]                         ; $629C
     and a                                         ; $629F
     ret z                                         ; $62A0
 
+    ; It stops now.
     xor a                                         ; $62A1
     ld [wRunMoleSpeed], a                         ; $62A2
     ld [wRunMoleAnimCounter], a                   ; $62A5
@@ -7139,9 +7444,12 @@ jr_009_6314:
 ; ================================================================================================================
 ; C: Start leaves for state 0E
 Mode21_State06_RaceLoop::
+    ; The clock stops when the player has a place.
     ld a, [wRunState + $d]                        ; $634F
     and a                                         ; $6352
     call z, Run_RaceTimerTick                     ; $6353
+
+    ; The three runners, the hurdles, the camera.
     call Run_UpdatePlayer                         ; $6356
     call Run_UpdateChick                          ; $6359
     call Run_UpdateMole                           ; $635C
@@ -7150,6 +7458,8 @@ Mode21_State06_RaceLoop::
     call Run_MoveChickX                           ; $6365
     call Run_MoveMoleX                            ; $6368
     call Run_ScrollCamera                         ; $636B
+
+    ; The drawing.
     call Run_DrawPlayer                           ; $636E
     call Run_DrawChick                            ; $6371
     call Run_DrawMoleAndScene                     ; $6374
@@ -7161,10 +7471,12 @@ Mode21_State06_RaceLoop::
     bit PADB_START, a                             ; $6385
     jr z, jr_009_638f                             ; $6387
 
+    ; Start: out.
     set_state STATE_21_LEAVE                      ; $6389
     ret                                           ; $638E
 
 
+    ; The player has crossed the line: the record, the music.
 jr_009_638f:
     ld a, [wRunState + $d]                        ; $638F
     and a                                         ; $6392
@@ -7405,6 +7717,7 @@ jr_009_64fc:
 ; ================================================================================================================
 ; C
 Run_PodiumSetup::
+    ; Camera, flag and celebration at their start.
     xor a                                         ; $6504
     ld [wRunCameraPos], a                         ; $6505
     ld [wRunCameraPos + $1], a                    ; $6508
@@ -7416,6 +7729,8 @@ Run_PodiumSetup::
     ld [wRunFlagState], a                         ; $6519
     ld a, $74                                     ; $651C
     ld [wRunFlagY], a                             ; $651E
+
+    ; The chick has won: its flag, already at the top.
     ld a, $fc                                     ; $6521
     ld [wRunCrownY], a                            ; $6523
     ld a, [wRunState + $16]                       ; $6526
@@ -7426,6 +7741,7 @@ Run_PodiumSetup::
     ld a, $02                                     ; $653B
     ld [wRunFlagY], a                             ; $653D
 
+    ; The mole has won: the same.
 jr_009_6540:
     ld a, [wRunState + $1f]                       ; $6540
     cp $01                                        ; $6543
@@ -7435,6 +7751,7 @@ jr_009_6540:
     ld a, $02                                     ; $6555
     ld [wRunFlagY], a                             ; $6557
 
+    ; The three runners and the confetti.
 jr_009_655a:
     call Run_DrawPodiumPlayer                     ; $655A
     call Run_DrawPodiumChick                      ; $655D
@@ -7455,6 +7772,7 @@ jr_009_655a:
 ; ================================================================================================================
 ; C: tables 09:6596
 Run_DrawPodiumPlayer::
+    ; 4 bytes per place: X, height, pose, state.
     ld a, [wRunState + $d]                        ; $6567
     dec a                                         ; $656A
     sla a                                         ; $656B
@@ -7469,6 +7787,8 @@ Run_DrawPodiumPlayer::
     ld [wRunPlayerJumpHeight], a                  ; $657B
     ld a, [hl+]                                   ; $657E
     ld [wRunPlayerPose], a                        ; $657F
+
+    ; The animation starts again.
     ld a, [hl+]                                   ; $6582
     ld [wRunState + $b], a                        ; $6583
     xor a                                         ; $6586
@@ -7503,6 +7823,7 @@ Run_PodiumPlayerTbl::
 ; ================================================================================================================
 ; C
 Run_DrawPodiumChick::
+    ; 3 bytes per place: X, height, state.
     ld a, [wRunState + $16]                       ; $65A2
     dec a                                         ; $65A5
     ld c, a                                       ; $65A6
@@ -7518,6 +7839,8 @@ Run_DrawPodiumChick::
     ld [wRunState + $13], a                       ; $65B6
     ld a, [hl+]                                   ; $65B9
     ld [wRunChickState], a                        ; $65BA
+
+    ; The animation starts again.
     xor a                                         ; $65BD
     ld [wRunChickPos + $1], a                     ; $65BE
     ld [wRunChickAnimCounter], a                  ; $65C1
@@ -7551,6 +7874,7 @@ Run_PodiumChickTbl::
 ; ================================================================================================================
 ; C
 Run_DrawPodiumMole::
+    ; 3 bytes per place: X, height, state.
     ld a, [wRunState + $1f]                       ; $65D3
     dec a                                         ; $65D6
     ld c, a                                       ; $65D7
@@ -7566,6 +7890,8 @@ Run_DrawPodiumMole::
     ld [wRunState + $1c], a                       ; $65E7
     ld a, [hl+]                                   ; $65EA
     ld [wRunMoleState], a                         ; $65EB
+
+    ; The animation starts again.
     xor a                                         ; $65EE
     ld [wRunMolePos + $1], a                      ; $65EF
     ld [wRunMoleAnimCounter], a                   ; $65F2
@@ -7608,11 +7934,14 @@ Run_ConfettiInit::
     ld hl, wRunConfetti                           ; $6608
     ld b, $0a                                     ; $660B
 
+    ; X.
 jr_009_660d:
     call Rng_Next                                 ; $660D
     and $f8                                       ; $6610
     add $04                                       ; $6612
     ld [hl+], a                                   ; $6614
+
+    ; Its step: 2 pixels right or left.
     call Rng_Next                                 ; $6615
     bit 0, a                                      ; $6618
     jr nz, jr_009_6620                            ; $661A
@@ -7623,6 +7952,7 @@ jr_009_660d:
 jr_009_6620:
     ld a, $fe                                     ; $6620
 
+    ; Y, and 1 pixel down.
 jr_009_6622:
     ld [hl+], a                                   ; $6622
     call Rng_Next                                 ; $6623
@@ -7630,6 +7960,8 @@ jr_009_6622:
     ld [hl+], a                                   ; $6628
     ld a, $01                                     ; $6629
     ld [hl+], a                                   ; $662B
+
+    ; One of the two shapes, at a random frame.
     ld a, $00                                     ; $662C
     bit 1, b                                      ; $662E
     jr z, jr_009_6634                             ; $6630
@@ -7663,23 +7995,29 @@ jr_009_6634:
 ; ================================================================================================================
 ; C: B or Start leaves for 0E
 Mode21_State0C_ResultScreen::
+    ; The flag, the confetti, the three runners.
     call Run_FlagHoistKeys                        ; $6642
     call Run_FlagHeight                           ; $6645
     call Run_ConfettiUpdate                       ; $6648
     call Run_DrawPlayer                           ; $664B
     call Run_DrawChick                            ; $664E
     call Run_DrawMoleAndScene                     ; $6651
+
+    ; The player has not won: only the keys below.
     call Run_DrawFlag                             ; $6654
     ld a, [wRunState + $d]                        ; $6657
     cp $01                                        ; $665A
     jr nz, jr_009_669a                            ; $665C
 
+    ; The flag is up and the confetti have fallen: the crown.
     call Run_FlagUpConfettiDone                   ; $665E
     push af                                       ; $6661
     call nz, Run_DrawConfetti                     ; $6662
     pop af                                        ; $6665
     push af                                       ; $6666
     call z, Run_Celebration                       ; $6667
+
+    ; The flag is at the bottom: the quiet music.
     pop af                                        ; $666A
     call z, Run_DrawCrown                         ; $666B
     ld a, [wRunFlagY]                             ; $666E
@@ -7695,6 +8033,7 @@ Mode21_State0C_ResultScreen::
     ld [wRunResultMusicOn], a                     ; $6683
     jr jr_009_669a                                ; $6686
 
+    ; It has left the bottom: the loud one.
 jr_009_6688:
     ld a, [wRunResultMusicOn]                     ; $6688
     and a                                         ; $668B
@@ -7704,6 +8043,7 @@ jr_009_6688:
     ld a, $01                                     ; $6695
     ld [wRunResultMusicOn], a                     ; $6697
 
+    ; B or Start: out.
 jr_009_669a:
     ldh a, [hKeysNew]                             ; $669A
     and PADF_B | PADF_START                       ; $669C
@@ -7734,10 +8074,12 @@ jr_009_669a:
 ; $11 once A presses have hoisted it) and the y byte of all 10 confetti records ($D054, step 6) is 0: once the flag is
 ; up, Run_ConfettiRespawn retires each piece that falls off the screen ...
 Run_FlagUpConfettiDone::
+    ; The flag is not up.
     ld a, [wRunFlagY]                             ; $66A5
     cp $02                                        ; $66A8
     ret nz                                        ; $66AA
 
+    ; Is the Y of all 10 confetti 0?
     xor a                                         ; $66AB
     ld bc, $0006                                  ; $66AC
     ld hl, wRunConfetti + $2                      ; $66AF
@@ -7878,6 +8220,7 @@ Run_StumbleTick::
 ; ================================================================================================================
 ; C: A key = one step; counter D003
 Run_PlayerRun::
+    ; In the air: nothing.
     ld a, [wRunPlayerPose]                        ; $6751
     res 7, a                                      ; $6754
     cp $0c                                        ; $6756
@@ -7887,9 +8230,11 @@ Run_PlayerRun::
     bit PADB_A, a                                 ; $675B
     jr nz, jr_009_676c                            ; $675D
 
+    ; Up is for the jump.
     bit PADB_UP, a                                ; $675F
     ret nz                                        ; $6761
 
+    ; No A: slower, by 1 a frame.
     ld a, [wRunPlayerRunCounter]                  ; $6762
     and a                                         ; $6765
     ret z                                         ; $6766
@@ -7899,6 +8244,7 @@ Run_PlayerRun::
     ret                                           ; $676B
 
 
+    ; A: faster, by a step that shrinks with the speed.
 jr_009_676c:
     ld a, [wRunPlayerRunCounter]                  ; $676C
     ld c, a                                       ; $676F
@@ -7908,6 +8254,8 @@ jr_009_676c:
     ld a, [hl]                                    ; $6776
     add c                                         ; $6777
     ld [wRunPlayerRunCounter], a                  ; $6778
+
+    ; The length of the stride.
     ld a, [wRunPlayerSpeedLevel]                  ; $677B
     ld c, a                                       ; $677E
     ld b, $00                                     ; $677F
@@ -7958,6 +8306,7 @@ Run_PlayerRun_Tbl67BE::
 ; ================================================================================================================
 ; C: Up = jump; sound $35
 Run_PlayerJump::
+    ; In the air already.
     ld a, [wRunPlayerPose]                        ; $67C5
     res 7, a                                      ; $67C8
     cp $0c                                        ; $67CA
@@ -7967,6 +8316,7 @@ Run_PlayerJump::
     bit PADB_UP, a                                ; $67CF
     ret z                                         ; $67D1
 
+    ; The faster the run, the higher
     play_sfx1 SFX1_RUN_JUMP                       ; $67D2
     ld a, [wRunPlayerRunCounter]                  ; $67D9
     ld c, a                                       ; $67DC
@@ -7975,9 +8325,13 @@ Run_PlayerJump::
     add hl, bc                                    ; $67E2
     ld a, [hl]                                    ; $67E3
     ld [wRunPlayerJumpHeight], a                  ; $67E4
+
+    ; and the longer the jump.
     ld a, [wRunPlayerRunCounter]                  ; $67E7
     srl a                                         ; $67EA
     ld [wRunPlayerAirIndex], a                    ; $67EC
+
+    ; The jump begins.
     xor a                                         ; $67EF
     ld [wRunPlayerAnimCounter], a                 ; $67F0
     ld [wRunTopSpeedFxTimer], a                   ; $67F3
@@ -8014,6 +8368,7 @@ Run_PlayerJump_Tbl67FC::
 ; ================================================================================================================
 ; C: B in the air raises D007
 Run_PlayerAirB::
+    ; Only in the air.
     ld a, [wRunPlayerPose]                        ; $6830
     res 7, a                                      ; $6833
     cp $0c                                        ; $6835
@@ -8023,6 +8378,7 @@ Run_PlayerAirB::
     bit PADB_B, a                                 ; $683A
     jr nz, jr_009_684a                            ; $683C
 
+    ; No B: shorter, by 2 a frame.
     ld a, [wRunPlayerAirIndex]                    ; $683E
     sub $02                                       ; $6841
     jr nc, jr_009_6846                            ; $6843
@@ -8034,6 +8390,7 @@ jr_009_6846:
     ret                                           ; $6849
 
 
+    ; B: longer, by a step from the table.
 jr_009_684a:
     ld a, [wRunPlayerAirIndex]                    ; $684A
     ld c, a                                       ; $684D
@@ -8072,11 +8429,13 @@ Run_PlayerAirB_Tbl685A::
 ; ================================================================================================================
 ; C
 Run_PlayerSpeedFromCounter::
+    ; In the air: the speed is kept.
     ld a, [wRunPlayerPose]                        ; $687A
     res 7, a                                      ; $687D
     cp $0c                                        ; $687F
     ret nc                                        ; $6881
 
+    ; The speed, then the pace of the legs.
     ld a, [wRunPlayerRunCounter]                  ; $6882
     ld c, a                                       ; $6885
     ld b, $00                                     ; $6886
@@ -8093,6 +8452,7 @@ Run_PlayerSpeedFromCounter::
     and a                                         ; $689C
     ret nz                                        ; $689D
 
+    ; Speed 0, the runner has just changed foot: the stride gets shorter.
     ld a, [wRunPlayerPose]                        ; $689E
     cp $87                                        ; $68A1
     jr nz, jr_009_68af                            ; $68A3
@@ -8104,6 +8464,7 @@ Run_PlayerSpeedFromCounter::
     dec a                                         ; $68AB
     ld [wRunPlayerStepSize], a                    ; $68AC
 
+    ; No stride left: it stands still.
 jr_009_68af:
     ld a, [wRunPlayerStepSize]                    ; $68AF
     and a                                         ; $68B2
@@ -8113,6 +8474,7 @@ jr_009_68af:
     ret                                           ; $68B8
 
 
+    ; Else it still rolls on, at speed 1.
 jr_009_68b9:
     ld a, $01                                     ; $68B9
     ld [wRunPlayerSpeedLevel], a                  ; $68BB
@@ -8161,6 +8523,7 @@ Run_PlayerSpeedFromCounter_Tbl68F3::
 ; C: swaps the run frame of $D00B with the counter $D003: below $2F a frame 9 becomes 6, from $2F a frame 4 becomes
 ; $0B (C)
 Run_PlayerFrameFromSpeed::
+    ; Slow: frame 9 is replaced by 6.
     ld a, [wRunPlayerRunCounter]                  ; $68FA
     cp $2f                                        ; $68FD
     ld a, [wRunState + $b]                        ; $68FF
@@ -8174,6 +8537,7 @@ Run_PlayerFrameFromSpeed::
     ret                                           ; $690C
 
 
+    ; Fast: frame 4 is replaced by $0B.
 jr_009_690d:
     cp $04                                        ; $690D
     ret nz                                        ; $690F
@@ -8287,6 +8651,7 @@ Run_PlayerLanding_Tbl696E::
 ; ================================================================================================================
 ; C: table 69AB (3 px/frame) or 69B7 (5 px/frame)
 Run_UpdateChick::
+    ; Every fourth race the chick is fast.
     ld hl, Run_ChickPathTblSlow                   ; $698E
     ld a, [wRunRaceCounter]                       ; $6991
     and $03                                       ; $6994
@@ -8294,6 +8659,7 @@ Run_UpdateChick::
 
     ld hl, Run_ChickPathTblFast                   ; $6998
 
+    ; Its speed in this state.
 jr_009_699b:
     ld a, [wRunChickState]                        ; $699B
     res 7, a                                      ; $699E
@@ -8341,6 +8707,7 @@ Run_ChickPathTblFast::
 ; ================================================================================================================
 ; C: table 69DF (4 px) or 69E3 (5 px)
 Run_UpdateMole::
+    ; The mole is fast once the player has led by enough.
     ld hl, Run_MolePathTblSlow                    ; $69C3
     ld a, [wRunPlayerLeads]                       ; $69C6
     and a                                         ; $69C9
@@ -8348,6 +8715,7 @@ Run_UpdateMole::
 
     ld hl, Run_MolePathTblFast                    ; $69CC
 
+    ; Its speed in this state.
 jr_009_69cf:
     ld a, [wRunMoleState]                         ; $69CF
     res 7, a                                      ; $69D2
@@ -8477,6 +8845,7 @@ jr_009_6a35:
 ; ================================================================================================================
 ; C: A presses hoist the flag
 Run_FlagHoistKeys::
+    ; The pull of the rope.
     ld a, [wRunFlagCounter]                       ; $6A40
     ld c, a                                       ; $6A43
     ld b, $00                                     ; $6A44
@@ -8488,6 +8857,7 @@ Run_FlagHoistKeys::
     bit PADB_A, a                                 ; $6A50
     jr nz, jr_009_6a5e                            ; $6A52
 
+    ; No A: weaker, by 1 a frame.
     ld a, [wRunFlagCounter]                       ; $6A54
     and a                                         ; $6A57
     ret z                                         ; $6A58
@@ -8497,6 +8867,7 @@ Run_FlagHoistKeys::
     ret                                           ; $6A5D
 
 
+    ; A: stronger, by a step from the table.
 jr_009_6a5e:
     ld a, [wRunFlagCounter]                       ; $6A5E
     ld c, a                                       ; $6A61
@@ -8554,9 +8925,12 @@ Run_FlagHoistKeys_LevelTbl::
 ; ================================================================================================================
 ; C: 16-bit position += speed
 Run_MovePlayerX::
+    ; The runner moves.
     ld hl, wRunPlayerSpeedLevel                   ; $6AD6
     ld de, wRunPlayerPos                          ; $6AD9
     call Run_Add16                                ; $6ADC
+
+    ; Is it past the finish line, $1400?
     ld a, [wRunPlayerPos + $1]                    ; $6ADF
     bit 7, a                                      ; $6AE2
     ret nz                                        ; $6AE4
@@ -8570,6 +8944,7 @@ Run_MovePlayerX::
     cp $00                                        ; $6AED
     ret c                                         ; $6AEF
 
+    ; Yes: the next place, only once.
 jr_009_6af0:
     ld a, [wRunState + $d]                        ; $6AF0
     and a                                         ; $6AF3
@@ -8595,9 +8970,12 @@ jr_009_6af0:
 ; ================================================================================================================
 ; C
 Run_MoveChickX::
+    ; The runner moves.
     ld hl, wRunChickSpeed                         ; $6B00
     ld de, wRunChickPos                           ; $6B03
     call Run_Add16                                ; $6B06
+
+    ; Is it past the finish line, $1400?
     ld a, [wRunChickPos + $1]                     ; $6B09
     bit 7, a                                      ; $6B0C
     ret nz                                        ; $6B0E
@@ -8611,6 +8989,7 @@ Run_MoveChickX::
     cp $00                                        ; $6B17
     ret c                                         ; $6B19
 
+    ; Yes: the next place, only once.
 jr_009_6b1a:
     ld a, [wRunState + $16]                       ; $6B1A
     and a                                         ; $6B1D
@@ -8636,9 +9015,12 @@ jr_009_6b1a:
 ; ================================================================================================================
 ; C: sets D050 when the player leads by $A0
 Run_MoveMoleX::
+    ; The mole moves.
     ld hl, wRunMoleSpeed                          ; $6B2A
     ld de, wRunMolePos                            ; $6B2D
     call Run_Add16                                ; $6B30
+
+    ; The player's lead over it.
     ld de, wRunPlayerPos                          ; $6B33
     ld hl, wRunMolePos                            ; $6B36
     ld a, [de]                                    ; $6B39
@@ -8658,10 +9040,12 @@ Run_MoveMoleX::
     cp $a0                                        ; $6B48
     jr c, jr_009_6b51                             ; $6B4A
 
+    ; $A0 or more: from now on the mole is fast.
 jr_009_6b4c:
     ld a, $01                                     ; $6B4C
     ld [wRunPlayerLeads], a                       ; $6B4E
 
+    ; Is it past the finish line, $1400?
 jr_009_6b51:
     ld a, [wRunMolePos + $1]                      ; $6B51
     bit 7, a                                      ; $6B54
@@ -8676,6 +9060,7 @@ jr_009_6b51:
     cp $00                                        ; $6B5F
     ret c                                         ; $6B61
 
+    ; Yes: the next place, only once.
 jr_009_6b62:
     ld a, [wRunState + $1f]                       ; $6B62
     and a                                         ; $6B65
@@ -8721,6 +9106,7 @@ Run_MoveRunner3X::
 ; C: camera: while the player position $D000/$D001 is below $1400 the camera $D020/$D021 follows it
 ; (Run_CopyPlayerPos); from $1400 (the finish line) the camera is frozen at $1400 (C)
 Run_ScrollCamera::
+    ; At the finish line already: it stays there.
     ld a, [wRunCameraPos]                         ; $6B7C
     cp $00                                        ; $6B7F
     jr nz, jr_009_6b89                            ; $6B81
@@ -8729,6 +9115,7 @@ Run_ScrollCamera::
     cp $14                                        ; $6B86
     ret z                                         ; $6B88
 
+    ; The camera follows the player,
 jr_009_6b89:
     call Run_CopyPlayerPos                        ; $6B89
     ld a, [wRunCameraPos + $1]                    ; $6B8C
@@ -8741,6 +9128,7 @@ jr_009_6b89:
     cp $00                                        ; $6B97
     ret c                                         ; $6B99
 
+    ; but not past the line.
 jr_009_6b9a:
     ld a, $00                                     ; $6B9A
     ld [wRunCameraPos], a                         ; $6B9C
@@ -8782,6 +9170,7 @@ Run_CopyPlayerPos::
 ; ================================================================================================================
 ; C: D048 = min($74; D048 + 5 or 6) - D049
 Run_FlagHeight::
+    ; The flag falls by 5 lines, or by 6 one time out of 4.
     ld c, $05                                     ; $6BB1
     call Rng_Next                                 ; $6BB3
     and $03                                       ; $6BB6
@@ -8789,17 +9178,20 @@ Run_FlagHeight::
 
     inc c                                         ; $6BBA
 
+    ; At the top it stays.
 jr_009_6bbb:
     ld a, [wRunFlagY]                             ; $6BBB
     cp $02                                        ; $6BBE
     ret z                                         ; $6BC0
 
+    ; Not below the foot of the pole.
     add c                                         ; $6BC1
     cp $74                                        ; $6BC2
     jr c, jr_009_6bc8                             ; $6BC4
 
     ld a, $74                                     ; $6BC6
 
+    ; The pull of the rope goes against it.
 jr_009_6bc8:
     ld hl, wRunFlagLevel                          ; $6BC8
     sub [hl]                                      ; $6BCB
@@ -8810,6 +9202,7 @@ jr_009_6bc8:
 
     jr nc, jr_009_6bdd                            ; $6BD2
 
+    ; The top is reached: a sound.
 jr_009_6bd4:
     play_sfx4 SFX4_RUN_FLAG_HEIGHT                ; $6BD4
     ld a, $02                                     ; $6BDB
@@ -8988,6 +9381,7 @@ Run_ConfettiRespawn::
     cp $02                                        ; $6C7E
     jr z, jr_009_6c99                             ; $6C80
 
+    ; A new one, near the top.
     call Rng_Next                                 ; $6C82
     and $f8                                       ; $6C85
     add $04                                       ; $6C87
@@ -9002,6 +9396,7 @@ Run_ConfettiRespawn::
     ret                                           ; $6C98
 
 
+    ; The flag is up: no more of them.
 jr_009_6c99:
     xor a                                         ; $6C99
     ld hl, wRunConfetti + $2                      ; $6C9A
@@ -9027,18 +9422,21 @@ Run_Celebration::
     cp $0d                                        ; $6CA5
     jr nc, jr_009_6cce                            ; $6CA7
 
+    ; 12 steps, with a sound on the first
     ld [wRunCelebrationStep], a                   ; $6CA9
     cp $01                                        ; $6CAC
     jr nz, jr_009_6cb7                            ; $6CAE
 
     play_sfx1 SFX1_RUN_CELEBRATION                ; $6CB0
 
+    ; and on the last.
 jr_009_6cb7:
     cp $0c                                        ; $6CB7
     jr nz, jr_009_6cc2                            ; $6CB9
 
     play_sfx1 SFX1_OPTION_CHANGE                  ; $6CBB
 
+    ; The height of the crown.
 jr_009_6cc2:
     ld c, a                                       ; $6CC2
     ld b, $00                                     ; $6CC3
@@ -9049,6 +9447,7 @@ jr_009_6cc2:
     ret                                           ; $6CCD
 
 
+    ; Afterwards it follows the runner's pose.
 jr_009_6cce:
     ld a, [wRunPlayerPose]                        ; $6CCE
     cp $14                                        ; $6CD1
@@ -9086,6 +9485,7 @@ Run_CelebrationPoseTbl::
 ; ================================================================================================================
 ; C: [DE] += [HL] with sign extension
 Run_Add16::
+    ; The low byte.
     ld a, [de]                                    ; $6CEE
     add [hl]                                      ; $6CEF
     ld [de], a                                    ; $6CF0
@@ -9093,12 +9493,14 @@ Run_Add16::
     bit 7, [hl]                                   ; $6CF2
     jr nz, jr_009_6cfb                            ; $6CF4
 
+    ; A positive step.
     ld a, [de]                                    ; $6CF6
     adc $00                                       ; $6CF7
     ld [de], a                                    ; $6CF9
     ret                                           ; $6CFA
 
 
+    ; A negative one.
 jr_009_6cfb:
     ld a, [de]                                    ; $6CFB
     adc $ff                                       ; $6CFC
@@ -9115,6 +9517,7 @@ jr_009_6cfb:
 ; ================================================================================================================
 ; C: UNREFERENCED: 16-bit subtraction helper
 Unused_Run_Sub16::
+    ; The low byte.
     ld a, [de]                                    ; $6D00
     sub [hl]                                      ; $6D01
     ld [de], a                                    ; $6D02
@@ -9122,12 +9525,14 @@ Unused_Run_Sub16::
     bit 7, [hl]                                   ; $6D04
     jr nz, jr_009_6d0d                            ; $6D06
 
+    ; A positive step.
     ld a, [de]                                    ; $6D08
     sbc $00                                       ; $6D09
     ld [de], a                                    ; $6D0B
     ret                                           ; $6D0C
 
 
+    ; A negative one.
 jr_009_6d0d:
     ld a, [de]                                    ; $6D0D
     sbc $ff                                       ; $6D0E
@@ -9327,6 +9732,7 @@ Run_DrawPlayer_Tbl6DDC::
 ; ================================================================================================================
 ; C
 Run_DrawChick::
+    ; Its place on the screen, at half scale.
     ld hl, wRunCameraPos                          ; $6E06
     ld a, [wRunChickPos]                          ; $6E09
     sub [hl]                                      ; $6E0C
@@ -9339,8 +9745,10 @@ Run_DrawChick::
     call Run_OffscreenTest                        ; $6E17
     jr nc, jr_009_6e1e                            ; $6E1A
 
+    ; Off screen: far away, but the animation goes on.
     ld c, $c0                                     ; $6E1C
 
+    ; The world runs from right to left: X is turned around.
 jr_009_6e1e:
     ld a, c                                       ; $6E1E
     cpl                                           ; $6E1F
@@ -9390,6 +9798,7 @@ Run_DrawChick_Tbl6E34::
 ; ================================================================================================================
 ; C
 Run_DrawMoleAndScene::
+    ; Its place on the screen, at half scale.
     ld hl, wRunCameraPos                          ; $6E96
     ld a, [wRunMolePos]                           ; $6E99
     sub [hl]                                      ; $6E9C
@@ -9402,8 +9811,10 @@ Run_DrawMoleAndScene::
     call Run_OffscreenTest                        ; $6EA7
     jr nc, jr_009_6eae                            ; $6EAA
 
+    ; Off screen: far away, but the animation goes on.
     ld c, $c0                                     ; $6EAC
 
+    ; The world runs from right to left: X is turned around.
 jr_009_6eae:
     ld a, c                                       ; $6EAE
     cpl                                           ; $6EAF
@@ -9451,6 +9862,7 @@ Run_DrawMoleAndScene_Tbl6EC4::
 ; C: draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen
 ; (Run_ScaledPosition returns NC) (C)
 Run_DrawRunner3::
+    ; Its place, at half scale; off screen: nothing.
     ld a, [wRunRunner3Pos]                        ; $6F0A
     ld c, a                                       ; $6F0D
     ld a, [wRunRunner3Pos + $1]                   ; $6F0E
@@ -9459,6 +9871,7 @@ Run_DrawRunner3::
     call Run_OffscreenTest                        ; $6F15
     ret c                                         ; $6F18
 
+    ; X is turned around.
     ld a, c                                       ; $6F19
     cpl                                           ; $6F1A
     inc a                                         ; $6F1B
@@ -9539,10 +9952,12 @@ Run_DrawBackgroundScroll::
 ; ================================================================================================================
 ; C: 12 hurdles from table 09:6F9B
 Run_DrawHurdles::
+    ; 12 hurdles.
     ld hl, wRunState + $2c                        ; $6F61
     ld de, Run_HurdleXTbl                         ; $6F64
     ld b, $0c                                     ; $6F67
 
+    ; The place on the screen, at half scale.
 jr_009_6f69:
     push bc                                       ; $6F69
     push de                                       ; $6F6A
@@ -9560,6 +9975,7 @@ jr_009_6f69:
     call Run_OffscreenTest                        ; $6F7A
     jr c, jr_009_6f90                             ; $6F7D
 
+    ; Standing or fallen, by its state.
     ld a, c                                       ; $6F7F
     cpl                                           ; $6F80
     add $79                                       ; $6F81
@@ -9625,6 +10041,7 @@ Run_DrawHurdles_Tbl6FB3::
 ; C: draws the finish line at the world position $1400: x = $78 - (($1400 - camera) / 2) (low byte) when on screen, y
 ; = $70, animation Run_DrawFinishLine_Tbl6FE6 with the state $D045 (C)
 Run_DrawFinishLine::
+    ; $1400 less the camera, at half scale.
     ld hl, wRunCameraPos                          ; $6FBF
     ld a, $00                                     ; $6FC2
     sub [hl]                                      ; $6FC4
@@ -9638,6 +10055,7 @@ Run_DrawFinishLine::
     call Run_OffscreenTest                        ; $6FCF
     ret c                                         ; $6FD2
 
+    ; X is turned around.
     ld a, c                                       ; $6FD3
     cpl                                           ; $6FD4
     add $79                                       ; $6FD5
@@ -9735,6 +10153,7 @@ Run_DrawConfetti::
     ld hl, wRunConfetti                           ; $7014
     ld b, $0a                                     ; $7017
 
+    ; Half of them on each frame.
 jr_009_7019:
     ld a, [wRunConfettiFlicker]                   ; $7019
     xor b                                         ; $701C
@@ -9762,6 +10181,7 @@ jr_009_7019:
 ; C: draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation Run_DrawConfettiSprite_AnimTbl7049
 ; with the frame and tick bytes of the record (Run_DrawMeta) (C)
 Run_DrawConfettiSprite::
+    ; X and Y at half scale.
     push bc                                       ; $702E
     push hl                                       ; $702F
     ld a, [hl+]                                   ; $7030
@@ -9849,6 +10269,7 @@ Run_DrawPickCharacterSprite_Tbl707C::
 ; ================================================================================================================
 ; C: sprite list with flip: bc = origin; hl = list
 Run_DrawMeta::
+    ; The frame's entry: sprite list, duration, next.
     push af                                       ; $70B4
     push bc                                       ; $70B5
     ld a, [de]                                    ; $70B6
@@ -9868,6 +10289,7 @@ Run_DrawMeta::
     cp [hl]                                       ; $70CA
     jr c, jr_009_70db                             ; $70CB
 
+    ; The frame is over: the next one, or the one named after an $FF.
     dec de                                        ; $70CD
     inc hl                                        ; $70CE
     ld a, [hl+]                                   ; $70CF
@@ -9878,12 +10300,14 @@ Run_DrawMeta::
     ld a, [de]                                    ; $70D4
     inc a                                         ; $70D5
 
+    ; Bit 7: the frame is new.
 jr_009_70d6:
     set 7, a                                      ; $70D6
     ld [de], a                                    ; $70D8
     inc de                                        ; $70D9
     xor a                                         ; $70DA
 
+    ; The clock goes on by A.
 jr_009_70db:
     pop bc                                        ; $70DB
     add b                                         ; $70DC
@@ -9996,6 +10420,7 @@ jr_009_7123:
 ; (A = 0 and C < $B0, or A = $FF and C >= $B0), carry set when it is off screen; the callers draw only when NC
 ; (Run_DrawChick, Run_DrawMoleAndScene, Run_DrawRunner3, Run_DrawFinishLine, ...
 Run_OffscreenTest::
+    ; To the left of the screen, partly visible.
     and a                                         ; $7127
     jr z, jr_009_7135                             ; $7128
 
@@ -10010,6 +10435,7 @@ Run_OffscreenTest::
     ret                                           ; $7134
 
 
+    ; On the screen.
 jr_009_7135:
     ld a, c                                       ; $7135
     cp $b0                                        ; $7136
@@ -10037,6 +10463,7 @@ jr_009_713c:
 ; ================================================================================================================
 ; C: BCD +$000167 per frame until the player is placed
 Run_RaceTimerTick::
+    ; 99.99 seconds is the end.
     ld a, [wRunState + $29]                       ; $713E
     cp $99                                        ; $7141
     jr nz, jr_009_714b                            ; $7143
@@ -10045,6 +10472,7 @@ Run_RaceTimerTick::
     cp $99                                        ; $7148
     ret z                                         ; $714A
 
+    ; One frame: 1.67 hundredths.
 jr_009_714b:
     ld hl, wRunState + $27                        ; $714B
     ld a, $67                                     ; $714E
@@ -10061,14 +10489,18 @@ jr_009_714b:
     ld [hl+], a                                   ; $715C
     jr nc, jr_009_7167                            ; $715D
 
+    ; Over 99: it stays there.
     ld a, $99                                     ; $715F
     ld [wRunState + $28], a                       ; $7161
     ld [wRunState + $29], a                       ; $7164
 
+    ; The seconds.
 jr_009_7167:
     ld de, $8b40                                  ; $7167
     ld a, [wRunState + $29]                       ; $716A
     call Run_DrawTimerDigit                       ; $716D
+
+    ; The hundredths.
     ld a, [wRunState + $28]                       ; $7170
 
 
@@ -10125,10 +10557,13 @@ Run_DrawTimerDigitB::
 ; ================================================================================================================
 ; C: toggle D9F9
 Run_LoadCharacterGraphicsA::
+    ; Two sets of pictures, one race out of two.
     ld a, [wPickGfxToggle21]                      ; $7194
     inc a                                         ; $7197
     and $01                                       ; $7198
     ld [wPickGfxToggle21], a                      ; $719A
+
+    ; Part 0.
     call Run_CharacterToGfxIndex                  ; $719D
     push af                                       ; $71A0
     ld c, $00                                     ; $71A1
@@ -10137,6 +10572,8 @@ Run_LoadCharacterGraphicsA::
     ld de, $9000                                  ; $71AD
     ld bc, $0380                                  ; $71B0
     call Mem_CopyFromBank                         ; $71B3
+
+    ; Part 1.
     pop af                                        ; $71B6
     push af                                       ; $71B7
     ld c, $01                                     ; $71B8
@@ -10145,6 +10582,8 @@ Run_LoadCharacterGraphicsA::
     ld de, $9380                                  ; $71C4
     ld bc, $0380                                  ; $71C7
     call Mem_CopyFromBank                         ; $71CA
+
+    ; Part 2, over the end of one block of VRAM.
     pop af                                        ; $71CD
     ld c, $02                                     ; $71CE
     ldh [hFarcallAArg], a                         ; $71D0
@@ -10153,6 +10592,8 @@ Run_LoadCharacterGraphicsA::
     ld de, $9700                                  ; $71DB
     ld bc, $0100                                  ; $71DE
     call Mem_CopyFromBank                         ; $71E1
+
+    ; The rest, in the next block.
     pop af                                        ; $71E4
     ld de, $8800                                  ; $71E5
     ld bc, $0280                                  ; $71E8
@@ -10239,6 +10680,7 @@ Unused_Run_LoadCharacterGraphicsD::
 ; C: graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear,
 ; $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)
 Run_CharacterToGfxIndex::
+    ; Choice 2 is the Game Face;
     push bc                                       ; $723F
     ld a, [wPickCharacter21]                      ; $7240
     cp $02                                        ; $7243
@@ -10248,8 +10690,10 @@ Run_CharacterToGfxIndex::
     bit 0, [hl]                                   ; $724A
     jr nz, jr_009_7251                            ; $724C
 
+    ; without one, the choice alternates between the two others.
     ld a, [wPickGfxToggle21]                      ; $724E
 
+    ; The set number.
 jr_009_7251:
     ld c, a                                       ; $7251
     ld b, $00                                     ; $7252
@@ -10285,6 +10729,7 @@ Run_CharacterToGfxIndex_Tbl725B::
 ; ================================================================================================================
 ; C: time vs record DAA6/7 (nine complement)
 Run_CompareRecord::
+    ; Turned into 99 - byte: a higher value is a better time.
     ld de, wRunState + $29                        ; $725E
     ld hl, wBestRun + $1                          ; $7261
     ld b, $02                                     ; $7264
@@ -10306,6 +10751,7 @@ jr_009_7266:
     ret                                           ; $7273
 
 
+    ; A new record.
 jr_009_7274:
     ld de, wRunState + $28                        ; $7274
     ld hl, wBestRun                               ; $7277
@@ -10320,6 +10766,7 @@ jr_009_727c:
     dec b                                         ; $7282
     jr nz, jr_009_727c                            ; $7283
 
+    ; Saved with the counters.
     ldh [hFarcallAArg], a                         ; $7285
     farcall Counters_Store_Far                    ; $7287
     ret                                           ; $728F
@@ -10542,6 +10989,7 @@ ResultScreen_Substate2_Exit::
 ; ================================================================================================================
 ; C: message table 09:739E; 3 bytes per entry
 ResultScreen_LoadMessage::
+    ; 3 bytes per message: address and bank.
     ld a, [wResultMsgId]                          ; $737F
     ld c, a                                       ; $7382
     sla a                                         ; $7383

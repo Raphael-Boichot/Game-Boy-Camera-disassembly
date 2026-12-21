@@ -5323,6 +5323,7 @@ Link_SumSlotBuffer::
     ld bc, $1000                                  ; $605E
     ld de, $0000                                  ; $6061
 
+    ; D: the sum. E: the XOR.
 jr_006_6064:
     ld a, d                                       ; $6064
     add [hl]                                      ; $6065
@@ -5336,6 +5337,7 @@ jr_006_6064:
     inc hl                                        ; $606D
     jr nz, jr_006_6064                            ; $606E
 
+    ; Kept for the debug screen.
     ld a, e                                       ; $6070
     ld [wUnusedLinkBufXor], a                     ; $6071
     ld a, d                                       ; $6074

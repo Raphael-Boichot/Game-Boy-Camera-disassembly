@@ -41,6 +41,7 @@ Mode1B_StateTable::
 ; ================================================================================================================
 ; C
 Mode1B_State00_Init::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $400A
     ldh [hLcdcShadow], a                          ; $400C
     ld a, DMGPAL_0123_NORMAL                      ; $400E
@@ -51,6 +52,8 @@ Mode1B_State00_Init::
     xor a                                         ; $401B
     ldh [hScxShadow], a                           ; $401C
     ldh [hScyShadow], a                           ; $401E
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_18_6470_Mode1B_State00_Init, $9000, $0800 ; $4020
     farcopy Mem_CopyFromBank, Gfx_18_6C70_Mode1B_State00_Init, $8800, $0800 ; $402E
     farcopy Mem_CopyFromBank, Map_25_7CA0_Mode1B_State00_Init, $9800, $0240 ; $403C
@@ -101,6 +104,7 @@ Mode1B_State02_Leave::
     bit 0, a                                      ; $4071
     jr nz, jr_008_4086                            ; $4073
 
+    ; B: the LINK menu.
     ld a, MODE_LINK_MENU                          ; $4075
     ld [wMode], a                                 ; $4077
     set_state STATE_06_INIT                       ; $407A
@@ -108,6 +112,7 @@ Mode1B_State02_Leave::
     ret                                           ; $4085
 
 
+    ; A: the mode of this choice.
 jr_008_4086:
     ld a, [wYesnoH8]                              ; $4086
     ld e, a                                       ; $4089
@@ -118,11 +123,13 @@ jr_008_4086:
     cp MODE_NONE                                  ; $4091
     jr nz, jr_008_409a                            ; $4093
 
+    ; $FF: no mode here. The table has no such entry.
     ld hl, wState                                 ; $4095
     dec [hl]                                      ; $4098
     ret                                           ; $4099
 
 
+    ; No photo is selected yet.
 jr_008_409a:
     ld [wMode], a                                 ; $409A
     xor a                                         ; $409D
@@ -164,6 +171,7 @@ Mode1B_TargetModeTbl::
 ; ================================================================================================================
 ; C: sprite $F6 at table 40D8; nudged by Up/Down
 Mode1B_DrawCursor::
+    ; The place of the choice.
     ld a, [wYesnoH8]                              ; $40B3
     sla a                                         ; $40B6
     ld c, a                                       ; $40B8
@@ -177,6 +185,7 @@ Mode1B_DrawCursor::
     bit PADB_UP, a                                ; $40C4
     jr z, jr_008_40cc                             ; $40C6
 
+    ; Up: a jump of 2 pixels, for one frame.
     dec c                                         ; $40C8
     dec c                                         ; $40C9
     jr jr_008_40d2                                ; $40CA
@@ -185,6 +194,7 @@ jr_008_40cc:
     bit 7, a                                      ; $40CC
     jr z, jr_008_40d2                             ; $40CE
 
+    ; Down: the same, the other way.
     inc c                                         ; $40D0
     inc c                                         ; $40D1
 
@@ -218,6 +228,7 @@ Mode1B_CursorPosTbl::
 ; ================================================================================================================
 ; C: Left/Right toggles D5FA
 Mode1B_ReadChoice::
+    ; Left: 0. Right: 1.
     ldh a, [hKeysNew]                             ; $40DC
     bit PADB_LEFT, a                              ; $40DE
     jr z, jr_008_40e5                             ; $40E0
@@ -231,6 +242,7 @@ jr_008_40e5:
 
     ld a, $01                                     ; $40E8
 
+    ; Only a real change is stored and heard.
 jr_008_40ea:
     ld hl, wYesnoH8                               ; $40EA
     cp [hl]                                       ; $40ED
@@ -292,16 +304,21 @@ Mode1C_StateTable::
 ; ================================================================================================================
 ; C: clears the print flags
 Mode1C_State00_Init::
+    ; What the photo picker shows.
     ld a, $09                                     ; $411A
     ld [wMsgStripSel], a                          ; $411C
     ld a, $03                                     ; $411F
     ld [wIconSel], a                              ; $4121
+
+    ; Everything about this print, off.
     xor a                                         ; $4124
     ld [wSubstate], a                             ; $4125
     ld [wCallerCode], a                           ; $4128
     ld [wPrintLayoutFlag], a                      ; $412B
     ld [wBorderNormalised], a                     ; $412E
     ld [wPrintExtraFlag], a                       ; $4131
+
+    ; The stock pictures can be printed too.
     ld a, $01                                     ; $4134
     ld [wStockNavAllowed], a                      ; $4136
     next_state                                    ; $4139
@@ -457,6 +474,7 @@ jr_008_4257:
 ; C: Select = option page; Start = toggle extra copy; A/B = leave; BGB watchpoint pass: ran only in mode 1C and state
 ; 03 (21106 hits in 22 runs: 1C:03 x21106; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_State03_PrintMain::
+    ; A direction is held: Select does nothing.
     call Mode1C_DrawJitterSprite                  ; $4291
     ldh a, [hKeysHeld]                            ; $4294
     and PADF_DPAD                                 ; $4296
@@ -466,6 +484,7 @@ Mode1C_State03_PrintMain::
     bit PADB_SELECT, a                            ; $429C
     jr z, jr_008_42af                             ; $429E
 
+    ; Select: the options.
     play_sfx1 SFX1_KEY_SELECT                     ; $42A0
     call Mode1C_DrawOptionScreen                  ; $42A7
     next_state                                    ; $42AA
@@ -477,6 +496,7 @@ jr_008_42af:
     bit PADB_START, a                             ; $42B1
     jr z, jr_008_42c5                             ; $42B3
 
+    ; Start: the comment card, on or off.
     play_sfx1 SFX1_CONFIRM                        ; $42B5
     ld a, [wPrintExtraFlag]                       ; $42BC
     xor $01                                       ; $42BF
@@ -488,6 +508,7 @@ jr_008_42c5:
     and PADF_A | PADF_B                           ; $42C5
     ret z                                         ; $42C7
 
+    ; A or B, each with its sound.
     push af                                       ; $42C8
     bit 0, a                                      ; $42C9
     ld a, SFX1_KEY_A                              ; $42CB
@@ -517,6 +538,7 @@ jr_008_42c5:
 ; C: random 1-px jitter of sprite $79/$7A; BGB watchpoint pass: ran only in mode 1C (10553 hits in 22 runs: 1C:03
 ; x10553; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawJitterSprite::
+    ; A new random shake every second frame.
     ldh a, [hFrameCounter]                        ; $42E3
     and $01                                       ; $42E5
     jr nz, jr_008_42f5                            ; $42E7
@@ -526,6 +548,7 @@ Mode1C_DrawJitterSprite::
     call Rng_Next                                 ; $42EF
     ld [wJitterY], a                              ; $42F2
 
+    ; The upper half of the picture.
 jr_008_42f5:
     ld a, [wJitterX]                              ; $42F5
     and $01                                       ; $42F8
@@ -537,10 +560,14 @@ jr_008_42f5:
     ld c, a                                       ; $4304
     ld a, $5f                                     ; $4305
     call Oam_AddMeta_B02_5272                     ; $4307
+
+    ; The sign of the comment card.
     ld a, [wPrintExtraFlag]                       ; $430A
     and a                                         ; $430D
     ld a, $ca                                     ; $430E
     call nz, Oam_AddMeta_B02_5272                 ; $4310
+
+    ; The lower half.
     ld a, [wJitterX]                              ; $4313
     and $01                                       ; $4316
     add $79                                       ; $4318
@@ -764,6 +791,7 @@ Mode1C_ReadDensityKeys::
     bit 5, [hl]                                   ; $4447
     jr z, jr_008_4450                             ; $4449
 
+    ; Left: lighter, down to 0.
     and a                                         ; $444B
     ret z                                         ; $444C
 
@@ -774,11 +802,13 @@ jr_008_4450:
     bit 4, [hl]                                   ; $4450
     ret z                                         ; $4452
 
+    ; Right: darker, up to $7F.
     cp $7f                                        ; $4453
     ret z                                         ; $4455
 
     inc a                                         ; $4456
 
+    ; The value moves on every frame, the sound only with the repeat.
 jr_008_4457:
     ld [wPrintIntensity], a                       ; $4457
     ldh a, [hKeysNewRepeat]                       ; $445A
@@ -801,6 +831,7 @@ jr_008_4457:
 ; ================================================================================================================
 ; C
 Mode1C_DrawDensityMarker::
+    ; X = $23 + density x $B7 / 256, rounded.
     ld a, [wPrintIntensity]                       ; $4467
     ld l, $b7                                     ; $446A
     call Math_MulAL                               ; $446C
@@ -810,6 +841,8 @@ Mode1C_DrawDensityMarker::
     add $23                                       ; $4474
     ld b, a                                       ; $4476
     ld c, $0b                                     ; $4477
+
+    ; The marker looks different while it moves.
     ldh a, [hKeysHeld]                            ; $4479
     and PADF_RIGHT | PADF_LEFT                    ; $447B
     jr nz, jr_008_4483                            ; $447D
@@ -999,6 +1032,7 @@ jr_008_453a:
 ; C: BGB watchpoint pass: ran only in mode 1C (1712 hits in 10 runs: 1C:06 x1712;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawToggleArrow::
+    ; The place of this choice.
     ld a, [wChoiceCursorA]                        ; $4545
     sla a                                         ; $4548
     ld c, a                                       ; $454A
@@ -1008,10 +1042,13 @@ Mode1C_DrawToggleArrow::
     ld c, [hl]                                    ; $4551
     inc hl                                        ; $4552
     ld b, [hl]                                    ; $4553
+
+    ; Step 2: the arrow is gone, nothing to draw.
     ld a, [wArrowAnimFrame]                       ; $4554
     cp $05                                        ; $4557
     ret z                                         ; $4559
 
+    ; The picture of this step.
     sla a                                         ; $455A
     push bc                                       ; $455C
     ld c, a                                       ; $455D
@@ -1022,6 +1059,8 @@ Mode1C_DrawToggleArrow::
     pop bc                                        ; $4565
     push hl                                       ; $4566
     call Oam_AddMeta_B01_4000                     ; $4567
+
+    ; Its time is over: the next step.
     pop hl                                        ; $456A
     ld a, [wArrowAnimTick]                        ; $456B
     cp [hl]                                       ; $456E
@@ -1032,6 +1071,7 @@ Mode1C_DrawToggleArrow::
     xor a                                         ; $4575
     ld [wArrowAnimTick], a                        ; $4576
 
+    ; At rest (step 0) the clock does not run.
 jr_008_4579:
     ld a, [wArrowAnimFrame]                       ; $4579
     and a                                         ; $457C
@@ -1088,6 +1128,7 @@ Mode1C_State07_Leave::
     bit 0, a                                      ; $45A0
     jr z, jr_008_45b5                             ; $45A2
 
+    ; A: the job starts from the first photo.
     xor a                                         ; $45A4
     ld [wPrintJobIndex], a                        ; $45A5
     ld [wPrintAbortFlag], a                       ; $45A8
@@ -1097,6 +1138,7 @@ Mode1C_State07_Leave::
     ret                                           ; $45B4
 
 
+    ; B: back to the picker,
 jr_008_45b5:
     ld a, [wCallerCode]                           ; $45B5
     and a                                         ; $45B8
@@ -1110,12 +1152,14 @@ jr_008_45c1:
     cp $01                                        ; $45C1
     jr nz, jr_008_45d0                            ; $45C3
 
+    ; or to the album editor,
     ld a, MODE_ALBUM_EDIT                         ; $45C5
     ld [wMode], a                                 ; $45C7
     set_state STATE_09_INIT                       ; $45CA
     ret                                           ; $45CF
 
 
+    ; or to the album.
 jr_008_45d0:
     ld a, $01                                     ; $45D0
     ld [wAbResult], a                             ; $45D2
@@ -1451,6 +1495,7 @@ Mode1C_State0E_AfterWildFrame::
 ; C: tilemap 27:4472 and border tiles; BGB watchpoint pass: ran only in mode 1C (4 hits in 2 runs: 1C:05 x4;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1C_DrawPrintScreen::
+    ; The map and its tiles.
     call Oam_ClearShadow                          ; $47ED
     farcopy Vram_CopyFromBank, Map_27_4472_Mode1C_DrawOptionScreen, $9800, $02c0 ; $47F0
     farcopy Vram_CopyFromBank, Gfx_18_7F60_Mode1C_State02_ShowPrintScreen, $8f00, $0050 ; $47FE
@@ -1458,10 +1503,12 @@ Mode1C_DrawPrintScreen::
     and a                                         ; $480F
     jr nz, jr_008_4840                            ; $4810
 
+    ; A border: which one is it?
     ld a, [wBorderNormalised]                     ; $4812
     and a                                         ; $4815
     jr nz, jr_008_4835                            ; $4816
 
+    ; The first time, the photo's own. 18, no border, becomes border 0.
     ld a, [wCopyPhotoIdxB]                        ; $4818
     ldh [hFarcallAArg], a                         ; $481B
     farcall Photo_LoadBorder_Far                  ; $481D
@@ -1474,12 +1521,14 @@ Mode1C_DrawPrintScreen::
     ld a, $01                                     ; $4830
     ld [wBorderNormalised], a                     ; $4832
 
+    ; Its map.
 jr_008_4835:
     ldh [hFarcallAArg], a                         ; $4835
     farcall Border_LoadMap_Safe                   ; $4837
     ret                                           ; $483F
 
 
+    ; A wild frame.
 jr_008_4840:
     ldh [hFarcallAArg], a                         ; $4840
     farcall WildFrame_LoadForOptionScreen         ; $4842
@@ -1551,6 +1600,7 @@ Mode1E_StateTable::
 ; ================================================================================================================
 ; C
 Mode1E_State00_Init::
+    ; Display, palettes, scroll, photo 0.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4897
     ldh [hLcdcShadow], a                          ; $4899
     ld a, DMGPAL_0123_NORMAL                      ; $489B
@@ -1563,15 +1613,21 @@ Mode1E_State00_Init::
     ldh [hScyShadow], a                           ; $48AB
     ld [wPrintCursor], a                          ; $48AD
     ldh [hFarcallAArg], a                         ; $48B0
+
+    ; Tiles and map; the music.
     farcall Counters_Load_Far                     ; $48B2
     farcopy Mem_CopyFromBank, Gfx_18_5470_Mode1E_State00_Init, $9000, $0800 ; $48BA
     farcopy Mem_CopyFromBank, Gfx_18_5C70_Mode1E_State00_Init, $8800, $0800 ; $48C8
     farcopy Mem_CopyFromBank, Map_26_57C0_Mode1E_State00_Init, $9800, $0240 ; $48D6
     screen_on                                     ; $48E4
     play_music MUSIC_TIMER_PRINT_OPTIONS          ; $48ED
+
+    ; The photo under the cursor, the margin.
     call Print_LoadCursorThumbnail                ; $48F4
     call Print_LoadSelectedDigit                  ; $48F7
     call Print_DrawMarginDigit                    ; $48FA
+
+    ; The count and the 15 cells.
     call Print_DrawSelectedCount                  ; $48FD
     call Print_DrawPageNumbers                    ; $4900
     call Print_DrawPageIcon                       ; $4903
@@ -1596,6 +1652,7 @@ Mode1E_State00_Init::
 ; ================================================================================================================
 ; C: margin lines 0..9
 Mode1E_State01_Page1Margin::
+    ; The thumbnail, the keys, the sprites.
     call Print_IdleThumbnailRefresh               ; $4913
     call Mode1E_ReadMarginKeys                    ; $4916
     call Print_DrawPageIcon                       ; $4919
@@ -1609,6 +1666,7 @@ Mode1E_State01_Page1Margin::
     and PADF_A | PADF_DOWN                        ; $492D
     jr z, jr_008_4948                             ; $492F
 
+    ; A or Down: page 2.
     push af                                       ; $4931
     bit 0, a                                      ; $4932
     ld a, SFX1_KEY_A                              ; $4934
@@ -1627,6 +1685,7 @@ jr_008_4948:
     bit 1, b                                      ; $4948
     ret z                                         ; $494A
 
+    ; B: out.
     play_sfx1 SFX1_KEY_B                          ; $494B
     set_state STATE_1E_LEAVE                      ; $4952
     ret                                           ; $4957
@@ -1651,6 +1710,7 @@ Mode1E_ReadMarginKeys::
     bit 5, b                                      ; $495E
     jr z, jr_008_4967                             ; $4960
 
+    ; Left: stops at 0.
     and a                                         ; $4962
     ret z                                         ; $4963
 
@@ -1661,11 +1721,13 @@ jr_008_4967:
     bit 4, b                                      ; $4967
     ret z                                         ; $4969
 
+    ; Right: stops at 9.
     cp $09                                        ; $496A
     ret z                                         ; $496C
 
     inc a                                         ; $496D
 
+    ; Drawn again only on a change.
 jr_008_496e:
     ld hl, wPrintMarginLines                      ; $496E
     cp [hl]                                       ; $4971
@@ -1692,12 +1754,15 @@ jr_008_496e:
 ; ================================================================================================================
 ; C: cursor 0..29 and selection bitmap D808
 Mode1E_State02_Page2SelectPhotos::
+    ; The thumbnail, the selection, the cursor.
     call Print_IdleThumbnailRefresh               ; $497F
     call Mode1E_ToggleSelection                   ; $4982
     call Mode1E_MoveCursor                        ; $4985
     call Print_DrawPageIcon                       ; $4988
     call Print_DrawCursorMarker                   ; $498B
     call Print_DrawSelectedMarker                 ; $498E
+
+    ; The cursor is 4 pixels further per photo.
     ld e, $00                                     ; $4991
     call Print_DrawPageArrow                      ; $4993
     ld a, [wPrintCursor]                          ; $4996
@@ -1712,6 +1777,7 @@ Mode1E_State02_Page2SelectPhotos::
     bit 7, b                                      ; $49A9
     jr z, jr_008_49b9                             ; $49AB
 
+    ; Down: page 3.
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $49AD
     next_state                                    ; $49B4
     ret                                           ; $49B8
@@ -1721,6 +1787,7 @@ jr_008_49b9:
     bit 6, b                                      ; $49B9
     jr z, jr_008_49c9                             ; $49BB
 
+    ; Up: page 1.
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $49BD
     ld hl, wState                                 ; $49C4
     dec [hl]                                      ; $49C7
@@ -1731,6 +1798,7 @@ jr_008_49c9:
     bit 1, b                                      ; $49C9
     ret z                                         ; $49CB
 
+    ; B: out.
     play_sfx1 SFX1_KEY_B                          ; $49CC
     set_state STATE_1E_LEAVE                      ; $49D3
     ret                                           ; $49D8
@@ -1753,6 +1821,7 @@ Mode1E_ToggleSelection::
     bit PADB_A, a                                 ; $49DB
     ret z                                         ; $49DD
 
+    ; No photo here: refused.
     ld a, [wPrintCursor]                          ; $49DE
     ld hl, wPhotoCount                            ; $49E1
     cp [hl]                                       ; $49E4
@@ -1762,6 +1831,7 @@ Mode1E_ToggleSelection::
     ret                                           ; $49EE
 
 
+    ; Flipped, with a sound for each case.
 jr_008_49ef:
     call Print_ToggleSelectBit                    ; $49EF
     jr nz, jr_008_49fd                            ; $49F2
@@ -1772,6 +1842,7 @@ jr_008_49ef:
 jr_008_49fd:
     play_sfx1 SFX1_MENU_CHOOSE                    ; $49FD
 
+    ; The cell and the count.
 jr_008_4a04:
     ld a, [wPrintCursor]                          ; $4A04
     call Print_DrawSelectionMarks                 ; $4A07
@@ -1798,6 +1869,7 @@ Mode1E_MoveCursor::
     bit 5, b                                      ; $4A14
     jr z, jr_008_4a1d                             ; $4A16
 
+    ; Left: stops at 0.
     and a                                         ; $4A18
     ret z                                         ; $4A19
 
@@ -1808,11 +1880,13 @@ jr_008_4a1d:
     bit 4, b                                      ; $4A1D
     ret z                                         ; $4A1F
 
+    ; Right: stops at 29.
     cp $1d                                        ; $4A20
     ret z                                         ; $4A22
 
     inc a                                         ; $4A23
 
+    ; Only on a change: the thumbnail and the number.
 jr_008_4a24:
     ld hl, wPrintCursor                           ; $4A24
     cp [hl]                                       ; $4A27
@@ -1839,6 +1913,7 @@ jr_008_4a24:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Mode1E_State03_Page3Confirm::
+    ; The thumbnail and the sprites.
     call Print_IdleThumbnailRefresh               ; $4A38
     call Print_DrawPageIcon                       ; $4A3B
     ld e, $00                                     ; $4A3E
@@ -1851,6 +1926,7 @@ Mode1E_State03_Page3Confirm::
     bit 0, b                                      ; $4A4F
     jr z, jr_008_4a5f                             ; $4A51
 
+    ; A: print.
     play_sfx1 SFX1_KEY_A                          ; $4A53
     next_state                                    ; $4A5A
     ret                                           ; $4A5E
@@ -1860,6 +1936,7 @@ jr_008_4a5f:
     bit 6, b                                      ; $4A5F
     jr z, jr_008_4a6f                             ; $4A61
 
+    ; Up: page 2.
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $4A63
     ld hl, wState                                 ; $4A6A
     dec [hl]                                      ; $4A6D
@@ -1870,6 +1947,7 @@ jr_008_4a6f:
     bit 1, b                                      ; $4A6F
     ret z                                         ; $4A71
 
+    ; B: out.
     play_sfx1 SFX1_KEY_B                          ; $4A72
     next_state                                    ; $4A79
     ret                                           ; $4A7D
@@ -1892,6 +1970,7 @@ Mode1E_State04_Leave::
     bit 1, a                                      ; $4A87
     jr nz, jr_008_4a9c                            ; $4A89
 
+    ; A: the job starts from the first photo.
     xor a                                         ; $4A8B
     ld [wPrintJobIndex], a                        ; $4A8C
     ld [wPrintAbortFlag], a                       ; $4A8F
@@ -1901,6 +1980,7 @@ Mode1E_State04_Leave::
     ret                                           ; $4A9B
 
 
+    ; B: the PRINT menu.
 jr_008_4a9c:
     ld a, MODE_PRINT_MENU                         ; $4A9C
     ld [wMode], a                                 ; $4A9E
@@ -2080,6 +2160,7 @@ Print_DrawPageIcon::
 ; ================================================================================================================
 ; C: blink phase mod 10; shown while < 6
 Print_DrawBlinkingCursor::
+    ; A cycle of 10 frames, the last 4 without the cursor.
     ld a, [wPrintCursorBlink]                     ; $4B63
     inc a                                         ; $4B66
     cp $0a                                        ; $4B67
@@ -2092,6 +2173,7 @@ jr_008_4b6c:
     cp $06                                        ; $4B6F
     ret nc                                        ; $4B71
 
+    ; The sprite of this page, moved by B.
     push bc                                       ; $4B72
     ld b, $00                                     ; $4B73
     ld hl, Print_CursorSpriteTbl                  ; $4B75
@@ -2173,6 +2255,7 @@ Print_DrawMarginDigit::
 ; ================================================================================================================
 ; C: two-digit count of selected photos
 Print_DrawSelectedCount::
+    ; Tens in C, units in A.
     call Print_CountSelectedBits                  ; $4BAC
     ld c, $00                                     ; $4BAF
 
@@ -2203,6 +2286,7 @@ jr_008_4bba:
 ; ================================================================================================================
 ; C: counts the bits of D808..D80F
 Print_CountSelectedBits::
+    ; 8 bytes, one bit after the other.
     ld hl, wPrintSelectBitmap                     ; $4BC6
     ld bc, $0800                                  ; $4BC9
 
@@ -2274,6 +2358,7 @@ jr_008_4bf4:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1E (roms/jp_rev_a/experiments/l3_names/)
 Print_DrawPageNumbers::
+    ; The cursor never goes past 29: this is always 0.
     ld c, $00                                     ; $4BFA
     ld a, [wPrintCursor]                          ; $4BFC
     cp $1e                                        ; $4BFF
@@ -2281,6 +2366,7 @@ Print_DrawPageNumbers::
 
     ld c, $1e                                     ; $4C03
 
+    ; 30 photos, two per cell: each cell is drawn twice.
 jr_008_4c05:
     ld b, $1e                                     ; $4C05
 
@@ -2419,6 +2505,7 @@ Print_DrawSelectionMarks_PtrTbl4C6F::
 ; ================================================================================================================
 ; C
 Print_ToggleSelectBit::
+    ; The byte of this photo, and the mask of its bit.
     ld a, [wPrintCursor]                          ; $4C73
     srl a                                         ; $4C76
     srl a                                         ; $4C78
@@ -2439,6 +2526,8 @@ Print_ToggleSelectBit::
     ld c, [hl]                                    ; $4C92
     xor [hl]                                      ; $4C93
     ld [hl], a                                    ; $4C94
+
+    ; The bit as it was before.
     xor c                                         ; $4C95
     and c                                         ; $4C96
     ret                                           ; $4C97
@@ -2456,6 +2545,7 @@ Print_ToggleSelectBit::
 ; ================================================================================================================
 ; C
 Print_TestSelectBit::
+    ; The byte of this photo, and the mask of the bits after its own.
     ld a, [wPrintJobIndex]                        ; $4C98
     srl a                                         ; $4C9B
     srl a                                         ; $4C9D
@@ -2476,10 +2566,12 @@ Print_TestSelectBit::
     pop hl                                        ; $4CB7
     pop bc                                        ; $4CB8
 
+    ; One more to print.
 jr_008_4cb9:
     and [hl]                                      ; $4CB9
     ret nz                                        ; $4CBA
 
+    ; The next bytes, up to the eighth.
     ld a, $ff                                     ; $4CBB
     inc hl                                        ; $4CBD
     inc c                                         ; $4CBE
@@ -2517,6 +2609,7 @@ Print_ShiftMaskTbl::
 ; ================================================================================================================
 ; C: far call 02:517B; tiles to $8CA0
 Print_LoadCursorThumbnail::
+    ; The thumbnail is $E00 bytes after the start of the photo.
     xor a                                         ; $4CCD
     ld [wPrintIdleCounter], a                     ; $4CCE
     ld a, [wPrintCursor]                          ; $4CD1
@@ -2527,6 +2620,7 @@ Print_LoadCursorThumbnail::
     ld de, $8ca0                                  ; $4CE2
     ld b, $03                                     ; $4CE5
 
+    ; Three rows of 4 tiles.
 jr_008_4ce7:
     push af                                       ; $4CE7
     push bc                                       ; $4CE8
@@ -2545,6 +2639,7 @@ jr_008_4cf6:
     dec b                                         ; $4CF8
     jr nz, jr_008_4ce7                            ; $4CF9
 
+    ; The fourth row: only the upper half of its tiles, for 28 lines in all.
     ld b, $04                                     ; $4CFB
 
 jr_008_4cfd:
@@ -2652,12 +2747,15 @@ Print_LoadSelectedDigit::
     xor a                                         ; $4D6A
     ld [wPrintMarkerBlinkA], a                    ; $4D6B
     ld [wPrintMarkerBlinkB], a                    ; $4D6E
+
+    ; From 30 on the numbers start again at 1; the cursor never goes that far.
     ld a, [wPrintCursor]                          ; $4D71
     cp $1e                                        ; $4D74
     jr c, jr_008_4d7a                             ; $4D76
 
     sub $1e                                       ; $4D78
 
+    ; Tens in C, units in A.
 jr_008_4d7a:
     inc a                                         ; $4D7A
     ld c, $00                                     ; $4D7B
@@ -2670,6 +2768,7 @@ jr_008_4d7d:
     inc c                                         ; $4D83
     jr jr_008_4d7d                                ; $4D84
 
+    ; The tens, then the units.
 jr_008_4d86:
     push af                                       ; $4D86
     ld a, c                                       ; $4D87
@@ -2741,6 +2840,7 @@ jr_008_4daa:
 ; ================================================================================================================
 ; C: marker sprite $B2 when the photo is selected
 Print_DrawSelectedMarker::
+    ; Is this photo selected?
     ld a, [wPrintCursor]                          ; $4DB9
     srl a                                         ; $4DBC
     srl a                                         ; $4DBE
@@ -2761,6 +2861,7 @@ Print_DrawSelectedMarker::
     and [hl]                                      ; $4DD8
     ret z                                         ; $4DD9
 
+    ; A cycle of 64 frames, the first 30 with the marker.
     ld a, [wPrintMarkerBlinkB]                    ; $4DDA
     inc a                                         ; $4DDD
     cp $40                                        ; $4DDE
@@ -2958,6 +3059,7 @@ BorderPicker_Substate2_Exit::
 ; ================================================================================================================
 ; C: 16-byte tile packet from 21:7BB0 to the VRAM queue
 BorderPicker_AnimateIcon::
+    ; 16 bytes of this picture, after the 3-byte header.
     ld a, [wSpriteAnimFrame]                      ; $4EBB
     swap a                                        ; $4EBE
     ld c, a                                       ; $4EC0
@@ -2968,6 +3070,8 @@ BorderPicker_AnimateIcon::
     ld de, wPrintAnimPacket + $3                  ; $4EC9
     ld bc, $0010                                  ; $4ECC
     call Mem_CopyFromBank                         ; $4ECF
+
+    ; The header: tile address $8FE0, 16 bytes; a 0 ends the packet.
     ld a, $8f                                     ; $4ED2
     ld [wPrintAnimPacket], a                      ; $4ED4
     ld a, $e0                                     ; $4ED7
@@ -2976,9 +3080,13 @@ BorderPicker_AnimateIcon::
     ld [wPrintAnimPacket + $2], a                 ; $4EDE
     xor a                                         ; $4EE1
     ld [wPrintAnimPacket + $13], a                ; $4EE2
+
+    ; Sent at the next vertical blank.
     xor a                                         ; $4EE5
     ld bc, wPrintAnimPacket                       ; $4EE6
     call Vq_Push                                  ; $4EE9
+
+    ; The next of 5 pictures.
     ld a, [wSpriteAnimFrame]                      ; $4EEC
     inc a                                         ; $4EEF
     cp $05                                        ; $4EF0
@@ -3003,6 +3111,7 @@ jr_008_4ef5:
 ; ================================================================================================================
 ; C: D7C1+1 as two digits; sprites $26 / $27
 BorderPicker_DrawNumber::
+    ; The label of the animation editor, or that of the album.
     ld a, [wMode]                                 ; $4EF9
     cp MODE_ANIMATION_EDITOR                      ; $4EFC
     jr nz, jr_008_4f0a                            ; $4EFE
@@ -3017,6 +3126,7 @@ jr_008_4f0a:
     ld a, $26                                     ; $4F0D
     call Oam_AddMeta_B01_5D47                     ; $4F0F
 
+    ; Tens in C, units in A.
 jr_008_4f12:
     ld a, [wBorderNumber]                         ; $4F12
     inc a                                         ; $4F15
@@ -3030,6 +3140,7 @@ jr_008_4f18:
     inc c                                         ; $4F1E
     jr jr_008_4f18                                ; $4F1F
 
+    ; The units, the tens.
 jr_008_4f21:
     push bc                                       ; $4F21
     add $28                                       ; $4F22
@@ -3040,6 +3151,8 @@ jr_008_4f21:
     add $28                                       ; $4F2C
     ld bc, $5a59                                  ; $4F2E
     call Oam_AddMeta_B01_5D47                     ; $4F31
+
+    ; The arrows, two pictures of 4 frames.
     ldh a, [hFrameCounter]                        ; $4F34
     srl a                                         ; $4F36
     srl a                                         ; $4F38
@@ -3068,6 +3181,7 @@ BorderPicker_ReadKeys::
     bit 5, b                                      ; $4F4B
     jr z, jr_008_4f61                             ; $4F4D
 
+    ; Left: below 0, border 17.
     play_sfx1 SFX1_CURSOR_MOVE                    ; $4F4F
     dec a                                         ; $4F56
     bit 7, a                                      ; $4F57
@@ -3084,6 +3198,7 @@ jr_008_4f61:
     bit 4, b                                      ; $4F61
     ret z                                         ; $4F63
 
+    ; Right: past 17, border 0.
     play_sfx1 SFX1_CURSOR_MOVE                    ; $4F64
     inc a                                         ; $4F6B
     cp $12                                        ; $4F6C
@@ -3112,9 +3227,12 @@ jr_008_4f71:
 ; C: page slide. L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 0A 12
 ; (roms/jp_rev_a/experiments/l3_names/)
 BorderPicker_SlideToPrevious::
+    ; The old border goes into the window.
     push af                                       ; $4F75
     ld a, [wBorderNumber]                         ; $4F76
     call Border_LoadMapRect                       ; $4F79
+
+    ; The window covers the screen for one frame,
     xor a                                         ; $4F7C
     ldh [hWyShadow], a                            ; $4F7D
     ldh a, [hLcdcShadow]                          ; $4F7F
@@ -3126,6 +3244,8 @@ BorderPicker_SlideToPrevious::
     call BorderPicker_DrawNumber                  ; $4F8C
     call Oam_HideUnused                           ; $4F8F
     rst Rst08_WaitVBlank                          ; $4F92
+
+    ; while the new border is drawn behind it.
     pop af                                        ; $4F93
     ld [wBorderNumber], a                         ; $4F94
     ldh [hFarcallAArg], a                         ; $4F97
@@ -3133,6 +3253,7 @@ BorderPicker_SlideToPrevious::
     ld hl, BorderPicker_SlideTblA                 ; $4FA1
     ld b, $07                                     ; $4FA4
 
+    ; 7 steps: the window leaves to the right, the background follows.
 jr_008_4fa6:
     push bc                                       ; $4FA6
     ld a, [hl+]                                   ; $4FA7
@@ -3183,10 +3304,13 @@ BorderPicker_SlideTblA::
 ; C: page slide. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 BorderPicker_SlideToNext::
+    ; The new border goes into the window.
     push af                                       ; $4FD9
     call Border_LoadMapRect                       ; $4FDA
     xor a                                         ; $4FDD
     ldh [hWyShadow], a                            ; $4FDE
+
+    ; 7 steps: the window comes from the right over the old border.
     ld hl, BorderPicker_SlideTblB                 ; $4FE0
     ld b, $07                                     ; $4FE3
 
@@ -3210,6 +3334,7 @@ jr_008_4fe5:
     dec b                                         ; $4FFF
     jr nz, jr_008_4fe5                            ; $5000
 
+    ; The same border is drawn behind it, then the window goes off.
     ld a, [hl+]                                   ; $5002
     ldh [hScxShadow], a                           ; $5003
     pop af                                        ; $5005
@@ -3384,6 +3509,7 @@ Border_LoadMap_Safe::
 ; ================================================================================================================
 ; C
 Border_LoadMapRect::
+    ; 6 bytes per border: tiles, then map.
     sla a                                         ; $50C7
     ld c, a                                       ; $50C9
     sla a                                         ; $50CA
@@ -3403,6 +3529,8 @@ Border_LoadMapRect::
     ld de, $9000                                  ; $50DC
     ld bc, $0600                                  ; $50DF
     call Vram_CopyFromBank                        ; $50E2
+
+    ; The map, only its outer cells.
     pop hl                                        ; $50E5
     ld c, [hl]                                    ; $50E6
     inc hl                                        ; $50E7
@@ -3429,6 +3557,7 @@ Border_LoadMapRect::
 ; ================================================================================================================
 ; C: far: print_src_table2 from Border_SrcTbl
 Border_FillPrintSource::
+    ; 6 bytes per border.
     ld a, [wBorderNumber]                         ; $50F6
     sla a                                         ; $50F9
     ld c, a                                       ; $50FB
@@ -3447,6 +3576,8 @@ Border_FillPrintSource::
     inc de                                        ; $510E
     ld a, [hl+]                                   ; $510F
     ld [de], a                                    ; $5110
+
+    ; The other half of the entry.
     ld de, wPrintSrcTable + $4                    ; $5111
     ld a, [hl+]                                   ; $5114
     ld [de], a                                    ; $5115
@@ -3674,6 +3805,7 @@ WildFramePicker_Substate2_Exit::
 ; ================================================================================================================
 ; C: same as BorderPicker_AnimateIcon
 WildFramePicker_AnimateIcon::
+    ; 16 bytes of this picture, after the 3-byte header.
     ld a, [wSpriteAnimFrame]                      ; $5262
     swap a                                        ; $5265
     ld c, a                                       ; $5267
@@ -3684,6 +3816,8 @@ WildFramePicker_AnimateIcon::
     ld de, wPrintAnimPacket + $3                  ; $5270
     ld bc, $0010                                  ; $5273
     call Mem_CopyFromBank                         ; $5276
+
+    ; The header: tile address $8FE0, 16 bytes; a 0 ends the packet.
     ld a, $8f                                     ; $5279
     ld [wPrintAnimPacket], a                      ; $527B
     ld a, $e0                                     ; $527E
@@ -3692,9 +3826,13 @@ WildFramePicker_AnimateIcon::
     ld [wPrintAnimPacket + $2], a                 ; $5285
     xor a                                         ; $5288
     ld [wPrintAnimPacket + $13], a                ; $5289
+
+    ; Sent at the next vertical blank.
     xor a                                         ; $528C
     ld bc, wPrintAnimPacket                       ; $528D
     call Vq_Push                                  ; $5290
+
+    ; The next of 5 pictures.
     ld a, [wSpriteAnimFrame]                      ; $5293
     inc a                                         ; $5296
     cp $05                                        ; $5297
@@ -3719,9 +3857,12 @@ jr_008_529c:
 ; ================================================================================================================
 ; C
 WildFramePicker_DrawPageNumber::
+    ; The label.
     ld bc, $5033                                  ; $52A0
     ld a, $34                                     ; $52A3
     call Oam_AddMeta_B01_5D47                     ; $52A5
+
+    ; Tens in C, units in A.
     ld a, [wPageIndex8]                           ; $52A8
     inc a                                         ; $52AB
     ld c, $00                                     ; $52AC
@@ -3734,6 +3875,7 @@ jr_008_52ae:
     inc c                                         ; $52B4
     jr jr_008_52ae                                ; $52B5
 
+    ; The units, the tens.
 jr_008_52b7:
     push bc                                       ; $52B7
     add $28                                       ; $52B8
@@ -3744,6 +3886,8 @@ jr_008_52b7:
     add $28                                       ; $52C2
     ld bc, $6244                                  ; $52C4
     call Oam_AddMeta_B01_5D47                     ; $52C7
+
+    ; The arrows, two pictures of 4 frames.
     ldh a, [hFrameCounter]                        ; $52CA
     srl a                                         ; $52CC
     srl a                                         ; $52CE
@@ -3766,6 +3910,7 @@ jr_008_52b7:
 ; ================================================================================================================
 ; C: pages 6 or 8 (D582)
 WildFramePicker_ReadKeys::
+    ; 6 frames, or 8 with the CoroCoro ones.
     ldh a, [hKeysNewRepeat]                       ; $52DB
     ld b, a                                       ; $52DD
     ld c, $06                                     ; $52DE
@@ -3780,6 +3925,7 @@ jr_008_52e9:
     bit 5, b                                      ; $52EC
     jr z, jr_008_5302                             ; $52EE
 
+    ; Left: below 0, the last.
     play_sfx1 SFX1_CURSOR_MOVE                    ; $52F0
     dec a                                         ; $52F7
     bit 7, a                                      ; $52F8
@@ -3797,6 +3943,7 @@ jr_008_5302:
     bit 4, b                                      ; $5302
     ret z                                         ; $5304
 
+    ; Right: past the last, 0.
     play_sfx1 SFX1_CURSOR_MOVE                    ; $5305
     inc a                                         ; $530C
     cp c                                          ; $530D
@@ -3830,6 +3977,7 @@ WildFramePicker_SlideRight::
     ld hl, WildFramePicker_SlideTblA              ; $531B
     ld b, $0a                                     ; $531E
 
+    ; Only the part below line $39 moves.
 jr_008_5320:
     push bc                                       ; $5320
     call Wild_WaitLY39                            ; $5321
@@ -3841,10 +3989,14 @@ jr_008_5320:
     inc hl                                        ; $532C
     ld a, [hl+]                                   ; $532D
     ldh [hWxShadow], a                            ; $532E
+
+    ; The fourth step: the new frame is loaded.
     push hl                                       ; $5330
     ld a, b                                       ; $5331
     cp $07                                        ; $5332
     call z, WildFramePicker_LoadPage              ; $5334
+
+    ; The sprites stay in place.
     call WildFramePicker_AnimateIcon              ; $5337
     call WildFramePicker_DrawPageNumber           ; $533A
     call Oam_HideUnused                           ; $533D
@@ -3890,6 +4042,7 @@ WildFramePicker_SlideLeft::
     ld hl, WildFramePicker_SlideTblB              ; $536B
     ld b, $0a                                     ; $536E
 
+    ; Only the part below line $39 moves.
 jr_008_5370:
     push bc                                       ; $5370
     call Wild_WaitLY39                            ; $5371
@@ -3901,10 +4054,14 @@ jr_008_5370:
     inc hl                                        ; $537C
     ld a, [hl+]                                   ; $537D
     ldh [hWxShadow], a                            ; $537E
+
+    ; The fourth step: the new frame is loaded.
     push hl                                       ; $5380
     ld a, b                                       ; $5381
     cp $07                                        ; $5382
     call z, WildFramePicker_LoadPage              ; $5384
+
+    ; The sprites stay in place.
     call WildFramePicker_AnimateIcon              ; $5387
     call WildFramePicker_DrawPageNumber           ; $538A
     call Oam_HideUnused                           ; $538D
@@ -3959,6 +4116,7 @@ Wild_WaitLY39::
 ; ================================================================================================================
 ; C: tiles and map of the current page
 WildFramePicker_LoadPage::
+    ; The frame's own data, 3 bytes per entry.
     ld a, [wPageIndex8]                           ; $53BC
     ld c, a                                       ; $53BF
     sla a                                         ; $53C0
@@ -3977,6 +4135,8 @@ WildFramePicker_LoadPage::
     ld de, $9000                                  ; $53D1
     ld bc, $0640                                  ; $53D4
     call Wild_CopyBlockAdvance                    ; $53D7
+
+    ; The rest goes where VRAM is free, piece by piece.
     ld de, $8000                                  ; $53DA
     ld bc, $01c0                                  ; $53DD
     call Wild_CopyBlockAdvance                    ; $53E0
@@ -4028,6 +4188,7 @@ Wild_CopyBlockAdvance::
 ; C: far: called from the print job (08:4675). L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 WildFrame_LoadForPrintJob::
+    ; The frame's own data, 3 bytes per entry.
     ld a, [wPageIndex8]                           ; $540D
     ld c, a                                       ; $5410
     sla a                                         ; $5411
@@ -4044,6 +4205,7 @@ WildFrame_LoadForPrintJob::
     ld hl, wPrintSrcTable + $4                    ; $5420
     ld d, $03                                     ; $5423
 
+    ; One entry: address and bank; the next is 2 KB further.
 jr_008_5425:
     ld [hl], c                                    ; $5425
     inc hl                                        ; $5426
@@ -4055,6 +4217,7 @@ jr_008_5425:
     bit 7, a                                      ; $542D
     jr z, jr_008_5436                             ; $542F
 
+    ; Past the end of the bank: the start of the next one.
     res 7, a                                      ; $5431
     set 6, a                                      ; $5433
     inc b                                         ; $5435
@@ -4079,6 +4242,7 @@ jr_008_5436:
 ; C: far: called from state 2 (08:4254). L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 1C
 ; (roms/jp_rev_a/experiments/l3_names/)
 WildFrame_LoadForPrintScreen::
+    ; The frame's own data, from its line of 60 tiles on.
     ld a, [wPageIndex8]                           ; $543C
     ld c, a                                       ; $543F
     sla a                                         ; $5440
@@ -4097,6 +4261,8 @@ WildFrame_LoadForPrintScreen::
     ld de, $8900                                  ; $5453
     ld bc, $0440                                  ; $5456
     call Wild_MemCopyAdvance                      ; $5459
+
+    ; The rest, then the map.
     ld bc, $00c0                                  ; $545C
     call Wild_MemCopyAdvance                      ; $545F
     farcopy Mem_CopyFromBank, Map_26_60C0_WildFrame_LoadForPrintScreen, $9840, $0240 ; $5462
@@ -4137,6 +4303,7 @@ Wild_MemCopyAdvance::
 ; C: far: called from 08:4847. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 WildFrame_LoadForOptionScreen::
+    ; The frame's own data, from its line of 60 tiles on.
     ld a, [wPageIndex8]                           ; $5481
     ld c, a                                       ; $5484
     sla a                                         ; $5485
@@ -4155,6 +4322,8 @@ WildFrame_LoadForOptionScreen::
     ld de, $8900                                  ; $5498
     ld bc, $0440                                  ; $549B
     call Wild_VramCopyAdvance                     ; $549E
+
+    ; The rest, then the map.
     ld bc, $00c0                                  ; $54A1
     call Wild_VramCopyAdvance                     ; $54A4
     farcopy Vram_CopyFromBank, Map_26_60C0_WildFrame_LoadForPrintScreen, $9840, $0240 ; $54A7
@@ -4347,6 +4516,7 @@ Mode19_StateTable::
 ; ================================================================================================================
 ; C: 2nd copyright screen if the CoroCoro tag matches
 Mode19_State00_CopyrightScreens::
+    ; Display and scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $724F
     ldh [hLcdcShadow], a                          ; $7251
     ld a, DMGPAL_0123_NORMAL                      ; $7253
@@ -4354,19 +4524,27 @@ Mode19_State00_CopyrightScreens::
     xor a                                         ; $7258
     ldh [hScxShadow], a                           ; $7259
     ldh [hScyShadow], a                           ; $725B
+
+    ; No CoroCoro unlock yet: 24 stock pictures.
     xor a                                         ; $725D
     ld [wCoroFlag], a                             ; $725E
     ld a, $18                                     ; $7261
     ld [wStockPictureCount], a                    ; $7263
+
+    ; The title map goes to VRAM only to read the script from it.
     call Oam_ClearShadow                          ; $7266
     farcopy Mem_CopyFromBank, Map_3F_7280_Mode19_State00_CopyrightScreens, $9800, $0400 ; $7269
     call Title_BuildAnimScript                    ; $7277
+
+    ; Nintendo's copyright screen.
     farcopy Mem_CopyFromBank, Gfx_21_71C0_Mode19_State00_CopyrightScreens, $9000, $0600 ; $727A
     farcopy Mem_CopyFromBank, Map_26_69C0_Mode19_State00_CopyrightScreens, $9800, $0240 ; $7288
     call Pal_AllWhite                             ; $7296
     call Lcd_On                                   ; $7299
     call Sgb_MaskCancel                           ; $729C
     play_music MUSIC_STOP                         ; $729F
+
+    ; It stays 88 frames.
     call Pal_FadeIn                               ; $72A6
     ld bc, $0058                                  ; $72A9
     call Wait_Frames                              ; $72AC
@@ -4374,10 +4552,13 @@ Mode19_State00_CopyrightScreens::
     call Title_CheckCoroTag                       ; $72B2
     jr nc, jr_008_72db                            ; $72B5
 
+    ; The CoroCoro unlock: 30 stock pictures,
     ld a, $01                                     ; $72B7
     ld [wCoroFlag], a                             ; $72B9
     ld a, $1e                                     ; $72BC
     ld [wStockPictureCount], a                    ; $72BE
+
+    ; and the magazine's own screen, for 88 frames.
     farcopy Vram_CopyFromBank, Gfx_21_6BC0_Mode19_State00_CopyrightScreens, $9000, $0600 ; $72C1
     call Title_BgpFadeToNormal                    ; $72CF
     ld bc, $0058                                  ; $72D2
@@ -4399,6 +4580,7 @@ jr_008_72db:
 ; ================================================================================================================
 ; C: SRAM $BFFD-$BFFF vs 56 56 53: carry when >= 2 bytes match
 Title_CheckCoroTag::
+    ; The last 3 bytes of bank 0 of the save RAM.
     ld a, $00                                     ; $72E0
     ld [rRAMB], a                                 ; $72E2
     ld hl, $bffd                                  ; $72E5
@@ -4418,10 +4600,12 @@ jr_008_72f3:
     dec b                                         ; $72F5
     jr nz, jr_008_72ee                            ; $72F6
 
+    ; Two right bytes are enough.
     ld a, c                                       ; $72F8
     cp $02                                        ; $72F9
     ret nc                                        ; $72FB
 
+    ; The three are written again: the wrong one is repaired.
     push af                                       ; $72FC
     ld a, $0a                                     ; $72FD
     ld [rRAMG], a                                 ; $72FF
@@ -4468,6 +4652,7 @@ Title_CoroTagConst::
 ; ================================================================================================================
 ; C: BGP $F9; $FE; $FF
 Title_BgpFadeToBlack::
+    ; 4 frames per step.
     ld a, DMGPAL_1233_DARKER1                     ; $731C
     ldh [hBgpShadow], a                           ; $731E
     ld bc, $0004                                  ; $7320
@@ -4494,6 +4679,7 @@ Title_BgpFadeToBlack::
 ; ================================================================================================================
 ; C: BGP $FE; $F9; $E4
 Title_BgpFadeToNormal::
+    ; 4 frames per step.
     ld a, DMGPAL_2333_DARKER2                     ; $733B
     ldh [hBgpShadow], a                           ; $733D
     ld bc, $0004                                  ; $733F
@@ -4523,6 +4709,7 @@ Title_BgpFadeToNormal::
 ; ================================================================================================================
 ; C: title scene after the copyright screens; music 1
 Mode19_State01_TitleFirst::
+    ; Display, scroll, the script at its start.
     ld a, LCDCF_ON | LCDCF_WIN9C00 | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON ; $735A
     ldh [hLcdcShadow], a                          ; $735C
     xor a                                         ; $735E
@@ -4530,12 +4717,18 @@ Mode19_State01_TitleFirst::
     ldh [hScyShadow], a                           ; $7361
     ld [wSpriteAnimFrame], a                      ; $7363
     ld [wSpriteAnimTick], a                       ; $7366
+
+    ; No scene is loaded yet.
     ld a, $ff                                     ; $7369
     ld [wTitleSceneId], a                         ; $736B
     call Oam_ClearShadow                          ; $736E
+
+    ; Tiles and map, with the LCD on.
     farcopy Vram_CopyFromBank, Gfx_3F_6A00_Mode19_State01_TitleFirst, $8900, $0700 ; $7371
     farcopy Vram_CopyFromBank, Gfx_3F_7100_Mode19_State01_TitleFirst, $9500, $0180 ; $737F
     farcopy Vram_CopyFromBank, Map_3F_7280_Mode19_State00_CopyrightScreens, $9800, $0400 ; $738D
+
+    ; The raster split at line $5C.
     ld a, $5c                                     ; $739B
     ldh [hLycShadowSplit1], a                     ; $739D
     ldh [hSplit1Latch], a                         ; $739F
@@ -4545,9 +4738,13 @@ Mode19_State01_TitleFirst::
     set 1, [hl]                                   ; $73A9
     ld a, $01                                     ; $73AB
     ldh [hStatHandlerIndex], a                    ; $73AD
+
+    ; The first scene, the music, the fade.
     call Title_StepAnimScript                     ; $73AF
     play_music MUSIC_TITLE                        ; $73B2
     call Title_BgpFadeToNormal                    ; $73B9
+
+    ; 12 more frames before the keys count.
     ld b, $0c                                     ; $73BC
 
 jr_008_73be:
@@ -4576,6 +4773,7 @@ jr_008_73be:
 ; ================================================================================================================
 ; C: B in the main menu enters here
 Mode19_State02_TitleFromMenu::
+    ; Display, scroll, the script at its start.
     ld a, LCDCF_WIN9C00 | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON ; $73CD
     ldh [hLcdcShadow], a                          ; $73CF
     ld a, DMGPAL_0123_NORMAL                      ; $73D1
@@ -4585,12 +4783,18 @@ Mode19_State02_TitleFromMenu::
     ldh [hScyShadow], a                           ; $73D9
     ld [wSpriteAnimFrame], a                      ; $73DB
     ld [wSpriteAnimTick], a                       ; $73DE
+
+    ; No scene is loaded yet.
     ld a, $ff                                     ; $73E1
     ld [wTitleSceneId], a                         ; $73E3
     call Oam_ClearShadow                          ; $73E6
+
+    ; Tiles and map, with the LCD off.
     farcopy Mem_CopyFromBank, Gfx_3F_6A00_Mode19_State01_TitleFirst, $8900, $0700 ; $73E9
     farcopy Mem_CopyFromBank, Gfx_3F_7100_Mode19_State01_TitleFirst, $9500, $0180 ; $73F7
     farcopy Mem_CopyFromBank, Map_3F_7280_Mode19_State00_CopyrightScreens, $9800, $0400 ; $7405
+
+    ; The script; the raster split at line $5C.
     call Title_BuildAnimScript                    ; $7413
     ld a, $5c                                     ; $7416
     ldh [hLycShadowSplit1], a                     ; $7418
@@ -4601,6 +4805,8 @@ Mode19_State02_TitleFromMenu::
     set 1, [hl]                                   ; $7424
     ld a, $01                                     ; $7426
     ldh [hStatHandlerIndex], a                    ; $7428
+
+    ; The LCD on, the first scene, the music.
     screen_on                                     ; $742A
     call Title_StepAnimScript                     ; $7433
     play_music MUSIC_TITLE                        ; $7436
@@ -4628,10 +4834,12 @@ Mode19_State03_TitleWait::
     bit PADB_UP, a                                ; $744A
     jr z, jr_008_7455                             ; $744C
 
+    ; Up: the scene ends now, and so does the next one.
     ld a, $ff                                     ; $744E
     ld [wSpriteAnimTick], a                       ; $7450
     jr Mode19_State03_TitleWait                   ; $7453
 
+    ; Down: the keys do nothing.
 jr_008_7455:
     bit 7, a                                      ; $7455
     jr z, jr_008_745b                             ; $7457
@@ -4640,6 +4848,7 @@ jr_008_7455:
     ret                                           ; $745A
 
 
+    ; A, B or Start.
 jr_008_745b:
     ldh a, [hKeysNewSticky]                       ; $745B
     and PADF_A | PADF_B | PADF_START              ; $745D
@@ -4683,6 +4892,7 @@ Mode19_State04_Leave::
 ; ================================================================================================================
 ; C: frame / tick script at $C000
 Title_StepAnimScript::
+    ; A new scene: its tiles.
     ld a, [wSpriteAnimFrame]                      ; $7483
     sla a                                         ; $7486
     ld c, a                                       ; $7488
@@ -4693,10 +4903,13 @@ Title_StepAnimScript::
     cp [hl]                                       ; $7492
     ld a, [hl+]                                   ; $7493
     call nz, Title_LoadScene                      ; $7494
+
+    ; Has the scene lasted long enough?
     ld a, [wSpriteAnimTick]                       ; $7497
     cp [hl]                                       ; $749A
     jr c, jr_008_74ab                             ; $749B
 
+    ; The next entry, or after an $FF the one it names.
     inc hl                                        ; $749D
     ld a, [hl+]                                   ; $749E
     inc a                                         ; $749F
@@ -4727,6 +4940,7 @@ jr_008_74ab:
 ; ================================================================================================================
 ; C: tiles of scene D815 from Title_SceneTbl
 Title_LoadScene::
+    ; 3 bytes per scene: address and bank.
     ld [wTitleSceneId], a                         ; $74B0
     push hl                                       ; $74B3
     ld c, a                                       ; $74B4
@@ -4747,6 +4961,8 @@ Title_LoadScene::
     ld bc, $0900                                  ; $74C9
     push af                                       ; $74CC
     call Vram_CopyFromBank                        ; $74CD
+
+    ; The tiles of the background, just after those of the sprites.
     pop af                                        ; $74D0
     ld de, $9000                                  ; $74D1
     ld bc, $0500                                  ; $74D4
@@ -4789,6 +5005,7 @@ Title_SceneTbl::
 ; ================================================================================================================
 ; C: 12 map entries x 4 rows from VRAM $9814 / $9834 to $C000
 Title_BuildAnimScript::
+    ; First the scenes, on the even bytes.
     ld hl, $9814                                  ; $74F1
     ld de, wAnimScript                            ; $74F4
     ld b, $02                                     ; $74F7
@@ -4796,6 +5013,7 @@ Title_BuildAnimScript::
 jr_008_74f9:
     ld c, $02                                     ; $74F9
 
+    ; 12 columns of a map row, then two rows down.
 jr_008_74fb:
     push bc                                       ; $74FB
     ld c, $0c                                     ; $74FC
@@ -4814,11 +5032,13 @@ jr_008_74fe:
     dec c                                         ; $750A
     jr nz, jr_008_74fb                            ; $750B
 
+    ; Then the durations, on the odd bytes.
     ld hl, $9834                                  ; $750D
     ld de, wAnimScript + $1                       ; $7510
     dec b                                         ; $7513
     jr nz, jr_008_74f9                            ; $7514
 
+    ; The script starts again at its first entry.
     ld a, $ff                                     ; $7516
     ld [wAnimScript + $30], a                     ; $7518
     xor a                                         ; $751B

@@ -3213,6 +3213,7 @@ Cam_CopyTileRows::
 ; ================================================================================================================
 ; C: A = slot 0-95: jp [0A:541A + 2A] (Funtography: SHOOT variants)
 Cam_DispatchEffect::
+    ; The effect's routine; the photo in bank 0 of the save RAM.
     sla a                                         ; $5406
     ld c, a                                       ; $5408
     ld b, $00                                     ; $5409

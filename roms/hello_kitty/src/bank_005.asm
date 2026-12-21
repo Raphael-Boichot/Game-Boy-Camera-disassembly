@@ -4692,6 +4692,7 @@ jr_005_5eb9:
 ; ================================================================================================================
 ; C: same code as the Japanese Blit_MakePatchEntry (00:1EEE, 44 bytes, masked match)
 Blit_MakePatchEntry::
+    ; The row's VRAM address: entry C / 8 of the pointer table.
     push de                                       ; $5EC1
     ld a, c                                       ; $5EC2
     and $f8                                       ; $5EC3
@@ -4700,6 +4701,8 @@ Blit_MakePatchEntry::
     ld e, a                                       ; $5EC9
     ld d, $00                                     ; $5ECA
     ld hl, Stamp_CursorUpdate_Tbl5A14 + $152      ; $5ECC
+
+    ; Plus B / 8 columns, looked up in the row's own list, plus 2 bytes per line of the tile.
     add hl, de                                    ; $5ECF
     ld a, [hl+]                                   ; $5ED0
     ld h, [hl]                                    ; $5ED1
@@ -4716,6 +4719,8 @@ Blit_MakePatchEntry::
     sla a                                         ; $5EE0
     add [hl]                                      ; $5EE2
     ld [de], a                                    ; $5EE3
+
+    ; Stored in the record; the 3 mask bytes are skipped.
     inc hl                                        ; $5EE4
     inc de                                        ; $5EE5
     ld a, [hl]                                    ; $5EE6
@@ -4742,6 +4747,7 @@ Blit_MakePatchEntry::
 ; C: the Japanese Blit_BuildPatchList (00:1F1A), 37 instructions against 37, with 3 small edits (variables moved
 ; between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared
 Blit_BuildPatchList::
+    ; How many tiles the picture covers in a row, from the pixel offset in the first one.
     push bc                                       ; $5EED
     ld hl, wStamp_SetShiftMasks_D9F1              ; $5EEE
     ld a, b                                       ; $5EF1
@@ -4758,11 +4764,13 @@ Blit_BuildPatchList::
     ld de, $c800                                  ; $5F06
     ld a, [wBlit_BuildPatchList_D9E6]             ; $5F09
 
+    ; One pixel row per pass.
 jr_005_5f0c:
     push af                                       ; $5F0C
     push bc                                       ; $5F0D
     ld a, [wBlit_BuildPatchList_D9E7]             ; $5F0E
 
+    ; One record per tile, 8 pixels further right each time.
 jr_005_5f11:
     push af                                       ; $5F11
     call Blit_MakePatchEntry                      ; $5F12
@@ -4779,6 +4787,7 @@ jr_005_5f11:
     dec a                                         ; $5F20
     jr nz, jr_005_5f0c                            ; $5F21
 
+    ; A 0 address ends the list.
     pop bc                                        ; $5F23
     xor a                                         ; $5F24
     ld [de], a                                    ; $5F25
@@ -4890,6 +4899,7 @@ Stamp_SetShiftMasks_Tbl5F86::
 Blit_ApplyPatchList::
     ld hl, $c800                                  ; $5F96
 
+    ; A short pause between two records.
 jr_005_5f99:
     ld a, $04                                     ; $5F99
 
@@ -4898,12 +4908,14 @@ jr_005_5f9b:
     dec a                                         ; $5F9C
     jr nz, jr_005_5f9b                            ; $5F9D
 
+    ; The address; 0 ends the list.
     ld a, [hl+]                                   ; $5F9F
     ld e, a                                       ; $5FA0
     ld d, [hl]                                    ; $5FA1
     or d                                          ; $5FA2
     ret z                                         ; $5FA3
 
+    ; The mask (L) and the two plane bytes (C, B).
     inc hl                                        ; $5FA4
     ld a, [hl+]                                   ; $5FA5
     ld c, [hl]                                    ; $5FA6
@@ -4913,6 +4925,7 @@ jr_005_5f9b:
     push hl                                       ; $5FAA
     ld l, a                                       ; $5FAB
 
+    ; Lines 32 to 135 only, and in HBlank.
 jr_005_5fac:
     ldh a, [rLY]                                  ; $5FAC
     cp $20                                        ; $5FAE
@@ -4926,6 +4939,7 @@ jr_005_5fb6:
     and $03                                       ; $5FB8
     jr nz, jr_005_5fb6                            ; $5FBA
 
+    ; Both plane bytes in one HBlank.
     ld a, [de]                                    ; $5FBC
     and l                                         ; $5FBD
     or c                                          ; $5FBE

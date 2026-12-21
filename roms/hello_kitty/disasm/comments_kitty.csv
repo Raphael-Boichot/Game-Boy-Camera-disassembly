@@ -1,12 +1,15 @@
 bank,addr,place,label,tag,text
 00,0364,header,Delay_Frames_Busy,C,A busy wait of about BC frames (for use without interrupts).
 00,0364,trailing,Delay_Frames_Busy,C,"$06D6 loops of the inner wait, about one frame"
+00,0367,step,Delay_Frames_Busy,C,"The inner loop is one frame long, counted in CPU cycles, not in VBlanks."
 00,0375,header,Lcd_Off,C,"Turns the LCD off: waits for VBlank (LY = $91), then clears LCDC bit 7 and its shadow."
 00,0379,trailing,Lcd_Off,C,already off
 00,037A,step,Lcd_Off,C,"Mask VBlank and STAT while waiting (IE bits 0-1), wait for line $91 (inside VBlank: the LCD may only be turned off then), clear LCDC bit 7, restore IE."
 00,03A2,header,Mem_Copy,C,Copies BC bytes from HL to DE (BC >= 1).
 00,03EA,header,Rng_Next,C,"The next random byte: a subtractive generator after Knuth (TAOCP 3.2.2, the ran3 of Numerical Recipes): a table of 55 values below `wRngModulus` (255, set at boot), read in order and refilled by `Rng_Refill` every 55 calls. The refill is flawed (see `Rng_Refill`): the numbers repeat every 55 calls except in two places (docs/16 §16.24). Out: A. Keeps BC, DE, HL."
 00,03F4,trailing,Rng_Next,C,55 values used: refill the table
+00,03F6,step,Rng_Next,C,The table of 55 values is used up: refill it and restart at its first value.
+00,03FF,step,Rng_Next,C,The value at the index.
 00,040B,header,Rng_Init,C,"Seeds the generator's table from the seed byte in SRAM ($AFFF), as in Knuth's ran3, and stores a new seed back. In: `wRngModulus` set (255)."
 00,0423,step,Rng_Init,C,"Knuth's initialisation: entries `Rng_InitOrder` get 1, then each next value is the previous one subtracted from the one before (mod m); then three refills (which, with the flawed `Rng_Refill`, mix only two entries)."
 00,0468,header,Rng_InitOrder,C,"The 54 table positions of Knuth's initialisation, 21 i mod 55 - 1 (i = 1..54). Read by `Rng_Init`."
@@ -16,36 +19,68 @@ bank,addr,place,label,tag,text
 00,04C5,header,Math_MulAL,C,"HL = A x L, unsigned 8 x 8 bits, by shift and add (unrolled over the 8 bits of A). Keeps BC."
 00,04CC,step,Math_MulAL,C,For each bit of A from bit 0: add the shifted L to HL.
 00,0512,header,Rng_Scaled,C,A = n (0-31): returns a random value 0 to n - 1 (floor of `Rng_Next` x n / 256).
+00,0512,step,Rng_Scaled,C,"Rng_Scaled_Mul8Tbl (Japanese ROM) gives 8 x n, so that a table read replaces the shifts."
 00,0517,trailing,Rng_Scaled,C,L = 8 n from the table
+00,051F,step,Rng_Scaled,C,"(8n x random) / 8, high byte: n x random / 256."
 00,0522,trailing,Rng_Scaled,C,H / 8: (random x 8 n / 256) / 8 = random x n / 256
 00,054C,header,Vram_WaitHBlankLine,C,Waits for LY in 1-$8D and STAT mode 0 (the sync before a short VRAM burst).
 00,054C,step,Vram_WaitHBlankLine,C,"Already on a visible line 1-$8D: return at once (the caller syncs to STAT itself); else wait until LY is in 1-$8D, then for the HBlank, then a delay."
 00,0AEC,header,Vram_WriteByteSafe,C,Writes A to the VRAM byte at HL after an HBlank sync.
 00,0D63,header,Prn_SerialIrq,C,"The printer side of the serial interrupt (docs §17): when the transfer has ended (SC bit 7 clear), notes it in `wPrnIrqSeen` and runs one step of the packet engine (`Prn_SerialStep`), which starts the next byte. SIOINT in the prototype's printer library."
+00,0D6A,step,Prn_SerialIrq,C,The transfer has ended: note it and let the packet engine send its next byte.
 00,0D7A,header,Prn_VBlankPoll,C,"Called from the VBlank handler when wPrnPollEnable (Japanese ROM) is set: with the printer idle (`wPrnState` 1, a status received, no packet in flight), every 6th frame it clears `wPrnBusySeen` and sends an INQUIRY packet; with the packet's own length this gives the 100.5 ms poll of the real capture (docs §17.11). SIOWATCHDOG in the prototype's library."
+00,0D7A,step,Prn_VBlankPoll,C,"Only an idle printer that has answered is polled: state 1, status not $FF, no packet in flight."
+00,0D8B,step,Prn_VBlankPoll,C,One frame in 6.
+00,0D93,step,Prn_VBlankPoll,C,The INQUIRY; its answer updates `wPrnStatus`.
 00,0DA1,header,Prn_EngineStop,C,"Stops the printer engine: serial port off, state 0, status and device byte $FF (no printer known), transmit flags and packet state cleared. SIOINITIALIZE in the prototype's library."
 00,0DC1,header,Prn_ResetPacketState,C,"Clears the per-packet state: sync, header and payload done, checksum index and sum, trailer count, byte index, the abort flag and `wPrnBusySeen`. CLEARFLAGS in the prototype's library."
+00,0DC1,step,Prn_ResetPacketState,C,One 0 for each; the printer's state and status are not touched.
 00,0DE4,header,Prn_SendInit,C,"Sends INITIALIZE when the engine is free: a packet in flight, or a previous INIT, must first be finished (`Prn_CheckTxDone`; its carry means send again). Returns A: $F0 sending, else what `Prn_CheckTxDone` returned. `Prn_StartTransmit` sends INIT only in state 0, i.e. while no printer has answered. CONNECTPRN in the prototype's library."
 00,0DFF,header,Prn_CheckTxDone,C,"Whether the last packet has ended and what the printer said. Phase not 2: A = $F0 (still sending), carry clear. Ended: poll counter and last type cleared, state 1; then status $FF: state 0, A = $FF; bit 0 (checksum error) or bit 1 (busy): carry set, the caller sends the packet again; bit 4 (packet error): state 0, A = status; else A = status. CHECKENDOFTRANS in the prototype's library."
 00,0E18,step,Prn_CheckTxDone,C,Checksum error or busy: send again (carry).
 00,0E20,step,Prn_CheckTxDone,C,Packet error: back to state 0.
 00,0E42,header,Prn_SendPrint,C,"Sends PRINT (sheets, margins, palette, exposure: `Prn_QueuePrint`) when the printer is ready (state 1 or 2) and not busy: A = $FF in state 0 (no printer), $F0 while busy or sending; a previous PRINT must have ended first. INSTRUCTPRN in the prototype's library."
+00,0E42,step,Prn_SendPrint,C,Allowed in states 1 and 2 only.
+00,0E4D,step,Prn_SendPrint,C,"State 0, no printer: $FF."
+00,0E51,step,Prn_SendPrint,C,"Busy: $F0, the caller tries again on the next frame."
+00,0E54,step,Prn_SendPrint,C,The printer must be neither busy nor in the middle of a packet.
+00,0E64,step,Prn_SendPrint,C,A previous PRINT must have ended.
+00,0E6F,step,Prn_SendPrint,C,No answer from the printer: return with A = $FF.
 00,0E7B,header,Prn_SendData,C,"Sends the image as DATA packets, one call per frame of the print job. First call (no packet in flight): A = number of bands, HL = the first band; the counter `wPrnChunkCnt` = bands + 1, the first band queued ($280 bytes, or with compression on the length from `wPrinterLenTable`). Later calls, after each DATA has ended: status bit 4 aborts (`wPrnAbort`); bit 1 (busy) sends the same band again from the same pointer; bit 0 (checksum error) moves on without counting the band (docs §17.10: the error arrives one packet late); otherwise the band is counted. When only the last count is left, the empty DATA packet if wPrnLastChunk (Japanese ROM) is set. Returns A = $F0 while sending, else the status. In state 0 returns the status at once. (DATA packets are sent in state 1 or 3.)"
 00,0E92,step,Prn_SendData,C,"First call: counter, band pointer, compression flag and length of the first band."
 00,0F6B,header,Prn_SendData_Abort,C,Status bit 4 (packet error): sets `wPrnAbort`; then (also the normal end) clears `wPrnHasData` and `wPrnTxBusy` and returns the status.
 00,0FBF,header,Prn_SendInquiry,C,"Sends INQUIRY (the status poll) when the printer is in state 1 or 3 and the previous packet has ended: A = $FF in state 0, $F0 while sending or in another state. NULTRANSPRN in the prototype's library."
+00,0FBF,step,Prn_SendInquiry,C,Allowed in states 1 and 3 only.
+00,0FCA,step,Prn_SendInquiry,C,State 0: $FF (no printer); any other: $F0 (try again).
+00,0FD1,step,Prn_SendInquiry,C,A packet in flight must have ended.
+00,0FDB,step,Prn_SendInquiry,C,No answer from the printer: return with A = $FF.
 00,0FE7,header,Prn_QueuePacket,C,"Prepares a packet: A = type (1 INIT, 2 PRINT, 3 DATA, 4 BREAK, 5 INQUIRY, 6 empty DATA) into `wPrnPktType`, D = 1 if a payload follows the header, HL = header, BC = its length (both kept to restart a packet); phase 0 and the packet state cleared. INITDATATRANS in the prototype's library."
+00,0FE7,step,Prn_QueuePacket,C,"Type, payload flag, and the source pointer twice: one moves, one is kept to restart the packet."
+00,0FF9,step,Prn_QueuePacket,C,"The length, twice for the same reason."
 00,1012,header,Prn_SyncBytes,C,The two sync bytes $88 $33 that start every packet.
 00,1038,header,Prn_QueueInit,C,"Prepares INITIALIZE (type 1, 8 bytes of Prn_PktInit (Japanese ROM)). PREPAREPACKET1 in the prototype's library."
 00,1045,header,Prn_QueuePrint,C,"Builds the 12-byte PRINT packet in `wPrnPktBuf` (type 2): header, then `wPrnSheets`, `wPrnMargin`, `wPrnPalette`, `wPrintIntensity`, the checksum (from 6, the header's sum), two 0 trailer bytes. PREPAREPACKET2 in the prototype's library."
+00,1045,step,Prn_QueuePrint,C,The 4 header bytes from ROM.
+00,105B,step,Prn_QueuePrint,C,"The 4 parameters, each added to the checksum, which starts at 6 (the sum of the header)."
+00,1089,step,Prn_QueuePrint,C,The checksum's high byte and the two trailer bytes.
 00,1095,header,Prn_AddToChecksumDE,C,"DE += A, one byte into a 16-bit checksum."
 00,109C,header,Prn_QueueData,C,"Prepares a DATA packet (type 3, with payload): payload pointer HL and length BC kept, the 4-byte header in `wPrnPktBuf`: command $04, the band's compression flag `wPrnBandCompFlag`, the length. PREPAREPACKET3 in the prototype's library."
+00,109C,step,Prn_QueueData,C,"The payload, sent after the header."
+00,10AC,step,Prn_QueueData,C,A 4-byte header packet of type 3.
+00,10C0,step,Prn_QueueData,C,Compression flag and payload length in the header.
 00,10DD,header,Prn_QueueInquiry,C,"Prepares INQUIRY (type 5, Prn_PktInquiry (Japanese ROM)). PREPAREPACKET5 in the prototype's library."
 00,10EA,header,Prn_QueueDataEnd,C,"Prepares the empty DATA packet (type 6, Prn_PktDataEnd (Japanese ROM); flagged with payload, but `Prn_SendPacketByte` treats type 6 as a packet without one). PREPAREPACKET6 in the prototype's library."
 00,10F8,header,Prn_StartTransmit,C,"Starts the queued packet: in state 1 the state becomes the packet type (INIT refused: carry); in state 0 only INIT is sent (others: carry); then phase 0, `wPrnTxBusy` set, the first sync byte sent with the internal clock. Returns A = $F0. STARTSTRINGTRANS in the prototype's library."
+00,10F8,step,Prn_StartTransmit,C,State 0 accepts INIT only.
+00,1109,step,Prn_StartTransmit,C,Refused: carry.
+00,110B,step,Prn_StartTransmit,C,State 1 accepts everything but INIT.
+00,1112,step,Prn_StartTransmit,C,The packet type becomes the engine's state.
+00,1115,step,Prn_StartTransmit,C,Phase 0; the first sync byte goes out here and the serial interrupt sends the rest.
 00,1134,header,Prn_SerialStep,C,"One step of the packet engine, run at the end of each serial byte (`Prn_SerialIrq`): with the abort flag set, nothing; in state 7 (the last byte sent) read the status (`Prn_ReceiveStatus`); else send the next byte: the second sync byte, a header or payload byte, a checksum byte, or a trailer byte. Every byte is sent with the internal clock (SC = $81). SIOPROC in the prototype's library."
 00,1143,step,Prn_SerialStep,C,"Sync bytes first, then header and payload, then the 2 checksum bytes, then the 2 trailer bytes."
 00,116C,header,Prn_SendSyncByte,C,"Sends sync byte `wPrnTxIdx` of `Prn_SyncBytes` ($88, $33); after the second, clears the index and sets `wPrnSyncDone`. PREAMBLETRANS in the prototype's library."
+00,116C,step,Prn_SendSyncByte,C,The next sync byte into SB; the index moves on.
+00,117A,step,Prn_SendSyncByte,C,"Started on the internal clock. After the second byte, the sync phase is over."
 00,1191,header,Prn_SendPacketByte,C,"Sends byte `wPrnTxIdx` of the current source (`wPrnSrcPtr`) and adds it to the 16-bit `wPrnChecksum`; keeps the byte received for the previous one in `wPrnPrevRx`. At the end of the source (`wPrnTargetLen`): after the header of a DATA packet it switches the source to the payload (`wPrnDataPtr`, `wPrnDataLen`); after the payload it puts the header back (`Prn_RestoreHeaderPtr`) and the checksum follows. A packet without payload (INIT, PRINT, INQUIRY, empty DATA: their 8 or 12 bytes already hold the checksum and the two trailer bytes) ends here: the reply to the second-last byte goes to `wPrnDevId`, state 7, so the next interrupt reads the status. TRANSMIT in the prototype's library."
 00,1191,step,Prn_SendPacketByte,C,"Send the byte, add it to the checksum."
 00,11C2,step,Prn_SendPacketByte,C,Index + 1; end of the current source?
@@ -54,7 +89,10 @@ bank,addr,place,label,tag,text
 00,121E,step,Prn_SendPacketByte,C,No payload: the packet already ended with its checksum and trailer; keep the $81 device byte and wait for the status byte.
 00,1231,header,Prn_RestoreHeaderPtr,C,"Puts the packet's header pointer and length back as the current source (`wPrnSrcPtr`, `wPrnTargetLen`), so the next packet built from it, or a retry, starts at the header. FORRETRY_DATATRANS in the prototype's library."
 00,124A,header,Prn_SendChecksumByte,C,"Sends checksum byte A (0 = low, 1 = high) of `wPrnChecksum`, the sum of the header and payload bytes, and moves `wPrnChkIdx` on. TRANSCHECKSUM in the prototype's library."
+00,124A,step,Prn_SendChecksumByte,C,"The low or the high byte of the sum, sent on the internal clock."
 00,1261,header,Prn_SendTrailerByte,C,"Sends a 0 trailer byte and keeps the byte the printer returned for the previous one in `wPrnDevId` (for the second trailer: $81, the printer's device byte); after the second, state 7: the reply to it is the status, read by `Prn_ReceiveStatus`. TRANSDUMMY in the prototype's library."
+00,1261,step,Prn_SendTrailerByte,C,"SB still holds the printer's reply to the byte before: kept, then a 0 is sent."
+00,1271,step,Prn_SendTrailerByte,C,"After the second trailer, on to the last state of the packet."
 00,127B,header,Prn_ReceiveStatus,C,"End of a packet: keeps the packet type in `wPrnLastType` and the previous status in `wPrinterPrevStatus`, reads the status byte. $FF (no printer): state 0. Bit 1 (busy): `wPrnBusySeen`. Bit 4 (packet error): state 0, else state 1 (printer ready). Phase 2 (packet done) in every case; the busy flag `wPrnTxBusy` is cleared except after a DATA packet, which `Prn_SendData` ends. GETPRINTERSTATUS in the prototype's library."
 00,128E,step,Prn_ReceiveStatus,C,The status byte (the reply to the second trailer byte).
 00,12A3,step,Prn_ReceiveStatus,C,"Bit 1, the printer is printing."
@@ -73,8 +111,15 @@ bank,addr,place,label,tag,text
 00,1401,step,Link_Irq_Connected,C,Stage 3: the peer's command byte.
 00,141B,step,Link_Irq_Connected,C,"The size from bit 7 of the initiator's command (our own on the initiator, the byte received on the responder); the slot from bits 0-5 of the byte received."
 00,1468,header,Link_Irq_BulkData,C,"The data phase, one byte each way per exchange: the received byte goes to `wLnkRxBase` + index (not for index $FFFF, the first exchange), the next byte of `wLnkTxBase` + index goes out. When the high byte of the index reaches `wLnkPages`: after a photo ($10 pages, 4,096 bytes) the link ends (Link_Irq_Abort (Japanese ROM), which also tears down); after a thumbnail page (8, 2,048 bytes) back to the PRELUDE (`Link_Irq_HalfDone`)."
+00,147C,step,Link_Irq_BulkData,C,Stored.
+00,1480,step,Link_Irq_BulkData,C,"The next byte to send, at the next index."
+00,148D,step,Link_Irq_BulkData,C,"Until the page count is reached, the timer starts the next exchange."
+00,14A0,step,Link_Irq_BulkData,C,"$10 pages: a photo has been transferred, the link closes. Otherwise it was a thumbnail page."
 00,14A7,header,Link_Irq_HalfDone,C,"A thumbnail page has been exchanged: command and size cleared, index $FFFF, `wLnkHalfDone` set, stage 1 (next request on the same connection), external clock, the turn back to the initiator."
+00,14A7,step,Link_Irq_HalfDone,C,"No command, no size, the index back before the first byte."
+00,14BB,step,Link_Irq_HalfDone,C,Ready for the next request; the initiator has the turn.
 00,14D3,header,Link_Irq_Abort_ClearState,C,"Tears the link down: the link state bytes to 0 (A), SB and SC to 0, the data index $FFFF, the serial and timer interrupts masked, `wLnkEnded` set."
+00,14D3,step,Link_Irq_Abort_ClearState,C,"The state bytes, all to the 0 in A."
 00,1515,header,Link_Irq_StartTimer,C,"After each byte: ready on the external clock (SC = $80), then pass the turn; on our turn the timer runs (TAC = $06, 65,536 Hz, from TIMA = $EE: 18 ticks, about 0.27 ms) and `Link_TimerIrq` starts the next byte on our clock. The peer's turn: wait for its clock."
 00,1530,header,Link_TimerIrq,C,"The link's timer interrupt: timer stopped (TAC = $02), TIMA back to $EE, the next byte started with the internal clock (SC = $81)."
 00,153F,header,Link_Init,C,"Starts the link screen's listening: SB = $12 on the external clock (the idle responder), every link variable 0, receive buffer $C000, send buffer `wLinkBuffer`, timer reload $EE stopped, serial and timer interrupts on."
@@ -83,9 +128,20 @@ bank,addr,place,label,tag,text
 00,15A7,step,Link_Init,C,"The timer: reload $EE, stopped (TAC 2); serial and timer interrupts on."
 00,15B8,header,Link_Stop,C,"Leaving the link screen: SB = 0; if no exchange is under way (stage 0), SC = 0 and the serial and timer interrupts off, A = 0; else returns with A = the stage."
 00,15CD,header,Link_SendHello29,C,"A pressed on the link screen (stage 0 only): the info byte = own photo count, + $40 if the album is full; then HELLO $29 on the internal clock, as the initiator."
+00,15CD,step,Link_SendHello29,C,Only before a connection.
+00,15D2,step,Link_SendHello29,C,The info byte: the photo count and bit 6 for a full album.
+00,15EA,step,Link_SendHello29,C,This side is the initiator.
 00,15EE,header,Link_QueueCommand,C,"Initiator, connected, on its turn, no command pending: starts a request for photo `wLnkSlot` (command $40 + slot; a $EF already in `wLnkCmdTx`, the cancel, is kept): the PRELUDE byte goes out at once on the internal clock."
+00,15EE,step,Link_QueueCommand,C,"Three conditions: initiator, no command pending, its turn."
+00,15FD,step,Link_QueueCommand,C,The data phase will send from `wLinkBuffer`. A cancel ($EF) already queued is not replaced.
+00,160F,step,Link_QueueCommand,C,Request for one photo.
+00,1619,step,Link_QueueCommand,C,The prelude byte goes out; the interrupt sends the command after it.
 00,1621,header,Link_QueuePageRequest,C,"Initiator, no command pending: asks for thumbnail page `wLnkSlot` (command $80 + page, 2,048 bytes; receive by browsing, docs §14.10), the PRELUDE byte at once."
+00,1621,step,Link_QueuePageRequest,C,"Two conditions: initiator, no command pending."
+00,162B,step,Link_QueuePageRequest,C,The data phase will send from `wLinkBuffer`; the command asks for a page of thumbnails.
 00,1648,header,Link_UpdateInfoByte,C,ORs the own photo count and the album-full bit ($40) into `wLnkInfoTx`; returns A = `wLnkConnected` with the flags set.
+00,1648,step,Link_UpdateInfoByte,C,Bit 6 for a full album.
+00,1654,step,Link_UpdateInfoByte,C,The photo count and the bit are ORed into what is already there.
 00,1668,header,OamDma_InstallRoutine,C,Copies the 10-byte OAM DMA routine to HRAM $FF80 (it must run from HRAM during the DMA).
 00,22C7,header,Mode1D_RenderBand,C,"Renders one band, 160 x 16 pixels = 40 tiles = 640 bytes, into $CF00 from the 40 two-byte records of `wPrintBandDesc`. Byte 0: the tile number (its offset x 16), or with flag bit 5 a byte offset. Byte 1, flags: bits 0-1 the source (a 4-byte entry of `wPrintSrcTable`: address, bank); bit 7 last band; bit 6 a blank tile; bit 5 indirect, the tile number read from the source and looked up in `wPrintSrcTable2`; bit 4 the tile turned a quarter turn (`Mode1D_InterleaveTileRows`); bit 3 last page."
 00,22D2,step,Mode1D_RenderBand,C,"Offset in the source: tile x 16, or the byte itself (indirect)."
@@ -95,7 +151,13 @@ bank,addr,place,label,tag,text
 00,2335,header,Mode1D_SplitNibbles,C,"A -> DE = A x 16 (D = high nibble, E = low nibble << 4): a tile number to its byte offset. Keeps A and the flags."
 00,2348,header,Mode1D_ReadSrcEntry,C,"Entry A AND 3 of the 4-byte table at HL: DE = its address, A = its bank."
 00,2358,header,Mode1D_ReadByteFromBank,C,"C = the byte at HL in bank A: a ROM bank below $8000, else a RAM bank (SRAM, the photos)."
+00,236B,step,Mode1D_ReadByteFromBank,C,"Else SRAM bank A, no carry."
+00,236F,step,Mode1D_ReadByteFromBank,C,The byte; in the ROM case the bank is put back.
 00,237A,header,Mode1D_CopyDescriptors,C,"Copies C records of 4 bytes from HL in bank A (ROM below $8000, else SRAM bank A) to DE; bank $FF writes zeros instead (`Mode1D_FillBlank`). Used for the layout script and for tile data."
+00,237A,step,Mode1D_CopyDescriptors,C,Bank $FF stands for a blank source.
+00,2392,step,Mode1D_CopyDescriptors,C,"Else SRAM bank A, no carry."
+00,2397,step,Mode1D_CopyDescriptors,C,4 bytes per record.
+00,23A6,step,Mode1D_CopyDescriptors,C,"The ROM bank back, if it was changed."
 00,23AF,header,Mode1D_InterleaveTileRows,C,"Like `Mode1D_CopyDescriptors` (C / 4 tiles from bank A at HL to DE), but each 8 x 8 tile turned a quarter turn: bit 7-k of source row i becomes bit i of row k, in both bit planes. Only the records with flag bit 4 use it, which only the rotated four-photo layout Print_Layout3_FourPhotosRotated (Japanese ROM) has."
 00,23AF,step,Mode1D_InterleaveTileRows,C,Bank A = $FF: blank tiles instead. ROM or SRAM source as in Border_CopyFrameAddTile_Safe (Japanese ROM).
 00,23D0,step,Mode1D_InterleaveTileRows,C,"Per tile (C / 4 tiles): each of the 8 source rows (two plane bytes) is shifted out bit by bit, its bit 7-k rotated into row k of the destination, low plane into the even bytes, high plane into the odd ones."
@@ -106,13 +168,18 @@ bank,addr,place,label,tag,text
 00,25DD,step,Img_ReduceToThumbnail,C,Sum 4 source rows into the 16 accumulators wReducerAccum (Japanese ROM) (left and right halves of each 8-pixel row).
 00,2600,step,Img_ReduceToThumbnail,C,Pack the sums into the two bit planes of thumbnail rows.
 00,264C,header,Img_PairLookup,C,"The shades of one 8-pixel row (two bit-plane bytes at DE, DE += 2): A high nibble = sum of the left 4 pixels' shades, low nibble = the right 4 (`Img_PairLookupTbl`: popcount of each nibble of a byte; plane 1 counts twice)."
+00,264C,step,Img_PairLookup,C,Plane 0: one count per nibble.
+00,2656,step,Img_PairLookup,C,Plane 1 counts double: a shade is plane 0 + 2 x plane 1.
 00,2662,header,Img_PackQuadBits,C,"Packs 4 pairs of block sums at HL (4 bytes apart) into one thumbnail row: each sum + D (first) or + E (second), bits 4-5 of the result into the planes B and C (an offset $08 rounds, $80 or 0 truncates)."
+00,2667,step,Img_PackQuadBits,C,First sum of the pair: bit 4 of the result goes to plane B or C by two shifts through the carry.
+00,2674,step,Img_PackQuadBits,C,"Second sum, then 2 bytes skipped to the next pair."
 00,29DB,header,Thumb_DrawFrame,C,"Draws a one-pixel frame in shade A (bit 0 the low plane, bit 1 the high plane) around a 32 x 28 thumbnail in a buffer of 4 x 4 tiles at HL (64 bytes a tile row): the top line (line 0 of the four top tiles), the bottom line (line 3 of the bottom tiles, pixel row 27), the left edge (bit 7 of every line of the left column, 28 lines) and the right edge (bit 0 of the right column)."
 00,29DE,step,Thumb_DrawFrame,C,"E, D = the low and high plane bytes of the shade."
 00,29ED,step,Thumb_DrawFrame,C,"The top line, then the bottom line (pixel row 27)."
 00,2A0B,step,Thumb_DrawFrame,C,"The left edge: bit 7 of each line, 8 lines in tile rows 0-2 and 4 in row 3."
 00,2A36,step,Thumb_DrawFrame,C,The right edge: bit 0 of each line of the right column (tile 3 of each row).
 00,2A65,header,Thumb_DrawCopyBadge,C,"Draws the copy badge on a thumbnail: six records of a row offset, an OR mask and an XOR mask."
+00,2A6A,step,Thumb_DrawCopyBadge,C,"One tile line: both plane bytes, OR then XOR with the same two masks (badge pixels set, then its drawing cut out)."
 00,2AB9,header,Blit_MaskPass_SrcB,C,"The AND masks from the 1-bit mask (source B): each mask byte, rotated by x mod 8, goes left part into this tile's record and right part into the next one's; the first record of a row starts with the complement of the left mask (keep the pixels left of x), the last one gets the complement of the right mask (keep those right of the edge)."
 00,2AD4,step,Blit_MaskPass_SrcB,C,Each pixel line: its first record starts with the complement of the left mask.
 00,2AE1,step,Blit_MaskPass_SrcB,C,"Each destination tile: the mask byte (0 past the source's width; the next source tile 8 bytes on) rotated by x mod 8 (hBlitShiftPage (Japanese ROM)); the part from x on OR'd into this record, the rest into the next one (5 bytes on)."
@@ -131,6 +198,9 @@ bank,addr,place,label,tag,text
 01,479D,step,Sram_ComputeImageChecksums,C,"The XOR, the same way."
 01,47CC,header,Sram_CompareMagic,C,SRAM (docs §3): Compares 5 bytes at HL with the Magic string.
 01,4D86,header,Photo_FindSlot_Far,C,"A = photo number (or $FF for a free slot): the slot (0-29) whose vector entry holds it, from `wPhotoVectorRam`; carry if none."
+01,4D8B,step,Photo_FindSlot_Far,C,The first entry equal to A.
+01,4D92,step,Photo_FindSlot_Far,C,None: carry.
+01,4D97,step,Photo_FindSlot_Far,C,Slot = 30 - B.
 04,4A3E,header,Cam_MainDispatch,C,"The auto-exposure step, once per live-view frame after a capture (docs §10, §18.6). It meters the last frame, corrects the 16-bit exposure by 2^-s of itself and, when the exposure leaves the current register set's range, switches the sensor to the next register set (gain, edge mode, Vref, offset). // In: A = the BRIGHTNESS setpoint (`wCamBrightnessSetpoint`, default 84); the last frame in SRAM bank 0. // Out: the new exposure in `wCamExposureShadow` and in the sensor registers C1:C0 ($A002/$A003); on a register set switch also reg 1, reg 7, reg 0 ($A001, $A004, $A005) and their shadows, and the dither matrix for some switches. Leaves SRAM bank $10 (the MAC-GBD registers) selected. // Uses: `hScratchA` = the metering level L, `hScratchB` = the shift s. // Called by: Cam_FarStub_MainDispatch (Japanese ROM) (far call from Mode14_State01_LiveView (Japanese ROM)). Checked against a real camera's bus (207 of 207 live steps) and BGB (2,377 dispatches)."
 04,4A3F,step,Cam_MainDispatch,C,"Meter the last frame: SRAM bank 0 holds the 128x128 frame buffer. Cam_PopcountSampleLoop returns BC = 2 x S1 + S2, a centre-weighted sum of 168 sparse tile-row reads (the larger, the darker the picture; docs §10 B)."
 04,4A43,trailing,Cam_MainDispatch,C,SRAM bank 0: the frame of the capture that just ended
@@ -270,6 +340,7 @@ bank,addr,place,label,tag,text
 04,5B4D,trailing,Cam_LiveInit,C,Z = 10: zero-point calibration for a positive signal
 04,5B6D,header,Cam_CopyTileRows,C,"Copies B pages of 256 bytes from HL to DE (an unrolled loop of 256 byte copies per page; E wraps, D steps). In: HL = source, DE = destination (page-aligned), B = pages (16 tiles each). Used by the plain and partial copies of the effect slots: `Fx00_Copy` copies the 14 pages of the photo."
 04,5E73,header,Cam_DispatchEffect,C,"Runs one of the 96 image effects of the SHOOT modes (docs §16.28): jumps to entry A of Cam_EffectJumpTbl (Japanese ROM) with SRAM bank 0 selected (the photo). In: A = the slot 0-95 (the variant of wShootVariant (Japanese ROM) and the phase wShootPhase (Japanese ROM), through the table Shoot_CallVariantHandler_Tbl60DB (Japanese ROM); bit 5 adds the left-right flip, bit 6 the upside-down flip of the Up option). Out: as the effect. Called by: Cam_FarStub_DispatchEffect (Japanese ROM) (far call from Shoot_SetupCapture (Japanese ROM))."
+04,5E73,step,Cam_DispatchEffect,C,The effect's routine; the photo in bank 0 of the save RAM.
 04,5F4A,header,Fx00_Copy,C,"Effect slot $00 (docs §16.28): plain copy of the photo. Selected by wShootVariant (Japanese ROM) / phase: $00-$02 (shot, self-timer, interval) and $13, $14 (panorama), every phase; the first photo of each montage layout. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 04,5F56,header,Fx01_MirrorRtoL,C,"Effect slot $01 (docs §16.28): left half of the picture = right half of the photo mirrored. Selected by wShootVariant (Japanese ROM) / phase: $03 (lens 1), all. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 04,5F5C,step,Fx01_MirrorRtoL,C,B on the bit-reverse table: a byte read through it is mirrored (its 8 pixels left-right).
@@ -551,56 +622,128 @@ bank,addr,place,label,tag,text
 05,57EF,step,Stamp_MirrorMaskBuffer,C,"Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed."
 05,5829,step,Stamp_MirrorMaskBuffer,C,The next tile row.
 05,5EC1,header,Blit_MakePatchEntry,C,"One patch record at DE for the pixel (B, C): the VRAM address of the tile row (Blit_TileRowPtrTbl (Japanese ROM) row C / 8, column B / 8, plus 2 x (C mod 8)); DE moves on 5 bytes (the masks are filled later)."
+05,5EC1,step,Blit_MakePatchEntry,C,The row's VRAM address: entry C / 8 of the pointer table.
+05,5ECF,step,Blit_MakePatchEntry,C,"Plus B / 8 columns, looked up in the row's own list, plus 2 bytes per line of the tile."
+05,5EE4,step,Blit_MakePatchEntry,C,Stored in the record; the 3 mask bytes are skipped.
 05,5EED,header,Blit_BuildPatchList,C,"Fills `wBlitPatchList`: for each of the height's pixel rows, one record per destination tile ((x mod 8 + width - 1) / 8 + 1 tiles); ends with a 0 address."
+05,5EED,step,Blit_BuildPatchList,C,"How many tiles the picture covers in a row, from the pixel offset in the first one."
+05,5F0C,step,Blit_BuildPatchList,C,One pixel row per pass.
+05,5F11,step,Blit_BuildPatchList,C,"One record per tile, 8 pixels further right each time."
+05,5F23,step,Blit_BuildPatchList,C,A 0 address ends the list.
 05,5F96,header,Blit_ApplyPatchList,C,"Writes `wBlitPatchList` to VRAM: for each record, the two bytes of the tile row become (byte AND mask) OR plane byte; each write waits for a line between 32 and 135 and for HBlank, so it can run with the screen on. A 0 address ends the list."
+05,5F99,step,Blit_ApplyPatchList,C,A short pause between two records.
+05,5F9F,step,Blit_ApplyPatchList,C,The address; 0 ends the list.
+05,5FA4,step,Blit_ApplyPatchList,C,"The mask (L) and the two plane bytes (C, B)."
+05,5FAC,step,Blit_ApplyPatchList,C,"Lines 32 to 135 only, and in HBlank."
+05,5FBC,step,Blit_ApplyPatchList,C,Both plane bytes in one HBlank.
 06,605B,header,Link_SumSlotBuffer,I,"Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and `wUnusedLinkBufXor` (shown by Unused_Link_LoadTiles (Japanese ROM)): a check of a transferred photo, left from development."
+06,6064,step,Link_SumSlotBuffer,C,D: the sum. E: the XOR.
+06,6070,step,Link_SumSlotBuffer,C,Kept for the debug screen.
 08,6A86,header,Sgb_Delay,C,"Super Game Boy: a busy wait between two packets, 7,000 passes of 40 clock cycles: 280,000 cycles, about 4 frames."
 08,6A9B,header,Sgb_SendPacket,C,"Super Game Boy: sends the command at HL in ROM bank A through the joypad port. The low 3 bits of its first byte give the number of 16-byte packets (0: nothing sent); each packet is a reset pulse (P14 and P15 low), 128 bits lowest first (P14 low for a 0, P15 low for a 1, both high between), a stop bit 0, and `Sgb_Delay` between packets (Pan Docs ""SGB Command Packet"")."
 08,6AAD,step,Sgb_SendPacket,C,"Reset pulse, then 16 bytes of 8 bits."
 08,6ACE,step,Sgb_SendPacket,C,Stop bit (0).
 0F,454B,header,Sfx1_Init_17,C,Channel-1 sound effect init handler of $17 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $17: only the hot-spot sound list (#4).
 0F,4558,header,Sfx1_Step_17,C,"Channel-1 sound effect step handler of $17 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $17: only the hot-spot sound list (#4)."
+0F,4558,step,Sfx1_Step_17,C,Not time for a step yet.
+0F,455D,step,Sfx1_Step_17,C,The next pitch of the list; 0 ends it.
+0F,4573,step,Sfx1_Step_17,C,"Volume again, and on."
 0F,4734,header,Sfx1_10_DigitPtr,C,HL = $46E5 + $4735[digit at HL] : register block of one jingle digit.
 0F,4748,header,Sfx1_Init_1F,C,Channel-1 sound effect init handler of $1F (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $1F: only the hot-spot sound list (#12).
 0F,475E,header,Sfx1_Stop,C,Channel-1 effect ends: running id 0; NR10=0; NR12=$08; NR14=$80; busy flag off.
 0F,4883,header,Sfx1_Init_2C,C,"Channel-1 sound effect init handler of $2C (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D)."
+0F,4883,step,Sfx1_Init_2C,C,"One of four starts, by the divider: never the same sound."
+0F,4895,step,Sfx1_Init_2C,C,"The pitch too: high half from a list, low half from the divider."
 0F,48C1,header,Sfx1_Init_2D,C,"Channel-1 sound effect init handler of $2D (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2D: D.J. performance screen, sound effect 2 of 9."
 0F,48E3,header,Sfx1_Init_2F,C,"Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure."
 0F,48F0,header,Sfx1_Step_2F,C,"Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure."
+0F,48F0,step,Sfx1_Step_2F,C,Not time for a step yet.
+0F,48F5,step,Sfx1_Step_2F,C,The next pitch of the list.
+0F,4915,step,Sfx1_Step_2F,C,"The end of the list: again from the start, quieter."
+0F,4921,step,Sfx1_Step_2F,C,Down to 0: silence.
 0F,494B,header,Sfx1_Step_32,C,"Channel-1 sound effect step handler of $32 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $32: D.J. performance screen, sound effect 7 of 9."
+0F,494B,step,Sfx1_Step_32,C,Not time for a step yet.
+0F,4950,step,Sfx1_Step_32,C,The next pitch of the list.
 0F,498B,header,Sfx1_Init_33,C,"Channel-1 sound effect init handler of $33 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $33: D.J. performance screen, sound effect 8 of 9."
 0F,499B,header,Sfx1_Step_33,C,"Channel-1 sound effect step handler of $33 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $33: D.J. performance screen, sound effect 8 of 9."
+0F,499B,step,Sfx1_Step_33,C,Not time for a step yet.
+0F,49A0,step,Sfx1_Step_33,C,The next pitch of the list.
+0F,49B8,step,Sfx1_Step_33,C,"$11 ends it: again from the start, one step higher."
 0F,4A6A,header,Sfx1_Init_31,C,"Channel-1 sound effect init handler of $31 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $31: D.J. performance screen, sound effect 6 of 9."
 0F,4A7A,header,Sfx1_Step_31,C,"Channel-1 sound effect step handler of $31 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $31: D.J. performance screen, sound effect 6 of 9."
 0F,4B4E,header,Sfx1_StepRegTable,C,Shared step: reads one byte of the table in HL at index `wSndSfx1` + 4 into NR12 until $00 (then Sfx1_Stop).
+0F,4B4E,step,Sfx1_StepRegTable,C,The next volume of the list; 0 ends it.
+0F,4B5D,step,Sfx1_StepRegTable,C,The note starts again with it.
 0F,4CBC,header,Sfx4_Step_09,C,"Channel-4 sound effect step handler of $09 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $09: only the hot-spot sound list (#25)."
+0F,4CBC,step,Sfx4_Step_09,C,Not time for a step yet.
+0F,4CC1,step,Sfx4_Step_09,C,21 steps.
+0F,4CCA,step,Sfx4_Step_09,C,A cycle of 8 noises.
 0F,4D1C,header,Sfx4_Step_06,C,"Channel-4 sound effect step handler of $06 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends."
+0F,4D1C,step,Sfx4_Step_06,C,176 frames at most.
+0F,4D25,step,Sfx4_Step_06,C,The noise changes only while the byte after the counter is 0.
+0F,4D2F,step,Sfx4_Step_06,C,The next noise of the list; 0: other registers.
 0F,4D3B,header,Sfx4_Step_06_LoadNR4x,C,"Channel-4 sound effect step handler of $06 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $06: posted by the engine when sfx1 3B (photo erase animation) ends."
 0F,4DCE,header,Sfx4_Step_0E,C,"Channel-4 sound effect step handler of $0E (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $0E: only the hot-spot sound list (#30)."
 0F,4EDF,header,Sfx4_Init_03,C,Channel-4 sound effect init handler of $03 (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26 ends.
+0F,4EDF,step,Sfx4_Init_03,C,The volume and the length.
+0F,4EE7,step,Sfx4_Init_03,C,"One of 8 noises, by the divider."
 0F,4F06,header,Sfx4_Step_10,C,"Channel-4 sound effect step handler of $10 (the step table at `Sfx4_StepTbl`): runs one frame of the effect, until it stops. Id $10: only the hot-spot sound list (#32)."
+0F,4F06,step,Sfx4_Step_10,C,Not time for a step yet.
+0F,4F0B,step,Sfx4_Step_10,C,18 steps.
+0F,4F14,step,Sfx4_Step_10,C,A cycle of 8 noises.
 0F,4F2D,header,Sfx4_Stop,C,Channel-4 effect ends: running id 0; NR42=$08; NR44=$80; busy flag off.
 0F,4F44,header,Sfx3_Init_07,C,"Channel-3 sound effect init handler of $07 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $07: no caller and no list: named by its channel and id only (no ear review); no answer; final: no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
 0F,4F5B,header,Sfx3_StepAdvance,C,Channel-3 effect step: counter +1 in `wSndSfx3` + 4; HL = pointer in `wSndSfx3` + 5/`wSndSfx3` + 6.
 0F,4F6A,header,Sfx3_Step_07,C,"Channel-3 sound effect step handler of $07 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $07: no caller and no list: named by its channel and id only (no ear review); no answer; final: no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
+0F,4F6A,step,Sfx3_Step_07,C,22 frames.
+0F,4F72,step,Sfx3_Step_07,C,"From frame 6 the step that the counter gave,"
+0F,4F89,step,Sfx3_Step_07,C,"before it, 14 upwards."
 0F,5060,header,Sfx3_Step_04,C,"Channel-3 sound effect step handler of $04 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $04: no caller and no list: named by its channel and id only (no ear review); by ear: unsure; no answer ; final: no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
+0F,5060,step,Sfx3_Step_04,C,19 frames.
+0F,506A,step,Sfx3_Step_04,C,"From frame 4 the pitch rises, by 4 a frame."
 0F,507B,header,Sfx3_Init_04,C,"Channel-3 sound effect init handler of $04 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $04: no caller and no list: named by its channel and id only (no ear review); by ear: unsure; no answer ; final: no request site, in none of the six sound lists and never run in an organic run of the v8 corpus."
 0F,50BA,header,Sfx3_Step_05_0A,C,"Channel-3 sound effect step handler of $05, $0A (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
+0F,50BA,step,Sfx3_Step_05_0A,C,24 frames.
+0F,50C3,step,Sfx3_Step_05_0A,C,"From frame 4 the pitch falls, by 6 a frame."
 0F,50D2,header,Sfx3_Init_05_0A,C,"Channel-3 sound effect init handler of $05, $0A (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
 0F,50E5,header,Sfx3_Init_06,C,Channel-3 sound effect init handler of $06 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
 0F,50F7,header,Sfx3_Step_06,C,"Channel-3 sound effect step handler of $06 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24)."
+0F,50F7,step,Sfx3_Step_06,C,"A turn at frame 10, the end at frame 34."
+0F,5104,step,Sfx3_Step_06,C,Before the turn or after it?
+0F,5108,step,Sfx3_Step_06,C,"Down by 4 a frame,"
+0F,5110,step,Sfx3_Step_06,C,or up by 7.
 0F,511B,header,Sfx3_Stop,C,Channel-3 effect ends: running id 0; NR30=0; busy flag off; reloads the track-3 wave.
 0F,5161,header,Sfx3_Begin,C,Channel-3 SFX start: running id; busy flag on track 3; counters cleared; NR30=0 (DAC off); callers then load a wave and register block.
 0F,51DA,header,Snd_Sfx_Start,C,Starts an SFX: stores the running id (`wSndTmp`); counters = 0; sets the busy flag of the channel; loads the register block at HL.
+0F,51DA,step,Snd_Sfx_Start,C,"The number of the sound, its speed."
+0F,51E4,step,Snd_Sfx_Start,C,The counters at 0.
+0F,51EA,step,Snd_Sfx_Start,C,Which channel? The block's address tells.
+0F,51FC,step,Snd_Sfx_Start,C,The music leaves this channel to the effect; its registers are loaded.
 0F,523A,header,Snd_Sfx_Lookup,C,HL = table + 2 * (A - 1) -> handler address in HL.
+0F,523A,step,Snd_Sfx_Lookup,C,2 bytes per sound; the first is 1.
 0F,5249,header,Snd_Sfx_TickCounter,C,Increments the frame counter at [DE]; Z (A=0) when it reaches the limit at [DE+1] and is reset; called by 47 step handlers.
 0F,5256,header,Snd_LoadWaveRam,C,Copies 16 bytes from HL to the wave RAM $FF30-$FF3F.
 0F,5263,header,Snd_StopSong,C,NR51=$FF; song id and sequence variables cleared; no song plays afterwards.
 0F,527C,header,Snd_SilenceChannels,C,Clears the SFX running ids and the track busy flags; NR12/22/42=$08; NR14/24/44=$80; NR10/NR30=0.
+0F,527C,step,Snd_SilenceChannels,C,"No effect runs, and no channel is lent to one."
+0F,5292,step,Snd_SilenceChannels,C,"Volume 0,"
+0F,529A,step,Snd_SilenceChannels,C,started again with it.
+0F,52A2,step,Snd_SilenceChannels,C,No sweep; the wave channel off.
 0F,52A8,header,Snd_RunSfx3,C,Channel-3 SFX: request `wSndSfx3` -> init (table `Sfx3_InitTbl`; ids 1..10); running id `wSndSfx3` + 1 -> step (table `Sfx3_StepTbl`).
+0F,52A8,step,Snd_RunSfx3,C,Is a new sound asked for?
+0F,52B3,step,Snd_RunSfx3,C,Yes: its start.
+0F,52BA,step,Snd_RunSfx3,C,Else the running one goes on.
 0F,52C8,header,Snd_RunSfx1,C,Channel-1 SFX: request `wSndSfx1` -> init handler (table `Sfx1_InitTbl`; ids 1..$3E); running id `wSndSfx1` + 1 -> step handler (table `Sfx1_StepTbl`).
+0F,52C8,step,Snd_RunSfx1,C,Is a new sound asked for?
+0F,52D3,step,Snd_RunSfx1,C,Yes: its start.
+0F,52DA,step,Snd_RunSfx1,C,Else the running one goes on.
 0F,52E8,header,Snd_RunSfx4,C,Channel-4 (noise) SFX: request `wSndSfx4` -> init (table `Sfx4_InitTbl`; ids 1..18); running id `wSndSfx4` + 1 -> step (table `Sfx4_StepTbl`).
+0F,52E8,step,Snd_RunSfx4,C,Is a new sound asked for?
+0F,52F3,step,Snd_RunSfx4,C,Yes: its start.
+0F,52FA,step,Snd_RunSfx4,C,Else the running one goes on.
 0F,5308,header,Snd_Init,C,APU on (NR52=$80; NR50=$77; NR51=$FF) then clears $DD00-$DEFF (the sound variables).
+0F,5308,step,Snd_Init,C,"Sound on, full volume, every channel on both sides."
+0F,5317,step,Snd_Init,C,"The sound variables, 512 bytes."
 0F,5320,header,Snd_RequestSong,C,"Music request A: $FF stops the song; 1-$48 starts that song (stored in `wSndSong`; its header from Snd_SongTbl (Japanese ROM) [A - 1], `Snd_SongInit`, the panning reset); any other value is ignored."
 0F,5337,header,Snd_Tick,C,Per-frame sound handler: music request (`wSndMusicReq`); the three SFX channels; then the music tick.
 0F,534B,header,Snd_Tick_RunMusic,C,"The music tick (`Snd_MusicTick`), then the four request mailboxes cleared (channel-1 effect, music, channel-3 effect, noise effect): a request lasts one frame."
@@ -613,24 +756,48 @@ bank,addr,place,label,tag,text
 0F,53CA,step,Snd_SongInit,C,Each track's counter at 1 (16 bytes a track); three flags cleared.
 0F,53E3,header,Snd_Op9D_LoadWaveTrk3,C,Track 3: DAC off and wave RAM reload from the instrument table.
 0F,53EF,header,Snd_Op9D_SetInstrument,C,$9D e d c: three operands stored in the track block (duty/envelope/wave); wave RAM reload on track 3.
+0F,53EF,step,Snd_Op9D_SetInstrument,C,The three bytes.
+0F,540A,step,Snd_Op9D_SetInstrument,C,"Stored, unless the music is frozen."
+0F,5415,step,Snd_Op9D_SetInstrument,C,Channel 3: its wave has to be loaded.
 0F,5425,header,Snd_Trk_PtrInc,C,Pattern cursor (HL) += 1.
 0F,5431,header,Snd_Trk_PtrInc2,C,List cursor (HL) += 2.
 0F,543A,header,Snd_Trk_FetchByte,C,A = B = [[HL]] (byte at the cursor).
 0F,5444,header,Snd_Trk_Sustain,C,Note still running: track 3 volume fix; vibrato call; SFX-busy check.
+0F,5444,step,Snd_Trk_Sustain,C,"Channel 3, 6 ticks before the end of the note:"
+0F,5457,step,Snd_Trk_Sustain,C,half the volume.
+0F,545B,step,Snd_Trk_Sustain,C,"A note is not changed while its flag is set,"
+0F,5464,step,Snd_Trk_Sustain,C,nor while an effect has the channel.
+0F,546C,step,Snd_Trk_Sustain,C,The vibrato.
 0F,5475,header,Snd_Op00_EndPattern,C,List cursor += 2; loads the next pattern; word hi $00 ends the whole song; hi $FF loops to the next word.
+0F,5475,step,Snd_Op00_EndPattern,C,The next entry of the track's list.
+0F,547C,step,Snd_Op00_EndPattern,C,Its pattern.
+0F,5484,step,Snd_Op00_EndPattern,C,0: the end of the song. $FF: the list starts again.
 0F,5490,header,Snd_Op00_LoopList,C,Loop marker: jump back to the address stored after $FFxx.
+0F,5490,step,Snd_Op00_LoopList,C,"The address after the mark,"
+0F,549C,step,Snd_Op00_LoopList,C,becomes the place in the list.
 0F,54B0,header,Snd_Op9E_SetDurTable,C,$9E lo hi: duration table pointer -> `wSndDurTabLo`/`wSndDurTabHi`.
 0F,54C4,header,Snd_Op9F_SetTranspose,C,$9F n: transposition -> `wSndTranspose`.
 0F,54D2,header,Snd_Op9B_RepeatBegin,C,$9B n: repeat count n; saves the pattern cursor for the matching $9C.
+0F,54D2,step,Snd_Op9B_RepeatBegin,C,How many times.
+0F,54E1,step,Snd_Op9B_RepeatBegin,C,The place after it is kept for the end of the loop.
 0F,54F6,header,Snd_Op9C_RepeatEnd,C,$9C: count -1; jumps back to the saved cursor until the count is 0.
+0F,54F6,step,Snd_Op9C_RepeatEnd,C,One time fewer.
+0F,5502,step,Snd_Op9C_RepeatEnd,C,Again from the start of the loop.
+0F,550F,step,Snd_Op9C_RepeatEnd,C,Done: on with the pattern.
 0F,5512,header,Snd_MusicTick,C,Per-frame music tick: for track 1..4 count down the note; fetch ops until a note.
 0F,552C,header,Snd_Trk_FetchOp,C,"Reads the track's next byte: $00 end of pattern (`Snd_Op00_EndPattern`), $9B / $9C repeat, $9D instrument, $9E duration table, $9F transposition; $A0-$AF sets the note length from the duration table [low nibble] and reads the note that follows; any other byte is a note (`Snd_Trk_NoteOn`)."
+0F,552C,step,Snd_Trk_FetchOp,C,The commands.
+0F,554D,step,Snd_Trk_FetchOp,C,$A0-$AF is a length; anything else is a note.
+0F,5553,step,Snd_Trk_FetchOp,C,The length comes from the table of the tempo.
+0F,5567,step,Snd_Trk_FetchOp,C,The note that follows.
 0F,556D,header,Snd_Trk_NoteOn,C,Note byte in B: frequency lookup (table `Snd_FreqTbl`; transposed); track 4 uses the noise instrument table.
 0F,5573,step,Snd_Trk_NoteOn,C,Track 4: the noise instrument instead.
 0F,5585,step,Snd_Trk_NoteOn,C,"Note 1 is a rest: flagged, the registers written."
 0F,558B,step,Snd_Trk_NoteOn,C,The note plus the signed transposition.
 0F,559D,step,Snd_Trk_NoteOn,C,"Its 2-byte frequency from the table into the track, then the registers written."
 0F,5641,header,Snd_Trk_Next,I,"The next track (`wSndCurTrack` + 1, track block + $10) and back to Snd_Trk_Loop (Japanese ROM); after track 4, the frame counters of tracks 1-3 (byte $0E) are incremented (they pace the vibrato)."
+0F,5641,step,Snd_Trk_Next,C,"The next track, 16 bytes further."
+0F,5652,step,Snd_Trk_Next,C,All done: the clocks of the vibrato.
 0F,5666,header,Snd_Vib_Lookup,C,E = nibble table byte at DE + (B >> 1).
 00,0008,header,Rst08_WaitVBlank,C,"Rst $08: with the screen on, halts until the VBlank flag hFF9C is set (same code as the Japanese Rst08_WaitVBlank)."
 00,0010,header,Rst10_WaitFlagSet,C,Rst $10: clears [HL] and halts until it is set again.

@@ -69,6 +69,7 @@ Mode15_State00_ReturnToShoot::
 ; ================================================================================================================
 ; C: self-timer screen
 Mode15_State01_TimerInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4027
     ldh [hLcdcShadow], a                          ; $4029
     ld a, DMGPAL_0123_NORMAL                      ; $402B
@@ -79,6 +80,8 @@ Mode15_State01_TimerInit::
     xor a                                         ; $4038
     ldh [hScxShadow], a                           ; $4039
     ldh [hScyShadow], a                           ; $403B
+
+    ; The screen's tiles and map.
     farcopy Mem_CopyFromBank, Gfx_20_6800_Mode15_State01_TimerInit, $9000, $0640 ; $403D
     farcopy Mem_CopyFromBank, Gfx_20_6EC0_Mode15_State01_TimerInit, $97a0, $0060 ; $404B
     farcopy Mem_CopyFromBank, Gfx_20_6F20_Mode15_State01_TimerInit, $8800, $01c0 ; $4059
@@ -88,6 +91,8 @@ Mode15_State01_TimerInit::
     farcopy Mem_CopyFromBank, Map_25_6620_Mode15_State01_TimerInit, $9800, $0240 ; $4091
     screen_on                                     ; $409F
     play_music MUSIC_TIMER_PRINT_OPTIONS          ; $40A8
+
+    ; 5 seconds to start with.
     ld a, $05                                     ; $40AF
     ld [wSelftimerDelay], a                       ; $40B1
     ld de, $9640                                  ; $40B4
@@ -112,6 +117,7 @@ Mode15_State01_TimerInit::
 ; ================================================================================================================
 ; C: Up / Down changes the delay in seconds
 Mode15_State02_TimerChoose::
+    ; Left / Right: 1 to 25 seconds.
     ld a, [wSelftimerDelay]                       ; $40C2
     ld bc, $0119                                  ; $40C5
     ld hl, hKeysNewRepeat                         ; $40C8
@@ -124,6 +130,7 @@ Mode15_State02_TimerChoose::
     ld de, $9640                                  ; $40D5
     call Mode15_DrawTwoDigits                     ; $40D8
 
+    ; The arrows, and the marker 2 pixels further per second.
 jr_006_40db:
     ld bc, $6832                                  ; $40DB
     call Mode15_DrawArrows                        ; $40DE
@@ -135,6 +142,8 @@ jr_006_40db:
     ld a, [wSelftimerDelay]                       ; $40EB
     sub $05                                       ; $40EE
     call Mode15_DrawSecondsSprite                 ; $40F0
+
+    ; A or Down: the OK. B: out, past it.
     ldh a, [hKeysNew]                             ; $40F3
     and PADF_A | PADF_B | PADF_DOWN               ; $40F5
     ret z                                         ; $40F7
@@ -166,6 +175,7 @@ jr_006_4105:
 ; ================================================================================================================
 ; C: blinking OK / cancel
 Mode15_State03_TimerConfirm::
+    ; The OK sign, at the marker's place.
     call Mode15_DrawBlinkSprite                   ; $410A
     ld a, [wSelftimerDelay]                       ; $410D
     sla a                                         ; $4110
@@ -173,6 +183,8 @@ Mode15_State03_TimerConfirm::
     ld b, a                                       ; $4114
     ld c, $48                                     ; $4115
     call Mode15_DrawOkSprite                      ; $4117
+
+    ; Up: back to the delay.
     ldh a, [hKeysNew]                             ; $411A
     and PADF_A | PADF_B | PADF_UP                 ; $411C
     ret z                                         ; $411E
@@ -186,6 +198,7 @@ Mode15_State03_TimerConfirm::
     ret                                           ; $412A
 
 
+    ; A or B, each with its sound.
 jr_006_412b:
     push af                                       ; $412B
     bit 0, a                                      ; $412C
@@ -213,6 +226,7 @@ jr_006_412b:
 ; ================================================================================================================
 ; C: A: shoot_variant 1 (self-timer) to mode 14
 Mode15_State04_TimerApply::
+    ; B: the parlor.
     screen_off                                    ; $4142
     ld a, [wAbResult]                             ; $4148
     bit 0, a                                      ; $414B
@@ -224,6 +238,7 @@ Mode15_State04_TimerApply::
     ret                                           ; $4159
 
 
+    ; A: the shooting, with this variant.
 jr_006_415a:
     ld a, $01                                     ; $415A
     ld [wShootVariant], a                         ; $415C
@@ -247,6 +262,7 @@ jr_006_415a:
 ; ================================================================================================================
 ; C: interval screen
 Mode15_State05_IntervalInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $416A
     ldh [hLcdcShadow], a                          ; $416C
     ld a, DMGPAL_0123_NORMAL                      ; $416E
@@ -257,6 +273,8 @@ Mode15_State05_IntervalInit::
     xor a                                         ; $417B
     ldh [hScxShadow], a                           ; $417C
     ldh [hScyShadow], a                           ; $417E
+
+    ; The screen's tiles and map.
     farcopy Mem_CopyFromBank, Gfx_20_6800_Mode15_State01_TimerInit, $9000, $0640 ; $4180
     farcopy Mem_CopyFromBank, Gfx_20_6EC0_Mode15_State01_TimerInit, $97a0, $0060 ; $418E
     farcopy Mem_CopyFromBank, Gfx_20_6F20_Mode15_State01_TimerInit, $8800, $01c0 ; $419C
@@ -266,10 +284,14 @@ Mode15_State05_IntervalInit::
     farcopy Mem_CopyFromBank, Map_25_6AA0_Mode15_State05_IntervalInit, $9800, $0240 ; $41D4
     screen_on                                     ; $41E2
     play_music MUSIC_TIMER_PRINT_OPTIONS          ; $41EB
+
+    ; The shortest interval to start with.
     ld a, $00                                     ; $41F2
     ld [wIntervalIndex], a                        ; $41F4
     ld de, $9680                                  ; $41F7
     call Mode15_DrawTwoDigits                     ; $41FA
+
+    ; As many shots as there are free places.
     ld a, [wIntervalIndex]                        ; $41FD
     call Mode15_DrawIntervalText                  ; $4200
     ld a, $1e                                     ; $4203
@@ -486,6 +508,7 @@ jr_006_4303:
 ; ================================================================================================================
 ; C
 Mode15_State08_IntervalConfirm::
+    ; The OK sign at the marker's place: 1 pixel per step up to 24,
     call Mode15_DrawBlinkSprite                   ; $4308
     ld a, [wIntervalIndex]                        ; $430B
     add $30                                       ; $430E
@@ -495,6 +518,7 @@ Mode15_State08_IntervalConfirm::
     cp $19                                        ; $4316
     jr c, jr_006_4324                             ; $4318
 
+    ; then 2 per step from $58.
     sub $19                                       ; $431A
     swap a                                        ; $431C
     srl a                                         ; $431E
@@ -502,6 +526,7 @@ Mode15_State08_IntervalConfirm::
     ld b, a                                       ; $4322
     xor a                                         ; $4323
 
+    ; Up: back to the number of shots.
 jr_006_4324:
     call Mode15_DrawOkSprite                      ; $4324
     ldh a, [hKeysNew]                             ; $4327
@@ -517,6 +542,7 @@ jr_006_4324:
     ret                                           ; $4337
 
 
+    ; A or B, each with its sound.
 jr_006_4338:
     push af                                       ; $4338
     bit 0, a                                      ; $4339
@@ -544,6 +570,7 @@ jr_006_4338:
 ; ================================================================================================================
 ; C: A: shoot_variant 2 (interval) to mode 14
 Mode15_State09_IntervalApply::
+    ; B: the parlor.
     screen_off                                    ; $434F
     ld a, [wAbResult]                             ; $4355
     bit 0, a                                      ; $4358
@@ -555,6 +582,7 @@ Mode15_State09_IntervalApply::
     ret                                           ; $4366
 
 
+    ; A: the shooting, with this variant.
 jr_006_4367:
     ld a, $02                                     ; $4367
     ld [wShootVariant], a                         ; $4369
@@ -578,6 +606,7 @@ jr_006_4367:
 ; C: Left / Right arrow sprites; BGB watchpoint pass: ran only in mode 15 (5632 hits in 16 runs: 15:02 x3263 15:06
 ; x1118 15:07 x1251; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode15_DrawArrows::
+    ; Left held: picture 2.
     ldh a, [hKeysHeld]                            ; $4377
     bit PADB_LEFT, a                              ; $4379
     jr z, jr_006_4381                             ; $437B
@@ -585,6 +614,7 @@ Mode15_DrawArrows::
     ld a, $02                                     ; $437D
     jr jr_006_438b                                ; $437F
 
+    ; Right held: picture 1.
 jr_006_4381:
     bit 4, a                                      ; $4381
     jr z, jr_006_4389                             ; $4383
@@ -592,9 +622,11 @@ jr_006_4381:
     ld a, $01                                     ; $4385
     jr jr_006_438b                                ; $4387
 
+    ; No key: none ($FF).
 jr_006_4389:
     ld a, $ff                                     ; $4389
 
+    ; Half of the time picture 0 instead: both arrows at rest.
 jr_006_438b:
     ld hl, hFrameCounter                          ; $438B
     bit 2, [hl]                                   ; $438E
@@ -683,6 +715,7 @@ Mode15_DrawBlinkSprite::
 Mode15_DrawTwoDigits::
     ld c, $00                                     ; $43BC
 
+    ; Tens in C, units in A.
 jr_006_43be:
     cp $0a                                        ; $43BE
     jr c, jr_006_43c7                             ; $43C0
@@ -691,6 +724,7 @@ jr_006_43be:
     inc c                                         ; $43C4
     jr jr_006_43be                                ; $43C5
 
+    ; 32 bytes (2 tiles) per figure: the tens,
 jr_006_43c7:
     push af                                       ; $43C7
     swap c                                        ; $43C8
@@ -702,6 +736,8 @@ jr_006_43c7:
     ld a, BANK(Gfx_20_7180_Mode15_DrawTwoDigits)  ; $43D4
     ld bc, $0020                                  ; $43D6
     call Vram_CopyFromBank                        ; $43D9
+
+    ; then the units.
     pop af                                        ; $43DC
     ld c, a                                       ; $43DD
     swap c                                        ; $43DE
@@ -729,6 +765,7 @@ jr_006_43c7:
 Mode15_DrawTwoDigitsInterval::
     ld c, $00                                     ; $43F3
 
+    ; Tens in C, units in A.
 jr_006_43f5:
     cp $0a                                        ; $43F5
     jr c, jr_006_43fe                             ; $43F7
@@ -737,6 +774,7 @@ jr_006_43f5:
     inc c                                         ; $43FB
     jr jr_006_43f5                                ; $43FC
 
+    ; 16 bytes per figure: the tens,
 jr_006_43fe:
     push af                                       ; $43FE
     swap c                                        ; $43FF
@@ -746,6 +784,8 @@ jr_006_43fe:
     ld a, BANK(Gfx_20_70E0_Mode15_DrawTwoDigitsInterval) ; $4407
     ld bc, $0010                                  ; $4409
     call Vram_CopyFromBank                        ; $440C
+
+    ; then the units.
     pop af                                        ; $440F
     ld c, a                                       ; $4410
     swap c                                        ; $4411
@@ -853,6 +893,7 @@ jr_006_448b:
 ; ================================================================================================================
 ; C: Left / Right (bit 5 / 4 of HL) steps A between B and C
 Mode15_StepValue::
+    ; Left, down to B.
     bit 5, [hl]                                   ; $44BC
     jr z, jr_006_44cb                             ; $44BE
 
@@ -864,6 +905,7 @@ Mode15_StepValue::
     ret                                           ; $44CA
 
 
+    ; Right, up to C.
 jr_006_44cb:
     bit 4, [hl]                                   ; $44CB
     ret z                                         ; $44CD
@@ -925,6 +967,7 @@ Mode16_StateTable::
 ; ================================================================================================================
 ; C
 Mode16_State00_Init::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $44F1
     ldh [hLcdcShadow], a                          ; $44F3
     ld a, DMGPAL_0123_NORMAL                      ; $44F5
@@ -935,12 +978,16 @@ Mode16_State00_Init::
     xor a                                         ; $4502
     ldh [hScxShadow], a                           ; $4503
     ldh [hScyShadow], a                           ; $4505
+
+    ; The menu's tiles and map.
     farcopy Mem_CopyFromBank, Gfx_0D_4000_Mode16_State00_Init, $9000, $0800 ; $4507
     farcopy Mem_CopyFromBank, Gfx_0D_4800_Mode16_State00_Init, $8800, $0800 ; $4515
     farcopy Mem_CopyFromBank, Gfx_0D_5000_Mode16_State00_Init, $8000, $0300 ; $4523
     farcopy Mem_CopyFromBank, Map_25_73A0_Mode16_State00_Init, $9800, $0240 ; $4531
     screen_on                                     ; $453F
     play_music MUSIC_SHUTTERBUG                   ; $4548
+
+    ; The page of the current item, and the icons of the two kept choices.
     rst Rst08_WaitVBlank                          ; $454F
     call Mode16_LoadPageTiles                     ; $4550
     ld a, [wOpt1Value]                            ; $4553
@@ -970,6 +1017,7 @@ Mode16_State00_Init::
 ; ================================================================================================================
 ; C
 Mode16_State01_Redraw::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4574
     ldh [hLcdcShadow], a                          ; $4576
     ld a, DMGPAL_0123_NORMAL                      ; $4578
@@ -980,12 +1028,16 @@ Mode16_State01_Redraw::
     xor a                                         ; $4585
     ldh [hScxShadow], a                           ; $4586
     ldh [hScyShadow], a                           ; $4588
+
+    ; The menu's tiles and map.
     farcopy Mem_CopyFromBank, Gfx_0D_4000_Mode16_State00_Init, $9000, $0800 ; $458A
     farcopy Mem_CopyFromBank, Gfx_0D_4800_Mode16_State00_Init, $8800, $0800 ; $4598
     farcopy Mem_CopyFromBank, Gfx_0D_5000_Mode16_State00_Init, $8000, $0300 ; $45A6
     farcopy Mem_CopyFromBank, Map_25_73A0_Mode16_State00_Init, $9800, $0240 ; $45B4
     screen_on                                     ; $45C2
     play_music MUSIC_SHUTTERBUG                   ; $45CB
+
+    ; The page of the current item, and the icons of the two kept choices.
     rst Rst08_WaitVBlank                          ; $45D2
     call Mode16_LoadPageTiles                     ; $45D3
     ld a, [wOpt1Value]                            ; $45D6
@@ -996,6 +1048,8 @@ Mode16_State01_Redraw::
     ld hl, Mode16_MontageIconSrcTbl               ; $45E5
     ld de, $9400                                  ; $45E8
     call Mode16_LoadIconTiles                     ; $45EB
+
+    ; Its option list, and its state.
     call Mode16_BuildOptionList                   ; $45EE
     ld a, [wOptMenuCursor]                        ; $45F1
     ld c, a                                       ; $45F4
@@ -1035,6 +1089,7 @@ Mode16_RedrawStateTbl::
 ; ================================================================================================================
 ; C
 Mode16_State02_MainMenu::
+    ; Up / Down: the item, with its page.
     ld hl, wOptMenuCursor                         ; $4607
     ld c, $03                                     ; $460A
     call Mode16_StepRow                           ; $460C
@@ -1046,6 +1101,7 @@ Mode16_State02_MainMenu::
     bit PADB_A, a                                 ; $461D
     jr z, jr_006_4649                             ; $461F
 
+    ; A: the state of the item; $22 and above would mean "not built".
     play_sfx1 SFX1_KEY_A                          ; $4621
     call Oam_ClearShadow                          ; $4628
     ld a, [wOptMenuCursor]                        ; $462B
@@ -1061,12 +1117,14 @@ Mode16_State02_MainMenu::
     ret                                           ; $4641
 
 
+    ; Its option list.
 jr_006_4642:
     ld [wState], a                                ; $4642
     call Mode16_BuildOptionList                   ; $4645
     ret                                           ; $4648
 
 
+    ; B: the parlor.
 jr_006_4649:
     bit 1, a                                      ; $4649
     ret z                                         ; $464B
@@ -1118,10 +1176,13 @@ Mode16_MenuCursorPosTbl::
 ; C: option 1 (opt1_row / opt1_value); BGB watchpoint pass: ran only in mode 16 and state 03 (6460 hits in 14 runs:
 ; 16:03 x6460; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State03_TrickLensesMenu::
+    ; One row only (the limit is 0).
     call Mode16_DrawCaptionBlink                  ; $4665
     ld hl, wOpt1Row                               ; $4668
     ld c, $00                                     ; $466B
     call Mode16_StepRow                           ; $466D
+
+    ; Left / Right: the lens, with its icon.
     ld a, [wOpt1Row]                              ; $4670
     and a                                         ; $4673
     jr nz, jr_006_468a                            ; $4674
@@ -1134,6 +1195,7 @@ Mode16_State03_TrickLensesMenu::
     ld de, $9300                                  ; $4684
     call nz, Mode16_LoadIconTiles                 ; $4687
 
+    ; Hand and icon.
 jr_006_468a:
     ld a, [wOpt1Row]                              ; $468A
     ld hl, Mode16_TrickLensRowPosTbl              ; $468D
@@ -1145,6 +1207,7 @@ jr_006_468a:
     bit PADB_A, a                                 ; $469E
     jr z, jr_006_46b5                             ; $46A0
 
+    ; A: the shooting.
     play_sfx1 SFX1_KEY_A                          ; $46A2
     ld a, [wOpt1Row]                              ; $46A9
     and a                                         ; $46AC
@@ -1156,6 +1219,7 @@ jr_006_46b4:
     ret                                           ; $46B4
 
 
+    ; B: back to the items; their map returns.
 jr_006_46b5:
     bit 1, a                                      ; $46B5
     ret z                                         ; $46B7
@@ -1232,10 +1296,13 @@ Mode16_TrickLensIconSrcTbl::
 ; C: option 2 (opt2_row / opt2_value); BGB watchpoint pass: ran only in mode 16 and state 04 (1914 hits in 4 runs:
 ; 16:04 x1914; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State04_MontageMenu::
+    ; One row only (the limit is 0).
     call Mode16_DrawCaptionBlink                  ; $470A
     ld hl, wOpt2Row                               ; $470D
     ld c, $00                                     ; $4710
     call Mode16_StepRow                           ; $4712
+
+    ; Left / Right: the layout, with its icon.
     ld a, [wOpt2Row]                              ; $4715
     and a                                         ; $4718
     jr nz, jr_006_472f                            ; $4719
@@ -1248,6 +1315,7 @@ Mode16_State04_MontageMenu::
     ld de, $9400                                  ; $4729
     call nz, Mode16_LoadIconTiles                 ; $472C
 
+    ; Hand and icon.
 jr_006_472f:
     ld a, [wOpt2Row]                              ; $472F
     ld hl, Mode16_MontageRowPosTbl                ; $4732
@@ -1259,6 +1327,7 @@ jr_006_472f:
     bit PADB_A, a                                 ; $4743
     jr z, jr_006_4759                             ; $4745
 
+    ; A: the shooting.
     play_sfx1 SFX1_KEY_A                          ; $4747
     ld a, [wOpt2Row]                              ; $474E
     and a                                         ; $4751
@@ -1268,6 +1337,7 @@ jr_006_472f:
     ret                                           ; $4758
 
 
+    ; B: back to the items; their map returns.
 jr_006_4759:
     bit 1, a                                      ; $4759
     ret z                                         ; $475B
@@ -1342,10 +1412,13 @@ Mode16_MontageIconSrcTbl::
 ; C: option 3 (two toggles); BGB watchpoint pass: ran only in mode 16 and state 05 (22910 hits in 13 runs: 16:05
 ; x22910; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_State05_PanoramaMenu::
+    ; Up / Down: the row.
     call Mode16_DrawPanoramaHint                  ; $47A4
     ld hl, wOpt3Cursor                            ; $47A7
     ld c, $01                                     ; $47AA
     call Mode16_StepRow                           ; $47AC
+
+    ; Left / Right: its direction.
     ld a, [wOpt3Cursor]                           ; $47AF
     ld c, a                                       ; $47B2
     ld b, $00                                     ; $47B3
@@ -1356,11 +1429,14 @@ Mode16_State05_PanoramaMenu::
     ld a, [wOpt3Cursor]                           ; $47BE
     ld hl, Mode16_PanoramaRowPosTbl               ; $47C1
     call Mode16_DrawCursorFromTable               ; $47C4
+
+    ; Both directions are shown.
     call Mode16_DrawPanoramaToggles               ; $47C7
     ldh a, [hKeysNew]                             ; $47CA
     bit PADB_A, a                                 ; $47CC
     jr z, jr_006_47e9                             ; $47CE
 
+    ; A on row 0: the shooting,
     play_sfx1 SFX1_KEY_A                          ; $47D0
     ld a, [wOpt3Cursor]                           ; $47D7
     and a                                         ; $47DA
@@ -1370,11 +1446,13 @@ Mode16_State05_PanoramaMenu::
     ret                                           ; $47E2
 
 
+    ; on row 1: the print.
 jr_006_47e3:
     set_state STATE_16_TO_PANORAMA_PRINT          ; $47E3
     ret                                           ; $47E8
 
 
+    ; B: back to the items; their map returns.
 jr_006_47e9:
     bit 1, a                                      ; $47E9
     ret z                                         ; $47EB
@@ -1400,6 +1478,7 @@ jr_006_47e9:
 ; C: BGB watchpoint pass: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawPanoramaHint::
+    ; First picture for 8 frames, on both rows,
     ldh a, [hFrameCounter]                        ; $480B
     bit 3, a                                      ; $480D
     jr z, jr_006_4822                             ; $480F
@@ -1413,6 +1492,7 @@ Mode16_DrawPanoramaHint::
     ret                                           ; $4821
 
 
+    ; then the second.
 jr_006_4822:
     ld a, $48                                     ; $4822
     ld bc, $6860                                  ; $4824
@@ -1437,6 +1517,7 @@ jr_006_4822:
 ; C: BGB watchpoint pass: ran only in mode 16 (11455 hits in 13 runs: 16:05 x11455;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawPanoramaToggles::
+    ; One sign per row.
     ld a, [wOpt3ToggleA]                          ; $4833
     xor $01                                       ; $4836
     add $35                                       ; $4838
@@ -1447,6 +1528,8 @@ Mode16_DrawPanoramaToggles::
     add $35                                       ; $4845
     ld bc, $6868                                  ; $4847
     call Oam_AddMeta_B02_5272                     ; $484A
+
+    ; 8 frames in 16: the arrow of the current row,
     ldh a, [hFrameCounter]                        ; $484D
     bit 3, a                                      ; $484F
     ret z                                         ; $4851
@@ -1460,12 +1543,14 @@ Mode16_DrawPanoramaToggles::
     and a                                         ; $485D
     jr z, jr_006_4869                             ; $485E
 
+    ; to the right,
     ld bc, $8018                                  ; $4860
     ld a, $44                                     ; $4863
     call Oam_AddMeta_B02_5272                     ; $4865
     ret                                           ; $4868
 
 
+    ; or to the left.
 jr_006_4869:
     ld bc, $3818                                  ; $4869
     ld a, $43                                     ; $486C
@@ -1793,6 +1878,7 @@ Mode16_State09_ToPanoramaPrint::
 ; ================================================================================================================
 ; C
 Mode16_DrawCursorFromTable::
+    ; The place, and the picture of this frame (4 in all).
     sla a                                         ; $4A70
     ld c, a                                       ; $4A72
     ld b, $00                                     ; $4A73
@@ -1809,6 +1895,8 @@ Mode16_DrawCursorFromTable::
     add hl, de                                    ; $4A86
     ld a, [hl+]                                   ; $4A87
     call Oam_AddMeta_B02_5272                     ; $4A88
+
+    ; Its duration is over: the next.
     ld a, [wCursorAnimTick]                       ; $4A8B
     cp [hl]                                       ; $4A8E
     jr c, jr_006_4a96                             ; $4A8F
@@ -1849,6 +1937,7 @@ Mode16_CursorAnimTbl::
 ; C: BGB watchpoint pass: ran only in mode 16 (8374 hits in 17 runs: 16:03 x6460 16:04 x1914;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_DrawIcon::
+    ; Two sprite lists at the same place; $FF: none.
     sla a                                         ; $4AA3
     ld c, a                                       ; $4AA5
     ld b, $00                                     ; $4AA6
@@ -1875,6 +1964,7 @@ Mode16_DrawIcon::
 ; ================================================================================================================
 ; C: Up / Down steps a row cursor (HL) up to C
 Mode16_StepRow::
+    ; Up.
     ldh a, [hKeysNewRepeat]                       ; $4ABC
     ld b, a                                       ; $4ABE
     ld a, [hl]                                    ; $4ABF
@@ -1887,6 +1977,7 @@ Mode16_StepRow::
     dec a                                         ; $4AC6
     jr jr_006_4acf                                ; $4AC7
 
+    ; Down, up to C.
 jr_006_4ac9:
     bit 7, b                                      ; $4AC9
     ret z                                         ; $4ACB
@@ -1896,6 +1987,7 @@ jr_006_4ac9:
 
     inc a                                         ; $4ACE
 
+    ; Stored when it moved: NZ for the caller.
 jr_006_4acf:
     cp [hl]                                       ; $4ACF
     ret z                                         ; $4AD0
@@ -1915,6 +2007,7 @@ jr_006_4acf:
 ; ================================================================================================================
 ; C: Left / Right steps a value
 Mode16_StepValue::
+    ; Left.
     ldh a, [hKeysNewRepeat]                       ; $4ADA
     ld b, a                                       ; $4ADC
     ld a, [hl]                                    ; $4ADD
@@ -1927,6 +2020,7 @@ Mode16_StepValue::
     dec a                                         ; $4AE4
     jr jr_006_4aed                                ; $4AE5
 
+    ; Right, up to C.
 jr_006_4ae7:
     bit 4, b                                      ; $4AE7
     ret z                                         ; $4AE9
@@ -1936,6 +2030,7 @@ jr_006_4ae7:
 
     inc a                                         ; $4AEC
 
+    ; Stored when it changed: NZ for the caller.
 jr_006_4aed:
     cp [hl]                                       ; $4AED
     ret z                                         ; $4AEE
@@ -1957,6 +2052,7 @@ jr_006_4aed:
 ; C: BGB watchpoint pass: ran only in mode 16 (98 hits in 24 runs: 16:00 x25 16:01 x14 16:02 x59;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_LoadPageTiles::
+    ; 3-byte records: address, bank.
     ld a, [wOptMenuCursor]                        ; $4AF8
     ld c, a                                       ; $4AFB
     sla a                                         ; $4AFC
@@ -2007,6 +2103,7 @@ Mode16_PageTilesSrcTbl::
 ; C: BGB watchpoint pass: ran only in mode 16 (172 hits in 24 runs: 16:00 x100 16:01 x56 16:03 x10 16:04 x6;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode16_LoadIconTiles::
+    ; 3-byte records: address, bank; DE is the caller's destination.
     ld c, a                                       ; $4B23
     sla a                                         ; $4B24
     add c                                         ; $4B26
@@ -2036,6 +2133,7 @@ Mode16_LoadIconTiles::
 ; ================================================================================================================
 ; C: jumps through the list builders
 Mode16_BuildOptionList::
+    ; The map of the item's page.
     ld a, [wOptMenuCursor]                        ; $4B39
     ld c, a                                       ; $4B3C
     sla a                                         ; $4B3D
@@ -2054,6 +2152,8 @@ Mode16_BuildOptionList::
     ld de, $9840                                  ; $4B4E
     ld bc, $0200                                  ; $4B51
     call Vram_CopyFromBank                        ; $4B54
+
+    ; The item's own builder.
     ld a, [wOptMenuCursor]                        ; $4B57
     sla a                                         ; $4B5A
     ld c, a                                       ; $4B5C
@@ -2520,6 +2620,7 @@ jr_006_4d61:
 ; ================================================================================================================
 ; C
 Compose_DrawLayoutPreview::
+    ; SPLIT: four photos, each reduced,
     ld a, [wComposeLayout]                        ; $4D7F
     and a                                         ; $4D82
     jr nz, jr_006_4dc4                            ; $4D83
@@ -2536,6 +2637,8 @@ Compose_DrawLayoutPreview::
     ld a, [wCompose4Photos + $3]                  ; $4DA0
     ld de, $9600                                  ; $4DA3
     call Compose_LoadPhotoThumb                   ; $4DA6
+
+    ; one per quarter.
     call Compose_LoadQuad0                        ; $4DA9
     call Compose_LoadQuad1                        ; $4DAC
     call Compose_LoadQuad2                        ; $4DAF
@@ -2544,6 +2647,7 @@ Compose_DrawLayoutPreview::
     ret                                           ; $4DC3
 
 
+    ; FUSION: two photos, one on the other.
 jr_006_4dc4:
     ld a, [wCompose2Photos]                       ; $4DC4
     ld de, $9300                                  ; $4DC7
@@ -2569,6 +2673,7 @@ jr_006_4dc4:
 ; ================================================================================================================
 ; C: Left = SPLIT (4); Right = FUSION (2)
 Mode17_State01_LayoutChoose::
+    ; Left / Right: the layout.
     call Compose_ReadLayoutKeys                   ; $4DEB
     call Compose_DrawLayoutBlink                  ; $4DEE
     ldh a, [hKeysNew]                             ; $4DF1
@@ -2576,6 +2681,7 @@ Mode17_State01_LayoutChoose::
     and PADF_A | PADF_DOWN                        ; $4DF4
     jr z, jr_006_4e14                             ; $4DF6
 
+    ; A or Down: its preview, then its cursor.
     play_sfx1 SFX1_MENU_CHOOSE                    ; $4DF8
     call Compose_DrawLayoutPreview                ; $4DFF
     ld a, [wComposeLayout]                        ; $4E02
@@ -2591,6 +2697,7 @@ jr_006_4e0e:
     ret                                           ; $4E13
 
 
+    ; B: out.
 jr_006_4e14:
     bit 1, b                                      ; $4E14
     ret z                                         ; $4E16
@@ -2611,6 +2718,7 @@ jr_006_4e14:
 ; ================================================================================================================
 ; C
 Compose_ReadLayoutKeys::
+    ; Left: 0. Right: 1.
     ldh a, [hKeysNew]                             ; $4E24
     bit PADB_LEFT, a                              ; $4E26
     jr z, jr_006_4e2d                             ; $4E28
@@ -2624,6 +2732,7 @@ jr_006_4e2d:
 
     ld a, $01                                     ; $4E30
 
+    ; Only a real change is stored and heard.
 jr_006_4e32:
     ld hl, wComposeLayout                         ; $4E32
     cp [hl]                                       ; $4E35
@@ -2661,6 +2770,7 @@ Compose_DrawLayoutBlink::
 ; ================================================================================================================
 ; C
 Compose_DrawLayoutCursor::
+    ; 3-byte records: Y, X, picture.
     ld a, [wComposeLayout]                        ; $4E45
     ld c, a                                       ; $4E48
     sla a                                         ; $4E49
@@ -2795,6 +2905,7 @@ Mode17_State02_Split_Cursor_Tbl4ED9::
 ; ================================================================================================================
 ; C
 Compose_Split_ReadKeys::
+    ; Left: the left column.
     ldh a, [hKeysNew]                             ; $4EDD
     ld b, a                                       ; $4EDF
     ld a, [wCompose4Cursor]                       ; $4EE0
@@ -2808,6 +2919,7 @@ Compose_Split_ReadKeys::
     res 1, a                                      ; $4EF1
     jr jr_006_4f28                                ; $4EF3
 
+    ; Right: the right one.
 jr_006_4ef5:
     bit 4, b                                      ; $4EF5
     jr z, jr_006_4f07                             ; $4EF7
@@ -2819,6 +2931,7 @@ jr_006_4ef5:
     set 1, a                                      ; $4F03
     jr jr_006_4f28                                ; $4F05
 
+    ; Up: the top row.
 jr_006_4f07:
     bit 6, b                                      ; $4F07
     jr z, jr_006_4f19                             ; $4F09
@@ -2830,6 +2943,7 @@ jr_006_4f07:
     res 0, a                                      ; $4F15
     jr jr_006_4f28                                ; $4F17
 
+    ; Down: the bottom one.
 jr_006_4f19:
     bit 7, b                                      ; $4F19
     ret z                                         ; $4F1B
@@ -2856,6 +2970,7 @@ jr_006_4f28:
 ; ================================================================================================================
 ; C
 Compose_Split_DrawCursor::
+    ; The place by the value; the pictures alternate with the frame counter.
     ld a, [wCompose4Cursor]                       ; $4F2C
     sla a                                         ; $4F2F
     ld c, a                                       ; $4F31
@@ -2903,6 +3018,7 @@ Compose_Split_DrawCursor_Tbl4F4B::
 ; ================================================================================================================
 ; C: choose the picture of quadrant 1
 Mode17_State03_Split_Pick1::
+    ; Up or Down while A is held: another picture.
     call Compose_DrawLayoutCursor                 ; $4F53
     ld a, [wCompose4Photos]                       ; $4F56
     call Compose_StepPhoto                        ; $4F59
@@ -2911,18 +3027,23 @@ Mode17_State03_Split_Pick1::
     ld [hl], a                                    ; $4F60
     jr z, jr_006_4f6c                             ; $4F61
 
+    ; It changed: its number and its thumbnail.
     call Compose_DrawPhotoNumber                  ; $4F63
     ld de, $9300                                  ; $4F66
     call Compose_LoadPhotoThumb                   ; $4F69
 
+    ; The cursor of this quarter.
 jr_006_4f6c:
     ld bc, $102a                                  ; $4F6C
     ld hl, Mode17_State03_Split_Pick1_PtrTbl4F8A  ; $4F6F
     call Compose_DrawPhotoCursor                  ; $4F72
+
+    ; A still held: the picker stays open.
     ldh a, [hKeysHeld]                            ; $4F75
     bit PADB_A, a                                 ; $4F77
     ret nz                                        ; $4F79
 
+    ; A released: the preview of the quarter, back to the cursor.
     play_sfx1 SFX1_KEY_B                          ; $4F7A
     call Compose_LoadQuad0                        ; $4F81
     set_state STATE_17_SPLIT_CURSOR               ; $4F84
@@ -2956,6 +3077,7 @@ Mode17_State03_Split_Pick1_PtrTbl4F8A::
 ; ================================================================================================================
 ; C
 Mode17_State04_Split_Pick2::
+    ; Up or Down while A is held: another picture.
     call Compose_DrawLayoutCursor                 ; $4F8E
     ld a, [wCompose4Photos + $1]                  ; $4F91
     call Compose_StepPhoto                        ; $4F94
@@ -2964,18 +3086,23 @@ Mode17_State04_Split_Pick2::
     ld [hl], a                                    ; $4F9B
     jr z, jr_006_4fa7                             ; $4F9C
 
+    ; It changed: its number and its thumbnail.
     call Compose_DrawPhotoNumber                  ; $4F9E
     ld de, $9400                                  ; $4FA1
     call Compose_LoadPhotoThumb                   ; $4FA4
 
+    ; The cursor of this place.
 jr_006_4fa7:
     ld bc, $1052                                  ; $4FA7
     ld hl, Mode17_State04_Split_Pick2_PtrTbl4FC5  ; $4FAA
     call Compose_DrawPhotoCursor                  ; $4FAD
+
+    ; A still held: the picker stays open.
     ldh a, [hKeysHeld]                            ; $4FB0
     bit PADB_A, a                                 ; $4FB2
     ret nz                                        ; $4FB4
 
+    ; A released: the preview of this place, back to the cursor.
     play_sfx1 SFX1_KEY_B                          ; $4FB5
     call Compose_LoadQuad1                        ; $4FBC
     set_state STATE_17_SPLIT_CURSOR               ; $4FBF
@@ -3009,6 +3136,7 @@ Mode17_State04_Split_Pick2_PtrTbl4FC5::
 ; ================================================================================================================
 ; C
 Mode17_State05_Split_Pick3::
+    ; Up or Down while A is held: another picture.
     call Compose_DrawLayoutCursor                 ; $4FC9
     ld a, [wCompose4Photos + $2]                  ; $4FCC
     call Compose_StepPhoto                        ; $4FCF
@@ -3017,18 +3145,23 @@ Mode17_State05_Split_Pick3::
     ld [hl], a                                    ; $4FD6
     jr z, jr_006_4fe2                             ; $4FD7
 
+    ; It changed: its number and its thumbnail.
     call Compose_DrawPhotoNumber                  ; $4FD9
     ld de, $9500                                  ; $4FDC
     call Compose_LoadPhotoThumb                   ; $4FDF
 
+    ; The cursor of this place.
 jr_006_4fe2:
     ld bc, $902a                                  ; $4FE2
     ld hl, Mode17_State05_Split_Pick3_PtrTbl5000  ; $4FE5
     call Compose_DrawPhotoCursor                  ; $4FE8
+
+    ; A still held: the picker stays open.
     ldh a, [hKeysHeld]                            ; $4FEB
     bit PADB_A, a                                 ; $4FED
     ret nz                                        ; $4FEF
 
+    ; A released: the preview of this place, back to the cursor.
     play_sfx1 SFX1_KEY_B                          ; $4FF0
     call Compose_LoadQuad2                        ; $4FF7
     set_state STATE_17_SPLIT_CURSOR               ; $4FFA
@@ -3062,6 +3195,7 @@ Mode17_State05_Split_Pick3_PtrTbl5000::
 ; ================================================================================================================
 ; C
 Mode17_State06_Split_Pick4::
+    ; Up or Down while A is held: another picture.
     call Compose_DrawLayoutCursor                 ; $5004
     ld a, [wCompose4Photos + $3]                  ; $5007
     call Compose_StepPhoto                        ; $500A
@@ -3070,18 +3204,23 @@ Mode17_State06_Split_Pick4::
     ld [hl], a                                    ; $5011
     jr z, jr_006_501d                             ; $5012
 
+    ; It changed: its number and its thumbnail.
     call Compose_DrawPhotoNumber                  ; $5014
     ld de, $9600                                  ; $5017
     call Compose_LoadPhotoThumb                   ; $501A
 
+    ; The cursor of this place.
 jr_006_501d:
     ld bc, $9052                                  ; $501D
     ld hl, Mode17_State06_Split_Pick4_PtrTbl503B  ; $5020
     call Compose_DrawPhotoCursor                  ; $5023
+
+    ; A still held: the picker stays open.
     ldh a, [hKeysHeld]                            ; $5026
     bit PADB_A, a                                 ; $5028
     ret nz                                        ; $502A
 
+    ; A released: the preview of this place, back to the cursor.
     play_sfx1 SFX1_KEY_B                          ; $502B
     call Compose_LoadQuad3                        ; $5032
     set_state STATE_17_SPLIT_CURSOR               ; $5035
@@ -3120,6 +3259,7 @@ Mode17_State07_Split_Confirm::
     bit PADB_UP, a                                ; $5047
     jr z, jr_006_5058                             ; $5049
 
+    ; Up: back to the pictures.
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $504B
     set_state STATE_17_SPLIT_CURSOR               ; $5052
     ret                                           ; $5057
@@ -3129,15 +3269,18 @@ jr_006_5058:
     bit 0, a                                      ; $5058
     jr z, jr_006_5076                             ; $505A
 
+    ; A: is there a free slot in the album?
     ld a, [wPhotoCount]                           ; $505C
     cp $1e                                        ; $505F
     jr nc, jr_006_5070                            ; $5061
 
+    ; Yes: build the picture.
     play_sfx1 SFX1_CHOOSE                         ; $5063
     set_state STATE_17_SPLIT_BUILD                ; $506A
     ret                                           ; $506F
 
 
+    ; No (30 photos): the message.
 jr_006_5070:
     set_state STATE_17_RESULT_PREPARE             ; $5070
     ret                                           ; $5075
@@ -3147,6 +3290,7 @@ jr_006_5076:
     bit 1, a                                      ; $5076
     ret z                                         ; $5078
 
+    ; B: out.
     play_sfx1 SFX1_KEY_B                          ; $5079
     set_state STATE_17_LEAVE                      ; $5080
     ret                                           ; $5085
@@ -3190,6 +3334,8 @@ Mode17_State08_Split_Build::
     screen_off                                    ; $5094
     ld a, $d2                                     ; $509A
     ld [wPaletteTarget + $2], a                   ; $509C
+
+    ; The tiles of the picture, cleared.
     ld hl, $8000                                  ; $509F
     ld bc, $0500                                  ; $50A2
     call Mem_Zero                                 ; $50A5
@@ -3199,9 +3345,13 @@ Mode17_State08_Split_Build::
     ld hl, $9000                                  ; $50B1
     ld bc, $0800                                  ; $50B4
     call Mem_Zero                                 ; $50B7
+
+    ; The photo screen: map, digits, frame.
     farcopy Mem_CopyFromBank, Map_27_44B2_Mode17_State08_Split_Build, $9800, $02c0 ; $50BA
     farcopy Mem_CopyFromBank, Gfx_17_4680_Mode0F_State05_ConfirmInit, $8600, $0080 ; $50C8
     farcopy Mem_CopyFromBank, Gfx_17_4980_Mode17_State08_Split_Build, $8cc0, $0260 ; $50D6
+
+    ; The raster split at line $54: the picture needs more tiles than one bank of 256.
     ld a, $54                                     ; $50E4
     ldh [hLycShadowSplit1], a                     ; $50E6
     ldh [hSplit1Latch], a                         ; $50E8
@@ -3214,6 +3364,8 @@ Mode17_State08_Split_Build::
     call Oam_ClearShadow                          ; $50F8
     call Lcd_On                                   ; $50FB
     call Pal_FadeIn                               ; $50FE
+
+    ; The picture itself, and its number.
     call Compose_BuildSplit                       ; $5101
     call Compose_DrawFreeCount                    ; $5104
     next_state                                    ; $5107
@@ -3240,9 +3392,11 @@ Mode17_State09_Split_Result::
     and PADF_A | PADF_B                           ; $5111
     ret z                                         ; $5113
 
+    ; B: the picture is dropped.
     bit 0, a                                      ; $5114
     jr z, jr_006_5155                             ; $5116
 
+    ; A: the picture is read back from VRAM, in its three pieces.
     ld a, $00                                     ; $5118
     ld hl, $9000                                  ; $511A
     ld de, wPhotoImage                            ; $511D
@@ -3258,12 +3412,15 @@ Mode17_State09_Split_Result::
     ld de, wPhotoImage + $900                     ; $5139
     ld bc, $0500                                  ; $513C
     call Vram_CopyFromBank_4                      ; $513F
+
+    ; Stored as a new photo, with its jingle.
     ldh [hFarcallAArg], a                         ; $5142
     farcall Photo_SaveShot_Far                    ; $5144
     call Snd_PlayTagDigits                        ; $514C
     ld bc, $003c                                  ; $514F
     call Wait_Frames                              ; $5152
 
+    ; Both: back to the start of the screen.
 jr_006_5155:
     play_sfx1 SFX1_KEY_B                          ; $5155
     screen_off                                    ; $515C
@@ -3286,6 +3443,7 @@ jr_006_5155:
 ; ================================================================================================================
 ; C: two-picture layout
 Mode17_State0A_Fusion_Cursor::
+    ; Down: the MAKE button.
     call Compose_DrawLayoutCursor                 ; $5172
     ldh a, [hKeysNew]                             ; $5175
     bit PADB_DOWN, a                              ; $5177
@@ -3296,6 +3454,7 @@ Mode17_State0A_Fusion_Cursor::
     ret                                           ; $5187
 
 
+    ; Up: the choice of the layout.
 jr_006_5188:
     ldh a, [hKeysNew]                             ; $5188
     bit PADB_UP, a                                ; $518A
@@ -3306,6 +3465,7 @@ jr_006_5188:
     ret                                           ; $519A
 
 
+    ; Left and Right.
 jr_006_519b:
     call Compose_Fusion_ReadKeys                  ; $519B
     call Compose_Fusion_DrawCursor                ; $519E
@@ -3313,6 +3473,7 @@ jr_006_519b:
     bit PADB_A, a                                 ; $51A3
     jr z, jr_006_51cb                             ; $51A5
 
+    ; A: the number of this picture,
     play_sfx1 SFX1_KEY_A                          ; $51A7
     ld a, [wCompose2Cursor]                       ; $51AE
     ld c, a                                       ; $51B1
@@ -3321,6 +3482,8 @@ jr_006_519b:
     add hl, bc                                    ; $51B7
     ld a, [hl]                                    ; $51B8
     call Compose_DrawPhotoNumber                  ; $51B9
+
+    ; and its picker, state $0B or $0C.
     ld a, [wCompose2Cursor]                       ; $51BC
     ld c, a                                       ; $51BF
     ld b, $00                                     ; $51C0
@@ -3335,6 +3498,7 @@ jr_006_51cb:
     bit 1, a                                      ; $51CB
     ret z                                         ; $51CD
 
+    ; B: out.
     play_sfx1 SFX1_KEY_B                          ; $51CE
     set_state STATE_17_LEAVE                      ; $51D5
     ret                                           ; $51DA
@@ -3370,6 +3534,7 @@ Compose_Fusion_ReadKeys::
     bit 5, b                                      ; $51E3
     jr z, jr_006_51f5                             ; $51E5
 
+    ; Left: picture 1.
     bit 0, a                                      ; $51E7
     ret z                                         ; $51E9
 
@@ -3381,6 +3546,7 @@ jr_006_51f5:
     bit 4, b                                      ; $51F5
     ret z                                         ; $51F7
 
+    ; Right: picture 2.
     bit 0, a                                      ; $51F8
     ret nz                                        ; $51FA
 
@@ -3403,6 +3569,7 @@ jr_006_5204:
 ; ================================================================================================================
 ; C
 Compose_Fusion_DrawCursor::
+    ; The place by the value; the pictures alternate with the frame counter.
     ld a, [wCompose2Cursor]                       ; $5208
     sla a                                         ; $520B
     ld c, a                                       ; $520D
@@ -3448,6 +3615,7 @@ Compose_Fusion_DrawCursor_Tbl5227::
 ; ================================================================================================================
 ; C
 Mode17_State0B_Fusion_Pick1::
+    ; Up or Down while A is held: another picture.
     call Compose_DrawLayoutCursor                 ; $522B
     ld a, [wCompose2Photos]                       ; $522E
     call Compose_StepPhoto                        ; $5231
@@ -3456,18 +3624,23 @@ Mode17_State0B_Fusion_Pick1::
     ld [hl], a                                    ; $5238
     jr z, jr_006_5244                             ; $5239
 
+    ; It changed: its number and its thumbnail.
     call Compose_DrawPhotoNumber                  ; $523B
     ld de, $9300                                  ; $523E
     call Compose_LoadPhotoThumb                   ; $5241
 
+    ; The cursor of this quarter.
 jr_006_5244:
     ld bc, $102a                                  ; $5244
     ld hl, Mode17_State0B_Fusion_Pick1_PtrTbl5262 ; $5247
     call Compose_DrawPhotoCursor                  ; $524A
+
+    ; A still held: the picker stays open.
     ldh a, [hKeysHeld]                            ; $524D
     bit PADB_A, a                                 ; $524F
     ret nz                                        ; $5251
 
+    ; A released: the preview of the quarter, back to the cursor.
     play_sfx1 SFX1_KEY_B                          ; $5252
     call Compose_LoadFusionPreview1               ; $5259
     set_state STATE_17_FUSION_CURSOR              ; $525C
@@ -3501,6 +3674,7 @@ Mode17_State0B_Fusion_Pick1_PtrTbl5262::
 ; ================================================================================================================
 ; C
 Mode17_State0C_Fusion_Pick2::
+    ; Up or Down while A is held: another picture.
     call Compose_DrawLayoutCursor                 ; $5266
     ld a, [wCompose2Photos + $1]                  ; $5269
     call Compose_StepPhoto                        ; $526C
@@ -3509,18 +3683,23 @@ Mode17_State0C_Fusion_Pick2::
     ld [hl], a                                    ; $5273
     jr z, jr_006_527f                             ; $5274
 
+    ; It changed: its number and its thumbnail.
     call Compose_DrawPhotoNumber                  ; $5276
     ld de, $9500                                  ; $5279
     call Compose_LoadPhotoThumb                   ; $527C
 
+    ; The cursor of this place.
 jr_006_527f:
     ld bc, $902a                                  ; $527F
     ld hl, Mode17_State0C_Fusion_Pick2_PtrTbl529D ; $5282
     call Compose_DrawPhotoCursor                  ; $5285
+
+    ; A still held: the picker stays open.
     ldh a, [hKeysHeld]                            ; $5288
     bit PADB_A, a                                 ; $528A
     ret nz                                        ; $528C
 
+    ; A released: the preview of this place, back to the cursor.
     play_sfx1 SFX1_KEY_B                          ; $528D
     call Compose_LoadFusionPreview2               ; $5294
     set_state STATE_17_FUSION_CURSOR              ; $5297
@@ -3559,6 +3738,7 @@ Mode17_State0D_Fusion_Confirm::
     bit PADB_UP, a                                ; $52A9
     jr z, jr_006_52ba                             ; $52AB
 
+    ; Up: back to the pictures.
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $52AD
     set_state STATE_17_FUSION_CURSOR              ; $52B4
     ret                                           ; $52B9
@@ -3568,15 +3748,18 @@ jr_006_52ba:
     bit 0, a                                      ; $52BA
     jr z, jr_006_52d8                             ; $52BC
 
+    ; A: is there a free slot in the album?
     ld a, [wPhotoCount]                           ; $52BE
     cp $1e                                        ; $52C1
     jr nc, jr_006_52d2                            ; $52C3
 
+    ; Yes: build the picture.
     play_sfx1 SFX1_CHOOSE                         ; $52C5
     set_state STATE_17_FUSION_BUILD               ; $52CC
     ret                                           ; $52D1
 
 
+    ; No (30 photos): the message.
 jr_006_52d2:
     set_state STATE_17_RESULT_PREPARE             ; $52D2
     ret                                           ; $52D7
@@ -3586,6 +3769,7 @@ jr_006_52d8:
     bit 1, a                                      ; $52D8
     ret z                                         ; $52DA
 
+    ; B: out.
     play_sfx1 SFX1_KEY_B                          ; $52DB
     set_state STATE_17_LEAVE                      ; $52E2
     ret                                           ; $52E7
@@ -3628,6 +3812,8 @@ Mode17_State0E_Fusion_Build::
     screen_off                                    ; $52F6
     ld a, $d2                                     ; $52FC
     ld [wPaletteTarget + $2], a                   ; $52FE
+
+    ; The tiles of the picture, cleared.
     ld hl, $8000                                  ; $5301
     ld bc, $0500                                  ; $5304
     call Mem_Zero                                 ; $5307
@@ -3637,9 +3823,13 @@ Mode17_State0E_Fusion_Build::
     ld hl, $9000                                  ; $5313
     ld bc, $0800                                  ; $5316
     call Mem_Zero                                 ; $5319
+
+    ; The photo screen: map, digits, frame.
     farcopy Mem_CopyFromBank, Map_27_44B2_Mode17_State08_Split_Build, $9800, $02c0 ; $531C
     farcopy Mem_CopyFromBank, Gfx_17_4680_Mode0F_State05_ConfirmInit, $8600, $0080 ; $532A
     farcopy Mem_CopyFromBank, Gfx_17_4980_Mode17_State08_Split_Build, $8cc0, $0260 ; $5338
+
+    ; The raster split at line $54: the picture needs more tiles than one bank of 256.
     ld a, $54                                     ; $5346
     ldh [hLycShadowSplit1], a                     ; $5348
     ldh [hSplit1Latch], a                         ; $534A
@@ -3652,6 +3842,8 @@ Mode17_State0E_Fusion_Build::
     call Oam_ClearShadow                          ; $535A
     call Lcd_On                                   ; $535D
     call Pal_FadeIn                               ; $5360
+
+    ; The picture itself, and its number.
     call Compose_BuildFusion                      ; $5363
     call Compose_DrawFreeCount                    ; $5366
     next_state                                    ; $5369
@@ -3676,9 +3868,11 @@ Mode17_State0F_Fusion_Result::
     and PADF_A | PADF_B                           ; $5373
     ret z                                         ; $5375
 
+    ; B: the picture is dropped.
     bit 0, a                                      ; $5376
     jr z, jr_006_53b7                             ; $5378
 
+    ; A: the picture is read back from VRAM, in its three pieces.
     ld a, $00                                     ; $537A
     ld hl, $9000                                  ; $537C
     ld de, wPhotoImage                            ; $537F
@@ -3694,12 +3888,15 @@ Mode17_State0F_Fusion_Result::
     ld de, wPhotoImage + $900                     ; $539B
     ld bc, $0500                                  ; $539E
     call Vram_CopyFromBank_4                      ; $53A1
+
+    ; Stored as a new photo, with its jingle.
     ldh [hFarcallAArg], a                         ; $53A4
     farcall Photo_SaveShot_Far                    ; $53A6
     call Snd_PlayTagDigits                        ; $53AE
     ld bc, $003c                                  ; $53B1
     call Wait_Frames                              ; $53B4
 
+    ; Both: back to the start of the screen.
 jr_006_53b7:
     play_sfx1 SFX1_KEY_B                          ; $53B7
     screen_off                                    ; $53BE
@@ -4059,15 +4256,20 @@ Compose_LoadQuad3::
 ; ================================================================================================================
 ; C: picture 1 on the even lines of the FUSION preview
 Compose_LoadFusionPreview1::
+    ; The photo in SRAM.
     ld a, [wCompose2Photos]                       ; $5614
     ldh [hFarcallAArg], a                         ; $5617
     farcall Photo_GetSramAddress_Far              ; $5619
+
+    ; Reduced, one pair of lines out of two.
     ld l, a                                       ; $5621
     push hl                                       ; $5622
     push bc                                       ; $5623
     ld hl, sp+$00                                 ; $5624
     ld bc, wReducedRows                           ; $5626
     call Img_ReduceAlternateLinePairs             ; $5629
+
+    ; The first 16 tiles, then the other 40.
     pop bc                                        ; $562C
     pop hl                                        ; $562D
     ld de, wReducedRows                           ; $562E
@@ -4127,9 +4329,12 @@ Compose_WriteLineSkipLine::
 ; ================================================================================================================
 ; C
 Compose_LoadFusionPreview2::
+    ; The photo in SRAM.
     ld a, [wCompose2Photos + $1]                  ; $5657
     ldh [hFarcallAArg], a                         ; $565A
     farcall Photo_GetSramAddress_Far              ; $565C
+
+    ; 4 bytes further: the pairs of lines that picture 1 leaves out.
     ld l, a                                       ; $5664
     push hl                                       ; $5665
     inc bc                                        ; $5666
@@ -4140,6 +4345,8 @@ Compose_LoadFusionPreview2::
     ld hl, sp+$00                                 ; $566B
     ld bc, wReducedRows                           ; $566D
     call Img_ReduceAlternateLinePairs             ; $5670
+
+    ; Written on the odd lines of the same tiles.
     pop bc                                        ; $5673
     pop hl                                        ; $5674
     ld de, wReducedRows                           ; $5675
@@ -4351,6 +4558,7 @@ jr_006_5744:
 ; ================================================================================================================
 ; C: Left / Right steps the picture index (own pictures then stock)
 Compose_StepPhoto::
+    ; C: 30 slots and the stock pictures.
     push af                                       ; $5750
     ld a, [wStockPictureCount]                    ; $5751
     add $1e                                       ; $5754
@@ -4360,6 +4568,7 @@ Compose_StepPhoto::
     bit 6, [hl]                                   ; $575B
     jr z, jr_006_576b                             ; $575D
 
+    ; Up: the next one; past the last, 0.
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $575F
     inc a                                         ; $5766
     cp c                                          ; $5767
@@ -4373,6 +4582,7 @@ jr_006_576b:
     bit 7, [hl]                                   ; $576B
     ret z                                         ; $576D
 
+    ; Down: the one before; below 0, the last.
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $576E
     dec a                                         ; $5775
     bit 7, a                                      ; $5776
@@ -4419,13 +4629,17 @@ Compose_DrawPhotoCursor::
 ; ================================================================================================================
 ; C
 Compose_BuildFusion::
+    ; 14 rows of tiles.
     ld bc, $0e00                                  ; $578D
 
+    ; The same row of both pictures.
 jr_006_5790:
     push bc                                       ; $5790
     ld h, c                                       ; $5791
     ld l, $00                                     ; $5792
     call Compose_FusionLoadRows                   ; $5794
+
+    ; Averaged, then sent to its row in VRAM.
     call Compose_FusionMerge                      ; $5797
     pop bc                                        ; $579A
     push bc                                       ; $579B
@@ -4474,6 +4688,7 @@ Compose_BuildFusion_Tbl57B5::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_FusionLoadRows::
+    ; Picture 1: 256 bytes, one row of 16 tiles.
     push hl                                       ; $57C3
     ld a, [wCompose2Photos]                       ; $57C4
     ldh [hFarcallAArg], a                         ; $57C7
@@ -4484,6 +4699,8 @@ Compose_FusionLoadRows::
     ld de, wBlendRows                             ; $57D4
     ld bc, $0100                                  ; $57D7
     call Mem_CopyFromBank                         ; $57DA
+
+    ; Picture 2, just after it.
     ld a, [wCompose2Photos + $1]                  ; $57DD
     ldh [hFarcallAArg], a                         ; $57E0
     farcall Photo_GetSramAddress_Far              ; $57E2
@@ -4621,18 +4838,27 @@ jr_006_5802:
 ; ================================================================================================================
 ; C: four quadrants into the composite buffer
 Compose_BuildSplit::
+    ; Top left.
     ld a, [wCompose4Photos]                       ; $5871
     ld hl, $0000                                  ; $5874
     call Compose_SplitQuadrant                    ; $5877
+
+    ; Top right.
     ld a, [wCompose4Photos + $2]                  ; $587A
     ld hl, $0080                                  ; $587D
     call Compose_SplitQuadrant                    ; $5880
+
+    ; Bottom left.
     ld a, [wCompose4Photos + $1]                  ; $5883
     ld hl, $0700                                  ; $5886
     call Compose_SplitQuadrant                    ; $5889
+
+    ; Bottom right.
     ld a, [wCompose4Photos + $3]                  ; $588C
     ld hl, $0780                                  ; $588F
     call Compose_SplitQuadrant                    ; $5892
+
+    ; The whole picture to VRAM, in three pieces.
     ld a, $00                                     ; $5895
     ld hl, wPhotoImage                            ; $5897
     ld de, $9000                                  ; $589A
@@ -4665,22 +4891,28 @@ Compose_BuildSplit::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Compose_SplitQuadrant::
+    ; The same place in the buffer.
     push hl                                       ; $58C0
     ld de, wPhotoImage                            ; $58C1
     add hl, de                                    ; $58C4
     push hl                                       ; $58C5
     ldh [hFarcallAArg], a                         ; $58C6
+
+    ; The same place in the photo.
     farcall Photo_GetSramAddress_Far              ; $58C8
     pop de                                        ; $58D0
     pop hl                                        ; $58D1
     add hl, bc                                    ; $58D2
     ld b, $07                                     ; $58D3
 
+    ; 8 tiles of the row.
 jr_006_58d5:
     push bc                                       ; $58D5
     ld bc, $0080                                  ; $58D6
     push af                                       ; $58D9
     call Mem_CopyFromBank                         ; $58DA
+
+    ; Skip the 8 tiles of the other half, on both sides.
     ld a, e                                       ; $58DD
     add $80                                       ; $58DE
     ld e, a                                       ; $58E0
@@ -4717,6 +4949,7 @@ jr_006_58eb:
 ; C: photo_count + 1 as digits. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 Compose_DrawFreeCount::
+    ; Tens in C, units in A.
     ld c, $00                                     ; $58F1
     ld a, [wPhotoCount]                           ; $58F3
     inc a                                         ; $58F6
@@ -4729,6 +4962,7 @@ jr_006_58f7:
     inc c                                         ; $58FD
     jr jr_006_58f7                                ; $58FE
 
+    ; The digit of the units, two tiles.
 jr_006_5900:
     push bc                                       ; $5900
     ld c, a                                       ; $5901
@@ -4742,6 +4976,8 @@ jr_006_5900:
     ld de, $8720                                  ; $5910
     ld bc, $0020                                  ; $5913
     call Vram_CopyFromBank                        ; $5916
+
+    ; The digit of the tens.
     pop bc                                        ; $5919
     ld b, $00                                     ; $591A
     swap c                                        ; $591C
@@ -4868,6 +5104,7 @@ Mode18_StateTable::
 ; ================================================================================================================
 ; C
 Mode18_State00_Init::
+    ; Display, palettes, scroll, slot 0.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $599A
     ldh [hLcdcShadow], a                          ; $599C
     ld a, DMGPAL_0123_NORMAL                      ; $599E
@@ -4881,22 +5118,31 @@ Mode18_State00_Init::
     ld [wSelCursorTick], a                        ; $59B0
     ld [wSelCursorFrame], a                       ; $59B3
     ld [wSelSlot], a                              ; $59B6
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_11_7000_Mode18_State00_Init, $9000, $0800 ; $59B9
     farcopy Mem_CopyFromBank, Gfx_11_7800_Mode18_State00_Init, $8800, $0800 ; $59C7
     farcopy Mem_CopyFromBank, Map_16_7D80_Mode18_State00_Init, $9800, $0240 ; $59D5
+
+    ; Vertical panorama: other top rows on the map.
     ld a, [wOpt3ToggleB]                          ; $59E3
     and a                                         ; $59E6
     jr z, jr_006_59f7                             ; $59E7
 
     farcopy Mem_CopyFromBank, Map_16_7FC0_Mode18_State00_Init, $9800, $0040 ; $59E9
 
+    ; The LCD on, the music, the four thumbnails.
 jr_006_59f7:
     screen_on                                     ; $59F7
     play_music MUSIC_SHUTTERBUG                   ; $5A00
     call Mode18_LoadAllThumbs                     ; $5A07
+
+    ; The number of the first photo, the arrows.
     ld a, [wBurstPhotos]                          ; $5A0A
     call Mode18_DrawSlotNumber                    ; $5A0D
     call Mode18_DrawArrows                        ; $5A10
+
+    ; On to the state of this direction.
     call Pal_FadeIn                               ; $5A13
     ld a, [wOpt3ToggleB]                          ; $5A16
     and a                                         ; $5A19
@@ -4924,6 +5170,7 @@ jr_006_5a21:
 ; ================================================================================================================
 ; C
 Mode18_State01_Horizontal::
+    ; The keys, the cursor, the arrows.
     call Mode18_Pick1_Input                       ; $5A27
     call Mode18_Pick1_DrawCursor                  ; $5A2A
     call Mode18_DrawArrows                        ; $5A2D
@@ -4931,6 +5178,7 @@ Mode18_State01_Horizontal::
     and PADF_A | PADF_B                           ; $5A32
     ret z                                         ; $5A34
 
+    ; A or B, kept for state 3, each with its sound.
     ld [wAbResult], a                             ; $5A35
     push af                                       ; $5A38
     bit 0, a                                      ; $5A39
@@ -4959,6 +5207,7 @@ Mode18_State01_Horizontal::
 ; ================================================================================================================
 ; C
 Mode18_State02_Vertical::
+    ; Until A or B.
     call Mode18_Pick2_Input                       ; $5A50
     call Mode18_Pick2_DrawCursor                  ; $5A53
     call Mode18_DrawArrows                        ; $5A56
@@ -4966,6 +5215,7 @@ Mode18_State02_Vertical::
     and PADF_A | PADF_B                           ; $5A5B
     ret z                                         ; $5A5D
 
+    ; The key, kept for the next state, with its sound.
     ld [wAbResult], a                             ; $5A5E
     push af                                       ; $5A61
     bit 0, a                                      ; $5A62
@@ -4998,6 +5248,7 @@ Mode18_State03_PrintOrCancel::
     bit 0, a                                      ; $5A7B
     jr z, jr_006_5aa8                             ; $5A7D
 
+    ; A: PRINT blinks for 12 frames.
     ld b, $0c                                     ; $5A7F
 
 jr_006_5a81:
@@ -5012,6 +5263,7 @@ jr_006_5a81:
     dec b                                         ; $5A91
     jr nz, jr_006_5a81                            ; $5A92
 
+    ; The print job is set up, then mode $1D prints it.
     screen_off                                    ; $5A94
     call Mode18_StartPrint                        ; $5A9A
     ld a, MODE_PRINT_JOB                          ; $5A9D
@@ -5020,6 +5272,7 @@ jr_006_5a81:
     ret                                           ; $5AA7
 
 
+    ; B: CANCEL blinks for 12 frames.
 jr_006_5aa8:
     ld b, $0c                                     ; $5AA8
 
@@ -5035,6 +5288,7 @@ jr_006_5aaa:
     dec b                                         ; $5ABA
     jr nz, jr_006_5aaa                            ; $5ABB
 
+    ; Back to the SHUTTERBUG menu.
     screen_off                                    ; $5ABD
     ld a, MODE_SHUTTERBUG_MAGIC                   ; $5AC3
     ld [wMode], a                                 ; $5AC5
@@ -5163,6 +5417,7 @@ jr_006_5b13:
 ; ================================================================================================================
 ; C
 Mode18_Pick1_Input::
+    ; C: 30 slots and the stock pictures.
     ld a, [wStockPictureCount]                    ; $5B2D
     add $1e                                       ; $5B30
     ld c, a                                       ; $5B32
@@ -5171,6 +5426,8 @@ Mode18_Pick1_Input::
     ld hl, wSelSlot                               ; $5B36
     ld a, [hl]                                    ; $5B39
     call Mode18_H_MoveSlot                        ; $5B3A
+
+    ; The slot moved: its photo is shown.
     cp [hl]                                       ; $5B3D
     ld [hl], a                                    ; $5B3E
     ld e, a                                       ; $5B3F
@@ -5180,10 +5437,12 @@ Mode18_Pick1_Input::
     ld a, [hl]                                    ; $5B46
     jr nz, jr_006_5b4e                            ; $5B47
 
+    ; It did not: the other two keys change its photo.
     call Mode18_H_ChangePhoto                     ; $5B49
     cp [hl]                                       ; $5B4C
     ld [hl], a                                    ; $5B4D
 
+    ; Drawn again only on a change.
 jr_006_5b4e:
     ld c, e                                       ; $5B4E
     call nz, Mode18_DrawSlotNumber                ; $5B4F
@@ -5201,6 +5460,7 @@ jr_006_5b4e:
 ; C: BGB watchpoint pass: ran only in mode 18 (2096 hits in 8 runs: 18:01 x2096;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_H_MoveSlot::
+    ; Left: one down, not under 0.
     bit 5, b                                      ; $5B56
     jr z, jr_006_5b65                             ; $5B58
 
@@ -5212,6 +5472,7 @@ Mode18_H_MoveSlot::
     ret                                           ; $5B64
 
 
+    ; Right: one up, not over the limit.
 jr_006_5b65:
     bit 4, b                                      ; $5B65
     ret z                                         ; $5B67
@@ -5238,6 +5499,7 @@ Mode18_H_ChangePhoto::
     bit 7, b                                      ; $5B74
     jr z, jr_006_5b86                             ; $5B76
 
+    ; Down: one less; below $FF (empty), the last picture.
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $5B78
     dec a                                         ; $5B7F
     cp $fe                                        ; $5B80
@@ -5252,6 +5514,7 @@ jr_006_5b86:
     bit 6, b                                      ; $5B86
     ret z                                         ; $5B88
 
+    ; Up: one more; past the last, empty.
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $5B89
     inc a                                         ; $5B90
     cp c                                          ; $5B91
@@ -5274,6 +5537,7 @@ jr_006_5b86:
 ; ================================================================================================================
 ; C
 Mode18_Pick2_Input::
+    ; C: 30 slots and the stock pictures.
     ld a, [wStockPictureCount]                    ; $5B96
     add $1e                                       ; $5B99
     ld c, a                                       ; $5B9B
@@ -5282,6 +5546,8 @@ Mode18_Pick2_Input::
     ld hl, wSelSlot                               ; $5B9F
     ld a, [hl]                                    ; $5BA2
     call Mode18_V_MoveSlot                        ; $5BA3
+
+    ; The slot moved: its photo is shown.
     cp [hl]                                       ; $5BA6
     ld [hl], a                                    ; $5BA7
     ld e, a                                       ; $5BA8
@@ -5291,10 +5557,12 @@ Mode18_Pick2_Input::
     ld a, [hl]                                    ; $5BAF
     jr nz, jr_006_5bb7                            ; $5BB0
 
+    ; It did not: the other two keys change its photo.
     call Mode18_V_ChangePhoto                     ; $5BB2
     cp [hl]                                       ; $5BB5
     ld [hl], a                                    ; $5BB6
 
+    ; Drawn again only on a change.
 jr_006_5bb7:
     ld c, e                                       ; $5BB7
     call nz, Mode18_DrawSlotNumber                ; $5BB8
@@ -5315,6 +5583,7 @@ Mode18_V_MoveSlot::
     bit 6, b                                      ; $5BBF
     jr z, jr_006_5bce                             ; $5BC1
 
+    ; Up: stops at slot 0.
     and a                                         ; $5BC3
     ret z                                         ; $5BC4
 
@@ -5327,6 +5596,7 @@ jr_006_5bce:
     bit 7, b                                      ; $5BCE
     ret z                                         ; $5BD0
 
+    ; Down: stops at slot 3.
     cp $03                                        ; $5BD1
     ret z                                         ; $5BD3
 
@@ -5348,6 +5618,7 @@ Mode18_V_ChangePhoto::
     bit 5, b                                      ; $5BDD
     jr z, jr_006_5bef                             ; $5BDF
 
+    ; Left: one less; below $FF (empty), the last picture.
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $5BE1
     dec a                                         ; $5BE8
     cp $fe                                        ; $5BE9
@@ -5362,6 +5633,7 @@ jr_006_5bef:
     bit 4, b                                      ; $5BEF
     ret z                                         ; $5BF1
 
+    ; Right: one more; past the last, empty.
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $5BF2
     inc a                                         ; $5BF9
     cp c                                          ; $5BFA
@@ -5384,6 +5656,7 @@ jr_006_5bef:
 ; C: BGB watchpoint pass: ran only in mode 18 (1048 hits in 8 runs: 18:01 x1048;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick1_DrawCursor::
+    ; The place of the slot, the picture of this step.
     ld a, [wSelSlot]                              ; $5BFF
     sla a                                         ; $5C02
     ld c, a                                       ; $5C04
@@ -5401,10 +5674,13 @@ Mode18_Pick1_DrawCursor::
     add hl, de                                    ; $5C19
     ld a, [hl+]                                   ; $5C1A
     call Oam_AddMeta_B02_5272                     ; $5C1B
+
+    ; Has the step lasted long enough?
     ld a, [wSelCursorTick]                        ; $5C1E
     cp [hl]                                       ; $5C21
     jr c, jr_006_5c31                             ; $5C22
 
+    ; The next step, or the first after the last one.
     inc hl                                        ; $5C24
     ld a, [hl]                                    ; $5C25
     inc a                                         ; $5C26
@@ -5462,6 +5738,7 @@ Mode18_Pick1_CursorAnimTbl::
 ; C: BGB watchpoint pass: ran only in mode 18 (6900 hits in 3 runs: 18:02 x6900;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_Pick2_DrawCursor::
+    ; The place of the slot, the picture of this step.
     ld a, [wSelSlot]                              ; $5C45
     sla a                                         ; $5C48
     ld c, a                                       ; $5C4A
@@ -5479,10 +5756,13 @@ Mode18_Pick2_DrawCursor::
     add hl, de                                    ; $5C5F
     ld a, [hl+]                                   ; $5C60
     call Oam_AddMeta_B02_5272                     ; $5C61
+
+    ; Has the step lasted long enough?
     ld a, [wSelCursorTick]                        ; $5C64
     cp [hl]                                       ; $5C67
     jr c, jr_006_5c77                             ; $5C68
 
+    ; The next step, or the first after the last one.
     inc hl                                        ; $5C6A
     ld a, [hl]                                    ; $5C6B
     inc a                                         ; $5C6C
@@ -5564,6 +5844,7 @@ Mode18_LoadAllThumbs::
     ld hl, wBurstPhotos                           ; $5C9C
     ld c, $00                                     ; $5C9F
 
+    ; An empty slot ($FF) is skipped.
 jr_006_5ca1:
     push bc                                       ; $5CA1
     push hl                                       ; $5CA2
@@ -6386,6 +6667,7 @@ jr_006_6183:
 ; ================================================================================================================
 ; C: photos left as digits
 Shoot_DrawShotsLeft::
+    ; Tens in C, units in A.
     ld c, $00                                     ; $6196
     ld a, [wPhotoCount]                           ; $6198
     inc a                                         ; $619B
@@ -6398,6 +6680,7 @@ jr_006_619c:
     inc c                                         ; $61A2
     jr jr_006_619c                                ; $61A3
 
+    ; The digit of the units, two tiles.
 jr_006_61a5:
     push bc                                       ; $61A5
     ld c, a                                       ; $61A6
@@ -6411,6 +6694,8 @@ jr_006_61a5:
     ld de, $8720                                  ; $61B5
     ld bc, $0020                                  ; $61B8
     call Vram_CopyFromBank                        ; $61BB
+
+    ; The digit of the tens.
     pop bc                                        ; $61BE
     ld b, $00                                     ; $61BF
     swap c                                        ; $61C1
@@ -6527,10 +6812,12 @@ Shoot_DrawLevelMarks::
 ; ================================================================================================================
 ; C: icon of the effect for variants >= 11
 Shoot_DrawVariantIcon::
+    ; Variants below 11 have no icon.
     ld a, [wShootVariant]                         ; $6296
     cp $0b                                        ; $6299
     ret c                                         ; $629B
 
+    ; 6 bytes per variant: a mask, then up to three places.
     sub $0b                                       ; $629C
     sla a                                         ; $629E
     ld c, a                                       ; $62A0
@@ -6548,6 +6835,8 @@ Shoot_DrawVariantIcon::
     ld e, a                                       ; $62B2
     ld c, $01                                     ; $62B3
     call Shoot_DrawIconBits                       ; $62B5
+
+    ; One bit of the mask per piece; the last call falls into the routine.
     inc e                                         ; $62B8
     inc e                                         ; $62B9
     call Shoot_DrawIconBits                       ; $62BA
@@ -6565,11 +6854,13 @@ Shoot_DrawVariantIcon::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawIconBits::
+    ; This piece is not in the mask: skipped.
     push bc                                       ; $62C2
     ld a, d                                       ; $62C3
     and c                                         ; $62C4
     jr z, jr_006_62d1                             ; $62C5
 
+    ; Its place; the picture alternates every frame.
     ld c, [hl]                                    ; $62C7
     inc hl                                        ; $62C8
     ld b, [hl]                                    ; $62C9
@@ -6578,6 +6869,7 @@ Shoot_DrawIconBits::
     add e                                         ; $62CD
     call Oam_AddMeta_B01_5D47                     ; $62CE
 
+    ; The next bit.
 jr_006_62d1:
     pop bc                                        ; $62D1
     sla c                                         ; $62D2
@@ -6612,6 +6904,7 @@ Shoot_DrawVariantIcon_Tbl62D5::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawBurstIcon::
+    ; Only the two panoramas have one.
     ld a, [wShootVariant]                         ; $6317
     cp $13                                        ; $631A
     jr z, jr_006_6323                             ; $631C
@@ -6622,6 +6915,7 @@ Shoot_DrawBurstIcon::
     ret                                           ; $6322
 
 
+    ; Variant $13.
 jr_006_6323:
     ld bc, $0848                                  ; $6323
     ld a, $3b                                     ; $6326
@@ -6629,6 +6923,7 @@ jr_006_6323:
     ret                                           ; $632B
 
 
+    ; Variant $14.
 jr_006_632c:
     ld bc, $4008                                  ; $632C
     ld a, $3a                                     ; $632F
@@ -6657,9 +6952,12 @@ Mode14_State02_SaveQuestion::
     bit PADB_A, a                                 ; $633A
     jr z, jr_006_6362                             ; $633C
 
+    ; A: keep the shot.
     play_sfx1 SFX1_KEY_A                          ; $633E
     xor a                                         ; $6345
     ld [wShootPhase], a                           ; $6346
+
+    ; The table entry: $12 and below, $13, $14.
     call Oam_ClearShadow                          ; $6349
     rst Rst08_WaitVBlank                          ; $634C
     ld a, [wShootVariant]                         ; $634D
@@ -6684,17 +6982,20 @@ jr_006_6362:
     bit 1, a                                      ; $6362
     ret z                                         ; $6364
 
+    ; B: drop it.
     play_sfx1 SFX1_KEY_B                          ; $6365
     ld a, [wShootVariant]                         ; $636C
     cp $01                                        ; $636F
     jr nz, jr_006_637f                            ; $6371
 
+    ; Self-timer: set again, stopped.
     call Shoot_ResetTimer                         ; $6373
     ldh a, [hVblankCounter]                       ; $6376
     ld [wTimerLastVbl], a                         ; $6378
     xor a                                         ; $637B
     ld [wTimerRunning], a                         ; $637C
 
+    ; Back to the live view.
 jr_006_637f:
     call Shoot_LoadVariantScreen                  ; $637F
     set_state STATE_14_LIVE_VIEW                  ; $6382
@@ -6732,20 +7033,25 @@ Mode14_State02_SaveQuestion_JumpTbl6388::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_SavePhoto::
+    ; Stored, with its jingle.
     ldh [hFarcallAArg], a                         ; $6390
     farcall Photo_SaveShot_Far                    ; $6392
     call Snd_PlayTagDigits                        ; $639A
+
+    ; One more photo taken.
     call Counters_IncTaken                        ; $639D
     ld a, [wShootVariant]                         ; $63A0
     cp $01                                        ; $63A3
     jr nz, jr_006_63b3                            ; $63A5
 
+    ; Self-timer: set again, stopped.
     call Shoot_ResetTimer                         ; $63A7
     ldh a, [hVblankCounter]                       ; $63AA
     ld [wTimerLastVbl], a                         ; $63AC
     xor a                                         ; $63AF
     ld [wTimerRunning], a                         ; $63B0
 
+    ; Back to the live view.
 jr_006_63b3:
     call Shoot_LoadVariantScreen                  ; $63B3
     set_state STATE_14_LIVE_VIEW                  ; $63B6
@@ -6768,9 +7074,12 @@ jr_006_63b3:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_SavePanoramaShotA::
+    ; Stored, with its jingle.
     ldh [hFarcallAArg], a                         ; $63BC
     farcall Photo_SaveShot_Far                    ; $63BE
     call Snd_PlayTagDigits                        ; $63C6
+
+    ; One more taken; its number goes into the list of the four.
     call Counters_IncTaken                        ; $63C9
     ld a, [wBurstCount]                           ; $63CC
     ld c, a                                       ; $63CF
@@ -6780,6 +7089,8 @@ Shoot_SavePanoramaShotA::
     ld a, [wPhotoCount]                           ; $63D6
     dec a                                         ; $63D9
     ld [hl], a                                    ; $63DA
+
+    ; The next of the four.
     inc c                                         ; $63DB
     ld a, c                                       ; $63DC
     and $03                                       ; $63DD
@@ -6790,10 +7101,12 @@ Shoot_SavePanoramaShotA::
     and a                                         ; $63EB
     jr z, jr_006_63f4                             ; $63EC
 
+    ; Not the last: back to the live view.
     set_state STATE_14_LIVE_VIEW                  ; $63EE
     ret                                           ; $63F3
 
 
+    ; The fourth: out.
 jr_006_63f4:
     set_state STATE_14_LEAVE_BY_VARIANT           ; $63F4
     ret                                           ; $63F9
@@ -6813,9 +7126,12 @@ jr_006_63f4:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_SavePanoramaShotB::
+    ; Stored, with its jingle.
     ldh [hFarcallAArg], a                         ; $63FA
     farcall Photo_SaveShot_Far                    ; $63FC
     call Snd_PlayTagDigits                        ; $6404
+
+    ; One more taken; its number goes into the list of the four.
     call Counters_IncTaken                        ; $6407
     ld a, [wBurstCount]                           ; $640A
     ld c, a                                       ; $640D
@@ -6825,6 +7141,8 @@ Shoot_SavePanoramaShotB::
     ld a, [wPhotoCount]                           ; $6414
     dec a                                         ; $6417
     ld [hl], a                                    ; $6418
+
+    ; The next of the four.
     inc c                                         ; $6419
     ld a, c                                       ; $641A
     and $03                                       ; $641B
@@ -6835,10 +7153,12 @@ Shoot_SavePanoramaShotB::
     and a                                         ; $6429
     jr z, jr_006_6432                             ; $642A
 
+    ; Not the last: back to the live view.
     set_state STATE_14_LIVE_VIEW                  ; $642C
     ret                                           ; $6431
 
 
+    ; The fourth: out.
 jr_006_6432:
     set_state STATE_14_LEAVE_BY_VARIANT           ; $6432
     ret                                           ; $6437
@@ -6963,10 +7283,13 @@ jr_006_6479:
 ; ================================================================================================================
 ; C: a shot was taken: saves and counts
 Mode14_State03_IntervalShot::
+    ; The sprite, held for 10 frames.
     call Shoot_DrawShotJitter                     ; $64B3
     call Oam_HideUnused                           ; $64B6
     ld bc, $000a                                  ; $64B9
     call Wait_Frames                              ; $64BC
+
+    ; Stored without a question.
     call Oam_ClearShadow                          ; $64BF
     rst Rst08_WaitVBlank                          ; $64C2
     ldh [hFarcallAArg], a                         ; $64C3
@@ -6976,10 +7299,12 @@ Mode14_State03_IntervalShot::
     cp $02                                        ; $64D3
     jr nz, jr_006_64fb                            ; $64D5
 
+    ; One shot fewer to take.
     ld hl, wShotsLeft                             ; $64D7
     dec [hl]                                      ; $64DA
     jr nz, jr_006_64f1                            ; $64DB
 
+    ; The last: stop, and set the count again, limited to the free slots.
     xor a                                         ; $64DD
     ld [wTimerRunning], a                         ; $64DE
     ld a, [wPhotoCount]                           ; $64E1
@@ -6994,12 +7319,14 @@ Mode14_State03_IntervalShot::
 jr_006_64ee:
     ld [wShotsLeft], a                            ; $64EE
 
+    ; The countdown starts again.
 jr_006_64f1:
     call Shoot_ResetTimer                         ; $64F1
     ldh a, [hVblankCounter]                       ; $64F4
     ld [wTimerLastVbl], a                         ; $64F6
     jr jr_006_6507                                ; $64F9
 
+    ; Another variant: the countdown is stopped.
 jr_006_64fb:
     call Shoot_ResetTimer                         ; $64FB  Only for a variant other than 2, which never comes here: never taken.
     ldh a, [hVblankCounter]                       ; $64FE
@@ -7007,6 +7334,7 @@ jr_006_64fb:
     xor a                                         ; $6503
     ld [wTimerRunning], a                         ; $6504
 
+    ; Back to the live view.
 jr_006_6507:
     call Shoot_LoadVariantScreen                  ; $6507
     set_state STATE_14_LIVE_VIEW                  ; $650A
@@ -7025,6 +7353,7 @@ jr_006_6507:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 2 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawShotJitter::
+    ; A new random place every second frame.
     ldh a, [hFrameCounter]                        ; $6510
     and $01                                       ; $6512
     jr nz, jr_006_6522                            ; $6514
@@ -7034,11 +7363,13 @@ Shoot_DrawShotJitter::
     call Rng_Next                                 ; $651C
     ld [wJitterY], a                              ; $651F
 
+    ; Variant $15 has no such sprite.
 jr_006_6522:
     ld a, [wShootVariant]                         ; $6522
     cp $15                                        ; $6525
     ret z                                         ; $6527
 
+    ; One pixel of shake in each direction.
     ld a, [wJitterX]                              ; $6528
     xor $01                                       ; $652B
     and $01                                       ; $652D
@@ -7365,6 +7696,7 @@ Shoot_Options_ReadKeysA::
     bit 7, b                                      ; $676F
     jr z, jr_006_6776                             ; $6771
 
+    ; Down: choice 0.
     xor a                                         ; $6773
     jr jr_006_678e                                ; $6774
 
@@ -7372,6 +7704,7 @@ jr_006_6776:
     bit 6, b                                      ; $6776
     ret z                                         ; $6778
 
+    ; Up: choice 1, but 2 for variants $0A, $0B and $15.
     ld a, [wShootVariant]                         ; $6779
     cp $0a                                        ; $677C
     jr z, jr_006_678c                             ; $677E
@@ -7388,6 +7721,7 @@ jr_006_6776:
 jr_006_678c:
     ld a, $02                                     ; $678C
 
+    ; A sound only if it moved.
 jr_006_678e:
     ld hl, wChoiceCursorA                         ; $678E
     cp [hl]                                       ; $6791
@@ -7412,6 +7746,7 @@ jr_006_678e:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_DrawCursorA::
+    ; The place of this choice.
     ld a, [wChoiceCursorA]                        ; $6798
     sla a                                         ; $679B
     ld c, a                                       ; $679D
@@ -7421,10 +7756,13 @@ Shoot_Options_DrawCursorA::
     ld c, [hl]                                    ; $67A4
     inc hl                                        ; $67A5
     ld b, [hl]                                    ; $67A6
+
+    ; Step 2: the arrow is gone, nothing to draw.
     ld a, [wArrowAnimFrame]                       ; $67A7
     cp $02                                        ; $67AA
     ret z                                         ; $67AC
 
+    ; The picture of this step.
     sla a                                         ; $67AD
     push bc                                       ; $67AF
     ld c, a                                       ; $67B0
@@ -7435,6 +7773,8 @@ Shoot_Options_DrawCursorA::
     pop bc                                        ; $67B8
     push hl                                       ; $67B9
     call Oam_AddMeta_B01_4000                     ; $67BA
+
+    ; Its time is over: the next step.
     pop hl                                        ; $67BD
     ld a, [wArrowAnimTick]                        ; $67BE
     cp [hl]                                       ; $67C1
@@ -7445,6 +7785,7 @@ Shoot_Options_DrawCursorA::
     xor a                                         ; $67C8
     ld [wArrowAnimTick], a                        ; $67C9
 
+    ; At rest (step 0) the clock does not run.
 jr_006_67cc:
     ld a, [wArrowAnimFrame]                       ; $67CC
     and a                                         ; $67CF
@@ -7494,6 +7835,7 @@ Shoot_Options_DrawCursorA_Tbl67DC::
 ; ================================================================================================================
 ; C
 Mode14_State06_OptionShutterSound::
+    ; The keys and the cursor.
     call Shoot_Options_ReadKeysB                  ; $67E2
     call Shoot_Options_DrawCursorB                ; $67E5
     ldh a, [hKeysNew]                             ; $67E8
@@ -7504,6 +7846,7 @@ Mode14_State06_OptionShutterSound::
     bit 0, a                                      ; $67EE
     jr z, jr_006_67fa                             ; $67F0
 
+    ; A: the choice is kept, and its sound is played.
     call Shoot_Options_RedrawArrowB               ; $67F2
     call Shoot_PlayShutterSound                   ; $67F5
     jr jr_006_67fd                                ; $67F8
@@ -7511,6 +7854,7 @@ Mode14_State06_OptionShutterSound::
 jr_006_67fa:
     call Snd_KeyBlips                             ; $67FA
 
+    ; The page slides sideways, 16 frames.
 jr_006_67fd:
     call Oam_ClearShadow                          ; $67FD
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $6800
@@ -7529,6 +7873,7 @@ jr_006_6805:
     dec b                                         ; $6810
     jr nz, jr_006_6805                            ; $6811
 
+    ; B or Left: the options page.
     pop af                                        ; $6813
     bit 0, a                                      ; $6814
     jr nz, jr_006_681e                            ; $6816
@@ -7537,6 +7882,7 @@ jr_006_6805:
     ret                                           ; $681D
 
 
+    ; A: the live view.
 jr_006_681e:
     call Shoot_RestoreViewScreen                  ; $681E
     set_state STATE_14_LIVE_VIEW                  ; $6821
@@ -7556,11 +7902,13 @@ jr_006_681e:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowB::
+    ; The arrow's animation starts.
     ld hl, wArrowAnimFrame                        ; $6827
     inc [hl]                                      ; $682A
     call Oam_HideUnused                           ; $682B
     rst Rst08_WaitVBlank                          ; $682E
 
+    ; Run to its end.
 jr_006_682f:
     call Shoot_Options_DrawCursorB                ; $682F
     call Oam_HideUnused                           ; $6832
@@ -7569,6 +7917,7 @@ jr_006_682f:
     cp $02                                        ; $6839
     jr nz, jr_006_682f                            ; $683B
 
+    ; The choice is kept if it is new.
     ld a, [wChoiceCursorA]                        ; $683D
     ld hl, wShutterSound                          ; $6840
     cp [hl]                                       ; $6843
@@ -7596,6 +7945,7 @@ Shoot_Options_ReadKeysB::
     bit 6, b                                      ; $684D
     jr z, jr_006_6856                             ; $684F
 
+    ; Up: stops at 0.
     and a                                         ; $6851
     ret z                                         ; $6852
 
@@ -7606,6 +7956,7 @@ jr_006_6856:
     bit 7, b                                      ; $6856
     ret z                                         ; $6858
 
+    ; Down: stops at 4.
     cp $04                                        ; $6859
     ret z                                         ; $685B
 
@@ -7630,6 +7981,7 @@ jr_006_685d:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 3 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorB::
+    ; The place of this choice.
     ld a, [wChoiceCursorA]                        ; $6864
     sla a                                         ; $6867
     ld c, a                                       ; $6869
@@ -7639,10 +7991,13 @@ Shoot_Options_DrawCursorB::
     ld c, [hl]                                    ; $6870
     inc hl                                        ; $6871
     ld b, [hl]                                    ; $6872
+
+    ; Step 2: the arrow is gone, nothing to draw.
     ld a, [wArrowAnimFrame]                       ; $6873
     cp $02                                        ; $6876
     ret z                                         ; $6878
 
+    ; The picture of this step.
     sla a                                         ; $6879
     push bc                                       ; $687B
     ld c, a                                       ; $687C
@@ -7653,6 +8008,8 @@ Shoot_Options_DrawCursorB::
     pop bc                                        ; $6884
     push hl                                       ; $6885
     call Oam_AddMeta_B01_4000                     ; $6886
+
+    ; Its time is over: the next step.
     pop hl                                        ; $6889
     ld a, [wArrowAnimTick]                        ; $688A
     cp [hl]                                       ; $688D
@@ -7663,6 +8020,7 @@ Shoot_Options_DrawCursorB::
     xor a                                         ; $6894
     ld [wArrowAnimTick], a                        ; $6895
 
+    ; At rest (step 0) the clock does not run.
 jr_006_6898:
     ld a, [wArrowAnimFrame]                       ; $6898
     and a                                         ; $689B
@@ -7712,16 +8070,20 @@ Shoot_Options_DrawCursorB_Tbl68AC::
 ; ================================================================================================================
 ; C
 Mode14_State07_OptionFlipEffect::
+    ; The keys and the cursor.
     call Shoot_Options_ReadKeysC                  ; $68B2
     call Shoot_Options_DrawCursorC                ; $68B5
     ldh a, [hKeysNew]                             ; $68B8
     and PADF_A | PADF_B | PADF_DOWN               ; $68BA
     ret z                                         ; $68BC
 
+    ; A: the choice is kept.
     call Snd_KeyBlips                             ; $68BD
     push af                                       ; $68C0
     bit 0, a                                      ; $68C1
     call nz, Shoot_Options_RedrawArrowC           ; $68C3
+
+    ; The page slides vertically, 16 frames; the raster split follows it.
     call Oam_ClearShadow                          ; $68C6
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $68C9
     ld b, $10                                     ; $68CC
@@ -7742,6 +8104,7 @@ jr_006_68ce:
     dec b                                         ; $68DE
     jr nz, jr_006_68ce                            ; $68DF
 
+    ; B or Down: the options page.
     pop af                                        ; $68E1
     bit 0, a                                      ; $68E2
     jr nz, jr_006_68ec                            ; $68E4
@@ -7750,6 +8113,7 @@ jr_006_68ce:
     ret                                           ; $68EB
 
 
+    ; A: the live view.
 jr_006_68ec:
     call Shoot_RestoreViewScreen                  ; $68EC
     set_state STATE_14_LIVE_VIEW                  ; $68EF
@@ -7769,11 +8133,13 @@ jr_006_68ec:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowC::
+    ; The arrow's animation starts.
     ld hl, wArrowAnimFrame                        ; $68F5
     inc [hl]                                      ; $68F8
     call Oam_HideUnused                           ; $68F9
     rst Rst08_WaitVBlank                          ; $68FC
 
+    ; Run to its end.
 jr_006_68fd:
     call Shoot_Options_DrawCursorC                ; $68FD
     call Oam_HideUnused                           ; $6900
@@ -7782,6 +8148,7 @@ jr_006_68fd:
     cp $02                                        ; $6907
     jr nz, jr_006_68fd                            ; $6909
 
+    ; The choice is kept if it is new.
     ld a, [wChoiceCursorA]                        ; $690B
     ld hl, wShootCaptureSel                       ; $690E
     cp [hl]                                       ; $6911
@@ -7810,6 +8177,7 @@ Shoot_Options_ReadKeysC::
     bit 5, b                                      ; $691B
     jr z, jr_006_6924                             ; $691D
 
+    ; Left: stops at 0.
     and a                                         ; $691F
     ret z                                         ; $6920
 
@@ -7820,11 +8188,13 @@ jr_006_6924:
     bit 4, b                                      ; $6924
     ret z                                         ; $6926
 
+    ; Right: stops at 2.
     cp $02                                        ; $6927
     ret z                                         ; $6929
 
     inc a                                         ; $692A
 
+    ; The effect is applied to the frozen frame.
 jr_006_692b:
     ld [wChoiceCursorA], a                        ; $692B
     call Snd_KeyBlips                             ; $692E
@@ -7833,6 +8203,8 @@ jr_006_692b:
     ld a, [wShootVariant]                         ; $6937
     cp $15                                        ; $693A
     call z, Img_AndMaskTiles_Bank27               ; $693C
+
+    ; The result to VRAM, in three pieces.
     ld a, $00                                     ; $693F
     ld hl, wPhotoImage                            ; $6941
     ld de, $9000                                  ; $6944
@@ -7864,6 +8236,7 @@ jr_006_692b:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorC::
+    ; The place of this choice.
     ld a, [wChoiceCursorA]                        ; $696A
     sla a                                         ; $696D
     ld c, a                                       ; $696F
@@ -7873,10 +8246,13 @@ Shoot_Options_DrawCursorC::
     ld c, [hl]                                    ; $6976
     inc hl                                        ; $6977
     ld b, [hl]                                    ; $6978
+
+    ; Step 2: the arrow is gone, nothing to draw.
     ld a, [wArrowAnimFrame]                       ; $6979
     cp $02                                        ; $697C
     ret z                                         ; $697E
 
+    ; The picture of this step.
     sla a                                         ; $697F
     push bc                                       ; $6981
     ld c, a                                       ; $6982
@@ -7887,6 +8263,8 @@ Shoot_Options_DrawCursorC::
     pop bc                                        ; $698A
     push hl                                       ; $698B
     call Oam_AddMeta_B01_4000                     ; $698C
+
+    ; Its time is over: the next step.
     pop hl                                        ; $698F
     ld a, [wArrowAnimTick]                        ; $6990
     cp [hl]                                       ; $6993
@@ -7897,6 +8275,7 @@ Shoot_Options_DrawCursorC::
     xor a                                         ; $699A
     ld [wArrowAnimTick], a                        ; $699B
 
+    ; At rest (step 0) the clock does not run.
 jr_006_699e:
     ld a, [wArrowAnimFrame]                       ; $699E
     and a                                         ; $69A1
@@ -8036,11 +8415,13 @@ jr_006_6a2c:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_Options_RedrawArrowD::
+    ; The arrow's animation starts.
     ld hl, wArrowAnimFrame                        ; $6A35
     inc [hl]                                      ; $6A38
     call Oam_HideUnused                           ; $6A39
     rst Rst08_WaitVBlank                          ; $6A3C
 
+    ; Run to its end.
 jr_006_6a3d:
     call Shoot_Options_DrawCursorD                ; $6A3D
     call Oam_HideUnused                           ; $6A40
@@ -8049,6 +8430,7 @@ jr_006_6a3d:
     cp $02                                        ; $6A47
     jr nz, jr_006_6a3d                            ; $6A49
 
+    ; The choice is kept if it is new.
     ld a, [wChoiceCursorA]                        ; $6A4B
     ld hl, wShootEffectSel                        ; $6A4E
     cp [hl]                                       ; $6A51
@@ -8078,6 +8460,7 @@ Shoot_Options_ReadKeysD::
     bit 5, b                                      ; $6A5B
     jr z, jr_006_6a64                             ; $6A5D
 
+    ; Left: stops at 0.
     and a                                         ; $6A5F
     ret z                                         ; $6A60
 
@@ -8088,20 +8471,26 @@ jr_006_6a64:
     bit 4, b                                      ; $6A64
     ret z                                         ; $6A66
 
+    ; Right: stops at 5.
     cp $05                                        ; $6A67
     ret z                                         ; $6A69
 
     inc a                                         ; $6A6A
 
+    ; The five values of this palette.
 jr_006_6a6b:
     ld [wChoiceCursorA], a                        ; $6A6B
     call Shoot_LoadEffectGfxA                     ; $6A6E
     call Snd_KeyBlips                             ; $6A71
+
+    ; The effect is applied to the frozen frame.
     call Shoot_SetupCapture                       ; $6A74
     call Shoot_CallVariantHandler                 ; $6A77
     ld a, [wShootVariant]                         ; $6A7A
     cp $15                                        ; $6A7D
     call z, Img_AndMaskTiles_Bank27               ; $6A7F
+
+    ; The result to VRAM, in three pieces.
     ld a, $00                                     ; $6A82
     ld hl, wPhotoImage                            ; $6A84
     ld de, $9000                                  ; $6A87
@@ -8133,6 +8522,7 @@ jr_006_6a6b:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_Options_DrawCursorD::
+    ; The place of this choice.
     ld a, [wChoiceCursorA]                        ; $6AAD
     sla a                                         ; $6AB0
     ld c, a                                       ; $6AB2
@@ -8142,10 +8532,13 @@ Shoot_Options_DrawCursorD::
     ld c, [hl]                                    ; $6AB9
     inc hl                                        ; $6ABA
     ld b, [hl]                                    ; $6ABB
+
+    ; Step 2: the arrow is gone, nothing to draw.
     ld a, [wArrowAnimFrame]                       ; $6ABC
     cp $02                                        ; $6ABF
     ret z                                         ; $6AC1
 
+    ; The picture of this step.
     sla a                                         ; $6AC2
     push bc                                       ; $6AC4
     ld c, a                                       ; $6AC5
@@ -8156,6 +8549,8 @@ Shoot_Options_DrawCursorD::
     pop bc                                        ; $6ACD
     push hl                                       ; $6ACE
     call Oam_AddMeta_B01_4000                     ; $6ACF
+
+    ; Its time is over: the next step.
     pop hl                                        ; $6AD2
     ld a, [wArrowAnimTick]                        ; $6AD3
     cp [hl]                                       ; $6AD6
@@ -8166,6 +8561,7 @@ Shoot_Options_DrawCursorD::
     xor a                                         ; $6ADD
     ld [wArrowAnimTick], a                        ; $6ADE
 
+    ; At rest (step 0) the clock does not run.
 jr_006_6ae1:
     ld a, [wArrowAnimFrame]                       ; $6AE1
     and a                                         ; $6AE4
@@ -8218,6 +8614,7 @@ Shoot_Options_DrawCursorD_Tbl6B1F::
 ; ================================================================================================================
 ; C: mode chosen by shoot_variant
 Mode14_State09_LeaveByVariant::
+    ; Two bytes per variant: the mode, then the state.
     ld a, [wShootVariant]                         ; $6B25
     sla a                                         ; $6B28
     ld c, a                                       ; $6B2A
@@ -8259,6 +8656,7 @@ Mode14_State09_LeaveByVariant_Tbl6B4A::
 ; ================================================================================================================
 ; C
 Shoot_LoadBurstIcons::
+    ; No shot yet: four empty boxes.
     ld a, [wBurstCount]                           ; $6B76
     and a                                         ; $6B79
     jr nz, jr_006_6b8b                            ; $6B7A
@@ -8267,6 +8665,7 @@ Shoot_LoadBurstIcons::
     ret                                           ; $6B8A
 
 
+    ; One shot: one full box, three empty.
 jr_006_6b8b:
     cp $01                                        ; $6B8B
     jr nz, jr_006_6bac                            ; $6B8D
@@ -8276,6 +8675,7 @@ jr_006_6b8b:
     ret                                           ; $6BAB
 
 
+    ; Two.
 jr_006_6bac:
     cp $02                                        ; $6BAC
     jr nz, jr_006_6bdb                            ; $6BAE
@@ -8286,6 +8686,7 @@ jr_006_6bac:
     ret                                           ; $6BDA
 
 
+    ; Three.
 jr_006_6bdb:
     cp $03                                        ; $6BDB
     jr nz, jr_006_6c18                            ; $6BDD
@@ -8297,6 +8698,7 @@ jr_006_6bdb:
     ret                                           ; $6C17
 
 
+    ; Four: all full.
 jr_006_6c18:
     farcopy Vram_CopyFromBankAuto, Gfx_17_5400_Shoot_LoadBurstIcons, $8500, $0040 ; $6C18
     farcopy Vram_CopyFromBankAuto, Gfx_17_5400_Shoot_LoadBurstIcons, $8540, $0040 ; $6C26
@@ -8327,6 +8729,7 @@ Shoot_LoadEffectGfx::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_LoadEffectGfxA::
+    ; 5 bytes per palette.
     ld c, a                                       ; $6C54
     sla a                                         ; $6C55
     sla a                                         ; $6C57
@@ -8403,6 +8806,7 @@ Shoot_LoadVariantScreen::
     cp $13                                        ; $6CF2
     jr nz, jr_006_6d05                            ; $6CF4
 
+    ; Panorama $13, first shot: no guide.
     ld a, [wBurstCount]                           ; $6CF6
     and a                                         ; $6CF9
     jr nz, jr_006_6d01                            ; $6CFA
@@ -8410,11 +8814,13 @@ Shoot_LoadVariantScreen::
     call Shoot_ClearVram8900Small                 ; $6CFC
     jr jr_006_6d15                                ; $6CFF
 
+    ; Next shots: the edge of the last photo as a guide, and nothing else.
 jr_006_6d01:
     call Shoot_LoadBurstPhoto                     ; $6D01
     ret                                           ; $6D04
 
 
+    ; The result of this test is lost: every other variant goes by the count, as panorama $14 does.
 jr_006_6d05:
     cp $14                                        ; $6D05
     ld a, [wBurstCount]                           ; $6D07
@@ -8427,11 +8833,14 @@ jr_006_6d05:
 jr_006_6d12:
     call Shoot_LoadBurstPhotoB                    ; $6D12
 
+    ; The texts of the variant; photos left, except for variant $15.
 jr_006_6d15:
     call Shoot_LoadTimerScreen                    ; $6D15
     ld a, [wShootVariant]                         ; $6D18
     cp $15                                        ; $6D1B
     call nz, Shoot_DrawPhotosLeft                 ; $6D1D
+
+    ; Self-timer and interval: the time.
     ld a, [wShootVariant]                         ; $6D20
     and a                                         ; $6D23
     jr z, jr_006_6d2b                             ; $6D24
@@ -8439,6 +8848,7 @@ jr_006_6d15:
     cp $03                                        ; $6D26
     call c, Shoot_DrawTimerMinutes                ; $6D28
 
+    ; Interval: the shots left.
 jr_006_6d2b:
     ld a, [wShootVariant]                         ; $6D2B
     cp $02                                        ; $6D2E
@@ -8461,6 +8871,7 @@ Shoot_ClearVram8900::
     bit 7, [hl]                                   ; $6D37
     jr nz, jr_006_6d4a                            ; $6D39
 
+    ; LCD off: a direct fill, four bytes at a time.
     ld hl, $8900                                  ; $6D3B
     ld a, $ff                                     ; $6D3E
     ld b, $f0                                     ; $6D40
@@ -8476,6 +8887,7 @@ jr_006_6d42:
     ret                                           ; $6D49
 
 
+    ; LCD on: the safe, slower fill.
 jr_006_6d4a:
     ld a, $00                                     ; $6D4A
     ld hl, $8900                                  ; $6D4C
@@ -8498,6 +8910,7 @@ Shoot_ClearVram8900Small::
     bit 7, [hl]                                   ; $6D59
     jr nz, jr_006_6d74                            ; $6D5B
 
+    ; LCD off: a direct fill, 160 bytes at $8900, then 160 at $8A00.
     ld hl, $8900                                  ; $6D5D
     ld a, $ff                                     ; $6D60
     ld b, $02                                     ; $6D62
@@ -8520,6 +8933,7 @@ jr_006_6d66:
     ret                                           ; $6D73
 
 
+    ; LCD on: the same two blocks, by the safe, slower fill.
 jr_006_6d74:
     ld a, $00                                     ; $6D74
     ld hl, $8900                                  ; $6D76
@@ -8546,6 +8960,7 @@ Shoot_ClearVram8B00::
     bit 7, [hl]                                   ; $6D8E
     jr nz, jr_006_6da1                            ; $6D90
 
+    ; LCD off: a direct fill, four bytes at a time.
     ld hl, $8b00                                  ; $6D92
     ld a, $ff                                     ; $6D95
     ld b, $70                                     ; $6D97
@@ -8561,6 +8976,7 @@ jr_006_6d99:
     ret                                           ; $6DA0
 
 
+    ; LCD on: the safe, slower fill.
 jr_006_6da1:
     ld a, $00                                     ; $6DA1
     ld hl, $8b00                                  ; $6DA3
@@ -8583,6 +8999,7 @@ jr_006_6da1:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_LoadBurstPhoto::
+    ; The number of the last photo of the panorama.
     ld a, [wBurstCount]                           ; $6DAD
     dec a                                         ; $6DB0
     and $03                                       ; $6DB1
@@ -8592,6 +9009,8 @@ Shoot_LoadBurstPhoto::
     add hl, bc                                    ; $6DB9
     ld a, [hl]                                    ; $6DBA
     ldh [hFarcallAArg], a                         ; $6DBB
+
+    ; Its bottom two rows of tiles, to $8900: the next photo is aligned on them.
     farcall Photo_GetSramAddress_Far              ; $6DBD
     ld hl, $0c00                                  ; $6DC5
     add hl, bc                                    ; $6DC8
@@ -8615,6 +9034,7 @@ Shoot_LoadBurstPhoto::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Shoot_LoadBurstPhotoB::
+    ; The number of the last photo of the panorama.
     ld a, [wBurstCount]                           ; $6DD3
     dec a                                         ; $6DD6
     and $03                                       ; $6DD7
@@ -8624,6 +9044,8 @@ Shoot_LoadBurstPhotoB::
     add hl, bc                                    ; $6DDF
     ld a, [hl]                                    ; $6DE0
     ldh [hFarcallAArg], a                         ; $6DE1
+
+    ; Its last two columns of tiles, row by row, to $8B00.
     farcall Photo_GetSramAddress_Far              ; $6DE3
     ld hl, $00e0                                  ; $6DEB
     add hl, bc                                    ; $6DEE
@@ -8656,6 +9078,7 @@ jr_006_6df4:
 ; ================================================================================================================
 ; C: timer / counter text of the variant
 Shoot_LoadTimerScreen::
+    ; The list of this variant.
     ld a, [wShootVariant]                         ; $6E06
     sla a                                         ; $6E09
     ld c, a                                       ; $6E0B
@@ -8666,6 +9089,7 @@ Shoot_LoadTimerScreen::
     ld h, [hl]                                    ; $6E13
     ld l, a                                       ; $6E14
 
+    ; Seven bytes per block: bank, source, target, size; $FF ends the list.
 jr_006_6e15:
     ld a, [hl+]                                   ; $6E15
     cp $ff                                        ; $6E16
@@ -8812,14 +9236,17 @@ Shoot_DrawTimerMinutes::
     and a                                         ; $70CD
     jr nz, jr_006_70e3                            ; $70CE
 
+    ; Under a minute: the sign of the seconds, and the seconds.
     farcopy Vram_CopyFromBankAuto, Gfx_17_4950_Shoot_DrawTimerMinutes, $8a90, $0010 ; $70D0
     ld a, [wTimerSeconds]                         ; $70DE
     jr jr_006_70f4                                ; $70E1
 
+    ; Otherwise the sign of the minutes, and the minutes.
 jr_006_70e3:
     farcopy Vram_CopyFromBankAuto, Gfx_17_4BE0_Shoot_DrawTimerMinutes, $8a90, $0010 ; $70E3
     ld a, [wTimerMinutes]                         ; $70F1
 
+    ; Tens in C, units in A.
 jr_006_70f4:
     ld c, $00                                     ; $70F4
 
@@ -8893,6 +9320,7 @@ Shoot_DrawTwoDigitsAt::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 72 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_DrawDigitAt::
+    ; The upper tile of the digit.
     ld c, a                                       ; $7125
     ld b, $00                                     ; $7126
     swap c                                        ; $7128
@@ -8904,6 +9332,8 @@ Shoot_DrawDigitAt::
     ld bc, $0010                                  ; $7134
     push de                                       ; $7137
     call Shoot_CopyTileSafe                       ; $7138
+
+    ; The lower tile, one row of 16 tiles further.
     pop de                                        ; $713B
     inc d                                         ; $713C
     ld a, $17                                     ; $713D
@@ -8960,6 +9390,7 @@ Shoot_ResetTimer::
     cp $02                                        ; $7169
     jr z, jr_006_7174                             ; $716B
 
+    ; Self-timer: its delay in seconds.
     ld a, [wSelftimerDelay]                       ; $716D
     ld [wTimerSeconds], a                         ; $7170
     ret                                           ; $7173
@@ -8970,6 +9401,7 @@ jr_006_7174:
     cp $19                                        ; $7177
     jr c, jr_006_7189                             ; $7179
 
+    ; Interval, from index $19: whole minutes, from a table.
     sub $19                                       ; $717B
     ld c, a                                       ; $717D
     ld b, $00                                     ; $717E
@@ -8980,6 +9412,7 @@ jr_006_7174:
     ret                                           ; $7188
 
 
+    ; Index $0F to $18: (index - 12) x 5 seconds.
 jr_006_7189:
     cp $0f                                        ; $7189
     jr c, jr_006_7195                             ; $718B
@@ -8990,6 +9423,7 @@ jr_006_7189:
     add c                                         ; $7192
     sub $3c                                       ; $7193
 
+    ; Below: the index is the number of seconds.
 jr_006_7195:
     ld [wTimerSeconds], a                         ; $7195
     ret                                           ; $7198
@@ -9019,6 +9453,7 @@ Shoot_ResetTimer_Tbl7199::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 71 replay(s) of the organic corpus, modes 14 (roms/jp_rev_a/experiments/l3_names/)
 Shoot_SetCaptureMode::
+    ; C: the last phase of the variant (1, 2 or 3).
     ld a, [wShootVariant]                         ; $719E
     ld c, $01                                     ; $71A1
     cp $0c                                        ; $71A3
@@ -9050,6 +9485,7 @@ Shoot_SetCaptureMode::
     cp $15                                        ; $71C7
     jr z, jr_006_71e4                             ; $71C9
 
+    ; The plain variants have a single phase.
     ret                                           ; $71CB
 
 
@@ -9066,6 +9502,7 @@ Shoot_SetCaptureMode::
 ; ================================================================================================================
 ; I: UNREFERENCED
 Unused_Shoot_TimerKeys::
+    ; Every 15 vertical blanks,
     ldh a, [hVblankCounter]                       ; $71CC
     ld hl, wTimerLastVbl                          ; $71CE
     sub [hl]                                      ; $71D1
@@ -9076,6 +9513,8 @@ Unused_Shoot_TimerKeys::
     ldh a, [hVblankCounter]                       ; $71D6
     sub c                                         ; $71D8
     ld [hl], a                                    ; $71D9
+
+    ; the next of four phases.
     ld a, [wShootPhase]                           ; $71DA
     inc a                                         ; $71DD
     and $03                                       ; $71DE
@@ -9083,6 +9522,7 @@ Unused_Shoot_TimerKeys::
     ret                                           ; $71E3
 
 
+    ; The multi-shot keys, used from here on by `Shoot_SetCaptureMode`: B, one phase back.
 jr_006_71e4:
     ldh a, [hKeysNewSticky]                       ; $71E4
     ld b, a                                       ; $71E6
@@ -9101,6 +9541,7 @@ jr_006_71fa:
     bit 0, b                                      ; $71FA
     ret z                                         ; $71FC
 
+    ; A: one phase on, up to C, with the shutter sound.
     cp c                                          ; $71FD
     ret z                                         ; $71FE
 
@@ -9109,6 +9550,7 @@ jr_006_71fa:
     pop af                                        ; $7203
     inc a                                         ; $7204
 
+    ; The keys are used up.
 jr_006_7205:
     ld [wShootPhase], a                           ; $7205
     xor a                                         ; $7208
@@ -9315,6 +9757,7 @@ Mode14_State0C_Reinit::
 ; ================================================================================================================
 ; C: jump through the shoot_variant table at 73EF
 Shoot_CallVariantHandler::
+    ; Four phases per variant: the effect number, then its routine.
     ld a, [wShootVariant]                         ; $738F
     sla a                                         ; $7392
     sla a                                         ; $7394
@@ -10563,6 +11006,7 @@ jr_006_77e4:
 ; ================================================================================================================
 ; C
 Shoot_SetupCapture::
+    ; The flip option adds $20 or $40.
     ld e, $00                                     ; $77F1
     ld a, [wShootCaptureSel]                      ; $77F3
     cp $01                                        ; $77F6
@@ -10577,6 +11021,7 @@ jr_006_77fe:
 
     ld e, $40                                     ; $7802
 
+    ; The effect number of this variant and phase.
 jr_006_7804:
     ld a, [wShootVariant]                         ; $7804
     sla a                                         ; $7807

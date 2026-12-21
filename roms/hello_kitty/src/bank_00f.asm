@@ -1056,10 +1056,12 @@ Sfx1_Init_17::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_17 (1F:4590, 39 bytes, masked match)
 Sfx1_Step_17::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4558
     and a                                         ; $455B
     ret nz                                        ; $455C
 
+    ; The next pitch of the list; 0 ends it.
     ld a, $05                                     ; $455D
     ld bc, Snd_0F_453D_Mode01_MainMenu_State02 + $5 ; $455F
 
@@ -1075,6 +1077,7 @@ jr_00f_4562:
     and a                                         ; $456F
     jp z, Sfx1_Stop                               ; $4570
 
+    ; Volume again, and on.
     ldh [rNR13], a                                ; $4573
     ld a, $d2                                     ; $4575
     ldh [rNR12], a                                ; $4577
@@ -2010,6 +2013,7 @@ Snd_0F_487E_Mode10_ScratchCard_State02::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Init_2C (1F:48AE, 44 bytes, masked match)
 Sfx1_Init_2C::
+    ; One of four starts, by the divider: never the same sound.
     ldh a, [rDIV]                                 ; $4883
     and $03                                       ; $4885
     ld c, a                                       ; $4887
@@ -2019,6 +2023,8 @@ Sfx1_Init_2C::
     ld a, [hl]                                    ; $488E
     ld hl, Snd_0F_487E_Mode10_ScratchCard_State02 ; $488F
     call Snd_Sfx_Start                            ; $4892
+
+    ; The pitch too: high half from a list, low half from the divider.
     ldh a, [rDIV]                                 ; $4895
     ld e, a                                       ; $4897
     srl a                                         ; $4898
@@ -2129,10 +2135,12 @@ Sfx1_Init_2F::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_2F (1F:491B, 57 bytes, masked match)
 Sfx1_Step_2F::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $48F0
     and a                                         ; $48F3
     ret nz                                        ; $48F4
 
+    ; The next pitch of the list.
     ld bc, Snd_0F_48D9_Mode10_ScratchCard_State04 ; $48F5
     ld hl, wSndSfx1 + $4                          ; $48F8
     ld a, [hl]                                    ; $48FB
@@ -2155,12 +2163,15 @@ jr_00f_4905:
     ret                                           ; $4914
 
 
+    ; The end of the list: again from the start, quieter.
 jr_00f_4915:
     xor a                                         ; $4915
     ld [wSndSfx1 + $4], a                         ; $4916
     ld a, [wSndSfx1 + $7]                         ; $4919
     sub $30                                       ; $491C
     ld [wSndSfx1 + $7], a                         ; $491E
+
+    ; Down to 0: silence.
     and a                                         ; $4921
     jp z, Sfx1_Stop                               ; $4922
 
@@ -2227,10 +2238,12 @@ Sfx1_Init_32::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_32 (1F:4976, 24 bytes, masked match)
 Sfx1_Step_32::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $494B
     and a                                         ; $494E
     ret nz                                        ; $494F
 
+    ; The next pitch of the list.
     ld hl, wSndSfx1 + $4                          ; $4950
     ld c, [hl]                                    ; $4953
     inc [hl]                                      ; $4954
@@ -2282,10 +2295,12 @@ Sfx1_Init_33::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx1_Step_33 (1F:49C6, 45 bytes, masked match)
 Sfx1_Step_33::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $499B
     and a                                         ; $499E
     ret nz                                        ; $499F
 
+    ; The next pitch of the list.
     ld hl, wSndSfx1 + $4                          ; $49A0
     ld c, [hl]                                    ; $49A3
     inc [hl]                                      ; $49A4
@@ -2303,6 +2318,7 @@ jr_00f_49b0:
     ret                                           ; $49B7
 
 
+    ; $11 ends it: again from the start, one step higher.
 jr_00f_49b8:
     ld hl, wSndSfx1 + $6                          ; $49B8
     inc [hl]                                      ; $49BB
@@ -2721,6 +2737,7 @@ Sfx1_Step_35::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx1_StepRegTable (1F:4B79, 25 bytes, masked match)
 Sfx1_StepRegTable::
+    ; The next volume of the list; 0 ends it.
     push hl                                       ; $4B4E
     ld hl, wSndSfx1 + $4                          ; $4B4F
     ld c, [hl]                                    ; $4B52
@@ -2732,6 +2749,7 @@ Sfx1_StepRegTable::
     and a                                         ; $4B59
     jp z, Sfx1_Stop                               ; $4B5A
 
+    ; The note starts again with it.
     ld c, $12                                     ; $4B5D
     ldh [c], a                                    ; $4B5F
     inc c                                         ; $4B60
@@ -3106,15 +3124,18 @@ Sfx4_Init_09::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Step_09 (1F:4CE7, 32 bytes, masked match)
 Sfx4_Step_09::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4CBC
     and a                                         ; $4CBF
     ret nz                                        ; $4CC0
 
+    ; 21 steps.
     ld hl, wSndSfx4 + $4                          ; $4CC1
     ld a, [hl]                                    ; $4CC4
     cp $15                                        ; $4CC5
     jp z, Sfx4_Stop                               ; $4CC7
 
+    ; A cycle of 8 noises.
     and $07                                       ; $4CCA
     ld c, a                                       ; $4CCC
     ld b, $00                                     ; $4CCD
@@ -3182,11 +3203,13 @@ Sfx4_Init_06::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Step_06 (1F:4D47, 31 bytes, masked match)
 Sfx4_Step_06::
+    ; 176 frames at most.
     ld hl, wSndSfx4 + $4                          ; $4D1C
     ld a, [hl]                                    ; $4D1F
     cp $b0                                        ; $4D20
     jp z, Sfx4_Stop                               ; $4D22
 
+    ; The noise changes only while the byte after the counter is 0.
     ld c, [hl]                                    ; $4D25
     ld b, $00                                     ; $4D26
     inc [hl]                                      ; $4D28
@@ -3195,6 +3218,7 @@ Sfx4_Step_06::
     and a                                         ; $4D2D
     ret nz                                        ; $4D2E
 
+    ; The next noise of the list; 0: other registers.
     ld hl, Sfx4_Step_09 + $20                     ; $4D2F
     add hl, bc                                    ; $4D32
     ld a, [hl]                                    ; $4D33
@@ -3732,9 +3756,12 @@ Sfx4_Init_0C::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Init_03 (1F:4F0D, 27 bytes, masked match)
 Sfx4_Init_03::
+    ; The volume and the length.
     ld a, $38                                     ; $4EDF
     ld hl, Sfx4_Init_0C + $8                      ; $4EE1
     call Snd_Sfx_Start                            ; $4EE4
+
+    ; One of 8 noises, by the divider.
     ldh a, [rDIV]                                 ; $4EE7
     and $07                                       ; $4EE9
     ld c, a                                       ; $4EEB
@@ -3778,15 +3805,18 @@ Sfx4_Init_10::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx4_Step_10 (1F:4F34, 25 bytes, masked match)
 Sfx4_Step_10::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4F06
     and a                                         ; $4F09
     ret nz                                        ; $4F0A
 
+    ; 18 steps.
     ld hl, wSndSfx4 + $4                          ; $4F0B
     ld a, [hl]                                    ; $4F0E
     cp $12                                        ; $4F0F
     jp z, Sfx4_Stop                               ; $4F11
 
+    ; A cycle of 8 noises.
     and $07                                       ; $4F14
     ld c, a                                       ; $4F16
     ld b, $00                                     ; $4F17
@@ -3895,10 +3925,12 @@ Sfx3_StepAdvance::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_07 (1F:4F98, 36 bytes, masked match)
 Sfx3_Step_07::
+    ; 22 frames.
     call Sfx3_StepAdvance                         ; $4F6A
     cp $16                                        ; $4F6D
     jp z, Sfx3_Stop                               ; $4F6F
 
+    ; From frame 6 the step that the counter gave,
     cp $06                                        ; $4F72
     jr c, jr_00f_4f89                             ; $4F74
 
@@ -3916,6 +3948,7 @@ jr_00f_4f79:
     ret                                           ; $4F88
 
 
+    ; before it, 14 upwards.
 jr_00f_4f89:
     ld bc, $000e                                  ; $4F89
     jr jr_00f_4f79                                ; $4F8C
@@ -4197,12 +4230,14 @@ Sfx3_Init_02::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_04 (1F:5090, 20 bytes, masked match)
 Sfx3_Step_04::
+    ; 19 frames.
     ld hl, wSndSfx3 + $4                          ; $5060
     inc [hl]                                      ; $5063
     ld a, [hl]                                    ; $5064
     cp $13                                        ; $5065
     jp z, Sfx3_Stop                               ; $5067
 
+    ; From frame 4 the pitch rises, by 4 a frame.
     cp $04                                        ; $506A
     jr c, jr_00f_5077                             ; $506C
 
@@ -4330,12 +4365,14 @@ Sfx3_Init_01::
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_05_0A (1F:50EA, 24 bytes, masked match)
 Sfx3_Step_05_0A::
+    ; 24 frames.
     ld hl, wSndSfx3 + $4                          ; $50BA
     inc [hl]                                      ; $50BD
     ld a, [hl]                                    ; $50BE
     cp $18                                        ; $50BF
     jr z, Sfx3_Stop                               ; $50C1
 
+    ; From frame 4 the pitch falls, by 6 a frame.
     cp $04                                        ; $50C3
     jr c, jr_00f_50d1                             ; $50C5
 
@@ -4414,6 +4451,7 @@ jr_00f_50f4:
 ; ================================================================================================================
 ; C: same code as the Japanese Sfx3_Step_06 (1F:5127, 36 bytes, masked match)
 Sfx3_Step_06::
+    ; A turn at frame 10, the end at frame 34.
     ld hl, wSndSfx3 + $4                          ; $50F7
     inc [hl]                                      ; $50FA
     ld a, [hl+]                                   ; $50FB
@@ -4423,10 +4461,12 @@ Sfx3_Step_06::
     cp $22                                        ; $5100
     jr z, jr_00f_5119                             ; $5102
 
+    ; Before the turn or after it?
     ld a, [hl+]                                   ; $5104
     and a                                         ; $5105
     jr z, jr_00f_5110                             ; $5106
 
+    ; Down by 4 a frame,
     dec [hl]                                      ; $5108
     dec [hl]                                      ; $5109
     dec [hl]                                      ; $510A
@@ -4438,6 +4478,7 @@ jr_00f_510c:
     ret                                           ; $510F
 
 
+    ; or up by 7.
 jr_00f_5110:
     inc [hl]                                      ; $5110
     inc [hl]                                      ; $5111
@@ -4623,6 +4664,7 @@ Sfx3_Wave_519A::
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Sfx_Start (1F:520A, 58 bytes, masked match)
 Snd_Sfx_Start::
+    ; The number of the sound, its speed.
     push af                                       ; $51DA
     dec e                                         ; $51DB
     ld a, [wSndTmp]                               ; $51DC
@@ -4631,12 +4673,16 @@ Snd_Sfx_Start::
     pop af                                        ; $51E1
     inc e                                         ; $51E2
     ld [de], a                                    ; $51E3
+
+    ; The counters at 0.
     dec e                                         ; $51E4
     xor a                                         ; $51E5
     ld [de], a                                    ; $51E6
     inc e                                         ; $51E7
     inc e                                         ; $51E8
     ld [de], a                                    ; $51E9
+
+    ; Which channel? The block's address tells.
     inc e                                         ; $51EA
     ld [de], a                                    ; $51EB
     push hl                                       ; $51EC
@@ -4654,6 +4700,7 @@ Snd_Sfx_Start::
     ret                                           ; $51FB
 
 
+    ; The music leaves this channel to the effect; its registers are loaded.
 jr_00f_51fc:
     ld hl, wSndTrack1 + $f                        ; $51FC
     set 7, [hl]                                   ; $51FF
@@ -4755,6 +4802,7 @@ Sfx3_Part5236::
 ; C: same instructions as the Japanese Snd_Sfx_Lookup (1F:526A) over the whole routine (13 instructions, to the first
 ; ret / jp), only the addresses differ; code compared
 Snd_Sfx_Lookup::
+    ; 2 bytes per sound; the first is 1.
     inc e                                         ; $523A
     dec a                                         ; $523B
     sla a                                         ; $523C
@@ -4857,6 +4905,7 @@ Snd_StopSong::
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_SilenceChannels (1F:52AC, 44 bytes, masked match)
 Snd_SilenceChannels::
+    ; No effect runs, and no channel is lent to one.
     xor a                                         ; $527C
     ld [wSndSfx1 + $1], a                         ; $527D
     ld [wSndSfx3 + $1], a                         ; $5280
@@ -4865,14 +4914,20 @@ Snd_SilenceChannels::
     ld [wSndTrack2 + $f], a                       ; $5289
     ld [wSndTrack3 + $f], a                       ; $528C
     ld [wSndTrack4 + $f], a                       ; $528F
+
+    ; Volume 0,
     ld a, $08                                     ; $5292
     ldh [rNR12], a                                ; $5294
     ldh [rNR22], a                                ; $5296
     ldh [rNR42], a                                ; $5298
+
+    ; started again with it.
     ld a, $80                                     ; $529A
     ldh [rNR14], a                                ; $529C
     ldh [rNR24], a                                ; $529E
     ldh [rNR44], a                                ; $52A0
+
+    ; No sweep; the wave channel off.
     xor a                                         ; $52A2
     ldh [rNR10], a                                ; $52A3
     ldh [rNR30], a                                ; $52A5
@@ -4891,6 +4946,7 @@ Snd_SilenceChannels::
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_RunSfx3 (1F:52D8, 32 bytes, masked match)
 Snd_RunSfx3::
+    ; Is a new sound asked for?
     ld de, wSndSfx3                               ; $52A8
     ld a, [de]                                    ; $52AB
     and a                                         ; $52AC
@@ -4899,11 +4955,13 @@ Snd_RunSfx3::
     cp $0b                                        ; $52AF
     jr nc, jr_00f_52ba                            ; $52B1
 
+    ; Yes: its start.
     ld hl, Sfx3_InitTbl                           ; $52B3
     call Sfx3_Part5236                            ; $52B6
     jp hl                                         ; $52B9
 
 
+    ; Else the running one goes on.
 jr_00f_52ba:
     inc e                                         ; $52BA
     ld a, [de]                                    ; $52BB
@@ -4930,6 +4988,7 @@ jr_00f_52ba:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_RunSfx1 (1F:52F8, 32 bytes, masked match)
 Snd_RunSfx1::
+    ; Is a new sound asked for?
     ld de, wSndSfx1                               ; $52C8
     ld a, [de]                                    ; $52CB
     and a                                         ; $52CC
@@ -4938,11 +4997,13 @@ Snd_RunSfx1::
     cp $3f                                        ; $52CF
     jr nc, jr_00f_52da                            ; $52D1
 
+    ; Yes: its start.
     ld hl, Sfx1_InitTbl                           ; $52D3
     call Sfx3_Part5236                            ; $52D6
     jp hl                                         ; $52D9
 
 
+    ; Else the running one goes on.
 jr_00f_52da:
     inc e                                         ; $52DA
     ld a, [de]                                    ; $52DB
@@ -4969,6 +5030,7 @@ jr_00f_52da:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_RunSfx4 (1F:5318, 32 bytes, masked match)
 Snd_RunSfx4::
+    ; Is a new sound asked for?
     ld de, wSndSfx4                               ; $52E8
     ld a, [de]                                    ; $52EB
     and a                                         ; $52EC
@@ -4977,11 +5039,13 @@ Snd_RunSfx4::
     cp $13                                        ; $52EF
     jr nc, jr_00f_52fa                            ; $52F1
 
+    ; Yes: its start.
     ld hl, Sfx4_InitTbl                           ; $52F3
     call Sfx3_Part5236                            ; $52F6
     jp hl                                         ; $52F9
 
 
+    ; Else the running one goes on.
 jr_00f_52fa:
     inc e                                         ; $52FA
     ld a, [de]                                    ; $52FB
@@ -5006,6 +5070,7 @@ jr_00f_52fa:
 ; ================================================================================================================
 ; C: NR52 = $80, NR50 = $77, NR51 = $FF, $D000-$D0FF cleared (the Japanese Snd_Init 1F:5338, ratio 0.83)
 Snd_Init::
+    ; Sound on, full volume, every channel on both sides.
     ld a, $80                                     ; $5308
     ldh [rNR52], a                                ; $530A
     ld a, $77                                     ; $530C
@@ -5014,6 +5079,7 @@ Snd_Init::
     ldh [rNR51], a                                ; $5312
     ld hl, wSnd_Init_D000                         ; $5314
 
+    ; The sound variables, 512 bytes.
 jr_00f_5317:
     ld [hl], $00                                  ; $5317
     inc l                                         ; $5319
@@ -5257,6 +5323,7 @@ Snd_Op9D_LoadWaveTrk3::
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Op9D_SetInstrument (1F:548F, 54 bytes, masked match)
 Snd_Op9D_SetInstrument::
+    ; The three bytes.
     call Snd_Trk_PtrInc                           ; $53EF
     call Snd_Trk_FetchByte                        ; $53F2
     ld e, a                                       ; $53F5
@@ -5270,6 +5337,7 @@ Snd_Op9D_SetInstrument::
     and a                                         ; $5407
     jr nz, jr_00f_5415                            ; $5408
 
+    ; Stored, unless the music is frozen.
     inc l                                         ; $540A
     inc l                                         ; $540B
     ld [hl], e                                    ; $540C
@@ -5282,6 +5350,7 @@ Snd_Op9D_SetInstrument::
     dec l                                         ; $5413
     dec l                                         ; $5414
 
+    ; Channel 3: its wave has to be loaded.
 jr_00f_5415:
     push hl                                       ; $5415
     ld hl, wSndCurTrack                           ; $5416
@@ -5375,6 +5444,7 @@ jr_00f_5441:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_Sustain (1F:54E4, 44 bytes, masked match)
 Snd_Trk_Sustain::
+    ; Channel 3, 6 ticks before the end of the note:
     ld a, [wSndCurTrack]                          ; $5444
     cp $03                                        ; $5447
     jr nz, jr_00f_545b                            ; $5449
@@ -5387,9 +5457,11 @@ Snd_Trk_Sustain::
     cp $06                                        ; $5453
     jr nz, jr_00f_545b                            ; $5455
 
+    ; half the volume.
     ld a, $40                                     ; $5457
     ldh [rNR32], a                                ; $5459
 
+    ; A note is not changed while its flag is set,
 jr_00f_545b:
     push hl                                       ; $545B
     ld a, l                                       ; $545C
@@ -5399,12 +5471,14 @@ jr_00f_545b:
     and a                                         ; $5461
     jr nz, jr_00f_5441                            ; $5462
 
+    ; nor while an effect has the channel.
     ld a, l                                       ; $5464
     add $04                                       ; $5465
     ld l, a                                       ; $5467
     bit 7, [hl]                                   ; $5468
     jr nz, jr_00f_5441                            ; $546A
 
+    ; The vibrato.
     pop hl                                        ; $546C
     call Snd_Trk_UpdateChannel                    ; $546D
 
@@ -5431,18 +5505,22 @@ jr_00f_5470:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Op00_EndPattern (1F:5515, 27 bytes, masked match)
 Snd_Op00_EndPattern::
+    ; The next entry of the track's list.
     dec l                                         ; $5475
     dec l                                         ; $5476
     dec l                                         ; $5477
     dec l                                         ; $5478
     call Snd_Trk_PtrInc2                          ; $5479
 
+    ; Its pattern.
 jr_00f_547c:
     ld a, l                                       ; $547C
     add $04                                       ; $547D
     ld e, a                                       ; $547F
     ld d, h                                       ; $5480
     call Snd_Trk_LoadFirstPattern                 ; $5481
+
+    ; 0: the end of the song. $FF: the list starts again.
     cp $00                                        ; $5484
     jr z, jr_00f_54a7                             ; $5486
 
@@ -5464,12 +5542,15 @@ jr_00f_547c:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Op00_LoopList (1F:5530, 23 bytes, masked match)
 Snd_Op00_LoopList::
+    ; The address after the mark,
     dec l                                         ; $5490
     push hl                                       ; $5491
     call Snd_Trk_PtrInc2                          ; $5492
     call Snd_Trk_FetchByte                        ; $5495
     ld e, a                                       ; $5498
     call Snd_Trk_PtrInc                           ; $5499
+
+    ; becomes the place in the list.
     call Snd_Trk_FetchByte                        ; $549C
     ld d, a                                       ; $549F
     pop hl                                        ; $54A0
@@ -5535,6 +5616,7 @@ jr_00f_54cd:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Op9B_RepeatBegin (1F:5572, 36 bytes, masked match)
 Snd_Op9B_RepeatBegin::
+    ; How many times.
     call Snd_Trk_PtrInc                           ; $54D2
     call Snd_Trk_FetchByte                        ; $54D5
     push hl                                       ; $54D8
@@ -5545,6 +5627,8 @@ Snd_Op9B_RepeatBegin::
     ld a, b                                       ; $54DE
     or c                                          ; $54DF
     ld [hl], a                                    ; $54E0
+
+    ; The place after it is kept for the end of the loop.
     ld b, h                                       ; $54E1
     ld c, l                                       ; $54E2
     dec c                                         ; $54E3
@@ -5575,6 +5659,7 @@ Snd_Op9B_RepeatBegin::
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Op9C_RepeatEnd (1F:5596, 28 bytes, exact match)
 Snd_Op9C_RepeatEnd::
+    ; One time fewer.
     push hl                                       ; $54F6
     ld a, l                                       ; $54F7
     add $0b                                       ; $54F8
@@ -5585,6 +5670,7 @@ Snd_Op9C_RepeatEnd::
     and $7f                                       ; $54FE
     jr z, jr_00f_550f                             ; $5500
 
+    ; Again from the start of the loop.
     ld b, h                                       ; $5502
     ld c, l                                       ; $5503
     dec c                                         ; $5504
@@ -5598,6 +5684,7 @@ Snd_Op9C_RepeatEnd::
     ld [hl-], a                                   ; $550C
     jr Snd_Trk_FetchOp                            ; $550D
 
+    ; Done: on with the pattern.
 jr_00f_550f:
     pop hl                                        ; $550F
     jr jr_00f_54cd                                ; $5510
@@ -5661,6 +5748,7 @@ Jump_00f_552a:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_FetchOp (1F:55CC, 65 bytes, masked match)
 Snd_Trk_FetchOp::
+    ; The commands.
     call Snd_Trk_FetchByte                        ; $552C
     cp $00                                        ; $552F
     jp z, Snd_Op00_EndPattern                     ; $5531
@@ -5680,10 +5768,12 @@ Snd_Trk_FetchOp::
     cp $9c                                        ; $5548
     jp z, Snd_Op9C_RepeatEnd                      ; $554A
 
+    ; $A0-$AF is a length; anything else is a note.
     and $f0                                       ; $554D
     cp $a0                                        ; $554F
     jr nz, Snd_Trk_NoteOn                         ; $5551
 
+    ; The length comes from the table of the tempo.
     ld a, b                                       ; $5553
     and $0f                                       ; $5554
     ld c, a                                       ; $5556
@@ -5700,6 +5790,8 @@ Snd_Trk_FetchOp::
     pop hl                                        ; $5564
     dec l                                         ; $5565
     ld [hl+], a                                   ; $5566
+
+    ; The note that follows.
     call Snd_Trk_PtrInc                           ; $5567
     call Snd_Trk_FetchByte                        ; $556A
 
@@ -5922,6 +6014,7 @@ jr_00f_563c:
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Trk_Next (1F:56DF, 37 bytes, masked match)
 Snd_Trk_Next::
+    ; The next track, 16 bytes further.
     ld de, wSndCurTrack                           ; $5641
     ld a, [de]                                    ; $5644
     cp $04                                        ; $5645
@@ -5935,6 +6028,7 @@ Snd_Trk_Next::
     jp Jump_00f_5520                              ; $564F
 
 
+    ; All done: the clocks of the vibrato.
 jr_00f_5652:
     ld hl, wSndTrack1 + $e                        ; $5652
     inc [hl]                                      ; $5655

@@ -338,6 +338,7 @@ Link_AnimateLamps::
     and a                                         ; $41D1
     jr nz, jr_007_41e6                            ; $41D2
 
+    ; SEND: the "go" frames of its two pictures, from tick 0.
     ld a, $08                                     ; $41D4
     ld [wLinkAnimIdxA + $1], a                    ; $41D6
     ld a, $15                                     ; $41D9
@@ -348,6 +349,7 @@ Link_AnimateLamps::
     ret                                           ; $41E5
 
 
+    ; RECEIVE: the same for the other side.
 jr_007_41e6:
     ld a, $06                                     ; $41E6
     ld [wLinkAnimIdxA], a                         ; $41E8
@@ -410,6 +412,7 @@ Link_AnimateStep3::
     and a                                         ; $4234
     jr nz, jr_007_424d                            ; $4235
 
+    ; SEND: its strip, until its last frame.
     ld a, [wLinkAnim3Frame]                       ; $4237
     cp $15                                        ; $423A
     jr z, jr_007_4263                             ; $423C
@@ -418,6 +421,7 @@ Link_AnimateStep3::
     ret                                           ; $424C
 
 
+    ; RECEIVE: the same.
 jr_007_424d:
     ld a, [wLinkAnim2Frame]                       ; $424D
     cp $12                                        ; $4250
@@ -427,6 +431,7 @@ jr_007_424d:
     ret                                           ; $4262
 
 
+    ; The last frame: PRESS A.
 jr_007_4263:
     farcopy Vram_CopyFromBank, Map_23_7A60_Link_DrawPressAText, $9820, $00a0 ; $4263
     ret                                           ; $4271
@@ -446,6 +451,7 @@ jr_007_4263:
 ; ================================================================================================================
 ; C: Left -> D5F5 = 0; Right -> D5F5 = 1
 Link_ChooseSendReceive::
+    ; Left or Right.
     ldh a, [hKeysNew]                             ; $4272
     bit PADB_LEFT, a                              ; $4274
     jr z, jr_007_427b                             ; $4276
@@ -459,6 +465,7 @@ jr_007_427b:
 
     ld a, $01                                     ; $427E
 
+    ; No change: nothing to do.
 jr_007_4280:
     ld hl, wSavedDc52                             ; $4280
     cp [hl]                                       ; $4283
@@ -469,6 +476,7 @@ jr_007_4280:
     and a                                         ; $428D
     jr nz, jr_007_42b0                            ; $428E
 
+    ; SEND: its picture moves, the other one rests.
     ld a, $0a                                     ; $4290
     ld [wLinkAnim2Frame], a                       ; $4292
     ld a, $10                                     ; $4295
@@ -480,6 +488,7 @@ jr_007_4280:
     ret                                           ; $42AF
 
 
+    ; RECEIVE: the reverse.
 jr_007_42b0:
     ld a, $0e                                     ; $42B0
     ld [wLinkAnim2Frame], a                       ; $42B2
@@ -566,6 +575,7 @@ Link_DrawAnimators::
 ; ================================================================================================================
 ; C
 Link_DrawAnimatorSlot::
+    ; Up to two sprite lists for this frame.
     push de                                       ; $4329
     ld a, e                                       ; $432A
     sla a                                         ; $432B
@@ -580,11 +590,14 @@ Link_DrawAnimatorSlot::
     ld a, [hl+]                                   ; $433A
     and a                                         ; $433B
     call nz, Oam_AddMeta_B01_5D2B                 ; $433C
+
+    ; Has the frame lasted long enough?
     pop de                                        ; $433F
     ld a, d                                       ; $4340
     cp [hl]                                       ; $4341
     jr c, jr_007_4352                             ; $4342
 
+    ; The next record, or the one named after an $FF.
     inc hl                                        ; $4344
     ld a, [hl+]                                   ; $4345
     cp $ff                                        ; $4346
@@ -636,6 +649,7 @@ Mode0E_State02_MessageStrip::
     and a                                         ; $439F
     jr nz, jr_007_43b5                            ; $43A0
 
+    ; SEND.
     ld a, $0a                                     ; $43A2
     ld [wMsgStripSel], a                          ; $43A4
     ld a, $04                                     ; $43A7
@@ -646,6 +660,7 @@ Mode0E_State02_MessageStrip::
     ret                                           ; $43B4
 
 
+    ; RECEIVE.
 jr_007_43b5:
     ld a, $0e                                     ; $43B5
     ld [wMsgStripSel], a                          ; $43B7
@@ -776,6 +791,7 @@ Mode0E_State05_InitiatorConfirmSend::
     bit PADB_A, a                                 ; $44C2
     jr z, jr_007_44db                             ; $44C4
 
+    ; A: on to the transfer.
     screen_off                                    ; $44C6
     stat_irq_off                                  ; $44CC
     next_state                                    ; $44D6
@@ -786,6 +802,7 @@ jr_007_44db:
     bit 1, a                                      ; $44DB
     ret z                                         ; $44DD
 
+    ; B: another photo.
     screen_off                                    ; $44DE
     stat_irq_off                                  ; $44E4
     set_state STATE_0E_MESSAGE_STRIP              ; $44EE
@@ -809,6 +826,7 @@ jr_007_44db:
 ; in 2 runs: 0E:06 x4; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage
 ; run and at most a quarter of its Japanese instructions are unpaired
 Mode0E_State06_ExchangeSetup::
+    ; Display; bars and lamps at their start.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $44F4
     ldh [hLcdcShadow], a                          ; $44F6
     xor a                                         ; $44F8
@@ -816,11 +834,15 @@ Mode0E_State06_ExchangeSetup::
     ld [wLinkBarPhase], a                         ; $44FC
     ld [wLinkLampScript], a                       ; $44FF
     ld [wLinkLampScript + $1], a                  ; $4502
+
+    ; Tiles and maps.
     farcopy Mem_CopyFromBank, Gfx_15_6C00_Mode0E_State06_ExchangeSetup, $9000, $0800 ; $4505
     farcopy Mem_CopyFromBank, Gfx_15_7400_Mode0E_State06_ExchangeSetup, $8800, $0800 ; $4513
     farcopy Mem_CopyFromBank, Gfx_15_7C00_Mode0E_State06_ExchangeSetup, $8000, $0400 ; $4521
     farcopy Mem_CopyFromBank, Map_24_5180_Mode0E_State06_ExchangeSetup, $9800, $0260 ; $452F
     screen_on                                     ; $453D
+
+    ; Music; the deadline is $0200 = 512 frames.
     play_music MUSIC_LINK_EXCHANGE_SETUP          ; $4546
     call Pal_FadeIn                               ; $454D
     ld a, $00                                     ; $4550
@@ -831,6 +853,7 @@ Mode0E_State06_ExchangeSetup::
     and a                                         ; $455D
     jr nz, jr_007_4574                            ; $455E
 
+    ; SEND: ready at once, the command goes out.
     ld a, [wPhotoIndex]                           ; $4560
     ld [wLnkSlot], a                              ; $4563
     ld a, $01                                     ; $4566
@@ -840,6 +863,7 @@ Mode0E_State06_ExchangeSetup::
     ret                                           ; $4573
 
 
+    ; RECEIVE: the photo is asked for.
 jr_007_4574:
     ld a, [wPhotoIndex]                           ; $4574
     ld [wLnkSlot], a                              ; $4577
@@ -864,6 +888,7 @@ jr_007_4574:
 ; run (tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with the link deadline
 ; disabled (07:4ACE dec [hl] -> nop; without it every BGB-to-BGB run times ...
 Mode0E_State07_ExchangeBarsA::
+    ; The bars move from right to left.
     ld a, $01                                     ; $4583
     ld [wLinkBarDir], a                           ; $4585
     call Link_DrawProgressBars                    ; $4588
@@ -871,6 +896,7 @@ Mode0E_State07_ExchangeBarsA::
     cp $01                                        ; $458E
     jr nz, jr_007_45ab                            ; $4590
 
+    ; A page of thumbnails is there: back to the picker.
     play_sfx3 SFX3_MAIN_MENU_VIEW_ARCADE          ; $4592
     ld bc, $0014                                  ; $4599
     call Wait_Frames                              ; $459C
@@ -879,6 +905,7 @@ Mode0E_State07_ExchangeBarsA::
     ret                                           ; $45AA
 
 
+    ; A photo has started once the index is from 4 to $7F.
 jr_007_45ab:
     ld a, [wLnkIndex + $1]                        ; $45AB
     bit 7, a                                      ; $45AE
@@ -906,6 +933,7 @@ jr_007_45ab:
 ; x1640; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at
 ; most a quarter of its Japanese instructions are unpaired
 Mode0E_State08_ExchangeWaitA::
+    ; The bars move from left to right.
     xor a                                         ; $45B9
     ld [wLinkBarDir], a                           ; $45BA
     call Link_DrawProgressBars                    ; $45BD
@@ -913,12 +941,14 @@ Mode0E_State08_ExchangeWaitA::
     farcall Link_TimeoutTick                      ; $45C2
     jr nz, jr_007_45d7                            ; $45CA
 
+    ; The deadline is over: the error message.
     ld a, $0c                                     ; $45CC
     ld [wResultMsgId], a                          ; $45CE
     set_state STATE_0E_RESULT_PREPARE             ; $45D1
     ret                                           ; $45D6
 
 
+    ; The link has done its work: the next state.
 jr_007_45d7:
     ld a, [wLnkEnded]                             ; $45D7
     and a                                         ; $45DA
@@ -944,12 +974,14 @@ jr_007_45d7:
 ; ================================================================================================================
 ; C: counts the transfer and shows the received picture
 Mode0E_State09_ExchangeDoneA::
+    ; One more transfer, on both sides.
     screen_off                                    ; $45E1
     call Counters_IncTransferred                  ; $45E7
     ld a, [wSavedDc52]                            ; $45EA
     and a                                         ; $45ED
     jr z, jr_007_4606                             ; $45EE
 
+    ; RECEIVE: counted by the sex of the sender, then saved.
     call Counters_IncReceivedBySender             ; $45F0
     ldh [hFarcallAArg], a                         ; $45F3
     farcall Photo_SaveReceived_Far                ; $45F5
@@ -958,10 +990,13 @@ Mode0E_State09_ExchangeDoneA::
     ret                                           ; $4605
 
 
+    ; SEND: the photo leaves the album. First every link that points to it,
 jr_007_4606:
     ld a, [wPhotoIndex]                           ; $4606
     ldh [hFarcallAArg], a                         ; $4609
     farcall Photo_Erase_UnlinkAll_Far             ; $460B
+
+    ; then the photo itself.
     ld a, [wPhotoIndex]                           ; $4613
     ldh [hFarcallAArg], a                         ; $4616
     farcall Photo_Erase_Far                       ; $4618
@@ -985,6 +1020,7 @@ jr_007_4606:
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode0E_State0A_ExchangeSetupB::
+    ; Display; bars and lamps at their start.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $4629
     ldh [hLcdcShadow], a                          ; $462B
     xor a                                         ; $462D
@@ -992,11 +1028,15 @@ Mode0E_State0A_ExchangeSetupB::
     ld [wLinkBarPhase], a                         ; $4631
     ld [wLinkLampScript], a                       ; $4634
     ld [wLinkLampScript + $1], a                  ; $4637
+
+    ; Tiles and maps.
     farcopy Mem_CopyFromBank, Gfx_15_6C00_Mode0E_State06_ExchangeSetup, $9000, $0800 ; $463A
     farcopy Mem_CopyFromBank, Gfx_15_7400_Mode0E_State06_ExchangeSetup, $8800, $0800 ; $4648
     farcopy Mem_CopyFromBank, Gfx_15_7C00_Mode0E_State06_ExchangeSetup, $8000, $0400 ; $4656
     farcopy Mem_CopyFromBank, Map_24_5180_Mode0E_State06_ExchangeSetup, $9800, $0260 ; $4664
     screen_on                                     ; $4672
+
+    ; Music, then the wait for a command.
     play_music MUSIC_LINK_EXCHANGE_SETUP          ; $467B
     call Pal_FadeIn                               ; $4682
     next_state                                    ; $4685
@@ -1093,6 +1133,7 @@ jr_007_46f0:
 ; 2 runs, responder that sends, JP-JP and international initiator; roms/jp_rev_a/experiments/mode_state_wp/): waits
 ; for wLnkHalfDone after a thumbnail page is armed, 180-frame deadline; C: ...
 Mode0E_State0C_ExchangeWaitB::
+    ; The bars move from left to right.
     xor a                                         ; $46F9
     ld [wLinkBarDir], a                           ; $46FA
     call Link_DrawProgressBars                    ; $46FD
@@ -1100,12 +1141,14 @@ Mode0E_State0C_ExchangeWaitB::
     farcall Link_TimeoutTick                      ; $4702
     jr nz, jr_007_4717                            ; $470A
 
+    ; The deadline is over: the error message.
     ld a, $0c                                     ; $470C
     ld [wResultMsgId], a                          ; $470E
     set_state STATE_0E_RESULT_PREPARE             ; $4711
     ret                                           ; $4716
 
 
+    ; The page has gone: the next command.
 jr_007_4717:
     ld a, [wLnkHalfDone]                          ; $4717
     and a                                         ; $471A
@@ -1202,6 +1245,7 @@ Mode0E_State0E_ResponderConfirmSend::
     bit PADB_A, a                                 ; $47FE
     jr z, jr_007_4817                             ; $4800
 
+    ; A: ready to send.
     screen_off                                    ; $4802
     stat_irq_off                                  ; $4808
     next_state                                    ; $4812
@@ -1212,6 +1256,7 @@ jr_007_4817:
     bit 1, a                                      ; $4817
     ret z                                         ; $4819
 
+    ; B: $EF tells the initiator to choose again.
     screen_off                                    ; $481A
     stat_irq_off                                  ; $4820
     ld a, $ef                                     ; $482A
@@ -1254,6 +1299,7 @@ Mode0E_State0F_Ready::
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode0E_State10_ExchangeWaitC::
+    ; The bars move from left to right.
     xor a                                         ; $483E
     ld [wLinkBarDir], a                           ; $483F
     call Link_DrawProgressBars                    ; $4842
@@ -1261,12 +1307,14 @@ Mode0E_State10_ExchangeWaitC::
     farcall Link_TimeoutTick                      ; $4847
     jr nz, jr_007_485c                            ; $484F
 
+    ; The deadline is over: the error message.
     ld a, $0c                                     ; $4851
     ld [wResultMsgId], a                          ; $4853
     set_state STATE_0E_RESULT_PREPARE             ; $4856
     ret                                           ; $485B
 
 
+    ; The link has done its work: the next state.
 jr_007_485c:
     ld a, [wLnkEnded]                             ; $485C
     and a                                         ; $485F
@@ -1290,12 +1338,14 @@ jr_007_485c:
 ; ================================================================================================================
 ; C: counts the transfer and shows the received picture
 Mode0E_State11_ExchangeDoneB::
+    ; One more transfer, on both sides.
     screen_off                                    ; $4866
     call Counters_IncTransferred                  ; $486C
     ld a, [wSavedDc52]                            ; $486F
     and a                                         ; $4872
     jr z, jr_007_488b                             ; $4873
 
+    ; RECEIVE: counted by the sex of the sender, then saved.
     call Counters_IncReceivedBySender             ; $4875
     ldh [hFarcallAArg], a                         ; $4878
     farcall Photo_SaveReceived_Far                ; $487A
@@ -1304,10 +1354,13 @@ Mode0E_State11_ExchangeDoneB::
     ret                                           ; $488A
 
 
+    ; SEND: the photo leaves the album. First every link that points to it,
 jr_007_488b:
     ld a, [wPhotoIndex]                           ; $488B
     ldh [hFarcallAArg], a                         ; $488E
     farcall Photo_Erase_UnlinkAll_Far             ; $4890
+
+    ; then the photo itself.
     ld a, [wPhotoIndex]                           ; $4898
     ldh [hFarcallAArg], a                         ; $489B
     farcall Photo_Erase_Far                       ; $489D
@@ -1378,6 +1431,7 @@ Mode0E_State14_Abort::
 ; and called by nothing: the international screen draws progress bars instead (Link_DrawProgressBars). Dead root,
 ; assembled as code tagged unused; L3: all 33 instructions pair with the ...
 Unused_Link_DrawLamps::
+    ; The step of the script: which lamps are lit.
     ld a, [wLinkLampScript]                       ; $48CB
     sla a                                         ; $48CE
     ld c, a                                       ; $48D0
@@ -1393,14 +1447,19 @@ Unused_Link_DrawLamps::
     ld a, $a6                                     ; $48E5
     bit 1, e                                      ; $48E7
     call nz, Oam_AddMeta_B02_52BD                 ; $48E9
+
+    ; Lamp 3 flickers.
     ld bc, $958c                                  ; $48EC
     ld a, $a7                                     ; $48EF
     call Unused_Link_FlickerLamp3                 ; $48F1
+
+    ; Has the step lasted long enough?
     inc hl                                        ; $48F4
     ld a, [wLinkLampScript + $1]                  ; $48F5
     cp [hl]                                       ; $48F8
     jr c, jr_007_4908                             ; $48F9
 
+    ; The next step, or the first after the last one.
     inc hl                                        ; $48FB
     ld a, [hl]                                    ; $48FC
     inc a                                         ; $48FD
@@ -1608,6 +1667,7 @@ jr_007_49b0:
 ; ================================================================================================================
 ; C: received photos: counter chosen by the sender gender bit (CFFF bit 0)
 Counters_IncReceivedBySender::
+    ; The first counter: bit 0 of the sender's byte.
     ldh [hFarcallAArg], a                         ; $49D4
     farcall Counters_Load_Far                     ; $49D6
     ld hl, wCntRecvA                              ; $49DE
@@ -1617,12 +1677,14 @@ Counters_IncReceivedBySender::
     bit 0, b                                      ; $49E6
     jr z, jr_007_49f1                             ; $49E8
 
+    ; It stops at 99.
     cp $99                                        ; $49EA
     jr z, jr_007_49f1                             ; $49EC
 
     add $01                                       ; $49EE
     daa                                           ; $49F0
 
+    ; The second counter: bit 1.
 jr_007_49f1:
     ld [hl+], a                                   ; $49F1
     ld a, [hl]                                    ; $49F2
@@ -1635,6 +1697,7 @@ jr_007_49f1:
     add $01                                       ; $49FB
     daa                                           ; $49FD
 
+    ; Back to the save RAM.
 jr_007_49fe:
     ld [hl], a                                    ; $49FE
     ldh [hFarcallAArg], a                         ; $49FF
@@ -1655,6 +1718,7 @@ jr_007_49fe:
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label
 ; Unused_Link_DrawPhotoNumber (07:4A4D) is I; non-use cannot be proven
 Unused_Link_DrawPhotoNumber::
+    ; Tens in C, units in A.
     ld c, $00                                     ; $4A0A
     ld a, [wPhotoIndex]                           ; $4A0C
     inc a                                         ; $4A0F
@@ -1667,6 +1731,7 @@ jr_007_4a10:
     inc c                                         ; $4A16
     jr jr_007_4a10                                ; $4A17
 
+    ; The digit of the units, two tiles.
 jr_007_4a19:
     push bc                                       ; $4A19
     ld c, a                                       ; $4A1A
@@ -1680,6 +1745,8 @@ jr_007_4a19:
     ld de, $8720                                  ; $4A29
     ld bc, $0020                                  ; $4A2C
     call Vram_CopyFromBank                        ; $4A2F
+
+    ; The digit of the tens.
     pop bc                                        ; $4A32
     ld b, $00                                     ; $4A33
     swap c                                        ; $4A35
@@ -1707,6 +1774,7 @@ jr_007_4a19:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:05 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Link_DrawAbortJitter::
+    ; A new random shake every second frame.
     ldh a, [hFrameCounter]                        ; $4A4B
     and $01                                       ; $4A4D
     jr nz, jr_007_4a5d                            ; $4A4F
@@ -1716,6 +1784,7 @@ Link_DrawAbortJitter::
     call Rng_Next                                 ; $4A57
     ld [wJitterY], a                              ; $4A5A
 
+    ; The upper half of the picture.
 jr_007_4a5d:
     ld a, [wJitterX]                              ; $4A5D
     and $01                                       ; $4A60
@@ -1727,6 +1796,8 @@ jr_007_4a5d:
     ld c, a                                       ; $4A6C
     ld a, $5f                                     ; $4A6D
     call Oam_AddMeta_B02_52BD                     ; $4A6F
+
+    ; The lower half.
     ld a, [wJitterX]                              ; $4A72
     and $01                                       ; $4A75
     add $79                                       ; $4A77
@@ -1804,6 +1875,7 @@ Counters_IncTransferred::
 ; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
 ; link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5340 (Mode0E paths jr_007_4622 / jr_007_48C6)
 Link_ShowScreenA::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4AB6
     ldh [hLcdcShadow], a                          ; $4AB8
     ld a, DMGPAL_0123_NORMAL                      ; $4ABA
@@ -1813,6 +1885,8 @@ Link_ShowScreenA::
     xor a                                         ; $4AC5
     ldh [hScxShadow], a                           ; $4AC6
     ldh [hScyShadow], a                           ; $4AC8
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_1C_5E60_Link_ShowScreenA, $9000, $0800 ; $4ACA
     farcopy Mem_CopyFromBank, Gfx_1C_6660_Link_ShowScreenA, $8800, $0700 ; $4AD8
     farcopy Mem_CopyFromBank, Gfx_1C_6D50_Link_ShowScreenB, $8ff0, $0010 ; $4AE6
@@ -1820,6 +1894,7 @@ Link_ShowScreenA::
     screen_on                                     ; $4B02
     call Pal_FadeIn                               ; $4B0B
 
+    ; Any key.
 jr_007_4b0e:
     rst Rst08_WaitVBlank                          ; $4B0E
     ldh a, [hKeysNew]                             ; $4B0F
@@ -1844,6 +1919,7 @@ jr_007_4b0e:
 ; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
 ; link result screen B: the same tiles and map 26:6540 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
 Link_ShowScreenB::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4B1B
     ldh [hLcdcShadow], a                          ; $4B1D
     ld a, DMGPAL_0123_NORMAL                      ; $4B1F
@@ -1853,6 +1929,8 @@ Link_ShowScreenB::
     xor a                                         ; $4B2A
     ldh [hScxShadow], a                           ; $4B2B
     ldh [hScyShadow], a                           ; $4B2D
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_1C_5E60_Link_ShowScreenA, $9000, $0800 ; $4B2F
     farcopy Mem_CopyFromBank, Gfx_1C_6660_Link_ShowScreenA, $8800, $0700 ; $4B3D
     farcopy Mem_CopyFromBank, Gfx_1C_6D50_Link_ShowScreenB, $8ff0, $0010 ; $4B4B
@@ -1860,6 +1938,7 @@ Link_ShowScreenB::
     screen_on                                     ; $4B67
     call Pal_FadeIn                               ; $4B70
 
+    ; Any key.
 jr_007_4b73:
     rst Rst08_WaitVBlank                          ; $4B73
     ldh a, [hKeysNew]                             ; $4B74
@@ -1938,6 +2017,7 @@ Unused_Link_SumSlotBuffer::
     ld bc, $1000                                  ; $4BAA
     ld de, $0000                                  ; $4BAD
 
+    ; D: the sum. E: the XOR.
 jr_007_4bb0:
     ld a, d                                       ; $4BB0
     add [hl]                                      ; $4BB1
@@ -1951,6 +2031,7 @@ jr_007_4bb0:
     inc hl                                        ; $4BB9
     jr nz, jr_007_4bb0                            ; $4BBA
 
+    ; Kept for the debug screen.
     ld a, e                                       ; $4BBC
     ld [wUnusedLinkBufXor], a                     ; $4BBD
     ld a, d                                       ; $4BC0
@@ -2154,6 +2235,7 @@ jr_007_4cb2:
 ; ================================================================================================================
 ; C
 LinkPick_Substate1_Browse::
+    ; B was pressed before: the exit waits for the other camera's $EF.
     ld a, [wLinkCancelLatch]                      ; $4CB9
     and a                                         ; $4CBC
     jr z, jr_007_4cd5                             ; $4CBD
@@ -2162,6 +2244,7 @@ LinkPick_Substate1_Browse::
     cp $ef                                        ; $4CC2
     jr nz, jr_007_4d12                            ; $4CC4
 
+    ; It is there: exit with 2.
     ld a, $02                                     ; $4CC6
     ld [wAbResult], a                             ; $4CC8
     call LinkPick_DrawCursor                      ; $4CCB
@@ -2175,6 +2258,7 @@ jr_007_4cd5:
     cp PADF_B                                     ; $4CD7
     jr nz, jr_007_4cf3                            ; $4CD9
 
+    ; B: $EF goes out as the command.
     play_sfx1 SFX1_KEY_B                          ; $4CDB
     ld a, $ef                                     ; $4CE2
     ld [wLnkCmdTx], a                             ; $4CE4
@@ -2189,6 +2273,7 @@ jr_007_4cf3:
     cp PADF_A                                     ; $4CF5
     jr nz, jr_007_4d12                            ; $4CF7
 
+    ; A on a photo: exit with 1. On an empty place: nothing.
     ld [wAbResult], a                             ; $4CF9
     call LinkPick_NoPhotoHere                     ; $4CFC
     jr c, jr_007_4d12                             ; $4CFF
@@ -2200,6 +2285,7 @@ jr_007_4cf3:
     jp Far_Call_Return                            ; $4D0F
 
 
+    ; The cursor and the D-pad.
 jr_007_4d12:
     call LinkPick_DrawCursor                      ; $4D12
     call LinkPick_Navigate                        ; $4D15
@@ -2223,11 +2309,13 @@ LinkPick_Substate2_Exit::
     and $01                                       ; $4D1E
     jr nz, jr_007_4d2f                            ; $4D20
 
+    ; B: out at once.
     screen_off                                    ; $4D22
     next_state                                    ; $4D28
     jp Far_Call_Return                            ; $4D2C
 
 
+    ; A: the cursor closes on the photo, 4 pictures of 9 frames.
 jr_007_4d2f:
     ld b, $04                                     ; $4D2F
 
@@ -2248,6 +2336,7 @@ jr_007_4d33:
     dec b                                         ; $4D43
     jr nz, jr_007_4d31                            ; $4D44
 
+    ; Then out.
     screen_off                                    ; $4D46
     next_state                                    ; $4D4C
     jp Far_Call_Return                            ; $4D50
@@ -2265,6 +2354,7 @@ jr_007_4d33:
 ; ================================================================================================================
 ; C
 LinkPick_DrawCursor::
+    ; One of the 8 places of the page.
     ld a, [wPhotoIndex]                           ; $4D53
     and $07                                       ; $4D56
     sla a                                         ; $4D58
@@ -2432,6 +2522,7 @@ LinkPick_Navigate_Tbl4E1A::
 ; ================================================================================================================
 ; C
 LinkPick_ReadDirection::
+    ; Left.
     ldh a, [hKeysNewRepeat]                       ; $4E92
     bit PADB_LEFT, a                              ; $4E94
     jr z, jr_007_4ea3                             ; $4E96
@@ -2440,6 +2531,7 @@ LinkPick_ReadDirection::
     ld a, $01                                     ; $4E9F
     jr jr_007_4ecd                                ; $4EA1
 
+    ; Right.
 jr_007_4ea3:
     bit 4, a                                      ; $4EA3
     jr z, jr_007_4eb2                             ; $4EA5
@@ -2448,6 +2540,7 @@ jr_007_4ea3:
     ld a, $02                                     ; $4EAE
     jr jr_007_4ecd                                ; $4EB0
 
+    ; Up.
 jr_007_4eb2:
     bit 6, a                                      ; $4EB2
     jr z, jr_007_4ec1                             ; $4EB4
@@ -2456,6 +2549,7 @@ jr_007_4eb2:
     ld a, $03                                     ; $4EBD
     jr jr_007_4ecd                                ; $4EBF
 
+    ; Down.
 jr_007_4ec1:
     bit 7, a                                      ; $4EC1
     ret z                                         ; $4EC3
@@ -2463,6 +2557,7 @@ jr_007_4ec1:
     play_sfx1 SFX1_KEY_UP_DOWN                    ; $4EC4
     ld a, $04                                     ; $4ECB
 
+    ; Not zero: a direction.
 jr_007_4ecd:
     and a                                         ; $4ECD
     ret                                           ; $4ECE
@@ -2548,6 +2643,7 @@ LinkPick_ClearThumbSlot::
 ; ================================================================================================================
 ; C
 LinkPick_LoadPageThumbs::
+    ; 8 places, from the first photo of the page.
     ld de, $9000                                  ; $4F0A
     and $18                                       ; $4F0D
     ld c, a                                       ; $4F0F
@@ -2561,9 +2657,11 @@ jr_007_4f12:
     cp [hl]                                       ; $4F18
     jr c, jr_007_4f37                             ; $4F19
 
+    ; No photo here: is it one of the 30 slots?
     cp $1e                                        ; $4F1B
     jr c, jr_007_4f2a                             ; $4F1D
 
+    ; No (30 and 31): blank.
     ld l, e                                       ; $4F1F
     ld h, d                                       ; $4F20
     xor a                                         ; $4F21
@@ -2571,6 +2669,7 @@ jr_007_4f12:
     call Vram_FillViaVBlank                       ; $4F25
     jr jr_007_4f40                                ; $4F28
 
+    ; Yes: the empty frame.
 jr_007_4f2a:
     ld a, BANK(Src_13_6400_PhotoPicker_LoadPageThumbs); $4F2A
     ld hl, Src_13_6400_PhotoPicker_LoadPageThumbs ; $4F2C
@@ -2578,6 +2677,7 @@ jr_007_4f2a:
     call Vram_CopyFromBank                        ; $4F32
     jr jr_007_4f40                                ; $4F35
 
+    ; A photo: its thumbnail, from the buffer.
 jr_007_4f37:
     call LinkPick_ThumbBufferAddress              ; $4F37
     ld bc, $0100                                  ; $4F3A
@@ -2606,6 +2706,7 @@ jr_007_4f40:
 ; ================================================================================================================
 ; C
 LinkPick_LoadMessageStrip::
+    ; 3-byte records: address, bank.
     ld a, [wMsgStripSel]                          ; $4F48
     ld e, a                                       ; $4F4B
     sla a                                         ; $4F4C
@@ -2664,6 +2765,7 @@ LinkPick_LoadMessageStrip_Gfx4F67::
 ; ================================================================================================================
 ; C
 LinkPick_LoadIcon::
+    ; 3-byte records: address, bank.
     ld a, [wIconSel]                              ; $4F94
     ld e, a                                       ; $4F97
     sla a                                         ; $4F98
@@ -2728,6 +2830,7 @@ LinkPick_LoadPhotoIndex::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 LinkPick_PageTilesRight::
+    ; The first tile.
     push af                                       ; $4FCB
     and $18                                       ; $4FCC
     sla a                                         ; $4FCE
@@ -2739,6 +2842,8 @@ LinkPick_PageTilesRight::
     ld de, $8df0                                  ; $4FD9
     ld bc, $0010                                  ; $4FDC
     call Vram_CopyFromBank                        ; $4FDF
+
+    ; The second one: the last page looks different.
     pop af                                        ; $4FE2
     and $20                                       ; $4FE3
     srl a                                         ; $4FE5
@@ -2777,6 +2882,7 @@ Unused_LinkPick_LoadPhotoIndexB::
 ; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
 ; two page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
 LinkPick_PageTilesLeft::
+    ; The first tile.
     push af                                       ; $4FFD
     and $18                                       ; $4FFE
     sla a                                         ; $5000
@@ -2788,6 +2894,8 @@ LinkPick_PageTilesLeft::
     ld de, $8ed0                                  ; $500B
     ld bc, $0010                                  ; $500E
     call Vram_CopyFromBank                        ; $5011
+
+    ; The second one: the last page looks different.
     pop af                                        ; $5014
     and $20                                       ; $5015
     srl a                                         ; $5017
@@ -2815,21 +2923,28 @@ LinkPick_PageTilesLeft::
 ; ================================================================================================================
 ; C
 LinkPick_PageTurnNext::
+    ; The tab of the page that leaves; the first frame of the turn.
     ld a, [wPickerCursorTarget]                   ; $502C
     call LinkPick_PageTilesLeft                   ; $502F
     farcopy Vram_CopyFromBank, Map_27_5C10_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $5032
+
+    ; The next page is asked for and loaded under the turning one.
     rst Rst08_WaitVBlank                          ; $5040
     ld a, [wPickerCursorTarget]                   ; $5041
     call LinkPick_RequestRemotePage               ; $5044
     ld a, [wPickerCursorTarget]                   ; $5047
     call LinkPick_LoadPageThumbs                  ; $504A
     rst Rst08_WaitVBlank                          ; $504D
+
+    ; Four more frames.
     farcopy Vram_CopyFromBank, Map_27_5A10_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $504E
     rst Rst08_WaitVBlank                          ; $505C
     farcopy Vram_CopyFromBank, Map_27_6010_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $505D
     rst Rst08_WaitVBlank                          ; $506B
     farcopy Vram_CopyFromBank, Map_1E_7E00_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $506C
     rst Rst08_WaitVBlank                          ; $507A
+
+    ; The tab of the new page, then the flat page again.
     farcopy Vram_CopyFromBank, Map_27_5E10_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $507B
     rst Rst08_WaitVBlank                          ; $5089
     ld a, [wPickerCursorTarget]                   ; $508A
@@ -2851,18 +2966,23 @@ LinkPick_PageTurnNext::
 ; ================================================================================================================
 ; C
 LinkPick_PageTurnPrev::
+    ; Both tabs; the first frame of the turn, backwards.
     ld a, [wPickerCursorTarget]                   ; $50A0
     call LinkPick_PageTilesLeft                   ; $50A3
     farcopy Vram_CopyFromBank, Map_27_5E10_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $50A6
     rst Rst08_WaitVBlank                          ; $50B4
     ld a, [wPickerCursorTarget]                   ; $50B5
     call LinkPick_PageTilesRight                  ; $50B8
+
+    ; Three more frames.
     farcopy Vram_CopyFromBank, Map_1E_7E00_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $50BB
     rst Rst08_WaitVBlank                          ; $50C9
     farcopy Vram_CopyFromBank, Map_27_6010_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $50CA
     rst Rst08_WaitVBlank                          ; $50D8
     farcopy Vram_CopyFromBank, Map_27_5A10_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $50D9
     rst Rst08_WaitVBlank                          ; $50E7
+
+    ; The last one, then the page is asked for and loaded.
     farcopy Vram_CopyFromBank, Map_27_5C10_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $50E8
     rst Rst08_WaitVBlank                          ; $50F6
     ld a, [wPickerCursorTarget]                   ; $50F7
@@ -2870,6 +2990,8 @@ LinkPick_PageTurnPrev::
     ld a, [wPickerCursorTarget]                   ; $50FD
     call LinkPick_LoadPageThumbs                  ; $5100
     rst Rst08_WaitVBlank                          ; $5103
+
+    ; The flat page again.
     farcopy Vram_CopyFromBank, Map_24_5500_PhotoPicker_PageTransitionPrev, $9840, $0200 ; $5104
     rst Rst08_WaitVBlank                          ; $5112
     ret                                           ; $5113
@@ -2933,18 +3055,22 @@ LinkPick_RequestRemotePage::
     and a                                         ; $512A
     jr nz, jr_007_5139                            ; $512B
 
+    ; This camera sends: the page is in its own album.
     pop af                                        ; $512D
     ldh [hFarcallAArg], a                         ; $512E
     farcall Album_LoadThumbPage_Far               ; $5130
     ret                                           ; $5138
 
 
+    ; It receives: the page number is A / 8.
 jr_007_5139:
     pop af                                        ; $5139
     srl a                                         ; $513A
     srl a                                         ; $513C
     srl a                                         ; $513E
     ld [wLnkSlot], a                              ; $5140
+
+    ; The request, with a deadline of 180 frames.
     call Link_QueuePageRequest                    ; $5143
     ld a, $b4                                     ; $5146
     ld [wLinkTimeout], a                          ; $5148
@@ -2958,10 +3084,13 @@ jr_007_514f:
 
     ld a, $0c                                     ; $515B
     ld [wResultMsgId], a                          ; $515D
+
+    ; The deadline is over: the error message.
     set_state STATE_0E_RESULT_PREPARE             ; $5160
     ret                                           ; $5165
 
 
+    ; One frame, until the page is there.
 jr_007_5166:
     rst Rst08_WaitVBlank                          ; $5166
     ld a, [wLnkHalfDone]                          ; $5167
@@ -3013,6 +3142,7 @@ Mode02_StateTable::
 ; ================================================================================================================
 ; C
 Mode02_State00_Init::
+    ; Display, palettes, scroll, picture 0 of the face.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $5178
     ldh [hLcdcShadow], a                          ; $517A
     ld a, DMGPAL_0123_NORMAL                      ; $517C
@@ -3024,12 +3154,16 @@ Mode02_State00_Init::
     ldh [hScxShadow], a                           ; $518A
     ldh [hScyShadow], a                           ; $518C
     ld [wBgAnimFrame], a                          ; $518E
+
+    ; Tiles and map.
     ld a, $07                                     ; $5191
     ld [wBgAnimMask], a                           ; $5193
     farcopy Mem_CopyFromBank, Gfx_13_4000_Mode02_State00_Init, $9000, $0800 ; $5196
     farcopy Mem_CopyFromBank, Gfx_13_4800_Mode02_State00_Init, $8800, $0800 ; $51A4
     farcopy Mem_CopyFromBank, Gfx_13_5000_Mode02_State00_Init, $8000, $0800 ; $51B2
     farcopy Mem_CopyFromBank, Map_26_5340_Mode02_State00_Init, $9800, $02c0 ; $51C0
+
+    ; The raster split at line $50.
     ld a, $50                                     ; $51CE
     ldh [hLycShadowSplit1], a                     ; $51D0
     ldh [hSplit2Line], a                          ; $51D2
@@ -3039,6 +3173,8 @@ Mode02_State00_Init::
     set 1, [hl]                                   ; $51DC
     ld a, $01                                     ; $51DE
     ldh [hStatHandlerIndex], a                    ; $51E0
+
+    ; The LCD on, the music.
     screen_on                                     ; $51E2
     play_music MUSIC_VIEW_MENU                    ; $51EB
     call Pal_FadeIn                               ; $51F2
@@ -3058,6 +3194,7 @@ Mode02_State00_Init::
 ; ================================================================================================================
 ; C
 Mode02_State01_Choose::
+    ; Until A or B.
     call ViewMenu_AnimateBackground               ; $51FA
     call ViewMenu_ReadChoice                      ; $51FD
     call ViewMenu_DrawCursor                      ; $5200
@@ -3065,6 +3202,7 @@ Mode02_State01_Choose::
     and PADF_A | PADF_B                           ; $5205
     ret z                                         ; $5207
 
+    ; The key, kept for the next state, with its sound.
     ld [wAbResult], a                             ; $5208
     push af                                       ; $520B
     bit 0, a                                      ; $520C
@@ -3192,6 +3330,7 @@ ViewMenu_TargetModeTbl::
 ; ================================================================================================================
 ; C: Left/Right toggles D5EC
 ViewMenu_ReadChoice::
+    ; Left: choice 0. Right: choice 1.
     ldh a, [hKeysNew]                             ; $52A9
     bit PADB_LEFT, a                              ; $52AB
     jr z, jr_007_52b2                             ; $52AD
@@ -3205,6 +3344,7 @@ jr_007_52b2:
 
     ld a, $01                                     ; $52B6
 
+    ; A sound only on a change.
 jr_007_52b8:
     ld hl, wYesnoH                                ; $52B8
     cp [hl]                                       ; $52BB
@@ -3213,6 +3353,7 @@ jr_007_52b8:
     ld [hl], a                                    ; $52BE
     play_sfx1 SFX1_CURSOR_MOVE                    ; $52BF
 
+    ; The speed of the face: a mask on the frame counter.
 jr_007_52c6:
     ldh a, [hKeysHeld]                            ; $52C6
     ld b, a                                       ; $52C8
@@ -3246,6 +3387,7 @@ jr_007_52d9:
 ; ================================================================================================================
 ; C
 ViewMenu_DrawCursor::
+    ; The place of the choice; one picture every 8 frames.
     ld a, [wYesnoH]                               ; $52DD
     sla a                                         ; $52E0
     ld c, a                                       ; $52E2
@@ -3307,6 +3449,7 @@ ViewMenu_DrawCursor_PtrTbl5306::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 33 replay(s) of the organic corpus, modes 0A (roms/jp_rev_a/experiments/l3_names/)
 ViewMenu_DrawCursorOnce::
+    ; The chosen cursor.
     ld a, [wYesnoH]                               ; $530A
     sla a                                         ; $530D
     ld c, a                                       ; $530F
@@ -3318,6 +3461,8 @@ ViewMenu_DrawCursorOnce::
     ld b, [hl]                                    ; $5318
     ld a, $76                                     ; $5319
     call Oam_AddMeta_B02_52BD                     ; $531B
+
+    ; A second sprite beside it, at line $50.
     dec b                                         ; $531E
     ld c, $50                                     ; $531F
     ld a, $79                                     ; $5321
@@ -3352,6 +3497,7 @@ ViewMenu_DrawCursorOnce_Tbl5327::
 ; ================================================================================================================
 ; C: speed set at 07:5304 from Up/Down (README 16.18)
 ViewMenu_AnimateBackground::
+    ; Not on every frame: the mask is the speed.
     ldh a, [hFrameCounter]                        ; $532B
     ld hl, wBgAnimMask                            ; $532D
     and [hl]                                      ; $5330
@@ -3361,18 +3507,21 @@ ViewMenu_AnimateBackground::
     and a                                         ; $5335
     jr nz, jr_007_5343                            ; $5336
 
+    ; Choice 0: forward.
     ld a, [wBgAnimFrame]                          ; $5338
     inc a                                         ; $533B
     and $07                                       ; $533C
     ld [wBgAnimFrame], a                          ; $533E
     jr jr_007_534c                                ; $5341
 
+    ; Choice 1: backward.
 jr_007_5343:
     ld a, [wBgAnimFrame]                          ; $5343
     dec a                                         ; $5346
     and $07                                       ; $5347
     ld [wBgAnimFrame], a                          ; $5349
 
+    ; The map of this picture.
 jr_007_534c:
     ld c, a                                       ; $534C
     sla a                                         ; $534D
@@ -3454,6 +3603,7 @@ Mode03_StateTable::
 ; ================================================================================================================
 ; C
 Mode03_State00_Init::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $538A
     ldh [hLcdcShadow], a                          ; $538C
     ld a, DMGPAL_0123_NORMAL                      ; $538E
@@ -3464,9 +3614,13 @@ Mode03_State00_Init::
     xor a                                         ; $539B
     ldh [hScxShadow], a                           ; $539C
     ldh [hScyShadow], a                           ; $539E
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_12_7000_Mode03_State00_Init, $9000, $0800 ; $53A0
     farcopy Mem_CopyFromBank, Gfx_12_7800_Mode03_State00_Init, $8800, $0780 ; $53AE
     farcopy Mem_CopyFromBank, Map_23_64C0_Mode03_State00_Init, $9800, $0240 ; $53BC
+
+    ; The LCD on, the music, the cursor.
     screen_on                                     ; $53CA
     play_music MUSIC_SPECIAL_MENU                 ; $53D3
     call SpecialMenu_DrawCursor                   ; $53DA
@@ -3487,6 +3641,7 @@ Mode03_State00_Init::
 ; ================================================================================================================
 ; C
 Mode03_State01_Choose::
+    ; The keys, and the blinking cursor.
     call SpecialMenu_ReadChoice                   ; $53E5
     ldh a, [hFrameCounter]                        ; $53E8
     bit 4, a                                      ; $53EA
@@ -3495,6 +3650,7 @@ Mode03_State01_Choose::
     and PADF_A | PADF_B                           ; $53F1
     ret z                                         ; $53F3
 
+    ; A or B, kept for the next state, each with its sound.
     ld [wAbResult], a                             ; $53F4
     push af                                       ; $53F7
     bit 0, a                                      ; $53F8
@@ -3527,6 +3683,7 @@ Mode03_State02_Leave::
     bit 0, a                                      ; $5411
     jr nz, jr_007_5426                            ; $5413
 
+    ; B: the main menu.
     ld a, MODE_MAIN_MENU                          ; $5415
     ld [wMode], a                                 ; $5417
     set_state STATE_00_INIT                       ; $541A
@@ -3534,6 +3691,7 @@ Mode03_State02_Leave::
     ret                                           ; $5425
 
 
+    ; A: the mode of this choice.
 jr_007_5426:
     ld a, [wYesnoV7]                              ; $5426
     ld e, a                                       ; $5429
@@ -3544,6 +3702,7 @@ jr_007_5426:
     cp MODE_NONE                                  ; $5431
     jr nz, jr_007_543a                            ; $5433
 
+    ; $FF: no mode here, back to the choice. The table has no such entry.
     ld hl, wState                                 ; $5435
     dec [hl]                                      ; $5438
     ret                                           ; $5439
@@ -3553,6 +3712,8 @@ jr_007_543a:
     ld [wMode], a                                 ; $543A
     xor a                                         ; $543D
     ld [wState], a                                ; $543E
+
+    ; The cursor blinks for 20 frames.
     ld b, $14                                     ; $5441
 
 jr_007_5443:
@@ -3598,6 +3759,7 @@ SpecialMenu_ReadChoice::
     bit 6, b                                      ; $545F
     jr z, jr_007_5468                             ; $5461
 
+    ; Up: stops at 0.
     and a                                         ; $5463
     ret z                                         ; $5464
 
@@ -3608,6 +3770,7 @@ jr_007_5468:
     bit 7, b                                      ; $5468
     ret z                                         ; $546A
 
+    ; Down: stops at 1.
     cp $01                                        ; $546B
     ret z                                         ; $546D
 
@@ -3698,12 +3861,15 @@ Mode07_StateTable::
 ; ================================================================================================================
 ; C: score and wave reset; far call
 Mode07_State00_Init::
+    ; Display, palettes.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $54C5
     ldh [hLcdcShadow], a                          ; $54C7
     ld a, DMGPAL_0123_NORMAL                      ; $54C9
     ld [wPaletteTarget], a                        ; $54CB
     ld [wPaletteTarget + $1], a                   ; $54CE
     ld [wPaletteTarget + $2], a                   ; $54D1
+
+    ; Scroll, score and wave at 0; the best score.
     xor a                                         ; $54D4
     ldh [hScxShadow], a                           ; $54D5
     ldh [hScyShadow], a                           ; $54D7
@@ -3713,12 +3879,16 @@ Mode07_State00_Init::
     ld [wShootScoreBcd + $3], a                   ; $54E2
     ld [wShootWaveState], a                       ; $54E5
     ldh [hFarcallAArg], a                         ; $54E8
+
+    ; Tiles and map; the Game Face.
     farcall Counters_Load_Far                     ; $54EA
     farcopy Mem_CopyFromBank, Gfx_21_4000_Mode07_State00_Init, $9000, $0800 ; $54F2
     farcopy Mem_CopyFromBank, Gfx_21_4800_Mode07_State00_Init, $8800, $0400 ; $5500
     farcopy Mem_CopyFromBank, Map_25_55C0_Mode07_State00_Init, $9800, $0240 ; $550E
     ldh [hFarcallAArg], a                         ; $551C
     farcall GameFace_LoadTiles_Far                ; $551E
+
+    ; The LCD on, the score.
     screen_on                                     ; $5526
     xor a                                         ; $552F
     call SpaceFever_AddScore                      ; $5530
@@ -3741,6 +3911,7 @@ Mode07_State00_Init::
 ; ================================================================================================================
 ; C: music $31; field and sprites reset
 Mode07_State01_Start::
+    ; The start music; everything reset.
     play_music MUSIC_SPACE_FEVER_START            ; $553B
     call SpaceFever_ResetGame                     ; $5542
     xor a                                         ; $5545
@@ -3748,6 +3919,8 @@ Mode07_State01_Start::
     ld a, [wShootWaveState]                       ; $5549
     ld a, $00                                     ; $554C
     ld [wShootWaveState], a                       ; $554E
+
+    ; 100 frames of stars before the game.
     call Anim_ClearSlots                          ; $5551
     call SpaceFever_LoadHudTiles                  ; $5554
     ld b, $64                                     ; $5557
@@ -3765,12 +3938,14 @@ jr_007_5559:
     dec b                                         ; $5568
     jr nz, jr_007_5559                            ; $5569
 
+    ; On with the game.
     call SpaceFever_DrawChoiceText                ; $556B
     call SpaceFever_UpdateStars                   ; $556E
     next_state                                    ; $5571
     ret                                           ; $5575
 
 
+    ; B: out.
 jr_007_5576:
     set_state STATE_07_LEAVE                      ; $5576
     ret                                           ; $557B
@@ -3892,6 +4067,7 @@ jr_007_5602:
 ; C: game over: choice menu (wave still drawn). L3 pass: executed in BGB in 8 replay(s) of the organic corpus, modes
 ; 07 (roms/jp_rev_a/experiments/l3_names/)
 Mode07_State03_GameOverMenu::
+    ; The shots and the enemies go on moving; the stars too, except in wave state 9.
     call SpaceFever_DrawShots                     ; $5612
     call SpaceFever_WaveStep                      ; $5615
     call SpaceFever_ReadChoice                    ; $5618
@@ -3899,6 +4075,8 @@ Mode07_State03_GameOverMenu::
     ld a, [wShootWaveState]                       ; $561E
     cp $09                                        ; $5621
     call nz, SpaceFever_UpdateStars               ; $5623
+
+    ; The keys.
     ldh a, [hKeysNew]                             ; $5626
     bit PADB_START, a                             ; $5628
     jr nz, jr_007_5639                            ; $562A
@@ -3913,6 +4091,7 @@ Mode07_State03_GameOverMenu::
     and a                                         ; $5636
     jr nz, jr_007_5645                            ; $5637
 
+    ; Start, or A on "continue": a new game.
 jr_007_5639:
     call Oam_ClearShadow                          ; $5639
     call SpaceFever_DrawChoiceText                ; $563C
@@ -3920,6 +4099,7 @@ jr_007_5639:
     ret                                           ; $5644
 
 
+    ; B, or A on "quit": out.
 jr_007_5645:
     set_state STATE_07_LEAVE                      ; $5645
     ret                                           ; $564A
@@ -3939,6 +4119,7 @@ jr_007_5645:
 ; C: choice menu (Up/Down; A = go; B = leave). L3 pass: executed in BGB in 11 replay(s) of the organic corpus, modes
 ; 07 (roms/jp_rev_a/experiments/l3_names/)
 Mode07_State04_PauseMenu::
+    ; Only the menu and the stars move.
     call SpaceFever_ReadChoice                    ; $564B
     call SpaceFever_DrawChoiceCursor              ; $564E
     call SpaceFever_UpdateStars                   ; $5651
@@ -3953,16 +4134,20 @@ Mode07_State04_PauseMenu::
     and a                                         ; $5660
     jr nz, jr_007_567b                            ; $5661
 
+    ; Start, or A on "continue": on with the game.
 jr_007_5663:
     play_sfx1 SFX1_KEY_B                          ; $5663
     call Oam_ClearShadow                          ; $566A
     call SpaceFever_DrawChoiceText                ; $566D
+
+    ; The third set of boss tiles again: the zero flag is always set here.
     ld c, $02                                     ; $5670
     call z, SpaceFever_LoadBossTilesC             ; $5672
     set_state STATE_07_PLAY                       ; $5675
     ret                                           ; $567A
 
 
+    ; A on "quit": out.
 jr_007_567b:
     play_sfx1 SFX1_SPACE_FEVER_MENU_PICK_GAME     ; $567B
     set_state STATE_07_LEAVE                      ; $5682
@@ -4044,11 +4229,14 @@ Mode07_State07_GotoRun::
 ; ================================================================================================================
 ; C: sprite $60 with bob (5747/5749)
 SpaceFever_DrawChoiceCursor::
+    ; The X of the choice.
     ld a, [wShootChoice]                          ; $56E2
     ld e, a                                       ; $56E5
     ld d, $00                                     ; $56E6
     ld hl, SpaceFever_ChoiceCursorXTbl            ; $56E8
     add hl, de                                    ; $56EB
+
+    ; The next of 12 steps.
     ld b, [hl]                                    ; $56EC
     ld a, [wShootChoiceBob]                       ; $56ED
     ld e, a                                       ; $56F0
@@ -4058,6 +4246,7 @@ SpaceFever_DrawChoiceCursor::
 
     xor a                                         ; $56F6
 
+    ; Up to 24 pixels to the right and back.
 jr_007_56f7:
     ld [wShootChoiceBob], a                       ; $56F7
     ld hl, SpaceFever_DrawChoiceCursor_Tbl570B    ; $56FA
@@ -4109,6 +4298,7 @@ SpaceFever_DrawChoiceCursor_Tbl570B::
 ; ================================================================================================================
 ; C: Up/Down changes shoot_choice
 SpaceFever_ReadChoice::
+    ; Left: 0. Right: 1.
     ldh a, [hKeysNew]                             ; $5717
     bit PADB_LEFT, a                              ; $5719
     jr z, jr_007_5720                             ; $571B
@@ -4122,6 +4312,7 @@ jr_007_5720:
 
     ld a, $01                                     ; $5723
 
+    ; Only a real change is stored and heard.
 jr_007_5725:
     ld hl, wShootChoice                           ; $5725
     cp [hl]                                       ; $5728
@@ -4144,6 +4335,7 @@ jr_007_5725:
 ; ================================================================================================================
 ; C: Left/Right with limits
 SpaceFever_MovePlayer::
+    ; The ship is exploding: no key.
     ld a, [wSpriteAnimFrame]                      ; $5733
     cp $02                                        ; $5736
     ret nc                                        ; $5738
@@ -4153,6 +4345,7 @@ SpaceFever_MovePlayer::
     bit 5, [hl]                                   ; $573F
     jr z, jr_007_5749                             ; $5741
 
+    ; Left: 2 pixels, down to 0.
     and a                                         ; $5743
     ret z                                         ; $5744
 
@@ -4164,6 +4357,7 @@ jr_007_5749:
     bit 4, [hl]                                   ; $5749
     jr z, jr_007_5752                             ; $574B
 
+    ; Right: 2 pixels, up to $50.
     cp $50                                        ; $574D
     ret z                                         ; $574F
 
@@ -4187,6 +4381,7 @@ jr_007_5752:
 ; ================================================================================================================
 ; C
 SpaceFever_DrawPlayer::
+    ; The picture of this frame; 0 = nothing.
     ld a, [wSpriteAnimFrame]                      ; $5756
     sla a                                         ; $5759
     ld c, a                                       ; $575B
@@ -4203,11 +4398,14 @@ SpaceFever_DrawPlayer::
     push hl                                       ; $576D
     and a                                         ; $576E
     call nz, Oam_AddMeta_B01_5D2B                 ; $576F
+
+    ; Has it lasted long enough?
     pop hl                                        ; $5772
     ld a, [wSpriteAnimTick]                       ; $5773
     cp [hl]                                       ; $5776
     jr nz, jr_007_5787                            ; $5777
 
+    ; The next frame, or after an $FF the one it names.
     inc hl                                        ; $5779
     ld a, [hl+]                                   ; $577A
     inc a                                         ; $577B
@@ -4352,6 +4550,7 @@ jr_007_57fc:
 SpaceFever_DrawShots::
     ld de, $0007                                  ; $582A
 
+    ; From slot 7 down to 0; a shot from $FC up is off the screen.
 jr_007_582d:
     ld hl, wShootShotY                            ; $582D
     add hl, de                                    ; $5830
@@ -4359,11 +4558,14 @@ jr_007_582d:
     cp $fc                                        ; $5832
     jr nc, jr_007_584b                            ; $5834
 
+    ; 4 pixels up.
     dec a                                         ; $5836
     dec a                                         ; $5837
     dec a                                         ; $5838
     dec a                                         ; $5839
     ld [hl], a                                    ; $583A
+
+    ; Its sprite.
     ld c, a                                       ; $583B
     ld hl, wShootShotX                            ; $583C
     add hl, de                                    ; $583F
@@ -4395,10 +4597,12 @@ jr_007_584b:
 ; ================================================================================================================
 ; C: sprite $61; sound $0E
 SpaceFever_DrawHitFlash::
+    ; Is there a flash?
     ld a, [wShootFlashTimer]                      ; $5851
     and a                                         ; $5854
     ret z                                         ; $5855
 
+    ; 10 frames after the start: its sound.
     dec a                                         ; $5856
     ld [wShootFlashTimer], a                      ; $5857
     cp $23                                        ; $585A
@@ -4406,6 +4610,7 @@ SpaceFever_DrawHitFlash::
 
     play_sfx1 SFX1_CHOOSE_D                       ; $585E
 
+    ; The sprite, where the enemy was hit.
 jr_007_5865:
     ld a, [wShootFlashXy]                         ; $5865
     add $48                                       ; $5868
@@ -4817,6 +5022,7 @@ jr_007_5a23:
 ; ================================================================================================================
 ; C
 SpaceFever_Wave0_Play::
+    ; Hits, moves, drawings, for the 3 targets.
     call SpaceFever_Wave0_ReapKilled              ; $5A56
     ld bc, wMotionPath                            ; $5A59
     ld de, $0002                                  ; $5A5C
@@ -4824,11 +5030,15 @@ SpaceFever_Wave0_Play::
     ld bc, SpaceFever_Wave0_Play_Tbl5AE2          ; $5A62
     ld de, $0002                                  ; $5A65
     call SpaceFever_DrawEnemies                   ; $5A68
+
+    ; A target shot: its game. All three gone: a new pass.
     call SpaceFever_Wave0_CheckTargetHit          ; $5A6B
     ld a, [wShootFinishedMask]                    ; $5A6E
     and $07                                       ; $5A71
     cp $07                                        ; $5A73
     call z, SpaceFever_ResetEnemies               ; $5A75
+
+    ; The wave is over: the next one.
     ld hl, wShootWaveDone                         ; $5A78
     bit 0, [hl]                                   ; $5A7B
     ret z                                         ; $5A7D
@@ -4854,12 +5064,14 @@ SpaceFever_Wave0_Play::
 SpaceFever_Wave0_ReapKilled::
     ld de, $0002                                  ; $5A8B
 
+    ; Was this one hit?
 jr_007_5a8e:
     ld hl, wShootEnemyState                       ; $5A8E
     add hl, de                                    ; $5A91
     bit 0, [hl]                                   ; $5A92
     jr z, jr_007_5ab6                             ; $5A94
 
+    ; Bit 0 moves to bit 1: counted only once. Bit 7, the double shot, goes to the carry.
     sla [hl]                                      ; $5A96
     push af                                       ; $5A98
     ld hl, wSpriteAnimFrame + $2                  ; $5A99
@@ -4868,6 +5080,8 @@ jr_007_5a8e:
     ld hl, wSpriteAnimTick + $2                   ; $5A9F
     add hl, de                                    ; $5AA2
     ld [hl], $00                                  ; $5AA3
+
+    ; The points, twice as many for a double shot.
     pop af                                        ; $5AA5
     ld a, $00                                     ; $5AA6
     jr nc, jr_007_5aac                            ; $5AA8
@@ -4898,6 +5112,7 @@ jr_007_5ab6:
 ; ================================================================================================================
 ; C: $D502/$D503/$D504 = $0A selects mode $20/$1F/$21 (state 6/5/7)
 SpaceFever_Wave0_CheckTargetHit::
+    ; Target 0: BALL.
     ld a, [wSpriteAnimFrame + $2]                 ; $5ABC
     cp $0a                                        ; $5ABF
     jr nz, jr_007_5ac9                            ; $5AC1
@@ -4906,6 +5121,7 @@ SpaceFever_Wave0_CheckTargetHit::
     ret                                           ; $5AC8
 
 
+    ; Target 1: D.J.
 jr_007_5ac9:
     ld a, [wSpriteAnimFrame + $3]                 ; $5AC9
     cp $0a                                        ; $5ACC
@@ -4915,6 +5131,7 @@ jr_007_5ac9:
     ret                                           ; $5AD5
 
 
+    ; Target 2: RUN!
 jr_007_5ad6:
     ld a, [wSpriteAnimFrame + $4]                 ; $5AD6
     cp $0a                                        ; $5AD9
@@ -4951,12 +5168,15 @@ SpaceFever_Wave0_Play_Tbl5AE2::
 ; ================================================================================================================
 ; C
 SpaceFever_Wave1_Init::
+    ; Two enemies, from line 0; the length of their path.
     xor a                                         ; $5AFA
     ld [wShootEnemyBaseY], a                      ; $5AFB
     ld [wShootEnemyBaseY + $1], a                 ; $5AFE
     ld a, [SpaceFever_Wave1_Init_Tbl5B44 + $8]    ; $5B01
     ld [wShootPathEnd], a                         ; $5B04
     ld [wShootPathEnd + $1], a                    ; $5B07
+
+    ; Their speed, by round.
     ld a, [wShootRound]                           ; $5B0A
     ld c, a                                       ; $5B0D
     ld b, $00                                     ; $5B0E
@@ -4965,14 +5185,20 @@ SpaceFever_Wave1_Init::
     ld a, [hl]                                    ; $5B14
     ld [wShootPathSpeed], a                       ; $5B15
     ld [wShootPathSpeed + $1], a                  ; $5B18
+
+    ; The second follows the mirror image of the path.
     xor a                                         ; $5B1B
     ld [wShootPathMirror], a                      ; $5B1C
     xor $ff                                       ; $5B1F
     ld [wShootPathMirror + $1], a                 ; $5B21
+
+    ; The path itself.
     call SpaceFever_Wave1_RandomBase              ; $5B24
     ld hl, SpaceFever_Wave1_Init_Tbl5B4D          ; $5B27
     ld de, wMotionPath                            ; $5B2A
     call SpaceFever_DecodePath                    ; $5B2D
+
+    ; No bullets; the flags of the wave at 0.
     call SpaceFever_ClearBullets                  ; $5B30
     ld a, $02                                     ; $5B33
     ld [wShootWaveEnemies], a                     ; $5B35
@@ -5103,6 +5329,7 @@ jr_007_5c51:
 ; ================================================================================================================
 ; C
 SpaceFever_Wave1_Play::
+    ; Hits, moves, drawings, for the 2 enemies.
     call SpaceFever_Wave1_ReapKilled              ; $5C7B
     ld bc, wMotionPath                            ; $5C7E
     ld de, $0001                                  ; $5C81
@@ -5110,10 +5337,14 @@ SpaceFever_Wave1_Play::
     ld bc, SpaceFever_Wave1_Play_Tbl5CD7          ; $5C87
     ld de, $0001                                  ; $5C8A
     call SpaceFever_DrawEnemies                   ; $5C8D
+
+    ; Both gone: a new pass, from a random place.
     ld a, [wShootFinishedMask]                    ; $5C90
     and $03                                       ; $5C93
     cp $03                                        ; $5C95
     call z, SpaceFever_Wave1_RandomBase           ; $5C97
+
+    ; The wave is over: the next one.
     ld hl, wShootWaveDone                         ; $5C9A
     bit 0, [hl]                                   ; $5C9D
     ret z                                         ; $5C9F
@@ -5136,12 +5367,14 @@ SpaceFever_Wave1_Play::
 SpaceFever_Wave1_ReapKilled::
     ld de, $0001                                  ; $5CA6
 
+    ; Was this one hit?
 jr_007_5ca9:
     ld hl, wShootEnemyState                       ; $5CA9
     add hl, de                                    ; $5CAC
     bit 0, [hl]                                   ; $5CAD
     jr z, jr_007_5cd1                             ; $5CAF
 
+    ; Bit 0 moves to bit 1: counted only once. Bit 7, the double shot, goes to the carry.
     sla [hl]                                      ; $5CB1
     push af                                       ; $5CB3
     ld hl, wSpriteAnimFrame + $2                  ; $5CB4
@@ -5150,6 +5383,8 @@ jr_007_5ca9:
     ld hl, wSpriteAnimTick + $2                   ; $5CBA
     add hl, de                                    ; $5CBD
     ld [hl], $00                                  ; $5CBE
+
+    ; The points, twice as many for a double shot.
     pop af                                        ; $5CC0
     ld a, $05                                     ; $5CC1
     jr nc, jr_007_5cc7                            ; $5CC3
@@ -5195,12 +5430,15 @@ SpaceFever_Wave1_Play_Tbl5CD7::
 ; ================================================================================================================
 ; C
 SpaceFever_Wave2_Init::
+    ; Two enemies, from line 0; the length of their path.
     xor a                                         ; $5CE3
     ld [wShootEnemyBaseY], a                      ; $5CE4
     ld [wShootEnemyBaseY + $1], a                 ; $5CE7
     ld a, [SpaceFever_Wave2_Init_Tbl5D2D + $8]    ; $5CEA
     ld [wShootPathEnd], a                         ; $5CED
     ld [wShootPathEnd + $1], a                    ; $5CF0
+
+    ; Their speed, by round.
     ld a, [wShootRound]                           ; $5CF3
     ld c, a                                       ; $5CF6
     ld b, $00                                     ; $5CF7
@@ -5209,14 +5447,20 @@ SpaceFever_Wave2_Init::
     ld a, [hl]                                    ; $5CFD
     ld [wShootPathSpeed], a                       ; $5CFE
     ld [wShootPathSpeed + $1], a                  ; $5D01
+
+    ; The second follows the mirror image of the path.
     xor a                                         ; $5D04
     ld [wShootPathMirror], a                      ; $5D05
     xor $ff                                       ; $5D08
     ld [wShootPathMirror + $1], a                 ; $5D0A
+
+    ; The path itself.
     call SpaceFever_Wave2_RandomBase              ; $5D0D
     ld hl, SpaceFever_Wave2_Init_Tbl5D36          ; $5D10
     ld de, wMotionPath                            ; $5D13
     call SpaceFever_DecodePath                    ; $5D16
+
+    ; No bullets; the flags of the wave at 0.
     call SpaceFever_ClearBullets                  ; $5D19
     ld a, $02                                     ; $5D1C
     ld [wShootWaveEnemies], a                     ; $5D1E
@@ -5344,6 +5588,7 @@ jr_007_5df5:
 ; ================================================================================================================
 ; C
 SpaceFever_Wave2_Play::
+    ; Hits, shots of the enemies, moves, drawings.
     call SpaceFever_Wave2_ReapKilled              ; $5E1F
     call SpaceFever_Wave2_EnemyFire               ; $5E22
     ld bc, wMotionPath                            ; $5E25
@@ -5352,15 +5597,20 @@ SpaceFever_Wave2_Play::
     ld bc, SpaceFever_Wave2_Play_Tbl5EB5          ; $5E2E
     ld de, $0001                                  ; $5E31
     call SpaceFever_DrawEnemies                   ; $5E34
+
+    ; The wave does not end while a bullet is on screen.
     call SpaceFever_DrawBullets                   ; $5E37
     call SpaceFever_CountBullets                  ; $5E3A
     and a                                         ; $5E3D
     ret nz                                        ; $5E3E
 
+    ; Both gone: a new pass, from a random place.
     ld a, [wShootFinishedMask]                    ; $5E3F
     and $03                                       ; $5E42
     cp $03                                        ; $5E44
     call z, SpaceFever_Wave2_RandomBase           ; $5E46
+
+    ; The wave is over: the next one.
     ld hl, wShootWaveDone                         ; $5E49
     bit 0, [hl]                                   ; $5E4C
     ret z                                         ; $5E4E
@@ -5383,12 +5633,14 @@ SpaceFever_Wave2_Play::
 SpaceFever_Wave2_ReapKilled::
     ld de, $0001                                  ; $5E55
 
+    ; Was this one hit?
 jr_007_5e58:
     ld hl, wShootEnemyState                       ; $5E58
     add hl, de                                    ; $5E5B
     bit 0, [hl]                                   ; $5E5C
     jr z, jr_007_5e80                             ; $5E5E
 
+    ; Bit 0 moves to bit 1: counted only once. Bit 7, the double shot, goes to the carry.
     sla [hl]                                      ; $5E60
     push af                                       ; $5E62
     ld hl, wSpriteAnimFrame + $2                  ; $5E63
@@ -5397,6 +5649,8 @@ jr_007_5e58:
     ld hl, wSpriteAnimTick + $2                   ; $5E69
     add hl, de                                    ; $5E6C
     ld [hl], $00                                  ; $5E6D
+
+    ; The points, twice as many for a double shot.
     pop af                                        ; $5E6F
     ld a, $10                                     ; $5E70
     jr nc, jr_007_5e76                            ; $5E72
@@ -5432,6 +5686,7 @@ jr_007_5e80:
 SpaceFever_Wave2_EnemyFire::
     ld de, $0001                                  ; $5E86
 
+    ; Only a living enemy,
 jr_007_5e89:
     ld hl, wShootEnemyState                       ; $5E89
     add hl, de                                    ; $5E8C
@@ -5439,20 +5694,24 @@ jr_007_5e89:
     and a                                         ; $5E8E
     jr nz, jr_007_5eaf                            ; $5E8F
 
+    ; from line $20 down,
     ld hl, wShootEnemyY                           ; $5E91
     add hl, de                                    ; $5E94
     ld a, [hl]                                    ; $5E95
     cp $20                                        ; $5E96
     jr c, jr_007_5eaf                             ; $5E98
 
+    ; with fewer than 5 bullets on screen,
     call SpaceFever_CountBullets                  ; $5E9A
     cp $05                                        ; $5E9D
     jr nc, jr_007_5eaf                            ; $5E9F
 
+    ; every 16 frames,
     ldh a, [hFrameCounter]                        ; $5EA1
     and $0f                                       ; $5EA3
     jr nz, jr_007_5eaf                            ; $5EA5
 
+    ; one time out of two.
     call Rng_Next                                 ; $5EA7
     cp $80                                        ; $5EAA
     call c, SpaceFever_FireBullet                 ; $5EAC
@@ -5491,15 +5750,20 @@ SpaceFever_Wave2_Play_Tbl5EB5::
 ; ================================================================================================================
 ; C
 SpaceFever_Wave3_Init::
+    ; Three enemies: the big one at line 0, the others 8 lines lower.
     xor a                                         ; $5EC1
     ld [wShootEnemyBaseY], a                      ; $5EC2
     ld a, $08                                     ; $5EC5
     ld [wShootEnemyBaseY + $1], a                 ; $5EC7
     ld [wShootEnemyBaseY + $2], a                 ; $5ECA
+
+    ; The length of their path.
     ld a, [SpaceFever_Wave3_Init_Tbl5F17 + $8]    ; $5ECD
     ld [wShootPathEnd], a                         ; $5ED0
     ld [wShootPathEnd + $1], a                    ; $5ED3
     ld [wShootPathEnd + $2], a                    ; $5ED6
+
+    ; Their speed, by round.
     ld a, [wShootRound]                           ; $5ED9
     ld c, a                                       ; $5EDC
     ld b, $00                                     ; $5EDD
@@ -5509,14 +5773,20 @@ SpaceFever_Wave3_Init::
     ld [wShootPathSpeed], a                       ; $5EE4
     ld [wShootPathSpeed + $1], a                  ; $5EE7
     ld [wShootPathSpeed + $2], a                  ; $5EEA
+
+    ; No mirror: all three follow the same path.
     xor a                                         ; $5EED
     ld [wShootPathMirror], a                      ; $5EEE
     ld [wShootPathMirror + $1], a                 ; $5EF1
     ld [wShootPathMirror + $2], a                 ; $5EF4
+
+    ; The path itself.
     call SpaceFever_Wave3_RandomBase              ; $5EF7
     ld hl, SpaceFever_Wave3_Init_Tbl5F20          ; $5EFA
     ld de, wMotionPath                            ; $5EFD
     call SpaceFever_DecodePath                    ; $5F00
+
+    ; No bullets; the flags of the wave at 0.
     call SpaceFever_ClearBullets                  ; $5F03
     ld a, $03                                     ; $5F06
     ld [wShootWaveEnemies], a                     ; $5F08
@@ -5651,6 +5921,7 @@ jr_007_5fde:
 ; ================================================================================================================
 ; C
 SpaceFever_Wave3_Play::
+    ; Hits, moves, drawings, for the 3 enemies.
     call SpaceFever_Wave3_ReapKilled              ; $600D
     ld bc, wMotionPath                            ; $6010
     ld de, $0002                                  ; $6013
@@ -5658,11 +5929,15 @@ SpaceFever_Wave3_Play::
     ld bc, SpaceFever_Wave3_Play_Tbl6083          ; $6019
     ld de, $0002                                  ; $601C
     call SpaceFever_DrawEnemies                   ; $601F
+
+    ; The bullets. All three gone: a new pass, from a random place.
     call SpaceFever_DrawBullets                   ; $6022
     ld a, [wShootFinishedMask]                    ; $6025
     and $07                                       ; $6028
     cp $07                                        ; $602A
     call z, SpaceFever_Wave3_RandomBase           ; $602C
+
+    ; The wave is over: the boss.
     ld hl, wShootWaveDone                         ; $602F
     bit 0, [hl]                                   ; $6032
     ret z                                         ; $6034
@@ -5687,12 +5962,14 @@ SpaceFever_Wave3_Play::
 SpaceFever_Wave3_ReapKilled::
     ld de, $0002                                  ; $603B
 
+    ; Was this one hit?
 jr_007_603e:
     ld hl, wShootEnemyState                       ; $603E
     add hl, de                                    ; $6041
     bit 0, [hl]                                   ; $6042
     jr z, jr_007_607d                             ; $6044
 
+    ; Counted only once; bit 7, the double shot, goes to the carry.
     sla [hl]                                      ; $6046
     push af                                       ; $6048
     ld hl, wSpriteAnimFrame + $2                  ; $6049
@@ -5701,6 +5978,8 @@ jr_007_603e:
     ld hl, wSpriteAnimTick + $2                   ; $604F
     add hl, de                                    ; $6052
     ld [hl], $00                                  ; $6053
+
+    ; Enemy 0, the big one: 30 points, or 60.
     ld a, e                                       ; $6055
     and a                                         ; $6056
     jr nz, jr_007_606c                            ; $6057
@@ -5717,6 +5996,7 @@ jr_007_6060:
     play_sfx1 SFX1_SPACE_FEVER_BIG_ENEMY_KILL     ; $6063
     jr jr_007_607d                                ; $606A
 
+    ; The others: 5, or 10.
 jr_007_606c:
     pop af                                        ; $606C
     ld a, $05                                     ; $606D
@@ -5764,10 +6044,13 @@ SpaceFever_Wave3_Play_Tbl6083::
 ; ================================================================================================================
 ; C: boss graphics; speed table 07:6130; music
 SpaceFever_Boss_Init::
+    ; The length of its path.
     xor a                                         ; $6093
     ld [wShootEnemyBaseX], a                      ; $6094
     ld a, [SpaceFever_Boss_Init_Tbl60F2 + $8]     ; $6097
     ld [wShootPathEnd], a                         ; $609A
+
+    ; Its speed, by round.
     ld a, [wShootRound]                           ; $609D
     ld c, a                                       ; $60A0
     ld b, $00                                     ; $60A1
@@ -5775,27 +6058,37 @@ SpaceFever_Boss_Init::
     add hl, bc                                    ; $60A6
     ld a, [hl]                                    ; $60A7
     ld [wShootPathSpeed], a                       ; $60A8
+
+    ; The tiles of this boss.
     xor a                                         ; $60AB
     ld [wShootPathMirror], a                      ; $60AC
     ld c, $00                                     ; $60AF
     call SpaceFever_LoadBossTilesA                ; $60B1
+
+    ; The third set only if the ship is alive.
     ld c, $01                                     ; $60B4
     call SpaceFever_LoadBossTilesB                ; $60B6
     ld a, [wShootPlayerDied]                      ; $60B9
     and a                                         ; $60BC
     ld c, $02                                     ; $60BD
     call z, SpaceFever_LoadBossTilesC             ; $60BF
+
+    ; The masks for its damage, the first pass, the path.
     call Sf2_BuildBossMasks                       ; $60C2
     call SpaceFever_Boss_ResetPass                ; $60C5
     ld hl, SpaceFever_Boss_Init_Tbl60FB           ; $60C8
     ld de, wMotionPath                            ; $60CB
     call SpaceFever_DecodePath                    ; $60CE
+
+    ; No bullets; the flags of the wave at 0.
     call SpaceFever_ClearBullets                  ; $60D1
     ld a, $01                                     ; $60D4
     ld [wShootWaveEnemies], a                     ; $60D6
     xor a                                         ; $60D9
     ld [wShootWaveDone], a                        ; $60DA
     ld [wShootWavePass], a                        ; $60DD
+
+    ; The boss music, only if the ship is alive.
     ld a, [wShootPlayerDied]                      ; $60E0
     and a                                         ; $60E3
     jr nz, jr_007_60ed                            ; $60E4
@@ -5854,14 +6147,19 @@ SpaceFever_Boss_Init_Tbl60FB::
 ; ================================================================================================================
 ; C
 SpaceFever_Boss_ResetPass::
+    ; A random place, from -8 to +7.
     call Rng_Next                                 ; $6195
     and $0f                                       ; $6198
     sub $08                                       ; $619A
     ld [wShootEnemyBaseY], a                      ; $619C
+
+    ; Far to the right and above the screen, until the path moves it.
     ld a, $60                                     ; $619F
     ld [wShootEnemyX], a                          ; $61A1
     ld a, $e0                                     ; $61A4
     ld [wShootEnemyY], a                          ; $61A6
+
+    ; Path, state, animation and hits at 0.
     ld hl, wShootPathPos                          ; $61A9
     xor a                                         ; $61AC
     ld [hl+], a                                   ; $61AD
@@ -5870,10 +6168,14 @@ SpaceFever_Boss_ResetPass::
     ld [wSpriteAnimTick + $2], a                  ; $61B2
     ld [wShootFinishedMask], a                    ; $61B5
     ld [wShootBossHits], a                        ; $61B8
+
+    ; 20 frames before it comes.
     ld a, $14                                     ; $61BB
     ld [wShootStartDelay], a                      ; $61BD
     ld a, $00                                     ; $61C0
     ld [wSpriteAnimFrame + $2], a                 ; $61C2
+
+    ; Second pass: the wave is over.
     ld hl, wShootWavePass                         ; $61C5
     ld a, [hl]                                    ; $61C8
     inc [hl]                                      ; $61C9
@@ -6003,20 +6305,24 @@ SpaceFever_Boss_StartFinalPass::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SpaceFever_Boss_EnemyFire::
+    ; Only a living boss,
     ld de, $0000                                  ; $624B
     ld hl, wShootEnemyState                       ; $624E
     ld a, [hl]                                    ; $6251
     and a                                         ; $6252
     jr nz, jr_007_626a                            ; $6253
 
+    ; with fewer than 3 bullets on screen,
     call SpaceFever_CountBullets                  ; $6255
     cp $03                                        ; $6258
     jr nc, jr_007_626a                            ; $625A
 
+    ; every 16 frames,
     ldh a, [hFrameCounter]                        ; $625C
     and $0f                                       ; $625E
     jr nz, jr_007_626a                            ; $6260
 
+    ; 80 times out of 256.
     call Rng_Next                                 ; $6262
     cp $50                                        ; $6265
     call c, SpaceFever_FireBulletPair             ; $6267
@@ -6052,6 +6358,7 @@ SpaceFever_Boss_Play_Tbl626B::
 ; ================================================================================================================
 ; C: state 10: boss gone; back to wave state 2 (README 16.18)
 SpaceFever_Boss_EndA::
+    ; The ship is lost: no reward, back to wave state 2.
     ld a, [wSpriteAnimFrame]                      ; $6297
     cp $02                                        ; $629A
     jr c, jr_007_62a4                             ; $629C
@@ -6061,6 +6368,7 @@ SpaceFever_Boss_EndA::
     ret                                           ; $62A3
 
 
+    ; A boss other than 0: the main music, back to wave state 2.
 jr_007_62a4:
     ld a, [wShootBossVariant]                     ; $62A4
     and a                                         ; $62A7
@@ -6072,6 +6380,7 @@ jr_007_62a4:
     ret                                           ; $62B6
 
 
+    ; Boss 0: the main music and the blinking text, wave state 11.
 jr_007_62b7:
     play_music MUSIC_SPACE_FEVER_MAIN             ; $62B7
     xor a                                         ; $62BE
@@ -6095,6 +6404,7 @@ jr_007_62b7:
 ; ================================================================================================================
 ; C: state 11
 SpaceFever_Boss_EndB::
+    ; The ship is lost: back to wave state 2.
     ld a, [wSpriteAnimFrame]                      ; $62D8
     cp $02                                        ; $62DB
     jr c, jr_007_62e5                             ; $62DD
@@ -6104,6 +6414,7 @@ SpaceFever_Boss_EndB::
     ret                                           ; $62E4
 
 
+    ; Has this step lasted long enough?
 jr_007_62e5:
     ld a, [wSpriteAnimFrame + $2]                 ; $62E5
     ld c, a                                       ; $62E8
@@ -6114,6 +6425,7 @@ jr_007_62e5:
     cp [hl]                                       ; $62F2
     jr c, jr_007_6322                             ; $62F3
 
+    ; A limit of 0 ends the list.
     inc hl                                        ; $62F5
     ld a, [hl]                                    ; $62F6
     and a                                         ; $62F7
@@ -6122,6 +6434,8 @@ jr_007_62e5:
     inc c                                         ; $62FA
     ld a, c                                       ; $62FB
     ld [wSpriteAnimFrame + $2], a                 ; $62FC
+
+    ; Odd and even steps: the text is there, or not, slower and slower.
     bit 0, a                                      ; $62FF
     jr nz, jr_007_6313                            ; $6301
 
@@ -6140,6 +6454,7 @@ jr_007_6322:
     ret                                           ; $6326
 
 
+    ; The end: the text removed, wave state 2.
 jr_007_6327:
     farcopy Vram_CopyFromBank, Map_25_5680_SpaceFever_Boss_EndB, $98c0, $0014 ; $6327
     ld a, $02                                     ; $6335
@@ -6171,6 +6486,7 @@ SpaceFever_Boss_EndFrameLimitTbl::
 ; ================================================================================================================
 ; C: steps the path of each enemy
 SpaceFever_MoveEnemies::
+    ; The wave has not started yet.
     ld hl, wShootStartDelay                       ; $6349
     ld a, [hl]                                    ; $634C
     and a                                         ; $634D
@@ -6180,6 +6496,7 @@ SpaceFever_MoveEnemies::
     ret                                           ; $6351
 
 
+    ; Twice the speed is added to the place on the path.
 jr_007_6352:
     push bc                                       ; $6352
     ld hl, wShootPathSpeed                        ; $6353
@@ -6198,6 +6515,8 @@ jr_007_6352:
     ld a, b                                       ; $6367
     adc [hl]                                      ; $6368
     ld [hl], a                                    ; $6369
+
+    ; The enemy goes there; the next one.
     pop bc                                        ; $636A
     call SpaceFever_MoveEnemy                     ; $636B
     dec e                                         ; $636E
@@ -6406,12 +6725,16 @@ jr_007_6425:
 ; ================================================================================================================
 ; C: sprite ids from $62 up are boss pieces
 SpaceFever_DrawEnemySprite::
+    ; An ordinary enemy.
     cp $62                                        ; $6432
     jp c, Oam_AddMeta_B01_5D2B                    ; $6434
 
+    ; A piece of the boss: which mask of damage goes with it.
     push af                                       ; $6437
     sub $62                                       ; $6438
     ld [wShootBossMaskIdx], a                     ; $643A
+
+    ; Two versions of each piece, one on each side of X = $60.
     ld a, b                                       ; $643D
     cp $60                                        ; $643E
     jr c, jr_007_6446                             ; $6440
@@ -6436,6 +6759,7 @@ jr_007_6446:
 ; ================================================================================================================
 ; C: round-robin of 8 bullet slots
 SpaceFever_FireBullet::
+    ; The next of 8 slots; still on screen: no bullet.
     ld hl, wShootBulletRr                         ; $644C
     inc [hl]                                      ; $644F
     ld a, [hl]                                    ; $6450
@@ -6448,6 +6772,7 @@ SpaceFever_FireBullet::
     cp $a0                                        ; $645B
     ret c                                         ; $645D
 
+    ; The enemy must be on screen too.
     ld hl, wShootEnemyY                           ; $645E
     add hl, de                                    ; $6461
     ld a, [hl]                                    ; $6462
@@ -6460,6 +6785,7 @@ SpaceFever_FireBullet::
     cp $50                                        ; $646B
     ret nc                                        ; $646D
 
+    ; The bullet starts where the enemy is.
     ld hl, wShootEnemyX                           ; $646E
     add hl, de                                    ; $6471
     ld a, [hl]                                    ; $6472
@@ -6566,6 +6892,7 @@ SpaceFever_FireBulletPair::
 ; SpaceFever_FireBulletPair (single bullet: falls through from the toggle). L3 pass: not reached by the 206 BGB
 ; replays; executed in the organic runs of the core emulator ...
 SpaceFever_FireBulletAt::
+    ; The next of 8 slots; still on screen: no bullet.
     ld hl, wShootBulletRr                         ; $64B9
     inc [hl]                                      ; $64BC
     ld a, [hl]                                    ; $64BD
@@ -6578,6 +6905,7 @@ SpaceFever_FireBulletAt::
     cp $a0                                        ; $64C8
     ret c                                         ; $64CA
 
+    ; The enemy must be on screen too.
     ld hl, wShootEnemyY                           ; $64CB
     add hl, de                                    ; $64CE
     ld a, [hl]                                    ; $64CF
@@ -6590,6 +6918,7 @@ SpaceFever_FireBulletAt::
     cp $50                                        ; $64D8
     ret nc                                        ; $64DA
 
+    ; The bullet starts at the enemy, moved sideways by the offset.
     ld hl, wShootEnemyX                           ; $64DB
     add hl, de                                    ; $64DE
     ld a, [hl]                                    ; $64DF
@@ -6620,6 +6949,7 @@ SpaceFever_FireBulletAt::
 SpaceFever_DrawBullets::
     ld de, $0007                                  ; $64F4
 
+    ; From slot 7 down to 0; a bullet from line $A0 on is gone.
 jr_007_64f7:
     ld hl, wShootBulletY                          ; $64F7
     add hl, de                                    ; $64FA
@@ -6627,9 +6957,12 @@ jr_007_64f7:
     cp $a0                                        ; $64FC
     jr nc, jr_007_6513                            ; $64FE
 
+    ; 2 pixels down.
     inc a                                         ; $6500
     inc a                                         ; $6501
     ld [hl], a                                    ; $6502
+
+    ; Its sprite.
     ld c, a                                       ; $6503
     ld hl, wShootBulletX                          ; $6504
     add hl, de                                    ; $6507
@@ -6659,10 +6992,12 @@ jr_007_6513:
 ; ================================================================================================================
 ; C: run-length delta list to $CE00 x;y pairs (README 2.4)
 SpaceFever_DecodePath::
+    ; Two lists: all the X, then all the Y.
     xor a                                         ; $6519
     ld b, $02                                     ; $651A
     push de                                       ; $651C
 
+    ; 0 ends a list.
 jr_007_651d:
     ld c, [hl]                                    ; $651D
     inc hl                                        ; $651E
@@ -6673,6 +7008,7 @@ jr_007_651d:
     bit 7, c                                      ; $6523
     jr nz, jr_007_6531                            ; $6525
 
+    ; Up to 127: that many differences follow, one per point.
 jr_007_6527:
     add [hl]                                      ; $6527
     ld [de], a                                    ; $6528
@@ -6684,6 +7020,7 @@ jr_007_6527:
 
     jr jr_007_651d                                ; $652F
 
+    ; Bit 7: a run. (count - 128) + 1 points with the same difference.
 jr_007_6531:
     res 7, c                                      ; $6531
     inc c                                         ; $6533
@@ -6700,6 +7037,7 @@ jr_007_6535:
     inc hl                                        ; $653C
     jr jr_007_651d                                ; $653D
 
+    ; The second list goes to the odd addresses.
 jr_007_653f:
     pop de                                        ; $653F
     inc de                                        ; $6540
@@ -6760,6 +7098,7 @@ SpaceFever_Collide_Boss::
 SpaceFever_ShotVsEnemy::
     ld de, $0007                                  ; $6562
 
+    ; A shot from $FC up is off the screen.
 jr_007_6565:
     ld hl, wShootShotY                            ; $6565
     add hl, de                                    ; $6568
@@ -6769,6 +7108,7 @@ jr_007_6565:
 
     ld bc, $0002                                  ; $656E
 
+    ; 8 pixels in Y,
 jr_007_6571:
     push af                                       ; $6571
     ld hl, wShootEnemyY                           ; $6572
@@ -6778,6 +7118,7 @@ jr_007_6571:
     cp $10                                        ; $6579
     jr nc, jr_007_658e                            ; $657B
 
+    ; 6 in X: a hit.
     ld hl, wShootShotX                            ; $657D
     add hl, de                                    ; $6580
     ld a, [hl]                                    ; $6581
@@ -6814,16 +7155,20 @@ jr_007_6594:
 ; ================================================================================================================
 ; C: double-shot bonus
 SpaceFever_EnemyHit::
+    ; It was hit before.
     ld hl, wShootEnemyState                       ; $659A
     add hl, bc                                    ; $659D
     ld a, [hl]                                    ; $659E
     and a                                         ; $659F
     ret nz                                        ; $65A0
 
+    ; Hit; the shot is used up.
     ld [hl], $01                                  ; $65A1
     ld hl, wShootShotY                            ; $65A3
     add hl, de                                    ; $65A6
     ld [hl], $fc                                  ; $65A7
+
+    ; Both shots of one press on their enemies: the double.
     ld a, [wShootFireCount]                       ; $65A9
     bit 0, a                                      ; $65AC
     jr z, jr_007_65d6                             ; $65AE
@@ -6834,11 +7179,14 @@ SpaceFever_EnemyHit::
     cp $02                                        ; $65B7
     jr nz, jr_007_65d6                            ; $65B9
 
+    ; Bit 7 doubles the points; the flash lasts 45 frames,
     ld hl, wShootEnemyState                       ; $65BB
     add hl, bc                                    ; $65BE
     set 7, [hl]                                   ; $65BF
     ld a, $2d                                     ; $65C1
     ld [wShootFlashTimer], a                      ; $65C3
+
+    ; where the second enemy was.
     ld hl, wShootEnemyX                           ; $65C6
     add hl, bc                                    ; $65C9
     ld a, [hl]                                    ; $65CA
@@ -6848,6 +7196,7 @@ SpaceFever_EnemyHit::
     ld a, [hl]                                    ; $65D2
     ld [wShootFlashXy + $1], a                    ; $65D3
 
+    ; C = 0 ends the caller's loop.
 jr_007_65d6:
     ld c, $00                                     ; $65D6
     ret                                           ; $65D8
@@ -6865,13 +7214,16 @@ jr_007_65d6:
 ; ================================================================================================================
 ; C
 SpaceFever_EnemyVsPlayer::
+    ; The ship is exploding already.
     ld a, [wSpriteAnimFrame]                      ; $65D9
     cp $02                                        ; $65DC
     ret nc                                        ; $65DE
 
+    ; The ship is always at line $88.
     ld a, $88                                     ; $65DF
     ld bc, $0002                                  ; $65E1
 
+    ; 6 pixels in Y,
 jr_007_65e4:
     push af                                       ; $65E4
     ld hl, wShootEnemyY                           ; $65E5
@@ -6881,6 +7233,7 @@ jr_007_65e4:
     cp $0c                                        ; $65EC
     jr nc, jr_007_65ff                            ; $65EE
 
+    ; 6 in X: the ship is lost.
     ld a, [wShootPlayerX]                         ; $65F0
     ld hl, wShootEnemyX                           ; $65F3
     add hl, bc                                    ; $65F6
@@ -6930,13 +7283,16 @@ SpaceFever_PlayerDie::
 ; ================================================================================================================
 ; C
 SpaceFever_BulletVsPlayer::
+    ; The ship is exploding already.
     ld a, [wSpriteAnimFrame]                      ; $661C
     cp $02                                        ; $661F
     ret nc                                        ; $6621
 
+    ; The ship is always at line $88.
     ld a, $88                                     ; $6622
     ld bc, $0007                                  ; $6624
 
+    ; 6 pixels in Y,
 jr_007_6627:
     push af                                       ; $6627
     ld hl, wShootBulletY                          ; $6628
@@ -6946,6 +7302,7 @@ jr_007_6627:
     cp $10                                        ; $662F
     jr nc, jr_007_6642                            ; $6631
 
+    ; 6 in X: the ship is lost.
     ld a, [wShootPlayerX]                         ; $6633
     ld hl, wShootBulletX                          ; $6636
     add hl, bc                                    ; $6639
@@ -6996,6 +7353,7 @@ SpaceFever_PlayerDieB::
 SpaceFever_ShotVsBullet::
     ld de, $0007                                  ; $665F
 
+    ; A shot from $FC up is off the screen.
 jr_007_6662:
     ld hl, wShootShotY                            ; $6662
     add hl, de                                    ; $6665
@@ -7005,6 +7363,7 @@ jr_007_6662:
 
     ld bc, $0007                                  ; $666B
 
+    ; 8 pixels in Y,
 jr_007_666e:
     push af                                       ; $666E
     ld hl, wShootBulletY                          ; $666F
@@ -7014,6 +7373,7 @@ jr_007_666e:
     cp $06                                        ; $6676
     jr nc, jr_007_668b                            ; $6678
 
+    ; 6 in X: a hit.
     ld hl, wShootShotX                            ; $667A
     add hl, de                                    ; $667D
     ld a, [hl]                                    ; $667E
@@ -7147,12 +7507,14 @@ jr_007_66f7:
 ; ================================================================================================================
 ; C: 50 hits kill it; bonus 50 x table[D88F]
 SpaceFever_BossHit::
+    ; One more hit, out of 50.
     ld hl, wShootBossHits                         ; $66FD
     inc [hl]                                      ; $6700
     ld a, [wShootBossHits]                        ; $6701
     cp $32                                        ; $6704
     jr nc, jr_007_671b                            ; $6706
 
+    ; Not enough: it flinches.
     play_sfx3 SFX3_SPACE_FEVER_BOSS_HIT           ; $6708
     ld hl, wSpriteAnimFrame + $2                  ; $670F
     ld [hl], $03                                  ; $6712
@@ -7160,6 +7522,7 @@ SpaceFever_BossHit::
     ld [hl], $00                                  ; $6717
     jr jr_007_674d                                ; $6719
 
+    ; The 50th: it explodes.
 jr_007_671b:
     play_sfx1 SFX1_SPACE_FEVER_BOSS_DEATH         ; $671B
     push bc                                       ; $6722
@@ -7174,6 +7537,8 @@ jr_007_671b:
     ld [hl], $00                                  ; $6733
     xor a                                         ; $6735
     ld [wShootBossTimer], a                       ; $6736
+
+    ; 50 points, 4 to 40 times.
     push bc                                       ; $6739
     ld a, [wShootBossVariant]                     ; $673A
     ld c, a                                       ; $673D
@@ -7186,6 +7551,7 @@ jr_007_671b:
     pop bc                                        ; $674A
     ld c, $00                                     ; $674B
 
+    ; The shot is used up.
 jr_007_674d:
     ld hl, wShootShotY                            ; $674D
     add hl, bc                                    ; $6750
@@ -7217,6 +7583,7 @@ SpaceFever_BossHit_Tbl6754::
 ; ================================================================================================================
 ; C: compares the score with DAA0-DAA3 (SRAM $10C5)
 SpaceFever_UpdateBest::
+    ; Compared from the high byte down; lower or equal: done.
     ld de, wShootScoreBcd + $3                    ; $6759
     ld hl, wBestShooter + $3                      ; $675C
     ld b, $04                                     ; $675F
@@ -7236,6 +7603,7 @@ jr_007_6761:
     ret                                           ; $676B
 
 
+    ; Higher: the new best, and a flag for the screen.
 jr_007_676c:
     ld de, wShootScoreBcd                         ; $676C
     ld hl, wBestShooter                           ; $676F
@@ -7330,14 +7698,19 @@ SpaceFever_LoadHudTiles::
 ; ================================================================================================================
 ; C
 SpaceFever_DrawGameOverHud::
+    ; The upper part of the panel.
     ld a, BANK(Src_27_6D50_ViewMenu_AnimateBackground_5) ; $67CF
     ld hl, Src_27_6D50_ViewMenu_AnimateBackground_5 + $180 ; $67D1
     ld de, $9889                                  ; $67D4
     ld b, $05                                     ; $67D7
     call SpaceFever_CopyTextRows                  ; $67D9
+
+    ; The score.
     ld de, wShootScoreBcd + $3                    ; $67DC
     ld hl, $992a                                  ; $67DF
     call SpaceFever_DrawScore                     ; $67E2
+
+    ; The lower part.
     ld a, BANK(Src_27_6D50_ViewMenu_AnimateBackground_5) ; $67E5
     ld hl, Src_27_6D50_ViewMenu_AnimateBackground_5 + $260 ; $67E7
     ld de, $9969                                  ; $67EA
@@ -7357,6 +7730,7 @@ SpaceFever_DrawGameOverHud::
 ; ================================================================================================================
 ; C
 SpaceFever_DrawBestHud::
+    ; The tiles, then the upper part of the panel.
     farcopy Vram_CopyFromBank, Sheet_MinigamesSpaceFeverIi_21_49FC_Part4C00, $9750, $0060 ; $67F3
     farcopy Vram_CopyFromBank, Gfx_21_4C60_SpaceFever_DrawBestHud, $8850, $0060 ; $6801
     ld a, BANK(Src_27_6D50_ViewMenu_AnimateBackground_5) ; $680F
@@ -7364,9 +7738,13 @@ SpaceFever_DrawBestHud::
     ld de, $9889                                  ; $6814
     ld b, $05                                     ; $6817
     call SpaceFever_CopyTextRows                  ; $6819
+
+    ; The best score.
     ld de, wBestShooter + $3                      ; $681C
     ld hl, $992a                                  ; $681F
     call SpaceFever_DrawScore                     ; $6822
+
+    ; The lower part.
     ld a, BANK(Src_27_6D50_ViewMenu_AnimateBackground_5) ; $6825
     ld hl, Src_27_6D50_ViewMenu_AnimateBackground_5 + $3A0 ; $6827
     ld de, $9969                                  ; $682A
@@ -7385,12 +7763,15 @@ SpaceFever_DrawBestHud::
 ; ================================================================================================================
 ; C: 8 BCD digits with leading zeros skipped
 SpaceFever_DrawScore::
+    ; 4 bytes. C = 10: the blank, in place of a leading 0.
     ld bc, $040a                                  ; $6833
 
 jr_007_6836:
     ld a, [de]                                    ; $6836
     swap a                                        ; $6837
     call SpaceFever_DrawDigit                     ; $6839
+
+    ; The last digit is always drawn.
     ld a, b                                       ; $683C
     cp $01                                        ; $683D
     jr nz, jr_007_6843                            ; $683F
@@ -7417,6 +7798,7 @@ jr_007_6843:
 ; ================================================================================================================
 ; C
 SpaceFever_DrawDigit::
+    ; From the first digit that is not 0, C is 0.
     push de                                       ; $684C
     push hl                                       ; $684D
     and $0f                                       ; $684E
@@ -7424,6 +7806,7 @@ SpaceFever_DrawDigit::
 
     ld c, $00                                     ; $6852
 
+    ; The upper half of the digit,
 jr_007_6854:
     or c                                          ; $6854
     sla a                                         ; $6855
@@ -7436,6 +7819,8 @@ jr_007_6854:
     pop hl                                        ; $6860
     push hl                                       ; $6861
     call Vram_WriteByteSafe                       ; $6862
+
+    ; and the lower half on the row below.
     ld a, l                                       ; $6865
     add $20                                       ; $6866
     ld l, a                                       ; $6868
@@ -7495,12 +7880,15 @@ SpaceFever_DrawChoiceText::
 ; ================================================================================================================
 ; C: B rows of 10 tiles from bank A to HL
 SpaceFever_CopyTextRows::
+    ; One row, 10 tiles.
     push af                                       ; $6898
     push bc                                       ; $6899
     push de                                       ; $689A
     push hl                                       ; $689B
     ld bc, $000a                                  ; $689C
     call Vram_CopyFromBank                        ; $689F
+
+    ; The next row, in VRAM and in the map.
     pop hl                                        ; $68A2
     pop de                                        ; $68A3
     pop bc                                        ; $68A4
@@ -7603,12 +7991,14 @@ SpaceFever_GetBossGfxBank::
     cp $02                                        ; $68F8
     jr nz, jr_007_6904                            ; $68FA
 
+    ; Variant 2 (the third boss) becomes 3 when there is no Game Face.
     ld hl, wGamefacePresent                       ; $68FC
     bit 0, [hl]                                   ; $68FF
     jr nz, jr_007_6904                            ; $6901
 
     inc a                                         ; $6903
 
+    ; The group from the table.
 jr_007_6904:
     ld c, a                                       ; $6904
     ld b, $00                                     ; $6905
@@ -7644,6 +8034,7 @@ SpaceFever_BossGfxBankTbl::
 ; ================================================================================================================
 ; C
 SpaceFever_CopyBossTiles::
+    ; 3 blocks of 8 tiles: each tile, then the one 8 further.
     ldh [hScratchA], a                            ; $6912
     ld b, $03                                     ; $6914
 
@@ -7667,12 +8058,14 @@ jr_007_6919:
     dec c                                         ; $6933
     jr nz, jr_007_6919                            ; $6934
 
+    ; The next block.
     ld bc, $0080                                  ; $6936
     add hl, bc                                    ; $6939
     pop bc                                        ; $693A
     dec b                                         ; $693B
     jr nz, jr_007_6916                            ; $693C
 
+    ; The last 8 tiles are alone: a cleared tile takes the other place.
     ld b, $08                                     ; $693E
 
 jr_007_6940:
@@ -7762,11 +8155,13 @@ SaveDialog_Substate0_Init::
     cp $1e                                        ; $6971
     jr c, jr_007_697d                             ; $6973
 
+    ; A stock picture cannot be saved over: only EXIT.
     ld a, $03                                     ; $6975
     ld [wSubstate], a                             ; $6977
     jp Far_Call_Return                            ; $697A
 
 
+    ; Tiles and map of the SAVE window, then it slides in.
 jr_007_697d:
     farcopy Vram_CopyFromBank, Gfx_21_65C0_SaveDialog_Substate0_Init, $8b00, $04f0 ; $697D
     farcopy Vram_CopyFromBank, Map_27_74B0_SaveDialog_Substate0_Init, $9c00, $0120 ; $698B
@@ -7860,6 +8255,7 @@ SaveDialog_StoreEditedPhoto::
     bit 0, a                                      ; $69E9
     jr z, jr_007_6a36                             ; $69EB
 
+    ; The picture is read back from VRAM, in its three pieces.
     ld a, $00                                     ; $69ED
     ld hl, $9000                                  ; $69EF
     ld de, wPhotoImage                            ; $69F2
@@ -7879,15 +8275,18 @@ SaveDialog_StoreEditedPhoto::
     and a                                         ; $6A1A
     jr nz, jr_007_6a2c                            ; $6A1B
 
+    ; Into the photo it came from.
     ld a, [wSaveTargetPhoto]                      ; $6A1D
     ldh [hFarcallAArg], a                         ; $6A20
     farcall Photo_StoreImage_Far                  ; $6A22
     jr jr_007_6a36                                ; $6A2A
 
+    ; From SHUTTERBUG: into the Game Face.
 jr_007_6a2c:
     ldh [hFarcallAArg], a                         ; $6A2C
     farcall GameFace_Store_Far                    ; $6A2E
 
+    ; The hotspots have changed too.
 jr_007_6a36:
     ld a, [wSaveDialogWhat]                       ; $6A36
     bit 1, a                                      ; $6A39
@@ -7999,10 +8398,12 @@ jr_007_6aa9:
 ; ================================================================================================================
 ; C: window moves down with the WY delta table; sound $12
 SaveDialog_SlideOut::
+    ; 36 steps from the table, one a frame.
     play_sfx1 SFX1_PANEL_OPEN                     ; $6AB3
     ld hl, Slide_WyDeltaTbl                       ; $6ABA
     ld b, $24                                     ; $6ABD
 
+    ; One step added to the window's Y.
 jr_007_6abf:
     push bc                                       ; $6ABF
     push hl                                       ; $6AC0
@@ -8030,10 +8431,12 @@ jr_007_6abf:
 ; ================================================================================================================
 ; C: sound $13
 SaveDialog_SlideIn::
+    ; 36 steps from the table, one a frame.
     play_sfx1 SFX1_PANEL_CLOSE                    ; $6ACE
     ld hl, Slide_WyDeltaTbl                       ; $6AD5
     ld b, $24                                     ; $6AD8
 
+    ; One step taken from the window's Y.
 jr_007_6ada:
     push bc                                       ; $6ADA
     push hl                                       ; $6ADB
@@ -8178,6 +8581,7 @@ Mode0D_State00_Init_Gfx6B99::
 ; ================================================================================================================
 ; C: two wandering sprites; Select = options; A/B = leave
 Mode0D_State01_Hub::
+    ; The two figures.
     call SlideHub_UpdateActors                    ; $6BA1
     call SlideHub_RandomizeSpeed                  ; $6BA4
     call SlideHub_WalkActors                      ; $6BA7
@@ -8185,6 +8589,7 @@ Mode0D_State01_Hub::
     bit PADB_SELECT, a                            ; $6BAC
     jr z, jr_007_6bd8                             ; $6BAE
 
+    ; Select: the options appear above and below.
     play_sfx1 SFX1_KEY_SELECT                     ; $6BB0
     farcopy Vram_CopyFromBank, Map_24_47C0_Mode0D_State01_Hub, $9800, $0080 ; $6BB7
     farcopy Vram_CopyFromBank, Map_24_4A80_Mode0D_State01_Hub, $9a40, $0080 ; $6BC5
@@ -8196,6 +8601,7 @@ jr_007_6bd8:
     and PADF_A | PADF_B                           ; $6BD8
     ret z                                         ; $6BDA
 
+    ; A or B, kept for the exit, each with its sound.
     ld [wAbResult], a                             ; $6BDB
     push af                                       ; $6BDE
     bit 0, a                                      ; $6BDF
@@ -8224,12 +8630,15 @@ jr_007_6bd8:
 SlideHub_UpdateActors::
     ld bc, $0001                                  ; $6BF6
 
+    ; This figure has not finished its cycle.
 jr_007_6bf9:
     push bc                                       ; $6BF9
     ld hl, wActorCycleFlag                        ; $6BFA
     add hl, bc                                    ; $6BFD
     xor a                                         ; $6BFE
     ld [hl], a                                    ; $6BFF
+
+    ; Its picture, at its place.
     ld hl, wActorFrame                            ; $6C00
     add hl, bc                                    ; $6C03
     ld e, [hl]                                    ; $6C04
@@ -8353,21 +8762,26 @@ SlideHub_ActorAnimTbl::
 SlideHub_RandomizeSpeed::
     ld bc, $0001                                  ; $6CB1
 
+    ; Only at the end of a cycle,
 jr_007_6cb4:
     ld hl, wActorCycleFlag                        ; $6CB4
     add hl, bc                                    ; $6CB7
     bit 0, [hl]                                   ; $6CB8
     jr z, jr_007_6cd9                             ; $6CBA
 
+    ; and only when its timer runs out.
     ld hl, wActorSpeedTimer                       ; $6CBC
     add hl, bc                                    ; $6CBF
     dec [hl]                                      ; $6CC0
     jr nz, jr_007_6cd9                            ; $6CC1
 
+    ; The next change after 2 to 9 cycles.
     call Rng_Next                                 ; $6CC3
     and $07                                       ; $6CC6
     add $02                                       ; $6CC8
     ld [hl], a                                    ; $6CCA
+
+    ; A random speed, $55 at least.
     call Rng_Next                                 ; $6CCB
     cp $55                                        ; $6CCE
     jr nc, jr_007_6cd4                            ; $6CD0
@@ -8400,6 +8814,7 @@ jr_007_6cd9:
 SlideHub_WalkActors::
     ld bc, $0001                                  ; $6CDF
 
+    ; X: -1, 0, 0 or +1.
 jr_007_6ce2:
     call Rng_Next                                 ; $6CE2
     and $03                                       ; $6CE5
@@ -8408,6 +8823,7 @@ jr_007_6ce2:
 
     inc a                                         ; $6CEB
 
+    ; Refused outside this figure's limits.
 jr_007_6cec:
     ld hl, wActorX                                ; $6CEC
     add hl, bc                                    ; $6CEF
@@ -8426,6 +8842,7 @@ jr_007_6cec:
     add hl, bc                                    ; $6D02
     ld [hl], a                                    ; $6D03
 
+    ; Y: the same,
 jr_007_6d04:
     call Rng_Next                                 ; $6D04
     and $03                                       ; $6D07
@@ -8434,6 +8851,7 @@ jr_007_6d04:
 
     inc a                                         ; $6D0D
 
+    ; within $2E to $3D.
 jr_007_6d0e:
     ld hl, wActorY                                ; $6D0E
     add hl, bc                                    ; $6D11
@@ -8695,6 +9113,7 @@ jr_007_6e41:
 ; C: Left/Right toggle D674. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 SlideOptA_ReadKeys::
+    ; Left: 0. Right: 1.
     ldh a, [hKeysNew]                             ; $6E63
     bit PADB_LEFT, a                              ; $6E65
     jr z, jr_007_6e6c                             ; $6E67
@@ -8708,6 +9127,7 @@ jr_007_6e6c:
 
     ld a, $01                                     ; $6E6F
 
+    ; Only a real change is stored and heard.
 jr_007_6e71:
     ld hl, wChoiceCursorA                         ; $6E71
     cp [hl]                                       ; $6E74
@@ -8733,6 +9153,7 @@ jr_007_6e71:
 ; finished, nothing drawn), tick $D51F: meta and duration come from SlideOptA_DrawArrow_Tbl6EDA[phase]; the phase
 ; advances when the tick equals the duration and the tick counts only while ...
 SlideOptA_DrawArrow::
+    ; The place of the line. On picture 2 the arrow is gone.
     ld a, [wChoiceCursorA]                        ; $6E7F
     sla a                                         ; $6E82
     ld c, a                                       ; $6E84
@@ -8746,6 +9167,7 @@ SlideOptA_DrawArrow::
     cp $02                                        ; $6E91
     ret z                                         ; $6E93
 
+    ; The picture of this frame.
     ld a, [wArrowAnimFrame]                       ; $6E94
     sla a                                         ; $6E97
     ld e, a                                       ; $6E99
@@ -8754,6 +9176,8 @@ SlideOptA_DrawArrow::
     add hl, de                                    ; $6E9F
     ld a, [hl+]                                   ; $6EA0
     call Oam_AddMeta_B02_6F16                     ; $6EA1
+
+    ; Its duration is over: the next.
     ld a, [wArrowAnimTick]                        ; $6EA4
     cp [hl]                                       ; $6EA7
     jr nz, jr_007_6eb2                            ; $6EA8
@@ -8763,6 +9187,7 @@ SlideOptA_DrawArrow::
     xor a                                         ; $6EAE
     ld [wArrowAnimTick], a                        ; $6EAF
 
+    ; Picture 0 holds until the caller starts the movement.
 jr_007_6eb2:
     ld a, [wArrowAnimFrame]                       ; $6EB2
     and a                                         ; $6EB5
@@ -8811,6 +9236,7 @@ SlideOptA_DrawArrow_Tbl6EC0::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideOptA_DrawValue::
+    ; The place of the value; two pictures, 16 frames each.
     ld a, [wPlayOptA]                             ; $6EC6
     sla a                                         ; $6EC9
     ld c, a                                       ; $6ECB
@@ -8954,6 +9380,7 @@ jr_007_6f58:
 ; C: Left/Right toggle D675. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 SlideOptB_ReadKeys::
+    ; Left: 0. Right: 1.
     ldh a, [hKeysNew]                             ; $6F7A
     bit PADB_LEFT, a                              ; $6F7C
     jr z, jr_007_6f83                             ; $6F7E
@@ -8967,6 +9394,7 @@ jr_007_6f83:
 
     ld a, $01                                     ; $6F86
 
+    ; Only a real change is stored and heard.
 jr_007_6f88:
     ld hl, wChoiceCursorB                         ; $6F88
     cp [hl]                                       ; $6F8B
@@ -8991,6 +9419,7 @@ jr_007_6f88:
 ; C: draws the arrow of option B: same routine as SlideOptA_DrawArrow with $D675, SlideOptB_ArrowPosTbl and
 ; SlideOptB_DrawArrow_Tbl6FF1 (C)
 SlideOptB_DrawArrow::
+    ; The place of the line. On picture 2 the arrow is gone.
     ld a, [wChoiceCursorB]                        ; $6F96
     sla a                                         ; $6F99
     ld c, a                                       ; $6F9B
@@ -9004,6 +9433,7 @@ SlideOptB_DrawArrow::
     cp $02                                        ; $6FA8
     ret z                                         ; $6FAA
 
+    ; The picture of this frame.
     ld a, [wArrowAnimFrame]                       ; $6FAB
     sla a                                         ; $6FAE
     ld e, a                                       ; $6FB0
@@ -9012,6 +9442,8 @@ SlideOptB_DrawArrow::
     add hl, de                                    ; $6FB6
     ld a, [hl+]                                   ; $6FB7
     call Oam_AddMeta_B02_6F16                     ; $6FB8
+
+    ; Its duration is over: the next.
     ld a, [wArrowAnimTick]                        ; $6FBB
     cp [hl]                                       ; $6FBE
     jr nz, jr_007_6fc9                            ; $6FBF
@@ -9021,6 +9453,7 @@ SlideOptB_DrawArrow::
     xor a                                         ; $6FC5
     ld [wArrowAnimTick], a                        ; $6FC6
 
+    ; Picture 0 holds until the caller starts the movement.
 jr_007_6fc9:
     ld a, [wArrowAnimFrame]                       ; $6FC9
     and a                                         ; $6FCC
@@ -9068,6 +9501,7 @@ SlideOptB_DrawArrow_Tbl6FD7::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 SlideOptB_DrawValue::
+    ; The place by the value; the pictures alternate with the frame counter.
     ld a, [wPlayOptB]                             ; $6FDD
     sla a                                         ; $6FE0
     ld c, a                                       ; $6FE2
@@ -9237,6 +9671,7 @@ jr_007_70ba:
 ; 07:70E9), where the Japanese build ends it on A or B (and PADF_A | PADF_B at JP 07:70EE): the one key-check
 ; difference among the 123 found in both builds
 Mode0D_State07_Play::
+    ; Is it time for the next photo?
     ld hl, wPlayCountdown                         ; $70D7
     dec [hl]                                      ; $70DA
     jr nz, jr_007_70e4                            ; $70DB
@@ -9245,6 +9680,7 @@ Mode0D_State07_Play::
     ld [hl], a                                    ; $70E0
     call SlidePlay_ShowNext                       ; $70E1
 
+    ; The keys. A or B: out.
 jr_007_70e4:
     call SlidePlay_ReadKeys                       ; $70E4
     ldh a, [hKeysNewSticky]                       ; $70E7
@@ -9349,6 +9785,7 @@ SlidePlay_ShowNext::
     and a                                         ; $7136
     jr z, jr_007_7151                             ; $7137
 
+    ; In order: one step in the direction of play.
     ld a, [wSlideshowIdx]                         ; $7139
     ld hl, wPlayDirection                         ; $713C
     add [hl]                                      ; $713F
@@ -9356,10 +9793,12 @@ SlidePlay_ShowNext::
     bit 7, a                                      ; $7143
     jr z, jr_007_714b                             ; $7145
 
+    ; Below 0: the last photo.
     ld a, [hl]                                    ; $7147
     dec a                                         ; $7148
     jr jr_007_714f                                ; $7149
 
+    ; Past the last: the first.
 jr_007_714b:
     cp [hl]                                       ; $714B
     jr nz, jr_007_714f                            ; $714C
@@ -9369,10 +9808,12 @@ jr_007_714b:
 jr_007_714f:
     jr jr_007_7157                                ; $714F
 
+    ; At random.
 jr_007_7151:
     ld a, [wPhotoCount]                           ; $7151
     call Rng_Scaled                               ; $7154
 
+    ; The photo on screen.
 jr_007_7157:
     ld [wSlideshowIdx], a                         ; $7157
     ldh [hFarcallAArg], a                         ; $715A
@@ -9381,6 +9822,7 @@ jr_007_7157:
     and a                                         ; $7167
     ret z                                         ; $7168
 
+    ; P.VOICE: the jingle of its owner.
     ld a, [wSlideshowIdx]                         ; $7169
     ldh [hFarcallAArg], a                         ; $716C
     farcall Photo_LoadTagFields_Far               ; $716E
@@ -9400,6 +9842,7 @@ jr_007_7157:
 ; ================================================================================================================
 ; C: Left/Right = direction; Up/Down = interval 1..$FA
 SlidePlay_ReadKeys::
+    ; Left or Right: the direction.
     ldh a, [hKeysNewSticky]                       ; $717A
     ld b, a                                       ; $717C
     bit 5, b                                      ; $717D
@@ -9417,6 +9860,7 @@ jr_007_7185:
 jr_007_718b:
     ld [wPlayDirection], a                        ; $718B
 
+    ; Up: faster, down to 1 frame.
 jr_007_718e:
     ldh a, [hKeysHeldSticky]                      ; $718E
     ld b, a                                       ; $7190
@@ -9430,6 +9874,7 @@ jr_007_718e:
     dec a                                         ; $719B
     jr jr_007_71a6                                ; $719C
 
+    ; Down: slower, up to 250 frames.
 jr_007_719e:
     bit 7, b                                      ; $719E
     jr z, jr_007_71a6                             ; $71A0
@@ -9495,6 +9940,7 @@ Mode00_StateTable::
 ; ================================================================================================================
 ; C
 Mode00_State00_Init::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $71C0
     ldh [hLcdcShadow], a                          ; $71C2
     ld a, DMGPAL_0123_NORMAL                      ; $71C4
@@ -9507,9 +9953,13 @@ Mode00_State00_Init::
     ldh [hScyShadow], a                           ; $71D4
     ld [wMenuUpCol], a                            ; $71D6
     ldh [hFarcallAArg], a                         ; $71D9
+
+    ; A new camera has no owner ID yet: it gets one here.
     farcall Owner_GenerateId_Far                  ; $71DB
     call MainMenu_LoadIconTilesB                  ; $71E3
     call MainMenu_LoadIconTilesA                  ; $71E6
+
+    ; Tiles and map.
     call MainMenu_LoadBaseTiles                   ; $71E9
     call MainMenu_LoadBackground                  ; $71EC
     farcopy Mem_CopyFromBank, Gfx_15_5400_Mode00_State00_Init, $9000, $0100 ; $71EF
@@ -9518,13 +9968,19 @@ Mode00_State00_Init::
     farcopy Mem_CopyFromBank, Gfx_15_5600_Mode00_State00_Init, $8500, $0100 ; $7219
     farcopy Mem_CopyFromBank, Gfx_11_4F00_MainMenu_LoadBaseTiles, $8000, $0300 ; $7227
     farcopy Mem_CopyFromBank, Gfx_11_5200_Mode00_State00_Init, $8600, $0100 ; $7235
+
+    ; The map below the screen, blank.
     ld hl, $9a40                                  ; $7243
     ld bc, $01c0                                  ; $7246
     ld a, $7f                                     ; $7249
     call Mem_FillBc1                              ; $724B
+
+    ; The LCD on, the music.
     screen_on                                     ; $724E
     call Pal_FadeIn                               ; $7257
     play_music MUSIC_MAIN_MENU                    ; $725A
+
+    ; On to the item chosen last time.
     ld a, [wMenuItem]                             ; $7261
     ld c, a                                       ; $7264
     ld b, $00                                     ; $7265
@@ -10252,6 +10708,7 @@ jr_007_775a:
 ; ================================================================================================================
 ; C
 MainMenu_TransitionToUpperPage::
+    ; The lower page leaves.
     play_sfx1 SFX1_MAIN_MENU_PAGE_UP              ; $7763
     ld de, MainMenu_SlideC_Tbl1                   ; $776A
     ld hl, MainMenu_NoDrawCallback                ; $776D
@@ -10259,14 +10716,19 @@ MainMenu_TransitionToUpperPage::
     ld de, MainMenu_SlideB_Tbl3                   ; $7773
     ld hl, MainMenu_NoDrawCallback                ; $7776
     call MainMenu_SlideB_Begin                    ; $7779
+
+    ; The upper page comes.
     play_sfx1 SFX1_MAIN_MENU_PAGE_TURN            ; $777C
     ld de, MainMenu_SlideB_Tbl1                   ; $7783
     ld hl, MainMenu_NoDrawCallback                ; $7786
     call MainMenu_SlideB_Begin                    ; $7789
+
+    ; The item chosen last time was not SHOOT: to that one.
     ld a, [wMenuSelUpper]                         ; $778C
     and a                                         ; $778F
     jr nz, MainMenu_ReturnToUpperItem             ; $7790
 
+    ; SHOOT.
     play_sfx3 SFX3_MAIN_MENU_VIEW_ARCADE          ; $7792
     ld de, MainMenu_SlideA_Tbl1                   ; $7799
     ld hl, MainMenu_NoDrawCallback                ; $779C
@@ -10331,6 +10793,7 @@ Mode00_State08_Launch::
     bit 0, a                                      ; $77C9
     jr z, jr_007_77fb                             ; $77CB
 
+    ; A: the mode of this item.
     ld a, [wMenuItem]                             ; $77CD
     ld e, a                                       ; $77D0
     ld d, $00                                     ; $77D1
@@ -10340,12 +10803,14 @@ Mode00_State08_Launch::
     cp MODE_COUNT                                 ; $77D8
     jr c, jr_007_77ea                             ; $77DA
 
+    ; No such mode: refused. The table has no such entry.
     play_sfx1 SFX1_BEEP_REFUSED                   ; $77DC
     ld a, [wMenuStateCopy]                        ; $77E3
     ld [wState], a                                ; $77E6
     ret                                           ; $77E9
 
 
+    ; The mode, from its state 0.
 jr_007_77ea:
     ld [wMode], a                                 ; $77EA
     xor a                                         ; $77ED
@@ -10359,6 +10824,7 @@ jr_007_77fb:
     bit 1, a                                      ; $77FB
     jr z, jr_007_7810                             ; $77FD
 
+    ; B: the title screen.
     ld a, MODE_TITLE_SCREENS                      ; $77FF
     ld [wMode], a                                 ; $7801
     set_state STATE_19_TITLE_FROM_MENU            ; $7804
@@ -10366,6 +10832,7 @@ jr_007_77fb:
     ret                                           ; $780F
 
 
+    ; Start: the owner's screens.
 jr_007_7810:
     ld a, MODE_USER_SCREENS                       ; $7810
     ld [wMode], a                                 ; $7812
@@ -10467,13 +10934,17 @@ MainMenu_LoadBaseTiles::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 MainMenu_LoadBackground::
+    ; The page of SHOOT, VIEW and PLAY.
     farcopy Mem_CopyFromBank, Map_26_57C0_MainMenu_LoadBackground, $9800, $0240 ; $789C
     farcopy Mem_CopyFromBank, Gfx_15_4000_MainMenu_LoadBackground, $8800, $0600 ; $78AA
     ld a, [wMenuItem]                             ; $78B8
     cp $03                                        ; $78BB
     ret c                                         ; $78BD
 
+    ; The other page: its map on top,
     farcopy Mem_CopyFromBank, Map_27_6590_MainMenu_LoadBackground, $9860, $01c0 ; $78BE
+
+    ; and the picture of the item chosen last time.
     ld a, [wMenuItem]                             ; $78CC
     cp $03                                        ; $78CF
     jr nz, jr_007_78e2                            ; $78D1
@@ -10516,6 +10987,7 @@ jr_007_7908:
 MainMenu_StepIconAnimators::
     ld de, wMenuAnimFrame                         ; $7917
 
+    ; The frame must stay from the first to the last of this entry,
 jr_007_791a:
     push bc                                       ; $791A
     push de                                       ; $791B
@@ -10529,11 +11001,13 @@ jr_007_791a:
 
     dec hl                                        ; $7924
 
+    ; otherwise it goes back to the first.
 jr_007_7925:
     ld a, [hl]                                    ; $7925
     ld [de], a                                    ; $7926
     inc hl                                        ; $7927
 
+    ; Its Y and its X.
 jr_007_7928:
     inc hl                                        ; $7928
     ld a, e                                       ; $7929
@@ -10553,6 +11027,7 @@ jr_007_7930:
 
     inc d                                         ; $7938
 
+    ; The entry's routine; it comes back to `MainMenu_StepIconAnimators_Next`.
 jr_007_7939:
     ld a, [hl+]                                   ; $7939
     ld [de], a                                    ; $793A
@@ -10601,12 +11076,15 @@ MainMenu_StepIconAnimators_Next::
 ; MainMenu_DrawUpperItem0, swapped because SHOOT and VIEW swapped places on the international main menu (the name
 ; follows the item); twin of MainMenu_DrawUpperItem0 (metasprite $21 at ...
 MainMenu_DrawUpperItem1::
+    ; The three animated pieces, and the still one.
     ld hl, MainMenu_UpperItem1_AnimTbl            ; $794E
     ld b, $03                                     ; $7951
     call MainMenu_StepIconAnimators               ; $7953
     ld bc, $5081                                  ; $7956
     ld a, $21                                     ; $7959
     call Oam_AddMeta_B02_52BD                     ; $795B
+
+    ; On the first tick of a frame, its tiles.
     ld a, [wMenuAnimTick]                         ; $795E
     cp $01                                        ; $7961
     ret nz                                        ; $7963
@@ -10660,12 +11138,15 @@ MainMenu_UpperItem1_AnimTbl::
 ; C: draws the upper icon of main-menu item 0 (SHOOT): called by Mode00_State01_Item0_Shoot; at the Japanese address
 ; of MainMenu_DrawUpperItem1, swapped (the name follows the item)
 MainMenu_DrawUpperItem0::
+    ; The three animated pieces, and the still one.
     ld hl, MainMenu_UpperItem0_AnimTbl            ; $7984
     ld b, $03                                     ; $7987
     call MainMenu_StepIconAnimators               ; $7989
     ld bc, $5081                                  ; $798C
     ld a, $21                                     ; $798F
     call Oam_AddMeta_B02_52BD                     ; $7991
+
+    ; On the first tick of a frame, its tiles.
     ld a, [wMenuAnimTick]                         ; $7994
     cp $01                                        ; $7997
     ret nz                                        ; $7999
@@ -10719,6 +11200,7 @@ MainMenu_UpperItem0_AnimTbl::
 ; ================================================================================================================
 ; C: phase counter D A2F mod $28
 MainMenu_DrawUpperItem2::
+    ; A cycle of 40 frames.
     ld a, [wMenuItem3Phase]                       ; $79BA
     inc a                                         ; $79BD
     cp $28                                        ; $79BE
@@ -10726,6 +11208,7 @@ MainMenu_DrawUpperItem2::
 
     xor a                                         ; $79C2
 
+    ; The tiles change six times in the cycle.
 jr_007_79c3:
     ld [wMenuItem3Phase], a                       ; $79C3
     and a                                         ; $79C6
@@ -10748,13 +11231,16 @@ jr_007_79c3:
 
     jr jr_007_79fd                                ; $79DD
 
+    ; One picture,
 jr_007_79df:
     farcopy Vram_CopyFromBank, Gfx_15_4E00_MainMenu_LoadBaseTiles, $8300, $0200 ; $79DF
     jr jr_007_79fd                                ; $79ED
 
+    ; or the other.
 jr_007_79ef:
     farcopy Vram_CopyFromBank, Gfx_15_5000_MainMenu_DrawUpperItem2, $8300, $0200 ; $79EF
 
+    ; The three animated pieces.
 jr_007_79fd:
     ld hl, MainMenu_DrawUpperItem2_Gfx7A06        ; $79FD
     ld b, $03                                     ; $7A00
@@ -11092,6 +11578,7 @@ MainMenu_IconFrameTbl::
 ; sibling), DE = a table of 4 records {src lo, src hi, bank}. It hides the unused sprites, waits one VBlank, then runs
 ; 4 steps (B counts 4 down, C = step 0..3): each step stamps $FFC8 into $DA2E, ...
 MainMenu_SlideA_Begin::
+    ; The sprites of the page are hidden.
     push de                                       ; $7B9F
     push hl                                       ; $7BA0
     call Oam_HideUnused                           ; $7BA1
@@ -11100,6 +11587,7 @@ MainMenu_SlideA_Begin::
     pop de                                        ; $7BA6
     ld bc, $0400                                  ; $7BA7
 
+    ; For each step: the time, then the drawing routine; it comes back to the step.
 jr_007_7baa:
     ldh a, [hFrameCounter]                        ; $7BAA
     ld [wMenuTransStamp], a                       ; $7BAC
@@ -11123,6 +11611,7 @@ jr_007_7baa:
 ; copies 0x200 bytes (32 tiles) to $9100, then MainMenu_SlideWait paces the step to 4 frames; the callback is called
 ; every frame during the wait
 MainMenu_SlideA_Step::
+    ; The source of this step, 3 bytes per record.
     pop bc                                        ; $7BB7
     pop hl                                        ; $7BB8
     push hl                                       ; $7BB9
@@ -11143,6 +11632,8 @@ MainMenu_SlideA_Step::
     ld de, $9100                                  ; $7BCA
     ld bc, $0200                                  ; $7BCD
     call Vram_CopyFromBank                        ; $7BD0
+
+    ; The wait; the next step.
     call MainMenu_SlideWait                       ; $7BD3
     pop bc                                        ; $7BD6
     pop de                                        ; $7BD7
@@ -11151,6 +11642,7 @@ MainMenu_SlideA_Step::
     dec b                                         ; $7BDA
     jr nz, jr_007_7baa                            ; $7BDB
 
+    ; The drawing routine, a last time.
     jp hl                                         ; $7BDD
 
 
@@ -11234,6 +11726,7 @@ MainMenu_SlideA_Tbl3::
 ; C: page transition B, entry: same loop as MainMenu_SlideA_Begin (4 steps, 3-byte records {lo,hi,bank} from DE, draw
 ; callback in HL); callers load Tbl0 (07:73F6), Tbl1 (07:776C), Tbl2 (07:7425) or Tbl3 (07:775C)
 MainMenu_SlideB_Begin::
+    ; The sprites of the page are hidden.
     push de                                       ; $7C0E
     push hl                                       ; $7C0F
     call Oam_HideUnused                           ; $7C10
@@ -11242,6 +11735,7 @@ MainMenu_SlideB_Begin::
     pop de                                        ; $7C15
     ld bc, $0400                                  ; $7C16
 
+    ; For each step: the time, then the drawing routine; it comes back to the step.
 jr_007_7c19:
     ldh a, [hFrameCounter]                        ; $7C19
     ld [wMenuTransStamp], a                       ; $7C1B
@@ -11264,6 +11758,7 @@ jr_007_7c19:
 ; C: step of page transition B: record C of the table, Vram_CopyFromBank copies 0x500 bytes (80 tiles) to $9200, then
 ; MainMenu_SlideWait
 MainMenu_SlideB_Step::
+    ; The source of this step, 3 bytes per record.
     pop bc                                        ; $7C26
     pop hl                                        ; $7C27
     push hl                                       ; $7C28
@@ -11284,6 +11779,8 @@ MainMenu_SlideB_Step::
     ld de, $9200                                  ; $7C39
     ld bc, $0500                                  ; $7C3C
     call Vram_CopyFromBank                        ; $7C3F
+
+    ; The wait; the next step.
     call MainMenu_SlideWait                       ; $7C42
     pop bc                                        ; $7C45
     pop de                                        ; $7C46
@@ -11292,6 +11789,7 @@ MainMenu_SlideB_Step::
     dec b                                         ; $7C49
     jr nz, jr_007_7c19                            ; $7C4A
 
+    ; The drawing routine, a last time.
     jp hl                                         ; $7C4C
 
 
@@ -11373,6 +11871,7 @@ MainMenu_SlideB_Tbl3::
 ; C: page transition C, entry: same loop (4 steps, records {lo,hi,bank}); callers load Tbl0 (07:742E) or Tbl1
 ; (07:7753)
 MainMenu_SlideC_Begin::
+    ; The sprites of the page are hidden.
     push de                                       ; $7C7D
     push hl                                       ; $7C7E
     call Oam_HideUnused                           ; $7C7F
@@ -11381,6 +11880,7 @@ MainMenu_SlideC_Begin::
     pop de                                        ; $7C84
     ld bc, $0400                                  ; $7C85
 
+    ; For each step: the time, then the drawing routine; it comes back to the step.
 jr_007_7c88:
     ldh a, [hFrameCounter]                        ; $7C88
     ld [wMenuTransStamp], a                       ; $7C8A
@@ -11403,6 +11903,7 @@ jr_007_7c88:
 ; C: step of page transition C: record C, Vram_CopyFromBank copies 0x1C0 bytes (14 map rows of 32) to $9860 = the
 ; background map strip from row 3, then MainMenu_SlideWait
 MainMenu_SlideC_Step::
+    ; The source of this step, 3 bytes per record.
     pop bc                                        ; $7C95
     pop hl                                        ; $7C96
     push hl                                       ; $7C97
@@ -11423,6 +11924,8 @@ MainMenu_SlideC_Step::
     ld de, $9860                                  ; $7CA8
     ld bc, $01c0                                  ; $7CAB
     call Vram_CopyFromBank                        ; $7CAE
+
+    ; The wait; the next step.
     call MainMenu_SlideWait                       ; $7CB1
     pop bc                                        ; $7CB4
     pop de                                        ; $7CB5
@@ -11431,6 +11934,7 @@ MainMenu_SlideC_Step::
     dec b                                         ; $7CB8
     jr nz, jr_007_7c88                            ; $7CB9
 
+    ; The drawing routine, a last time.
     jp hl                                         ; $7CBB
 
 
@@ -11483,12 +11987,14 @@ MainMenu_SlideC_Tbl1::
 ; from the stamp taken at the start of the step; the caller's draw callback (found on the stack) is called once per
 ; frame through MainMenu_SlideWaitLoop
 MainMenu_SlideWait::
+    ; The frames left out of 4.
     call Oam_HideUnused                           ; $7CD4
     ld a, [wMenuTransStamp]                       ; $7CD7
     ld hl, hFrameCounter                          ; $7CDA
     sub [hl]                                      ; $7CDD
     add $04                                       ; $7CDE
 
+    ; On each of them the drawing routine runs too.
 jr_007_7ce0:
     push af                                       ; $7CE0
     ld hl, sp+$08                                 ; $7CE1

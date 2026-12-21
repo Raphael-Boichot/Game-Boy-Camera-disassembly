@@ -150,6 +150,7 @@ Sram_CompareMagicAt::
     ld de, Sram_MagicString                       ; $406A
     ld c, $05                                     ; $406D
 
+    ; 5 bytes; the first difference ends the test with NZ.
 jr_002_406f:
     ld a, [de]                                    ; $406F
     cp [hl]                                       ; $4070
@@ -307,6 +308,7 @@ jr_002_40c4:
 ; ================================================================================================================
 ; C: checksum of a $5A-byte tag block at HL+DE; Z if valid
 Sram_VerifyTagChecksum::
+    ; The sum + $4E against the first checksum byte.
     push bc                                       ; $40C5
     push de                                       ; $40C6
     add hl, de                                    ; $40C7
@@ -317,6 +319,7 @@ Sram_VerifyTagChecksum::
     cp [hl]                                       ; $40D1
     jr nz, jr_002_40d9                            ; $40D2
 
+    ; The XOR, itself XORed with $54, against the second.
     inc hl                                        ; $40D4
     ld a, e                                       ; $40D5
     xor $54                                       ; $40D6
@@ -338,6 +341,7 @@ jr_002_40d9:
 ; ================================================================================================================
 ; C: checksum of the $D7-byte settings block; Z if valid
 Sram_VerifySettingsChecksum::
+    ; The sum + $4E against the first checksum byte.
     push bc                                       ; $40DC
     push de                                       ; $40DD
     ld bc, $00d7                                  ; $40DE
@@ -347,6 +351,7 @@ Sram_VerifySettingsChecksum::
     cp [hl]                                       ; $40E7
     jr nz, jr_002_40ef                            ; $40E8
 
+    ; The XOR, itself XORed with $54, against the second.
     inc hl                                        ; $40EA
     ld a, e                                       ; $40EB
     xor $54                                       ; $40EC
@@ -368,6 +373,7 @@ jr_002_40ef:
 ; ================================================================================================================
 ; C: checksum of the $23-byte photo vector; Z if valid
 Sram_VerifyVectorChecksum::
+    ; The sum + $4E against the first checksum byte.
     push bc                                       ; $40F2
     push de                                       ; $40F3
     ld bc, $0023                                  ; $40F4
@@ -377,6 +383,7 @@ Sram_VerifyVectorChecksum::
     cp [hl]                                       ; $40FD
     jr nz, jr_002_4105                            ; $40FE
 
+    ; The XOR, itself XORed with $54, against the second.
     inc hl                                        ; $4100
     ld a, e                                       ; $4101
     xor $54                                       ; $4102
@@ -398,6 +405,7 @@ jr_002_4105:
 ; ================================================================================================================
 ; C: checksum of the $17-byte owner block; Z if valid
 Sram_VerifyOwnerChecksum::
+    ; The sum + $4E against the first checksum byte.
     push bc                                       ; $4108
     push de                                       ; $4109
     ld bc, $0017                                  ; $410A
@@ -407,6 +415,7 @@ Sram_VerifyOwnerChecksum::
     cp [hl]                                       ; $4113
     jr nz, jr_002_411b                            ; $4114
 
+    ; The XOR, itself XORed with $54, against the second.
     inc hl                                        ; $4116
     ld a, e                                       ; $4117
     xor $54                                       ; $4118
@@ -428,6 +437,7 @@ jr_002_411b:
 ; ================================================================================================================
 ; C: clears $FB8 bytes of the SRAM bank and rewrites the headers of the two tag blocks
 Sram_FormatPhotoBank::
+    ; Image, thumbnail and tag area cleared.
     push bc                                       ; $411E
     ld hl, $a000                                  ; $411F
     add hl, de                                    ; $4122
@@ -443,6 +453,7 @@ jr_002_4126:
 
     ld b, $02                                     ; $412D
 
+    ; Each tag block gets the magic and a checksum: main copy, then the echo $5C further.
 jr_002_412f:
     push bc                                       ; $412F
     push de                                       ; $4130
@@ -677,6 +688,7 @@ Sram_FormatVectorBlocks::
     ld de, $0000                                  ; $424D
     ld b, $02                                     ; $4250
 
+    ; One copy: 30 free entries,
 jr_002_4252:
     push bc                                       ; $4252
     ld hl, $b1b2                                  ; $4253
@@ -689,6 +701,7 @@ jr_002_425b:
     dec b                                         ; $425C
     jr nz, jr_002_425b                            ; $425D
 
+    ; the magic,
     push de                                       ; $425F
     ld hl, $b1d0                                  ; $4260
     add hl, de                                    ; $4263
@@ -702,6 +715,7 @@ jr_002_4269:
     dec c                                         ; $426C
     jr nz, jr_002_4269                            ; $426D
 
+    ; and the checksum of both.
     pop de                                        ; $426F
     push de                                       ; $4270
     ld hl, $b1b2                                  ; $4271
@@ -710,6 +724,8 @@ jr_002_4269:
     call Sram_WriteChecksum                       ; $4278
     pop de                                        ; $427B
     pop bc                                        ; $427C
+
+    ; The second copy is $25 further.
     ld e, $25                                     ; $427D
     dec b                                         ; $427F
     jr nz, jr_002_4252                            ; $4280
@@ -731,6 +747,7 @@ Sram_FormatOwnerBlocks::
     ld de, $0000                                  ; $4283
     ld b, $02                                     ; $4286
 
+    ; One copy: $12 blank bytes,
 jr_002_4288:
     push bc                                       ; $4288
     ld hl, $afb8                                  ; $4289
@@ -743,6 +760,7 @@ jr_002_4290:
     dec b                                         ; $4291
     jr nz, jr_002_4290                            ; $4292
 
+    ; the magic,
     push de                                       ; $4294
     ld hl, $afca                                  ; $4295
     add hl, de                                    ; $4298
@@ -756,6 +774,7 @@ jr_002_429e:
     dec c                                         ; $42A1
     jr nz, jr_002_429e                            ; $42A2
 
+    ; and the checksum of both.
     pop de                                        ; $42A4
     push de                                       ; $42A5
     ld hl, $afb8                                  ; $42A6
@@ -764,6 +783,8 @@ jr_002_429e:
     call Sram_WriteChecksum                       ; $42AD
     pop de                                        ; $42B0
     pop bc                                        ; $42B1
+
+    ; The second copy is $19 further.
     ld e, $19                                     ; $42B2
     dec b                                         ; $42B4
     jr nz, jr_002_4288                            ; $42B5
@@ -802,6 +823,7 @@ Sram_RepairTag_EchoToMain::
 ; C: copies the main tag block ($AF00 + DE) over the echo ($AF5C + DE), $5C bytes; taken when the echo checksum fails
 ; (branch target; code read)
 Sram_RepairTag_MainToEcho::
+    ; HL on the main block, DE on the echo of the same slot.
     push de                                       ; $42C5
     ld hl, $af5c                                  ; $42C6
     add hl, de                                    ; $42C9
@@ -950,6 +972,7 @@ jr_002_4318:
 Sram_Checksum::
     ld de, $0000                                  ; $431F
 
+    ; Sum in D, XOR in E.
 jr_002_4322:
     ld a, d                                       ; $4322
     add [hl]                                      ; $4323
@@ -1054,11 +1077,13 @@ jr_002_4376:
 ; ================================================================================================================
 ; C: validates both copies of the settings block
 Sram_ValidateSettings::
+    ; No magic in either copy: a new block.
     xor a                                         ; $4380
     ld [rRAMB], a                                 ; $4381
     call Sram_CheckSettingsMagic                  ; $4384
     jp nz, Sram_FormatSettingsBlocks              ; $4387
 
+    ; First copy bad: repaired from the second if that one is good,
     ld hl, $b000                                  ; $438A
     call Sram_VerifySettingsChecksum              ; $438D
     jr z, jr_002_439e                             ; $4390
@@ -1067,9 +1092,11 @@ Sram_ValidateSettings::
     call Sram_VerifySettingsChecksum              ; $4395
     jp z, Sram_RepairSettings_EchoToMain          ; $4398
 
+    ; else both are formatted.
     jp Sram_FormatSettingsBlocks                  ; $439B
 
 
+    ; First copy good: the second is repaired from it if needed.
 jr_002_439e:
     ld hl, $b0d9                                  ; $439E
     call Sram_VerifySettingsChecksum              ; $43A1
@@ -1088,11 +1115,13 @@ jr_002_439e:
 ; ================================================================================================================
 ; C: validates both copies of the photo vector
 Sram_ValidateVector::
+    ; No magic in either copy: a new block.
     xor a                                         ; $43A8
     ld [rRAMB], a                                 ; $43A9
     call Sram_CheckVectorMagic                    ; $43AC
     jp nz, Sram_FormatVectorBlocks                ; $43AF
 
+    ; First copy bad: repaired from the second if that one is good,
     ld hl, $b1b2                                  ; $43B2
     call Sram_VerifyVectorChecksum                ; $43B5
     jr z, jr_002_43c6                             ; $43B8
@@ -1101,9 +1130,11 @@ Sram_ValidateVector::
     call Sram_VerifyVectorChecksum                ; $43BD
     jp z, Sram_RepairVector_EchoToMain            ; $43C0
 
+    ; else both are formatted.
     jp Sram_FormatVectorBlocks                    ; $43C3
 
 
+    ; First copy good: the second is repaired from it if needed.
 jr_002_43c6:
     ld hl, $b1d7                                  ; $43C6
     call Sram_VerifyVectorChecksum                ; $43C9
@@ -1122,11 +1153,13 @@ jr_002_43c6:
 ; ================================================================================================================
 ; C: validates both copies of the owner block
 Sram_ValidateOwner::
+    ; No magic in either copy: a new block.
     ld a, $01                                     ; $43D0
     ld [rRAMB], a                                 ; $43D2
     call Sram_CheckOwnerMagic                     ; $43D5
     jp nz, Sram_FormatOwnerBlocks                 ; $43D8
 
+    ; First copy bad: repaired from the second if that one is good,
     ld hl, $afb8                                  ; $43DB
     call Sram_VerifyOwnerChecksum                 ; $43DE
     jr z, jr_002_43ef                             ; $43E1
@@ -1135,9 +1168,11 @@ Sram_ValidateOwner::
     call Sram_VerifyOwnerChecksum                 ; $43E6
     jp z, Sram_RepairOwner_EchoToMain             ; $43E9
 
+    ; else both are formatted.
     jp Sram_FormatOwnerBlocks                     ; $43EC
 
 
+    ; First copy good: the second is repaired from it if needed.
 jr_002_43ef:
     ld hl, $afd1                                  ; $43EF
     call Sram_VerifyOwnerChecksum                 ; $43F2
@@ -1175,6 +1210,7 @@ Sram_StorePhotoVector::
 ; ================================================================================================================
 ; C: one copy with checksum
 Sram_StorePhotoVectorCopy::
+    ; The 30 entries from RAM.
     push de                                       ; $4406
     ld hl, $b1b2                                  ; $4407
     add hl, de                                    ; $440A
@@ -1188,6 +1224,7 @@ jr_002_4410:
     dec b                                         ; $4413
     jr nz, jr_002_4410                            ; $4414
 
+    ; The checksum, computed over the entries and the magic, written after them.
     pop de                                        ; $4416
     push de                                       ; $4417
     ld hl, $b1b2                                  ; $4418
@@ -1215,6 +1252,7 @@ jr_002_4410:
 ; ================================================================================================================
 ; C: boot check: owner
 Sram_ValidateAll_Far::
+    ; SRAM on; owner block and vector first.
     push af                                       ; $442C
     ld a, $0a                                     ; $442D
     ld [rRAMG], a                                 ; $442F
@@ -1223,11 +1261,13 @@ Sram_ValidateAll_Far::
     call Sram_ValidateVector                      ; $4436
     ld b, $1e                                     ; $4439
 
+    ; Then the 30 photo slots, counted down.
 jr_002_443b:
     call Sram_ValidateTagSlot                     ; $443B
     dec b                                         ; $443E
     jr nz, jr_002_443b                            ; $443F
 
+    ; The settings, then SRAM off.
     call Sram_ValidateSettings                    ; $4441
     push af                                       ; $4444
     xor a                                         ; $4445
@@ -1252,6 +1292,7 @@ Photo_FindSlot_Far::
     ld hl, wPhotoVectorRam                        ; $444D
     ld b, $1e                                     ; $4450
 
+    ; The first entry equal to A.
 jr_002_4452:
     cp [hl]                                       ; $4452
     jr z, jr_002_445e                             ; $4453
@@ -1260,11 +1301,13 @@ jr_002_4452:
     dec b                                         ; $4456
     jr nz, jr_002_4452                            ; $4457
 
+    ; None: carry.
     xor a                                         ; $4459
     scf                                           ; $445A
     jp Far_Call_Return                            ; $445B
 
 
+    ; Slot = 30 - B.
 jr_002_445e:
     ld a, b                                       ; $445E
     cpl                                           ; $445F
@@ -1391,6 +1434,7 @@ jr_002_44bc:
 ; ================================================================================================================
 ; C: formats every block of the save (far call from bank 09)
 Sram_FormatAll_Far::
+    ; Owner block and vector.
     push af                                       ; $44CC
     ld a, $0a                                     ; $44CD
     ld [rRAMG], a                                 ; $44CF
@@ -1403,6 +1447,7 @@ Sram_FormatAll_Far::
     call Sram_FormatVectorBlocks                  ; $44DF
     ld b, $1e                                     ; $44E2
 
+    ; Slot 30 - B: two slots per SRAM bank, so its bank is slot / 2 + 1 and its half is the slot's low bit ($1000).
 jr_002_44e4:
     ld a, b                                       ; $44E4
     cpl                                           ; $44E5
@@ -1412,6 +1457,8 @@ jr_002_44e4:
     ld [rRAMB], a                                 ; $44EB
     ld de, $0000                                  ; $44EE
     rl d                                          ; $44F1
+
+    ; The slot is cleared and marked free.
     swap d                                        ; $44F3
     call Sram_FormatPhotoBank                     ; $44F5
     xor a                                         ; $44F8
@@ -1420,6 +1467,7 @@ jr_002_44e4:
     dec b                                         ; $44FF
     jr nz, jr_002_44e4                            ; $4500
 
+    ; The settings, then SRAM off.
     xor a                                         ; $4502
     ld [rRAMB], a                                 ; $4503
     call Sram_FormatSettingsBlocks                ; $4506
@@ -1444,6 +1492,7 @@ jr_002_44e4:
 ; ================================================================================================================
 ; C: A = photo number: marks the slot free
 Photo_Erase_Far::
+    ; The slot of the photo; none: nothing to erase.
     ldh [hFarcallAArg], a                         ; $4512
     farcall Photo_FindSlot_Far                    ; $4514
     jp c, Far_Call_Return                         ; $451C
@@ -1456,6 +1505,8 @@ Photo_Erase_Far::
     xor a                                         ; $4527
     ld [rRAMB], a                                 ; $4528
     pop af                                        ; $452B
+
+    ; The entry freed in RAM, then both copies saved.
     ld c, a                                       ; $452C
     ld b, $00                                     ; $452D
     ld hl, wPhotoVectorRam                        ; $452F
@@ -1464,6 +1515,8 @@ Photo_Erase_Far::
     call Sram_StorePhotoVector                    ; $4535
     push af                                       ; $4538
     xor a                                         ; $4539
+
+    ; The numbers above the erased one close the gap.
     ld [rRAMG], a                                 ; $453A
     pop af                                        ; $453D
     jp Photo_RenumberVector                       ; $453E
@@ -2780,6 +2833,7 @@ Dj_PackDutyLength::
 ; organic runs); C from the code: packs envelope direction (bit 7), step (bits 6-4) and volume (bits 3-0) into one
 ; byte, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackEnvelope::
+    ; Direction, then period.
     ld a, [de]                                    ; $4B42
     inc de                                        ; $4B43
     and $01                                       ; $4B44
@@ -2788,6 +2842,8 @@ Dj_PackEnvelope::
     ld a, [de]                                    ; $4B49
     inc de                                        ; $4B4A
     and $07                                       ; $4B4B
+
+    ; Volume.
     swap a                                        ; $4B4D
     or c                                          ; $4B4F
     ld c, a                                       ; $4B50
@@ -2809,6 +2865,7 @@ Dj_PackEnvelope::
 ; C: packs modulation depth and flags. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic
 ; runs); C from the code: packs the modulation fields into one byte, called by Dj_StoreTune_Far_TuneLoop
 Dj_PackModulation::
+    ; The two 7-bit values.
     ld a, [de]                                    ; $4B57
     inc de                                        ; $4B58
     and $7f                                       ; $4B59
@@ -2817,6 +2874,8 @@ Dj_PackModulation::
     inc de                                        ; $4B5D
     and $7f                                       ; $4B5E
     ld [hl-], a                                   ; $4B60
+
+    ; The 2-bit mode in the free top bits: its bit 0 in the first byte,
     ld a, [de]                                    ; $4B61
     and $01                                       ; $4B62
     rrc a                                         ; $4B64
@@ -2825,6 +2884,8 @@ Dj_PackModulation::
     ld a, [de]                                    ; $4B68
     and $02                                       ; $4B69
     rrc a                                         ; $4B6B
+
+    ; its bit 1 in the second.
     rrc a                                         ; $4B6D
     or [hl]                                       ; $4B6F
     ld [hl+], a                                   ; $4B70
@@ -2865,6 +2926,7 @@ jr_002_4b74:
 Dj_PackStereoCodes::
     ld b, $04                                     ; $4B7B
 
+    ; Four steps per byte, the first in the top bits.
 jr_002_4b7d:
     ld a, [de]                                    ; $4B7D
     inc de                                        ; $4B7E
@@ -2908,6 +2970,7 @@ jr_002_4b7d:
 Dj_PackWave::
     ld b, $10                                     ; $4BA2
 
+    ; Two samples per byte, the first in the high nibble.
 jr_002_4ba4:
     ld a, [de]                                    ; $4BA4
     inc de                                        ; $4BA5
@@ -2941,6 +3004,7 @@ Dj_PackNoiseBits::
 jr_002_4bb7:
     ld c, $08                                     ; $4BB7
 
+    ; Bit 4 of the step shifted into the byte; the first step ends in bit 7.
 jr_002_4bb9:
     ld a, [de]                                    ; $4BB9
     inc de                                        ; $4BBA
@@ -2979,6 +3043,7 @@ Counters_Store_Far::
     ld de, $0000                                  ; $4BD4
     ld b, $02                                     ; $4BD7
 
+    ; One copy of the settings block: the 22 counter bytes,
 jr_002_4bd9:
     push bc                                       ; $4BD9
     push de                                       ; $4BDA
@@ -2994,6 +3059,7 @@ jr_002_4be4:
     dec c                                         ; $4BE7
     jr nz, jr_002_4be4                            ; $4BE8
 
+    ; then its checksum again.
     pop de                                        ; $4BEA
     push de                                       ; $4BEB
     ld hl, $b000                                  ; $4BEC
@@ -3002,6 +3068,8 @@ jr_002_4be4:
     call Sram_WriteChecksum                       ; $4BF3
     pop de                                        ; $4BF6
     pop bc                                        ; $4BF7
+
+    ; The second copy is $D9 further.
     ld a, e                                       ; $4BF8
     add $d9                                       ; $4BF9
     ld e, a                                       ; $4BFB
@@ -3041,6 +3109,7 @@ Owner_Store_Far::
     ld de, $0000                                  ; $4C17
     ld b, $02                                     ; $4C1A
 
+    ; One copy: the 18 bytes of the owner,
 jr_002_4c1c:
     push bc                                       ; $4C1C
     push de                                       ; $4C1D
@@ -3056,6 +3125,7 @@ jr_002_4c27:
     dec c                                         ; $4C2A
     jr nz, jr_002_4c27                            ; $4C2B
 
+    ; then the checksum.
     pop de                                        ; $4C2D
     push de                                       ; $4C2E
     ld hl, $afb8                                  ; $4C2F
@@ -3064,6 +3134,8 @@ jr_002_4c27:
     call Sram_WriteChecksum                       ; $4C36
     pop de                                        ; $4C39
     pop bc                                        ; $4C3A
+
+    ; The second copy is $19 further.
     ld a, e                                       ; $4C3B
     add $19                                       ; $4C3C
     ld e, a                                       ; $4C3E
@@ -3463,6 +3535,7 @@ AlbumB_CheckGate_Tbl4DCE::
 ; ================================================================================================================
 ; C: hot-spot block of a photo (30 bytes) -> $D643
 Photo_LoadHotspots_Far::
+    ; An own photo: its slot, whose SRAM bank is slot / 2 + 1 and whose half is the slot's low bit ($1000).
     cp $1e                                        ; $4DEE
     jr nc, jr_002_4e1b                            ; $4DF0
 
@@ -3489,6 +3562,7 @@ jr_002_4e12:
     jp Far_Call_Return                            ; $4E18
 
 
+    ; An Album B picture: its 3-byte entry (address, bank), same layout as an SRAM slot.
 jr_002_4e1b:
     sub $1e                                       ; $4E1B
     ld c, a                                       ; $4E1D
@@ -3600,6 +3674,7 @@ jr_002_4e75:
 ; ================================================================================================================
 ; C: border number of a photo -> $D7C1 ($12 for built-in images)
 Photo_LoadBorder_Far::
+    ; An own photo: its slot, whose SRAM bank is slot / 2 + 1 and whose half is the slot's low bit ($1000).
     cp $1e                                        ; $4E97
     jr nc, jr_002_4ebd                            ; $4E99
 
@@ -3618,6 +3693,7 @@ Photo_LoadBorder_Far::
     jp Far_Call_Return                            ; $4EBA
 
 
+    ; An Album B picture has no border of its own.
 jr_002_4ebd:
     ld a, $12                                     ; $4EBD
     ld [wBorderNumber], a                         ; $4EBF
@@ -3638,6 +3714,7 @@ jr_002_4ebd:
 ; ================================================================================================================
 ; C: $36 tag fields of a photo -> tag_owner_id $DA5B
 Photo_LoadTagFields_Far::
+    ; An own photo: its slot, whose SRAM bank is slot / 2 + 1 and whose half is the slot's low bit ($1000).
     cp $1e                                        ; $4EC5
     jr nc, jr_002_4ef2                            ; $4EC7
 
@@ -3664,6 +3741,7 @@ jr_002_4ee9:
     jp Far_Call_Return                            ; $4EEF
 
 
+    ; An Album B picture: its 3-byte entry (address, bank), same layout as an SRAM slot.
 jr_002_4ef2:
     sub $1e                                       ; $4EF2
     ld c, a                                       ; $4EF4
@@ -3698,6 +3776,7 @@ jr_002_4ef2:
 ; ================================================================================================================
 ; C: animation list / timing / speed / border from the settings block -> $D681..
 Settings_LoadAnim_Far::
+    ; The 48 list bytes.
     xor a                                         ; $4F14
     ld [rRAMB], a                                 ; $4F15
     ld hl, $b000                                  ; $4F18
@@ -3711,6 +3790,7 @@ jr_002_4f20:
     dec c                                         ; $4F23
     jr nz, jr_002_4f20                            ; $4F24
 
+    ; The guard, then the 47 timings.
     xor a                                         ; $4F26
     ld [wAnimListGuard], a                        ; $4F27
     ld hl, $b030                                  ; $4F2A
@@ -3724,6 +3804,7 @@ jr_002_4f32:
     dec c                                         ; $4F35
     jr nz, jr_002_4f32                            ; $4F36
 
+    ; The end guard, the speed and the border.
     ld a, $ff                                     ; $4F38
     ld [wAnimTimingGuardLo], a                    ; $4F3A
     ld [wAnimTimingGuardHi], a                    ; $4F3D
@@ -3748,6 +3829,7 @@ jr_002_4f32:
 ; ================================================================================================================
 ; C: same with the list entries translated slot -> photo number
 Settings_LoadAnimTranslated_Far::
+    ; Each list entry goes from slot to photo number.
     xor a                                         ; $4F4E
     ld [rRAMB], a                                 ; $4F4F
     ld hl, $b000                                  ; $4F52
@@ -3762,6 +3844,7 @@ jr_002_4f5a:
     dec c                                         ; $4F60
     jr nz, jr_002_4f5a                            ; $4F61
 
+    ; The last entry as it is, the guard, then the 47 timings.
     ld a, [hl]                                    ; $4F63
     ld [de], a                                    ; $4F64
     xor a                                         ; $4F65
@@ -3777,6 +3860,7 @@ jr_002_4f71:
     dec c                                         ; $4F74
     jr nz, jr_002_4f71                            ; $4F75
 
+    ; The end guard, the speed and the border.
     ld a, $ff                                     ; $4F77
     ld [wAnimTimingGuardLo], a                    ; $4F79
     ld [wAnimTimingGuardHi], a                    ; $4F7C
@@ -3924,6 +4008,7 @@ Dj_UnpackDutyLength::
 ; C: inverse of 4B2B. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackEnvelope::
+    ; Direction (bit 7), period (bits 4-6), volume (bits 0-3).
     ld a, [hl]                                    ; $5022
     and $80                                       ; $5023
     rlc a                                         ; $5025
@@ -3950,6 +4035,7 @@ Dj_UnpackEnvelope::
 ; C: inverse of 4B40. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackModulation::
+    ; The two 7-bit values; HL comes back to the first byte.
     ld a, [hl+]                                   ; $5035
     and $7f                                       ; $5036
     ld [de], a                                    ; $5038
@@ -3958,6 +4044,8 @@ Dj_UnpackModulation::
     and $7f                                       ; $503B
     ld [de], a                                    ; $503D
     inc de                                        ; $503E
+
+    ; The mode from the two top bits.
     ld a, [hl+]                                   ; $503F
     and $80                                       ; $5040
     rlc a                                         ; $5042
@@ -4005,6 +4093,7 @@ jr_002_5051:
 Dj_UnpackStereoCodes::
     ld b, $04                                     ; $5058
 
+    ; Four steps per byte, the first in the top bits.
 jr_002_505a:
     ld a, [hl]                                    ; $505A
     and $c0                                       ; $505B
@@ -4045,6 +4134,7 @@ jr_002_505a:
 Dj_UnpackWave::
     ld b, $10                                     ; $507C
 
+    ; Two samples per byte, the first in the high nibble.
 jr_002_507e:
     ld a, [hl]                                    ; $507E
     and $f0                                       ; $507F
@@ -4073,10 +4163,12 @@ jr_002_507e:
 Dj_UnpackNoiseBits::
     ld b, $02                                     ; $508E
 
+    ; One byte holds 8 steps, the first in bit 7.
 jr_002_5090:
     ld a, [hl+]                                   ; $5090
     ld c, $08                                     ; $5091
 
+    ; The bit is only ever set, never cleared: the step byte must hold the stereo code alone at this point.
 jr_002_5093:
     sla a                                         ; $5093
     push af                                       ; $5095
@@ -4165,6 +4257,7 @@ jr_002_50c7:
 ; ================================================================================================================
 ; C: reads the Game Face flag B0D1 into gameface_present and loads the image to $C000
 GameFace_Load_Far::
+    ; No Game Face saved: done.
     xor a                                         ; $50D0
     ld [rRAMB], a                                 ; $50D1
     ld a, [$b0d1]                                 ; $50D4
@@ -4172,6 +4265,7 @@ GameFace_Load_Far::
     and a                                         ; $50DA
     jp z, Far_Call_Return                         ; $50DB
 
+    ; The whole picture.
     ld hl, $b1fc                                  ; $50DE
     ld de, wPhotoImage                            ; $50E1
     ld bc, $0e00                                  ; $50E4
@@ -4202,6 +4296,7 @@ jr_002_50e7:
 ; ================================================================================================================
 ; C: loads the Game Face image in four 7x128 byte chunks
 GameFace_LoadTiles_Far::
+    ; No Game Face saved: done.
     xor a                                         ; $50F2
     ld [rRAMB], a                                 ; $50F3
     ld a, [$b0d1]                                 ; $50F6
@@ -4209,6 +4304,7 @@ GameFace_LoadTiles_Far::
     and a                                         ; $50FC
     jp z, Far_Call_Return                         ; $50FD
 
+    ; Four chunks, so that the 16 x 14 tiles come out as four blocks of 8 x 7.
     ld de, wPhotoImage                            ; $5100
     ld hl, $b1fc                                  ; $5103
     call GameFace_CopyChunk                       ; $5106
@@ -4236,6 +4332,7 @@ GameFace_CopyChunk::
 jr_002_5120:
     ld c, $80                                     ; $5120
 
+    ; Half a tile row (8 tiles).
 jr_002_5122:
     ld a, [hl+]                                   ; $5122
     ld [de], a                                    ; $5123
@@ -4243,6 +4340,7 @@ jr_002_5122:
     dec c                                         ; $5125
     jr nz, jr_002_5122                            ; $5126
 
+    ; The other half is skipped.
     ld a, l                                       ; $5128
     add $80                                       ; $5129
     ld l, a                                       ; $512B
@@ -4338,12 +4436,14 @@ jr_002_515f:
 ; ================================================================================================================
 ; C: loads a photo image and copies its tiles to VRAM (safe copy when the LCD is on)
 Photo_LoadToVram_Far::
+    ; The LCD's state picks the copy routine.
     ldh [hFarcallAArg], a                         ; $5176
     farcall Photo_LoadImage_Far                   ; $5178
     ld hl, $ff40                                  ; $5180
     bit 7, [hl]                                   ; $5183
     jr nz, jr_002_51b4                            ; $5185
 
+    ; LCD off: plain copies.
     ld a, $00                                     ; $5187
     ld hl, wPhotoImage                            ; $5189
     ld de, $9000                                  ; $518C
@@ -4362,6 +4462,7 @@ Photo_LoadToVram_Far::
     jp Far_Call_Return                            ; $51B1
 
 
+    ; LCD on: the same three copies in HBlank.
 jr_002_51b4:
     ld a, $00                                     ; $51B4
     ld hl, wPhotoImage                            ; $51B6
@@ -4470,6 +4571,7 @@ jr_002_521e:
 ; ================================================================================================================
 ; C: if the owner id is all zero fills it with random BCD digits and stores the owner block
 Owner_GenerateId_Far::
+    ; An ID that is not all zero is kept.
     ldh [hFarcallAArg], a                         ; $5232
     farcall Owner_Load_Far                        ; $5234
     xor a                                         ; $523C
@@ -4485,14 +4587,17 @@ jr_002_5242:
     and a                                         ; $5247
     jp nz, Far_Call_Return                        ; $5248
 
+    ; 8 digits; the first starts from 0.
     ld hl, wOwnerId                               ; $524B
     ld bc, $0800                                  ; $524E
 
+    ; Random 0-15 plus the digit before,
 jr_002_5251:
     call Rng_Next                                 ; $5251
     and $0f                                       ; $5254
     add c                                         ; $5256
 
+    ; modulo 10.
 jr_002_5257:
     cp $0a                                        ; $5257
     jr c, jr_002_525f                             ; $5259
@@ -4500,6 +4605,7 @@ jr_002_5257:
     sub $0a                                       ; $525B
     jr jr_002_5257                                ; $525D
 
+    ; Stored as digit + 1, so that no nibble is 0; two digits per byte.
 jr_002_525f:
     ld c, a                                       ; $525F
     inc a                                         ; $5260
@@ -4515,6 +4621,7 @@ jr_002_526a:
     dec b                                         ; $526A
     jr nz, jr_002_5251                            ; $526B
 
+    ; Saved in both copies.
     ldh [hFarcallAArg], a                         ; $526D
     farcall Owner_Store_Far                       ; $526F
     jp Far_Call_Return                            ; $5277

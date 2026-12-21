@@ -827,15 +827,19 @@ Sfx1_Init_1E_26_Choose_SpaceFeverBossDeath::
 ; C: channel-1 effect step handler of ids 26 (table $4276). Named after the caller of its id
 ; (SFX1_SPACE_FEVER_BOSS_DEATH, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_26_SpaceFeverBossDeath::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4409
     and a                                         ; $440C
     ret nz                                        ; $440D
 
+    ; Each step also starts the noise of shutter sound 4.
     ld a, SFX4_SHUTTER_SOUND_4                    ; $440E
     ld [wSndSfx4], a                              ; $4410
     ld hl, wSndSfx1 + $4                          ; $4413
     inc [hl]                                      ; $4416
     bit 0, [hl]                                   ; $4417
+
+    ; Two notes in turn.
     jr nz, jr_01f_4421                            ; $4419
 
     ld hl, Sfx1_Data_43F7                         ; $441B
@@ -979,12 +983,14 @@ Sfx1_Init_0E_ChooseD::
 ; C: channel-1 effect step handler of ids 0E (table $4276). Named after the caller of its id (SFX1_CHOOSE_D,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_0E_ChooseD::
+    ; 25 frames.
     ld hl, wSndSfx1 + $4                          ; $4475
     ld a, [hl]                                    ; $4478
     inc [hl]                                      ; $4479
     cp $19                                        ; $447A
     jp z, Sfx1_Stop                               ; $447C
 
+    ; Two notes, 4 frames each.
     ld hl, wSndSfx1 + $6                          ; $447F
     ld c, $70                                     ; $4482
     bit 2, a                                      ; $4484
@@ -1040,16 +1046,19 @@ Sfx1_Init_1A::
 ; C: channel-1 effect step handler of ids 1A 1E (table $4276). Named after the caller of its ids
 ; (SFX1_HOTSPOT_SOUND_07, SFX1_CHOOSE, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_1A_1E_HotspotSound07_Choose::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $44A1
     and a                                         ; $44A4
     ret nz                                        ; $44A5
 
+    ; The last step: silence.
     ld hl, wSndSfx1 + $4                          ; $44A6
     ld a, [hl]                                    ; $44A9
     inc [hl]                                      ; $44AA
     cp $04                                        ; $44AB
     jp z, Sfx1_Stop                               ; $44AD
 
+    ; Two notes in turn.
     bit 0, a                                      ; $44B0
     jr nz, jr_01f_44ba                            ; $44B2
 
@@ -1103,10 +1112,12 @@ Sfx1_Init_03_KeyA::
 ; C: channel-1 effect step handler of ids 03 (table $4276). Named after the caller of its id (SFX1_KEY_A,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_03_KeyA::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $44D2
     and a                                         ; $44D5
     ret nz                                        ; $44D6
 
+    ; Two steps: the note, then silence.
     ld hl, wSndSfx1 + $4                          ; $44D7
     inc [hl]                                      ; $44DA
     ld a, [hl]                                    ; $44DB
@@ -1388,10 +1399,12 @@ Sfx1_Init_17::
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 17 (table $4276)
 Sfx1_Step_17::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4590
     and a                                         ; $4593
     ret nz                                        ; $4594
 
+    ; The next pitch of the list; 0 ends it.
     ld a, $05                                     ; $4595
     ld bc, Sfx1_Data_4575 + $5                    ; $4597
 
@@ -1407,6 +1420,7 @@ jr_01f_459a:
     and a                                         ; $45A7
     jp z, Sfx1_Stop                               ; $45A8
 
+    ; Volume again, and on.
     ldh [rNR13], a                                ; $45AB
     ld a, $d2                                     ; $45AD
     ldh [rNR12], a                                ; $45AF
@@ -1456,16 +1470,19 @@ Sfx1_Init_29_ChooseB::
 ; C: channel-1 effect step handler of ids 29 (table $4276). Named after the caller of its id (SFX1_CHOOSE_B,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_29_ChooseB::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $45C9
     and a                                         ; $45CC
     ret nz                                        ; $45CD
 
+    ; The last step: silence.
     ld hl, wSndSfx1 + $4                          ; $45CE
     ld a, [hl]                                    ; $45D1
     inc [hl]                                      ; $45D2
     cp $06                                        ; $45D3
     jp z, Sfx1_Stop                               ; $45D5
 
+    ; Two notes in turn.
     bit 0, a                                      ; $45D8
     jr nz, jr_01f_45e2                            ; $45DA
 
@@ -1520,10 +1537,12 @@ Sfx1_Init_05_KeyStart::
 ; C: channel-1 effect step handler of ids 05 (table $4276). Named after the caller of its id (SFX1_KEY_START,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_05_KeyStart::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $45FF
     and a                                         ; $4602
     ret nz                                        ; $4603
 
+    ; Three notes: the second is another one.
     ld hl, wSndSfx1 + $4                          ; $4604
     inc [hl]                                      ; $4607
     ld a, [hl]                                    ; $4608
@@ -1590,10 +1609,12 @@ Sfx1_Init_0A_MainMenuPageTurn::
 ; C: channel-1 effect step handler of ids 0A (table $4276). Named after the caller of its id
 ; (SFX1_MAIN_MENU_PAGE_TURN, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_0A_MainMenuPageTurn::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4646
     and a                                         ; $4649
     ret nz                                        ; $464A
 
+    ; Steps 0 to 3: the first note goes on.
     ld hl, wSndSfx1 + $4                          ; $464B
     ld a, [hl]                                    ; $464E
     inc [hl]                                      ; $464F
@@ -1603,6 +1624,7 @@ Sfx1_Step_0A_MainMenuPageTurn::
     cp $04                                        ; $4654
     ret c                                         ; $4656
 
+    ; From step 5: the pitches of the list; 0 ends it.
     ld c, a                                       ; $4657
     ld b, $00                                     ; $4658
     ld hl, Sfx1_Data_4627 + $A                    ; $465A
@@ -1617,6 +1639,7 @@ Sfx1_Step_0A_MainMenuPageTurn::
     ret                                           ; $4669
 
 
+    ; Step 4: a new note.
 jr_01f_466a:
     ld hl, Sfx1_Data_4627 + $5                    ; $466A
     jp Snd_Sfx_LoadNR1x                           ; $466D
@@ -1908,16 +1931,19 @@ Sfx1_Init_10_TagDigitsJingle::
 ; C: channel-1 effect step handler of ids 10 (table $4276). Named after the caller of its id (SFX1_TAG_DIGITS_JINGLE,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_10_TagDigitsJingle::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $474D
     and a                                         ; $4750
     ret nz                                        ; $4751
 
+    ; Four notes, one per digit.
     ld hl, wSndSfx1 + $4                          ; $4752
     inc [hl]                                      ; $4755
     ld a, [hl]                                    ; $4756
     cp $04                                        ; $4757
     jp z, Sfx1_Stop                               ; $4759
 
+    ; The note of this digit.
     ld c, [hl]                                    ; $475C
     ld b, $00                                     ; $475D
     ld hl, wSndDurTabHi                           ; $475F
@@ -2081,10 +2107,12 @@ Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill::
 ; C: channel-1 effect step handler of ids 06 0D (table $4276). Named after the caller of its ids (SFX1_KEY_SELECT,
 ; SFX1_SPACE_FEVER_BIG_ENEMY_KILL, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $47C0
     and a                                         ; $47C3
     ret nz                                        ; $47C4
 
+    ; The second note, then silence.
     ld hl, wSndSfx1 + $4                          ; $47C5
     ld a, [hl]                                    ; $47C8
     inc [hl]                                      ; $47C9
@@ -2143,10 +2171,12 @@ Sfx1_Init_09_MainMenuPageUp::
 ; C: channel-1 effect step handler of ids 09 (table $4276). Named after the caller of its id (SFX1_MAIN_MENU_PAGE_UP,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_09_MainMenuPageUp::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $47F4
     and a                                         ; $47F7
     ret nz                                        ; $47F8
 
+    ; The next value of the list; 0 ends it.
     ld hl, wSndSfx1 + $4                          ; $47F9
     ld c, [hl]                                    ; $47FC
     inc [hl]                                      ; $47FD
@@ -2157,6 +2187,7 @@ Sfx1_Step_09_MainMenuPageUp::
     and a                                         ; $4805
     jp z, Sfx1_Step_09_Finish                     ; $4806
 
+    ; The same value is the pitch and the volume.
     ldh [rNR13], a                                ; $4809
     ldh [rNR12], a                                ; $480B
     ld a, $87                                     ; $480D
@@ -2428,6 +2459,7 @@ Sfx1_Data_48A9::
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2C (table $41FA)
 Sfx1_Init_2C::
+    ; One of four starts, by the divider: never the same sound.
     ldh a, [rDIV]                                 ; $48AE
     and $03                                       ; $48B0
     ld c, a                                       ; $48B2
@@ -2437,6 +2469,8 @@ Sfx1_Init_2C::
     ld a, [hl]                                    ; $48B9
     ld hl, Sfx1_Data_48A9                         ; $48BA
     call Snd_Sfx_Start                            ; $48BD
+
+    ; The pitch too: high half from a list, low half from the divider.
     ldh a, [rDIV]                                 ; $48C0
     ld e, a                                       ; $48C2
     srl a                                         ; $48C3
@@ -2549,10 +2583,12 @@ Sfx1_Init_2F::
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 2F (table $4276)
 Sfx1_Step_2F::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $491B
     and a                                         ; $491E
     ret nz                                        ; $491F
 
+    ; The next pitch of the list.
     ld bc, Sfx1_Data_4904                         ; $4920
     ld hl, wSndSfx1 + $4                          ; $4923
     ld a, [hl]                                    ; $4926
@@ -2575,12 +2611,15 @@ jr_01f_4930:
     ret                                           ; $493F
 
 
+    ; The end of the list: again from the start, quieter.
 jr_01f_4940:
     xor a                                         ; $4940
     ld [wSndSfx1 + $4], a                         ; $4941
     ld a, [wSndSfx1 + $7]                         ; $4944
     sub $30                                       ; $4947
     ld [wSndSfx1 + $7], a                         ; $4949
+
+    ; Down to 0: silence.
     and a                                         ; $494C
     jp z, Sfx1_Stop                               ; $494D
 
@@ -2654,10 +2693,12 @@ Sfx1_Init_32::
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 32 (table $4276)
 Sfx1_Step_32::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4976
     and a                                         ; $4979
     ret nz                                        ; $497A
 
+    ; The next pitch of the list.
     ld hl, wSndSfx1 + $4                          ; $497B
     ld c, [hl]                                    ; $497E
     inc [hl]                                      ; $497F
@@ -2718,10 +2759,12 @@ Sfx1_Init_33::
 ; ================================================================================================================
 ; C: channel-1 effect step handler of ids 33 (table $4276)
 Sfx1_Step_33::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $49C6
     and a                                         ; $49C9
     ret nz                                        ; $49CA
 
+    ; The next pitch of the list.
     ld hl, wSndSfx1 + $4                          ; $49CB
     ld c, [hl]                                    ; $49CE
     inc [hl]                                      ; $49CF
@@ -2739,6 +2782,7 @@ jr_01f_49db:
     ret                                           ; $49E2
 
 
+    ; $11 ends it: again from the start, one step higher.
 jr_01f_49e3:
     ld hl, wSndSfx1 + $6                          ; $49E3
     inc [hl]                                      ; $49E6
@@ -2807,11 +2851,13 @@ jr_01f_4a42:
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 34 (table $41FA)
 Sfx1_Init_34_SeqStep::
+    ; 24 notes in all, one per call.
     ld hl, wSndSeqIdx                             ; $4A44
     ld a, [hl]                                    ; $4A47
     cp $18                                        ; $4A48
     jr z, jr_01f_4a42                             ; $4A4A
 
+    ; The next note of the tune.
     inc [hl]                                      ; $4A4C
     ld c, a                                       ; $4A4D
     ld b, $00                                     ; $4A4E
@@ -3230,6 +3276,7 @@ Sfx1_Step_35_RunJump::
 ; ================================================================================================================
 ; C: shared step: reads one byte of the table in HL at index $DD64 into NR12 until $00 (then Sfx1_Stop)
 Sfx1_StepRegTable::
+    ; The next volume of the list; 0 ends it.
     push hl                                       ; $4B79
     ld hl, wSndSfx1 + $4                          ; $4B7A
     ld c, [hl]                                    ; $4B7D
@@ -3241,6 +3288,7 @@ Sfx1_StepRegTable::
     and a                                         ; $4B84
     jp z, Sfx1_Stop                               ; $4B85
 
+    ; The note starts again with it.
     ld c, $12                                     ; $4B88
     ldh [c], a                                    ; $4B8A
     inc c                                         ; $4B8B
@@ -3346,6 +3394,7 @@ Sfx1_Init_11_Confirm::
 ; C: channel-1 effect step handler of ids 11 (table $4276). Named after the caller of its id (SFX1_CONFIRM,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_11_Confirm::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4BD6
     and a                                         ; $4BD9
     ret nz                                        ; $4BDA
@@ -3356,6 +3405,7 @@ Sfx1_Step_11_Confirm::
     ld b, $00                                     ; $4BE0
     ld hl, Sfx1_Data_4BBF + $5                    ; $4BE2
 
+    ; The next volume of the list; 0 ends it.
 jr_01f_4be5:
     add hl, bc                                    ; $4BE5
     ld a, [hl]                                    ; $4BE6
@@ -3364,6 +3414,7 @@ jr_01f_4be5:
 
     ld b, $86                                     ; $4BEA
 
+    ; The note starts again with it.
 jr_01f_4bec:
     ld c, $12                                     ; $4BEC
     ldh [c], a                                    ; $4BEE
@@ -3419,10 +3470,12 @@ Sfx1_Init_13_PanelClose::
 ; C: channel-1 effect step handler of ids 13 (table $4276). Named after the caller of its id (SFX1_PANEL_CLOSE,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_13_PanelClose::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4C11
     and a                                         ; $4C14
     ret nz                                        ; $4C15
 
+    ; The next volume of the list; 0 ends it.
     ld hl, wSndSfx1 + $4                          ; $4C16
     ld c, [hl]                                    ; $4C19
     inc [hl]                                      ; $4C1A
@@ -3479,10 +3532,12 @@ Sfx1_Init_19_3A_ComposeLayoutKey_PickPhoto::
 ; C: channel-1 effect step handler of ids 19 3A (table $4276). Named after the caller of its ids
 ; (SFX1_COMPOSE_LAYOUT_KEY, SFX1_PICK_PHOTO, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4C43
     and a                                         ; $4C46
     ret nz                                        ; $4C47
 
+    ; The next volume of the list; 0 ends it.
     ld hl, wSndSfx1 + $4                          ; $4C48
     ld c, [hl]                                    ; $4C4B
     inc [hl]                                      ; $4C4C
@@ -3540,10 +3595,12 @@ Sfx1_Init_08_MainMenuPageDown::
 ; C: channel-1 effect step handler of ids 08 (table $4276). Named after the caller of its id
 ; (SFX1_MAIN_MENU_PAGE_DOWN, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx1_Step_08_MainMenuPageDown::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4C6F
     and a                                         ; $4C72
     ret nz                                        ; $4C73
 
+    ; Steps 7 to 10: four notes.
     ld hl, wSndSfx1 + $4                          ; $4C74
     ld a, [hl]                                    ; $4C77
     inc [hl]                                      ; $4C78
@@ -3562,6 +3619,7 @@ Sfx1_Step_08_MainMenuPageDown::
     cp $0b                                        ; $4C89
     jp z, Sfx1_Stop                               ; $4C8B
 
+    ; Before them the pitch rises, by 2 a step.
     ld hl, wSndSfx1 + $6                          ; $4C8E
     inc [hl]                                      ; $4C91
     inc [hl]                                      ; $4C92
@@ -3630,15 +3688,18 @@ Sfx4_Init_09::
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 09 (table $433E)
 Sfx4_Step_09::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4CE7
     and a                                         ; $4CEA
     ret nz                                        ; $4CEB
 
+    ; 21 steps.
     ld hl, wSndSfx4 + $4                          ; $4CEC
     ld a, [hl]                                    ; $4CEF
     cp $15                                        ; $4CF0
     jp z, Sfx4_Stop                               ; $4CF2
 
+    ; A cycle of 8 noises.
     and $07                                       ; $4CF5
     ld c, a                                       ; $4CF7
     ld b, $00                                     ; $4CF8
@@ -3718,11 +3779,13 @@ Sfx4_Init_06::
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 06 (table $433E)
 Sfx4_Step_06::
+    ; 176 frames at most.
     ld hl, wSndSfx4 + $4                          ; $4D47
     ld a, [hl]                                    ; $4D4A
     cp $b0                                        ; $4D4B
     jp z, Sfx4_Stop                               ; $4D4D
 
+    ; The noise changes only while the byte after the counter is 0.
     ld c, [hl]                                    ; $4D50
     ld b, $00                                     ; $4D51
     inc [hl]                                      ; $4D53
@@ -3731,6 +3794,7 @@ Sfx4_Step_06::
     and a                                         ; $4D58
     ret nz                                        ; $4D59
 
+    ; The next noise of the list; 0: other registers.
     ld hl, Sfx4_Data_4D07                         ; $4D5A
     add hl, bc                                    ; $4D5D
     ld a, [hl]                                    ; $4D5E
@@ -3826,10 +3890,12 @@ Sfx4_Init_01_StampCommit::
 ; C: channel-4 effect step handler of ids 01 (table $433E). Named after the caller of its id (SFX4_STAMP_COMMIT,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_01_StampCommit::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4D8E
     and a                                         ; $4D91
     ret nz                                        ; $4D92
 
+    ; Step 1: the second noise. Step 3: silence.
     ld hl, wSndSfx4 + $4                          ; $4D93
     inc [hl]                                      ; $4D96
     ld a, [hl]                                    ; $4D97
@@ -3991,10 +4057,12 @@ Sfx4_Init_07_SpaceFeverFireShots::
 ; C: channel-4 effect step handler of ids 07 (table $433E). Named after the caller of its id
 ; (SFX4_SPACE_FEVER_FIRE_SHOTS, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_07_SpaceFeverFireShots::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4E29
     and a                                         ; $4E2C
     ret nz                                        ; $4E2D
 
+    ; The next noise of the list; 0 ends it.
     ld hl, wSndSfx4 + $4                          ; $4E2E
     ld c, [hl]                                    ; $4E31
     inc [hl]                                      ; $4E32
@@ -4108,10 +4176,12 @@ Sfx4_Init_12_MusicSelect::
 ; C: channel-4 effect step handler of ids 12 (table $433E). Named after the caller of its id (SFX4_MUSIC_SELECT,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_12_MusicSelect::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4E76
     and a                                         ; $4E79
     ret nz                                        ; $4E7A
 
+    ; Step 0: the second noise. Step 2: silence.
     ld hl, wSndSfx4 + $4                          ; $4E7B
     ld a, [hl]                                    ; $4E7E
     inc [hl]                                      ; $4E7F
@@ -4171,10 +4241,12 @@ Sfx4_Init_04_RunHurdleHit::
 ; C: channel-4 effect step handler of ids 04 (table $433E). Named after the caller of its id (SFX4_RUN_HURDLE_HIT,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx4_Step_04_RunHurdleHit::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4E9F
     and a                                         ; $4EA2
     ret nz                                        ; $4EA3
 
+    ; Step 0: the second noise. Step 2: silence.
     ld hl, wSndSfx4 + $4                          ; $4EA4
     ld a, [hl]                                    ; $4EA7
     inc [hl]                                      ; $4EA8
@@ -4351,9 +4423,12 @@ Sfx4_Data_4F00::
 ; ================================================================================================================
 ; C: channel-4 effect init handler of ids 03 (table $431A)
 Sfx4_Init_03::
+    ; The volume and the length.
     ld a, $38                                     ; $4F0D
     ld hl, Sfx4_Data_4F00                         ; $4F0F
     call Snd_Sfx_Start                            ; $4F12
+
+    ; One of 8 noises, by the divider.
     ldh a, [rDIV]                                 ; $4F15
     and $07                                       ; $4F17
     ld c, a                                       ; $4F19
@@ -4407,15 +4482,18 @@ Sfx4_Init_10::
 ; ================================================================================================================
 ; C: channel-4 effect step handler of ids 10 (table $433E)
 Sfx4_Step_10::
+    ; Not time for a step yet.
     call Snd_Sfx_TickCounter                      ; $4F34
     and a                                         ; $4F37
     ret nz                                        ; $4F38
 
+    ; 18 steps.
     ld hl, wSndSfx4 + $4                          ; $4F39
     ld a, [hl]                                    ; $4F3C
     cp $12                                        ; $4F3D
     jp z, Sfx4_Stop                               ; $4F3F
 
+    ; A cycle of 8 noises.
     and $07                                       ; $4F42
     ld c, a                                       ; $4F44
     ld b, $00                                     ; $4F45
@@ -4543,10 +4621,12 @@ Sfx3_StepAdvance::
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 07 (table $4306)
 Sfx3_Step_07::
+    ; 22 frames.
     call Sfx3_StepAdvance                         ; $4F98
     cp $16                                        ; $4F9B
     jp z, Sfx3_Stop                               ; $4F9D
 
+    ; From frame 6 the step that the counter gave,
     cp $06                                        ; $4FA0
     jr c, jr_01f_4fb7                             ; $4FA2
 
@@ -4564,6 +4644,7 @@ jr_01f_4fa7:
     ret                                           ; $4FB6
 
 
+    ; before it, 14 upwards.
 jr_01f_4fb7:
     ld bc, $000e                                  ; $4FB7
     jr jr_01f_4fa7                                ; $4FBA
@@ -4606,12 +4687,14 @@ Sfx3_Data_4FC2::
 ; C: channel-3 effect step handler of ids 09 (table $4306). Named after the caller of its id
 ; (SFX3_DELETE_DIALOG_SECOND, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_09_DeleteDialogSecond::
+    ; A step every 7 frames.
     ld hl, wSndSfx3 + $4                          ; $4FCB
     inc [hl]                                      ; $4FCE
     ld a, [hl]                                    ; $4FCF
     cp $07                                        ; $4FD0
     ret nz                                        ; $4FD2
 
+    ; The channel is stopped; the list is the only difference from sound 8.
     xor a                                         ; $4FD3
     ld [hl], a                                    ; $4FD4
     ldh [rNR30], a                                ; $4FD5
@@ -4662,12 +4745,14 @@ Sfx3_Data_4FEA::
 ; C: channel-3 effect step handler of ids 08 (table $4306). Named after the caller of its id
 ; (SFX3_DELETE_DIALOG_FIRST, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_08_DeleteDialogFirst::
+    ; A step every 7 frames.
     ld hl, wSndSfx3 + $4                          ; $4FF5
     inc [hl]                                      ; $4FF8
     ld a, [hl]                                    ; $4FF9
     cp $07                                        ; $4FFA
     ret nz                                        ; $4FFC
 
+    ; The channel is stopped.
     xor a                                         ; $4FFD
     ld [hl], a                                    ; $4FFE
     ldh [rNR30], a                                ; $4FFF
@@ -4677,6 +4762,7 @@ Sfx3_Step_08_DeleteDialogFirst::
     ld b, $00                                     ; $5004
     ld hl, Sfx3_Data_4FEA + $5                    ; $5006
 
+    ; The next pitch of the list; 0 ends it.
 jr_01f_5009:
     add hl, bc                                    ; $5009
     ld a, $80                                     ; $500A
@@ -4685,6 +4771,7 @@ jr_01f_5009:
     and a                                         ; $500F
     jp z, Sfx3_Stop                               ; $5010
 
+    ; Started again with it.
     ldh [rNR33], a                                ; $5013
     ld a, $f6                                     ; $5015
     ldh [rNR31], a                                ; $5017
@@ -4733,12 +4820,14 @@ Sfx3_Data_5027::
 ; C: channel-3 effect step handler of ids 03 (table $4306). Named after the caller of its id
 ; (SFX3_SPACE_FEVER_BOSS_HIT, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_03_SpaceFeverBossHit::
+    ; 32 frames.
     ld hl, wSndSfx3 + $4                          ; $502C
     inc [hl]                                      ; $502F
     ld a, [hl]                                    ; $5030
     cp $20                                        ; $5031
     jp z, Sfx3_Stop                               ; $5033
 
+    ; From frame 16 the value after the counter falls,
     cp $10                                        ; $5036
     jr c, jr_01f_5043                             ; $5038
 
@@ -4747,6 +4836,7 @@ Sfx3_Step_03_SpaceFeverBossHit::
     dec [hl]                                      ; $503C
     dec [hl]                                      ; $503D
 
+    ; but the pitch comes from the divider: a noise.
 jr_01f_503e:
     ldh a, [rDIV]                                 ; $503E
     ldh [rNR33], a                                ; $5040
@@ -4801,12 +4891,14 @@ Sfx3_Data_5054::
 ; C: channel-3 effect step handler of ids 02 (table $4306). Named after the caller of its id
 ; (SFX3_MAIN_MENU_VIEW_ARCADE, sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_02_MainMenuViewArcade::
+    ; 32 frames.
     ld hl, wSndSfx3 + $4                          ; $5059
     inc [hl]                                      ; $505C
     ld a, [hl]                                    ; $505D
     cp $20                                        ; $505E
     jp z, Sfx3_Stop                               ; $5060
 
+    ; From frame 10 the pitch falls, by 6 a frame.
     cp $0a                                        ; $5063
     jr c, jr_01f_507a                             ; $5065
 
@@ -4818,6 +4910,7 @@ Sfx3_Step_02_MainMenuViewArcade::
     dec [hl]                                      ; $506C
     dec [hl]                                      ; $506D
 
+    ; Its last 3 bits come from the divider: a rough sound.
 jr_01f_506e:
     ld a, [hl]                                    ; $506E
     and $f8                                       ; $506F
@@ -4878,12 +4971,14 @@ Sfx3_Data_508B::
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 04 (table $4306)
 Sfx3_Step_04::
+    ; 19 frames.
     ld hl, wSndSfx3 + $4                          ; $5090
     inc [hl]                                      ; $5093
     ld a, [hl]                                    ; $5094
     cp $13                                        ; $5095
     jp z, Sfx3_Stop                               ; $5097
 
+    ; From frame 4 the pitch rises, by 4 a frame.
     cp $04                                        ; $509A
     jr c, jr_01f_50a7                             ; $509C
 
@@ -4959,12 +5054,14 @@ Sfx3_Data_50B9::
 ; C: channel-3 effect step handler of ids 01 (table $4306). Named after the caller of its id (SFX3_MAIN_MENU_SHOOT,
 ; sound_names_jp.csv; sounds are tagged by function / caller, not by ear).
 Sfx3_Step_01_MainMenuShoot::
+    ; 22 frames.
     ld hl, wSndSfx3 + $4                          ; $50BE
     inc [hl]                                      ; $50C1
     ld a, [hl]                                    ; $50C2
     cp $16                                        ; $50C3
     jp z, Sfx3_Stop                               ; $50C5
 
+    ; From frame 5 the pitch rises, by 6 a frame.
     cp $05                                        ; $50C8
     jr c, jr_01f_50a7                             ; $50CA
 
@@ -5023,12 +5120,14 @@ Sfx3_Data_50E5::
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 05 0A (table $4306)
 Sfx3_Step_05_0A::
+    ; 24 frames.
     ld hl, wSndSfx3 + $4                          ; $50EA
     inc [hl]                                      ; $50ED
     ld a, [hl]                                    ; $50EE
     cp $18                                        ; $50EF
     jr z, Sfx3_Stop                               ; $50F1
 
+    ; From frame 4 the pitch falls, by 6 a frame.
     cp $04                                        ; $50F3
     jr c, jr_01f_5101                             ; $50F5
 
@@ -5114,6 +5213,7 @@ jr_01f_5124:
 ; ================================================================================================================
 ; C: channel-3 effect step handler of ids 06 (table $4306)
 Sfx3_Step_06::
+    ; A turn at frame 10, the end at frame 34.
     ld hl, wSndSfx3 + $4                          ; $5127
     inc [hl]                                      ; $512A
     ld a, [hl+]                                   ; $512B
@@ -5123,10 +5223,12 @@ Sfx3_Step_06::
     cp $22                                        ; $5130
     jr z, jr_01f_5149                             ; $5132
 
+    ; Before the turn or after it?
     ld a, [hl+]                                   ; $5134
     and a                                         ; $5135
     jr z, jr_01f_5140                             ; $5136
 
+    ; Down by 4 a frame,
     dec [hl]                                      ; $5138
     dec [hl]                                      ; $5139
     dec [hl]                                      ; $513A
@@ -5138,6 +5240,7 @@ jr_01f_513c:
     ret                                           ; $513F
 
 
+    ; or up by 7.
 jr_01f_5140:
     inc [hl]                                      ; $5140
     inc [hl]                                      ; $5141
@@ -5373,6 +5476,7 @@ Sfx3_Wave_51FA::
 ; C: starts an SFX: stores the running id ($DD51); counters = 0; sets the busy flag of the channel; loads the register
 ; block at HL
 Snd_Sfx_Start::
+    ; The number of the sound, its speed.
     push af                                       ; $520A
     dec e                                         ; $520B
     ld a, [wSndTmp]                               ; $520C
@@ -5381,12 +5485,16 @@ Snd_Sfx_Start::
     pop af                                        ; $5211
     inc e                                         ; $5212
     ld [de], a                                    ; $5213
+
+    ; The counters at 0.
     dec e                                         ; $5214
     xor a                                         ; $5215
     ld [de], a                                    ; $5216
     inc e                                         ; $5217
     inc e                                         ; $5218
     ld [de], a                                    ; $5219
+
+    ; Which channel? The block's address tells.
     inc e                                         ; $521A
     ld [de], a                                    ; $521B
     push hl                                       ; $521C
@@ -5404,6 +5512,7 @@ Snd_Sfx_Start::
     ret                                           ; $522B
 
 
+    ; The music leaves this channel to the effect; its registers are loaded.
 jr_01f_522c:
     ld hl, wSndTrack1 + $f                        ; $522C
     set 7, [hl]                                   ; $522F
@@ -5526,6 +5635,7 @@ Snd_Sfx_InitLookup::
 ; ================================================================================================================
 ; C: HL = table + 2 * (A - 1) -> handler address in HL
 Snd_Sfx_Lookup::
+    ; 2 bytes per sound; the first is 1.
     inc e                                         ; $526A
     dec a                                         ; $526B
     sla a                                         ; $526C
@@ -5628,6 +5738,7 @@ Snd_StopSong::
 ; ================================================================================================================
 ; C: clears the SFX running ids and the track busy flags; NR12/22/42=$08; NR14/24/44=$80; NR10/NR30=0
 Snd_SilenceChannels::
+    ; No effect runs, and no channel is lent to one.
     xor a                                         ; $52AC
     ld [wSndSfx1 + $1], a                         ; $52AD
     ld [wSndSfx3 + $1], a                         ; $52B0
@@ -5636,14 +5747,20 @@ Snd_SilenceChannels::
     ld [wSndTrack2 + $f], a                       ; $52B9
     ld [wSndTrack3 + $f], a                       ; $52BC
     ld [wSndTrack4 + $f], a                       ; $52BF
+
+    ; Volume 0,
     ld a, $08                                     ; $52C2
     ldh [rNR12], a                                ; $52C4
     ldh [rNR22], a                                ; $52C6
     ldh [rNR42], a                                ; $52C8
+
+    ; started again with it.
     ld a, $80                                     ; $52CA
     ldh [rNR14], a                                ; $52CC
     ldh [rNR24], a                                ; $52CE
     ldh [rNR44], a                                ; $52D0
+
+    ; No sweep; the wave channel off.
     xor a                                         ; $52D2
     ldh [rNR10], a                                ; $52D3
     ldh [rNR30], a                                ; $52D5
@@ -5662,6 +5779,7 @@ Snd_SilenceChannels::
 ; ================================================================================================================
 ; C: channel-3 SFX: request $DD70 -> init (table $42F2; ids 1..10); running id $DD71 -> step (table $4306)
 Snd_RunSfx3::
+    ; Is a new sound asked for?
     ld de, wSndSfx3                               ; $52D8
     ld a, [de]                                    ; $52DB
     and a                                         ; $52DC
@@ -5670,11 +5788,13 @@ Snd_RunSfx3::
     cp $0b                                        ; $52DF
     jr nc, jr_01f_52ea                            ; $52E1
 
+    ; Yes: its start.
     ld hl, Sfx3_InitTbl                           ; $52E3
     call Snd_Sfx_InitLookup                       ; $52E6
     jp hl                                         ; $52E9
 
 
+    ; Else the running one goes on.
 jr_01f_52ea:
     inc e                                         ; $52EA
     ld a, [de]                                    ; $52EB
@@ -5702,6 +5822,7 @@ jr_01f_52ea:
 ; C: channel-1 SFX: request $DD60 -> init handler (table $41FA; ids 1..$3E); running id $DD61 -> step handler (table
 ; $4276)
 Snd_RunSfx1::
+    ; Is a new sound asked for?
     ld de, wSndSfx1                               ; $52F8
     ld a, [de]                                    ; $52FB
     and a                                         ; $52FC
@@ -5710,11 +5831,13 @@ Snd_RunSfx1::
     cp $3f                                        ; $52FF
     jr nc, jr_01f_530a                            ; $5301
 
+    ; Yes: its start.
     ld hl, Sfx1_InitTbl                           ; $5303
     call Snd_Sfx_InitLookup                       ; $5306
     jp hl                                         ; $5309
 
 
+    ; Else the running one goes on.
 jr_01f_530a:
     inc e                                         ; $530A
     ld a, [de]                                    ; $530B
@@ -5741,6 +5864,7 @@ jr_01f_530a:
 ; ================================================================================================================
 ; C: channel-4 (noise) SFX: request $DD78 -> init (table $431A; ids 1..18); running id $DD79 -> step (table $433E)
 Snd_RunSfx4::
+    ; Is a new sound asked for?
     ld de, wSndSfx4                               ; $5318
     ld a, [de]                                    ; $531B
     and a                                         ; $531C
@@ -5749,11 +5873,13 @@ Snd_RunSfx4::
     cp $13                                        ; $531F
     jr nc, jr_01f_532a                            ; $5321
 
+    ; Yes: its start.
     ld hl, Sfx4_InitTbl                           ; $5323
     call Snd_Sfx_InitLookup                       ; $5326
     jp hl                                         ; $5329
 
 
+    ; Else the running one goes on.
 jr_01f_532a:
     inc e                                         ; $532A
     ld a, [de]                                    ; $532B
@@ -5778,6 +5904,7 @@ jr_01f_532a:
 ; ================================================================================================================
 ; C: APU on (NR52=$80; NR50=$77; NR51=$FF) then clears $DD00-$DEFF
 Snd_Init::
+    ; Sound on, full volume, every channel on both sides.
     ld a, $80                                     ; $5338
     ldh [rNR52], a                                ; $533A
     ld a, $77                                     ; $533C
@@ -5786,6 +5913,7 @@ Snd_Init::
     ldh [rNR51], a                                ; $5342
     ld hl, wSndUnused00                           ; $5344
 
+    ; The sound variables, 512 bytes.
 jr_01f_5347:
     ld [hl], $00                                  ; $5347
     inc l                                         ; $5349
@@ -5956,6 +6084,7 @@ Snd_PanReset::
 ; ================================================================================================================
 ; I: loads a 6-byte record at $5856 + 6 * (song - 1) into $DD55..; no caller (UNREFERENCED; README 16.21)
 Unused_Snd_SongPan_Load::
+    ; 6 bytes per song.
     ld a, [wSndSong]                              ; $53B9
     ld hl, Song10_Hdr                             ; $53BC
 
@@ -5971,6 +6100,7 @@ jr_01f_53bf:
     inc hl                                        ; $53C7
     jr jr_01f_53bf                                ; $53C8
 
+    ; The record, with two counters at 0 between its bytes.
 jr_01f_53ca:
     ld bc, wSndU55                                ; $53CA
     ld a, [hl+]                                   ; $53CD
@@ -6011,16 +6141,19 @@ jr_01f_53ca:
 ; ================================================================================================================
 ; I: steps a panning sequence (NR51) from the $DD55 record; no caller (UNREFERENCED)
 Unused_Snd_Pan_Step::
+    ; 1: no panning.
     ld hl, wSndU55                                ; $53E7
     ld a, [hl+]                                   ; $53EA
     cp $01                                        ; $53EB
     ret z                                         ; $53ED
 
+    ; Not time for a step yet.
     inc [hl]                                      ; $53EE
     ld a, [hl+]                                   ; $53EF
     cp [hl]                                       ; $53F0
     ret nz                                        ; $53F1
 
+    ; The next of four settings.
     dec l                                         ; $53F2
     ld [hl], $00                                  ; $53F3
     inc l                                         ; $53F5
@@ -6043,6 +6176,7 @@ Unused_Snd_Pan_Step::
 
     inc c                                         ; $540A
 
+    ; To the hardware.
 jr_01f_540b:
     ld a, [bc]                                    ; $540B
     ldh [rNR51], a                                ; $540C
@@ -6185,6 +6319,7 @@ Snd_Op9D_LoadWaveTrk3::
 ; ================================================================================================================
 ; C: $9D e d c: three operands stored in the track block (duty/envelope/wave); wave RAM reload on track 3
 Snd_Op9D_SetInstrument::
+    ; The three bytes.
     call Snd_Trk_PtrInc                           ; $548F
     call Snd_Trk_FetchByte                        ; $5492
     ld e, a                                       ; $5495
@@ -6198,6 +6333,7 @@ Snd_Op9D_SetInstrument::
     and a                                         ; $54A7
     jr nz, jr_01f_54b5                            ; $54A8
 
+    ; Stored, unless the music is frozen.
     inc l                                         ; $54AA
     inc l                                         ; $54AB
     ld [hl], e                                    ; $54AC
@@ -6210,6 +6346,7 @@ Snd_Op9D_SetInstrument::
     dec l                                         ; $54B3
     dec l                                         ; $54B4
 
+    ; Channel 3: its wave has to be loaded.
 jr_01f_54b5:
     push hl                                       ; $54B5
     ld hl, wSndCurTrack                           ; $54B6
@@ -6301,6 +6438,7 @@ jr_01f_54e1:
 ; ================================================================================================================
 ; C: note still running: track 3 volume fix; vibrato call; SFX-busy check
 Snd_Trk_Sustain::
+    ; Channel 3, 6 ticks before the end of the note:
     ld a, [wSndCurTrack]                          ; $54E4
     cp $03                                        ; $54E7
     jr nz, jr_01f_54fb                            ; $54E9
@@ -6313,9 +6451,11 @@ Snd_Trk_Sustain::
     cp $06                                        ; $54F3
     jr nz, jr_01f_54fb                            ; $54F5
 
+    ; half the volume.
     ld a, $40                                     ; $54F7
     ldh [rNR32], a                                ; $54F9
 
+    ; A note is not changed while its flag is set,
 jr_01f_54fb:
     push hl                                       ; $54FB
     ld a, l                                       ; $54FC
@@ -6325,12 +6465,14 @@ jr_01f_54fb:
     and a                                         ; $5501
     jr nz, jr_01f_54e1                            ; $5502
 
+    ; nor while an effect has the channel.
     ld a, l                                       ; $5504
     add $04                                       ; $5505
     ld l, a                                       ; $5507
     bit 7, [hl]                                   ; $5508
     jr nz, jr_01f_54e1                            ; $550A
 
+    ; The vibrato.
     pop hl                                        ; $550C
     call Snd_Trk_Vibrato                          ; $550D
 
@@ -6358,18 +6500,22 @@ Snd_Trk_Skip::
 ; ================================================================================================================
 ; C: list cursor += 2; loads the next pattern; word hi $00 ends the whole song; hi $FF loops to the next word
 Snd_Op00_EndPattern::
+    ; The next entry of the track's list.
     dec l                                         ; $5515
     dec l                                         ; $5516
     dec l                                         ; $5517
     dec l                                         ; $5518
     call Snd_Trk_PtrInc2                          ; $5519
 
+    ; Its pattern.
 jr_01f_551c:
     ld a, l                                       ; $551C
     add $04                                       ; $551D
     ld e, a                                       ; $551F
     ld d, h                                       ; $5520
     call Snd_Trk_LoadFirstPattern                 ; $5521
+
+    ; 0: the end of the song. $FF: the list starts again.
     cp $00                                        ; $5524
     jr z, Snd_Song_End                            ; $5526
 
@@ -6390,12 +6536,15 @@ jr_01f_551c:
 ; ================================================================================================================
 ; C: loop marker: jump back to the address stored after $FFxx
 Snd_Op00_LoopList::
+    ; The address after the mark,
     dec l                                         ; $5530
     push hl                                       ; $5531
     call Snd_Trk_PtrInc2                          ; $5532
     call Snd_Trk_FetchByte                        ; $5535
     ld e, a                                       ; $5538
     call Snd_Trk_PtrInc                           ; $5539
+
+    ; becomes the place in the list.
     call Snd_Trk_FetchByte                        ; $553C
     ld d, a                                       ; $553F
     pop hl                                        ; $5540
@@ -6470,6 +6619,7 @@ jr_01f_556d:
 ; ================================================================================================================
 ; C: $9B n: repeat count n; saves the pattern cursor for the matching $9C
 Snd_Op9B_RepeatBegin::
+    ; How many times.
     call Snd_Trk_PtrInc                           ; $5572
     call Snd_Trk_FetchByte                        ; $5575
     push hl                                       ; $5578
@@ -6480,6 +6630,8 @@ Snd_Op9B_RepeatBegin::
     ld a, b                                       ; $557E
     or c                                          ; $557F
     ld [hl], a                                    ; $5580
+
+    ; The place after it is kept for the end of the loop.
     ld b, h                                       ; $5581
     ld c, l                                       ; $5582
     dec c                                         ; $5583
@@ -6510,6 +6662,7 @@ Snd_Op9B_RepeatBegin::
 ; ================================================================================================================
 ; C: $9C: count -1; jumps back to the saved cursor until the count is 0
 Snd_Op9C_RepeatEnd::
+    ; One time fewer.
     push hl                                       ; $5596
     ld a, l                                       ; $5597
     add $0b                                       ; $5598
@@ -6520,6 +6673,7 @@ Snd_Op9C_RepeatEnd::
     and $7f                                       ; $559E
     jr z, jr_01f_55af                             ; $55A0
 
+    ; Again from the start of the loop.
     ld b, h                                       ; $55A2
     ld c, l                                       ; $55A3
     dec c                                         ; $55A4
@@ -6533,6 +6687,7 @@ Snd_Op9C_RepeatEnd::
     ld [hl-], a                                   ; $55AC
     jr Snd_Trk_FetchOp                            ; $55AD
 
+    ; Done: on with the pattern.
 jr_01f_55af:
     pop hl                                        ; $55AF
     jr jr_01f_556d                                ; $55B0
@@ -6600,6 +6755,7 @@ Snd_Trk_NextOp::
 ; C: op dispatch: $00 end of pattern; $9B/$9C repeat; $9D instrument; $9E duration table; $9F transpose; $A0-$AF
 ; duration + note; else note
 Snd_Trk_FetchOp::
+    ; The commands.
     call Snd_Trk_FetchByte                        ; $55CC
     cp $00                                        ; $55CF
     jp z, Snd_Op00_EndPattern                     ; $55D1
@@ -6619,10 +6775,12 @@ Snd_Trk_FetchOp::
     cp $9c                                        ; $55E8
     jp z, Snd_Op9C_RepeatEnd                      ; $55EA
 
+    ; $A0-$AF is a length; anything else is a note.
     and $f0                                       ; $55ED
     cp $a0                                        ; $55EF
     jr nz, Snd_Trk_NoteOn                         ; $55F1
 
+    ; The length comes from the table of the tempo.
     ld a, b                                       ; $55F3
     and $0f                                       ; $55F4
     ld c, a                                       ; $55F6
@@ -6639,6 +6797,8 @@ Snd_Trk_FetchOp::
     pop hl                                        ; $5604
     dec l                                         ; $5605
     ld [hl+], a                                   ; $5606
+
+    ; The note that follows.
     call Snd_Trk_PtrInc                           ; $5607
     call Snd_Trk_FetchByte                        ; $560A
 
@@ -6723,6 +6883,7 @@ jr_01f_564a:
 ; ================================================================================================================
 ; C: noise track: copies the 5-byte instrument record at $40C9 + note to $DD46
 Snd_Trk4_NoteOn::
+    ; 5 bytes per drum.
     push hl                                       ; $564F
     ld de, wSndTrack4 + $6                        ; $5650
     ld hl, Snd_Trk4_InstrTbl                      ; $5653
@@ -6736,6 +6897,7 @@ jr_01f_5657:
     cp $4b                                        ; $565B
     jr nz, jr_01f_5657                            ; $565D
 
+    ; On with the registers of channel 4.
     ld c, $20                                     ; $565F
     ld hl, wSndTrack4 + $4                        ; $5661
     ld b, $00                                     ; $5664
@@ -6885,6 +7047,7 @@ jr_01f_56da:
 ; ================================================================================================================
 ; C: next track (stride $10); after track 4: counters of tracks 1-3 incremented and return
 Snd_Trk_Next::
+    ; The next track, 16 bytes further.
     ld de, wSndCurTrack                           ; $56DF
     ld a, [de]                                    ; $56E2
     cp $04                                        ; $56E3
@@ -6898,6 +7061,7 @@ Snd_Trk_Next::
     jp Snd_Trk_Loop                               ; $56ED
 
 
+    ; All done: the clocks of the vibrato.
 jr_01f_56f0:
     ld hl, wSndTrack1 + $e                        ; $56F0
     inc [hl]                                      ; $56F3
@@ -6945,6 +7109,7 @@ Snd_Vib_Lookup::
 ; ================================================================================================================
 ; C: per-frame frequency modulation of the running note (depth in the low nibble of track byte +6; table $5771)
 Snd_Trk_Vibrato::
+    ; Depth 0: no vibrato.
     push hl                                       ; $570D
     ld a, l                                       ; $570E
     add $06                                       ; $570F
@@ -6953,6 +7118,7 @@ Snd_Trk_Vibrato::
     and $0f                                       ; $5713
     jr z, jr_01f_572f                             ; $5715
 
+    ; The frequency register of the channel; the noise has none.
     ld [wSndTmp], a                               ; $5717
     ld a, [wSndCurTrack]                          ; $571A
     ld c, $13                                     ; $571D
@@ -6972,6 +7138,7 @@ jr_01f_572f:
     ret                                           ; $5730
 
 
+    ; The note's own frequency, and the clock.
 jr_01f_5731:
     inc l                                         ; $5731
     ld a, [hl+]                                   ; $5732
@@ -6999,6 +7166,7 @@ jr_01f_5731:
 ; ================================================================================================================
 ; I: dead tail after an unconditional jr in Snd_Trk_Vibrato; the bytes of a removed branch
 Unused_Snd_Vib_Tail::
+    ; Never run: the jump before it skips it.
     cp $03                                        ; $5743
     jr jr_01f_5747                                ; $5745
 
@@ -7006,6 +7174,7 @@ jr_01f_5747:
     ld hl, hBootSp                                ; $5747
     jr jr_01f_5768                                ; $574A
 
+    ; Used again from here: the depth of this frame, 4 bits with a sign.
 jr_01f_574c:
     ld de, Snd_VibratoTbl                         ; $574C
     call Snd_Vib_Lookup                           ; $574F
@@ -7030,6 +7199,7 @@ jr_01f_5765:
 jr_01f_5767:
     ld l, a                                       ; $5767
 
+    ; Added to the frequency, and out.
 jr_01f_5768:
     pop de                                        ; $5768
     add hl, de                                    ; $5769

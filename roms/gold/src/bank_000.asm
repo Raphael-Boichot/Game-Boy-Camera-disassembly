@@ -2201,6 +2201,7 @@ jr_000_0769:
 Vram_ClearSafe::
     call Vram_WaitHBlank                          ; $0794
 
+    ; 8 bytes per HBlank: wait for the line to end, then for mode 0.
 jr_000_0797:
     call Vram_WaitHBlankLine                      ; $0797
 
@@ -2209,6 +2210,7 @@ jr_000_079a:
     and $03                                       ; $079C
     jr nz, jr_000_079a                            ; $079E
 
+    ; 8 zeros, BC down by 8.
     xor a                                         ; $07A0
     ld [hl+], a                                   ; $07A1
     ld [hl+], a                                   ; $07A2
@@ -2246,6 +2248,7 @@ jr_000_079a:
 Vram_FillFFSafe::
     call Vram_WaitHBlank                          ; $07B6
 
+    ; 8 bytes per HBlank: wait for the line to end, then for mode 0.
 jr_000_07b9:
     call Vram_WaitHBlankLine                      ; $07B9
 
@@ -2254,6 +2257,7 @@ jr_000_07bc:
     and $03                                       ; $07BE
     jr nz, jr_000_07bc                            ; $07C0
 
+    ; 8 bytes of $FF, BC down by 8.
     ld a, $ff                                     ; $07C2
     ld [hl+], a                                   ; $07C4
     ld [hl+], a                                   ; $07C5
@@ -2643,6 +2647,7 @@ jr_000_08f0:
 ; ================================================================================================================
 ; C: executes the zero-fill request at $FFD1-$FFD4
 Irq_VBlank_FillRequest::
+    ; No request posted: nothing to do.
     ldh a, [hFillReqFlag]                         ; $08FD
     and a                                         ; $08FF
     ret z                                         ; $0900
@@ -2655,12 +2660,14 @@ Irq_VBlank_FillRequest::
     ld c, a                                       ; $0909
     xor a                                         ; $090A
 
+    ; Two zeros per count: the length is in words.
 jr_000_090b:
     ld [hl+], a                                   ; $090B
     ld [hl+], a                                   ; $090C
     dec c                                         ; $090D
     jr nz, jr_000_090b                            ; $090E
 
+    ; Request done: the flag is cleared for the next one.
     xor a                                         ; $0910
     ldh [hFillReqFlag], a                         ; $0911
     ret                                           ; $0913
@@ -2866,6 +2873,7 @@ Wait_Frames::
 Delay_Frames_Busy::
     ld de, $06d6                                  ; $097D  $06D6 loops of the inner wait, about one frame
 
+    ; The inner loop is one frame long, counted in CPU cycles, not in VBlanks.
 jr_000_0980:
     nop                                           ; $0980
     nop                                           ; $0981
@@ -2909,12 +2917,15 @@ Rng_Next::
     ld b, $00                                     ; $0995
     inc a                                         ; $0997
     cp $37                                        ; $0998  55 values used: refill the table
+
+    ; The table of 55 values is used up: refill it and restart at its first value.
     jr nz, jr_000_09a3                            ; $099A
 
     call Rng_Refill                               ; $099C
     xor a                                         ; $099F
     ld bc, $0000                                  ; $09A0
 
+    ; The value at the index.
 jr_000_09a3:
     ld [wRngIndex], a                             ; $09A3
     ld hl, wRngTable                              ; $09A6
@@ -3086,6 +3097,7 @@ jr_000_0a64:
 ; C: A = n (0-31): returns floor(Rng_Next x n / 256), i.e. a random value 0..n-1; builds L = n x 8 from
 ; Rng_Scaled_Mul8Tbl, multiplies with Math_MulAL and shifts H right 3 times; n >= 32 reads past the table
 Rng_Scaled::
+    ; `Rng_Scaled_Mul8Tbl` gives 8 x n, so that a table read replaces the shifts.
     push bc                                       ; $0A69
     push hl                                       ; $0A6A
     ld c, a                                       ; $0A6B
@@ -3094,6 +3106,8 @@ Rng_Scaled::
     add hl, bc                                    ; $0A71
     ld l, [hl]                                    ; $0A72
     call Rng_Next                                 ; $0A73
+
+    ; (8n x random) / 8, high byte: n x random / 256.
     call Math_MulAL                               ; $0A76
     srl h                                         ; $0A79  H / 8: (random x 8 n / 256) / 8 = random x n / 256
     srl h                                         ; $0A7B
@@ -3862,6 +3876,7 @@ jr_000_0d76:
 ; C: returns 1/2/3/4 for the first set of bits 5/4/6/7 (left right up down). L3 pass: executed in BGB in 2 replay(s)
 ; of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
 Joy_DpadBitToIndex::
+    ; Left first, then Right, Up, Down: with two directions held the first test wins.
     bit 5, a                                      ; $0D87
     jr z, jr_000_0d8e                             ; $0D89
 
@@ -4062,6 +4077,7 @@ jr_000_0e0b:
 ; C: draws a BG map (HL. L3 pass: executed in BGB in 89 replay(s) of the organic corpus, modes 01
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_SpiralWipeIn::
+    ; The blank tile, then the whole map filled with it.
     push af                                       ; $0E35
     push hl                                       ; $0E36
     ld a, $00                                     ; $0E37
@@ -4073,16 +4089,22 @@ Map_SpiralWipeIn::
     ld hl, $9800                                  ; $0E47
     ld bc, $0400                                  ; $0E4A
     call Vram_FillFFSafe                          ; $0E4D
+
+    ; The palette can come back now: the screen shows nothing but the blank tile.
     ld a, [wPaletteTarget]                        ; $0E50
     ldh [hBgpShadow], a                           ; $0E53
     pop hl                                        ; $0E55
     pop af                                        ; $0E56
     ldh [hBankTmp], a                             ; $0E57
+
+    ; The map's ROM bank, the caller's on the stack.
     ldh a, [hRomBankShadow]                       ; $0E59
     push af                                       ; $0E5B
     ldh a, [hBankTmp]                             ; $0E5C
     ldh [hRomBankShadow], a                       ; $0E5E
     ld [rROMB0], a                                ; $0E60
+
+    ; The start cell (row 9, column 8) and the first run lengths: 3 across, 1 up or down.
     ld de, $0128                                  ; $0E63
     ld bc, $0301                                  ; $0E66
 
@@ -4417,6 +4439,7 @@ Prn_SerialIrq::
     bit 7, a                                      ; $0FAE
     jr nz, jr_000_0fc0                            ; $0FB0
 
+    ; The transfer has ended: note it and let the packet engine send its next byte.
     push bc                                       ; $0FB2
     push de                                       ; $0FB3
     push hl                                       ; $0FB4
@@ -4449,6 +4472,7 @@ jr_000_0fc0:
 ; C: developers' name SIOWATCHDOG (the prototype's older builds, printer library at 2C:6AEC, the code 97 % the same;
 ; alias, I for this ROM); every 6th VBlank sends the status poll when the printer is idle
 Prn_VBlankPoll::
+    ; Only an idle printer that has answered is polled: state 1, status not $FF, no packet in flight.
     ld a, [wPrnState]                             ; $0FC2
     cp $01                                        ; $0FC5
     ret nz                                        ; $0FC7
@@ -4461,12 +4485,14 @@ Prn_VBlankPoll::
     and a                                         ; $0FD1
     ret nz                                        ; $0FD2
 
+    ; One frame in 6.
     ld hl, wPrnPollCnt                            ; $0FD3
     inc [hl]                                      ; $0FD6
     ld a, [hl]                                    ; $0FD7
     cp $06                                        ; $0FD8
     ret c                                         ; $0FDA
 
+    ; The INQUIRY; its answer updates `wPrnStatus`.
     xor a                                         ; $0FDB
     ld [hl], a                                    ; $0FDC
     ld [wPrnBusySeen], a                          ; $0FDD
@@ -4609,13 +4635,16 @@ jr_000_1042:
 ; ================================================================================================================
 ; C: quarter-wave table lookup: A = angle 0..255
 Math_Sin::
+    ; Bit 7 (the half turn) is the sign: its Z flag is kept on the stack for the end.
     bit 7, a                                      ; $1047
     push af                                       ; $1049  keep the half-turn bit for the flags at the end
     bit 6, a                                      ; $104A
     jr z, jr_000_104f                             ; $104C
 
+    ; Second and fourth quarters: the table is read backwards.
     cpl                                           ; $104E  second and fourth quarters: mirror the index
 
+    ; The quarter-wave entry, then the sign's Z flag.
 jr_000_104f:
     and $3f                                       ; $104F
     ld c, a                                       ; $1051
@@ -4886,6 +4915,7 @@ Snd_UiEffect_Dead::
     and a                                         ; $11B1
     ret z                                         ; $11B2
 
+    ; The table starts with one offset per effect, relative to its own place.
     dec a                                         ; $11B3
     ld c, a                                       ; $11B4
     ld b, $00                                     ; $11B5
@@ -4894,6 +4924,8 @@ Snd_UiEffect_Dead::
     ld c, [hl]                                    ; $11BB
     add hl, bc                                    ; $11BC
     ld c, $10                                     ; $11BD
+
+    ; Five bytes to NR10-NR14, then the request is cleared.
     ld a, [hl+]                                   ; $11BF
     ldh [c], a                                    ; $11C0
     inc c                                         ; $11C1
@@ -5514,6 +5546,7 @@ DjSnd_LoadWaveRam::
 ; ================================================================================================================
 ; C: copies the selected wave (D985) to the staging buffer minus the volume attenuation
 DjSnd_BuildWaveStaging::
+    ; The address of the selected wave.
     ld a, [wSound2WaveLen]                        ; $14CB
     sla a                                         ; $14CE
     ld c, a                                       ; $14D0
@@ -5522,6 +5555,8 @@ DjSnd_BuildWaveStaging::
     add hl, bc                                    ; $14D6
     ld a, [hl+]                                   ; $14D7
     ld h, [hl]                                    ; $14D8
+
+    ; The attenuation, less one step (never under 0).
     ld l, a                                       ; $14D9
     ld de, wWaveStaging                           ; $14DA
     ld a, [wSound2VolAtten]                       ; $14DD
@@ -5534,6 +5569,7 @@ jr_000_14e5:
     ld c, a                                       ; $14E5
     ld b, $20                                     ; $14E6
 
+    ; 32 samples, each lowered by it (never under 0).
 jr_000_14e8:
     ld a, [hl+]                                   ; $14E8
     sub c                                         ; $14E9
@@ -5619,11 +5655,13 @@ DjSnd_ModulationOnly::
     call DjSnd_ModulateSoundI                     ; $1539
     call DjSnd_ModulateSoundII                    ; $153C
 
+    ; The frequency registers are written from line $80 on, at a fixed place in the frame.
 jr_000_153f:
     ldh a, [rLY]                                  ; $153F
     cp $80                                        ; $1541
     jr nz, jr_000_153f                            ; $1543
 
+    ; Bit 7 of NR24 cleared: the new frequency without a restart of the note (SOUND I, channel 2).
     ld a, [wNr24ControlShadow]                    ; $1545
     res 7, a                                      ; $1548
     ld c, a                                       ; $154A
@@ -5632,6 +5670,8 @@ jr_000_153f:
     ld a, [wSound1FreqCur + $1]                   ; $1550
     or c                                          ; $1553
     ldh [rNR24], a                                ; $1554
+
+    ; The same for SOUND II (channel 3).
     ld a, [wNr34ControlShadow]                    ; $1556
     res 7, a                                      ; $1559
     ld c, a                                       ; $155B
@@ -5640,6 +5680,8 @@ jr_000_153f:
     ld a, [wSound2FreqCur + $1]                   ; $1561
     or c                                          ; $1564
     ldh [rNR34], a                                ; $1565
+
+    ; Panning: the score's stereo code, with both outputs of channel 1 kept, under the performer's mute mask.
     ld a, [wNr51PanShadow]                        ; $1567
     or $11                                        ; $156A
     ld hl, wPerfNr51Mask                          ; $156C
@@ -6016,6 +6058,7 @@ Vec_GetPhotoVectorByte::
     bit 7, a                                      ; $16F2
     jr nz, jr_000_16fe                            ; $16F4
 
+    ; Under $80: the entry of the vector; $80 and above (stock pictures, blank) come back unchanged.
     ld c, a                                       ; $16F6
     ld b, $00                                     ; $16F7
     ld hl, wPhotoVectorRam                        ; $16F9
@@ -6070,6 +6113,7 @@ jr_000_1713:
 ; print renderer (05:60EE) calls it twice per character: glyph code and code + $10 (an 8x16 character, two tiles one
 ; over the other, to $C200 + col x 16 and +$130 for the second row), except ...
 Gfx_Copy16FromBank10::
+    ; BC = 16 x A, the offset of the glyph.
     push bc                                       ; $1717
     push hl                                       ; $1718
     swap a                                        ; $1719
@@ -6086,6 +6130,8 @@ Gfx_Copy16FromBank10::
     ld a, $10                                     ; $172A
     ldh [hRomBankShadow], a                       ; $172C
     ld [rROMB0], a                                ; $172E
+
+    ; 16 bytes, unrolled; the destination must not cross a page before the last one (`inc e`).
     REPT 15                                       ; $1731
         ld a, [hl+]
         ld [de], a
@@ -6115,6 +6161,7 @@ Gfx_Copy16FromBank10::
 ; C: builds the three boss collision masks at D000/D040/D080 (via 05:7F69 and 16C4); C: the routine is executed in
 ; this build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Sf2_BuildBossMasks::
+    ; One mask per collision frame. The group's pictures are read in the order 2, 0, 1.
     call Sf2_BossVariantToGroup                   ; $176A
     push af                                       ; $176D
     ld c, $02                                     ; $176E
@@ -6154,12 +6201,14 @@ Sf2_BossVariantToGroup::
     cp $02                                        ; $17AC
     jr nz, jr_000_17b8                            ; $17AE
 
+    ; Variant 2 (the third boss) becomes 3 when there is no Game Face.
     ld hl, wGamefacePresent                       ; $17B0
     bit 0, [hl]                                   ; $17B3
     jr nz, jr_000_17b8                            ; $17B5
 
     inc a                                         ; $17B7
 
+    ; The group from the table.
 jr_000_17b8:
     ld c, a                                       ; $17B8
     ld b, $00                                     ; $17B9
@@ -6192,6 +6241,7 @@ Sf2_BossGroupTable::
 ; ================================================================================================================
 ; C: 56 cells of 16 bytes OR-ed to one byte each (tile non-empty mask)
 Gfx_BuildCellMask::
+    ; Source under $8000: ROM bank A, the caller's bank kept on the stack; carry marks this case for the end.
     bit 7, h                                      ; $17C6
     jr nz, jr_000_17d9                            ; $17C8
 
@@ -6204,6 +6254,7 @@ Gfx_BuildCellMask::
     scf                                           ; $17D6
     jr jr_000_17dd                                ; $17D7
 
+    ; Source in SRAM: RAM bank A, no carry.
 jr_000_17d9:
     ld [rRAMB], a                                 ; $17D9
     and a                                         ; $17DC
@@ -6212,6 +6263,7 @@ jr_000_17dd:
     push af                                       ; $17DD
     ld b, $38                                     ; $17DE
 
+    ; One cell: its 16 bytes ORed together, 0 only when the tile is empty.
 jr_000_17e0:
     xor a                                         ; $17E0
     ld c, $10                                     ; $17E1
@@ -6227,6 +6279,7 @@ jr_000_17e3:
     dec b                                         ; $17EA
     jr nz, jr_000_17e0                            ; $17EB
 
+    ; The ROM bank back, if it was changed.
     pop af                                        ; $17ED
     ret nc                                        ; $17EE
 
@@ -6253,6 +6306,7 @@ jr_000_17e3:
 ; nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB: the four nibbles equal F34/F35 for the 21 copied stock
 ; pictures in the slide show (P.VOICE option) and for a photo just ...
 Snd_PlayTagDigits::
+    ; The sum: high nibble, low nibble.
     ld a, [wTagImageCheck]                        ; $17F6
     swap a                                        ; $17F9
     and $0f                                       ; $17FB
@@ -6261,6 +6315,8 @@ Snd_PlayTagDigits::
     and $0f                                       ; $1803
     ld [wSndSfx10Digits], a                       ; $1805
     ld a, [wTagImageCheck + $1]                   ; $1808
+
+    ; The XOR, the same way.
     swap a                                        ; $180B
     and $0f                                       ; $180D
     ld [wSndSfx10Digits + $1], a                  ; $180F
@@ -6443,6 +6499,7 @@ jr_000_18ac:
 ; C: developers' name PREAMBLETRANS (the prototype's older builds, printer library at 2C:6B49, the code the same;
 ; alias, I for this ROM); sends $88 $33
 Prn_SendSyncByte::
+    ; The next sync byte into SB; the index moves on.
     ld hl, wPrnTxIdx                              ; $18AF
     ld c, [hl]                                    ; $18B2
     inc [hl]                                      ; $18B3
@@ -6451,6 +6508,8 @@ Prn_SendSyncByte::
     add hl, bc                                    ; $18B9
     ld a, [hl]                                    ; $18BA
     ldh [rSB], a                                  ; $18BB
+
+    ; Started on the internal clock. After the second byte, the sync phase is over.
     ld a, SCF_SOURCE                              ; $18BD
     ldh [rSC], a                                  ; $18BF
     ld a, SCF_START | SCF_SOURCE                  ; $18C1
@@ -6631,6 +6690,7 @@ Prn_RestoreHeaderPtr::
 ; C: developers' name TRANSCHECKSUM (the prototype's older builds, printer library at 2C:6C28, the code the same;
 ; alias, I for this ROM)
 Prn_SendChecksumByte::
+    ; The low or the high byte of the sum, sent on the internal clock.
     ld c, a                                       ; $198E
     ld b, $00                                     ; $198F
     ld hl, wPrnChecksum                           ; $1991
@@ -6660,6 +6720,7 @@ Prn_SendChecksumByte::
 ; C: developers' name TRANSDUMMY (the prototype's older builds, printer library at 2C:6C3F, the code the same; alias,
 ; I for this ROM); two dummy bytes after the checksum; reads device id
 Prn_SendTrailerByte::
+    ; SB still holds the printer's reply to the byte before: kept, then a 0 is sent.
     ldh a, [rSB]                                  ; $19A5
     ld [wPrnDevId], a                             ; $19A7
     xor a                                         ; $19AA
@@ -6668,6 +6729,8 @@ Prn_SendTrailerByte::
     ldh [rSC], a                                  ; $19AF
     ld a, SCF_START | SCF_SOURCE                  ; $19B1
     ldh [rSC], a                                  ; $19B3
+
+    ; After the second trailer, on to the last state of the packet.
     ld hl, wPrnTrailCnt                           ; $19B5
     inc [hl]                                      ; $19B8
     ld a, [hl]                                    ; $19B9
@@ -6851,6 +6914,7 @@ Prn_ClearTxFlags::
 ; C: developers' name CLEARFLAGS (the prototype's older builds, printer library at 2C:6D07, the code 96 % the same;
 ; alias, I for this ROM)
 Prn_ResetPacketState::
+    ; One 0 for each; the printer's state and status are not touched.
     xor a                                         ; $1A33
     ld [wPrnSyncDone], a                          ; $1A34
     ld [wPrnHdrDone], a                           ; $1A37
@@ -6997,6 +7061,7 @@ jr_000_1ab0:
 ; C: developers' name INSTRUCTPRN (the prototype's older builds, printer library at 2C:6D85, the code 94 % the same;
 ; alias, I for this ROM); queues the PRINT command; returns $F0 while busy
 Prn_SendPrint::
+    ; Allowed in states 1 and 2 only.
     ld a, [wPrnState]                             ; $1AB4
     cp $01                                        ; $1AB7
     jr z, jr_000_1ac6                             ; $1AB9
@@ -7004,15 +7069,18 @@ Prn_SendPrint::
     cp $02                                        ; $1ABB
     jr z, jr_000_1ac6                             ; $1ABD
 
+    ; State 0, no printer: $FF.
     and a                                         ; $1ABF
     ld a, $ff                                     ; $1AC0
     ret z                                         ; $1AC2
 
+    ; Busy: $F0, the caller tries again on the next frame.
 jr_000_1ac3:
     ld a, $f0                                     ; $1AC3
     ret                                           ; $1AC5
 
 
+    ; The printer must be neither busy nor in the middle of a packet.
 jr_000_1ac6:
     ld a, [wPrnBusySeen]                          ; $1AC6
     and a                                         ; $1AC9
@@ -7025,6 +7093,7 @@ jr_000_1ac6:
     call Prn_CheckTxDone                          ; $1AD2
     ret nc                                        ; $1AD5
 
+    ; A previous PRINT must have ended.
 jr_000_1ad6:
     ld a, [wPrnLastType]                          ; $1AD6
     cp $02                                        ; $1AD9
@@ -7033,6 +7102,7 @@ jr_000_1ad6:
     call Prn_CheckTxDone                          ; $1ADD
     ret nc                                        ; $1AE0
 
+    ; No answer from the printer: return with A = $FF.
 jr_000_1ae1:
     ld a, [wPrnStatus]                            ; $1AE1
     cp $ff                                        ; $1AE4
@@ -7312,6 +7382,7 @@ jr_000_1bde:
 ; I: unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu 00:1BED; evidence I: the Japanese
 ; label Prn_SendBreak_Dead (00:1AEB) is I; non-use cannot be proven
 Prn_SendBreak_Dead::
+    ; Allowed in states 1 and 3 only.
     ld a, [wPrnState]                             ; $1BED
     cp $01                                        ; $1BF0
     jr z, jr_000_1bff                             ; $1BF2
@@ -7319,6 +7390,7 @@ Prn_SendBreak_Dead::
     cp $03                                        ; $1BF4
     jr z, jr_000_1bff                             ; $1BF6
 
+    ; State 0: $FF (no printer); any other: $F0 (try again).
     and a                                         ; $1BF8
     ld a, $ff                                     ; $1BF9
     ret z                                         ; $1BFB
@@ -7327,6 +7399,7 @@ Prn_SendBreak_Dead::
     ret                                           ; $1BFE
 
 
+    ; A packet in flight must have ended.
 jr_000_1bff:
     ld a, [wPrnTxBusy]                            ; $1BFF
     and a                                         ; $1C02
@@ -7335,6 +7408,7 @@ jr_000_1bff:
     call Prn_CheckTxDone                          ; $1C05
     ret nc                                        ; $1C08
 
+    ; So must a previous BREAK.
 jr_000_1c09:
     ld a, [wPrnLastType]                          ; $1C09
     cp $04                                        ; $1C0C
@@ -7343,6 +7417,7 @@ jr_000_1c09:
     call Prn_CheckTxDone                          ; $1C10
     ret nc                                        ; $1C13
 
+    ; No answer from the printer: return with A = $FF.
 jr_000_1c14:
     ld a, [wPrnStatus]                            ; $1C14
     cp $ff                                        ; $1C17
@@ -7365,6 +7440,7 @@ jr_000_1c14:
 ; C: developers' name NULTRANSPRN (the prototype's older builds, printer library at 2C:6EE9, the code the same; alias,
 ; I for this ROM); queues the INQUIRY command (status poll)
 Prn_SendInquiry::
+    ; Allowed in states 1 and 3 only.
     ld a, [wPrnState]                             ; $1C20
     cp $01                                        ; $1C23
     jr z, jr_000_1c32                             ; $1C25
@@ -7372,6 +7448,7 @@ Prn_SendInquiry::
     cp $03                                        ; $1C27
     jr z, jr_000_1c32                             ; $1C29
 
+    ; State 0: $FF (no printer); any other: $F0 (try again).
     and a                                         ; $1C2B
     ld a, $ff                                     ; $1C2C
     ret z                                         ; $1C2E
@@ -7380,6 +7457,7 @@ Prn_SendInquiry::
     ret                                           ; $1C31
 
 
+    ; A packet in flight must have ended.
 jr_000_1c32:
     ld a, [wPrnTxBusy]                            ; $1C32
     and a                                         ; $1C35
@@ -7388,6 +7466,7 @@ jr_000_1c32:
     call Prn_CheckTxDone                          ; $1C38
     ret nc                                        ; $1C3B
 
+    ; No answer from the printer: return with A = $FF.
 jr_000_1c3c:
     ld a, [wPrnStatus]                            ; $1C3C
     cp $ff                                        ; $1C3F
@@ -7412,6 +7491,7 @@ jr_000_1c3c:
 ; C: developers' name INITDATATRANS (the prototype's older builds, printer library at 2C:6F11, the code the same;
 ; alias, I for this ROM); A = type
 Prn_QueuePacket::
+    ; Type, payload flag, and the source pointer twice: one moves, one is kept to restart the packet.
     ld [wPrnPktType], a                           ; $1C48
     ld a, d                                       ; $1C4B
     ld [wPrnHasData], a                           ; $1C4C
@@ -7420,6 +7500,8 @@ Prn_QueuePacket::
     ld [wPrnHdrPtr], a                            ; $1C53
     ld a, h                                       ; $1C56
     ld [wPrnSrcPtr + $1], a                       ; $1C57
+
+    ; The length, twice for the same reason.
     ld [wPrnHdrPtr + $1], a                       ; $1C5A
     ld a, c                                       ; $1C5D
     ld [wPrnTargetLen], a                         ; $1C5E
@@ -7542,6 +7624,7 @@ Prn_QueueInit::
 ; C: developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the
 ; same; alias, I for this ROM); builds the PRINT body from sheets / margin / palette / intensity
 Prn_QueuePrint::
+    ; The 4 header bytes from ROM.
     ld a, $02                                     ; $1CA6
     ld d, $00                                     ; $1CA8
     ld hl, wPrnPktBuf                             ; $1CAA
@@ -7550,6 +7633,8 @@ Prn_QueuePrint::
     ld hl, Prn_PktPrintHdr                        ; $1CB3
     ld de, wPrnPktBuf                             ; $1CB6
     ld bc, $0004                                  ; $1CB9
+
+    ; The 4 parameters, each added to the checksum, which starts at 6 (the sum of the header).
     call Mem_Copy                                 ; $1CBC
     ld de, $0006                                  ; $1CBF
     ld a, [wPrnSheets]                            ; $1CC2
@@ -7566,6 +7651,8 @@ Prn_QueuePrint::
     call Prn_AddToChecksumDE                      ; $1CE3
     ld a, e                                       ; $1CE6
     ld [wPrnPktBuf + $8], a                       ; $1CE7
+
+    ; The checksum's high byte and the two trailer bytes.
     ld a, d                                       ; $1CEA
     ld [wPrnPktBuf + $9], a                       ; $1CEB
     xor a                                         ; $1CEE
@@ -7607,6 +7694,7 @@ Prn_AddToChecksumDE::
 ; C: developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same;
 ; alias, I for this ROM)
 Prn_QueueData::
+    ; The payload, sent after the header.
     ld a, l                                       ; $1CFD
     ld [wPrnDataPtr], a                           ; $1CFE
     ld a, h                                       ; $1D01
@@ -7615,6 +7703,8 @@ Prn_QueueData::
     ld [wPrnDataLen], a                           ; $1D06
     ld a, b                                       ; $1D09
     ld [wPrnDataLen + $1], a                      ; $1D0A
+
+    ; A 4-byte header packet of type 3.
     push bc                                       ; $1D0D
     ld a, $03                                     ; $1D0E
     ld d, $01                                     ; $1D10
@@ -7623,6 +7713,8 @@ Prn_QueueData::
     call Prn_QueuePacket                          ; $1D18
     ld a, [Prn_PktDataEnd]                        ; $1D1B
     ld [wPrnPktBuf], a                            ; $1D1E
+
+    ; Compression flag and payload length in the header.
     ld a, [wPrnBandCompFlag]                      ; $1D21
     ld [wPrnPktBuf + $1], a                       ; $1D24
     pop bc                                        ; $1D27
@@ -7714,6 +7806,7 @@ Unused_Prn_Ret::
 ; C: developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same;
 ; alias, I for this ROM); starts the queued packet and sends the first sync byte
 Prn_StartTransmit::
+    ; State 0 accepts INIT only.
     ld a, [wPrnState]                             ; $1D59
     cp $01                                        ; $1D5C
     jr z, jr_000_1d6c                             ; $1D5E
@@ -7725,18 +7818,22 @@ Prn_StartTransmit::
     cp $01                                        ; $1D66
     jr z, jr_000_1d76                             ; $1D68
 
+    ; Refused: carry.
 jr_000_1d6a:
     scf                                           ; $1D6A
     ret                                           ; $1D6B
 
 
+    ; State 1 accepts everything but INIT.
 jr_000_1d6c:
     ld a, [wPrnPktType]                           ; $1D6C
     cp $01                                        ; $1D6F
     jr z, jr_000_1d6a                             ; $1D71
 
+    ; The packet type becomes the engine's state.
     ld [wPrnState], a                             ; $1D73
 
+    ; Phase 0; the first sync byte goes out here and the serial interrupt sends the rest.
 jr_000_1d76:
     xor a                                         ; $1D76
     ld [wPrnTxPhase], a                           ; $1D77
@@ -8120,6 +8217,7 @@ Sgb_SendInitSequence::
 ; ================================================================================================================
 ; C: MASK_EN freeze ($B9 $01) once; sets sgb_mask_active
 Sgb_MaskFreeze::
+    ; Only on a Super Game Boy, and only once.
     ldh a, [hSgbPresent]                          ; $1F6B
     and a                                         ; $1F6D
     ret z                                         ; $1F6E
@@ -8128,6 +8226,7 @@ Sgb_MaskFreeze::
     and a                                         ; $1F71
     ret nz                                        ; $1F72
 
+    ; The packet, then 4 frames for the SGB to take it.
     ld a, BANK(Sgb_MaskEnPackets)                 ; $1F73
     ld hl, Sgb_MaskEnPackets                      ; $1F75
     call Sgb_SendPacket                           ; $1F78
@@ -8155,12 +8254,14 @@ Sgb_MaskCancel::
     and a                                         ; $1F88
     ret z                                         ; $1F89
 
+    ; 2 frames first, so that the new screen is there before it is shown.
     ld bc, $0002                                  ; $1F8A
     call Delay_Frames_Busy                        ; $1F8D
     ldh a, [hSgbMaskActive]                       ; $1F90
     and a                                         ; $1F92
     ret z                                         ; $1F93
 
+    ; The second packet of the pair: mask off.
     ld a, BANK(Sgb_MaskEnPackets)                 ; $1F94
     ld hl, Sgb_MaskEnPackets + $10                ; $1F96
     call Sgb_SendPacket                           ; $1F99
@@ -8258,6 +8359,7 @@ Blit_MaskTbl_Copy_Dead::
 ; C: computes the tile address for one cell through the row table 00:2170 and stores a patch record. L3 pass: executed
 ; in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_MakePatchEntry::
+    ; The row's VRAM address: entry C / 8 of the pointer table.
     push de                                       ; $1FF0
     ld a, c                                       ; $1FF1
     and $f8                                       ; $1FF2
@@ -8266,6 +8368,8 @@ Blit_MakePatchEntry::
     ld e, a                                       ; $1FF8
     ld d, $00                                     ; $1FF9
     ld hl, Blit_TileRowPtrTbl                     ; $1FFB
+
+    ; Plus B / 8 columns, looked up in the row's own list, plus 2 bytes per line of the tile.
     add hl, de                                    ; $1FFE
     ld a, [hl+]                                   ; $1FFF
     ld h, [hl]                                    ; $2000
@@ -8282,6 +8386,8 @@ Blit_MakePatchEntry::
     sla a                                         ; $200F
     add [hl]                                      ; $2011
     ld [de], a                                    ; $2012
+
+    ; Stored in the record; the 3 mask bytes are skipped.
     inc hl                                        ; $2013
     inc de                                        ; $2014
     ld a, [hl]                                    ; $2015
@@ -8308,6 +8414,7 @@ Blit_MakePatchEntry::
 ; C: builds the 5-byte patch list at $C800 for the destination rectangle. L3 pass: executed in BGB in 7 replay(s) of
 ; the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_BuildPatchList::
+    ; How many tiles the picture covers in a row, from the pixel offset in the first one.
     push bc                                       ; $201C
     ld hl, hBlitWidth                             ; $201D
     ld a, b                                       ; $2020
@@ -8324,11 +8431,13 @@ Blit_BuildPatchList::
     ld de, wBlitPatchList                         ; $2032
     ldh a, [hBlitRows]                            ; $2035
 
+    ; One pixel row per pass.
 jr_000_2037:
     push af                                       ; $2037
     push bc                                       ; $2038
     ldh a, [hBlitDstTiles]                        ; $2039
 
+    ; One record per tile, 8 pixels further right each time.
 jr_000_203b:
     push af                                       ; $203B
     call Blit_MakePatchEntry                      ; $203C
@@ -8345,6 +8454,7 @@ jr_000_203b:
     dec a                                         ; $204A
     jr nz, jr_000_2037                            ; $204B
 
+    ; A 0 address ends the list.
     pop bc                                        ; $204D
     xor a                                         ; $204E
     ld [de], a                                    ; $204F
@@ -8877,6 +8987,7 @@ jr_000_2233:
 Blit_ApplyPatchList::
     ld hl, wBlitPatchList                         ; $223F
 
+    ; A short pause between two records.
 jr_000_2242:
     ld a, $04                                     ; $2242
 
@@ -8885,12 +8996,14 @@ jr_000_2244:
     dec a                                         ; $2245
     jr nz, jr_000_2244                            ; $2246
 
+    ; The address; 0 ends the list.
     ld a, [hl+]                                   ; $2248
     ld e, a                                       ; $2249
     ld d, [hl]                                    ; $224A
     or d                                          ; $224B
     ret z                                         ; $224C
 
+    ; The mask (L) and the two plane bytes (C, B).
     inc hl                                        ; $224D
     ld a, [hl+]                                   ; $224E
     ld c, [hl]                                    ; $224F
@@ -8900,6 +9013,7 @@ jr_000_2244:
     push hl                                       ; $2253
     ld l, a                                       ; $2254
 
+    ; Lines 32 to 135 only, and in HBlank.
 jr_000_2255:
     ldh a, [rLY]                                  ; $2255
     cp $20                                        ; $2257
@@ -8913,6 +9027,7 @@ jr_000_225f:
     and $03                                       ; $2261
     jr nz, jr_000_225f                            ; $2263
 
+    ; Both plane bytes in one HBlank.
     ld a, [de]                                    ; $2265
     and l                                         ; $2266
     or c                                          ; $2267
@@ -8980,6 +9095,7 @@ Blit_TileAddrTbl::
 ; ================================================================================================================
 ; C: adds an OAM list from the pointer table 02:6E4B (A = index) at the OAM cursor; BC = Y/X offset
 Oam_AddMeta_B02_6F2D::
+    ; DE = 2 x the list number.
     push bc                                       ; $2566
     push de                                       ; $2567
     push hl                                       ; $2568
@@ -8988,6 +9104,8 @@ Oam_AddMeta_B02_6F2D::
     sla e                                         ; $256C
     rl d                                          ; $256E
     ldh a, [hRomBankShadow]                       ; $2570
+
+    ; The bank and the pointer table of this entry point; the rest is shared.
     push af                                       ; $2572
     ld a, $02                                     ; $2573
     ldh [hRomBankShadow], a                       ; $2575
@@ -9007,6 +9125,7 @@ Oam_AddMeta_B02_6F2D::
 ; ================================================================================================================
 ; C: same with the table 02:5272
 Oam_AddMeta_B02_52D4::
+    ; DE = 2 x the list number.
     push bc                                       ; $257F
     push de                                       ; $2580
     push hl                                       ; $2581
@@ -9015,6 +9134,8 @@ Oam_AddMeta_B02_52D4::
     sla e                                         ; $2585
     rl d                                          ; $2587
     ldh a, [hRomBankShadow]                       ; $2589
+
+    ; The bank and the pointer table of this entry point; the rest is shared.
     push af                                       ; $258B
     ld a, $02                                     ; $258C
     ldh [hRomBankShadow], a                       ; $258E
@@ -9036,6 +9157,7 @@ Oam_AddMeta_B02_52D4::
 ; ================================================================================================================
 ; C: same with the table 01:5D47 (246 entries)
 Oam_AddMeta_B01_5D2B::
+    ; DE = 2 x the list number.
     push bc                                       ; $2598
     push de                                       ; $2599
     push hl                                       ; $259A
@@ -9044,6 +9166,8 @@ Oam_AddMeta_B01_5D2B::
     sla e                                         ; $259E
     rl d                                          ; $25A0
     ldh a, [hRomBankShadow]                       ; $25A2
+
+    ; The bank and the pointer table of this entry point; the rest is shared.
     push af                                       ; $25A4
     ld a, $01                                     ; $25A5
     ldh [hRomBankShadow], a                       ; $25A7
@@ -9063,6 +9187,7 @@ Oam_AddMeta_B01_5D2B::
 ; ================================================================================================================
 ; C: same with the table 01:4000 (249 entries)
 Oam_AddMeta_B01_4000::
+    ; DE = 2 x the list number.
     push bc                                       ; $25B1
     push de                                       ; $25B2
     push hl                                       ; $25B3
@@ -9071,6 +9196,8 @@ Oam_AddMeta_B01_4000::
     sla e                                         ; $25B7
     rl d                                          ; $25B9
     ldh a, [hRomBankShadow]                       ; $25BB
+
+    ; Bank 1 and its table; falls through to the shared tail.
     push af                                       ; $25BD
     ld a, $01                                     ; $25BE
     ldh [hRomBankShadow], a                       ; $25C0
@@ -9091,6 +9218,7 @@ Oam_AddMeta_B01_4000::
 ; ================================================================================================================
 ; C: shared tail: copies 4-byte records (Y+C
 Oam_AddMeta_Common::
+    ; The list's address, and the write place in the OAM shadow.
     add hl, de                                    ; $25C8
     ld a, [hl+]                                   ; $25C9
     ld e, a                                       ; $25CA
@@ -9100,11 +9228,13 @@ Oam_AddMeta_Common::
     ld l, a                                       ; $25CF
     ld h, HIGH(wOamShadow)                        ; $25D0
 
+    ; A Y of $80 ends the list.
 jr_000_25d2:
     ld a, [de]                                    ; $25D2
     cp $80                                        ; $25D3
     jr z, jr_000_25e6                             ; $25D5
 
+    ; Y + C, X + B, then tile and attributes as they are.
     add c                                         ; $25D7
     ld [hl+], a                                   ; $25D8
     inc de                                        ; $25D9
@@ -9120,6 +9250,7 @@ jr_000_25d2:
     inc de                                        ; $25E3
     jr jr_000_25d2                                ; $25E4
 
+    ; The cursor for the next list; the caller's bank back.
 jr_000_25e6:
     ld a, l                                       ; $25E6
     ldh [hOamCursor], a                           ; $25E7
@@ -9146,6 +9277,7 @@ jr_000_25e6:
 ; it; Gold: the international block 00:25F3 with 1 byte changed (its operand into bank 02 moved by +$17: the table is
 ; at 02:6F2D here) (L3); evidence I: the Japanese label ...
 Oam_AddMetaTile_B02_6F2D_Dead::
+    ; DE = 2 x the list number.
     push bc                                       ; $25F3
     push de                                       ; $25F4
     push hl                                       ; $25F5
@@ -9154,6 +9286,8 @@ Oam_AddMetaTile_B02_6F2D_Dead::
     sla e                                         ; $25F9
     rl d                                          ; $25FB
     ldh a, [hRomBankShadow]                       ; $25FD
+
+    ; The bank and the pointer table of this entry point; the rest is shared.
     push af                                       ; $25FF
     ld a, $02                                     ; $2600
     ldh [hRomBankShadow], a                       ; $2602
@@ -9173,6 +9307,7 @@ Oam_AddMetaTile_B02_6F2D_Dead::
 ; ================================================================================================================
 ; C: variant that also adds D to the tile number (one caller 09:5046)
 Oam_AddMetaTile_B02_52D4::
+    ; DE = 2 x the list number.
     push bc                                       ; $260C
     push de                                       ; $260D
     push hl                                       ; $260E
@@ -9181,6 +9316,8 @@ Oam_AddMetaTile_B02_52D4::
     sla e                                         ; $2612
     rl d                                          ; $2614
     ldh a, [hRomBankShadow]                       ; $2616
+
+    ; The bank and the pointer table of this entry point; the rest is shared.
     push af                                       ; $2618
     ld a, $02                                     ; $2619
     ldh [hRomBankShadow], a                       ; $261B
@@ -9200,6 +9337,7 @@ Oam_AddMetaTile_B02_52D4::
 ; I: variant with tile offset; unreferenced; L3 unref: no routine of this build names it; bytes equal to us_eu
 ; 00:2625; evidence I: the Japanese label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; non-use cannot be proven
 Oam_AddMetaTile_B01_5D2B_Dead::
+    ; DE = 2 x the list number.
     push bc                                       ; $2625
     push de                                       ; $2626
     push hl                                       ; $2627
@@ -9208,6 +9346,8 @@ Oam_AddMetaTile_B01_5D2B_Dead::
     sla e                                         ; $262B
     rl d                                          ; $262D
     ldh a, [hRomBankShadow]                       ; $262F
+
+    ; The bank and the pointer table of this entry point; the rest is shared.
     push af                                       ; $2631
     ld a, $01                                     ; $2632
     ldh [hRomBankShadow], a                       ; $2634
@@ -9451,6 +9591,7 @@ jr_000_2719:
 ; C: two bytes through the table at $37xx -> one 2-bit value (b + 2*c). L3 pass: executed in BGB in 3 replay(s) of the
 ; organic corpus, modes 10 14 (roms/jp_rev_a/experiments/l3_names/)
 Img_PairLookup::
+    ; Plane 0: one count per nibble.
     push bc                                       ; $271D
     push hl                                       ; $271E
     ld b, $00                                     ; $271F
@@ -9459,6 +9600,8 @@ Img_PairLookup::
     ld l, a                                       ; $2723
     ld h, HIGH(Img_PairLookupTbl)                 ; $2724
     ld b, [hl]                                    ; $2726
+
+    ; Plane 1 counts double: a shade is plane 0 + 2 x plane 1.
     ld a, [de]                                    ; $2727
     inc de                                        ; $2728
     ld l, a                                       ; $2729
@@ -9485,6 +9628,7 @@ Img_PackQuadBits::
     ld bc, $0000                                  ; $2733
     ld a, $04                                     ; $2736
 
+    ; First sum of the pair: bit 4 of the result goes to plane B or C by two shifts through the carry.
 jr_000_2738:
     push af                                       ; $2738
     ld a, [hl+]                                   ; $2739
@@ -9494,6 +9638,8 @@ jr_000_2738:
     rl c                                          ; $273F
     srl a                                         ; $2741
     rl b                                          ; $2743
+
+    ; Second sum, then 2 bytes skipped to the next pair.
     ld a, [hl+]                                   ; $2745
     add e                                         ; $2746
     swap a                                        ; $2747
@@ -9524,6 +9670,7 @@ jr_000_2738:
 ; ================================================================================================================
 ; C: photo -> 64x56 preview at $C000
 Img_ReduceTo64x56::
+    ; The source descriptor: address, then bank.
     push bc                                       ; $2758
     push de                                       ; $2759
     push hl                                       ; $275A
@@ -9535,6 +9682,7 @@ Img_ReduceTo64x56::
     ld a, [hl]                                    ; $2761
     jr nc, jr_000_2773                            ; $2762
 
+    ; Source in ROM: the caller's bank on the stack, carry as the marker.
     ldh [hBankTmp], a                             ; $2764
     ldh a, [hRomBankShadow]                       ; $2766
     push af                                       ; $2768
@@ -9544,10 +9692,12 @@ Img_ReduceTo64x56::
     scf                                           ; $2770
     jr jr_000_2777                                ; $2771
 
+    ; Source in SRAM: RAM bank selected, no carry.
 jr_000_2773:
     ld [rRAMB], a                                 ; $2773
     and a                                         ; $2776
 
+    ; 7 tile rows.
 jr_000_2777:
     push af                                       ; $2777
     ld h, b                                       ; $2778
@@ -9734,6 +9884,7 @@ jr_000_2831:
 ; ================================================================================================================
 ; C: quadrant -> 4x4 tile grid at $C000-$C0FF
 Img_ReduceQuadrantTo4x4Tiles::
+    ; The source descriptor: address, then bank.
     push bc                                       ; $2836
     push de                                       ; $2837
     push hl                                       ; $2838
@@ -9745,6 +9896,7 @@ Img_ReduceQuadrantTo4x4Tiles::
     ld a, [hl]                                    ; $283F
     jr nc, jr_000_2851                            ; $2840
 
+    ; Source in ROM: the caller's bank on the stack, carry as the marker.
     ldh [hBankTmp], a                             ; $2842
     ldh a, [hRomBankShadow]                       ; $2844
     push af                                       ; $2846
@@ -9754,10 +9906,12 @@ Img_ReduceQuadrantTo4x4Tiles::
     scf                                           ; $284E
     jr jr_000_2855                                ; $284F
 
+    ; Source in SRAM: RAM bank selected, no carry.
 jr_000_2851:
     ld [rRAMB], a                                 ; $2851
     and a                                         ; $2854
 
+    ; The count of tile rows.
 jr_000_2855:
     push af                                       ; $2855
     ld h, b                                       ; $2856
@@ -10439,6 +10593,8 @@ Thumb_DrawCopyBadge::
     ld hl, Thumb_CopyBadgeTbl                     ; $2AFB
     ld b, $06                                     ; $2AFE
 
+    ; One tile line: both plane bytes, OR then XOR with the same two masks (badge pixels set, then its drawing cut
+    ; out).
 jr_000_2b00:
     ld e, [hl]                                    ; $2B00
     inc hl                                        ; $2B01
@@ -10537,6 +10693,7 @@ Snd_Tick_Tramp::
 ; ================================================================================================================
 ; C: HL = list of {sound
 Snd_PlayFromList::
+    ; Entry A of the list, 2 bytes each; the second byte is the channel.
     push bc                                       ; $2B4D
     sla a                                         ; $2B4E
     ld c, a                                       ; $2B50
@@ -10547,6 +10704,7 @@ Snd_PlayFromList::
     cp $01                                        ; $2B56
     jr nz, jr_000_2b60                            ; $2B58
 
+    ; Channel 1: a sound effect on the pulse channel.
     ld a, [hl]                                    ; $2B5A
     ld [wSndSfx1], a                              ; $2B5B
     pop bc                                        ; $2B5E
@@ -10557,6 +10715,7 @@ jr_000_2b60:
     cp $02                                        ; $2B60
     jr nz, jr_000_2b6a                            ; $2B62
 
+    ; Channel 2: a song.
     ld a, [hl]                                    ; $2B64
     ld [wSndMusicReq], a                          ; $2B65
     pop bc                                        ; $2B68
@@ -10567,6 +10726,7 @@ jr_000_2b6a:
     cp $03                                        ; $2B6A
     jr nz, jr_000_2b74                            ; $2B6C
 
+    ; Channel 3.
     ld a, [hl]                                    ; $2B6E
     ld [wSndSfx3], a                              ; $2B6F
     pop bc                                        ; $2B72
@@ -10577,6 +10737,7 @@ jr_000_2b74:
     cp $04                                        ; $2B74
     jr nz, jr_000_2b7c                            ; $2B76
 
+    ; Channel 4.
     ld a, [hl]                                    ; $2B78
     ld [wSndSfx4], a                              ; $2B79
 
@@ -10656,6 +10817,7 @@ Snd_Music::
 ; ================================================================================================================
 ; C: plays a blip for each held key (menus of bank 06)
 Snd_KeyBlips::
+    ; One test per key, A first; later requests replace earlier ones on the same channel.
     push af                                       ; $2B8E
     ldh a, [hKeysHeld]                            ; $2B8F
     bit PADB_A, a                                 ; $2B91
@@ -11046,6 +11208,7 @@ jr_000_2d81:
 ; ================================================================================================================
 ; C: bulk transfer: stores each received byte at [DC48:DC49] + index
 Link_Irq_BulkData::
+    ; Where the received byte goes; index $FFFF is the first exchange, whose byte is not data.
     ld a, [wLnkRxBase]                            ; $2D8A
     ld h, a                                       ; $2D8D
     ld a, [wLnkRxBase + $1]                       ; $2D8E
@@ -11057,10 +11220,12 @@ Link_Irq_BulkData::
     cp $ff                                        ; $2D9A
     jr z, jr_000_2da2                             ; $2D9C
 
+    ; Stored.
     add hl, de                                    ; $2D9E
     ldh a, [rSB]                                  ; $2D9F
     ld [hl], a                                    ; $2DA1
 
+    ; The next byte to send, at the next index.
 jr_000_2da2:
     inc de                                        ; $2DA2
     ld a, [wLnkTxBase]                            ; $2DA3
@@ -11070,6 +11235,8 @@ jr_000_2da2:
     add hl, de                                    ; $2DAB
     ld a, [hl]                                    ; $2DAC
     ldh [rSB], a                                  ; $2DAD
+
+    ; Until the page count is reached, the timer starts the next exchange.
     ld a, d                                       ; $2DAF
     ld [wLnkIndex], a                             ; $2DB0
     ld a, e                                       ; $2DB3
@@ -11080,6 +11247,7 @@ jr_000_2da2:
     cp b                                          ; $2DBE
     jp nz, Link_Irq_StartTimer                    ; $2DBF
 
+    ; $10 pages: a photo has been transferred, the link closes. Otherwise it was a thumbnail page.
     ld a, [wLnkPages]                             ; $2DC2
     cp $10                                        ; $2DC5
     jr z, Link_Irq_Abort                          ; $2DC7
@@ -11096,6 +11264,7 @@ jr_000_2da2:
 ; ================================================================================================================
 ; C: end of one direction
 Link_Irq_HalfDone::
+    ; No command, no size, the index back before the first byte.
     xor a                                         ; $2DC9
     ld [wLnkCmdArmed], a                          ; $2DCA
     ld [wLnkPages], a                             ; $2DCD
@@ -11104,6 +11273,8 @@ Link_Irq_HalfDone::
     dec a                                         ; $2DD6
     ld [wLnkIndex], a                             ; $2DD7
     ld [wLnkIndex + $1], a                        ; $2DDA
+
+    ; Ready for the next request; the initiator has the turn.
     ld a, $01                                     ; $2DDD
     ld [wLnkHalfDone], a                          ; $2DDF
     ld [wLnkStage], a                             ; $2DE2
@@ -11139,6 +11310,7 @@ Link_Irq_Abort::
 ; C: A = 0 on both paths: clears the link state bytes DC43-DC5E and SB/SC, sets DC4C/DC4D = $FF, masks the serial and
 ; timer interrupts (IE and $F3), DC4E = 1, then Link_Irq_Exit (branch target; code read)
 Link_Irq_Abort_ClearState::
+    ; The state bytes, all to the 0 in A.
     ld [wLnkConnected], a                         ; $2DF5
     ld [wLnkTurn], a                              ; $2DF8
     ld [wLnkInitiator], a                         ; $2DFB
@@ -11155,6 +11327,8 @@ Link_Irq_Abort_ClearState::
     ld [wLnkStage], a                             ; $2E1C
     ldh [rSB], a                                  ; $2E1F
     ldh [rSC], a                                  ; $2E21
+
+    ; The index back to $FFFF, timer and serial interrupts off, and the end told to the screen code.
     dec a                                         ; $2E23
     ld [wLnkIndex], a                             ; $2E24
     ld [wLnkIndex + $1], a                        ; $2E27
@@ -11339,10 +11513,12 @@ Link_Stop::
 ; ================================================================================================================
 ; C: sends the hello byte $29 as initiator
 Link_SendHello29::
+    ; Only before a connection.
     ld a, [wLnkStage]                             ; $2EEF
     and a                                         ; $2EF2
     ret nz                                        ; $2EF3
 
+    ; The info byte: the photo count and bit 6 for a full album.
     ld a, [wLnkAlbumFull]                         ; $2EF4
     and a                                         ; $2EF7
     jr z, jr_000_2efc                             ; $2EF8
@@ -11358,6 +11534,8 @@ jr_000_2efc:
     ldh [rSB], a                                  ; $2F06
     ld a, SCF_START | SCF_SOURCE                  ; $2F08
     ldh [rSC], a                                  ; $2F0A
+
+    ; This side is the initiator.
     ld [wLnkInitiator], a                         ; $2F0C
     ret                                           ; $2F0F
 
@@ -11376,6 +11554,7 @@ jr_000_2efc:
 ; ================================================================================================================
 ; C: sends the command byte $40 + slot (or the $EF cancel)
 Link_QueueCommand::
+    ; Three conditions: initiator, no command pending, its turn.
     ld a, [wLnkInitiator]                         ; $2F10
     and a                                         ; $2F13
     ret z                                         ; $2F14
@@ -11388,6 +11567,7 @@ Link_QueueCommand::
     and a                                         ; $2F1D
     ret z                                         ; $2F1E
 
+    ; The data phase will send from `wLinkBuffer`. A cancel ($EF) already queued is not replaced.
     ld hl, wLinkBuffer                            ; $2F1F
     ld a, h                                       ; $2F22
     ld [wLnkTxBase], a                            ; $2F23
@@ -11397,12 +11577,14 @@ Link_QueueCommand::
     cp $ef                                        ; $2F2D
     jr z, jr_000_2f3b                             ; $2F2F
 
+    ; Request for one photo.
     ld a, [wLnkSlot]                              ; $2F31
     ld b, a                                       ; $2F34
     ld a, $40                                     ; $2F35
     or b                                          ; $2F37
     ld [wLnkCmdTx], a                             ; $2F38
 
+    ; The prelude byte goes out; the interrupt sends the command after it.
 jr_000_2f3b:
     ld a, SCF_START | SCF_SOURCE                  ; $2F3B
     ldh [rSC], a                                  ; $2F3D
@@ -11423,6 +11605,7 @@ jr_000_2f3b:
 ; ================================================================================================================
 ; C: sends the command byte $80 + slot
 Link_QueuePageRequest::
+    ; Two conditions: initiator, no command pending.
     ld a, [wLnkInitiator]                         ; $2F43
     and a                                         ; $2F46
     ret z                                         ; $2F47
@@ -11431,6 +11614,7 @@ Link_QueuePageRequest::
     and a                                         ; $2F4B
     ret nz                                        ; $2F4C
 
+    ; The data phase will send from `wLinkBuffer`; the command asks for a page of thumbnails.
     ld hl, wLinkBuffer                            ; $2F4D
     ld a, h                                       ; $2F50
     ld [wLnkTxBase], a                            ; $2F51
@@ -11459,6 +11643,7 @@ Link_QueuePageRequest::
 ; ================================================================================================================
 ; C: ORs own photo count / album-full bits into the info byte
 Link_UpdateInfoByte::
+    ; Bit 6 for a full album.
     ld a, [wLnkInfoTx]                            ; $2F6A
     ld b, a                                       ; $2F6D
     ld a, [wLnkAlbumFull]                         ; $2F6E
@@ -11467,6 +11652,7 @@ Link_UpdateInfoByte::
 
     ld a, $40                                     ; $2F74
 
+    ; The photo count and the bit are ORed into what is already there.
 jr_000_2f76:
     ld c, a                                       ; $2F76
     ld a, [wLnkOwnCount]                          ; $2F77
@@ -11789,6 +11975,7 @@ Mode1D_StateTable::
 ; ================================================================================================================
 ; C: clears the print counters; enables the printer serial handler
 Mode1D_State00_Init::
+    ; Counters and flags of the job.
     xor a                                         ; $3133
     ld [wPrintLastPage], a                        ; $3134
     ld [wPrintScriptOff], a                       ; $3137
@@ -11797,6 +11984,8 @@ Mode1D_State00_Init::
     ld [wPrintAbortFlag], a                       ; $3140
     ld a, $01                                     ; $3143
     ld [wPrintFirstPage], a                       ; $3145
+
+    ; The serial interrupt goes to the printer engine, and the VBlank polls the status.
     ld hl, rIE                                    ; $3148
     set 3, [hl]                                   ; $314B
     ld a, $00                                     ; $314D
@@ -11820,6 +12009,7 @@ Mode1D_State00_Init::
 ; C: loads the transfer screen graphics (banks $20 / $25); C: the routine is executed in this build's coverage run and
 ; at most a quarter of its Japanese instructions are unpaired
 Mode1D_State01_LoadScreen::
+    ; Display, palettes and scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $315B
     ldh [hLcdcShadow], a                          ; $315D
     ld a, DMGPAL_0123_NORMAL                      ; $315F
@@ -11828,6 +12018,8 @@ Mode1D_State01_LoadScreen::
     ld [wPaletteTarget + $2], a                   ; $3167
     xor a                                         ; $316A
     ldh [hScxShadow], a                           ; $316B
+
+    ; The transfer screen: tiles and map.
     ldh [hScyShadow], a                           ; $316D
     farcopy Mem_CopyFromBank, Gfx_27_4000_Mode1D_State01_LoadScreen, $9000, $0800 ; $316F
     farcopy Mem_CopyFromBank, Gfx_27_4800_Mode1D_State01_LoadScreen, $8800, $0400 ; $317D
@@ -11853,11 +12045,13 @@ Mode1D_State01_LoadScreen::
 ; ================================================================================================================
 ; C: sends INITIALIZE and checks the device id $81
 Mode1D_State02_SendInit::
+    ; $F0: still sending, try again on the next frame.
     call Mode1D_DrawTvAnimation                   ; $31AD
     call Prn_SendInit                             ; $31B0
     cp $f0                                        ; $31B3
     ret z                                         ; $31B5
 
+    ; No printer, or an answer that is not the printer's device byte: the error screen.
     cp $ff                                        ; $31B6
     jp z, Mode1D_Abort                            ; $31B8
 
@@ -11865,6 +12059,7 @@ Mode1D_State02_SendInit::
     cp $81                                        ; $31BE
     jp nz, Mode1D_Abort                           ; $31C0
 
+    ; The printer is there: transfer music, counters at 0.
     play_music MUSIC_TRANSFER_SEND                ; $31C3
     xor a                                         ; $31CA
     ld [wPrintBandNo], a                          ; $31CB
@@ -11888,6 +12083,7 @@ Mode1D_State02_SendInit::
 ; ================================================================================================================
 ; C: reads the progress step of the page from the table at 30F9
 Mode1D_LoadProgressStep::
+    ; The layout's own list of steps, through an offset relative to its place.
     ld a, [wPrintLayoutType]                      ; $31DF
     ld c, a                                       ; $31E2
     ld b, $00                                     ; $31E3
@@ -11896,6 +12092,8 @@ Mode1D_LoadProgressStep::
     ld c, [hl]                                    ; $31E9
     add hl, bc                                    ; $31EA
     ld a, [wPrintPageNo]                          ; $31EB
+
+    ; The 16-bit step of this page.
     sla a                                         ; $31EE
     ld c, a                                       ; $31F0
     add hl, bc                                    ; $31F1
@@ -11934,6 +12132,7 @@ Mode1D_ProgressTbl::
 ; ================================================================================================================
 ; C: copies the band descriptors of the layout and renders the band
 Mode1D_State03_BuildBand::
+    ; The script of the layout.
     call Mode1D_DrawTvAnimation                   ; $321A
     ld a, [wPrintLayoutType]                      ; $321D
     sla a                                         ; $3220
@@ -11942,6 +12141,8 @@ Mode1D_State03_BuildBand::
     ld hl, Mode1D_LayoutScriptPtrs                ; $3225
     add hl, bc                                    ; $3228
     ld a, [hl+]                                   ; $3229
+
+    ; Its current place: one script covers all the pages of the job.
     ld h, [hl]                                    ; $322A
     ld l, a                                       ; $322B
     ld a, [wPrintScriptOff]                       ; $322C
@@ -11950,6 +12151,8 @@ Mode1D_State03_BuildBand::
     ld b, a                                       ; $3233
     push bc                                       ; $3234
     add hl, bc                                    ; $3235
+
+    ; One band is 20 records of 4 bytes.
     ld a, $08                                     ; $3236
     ld de, wPrintBandDesc                         ; $3238
     ld c, $14                                     ; $323B
@@ -11958,6 +12161,8 @@ Mode1D_State03_BuildBand::
     ld bc, $0050                                  ; $3241
     add hl, bc                                    ; $3244
     ld a, l                                       ; $3245
+
+    ; The band's 40 tiles are rendered; the 9th band is the last of the page.
     ld [wPrintScriptOff], a                       ; $3246
     ld a, h                                       ; $3249
     ld [wPrintScriptOff + $1], a                  ; $324A
@@ -12156,6 +12361,7 @@ Mode1D_ReadSrcEntry::
 ; C: reads [HL] of bank A into C; BGB watchpoint pass: ran only in mode 1D (272 hits in 1 runs: 1D:03 x272;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_ReadByteFromBank::
+    ; Under $8000: ROM bank A, the caller's bank on the stack, carry as the marker.
     bit 7, h                                      ; $32F4
     jr nz, jr_000_3307                            ; $32F6
 
@@ -12168,10 +12374,12 @@ Mode1D_ReadByteFromBank::
     scf                                           ; $3304
     jr jr_000_330b                                ; $3305
 
+    ; Else SRAM bank A, no carry.
 jr_000_3307:
     ld [rRAMB], a                                 ; $3307
     and a                                         ; $330A
 
+    ; The byte; in the ROM case the bank is put back.
 jr_000_330b:
     push af                                       ; $330B
     ld c, [hl]                                    ; $330C
@@ -12196,9 +12404,11 @@ jr_000_330b:
 ; ================================================================================================================
 ; C: copies C records of 4 bytes from bank A to DE
 Mode1D_CopyDescriptors::
+    ; Bank $FF stands for a blank source.
     cp $ff                                        ; $3316
     jp z, Mode1D_FillBlank                        ; $3318
 
+    ; Under $8000: ROM bank A, the caller's bank on the stack, carry as the marker.
     bit 7, h                                      ; $331B
     jr nz, jr_000_332e                            ; $331D
 
@@ -12211,6 +12421,7 @@ Mode1D_CopyDescriptors::
     scf                                           ; $332B
     jr jr_000_3332                                ; $332C
 
+    ; Else SRAM bank A, no carry.
 jr_000_332e:
     ld [rRAMB], a                                 ; $332E
     and a                                         ; $3331
@@ -12218,6 +12429,7 @@ jr_000_332e:
 jr_000_3332:
     push af                                       ; $3332
 
+    ; 4 bytes per record.
 jr_000_3333:
     ld a, [hl+]                                   ; $3333
     ld [de], a                                    ; $3334
@@ -12234,6 +12446,7 @@ jr_000_3333:
     dec c                                         ; $333F
     jr nz, jr_000_3333                            ; $3340
 
+    ; The ROM bank back, if it was changed.
     pop af                                        ; $3342
     ret nc                                        ; $3343
 
@@ -12431,6 +12644,7 @@ Mode1D_LayoutScriptPtrs::
 ; ================================================================================================================
 ; C: sends the DATA packet of the band
 Mode1D_State04_SendBand::
+    ; The band goes as one DATA packet; the empty DATA follows the last one.
     call Mode1D_DrawTvAnimation                   ; $33F4
     ld a, [wPrintLastBand]                        ; $33F7
     ld [wPrnLastChunk], a                         ; $33FA
@@ -12440,6 +12654,7 @@ Mode1D_State04_SendBand::
     cp $ff                                        ; $3405
     jp z, Mode1D_Abort                            ; $3407
 
+    ; Still sending: B cancels, and the bar moves.
     cp $f0                                        ; $340A
     jr nz, jr_000_3419                            ; $340C
 
@@ -12451,11 +12666,13 @@ Mode1D_State04_SendBand::
     ret                                           ; $3418
 
 
+    ; Sent. The last band ends the page:
 jr_000_3419:
     ld a, [wPrintLastBand]                        ; $3419
     and a                                         ; $341C
     jr z, jr_000_3436                             ; $341D
 
+    ; the page number moves on, and equal to the page count it marks the last page.
     ld hl, wPrintPageNo                           ; $341F
     inc [hl]                                      ; $3422
     ld a, [wPrintPages]                           ; $3423
@@ -12473,6 +12690,7 @@ jr_000_3431:
     ret                                           ; $3435
 
 
+    ; Not the last band: back to state 3 for the next one.
 jr_000_3436:
     ld hl, wState                                 ; $3436
     dec [hl]                                      ; $3439
@@ -12493,6 +12711,7 @@ jr_000_3436:
 ; ================================================================================================================
 ; C: sends the PRINT command with margin and palette
 Mode1D_State05_SendPrint::
+    ; Default margins: 1 before, 3 after.
     call Mode1D_DrawTvAnimation                   ; $343B
     ld a, $01                                     ; $343E
     ld [wPrnSheets], a                            ; $3440
@@ -12501,6 +12720,7 @@ Mode1D_State05_SendPrint::
     and a                                         ; $3449
     jr z, jr_000_3458                             ; $344A
 
+    ; The job's own margins, one per nibble (each left in its place for the final OR).
     ld a, [wPrintMarginByte]                      ; $344C
     and $f0                                       ; $344F
     ld d, a                                       ; $3451
@@ -12508,6 +12728,7 @@ Mode1D_State05_SendPrint::
     and $0f                                       ; $3455
     ld e, a                                       ; $3457
 
+    ; The feed before only on the first page.
 jr_000_3458:
     ld bc, $0000                                  ; $3458
     ld a, [wPrintFirstPage]                       ; $345B
@@ -12516,6 +12737,7 @@ jr_000_3458:
 
     ld b, d                                       ; $3461
 
+    ; The feed after only on the last page.
 jr_000_3462:
     ld a, [wPrintLastPage]                        ; $3462
     and a                                         ; $3465
@@ -12523,6 +12745,7 @@ jr_000_3462:
 
     ld c, e                                       ; $3468
 
+    ; PRINT; $FF is an error, $F0 means try again.
 jr_000_3469:
     ld a, b                                       ; $3469
     or c                                          ; $346A
@@ -12536,6 +12759,7 @@ jr_000_3469:
     cp $f0                                        ; $347B
     ret z                                         ; $347D
 
+    ; Accepted: the printing music.
     play_music MUSIC_TRANSFER_PRINT               ; $347E
     next_state                                    ; $3485
     ret                                           ; $3489
@@ -12560,6 +12784,7 @@ Mode1D_State06_LoadWaitScreen::
     call Wait_Frames                              ; $348D
     call Pal_FadeOut                              ; $3490
 
+    ; One frame after a poll was sent.
 jr_000_3493:
     rst Rst08_WaitVBlank                          ; $3493
     ld a, [wPrnStatus]                            ; $3494
@@ -12573,6 +12798,7 @@ jr_000_3493:
     cp $01                                        ; $34A4
     jr nz, jr_000_3493                            ; $34A6
 
+    ; The printing screen; the poll counter is set so that the next poll comes soon.
     call Lcd_Off                                  ; $34A8
     farcopy Mem_CopyFromBank, Gfx_1B_7100_Mode1D_State06_LoadWaitScreen, $9000, $0800 ; $34AB
     farcopy Mem_CopyFromBank, Gfx_1B_7900_Mode1D_State06_LoadWaitScreen, $8800, $0650 ; $34B9
@@ -12601,6 +12827,7 @@ jr_000_3493:
 ; ================================================================================================================
 ; C: polls the status until the page is done
 Mode1D_State07_WaitPrinted::
+    ; No answer, or an error bit.
     call Mode1D_DrawBusyIcon                      ; $34EB
     ld a, [wPrnStatus]                            ; $34EE
     ld b, a                                       ; $34F1
@@ -12610,6 +12837,7 @@ Mode1D_State07_WaitPrinted::
     and $f0                                       ; $34F6
     jr nz, Mode1D_Abort                           ; $34F8
 
+    ; Bit 1: still printing.
     bit 1, b                                      ; $34FA
     ret nz                                        ; $34FC
 
@@ -12617,6 +12845,7 @@ Mode1D_State07_WaitPrinted::
     and a                                         ; $3500
     jr nz, jr_000_3513                            ; $3501
 
+    ; Pages left: the job goes round again, no longer on its first page.
     screen_off                                    ; $3503
     xor a                                         ; $3509
     ld [wPrintFirstPage], a                       ; $350A
@@ -12624,6 +12853,7 @@ Mode1D_State07_WaitPrinted::
     ret                                           ; $3512
 
 
+    ; Last page: the printed-photo counter, and the engine stops.
 jr_000_3513:
     call Print_CountPrintedPhoto                  ; $3513
     call Prn_EngineStop                           ; $3516
@@ -12647,10 +12877,12 @@ jr_000_3513:
 ; ================================================================================================================
 ; C: maps the printer status to the error message
 Mode1D_Abort::
+    ; No status at all: straight to the device byte.
     ld a, [wPrnStatus]                            ; $351E
     cp $ff                                        ; $3521
     jr z, jr_000_353d                             ; $3523
 
+    ; Low battery, other error, paper jam, in that order of priority.
     bit 7, a                                      ; $3525
     jr z, jr_000_352d                             ; $3527
 
@@ -12671,6 +12903,7 @@ jr_000_3535:
     ld a, $02                                     ; $3539
     jr jr_000_354a                                ; $353B
 
+    ; Both ways give message 1: the test of the device byte has no effect.
 jr_000_353d:
     ld a, [wPrnDevId]                             ; $353D
     cp $81                                        ; $3540
@@ -12682,6 +12915,7 @@ jr_000_353d:
 jr_000_3548:
     ld a, $01                                     ; $3548
 
+    ; The message, the abort flag, and the engine stops.
 jr_000_354a:
     ld [wResultMsgId], a                          ; $354A
     ld a, $01                                     ; $354D
@@ -12738,6 +12972,7 @@ Mode1D_State08_Exit::
 ; ================================================================================================================
 ; C: sets mode / state from the table at 3483 using DB6E
 Mode1D_ReturnToCaller::
+    ; The mode and state to go back to, by the index of the job's caller.
     ld a, $01                                     ; $3578
     ld [wAbResult], a                             ; $357A
     ld a, [wPrintReturnIdx]                       ; $357D
@@ -12855,6 +13090,7 @@ Mode1D_DrawBusyIcon::
 ; C: 15 sprite pieces of the TV animation; BGB watchpoint pass: ran only in mode 1D (2284 hits in 11 runs: 1D:01 x30
 ; 1D:02 x60 1D:03 x46 1D:04 x2136 1D:05 x12; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode1D_DrawTvAnimation::
+    ; Two pictures, $F7 and $F8, swapped every 16 frames: E for the odd piece (4 frames late), A for the others.
     ld hl, Mode1D_TvAnimTbl                       ; $35D5
     ldh a, [hFrameCounter]                        ; $35D8
     sub $04                                       ; $35DA
@@ -12868,6 +13104,7 @@ Mode1D_DrawTvAnimation::
     add $f7                                       ; $35E9
     ld d, $0f                                     ; $35EB
 
+    ; The position of the next piece; the piece at count 7 takes the late picture.
 jr_000_35ed:
     push af                                       ; $35ED
     ld c, [hl]                                    ; $35EE
@@ -12885,6 +13122,7 @@ jr_000_35ed:
 jr_000_35fc:
     ldh a, [hScratchA]                            ; $35FC
 
+    ; Drawn, 15 times.
 jr_000_35fe:
     call Oam_AddMeta_B01_4000                     ; $35FE
     pop af                                        ; $3601
@@ -12922,6 +13160,7 @@ Mode1D_TvAnimTbl::
 ; ================================================================================================================
 ; C: adds the page progress step and queues the progress-bar tile row (VRAM queue)
 Mode1D_AdvanceProgress::
+    ; Only while a payload is on the wire.
     ld a, [wPrnHdrDone]                           ; $3624
     and a                                         ; $3627
     ret z                                         ; $3628
@@ -12930,6 +13169,7 @@ Mode1D_AdvanceProgress::
     and a                                         ; $362C
     ret nz                                        ; $362D
 
+    ; The accumulator moves by the page's 16-bit step.
     ld hl, wPrintProgressAcc                      ; $362E
     ld de, wPrintProgressStep                     ; $3631
     ld a, [de]                                    ; $3634
@@ -12938,6 +13178,8 @@ Mode1D_AdvanceProgress::
     inc de                                        ; $3637
     ld a, [de]                                    ; $3638
     adc [hl]                                      ; $3639
+
+    ; Cell = high byte / 8, 15 at most.
     ld [hl], a                                    ; $363A
     srl a                                         ; $363B
     srl a                                         ; $363D
@@ -12947,6 +13189,7 @@ Mode1D_AdvanceProgress::
 
     ld a, $0f                                     ; $3645
 
+    ; 5 bytes per VRAM packet: the packet of this cell is queued.
 jr_000_3647:
     ld c, a                                       ; $3647
     sla a                                         ; $3648

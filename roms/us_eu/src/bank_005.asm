@@ -58,6 +58,7 @@ Mode1F_StateTable::
 ; ================================================================================================================
 ; C: title screen graphics; music; performer / source defaults
 Mode1F_State00_TitleInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $401E
     ldh [hLcdcShadow], a                          ; $4020
     ld a, DMGPAL_0123_NORMAL                      ; $4022
@@ -69,6 +70,8 @@ Mode1F_State00_TitleInit::
     ldh [hScxShadow], a                           ; $4030
     ldh [hScyShadow], a                           ; $4032
     ldh [hFarcallAArg], a                         ; $4034
+
+    ; With a Game Face, it is the performer offered first.
     farcall GameFace_LoadTiles_Far                ; $4036
     ld a, [wGamefacePresent]                      ; $403E
     and a                                         ; $4041
@@ -77,6 +80,7 @@ Mode1F_State00_TitleInit::
     ld a, $02                                     ; $4044
     ld [wStartPerformerSet], a                    ; $4046
 
+    ; With a saved tune, it is the source offered first.
 jr_005_4049:
     ldh [hFarcallAArg], a                         ; $4049
     farcall Dj_LoadTune_Far                       ; $404B
@@ -87,6 +91,7 @@ jr_005_4049:
     ld a, $02                                     ; $4059
     ld [wStartTuneSource], a                      ; $405B
 
+    ; The title screen and its music.
 jr_005_405e:
     farcopy Mem_CopyFromBank, Gfx_10_5C00_Mode1F_State00_TitleInit, $8000, $1800 ; $405E
     farcopy Mem_CopyFromBank, Map_26_6540_Mode1F_State00_TitleInit, $9800, $0240 ; $406C
@@ -117,6 +122,7 @@ Mode1F_State01_MenuSource::
     bit PADB_A, a                                 ; $409A
     jr z, jr_005_40cb                             ; $409C
 
+    ; A on 0: the song number.
     play_sfx1 SFX1_CURSOR_MOVE                    ; $409E
     ld a, [wStartTuneSource]                      ; $40A5
     and a                                         ; $40A8
@@ -127,6 +133,7 @@ Mode1F_State01_MenuSource::
     ret                                           ; $40B2
 
 
+    ; A on 2: refused without a saved tune.
 jr_005_40b3:
     cp $01                                        ; $40B3
     jr z, jr_005_40c5                             ; $40B5
@@ -139,11 +146,13 @@ jr_005_40b3:
     ret                                           ; $40C4
 
 
+    ; On 1 or 2: straight to the performer.
 jr_005_40c5:
     set_state STATE_1F_MENU_PERFORMER             ; $40C5
     ret                                           ; $40CA
 
 
+    ; B: the main menu.
 jr_005_40cb:
     bit 1, a                                      ; $40CB
     ret z                                         ; $40CD
@@ -167,6 +176,7 @@ jr_005_40cb:
 ; ================================================================================================================
 ; C: Left / Right changes start_menu_1 (0..2; saved only if present)
 DjTitle_ReadSourceKeys::
+    ; Left: one down, not under 0.
     ldh a, [hKeysNewRepeat]                       ; $40E6
     ld b, a                                       ; $40E8
     ld a, [wStartTuneSource]                      ; $40E9
@@ -179,6 +189,7 @@ DjTitle_ReadSourceKeys::
     dec a                                         ; $40F2
     jr jr_005_40fc                                ; $40F3
 
+    ; Right: one up, not over the last choice.
 jr_005_40f5:
     bit 4, b                                      ; $40F5
     ret z                                         ; $40F7
@@ -188,6 +199,7 @@ jr_005_40f5:
 
     inc a                                         ; $40FB
 
+    ; Stored, with the key's sound.
 jr_005_40fc:
     ld [wStartTuneSource], a                      ; $40FC
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $40FF
@@ -254,15 +266,18 @@ DjTitle_DrawSourceSprite::
 ; = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the sprite alternates between two frames every 4 frames
 ; ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B; C: the routine is ...
 DjTitle_DrawArrowLeft::
+    ; Nothing to the left of choice 0.
     ld a, [wStartTuneSource]                      ; $412A
     cp $01                                        ; $412D
     ret c                                         ; $412F
 
+    ; Beside the choice.
     ld bc, $1359                                  ; $4130
     jr z, jr_005_4137                             ; $4133
 
     ld b, $2b                                     ; $4135
 
+    ; Two pictures, 4 frames each.
 jr_005_4137:
     ldh a, [hFrameCounter]                        ; $4137
     srl a                                         ; $4139
@@ -288,16 +303,19 @@ jr_005_4137:
 ; meta $5E + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
 ; Oam_AddMeta_B02_6E4B; C: the routine is executed in this build's coverage run and at most ...
 DjTitle_DrawArrowRight::
+    ; Nothing to the right of choice 2.
     ld a, [wStartTuneSource]                      ; $4145
     cp $02                                        ; $4148
     ret nc                                        ; $414A
 
+    ; Beside the choice.
     ld bc, $4559                                  ; $414B
     cp $01                                        ; $414E
     jr z, jr_005_4154                             ; $4150
 
     ld b, $2d                                     ; $4152
 
+    ; Two pictures, 4 frames each.
 jr_005_4154:
     ldh a, [hFrameCounter]                        ; $4154
     srl a                                         ; $4156
@@ -348,11 +366,13 @@ Mode1F_State02_MenuSong::
     bit PADB_A, a                                 ; $4176
     jr z, jr_005_4186                             ; $4178
 
+    ; A: the performer.
     play_sfx1 SFX1_CURSOR_MOVE                    ; $417A
     next_state                                    ; $4181
     ret                                           ; $4185
 
 
+    ; B: back to the source.
 jr_005_4186:
     bit 1, a                                      ; $4186
     ret z                                         ; $4188
@@ -375,6 +395,7 @@ jr_005_4186:
 ; ================================================================================================================
 ; C
 DjTitle_ReadSongKeys::
+    ; Left: one down, not under 0.
     ldh a, [hKeysNewRepeat]                       ; $4195
     ld b, a                                       ; $4197
     ld a, [wStartFactorySong]                     ; $4198
@@ -387,6 +408,7 @@ DjTitle_ReadSongKeys::
     dec a                                         ; $41A1
     jr jr_005_41ab                                ; $41A2
 
+    ; Right: one up, not over 3.
 jr_005_41a4:
     bit 4, b                                      ; $41A4
     ret z                                         ; $41A6
@@ -396,6 +418,7 @@ jr_005_41a4:
 
     inc a                                         ; $41AA
 
+    ; Stored, heard, shown.
 jr_005_41ab:
     ld [wStartFactorySong], a                     ; $41AB
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $41AE
@@ -553,10 +576,12 @@ DjTitle_DrawPerformer2::
 ; ================================================================================================================
 ; C: song number as two numeral tiles at $8800
 DjTitle_DrawSongNumber::
+    ; Shown from 1.
     ld a, [wStartFactorySong]                     ; $4222
     inc a                                         ; $4225
     ld c, $00                                     ; $4226
 
+    ; Tens in C, units in A.
 jr_005_4228:
     cp $0a                                        ; $4228
     jr c, jr_005_4231                             ; $422A
@@ -565,6 +590,7 @@ jr_005_4228:
     inc c                                         ; $422E
     jr jr_005_4228                                ; $422F
 
+    ; The tens at $8800; the units follow in the next routine.
 jr_005_4231:
     ld de, $8800                                  ; $4231
     push af                                       ; $4234
@@ -696,6 +722,7 @@ jr_005_42c5:
 ; ================================================================================================================
 ; C
 DjTitle_ReadPerformerKeys::
+    ; Left: one down, not under 0.
     ldh a, [hKeysNewRepeat]                       ; $42CB
     ld b, a                                       ; $42CD
     ld a, [wStartPerformerSet]                    ; $42CE
@@ -708,6 +735,7 @@ DjTitle_ReadPerformerKeys::
     dec a                                         ; $42D7
     jr jr_005_42e1                                ; $42D8
 
+    ; Right: one up, not over the last choice.
 jr_005_42da:
     bit 4, b                                      ; $42DA
     ret z                                         ; $42DC
@@ -717,6 +745,7 @@ jr_005_42da:
 
     inc a                                         ; $42E0
 
+    ; Stored, with the key's sound.
 jr_005_42e1:
     ld [wStartPerformerSet], a                    ; $42E1
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $42E4
@@ -972,6 +1001,7 @@ Mode1F_State04_PerformanceSetup::
 ; ================================================================================================================
 ; C: plays the tune; Select goes to the edit pages (state 08)
 Mode1F_State05_Performance::
+    ; One frame of the show, the sound last.
     call DjEd_Tick                                ; $4419
     call DjPerf_Input                             ; $441C
     call DjPerf_Animate                           ; $441F
@@ -981,12 +1011,14 @@ Mode1F_State05_Performance::
     bit PADB_SELECT, a                            ; $442A
     jr z, jr_005_4444                             ; $442C
 
+    ; Select: the edit pages.
     screen_off                                    ; $442E
     stat_irq_off                                  ; $4434
     set_state STATE_1F_EDIT_PAGES_SETUP           ; $443E
     ret                                           ; $4443
 
 
+    ; B has been taken by the performer's script, which has set state 6.
 jr_005_4444:
     ld a, [wState]                                ; $4444
     cp $06                                        ; $4447
@@ -996,6 +1028,7 @@ jr_005_4444:
     and a                                         ; $444D
     jr nz, jr_005_446d                            ; $444E
 
+    ; Nothing changed: the title.
     screen_off                                    ; $4450
     stat_irq_off                                  ; $4456
     play_music MUSIC_STOP                         ; $4460
@@ -1003,6 +1036,7 @@ jr_005_4444:
     ret                                           ; $446C
 
 
+    ; Changed: the save panel. Its tiles take the place of a part of the performer's.
 jr_005_446d:
     call Oam_HideUnused                           ; $446D
     ld c, $03                                     ; $4470
@@ -1010,6 +1044,8 @@ jr_005_446d:
     farcopy Vram_CopyFromBank, Gfx_1A_4E00_Mode1F_State05_Performance, $8d60, $02a0 ; $4475
     farcopy Vram_CopyFromBank, Map_27_63D0_Mode1F_State05_Performance, $9c00, $00e0 ; $4483
     rst Rst08_WaitVBlank                          ; $4491
+
+    ; The tune goes on under the panel, all channels heard.
     call DjEd_Tick                                ; $4492
     call DjPerf_NR51MaskAll                       ; $4495
     call DjSnd_Tick                               ; $4498
@@ -1036,6 +1072,7 @@ jr_005_446d:
 ; hits in 2 runs: 1F:06 x5044; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's
 ; coverage run and at most a quarter of its Japanese instructions are ...
 Mode1F_State06_SavePanel::
+    ; A: saved. B: not.
     call DjPerf_UpdatePerformerTiles              ; $44A8
     ldh a, [hKeysNew]                             ; $44AB
     bit PADB_B, a                                 ; $44AD
@@ -1052,12 +1089,15 @@ Mode1F_State06_SavePanel::
 jr_005_44c7:
     play_sfx3 SFX3_DELETE_DIALOG_SECOND           ; $44C7
 
+    ; The panel leaves, its contents are replaced by the quit question,
 jr_005_44ce:
     call Oam_HideUnused                           ; $44CE
     rst Rst08_WaitVBlank                          ; $44D1
     call DjPerf_AnimateSprites                    ; $44D2
     call Oam_HideUnused                           ; $44D5
     call DjPanel_SlideIn                          ; $44D8
+
+    ; and it comes back.
     farcopy Vram_CopyFromBank, Map_27_64B0_Mode1F_State06_SavePanel, $9c00, $00e0 ; $44DB
     call DjPanel_SlideOut                         ; $44E9
     call Oam_ClearShadow                          ; $44EC
@@ -1088,6 +1128,8 @@ Mode1F_State07_QuitPanel::
     jr z, jr_005_4534                             ; $4501
 
     play_sfx3 SFX3_DELETE_DIALOG_FIRST            ; $4503
+
+    ; A: the title, in silence.
     call Oam_HideUnused                           ; $450A
     rst Rst08_WaitVBlank                          ; $450D
     call DjPerf_AnimateSprites                    ; $450E
@@ -1100,6 +1142,7 @@ Mode1F_State07_QuitPanel::
     ret                                           ; $4533
 
 
+    ; B: the panel leaves, the performer's tiles come back to their place, and the channels their mask.
 jr_005_4534:
     bit 1, a                                      ; $4534
     ret z                                         ; $4536
@@ -1401,6 +1444,7 @@ DjS1_FieldTbl::
 ; ================================================================================================================
 ; C: SOUND II page
 Mode1F_State0A_PageSound2::
+    ; One frame of the page: tabs, field, tune, wave graph, sound.
     call DjEd_DrawPageTabs                        ; $4787
     call DjS2_FieldDispatch                       ; $478A
     call DjEd_Tick                                ; $478D
@@ -1413,15 +1457,20 @@ Mode1F_State0A_PageSound2::
     bit PADB_SELECT, a                            ; $47A1
     jr z, jr_005_4809                             ; $47A3
 
+    ; Select: this page is left with its values drawn at rest,
     call Oam_HideUnused                           ; $47A5
     rst Rst08_WaitVBlank                          ; $47A8
     call DjEd_DrawPageTabs                        ; $47A9
     call DjS2_DrawAllValues                       ; $47AC
     call DjS2_WaveRedrawTick                      ; $47AF
     farcopy Vram_CopyFromBank, Map_23_6C00_Mode1F_State0A_PageSound2, $9840, $0080 ; $47B2
+
+    ; the NOISE panel takes its place in two steps,
     farcopy Vram_CopyFromBank, Gfx_1D_4A00_Mode1F_State0A_PageSound2, $9500, $0300 ; $47C0
     farcopy Vram_CopyFromBank, Map_23_6B80_Mode1F_State0A_PageSound2, $9840, $0080 ; $47CE
     farcopy Vram_CopyFromBank, Gfx_1D_4D00_Mode1F_State0A_PageSound2, $8800, $0200 ; $47DC
+
+    ; with its envelope and its notes.
     call DjEd_DrawPageTabNoise                    ; $47EA
     ld a, [wNoiseEnvelope]                        ; $47ED
     ld hl, $9884                                  ; $47F0
@@ -1435,6 +1484,7 @@ Mode1F_State0A_PageSound2::
     ret                                           ; $4808
 
 
+    ; B: the performance.
 jr_005_4809:
     bit 1, a                                      ; $4809
     ret z                                         ; $480B
@@ -1628,10 +1678,12 @@ Mode1F_State0C_Restart::
 ; ================================================================================================================
 ; C: A held: Left / Right steps A within [B;C] with auto repeat and a blip (variant 1)
 DjEd_StepValueA_UpRaises::
+    ; Only with A held.
     ld hl, hKeysHeld                              ; $48FA
     bit 0, [hl]                                   ; $48FD
     ret z                                         ; $48FF
 
+    ; Down.
     ld hl, hKeysNewRepeat                         ; $4900
     bit 7, [hl]                                   ; $4903
     jr z, jr_005_4914                             ; $4905
@@ -1643,6 +1695,7 @@ DjEd_StepValueA_UpRaises::
     dec a                                         ; $4911
     jr jr_005_4923                                ; $4912
 
+    ; Up.
 jr_005_4914:
     bit 6, [hl]                                   ; $4914
     jr z, jr_005_4923                             ; $4916
@@ -1653,6 +1706,7 @@ jr_005_4914:
     ui_sfx $02                                    ; $491B
     inc a                                         ; $4922
 
+    ; The keys are used up: the three key bytes (held, new, repeat) lose both directions.
 jr_005_4923:
     ld hl, hKeysHeld                              ; $4923
     res 7, [hl]                                   ; $4926
@@ -1678,10 +1732,12 @@ jr_005_4923:
 ; ================================================================================================================
 ; C: same for Up / Down (bits 6 / 7)
 DjEd_StepValueA_DownRaises::
+    ; Only with A held.
     ld hl, hKeysHeld                              ; $4935
     bit 0, [hl]                                   ; $4938
     ret z                                         ; $493A
 
+    ; Up.
     ld hl, hKeysNewRepeat                         ; $493B
     bit 6, [hl]                                   ; $493E
     jr z, jr_005_494f                             ; $4940
@@ -1693,6 +1749,7 @@ DjEd_StepValueA_DownRaises::
     dec a                                         ; $494C
     jr jr_005_495e                                ; $494D
 
+    ; Down.
 jr_005_494f:
     bit 7, [hl]                                   ; $494F
     jr z, jr_005_495e                             ; $4951
@@ -1703,6 +1760,7 @@ jr_005_494f:
     ui_sfx $07                                    ; $4956
     inc a                                         ; $495D
 
+    ; The keys are used up: the three key bytes (held, new, repeat) lose both directions.
 jr_005_495e:
     ld hl, hKeysHeld                              ; $495E
     res 7, [hl]                                   ; $4961
@@ -1727,10 +1785,12 @@ jr_005_495e:
 ; ================================================================================================================
 ; C: same for Left / Right (bits 5 / 4)
 DjEd_StepValueA_LeftRight::
+    ; Only with A held.
     ld hl, hKeysHeld                              ; $4970
     bit 0, [hl]                                   ; $4973
     ret z                                         ; $4975
 
+    ; Left.
     ld hl, hKeysNewRepeat                         ; $4976
     bit 5, [hl]                                   ; $4979
     jr z, jr_005_498a                             ; $497B
@@ -1742,6 +1802,7 @@ DjEd_StepValueA_LeftRight::
     dec a                                         ; $4987
     jr jr_005_4999                                ; $4988
 
+    ; Right.
 jr_005_498a:
     bit 4, [hl]                                   ; $498A
     jr z, jr_005_4999                             ; $498C
@@ -1752,6 +1813,7 @@ jr_005_498a:
     ui_sfx $07                                    ; $4991
     inc a                                         ; $4998
 
+    ; The keys are used up: the three key bytes (held, new, repeat) lose both directions.
 jr_005_4999:
     ld hl, hKeysHeld                              ; $4999
     res 4, [hl]                                   ; $499C
@@ -1777,6 +1839,7 @@ jr_005_4999:
 ; ================================================================================================================
 ; C: Left / Right step A between B and C (no A held needed)
 DjEd_StepLeftRight::
+    ; Left, down to B.
     ld hl, hKeysNewRepeat                         ; $49AB
     bit 5, [hl]                                   ; $49AE
     jr z, jr_005_49bd                             ; $49B0
@@ -1789,6 +1852,7 @@ DjEd_StepLeftRight::
     ret                                           ; $49BC
 
 
+    ; Right, up to C.
 jr_005_49bd:
     bit 4, [hl]                                   ; $49BD
     ret z                                         ; $49BF
@@ -1811,6 +1875,7 @@ jr_005_49bd:
 ; ================================================================================================================
 ; C: Up / Down step A between B and C
 DjEd_StepUpDown::
+    ; Up, down to B.
     ld hl, hKeysNewRepeat                         ; $49CB
     bit 6, [hl]                                   ; $49CE
     jr z, jr_005_49dd                             ; $49D0
@@ -1823,6 +1888,7 @@ DjEd_StepUpDown::
     ret                                           ; $49DC
 
 
+    ; Down, up to C.
 jr_005_49dd:
     bit 7, [hl]                                   ; $49DD
     ret z                                         ; $49DF
@@ -1845,6 +1911,7 @@ jr_005_49dd:
 ; ================================================================================================================
 ; C: Down / Up step with auto repeat
 DjEd_StepDownUp::
+    ; Down, down to B.
     ld hl, hKeysNewRepeat                         ; $49EB
     bit 7, [hl]                                   ; $49EE
     jr z, jr_005_49fd                             ; $49F0
@@ -1857,6 +1924,7 @@ DjEd_StepDownUp::
     ret                                           ; $49FC
 
 
+    ; Up, up to C.
 jr_005_49fd:
     bit 6, [hl]                                   ; $49FD
     ret z                                         ; $49FF
@@ -1934,10 +2002,13 @@ jr_005_4a29:
 ; ================================================================================================================
 ; C: field cursors to their first fields and steps to 0
 DjEd_ResetCursors::
+    ; $FF: the previous field, so that each page draws its cursor afresh.
     ld a, $ff                                     ; $4A35
     ld [wSound1FieldCursor + $1], a               ; $4A37
     ld [wSound2FieldCursor + $1], a               ; $4A3A
     ld [wNoiseFieldCursor + $1], a                ; $4A3D
+
+    ; The first field of each page.
     ld a, $09                                     ; $4A40
     ld [wSound1FieldCursor], a                    ; $4A42
     ld a, $07                                     ; $4A45
@@ -1948,6 +2019,8 @@ DjEd_ResetCursors::
     ld [wSound1FieldCursor + $2], a               ; $4A50
     ld [wSound2FieldCursor + $2], a               ; $4A53
     ld [wNoiseFieldCursor + $2], a                ; $4A56
+
+    ; The three channels back to step 0.
     xor a                                         ; $4A59
     ld [wSound1PlayStep], a                       ; $4A5A
     ld [wSound2PlayStep], a                       ; $4A5D
@@ -1977,6 +2050,7 @@ DjEd_StepAndDrawPlayCursor::
 ; ================================================================================================================
 ; C: playback step cursor sprite
 DjEd_DrawPlayCursor::
+    ; 8 pixels per step; the first step of each beat (4 steps) has its own picture.
     push af                                       ; $4A67
     sla a                                         ; $4A68
     sla a                                         ; $4A6A
@@ -2011,6 +2085,7 @@ jr_005_4a7e:
 ; ================================================================================================================
 ; C
 DjEd_DrawNoteStepCursor::
+    ; The note of the step; its picture, Y and X are in a 3-byte record.
     ld c, a                                       ; $4A82
     ld b, $00                                     ; $4A83
     add hl, bc                                    ; $4A85
@@ -2044,6 +2119,7 @@ DjEd_DrawNoteStepCursor::
 ; C: tests whether a column is inside the scrolled window. L3 pass: not reached by the 206 BGB replays; executed in
 ; the organic runs of the core emulator (coverage/results/merged_state/cov.npz)
 DjEd_ColumnVisible::
+    ; Screen x = x - scroll; in the window: nothing to move.
     ld a, [hl]                                    ; $4A9E
     ld b, a                                       ; $4A9F
     ld hl, hScxBand1                              ; $4AA0
@@ -2060,6 +2136,7 @@ DjEd_ColumnVisible::
     ret                                           ; $4AAF
 
 
+    ; Too far left: scroll to x - $18,
 jr_005_4ab0:
     ld a, b                                       ; $4AB0
     sub $18                                       ; $4AB1
@@ -2070,12 +2147,14 @@ jr_005_4ab0:
     ret                                           ; $4AB8
 
 
+    ; not under 0.
 jr_005_4ab9:
     xor a                                         ; $4AB9
     ld [hl], a                                    ; $4ABA
     ret                                           ; $4ABB
 
 
+    ; Too far right: scroll to x - $60,
 jr_005_4abc:
     ld a, b                                       ; $4ABC
     sub $60                                       ; $4ABD
@@ -2087,6 +2166,7 @@ jr_005_4abc:
     ret                                           ; $4AC6
 
 
+    ; not over $90.
 jr_005_4ac7:
     ld [hl], $90                                  ; $4AC7
     ld a, b                                       ; $4AC9
@@ -2127,6 +2207,7 @@ DjEd_DrawNoteMarker::
 ; ================================================================================================================
 ; C: blinking cursor on the note grid (blink table at 4B84)
 DjEd_DrawNoteCursorBlink::
+    ; The note's record: Y, then X after the scroll.
     ld c, a                                       ; $4AE0
     ld b, $00                                     ; $4AE1
     add hl, bc                                    ; $4AE3
@@ -2142,6 +2223,8 @@ DjEd_DrawNoteCursorBlink::
     ld c, [hl]                                    ; $4AF1
     inc hl                                        ; $4AF2
     call DjEd_ColumnVisible                       ; $4AF3
+
+    ; D = 0 and E = $25: the two notes with their own picture.
     ld de, $0025                                  ; $4AF6
 
 
@@ -2161,6 +2244,7 @@ DjEd_DrawNoteCursorBlink::
 ; $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893 (branch
 ; target; code read)
 DjEd_DrawNoteCursor_BlinkTail::
+    ; 4 phases, 2 bytes each: picture and duration. The note itself is compared with D and E.
     push de                                       ; $4AF9
     ld a, [wSndNoteBlinkPhase]                    ; $4AFA
     and $03                                       ; $4AFD
@@ -2187,6 +2271,7 @@ jr_005_4b13:
 jr_005_4b17:
     ld a, $02                                     ; $4B17
 
+    ; The duration is over: the next phase.
 jr_005_4b19:
     add [hl]                                      ; $4B19
     call Oam_AddMeta_B01_5D2B                     ; $4B1A
@@ -2229,6 +2314,7 @@ DjEd_DrawNoteCursorBlink_Tbl4B2E::
 ; ================================================================================================================
 ; C
 DjEd_DrawNoteColumn::
+    ; The entry of the note (its low nibble), an offset relative to its place.
     ld c, a                                       ; $4B36
     ld b, $00                                     ; $4B37
     add hl, bc                                    ; $4B39
@@ -2241,6 +2327,7 @@ DjEd_DrawNoteColumn::
     add hl, bc                                    ; $4B43
     ld d, $04                                     ; $4B44
 
+    ; 4 sprites, 4 bytes each: X, Y, then one picture for each value of E's bit 0.
 jr_005_4b46:
     ld b, [hl]                                    ; $4B46
     inc hl                                        ; $4B47
@@ -2252,6 +2339,7 @@ jr_005_4b46:
 
     inc hl                                        ; $4B4F
 
+    ; 0: no sprite.
 jr_005_4b50:
     ld a, [hl]                                    ; $4B50
     and a                                         ; $4B51
@@ -2393,6 +2481,7 @@ DjEd_DrawNoteRow::
     ld hl, $9923                                  ; $4C6A
     ld b, $10                                     ; $4C6D
 
+    ; A step with a note: tile $CD, and $DD one row down.
 jr_005_4c6f:
     push bc                                       ; $4C6F
     push hl                                       ; $4C70
@@ -2408,6 +2497,7 @@ jr_005_4c6f:
     call Vram_WriteByteSafe                       ; $4C80
     jr jr_005_4c93                                ; $4C83
 
+    ; A step without: $CC and $DC. The next row is reached by address bits 5 and 6 ($9923 + $20).
 jr_005_4c85:
     ld a, $cc                                     ; $4C85
     call Vram_WriteByteSafe                       ; $4C87
@@ -2438,6 +2528,7 @@ jr_005_4c93:
 ; ================================================================================================================
 ; C
 DjEd_DrawNoteRowOffset::
+    ; The step has a note: $CD above $DD.
     ld c, a                                       ; $4C9B
     ld b, $00                                     ; $4C9C
     add hl, bc                                    ; $4C9E
@@ -2456,6 +2547,7 @@ DjEd_DrawNoteRowOffset::
     ret                                           ; $4CB5
 
 
+    ; It has none: $CC above $DC.
 jr_005_4cb6:
     ld hl, $9923                                  ; $4CB6
     add hl, bc                                    ; $4CB9
@@ -2482,6 +2574,7 @@ jr_005_4cb6:
 ; ================================================================================================================
 ; C: pop-in cursor for the highlighted field (frame counter D891)
 DjEd_DrawFieldCursor::
+    ; 7 growing steps, the last one held.
     push af                                       ; $4CC9
     ld a, [wSndCursorPopFrames]                   ; $4CCA
     inc a                                         ; $4CCD
@@ -2490,6 +2583,7 @@ DjEd_DrawFieldCursor::
 
     ld a, $06                                     ; $4CD2
 
+    ; The picture of the step, added to the cursor's own.
 jr_005_4cd4:
     ld [wSndCursorPopFrames], a                   ; $4CD4
     ld e, a                                       ; $4CD7
@@ -2528,12 +2622,15 @@ DjEd_DrawFieldCursor_Tbl4CE5::
 ; ================================================================================================================
 ; C: performance state: pose; channel states; NR51 mask; animation slots
 DjPerf_Init::
+    ; Pose 1, the three channels on, normal speed.
     ld a, $01                                     ; $4CEC
     ld [wPerformerPose], a                        ; $4CEE
     ld [wPerfChannelState], a                     ; $4CF1
     ld [wPerfChannelState + $1], a                ; $4CF4
     ld [wPerfChannelState + $2], a                ; $4CF7
     ld [wPerfStepIncrement], a                    ; $4CFA
+
+    ; No mute; script, level, pause and attenuations at 0.
     ld a, $ff                                     ; $4CFD
     ld [wPerfNr51Mask], a                         ; $4CFF
     xor a                                         ; $4D02
@@ -2549,11 +2646,15 @@ DjPerf_Init::
     ld [wSound1VolAtten], a                       ; $4D1E
     ld [wSound2VolAtten], a                       ; $4D21
     ld [wNoiseVolAtten], a                        ; $4D24
+
+    ; $DD: no tiles loaded yet, so the first update loads them.
     ld a, $dd                                     ; $4D27
     ld [wPerformerTilesTarget], a                 ; $4D29
     ld [wPerformerTilesTarget2], a                ; $4D2C
     ld [wPerformerTilesShown], a                  ; $4D2F
     ld [wPerformerTilesShown2], a                 ; $4D32
+
+    ; The tempo and the level that the needle and the slider show.
     ld a, [wTempo]                                ; $4D35
     ld [wPerfTempoAtRelease], a                   ; $4D38
     ld a, [wPerfLevel]                            ; $4D3B
@@ -2621,6 +2722,7 @@ DjPerf_AnimateSprites::
 ; ================================================================================================================
 ; C
 DjPerf_AnimateControlCursor::
+    ; The control's own animation; controls 1 to 3 are the channels.
     ld a, [wPerfControlCursor]                    ; $4D80
     ld c, a                                       ; $4D83
     ld b, $00                                     ; $4D84
@@ -2642,6 +2744,7 @@ DjPerf_AnimateControlCursor::
 
     jr jr_005_4dbf                                ; $4D9E
 
+    ; A muted channel uses the second half of its record, 5 bytes further.
 jr_005_4da0:
     ld a, [wPerfChannelState]                     ; $4DA0
     and $01                                       ; $4DA3
@@ -2665,6 +2768,7 @@ jr_005_4db6:
 
     ld c, $05                                     ; $4DBD
 
+    ; Animation slot 2.
 jr_005_4dbf:
     pop hl                                        ; $4DBF
     add hl, bc                                    ; $4DC0
@@ -2705,6 +2809,7 @@ DjPerf_AnimateControlCursor_Tbl4DCA::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_UpdatePose::
+    ; Tiles from $E9 on (a body in two parts): the pose follows the beat.
     ld a, [wPerformerTilesShown]                  ; $4DF7
     cp $e9                                        ; $4DFA
     jr nc, jr_005_4e12                            ; $4DFC
@@ -2715,17 +2820,20 @@ DjPerf_UpdatePose::
     cp $e3                                        ; $4E02
     jr nc, jr_005_4e0c                            ; $4E04
 
+    ; Tiles $DF-$E2: pose 2.
     ld a, $02                                     ; $4E06
     ld [wPerformerPose], a                        ; $4E08
     ret                                           ; $4E0B
 
 
+    ; Any other: pose 1.
 jr_005_4e0c:
     ld a, $01                                     ; $4E0C
     ld [wPerformerPose], a                        ; $4E0E
     ret                                           ; $4E11
 
 
+    ; The beat, modulo 8, two ticks per pose.
 jr_005_4e12:
     ld a, [wTickFlag]                             ; $4E12
     ld hl, wPerformerBeatAcc                      ; $4E15
@@ -3312,12 +3420,14 @@ DjPerf_PerformerScript_Tbl502C::
 ; C: case 6 of the performer script dispatch (script id in $D897 = 6): sets $D8B8 = 1 and runs the longer step with
 ; the $D8A6 counter (branch target; code read)
 DjPerf_PerformerScript_Id6::
+    ; The speaking icon is on while the script runs.
     ld a, $01                                     ; $5031
     ld [wPerformerSpeakingIcon], a                ; $5033
     ld a, [wAnimSlotFrame + $3]                   ; $5036
     cp $20                                        ; $5039
     jr nc, jr_005_5063                            ; $503B
 
+    ; The first part is over: wait for the release of A.
     ld a, [wAnimSlotDone + $3]                    ; $503D
     and a                                         ; $5040
     jr z, jr_005_5057                             ; $5041
@@ -3326,6 +3436,7 @@ DjPerf_PerformerScript_Id6::
     bit PADB_A, a                                 ; $5045
     jr nz, jr_005_5057                            ; $5047
 
+    ; A released: the second part starts at frame $20.
     ld a, $20                                     ; $5049
     ld [wAnimSlotFrame + $3], a                   ; $504B
     xor a                                         ; $504E
@@ -3333,6 +3444,7 @@ DjPerf_PerformerScript_Id6::
     ld [wAnimSlotDone + $3], a                    ; $5052
     jr jr_005_5063                                ; $5055
 
+    ; First part, one step.
 jr_005_5057:
     ld hl, DjPerf_PerformerScript_Tbl507D         ; $5057
     ld de, wAnimSlotFrame + $3                    ; $505A
@@ -3341,6 +3453,7 @@ jr_005_5057:
     ret                                           ; $5062
 
 
+    ; The second part is over: no script.
 jr_005_5063:
     ld a, [wAnimSlotDone + $3]                    ; $5063
     and a                                         ; $5066
@@ -3352,6 +3465,7 @@ jr_005_5063:
     ret                                           ; $5070
 
 
+    ; Second part, one step.
 jr_005_5071:
     ld hl, DjPerf_PerformerScript_Tbl5082         ; $5071
     ld de, wAnimSlotFrame + $3                    ; $5074
@@ -3401,6 +3515,7 @@ DjPerf_PerformerScript_Tbl5082::
 ; ================================================================================================================
 ; C: case 7 of the performer script dispatch (script id in $D897 = 7) (branch target; code read)
 DjPerf_PerformerScript_Id7::
+    ; The movement is over: no script, and the play icon takes the new state (paused or not).
     ld a, [wAnimSlotDone + $3]                    ; $5087
     and a                                         ; $508A
     jr z, jr_005_509b                             ; $508B
@@ -3413,6 +3528,7 @@ DjPerf_PerformerScript_Id7::
     ret                                           ; $509A
 
 
+    ; One step.
 jr_005_509b:
     ld hl, DjPerf_PerformerScript_Tbl50A7         ; $509B
     ld de, wAnimSlotFrame + $3                    ; $509E
@@ -3448,6 +3564,7 @@ DjPerf_PerformerScript_Tbl50A7::
 ; ================================================================================================================
 ; C: case 8 of the performer script dispatch (script id in $D897 = 8) (branch target; code read)
 DjPerf_PerformerScript_Id8::
+    ; The movement is over: no script, and state 6, the way out.
     ld a, [wAnimSlotDone + $3]                    ; $50AC
     and a                                         ; $50AF
     jr z, jr_005_50be                             ; $50B0
@@ -3459,6 +3576,7 @@ DjPerf_PerformerScript_Id8::
     ret                                           ; $50BD
 
 
+    ; One step.
 jr_005_50be:
     ld hl, DjPerf_PerformerScript_Tbl50CA         ; $50BE
     ld de, wAnimSlotFrame + $3                    ; $50C1
@@ -3495,14 +3613,18 @@ DjPerf_PerformerScript_Tbl50CA::
 ; ================================================================================================================
 ; C: performer sprite tile change at most every 4 frames
 DjPerf_UpdatePerformerTiles::
+    ; Frames since the last change.
     ld a, [wPerformerUpdateFrames]                ; $50CF
     inc a                                         ; $50D2
     ld [wPerformerUpdateFrames], a                ; $50D3
+
+    ; The wanted picture is another one:
     ld hl, wPerformerTilesShown                   ; $50D6
     ld a, [wPerformerTilesTarget]                 ; $50D9
     cp [hl]                                       ; $50DC
     jr z, jr_005_50f4                             ; $50DD
 
+    ; taken after 4 frames at least.
     ld a, [wPerformerUpdateFrames]                ; $50DF
     cp $04                                        ; $50E2
     jr c, jr_005_50f4                             ; $50E4
@@ -3514,6 +3636,7 @@ DjPerf_UpdatePerformerTiles::
     xor a                                         ; $50F0
     ld [wPerformerUpdateFrames], a                ; $50F1
 
+    ; Under $E9: one sprite list for the whole body.
 jr_005_50f4:
     ld a, [wPerformerTilesShown]                  ; $50F4
     cp $e9                                        ; $50F7
@@ -3529,6 +3652,7 @@ jr_005_50f4:
     ret                                           ; $510A
 
 
+    ; From $E9: two lists. The performer moves with the background, hence x = $50 - scroll.
 jr_005_510b:
     ld a, $50                                     ; $510B
     ld hl, hScxBand1                              ; $510D
@@ -3558,6 +3682,7 @@ jr_005_510b:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_AnimateSpeakerBlink::
+    ; Channel 1 sounds.
     ldh a, [rNR52]                                ; $5121
     bit 0, a                                      ; $5123
     jr z, jr_005_5146                             ; $5125
@@ -3566,6 +3691,7 @@ DjPerf_AnimateSpeakerBlink::
     and $f0                                       ; $5129
     jr z, jr_005_5146                             ; $512B
 
+    ; It did not before: the frame is mirrored into the other list, so the movement goes on from the same place.
     ld a, [wAnimSlotFrame]                        ; $512D
     cp $2e                                        ; $5130
     jr nc, jr_005_513a                            ; $5132
@@ -3574,6 +3700,7 @@ DjPerf_AnimateSpeakerBlink::
     add $36                                       ; $5135
     ld [wAnimSlotFrame], a                        ; $5137
 
+    ; The list with sound.
 jr_005_513a:
     ld hl, DjPerf_AnimateSpeakerBlink_Tbl515F     ; $513A
     ld de, wAnimSlotFrame                         ; $513D
@@ -3582,15 +3709,18 @@ jr_005_513a:
     ret                                           ; $5145
 
 
+    ; No sound.
 jr_005_5146:
     ld a, [wAnimSlotFrame]                        ; $5146
     cp $2e                                        ; $5149
     jr c, jr_005_5153                             ; $514B
 
+    ; It did before: the frame mirrored the other way.
     cpl                                           ; $514D
     add $36                                       ; $514E
     ld [wAnimSlotFrame], a                        ; $5150
 
+    ; The list without sound.
 jr_005_5153:
     ld hl, DjPerf_AnimateSpeakerBlink_Tbl5169     ; $5153
     ld de, wAnimSlotFrame                         ; $5156
@@ -3865,10 +3995,13 @@ jr_005_5241:
 ; ================================================================================================================
 ; C
 DjPerf_DrawTempoNeedle::
+    ; The tempo from its minimum, $3C.
     ld a, [wPerfTempoAtRelease]                   ; $524A
     sub $3c                                       ; $524D
     ld l, $e3                                     ; $524F
     call Math_MulAL                               ; $5251
+
+    ; Y = $76 + (tempo x $E3) / 4,096.
     ld bc, $0080                                  ; $5254
     add hl, bc                                    ; $5257
     ld a, h                                       ; $5258
@@ -3880,6 +4013,8 @@ DjPerf_DrawTempoNeedle::
     sub $3c                                       ; $5263
     ld l, $5b                                     ; $5265
     call Math_MulAL                               ; $5267
+
+    ; X = $2C - (tempo x $5B) / 4,096: the needle moves on a slope.
     ld bc, $0080                                  ; $526A
     add hl, bc                                    ; $526D
     ld a, h                                       ; $526E
@@ -3956,6 +4091,7 @@ DjPerf_DrawLevelSlider::
 ; ================================================================================================================
 ; C: animation slot stepper
 DjPerf_Animator::
+    ; A frame number outside the list (under its first or not under its end) goes back to the first.
     push bc                                       ; $52A5
     push de                                       ; $52A6
     ld a, [de]                                    ; $52A7
@@ -3973,6 +4109,7 @@ jr_005_52b0:
     ld [de], a                                    ; $52B1
     inc hl                                        ; $52B2
 
+    ; The three arrays of the slots are 4 bytes apart: frame, timer, done.
 jr_005_52b3:
     inc hl                                        ; $52B3
     ld a, e                                       ; $52B4
@@ -3992,12 +4129,15 @@ jr_005_52bb:
 
     inc d                                         ; $52C3
 
+    ; The list's data pointer; the record is drawn and timed by `DjPerf_AnimatorDraw`.
 jr_005_52c4:
     ld a, [hl+]                                   ; $52C4
     ld [de], a                                    ; $52C5
     push hl                                       ; $52C6
     ld e, [hl]                                    ; $52C7
     call DjPerf_AnimatorDraw                      ; $52C8
+
+    ; The next slot and the next list.
     pop hl                                        ; $52CB
     pop de                                        ; $52CC
     pop bc                                        ; $52CD
@@ -4457,6 +4597,7 @@ jr_005_5526:
 ; C: selector $D8B3 = 1: Up / Down held ($FFA3 and $C0) step channel 1 ($D8B4) and redraw its state; restarts the
 ; performer script when idle (branch target; code read)
 DjPerf_Input_Channel1Keys::
+    ; Up or Down only.
     ldh a, [hKeysNewRepeat]                       ; $5548
     and PADF_UP | PADF_DOWN                       ; $554A
     ret z                                         ; $554C
@@ -4467,12 +4608,14 @@ DjPerf_Input_Channel1Keys::
     cp [hl]                                       ; $5556
     ret z                                         ; $5557
 
+    ; The new state is shown.
     ld [hl], a                                    ; $5558
     call DjPerf_DrawChannel1State                 ; $5559
     ld a, [wPerformerScriptId]                    ; $555C
     and a                                         ; $555F
     ret nz                                        ; $5560
 
+    ; The performer plays the channel's script if it is free.
     ld a, $02                                     ; $5561
     ld [wPerformerScriptId], a                    ; $5563
     ld a, $22                                     ; $5566
@@ -4495,6 +4638,7 @@ DjPerf_Input_Channel1Keys::
 ; ================================================================================================================
 ; C: selector $D8B3 = 2: Up / Down step channel 2 ($D8B5) (branch target; code read)
 DjPerf_Input_Channel2Keys::
+    ; Up or Down only.
     ldh a, [hKeysNewRepeat]                       ; $5570
     and PADF_UP | PADF_DOWN                       ; $5572
     ret z                                         ; $5574
@@ -4505,12 +4649,14 @@ DjPerf_Input_Channel2Keys::
     cp [hl]                                       ; $557E
     ret z                                         ; $557F
 
+    ; The new state is shown.
     ld [hl], a                                    ; $5580
     call DjPerf_DrawChannel2State                 ; $5581
     ld a, [wPerformerScriptId]                    ; $5584
     and a                                         ; $5587
     ret nz                                        ; $5588
 
+    ; The performer plays the channel's script if it is free.
     ld a, $03                                     ; $5589
     ld [wPerformerScriptId], a                    ; $558B
     ld a, $22                                     ; $558E
@@ -4533,6 +4679,7 @@ DjPerf_Input_Channel2Keys::
 ; ================================================================================================================
 ; C: selector $D8B3 = 3: Up / Down step channel 3 ($D8B6) (branch target; code read)
 DjPerf_Input_Channel3Keys::
+    ; Up or Down only.
     ldh a, [hKeysNewRepeat]                       ; $5598
     and PADF_UP | PADF_DOWN                       ; $559A
     ret z                                         ; $559C
@@ -4543,12 +4690,14 @@ DjPerf_Input_Channel3Keys::
     cp [hl]                                       ; $55A6
     ret z                                         ; $55A7
 
+    ; The new state is shown.
     ld [hl], a                                    ; $55A8
     call DjPerf_DrawChannel3State                 ; $55A9
     ld a, [wPerformerScriptId]                    ; $55AC
     and a                                         ; $55AF
     ret nz                                        ; $55B0
 
+    ; The performer plays the channel's script if it is free.
     ld a, $04                                     ; $55B1
     ld [wPerformerScriptId], a                    ; $55B3
     ld a, $22                                     ; $55B6
@@ -4574,6 +4723,7 @@ DjPerf_Input_Channel3Keys::
 ; C: any other selector value: Up / Down step the level $D8B7 (DjEd_StepDownUp, 8 steps) and redraw the level digit
 ; (branch target; code read)
 DjPerf_Input_LevelKeys::
+    ; Up or Down held: the level, 0 to 8.
     ldh a, [hKeysNewRepeat]                       ; $55C0
     and PADF_UP | PADF_DOWN                       ; $55C2
     jr z, jr_005_55d9                             ; $55C4
@@ -4590,6 +4740,7 @@ DjPerf_Input_LevelKeys::
     ret                                           ; $55D8
 
 
+    ; Released with a new level: the slider moves,
 jr_005_55d9:
     ldh a, [hKeysReleased]                        ; $55D9
     and PADF_UP | PADF_DOWN                       ; $55DB
@@ -4600,6 +4751,7 @@ jr_005_55d9:
     cp [hl]                                       ; $55E4
     ret z                                         ; $55E5
 
+    ; and the performer plays script 5 if it is free.
     ld [hl], a                                    ; $55E6
     ld a, [wPerformerScriptId]                    ; $55E7
     and a                                         ; $55EA
@@ -4626,6 +4778,7 @@ jr_005_55d9:
 ; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: Up / Down
 ; step the channel state 0-3 on the performance screen (paused: A / B shortcuts to 3 / 2)
 DjPerf_ChannelToggleKeys::
+    ; While the tune plays, B held gives the fades.
     ld hl, wPerfPaused                            ; $55FB
     bit 0, [hl]                                   ; $55FE
     ld hl, hKeysNew                               ; $5600
@@ -4634,6 +4787,7 @@ DjPerf_ChannelToggleKeys::
     bit 1, a                                      ; $5605
     jr nz, jr_005_5618                            ; $5607
 
+    ; Up: one state back.
 jr_005_5609:
     bit 6, [hl]                                   ; $5609
     jr z, jr_005_5611                             ; $560B
@@ -4643,6 +4797,7 @@ jr_005_5609:
     ret                                           ; $5610
 
 
+    ; Down: one state on.
 jr_005_5611:
     bit 7, [hl]                                   ; $5611
     ret z                                         ; $5613
@@ -4652,6 +4807,7 @@ jr_005_5611:
     ret                                           ; $5617
 
 
+    ; With B, Up: fade in.
 jr_005_5618:
     bit 6, [hl]                                   ; $5618
     jr z, jr_005_561f                             ; $561A
@@ -4660,6 +4816,7 @@ jr_005_5618:
     ret                                           ; $561E
 
 
+    ; With B, Down: fade out.
 jr_005_561f:
     bit 7, [hl]                                   ; $561F
     ret z                                         ; $5621
@@ -4681,10 +4838,12 @@ jr_005_561f:
 ; ================================================================================================================
 ; C: fades the three channels in and out on each tick
 DjPerf_ChannelFade::
+    ; Once per tick of the tune.
     ld a, [wTickFlag]                             ; $5625
     and a                                         ; $5628
     ret z                                         ; $5629
 
+    ; C holds the channel's two bits of NR51.
     ld c, $22                                     ; $562A
     ld hl, wSound1VolAtten                        ; $562C
     ld de, wPerfChannelState                      ; $562F
@@ -4697,6 +4856,8 @@ DjPerf_ChannelFade::
     ld hl, wNoiseVolAtten                         ; $5642
     ld de, wPerfChannelState + $2                 ; $5645
     call DjPerf_ChannelStep                       ; $5648
+
+    ; The wave carries its own volume: built again. The three indicators.
     call DjSnd_BuildWaveStaging                   ; $564B
     call DjPerf_DrawChannel1State                 ; $564E
     call DjPerf_DrawChannel2State                 ; $5651
@@ -4872,10 +5033,12 @@ jr_005_56b6:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjPerf_ToggleBlink::
+    ; 0 and 1: shown as they are.
     ldh [hScratchA], a                            ; $56F6
     cp $02                                        ; $56F8
     jr c, jr_005_5709                             ; $56FA
 
+    ; A fade: one call in two shows 4 instead.
     ld a, [hl]                                    ; $56FC
     cpl                                           ; $56FD
     ld [hl], a                                    ; $56FE
@@ -4888,6 +5051,7 @@ DjPerf_ToggleBlink::
 jr_005_5707:
     ld a, $04                                     ; $5707
 
+    ; 3 tiles per value.
 jr_005_5709:
     ld e, a                                       ; $5709
     sla a                                         ; $570A
@@ -4951,6 +5115,7 @@ DjPerf_Write3Bytes::
 ; ================================================================================================================
 ; C: indicator tiles of SOUND I
 DjPerf_DrawChannel1State::
+    ; The lamp: off or on.
     ld a, [wPerfChannelState]                     ; $5735
     and a                                         ; $5738
     jr nz, jr_005_573f                            ; $5739
@@ -4961,6 +5126,7 @@ DjPerf_DrawChannel1State::
 jr_005_573f:
     ld a, $ca                                     ; $573F
 
+    ; No blinking while the tune is paused.
 jr_005_5741:
     ld hl, $9ea9                                  ; $5741
     call Vram_WriteByteSafe                       ; $5744
@@ -4971,6 +5137,7 @@ jr_005_5741:
     xor a                                         ; $574D
     ld [wPerfChannelBlink], a                     ; $574E
 
+    ; The three tiles of the state.
 jr_005_5751:
     ld a, [wPerfChannelState]                     ; $5751
     ld hl, wPerfChannelBlink                      ; $5754
@@ -4993,6 +5160,7 @@ jr_005_5751:
 ; ================================================================================================================
 ; C
 DjPerf_DrawChannel2State::
+    ; The lamp: off or on.
     ld a, [wPerfChannelState + $1]                ; $5761
     and a                                         ; $5764
     jr nz, jr_005_576b                            ; $5765
@@ -5003,6 +5171,7 @@ DjPerf_DrawChannel2State::
 jr_005_576b:
     ld a, $ca                                     ; $576B
 
+    ; No blinking while the tune is paused.
 jr_005_576d:
     ld hl, $9eaa                                  ; $576D
     call Vram_WriteByteSafe                       ; $5770
@@ -5013,6 +5182,7 @@ jr_005_576d:
     xor a                                         ; $5779
     ld [wPerfChannelBlink + $1], a                ; $577A
 
+    ; The three tiles of the state.
 jr_005_577d:
     ld a, [wPerfChannelState + $1]                ; $577D
     ld hl, wPerfChannelBlink + $1                 ; $5780
@@ -5035,6 +5205,7 @@ jr_005_577d:
 ; ================================================================================================================
 ; C
 DjPerf_DrawChannel3State::
+    ; The lamp: off or on.
     ld a, [wPerfChannelState + $2]                ; $578D
     and a                                         ; $5790
     jr nz, jr_005_5797                            ; $5791
@@ -5045,6 +5216,7 @@ DjPerf_DrawChannel3State::
 jr_005_5797:
     ld a, $ba                                     ; $5797
 
+    ; No blinking while the tune is paused.
 jr_005_5799:
     ld hl, $9e8a                                  ; $5799
     call Vram_WriteByteSafe                       ; $579C
@@ -5055,6 +5227,7 @@ jr_005_5799:
     xor a                                         ; $57A5
     ld [wPerfChannelBlink + $2], a                ; $57A6
 
+    ; The three tiles of the state.
 jr_005_57a9:
     ld a, [wPerfChannelState + $2]                ; $57A9
     ld hl, wPerfChannelBlink + $2                 ; $57AC
@@ -5115,11 +5288,13 @@ DjPerf_NR51MaskAll::
 ; ================================================================================================================
 ; C
 DjPerf_NR51MaskFromChannels::
+    ; Both outputs of channel 1 stay on: it is not one of the tune's three.
     ld b, $11                                     ; $57D8
     ld a, [wPerfChannelState]                     ; $57DA
     and a                                         ; $57DD
     jr z, jr_005_57e4                             ; $57DE
 
+    ; SOUND I is channel 2,
     set 5, b                                      ; $57E0
     set 1, b                                      ; $57E2
 
@@ -5128,6 +5303,7 @@ jr_005_57e4:
     and a                                         ; $57E7
     jr z, jr_005_57ee                             ; $57E8
 
+    ; SOUND II channel 3,
     set 6, b                                      ; $57EA
     set 2, b                                      ; $57EC
 
@@ -5136,6 +5312,7 @@ jr_005_57ee:
     and a                                         ; $57F1
     jr z, jr_005_57f8                             ; $57F2
 
+    ; NOISE channel 4.
     set 7, b                                      ; $57F4
     set 3, b                                      ; $57F6
 
@@ -5157,10 +5334,12 @@ jr_005_57f8:
 ; ================================================================================================================
 ; C: sound $12 and window slide
 DjPanel_SlideIn::
+    ; 36 steps from the table, one a frame.
     play_sfx1 SFX1_PANEL_OPEN                     ; $57FD
     ld hl, Slide_WyDeltaTbl                       ; $5804
     ld b, $24                                     ; $5807
 
+    ; One step added to the window's Y; the sprites are cut at its top line.
 jr_005_5809:
     push bc                                       ; $5809
     push hl                                       ; $580A
@@ -5190,10 +5369,12 @@ jr_005_5809:
 ; ================================================================================================================
 ; C: sound $13 and window slide back
 DjPanel_SlideOut::
+    ; 36 steps from the table, one a frame.
     play_sfx1 SFX1_PANEL_CLOSE                    ; $581B
     ld hl, Slide_WyDeltaTbl                       ; $5822
     ld b, $24                                     ; $5825
 
+    ; One step taken from the window's Y; the sprites are cut at its top line.
 jr_005_5827:
     push bc                                       ; $5827
     push hl                                       ; $5828
@@ -5222,6 +5403,7 @@ jr_005_5827:
 ; C: waits for LY to pass the window line. L3 pass: not reached by the 206 BGB replays; executed in the organic runs
 ; of the core emulator (coverage/results/merged_state/cov.npz)
 DjPanel_HideSpritesUnderWindow::
+    ; No window on the screen.
     ldh a, [rWY]                                  ; $5839
     dec a                                         ; $583B
     cp $90                                        ; $583C
@@ -5229,6 +5411,7 @@ DjPanel_HideSpritesUnderWindow::
 
     ld c, a                                       ; $583F
 
+    ; The line above the window.
 jr_005_5840:
     ldh a, [rLY]                                  ; $5840
     cp c                                          ; $5842
@@ -5237,11 +5420,13 @@ jr_005_5840:
     ld a, $03                                     ; $5845
     ld hl, $ff41                                  ; $5847
 
+    ; Its HBlank.
 jr_005_584a:
     ld a, [hl]                                    ; $584A
     and $03                                       ; $584B
     jr nz, jr_005_584a                            ; $584D
 
+    ; Sprites off for the rest of the frame.
     ldh a, [rLCDC]                                ; $584F
     res 1, a                                      ; $5851
     ldh [rLCDC], a                                ; $5853
@@ -5277,6 +5462,7 @@ jr_005_5858:
 ; ================================================================================================================
 ; C
 DjEd_DrawVolumeDigits::
+    ; The tens, only when there are any (15 at most: always the figure 1).
     call DjEd_DivMod10                            ; $5860
     push af                                       ; $5863
     ld a, c                                       ; $5864
@@ -5287,6 +5473,7 @@ DjEd_DrawVolumeDigits::
     ld a, $80                                     ; $586B
     call Oam_AddMeta_B01_5D2B                     ; $586D
 
+    ; The units.
 jr_005_5870:
     pop af                                        ; $5870
     ld bc, $3130                                  ; $5871
@@ -5327,6 +5514,7 @@ jr_005_5882:
 ; ================================================================================================================
 ; C
 DjEd_DrawLengthDigit::
+    ; BC is a position (Y $2E, X $58), not the address of the routine it equals. 0 is shown as an empty place.
     push af                                       ; $5888
     ld bc, $582e                                  ; $5889
     and a                                         ; $588C
@@ -5334,6 +5522,7 @@ DjEd_DrawLengthDigit::
 
     ld a, $0a                                     ; $588F
 
+    ; The figure, then the mark on the scale, one pixel higher per unit.
 jr_005_5891:
     add $7f                                       ; $5891
     call Oam_AddMeta_B01_5D2B                     ; $5893
@@ -5357,6 +5546,7 @@ jr_005_5891:
 ; ================================================================================================================
 ; C
 DjEd_DrawModDepthDigits::
+    ; The tens, only when there are any.
     call DjEd_DivMod10                            ; $58A3
     push af                                       ; $58A6
     ld a, c                                       ; $58A7
@@ -5367,6 +5557,7 @@ DjEd_DrawModDepthDigits::
     add $7f                                       ; $58AE
     call Oam_AddMeta_B01_5D2B                     ; $58B0
 
+    ; The units.
 jr_005_58b3:
     pop af                                        ; $58B3
     ld bc, $6f30                                  ; $58B4
@@ -5385,6 +5576,7 @@ jr_005_58b3:
 ; ================================================================================================================
 ; C
 DjEd_DrawModSpeedDigits::
+    ; The tens, only when there are any.
     call DjEd_DivMod10                            ; $58BD
     push af                                       ; $58C0
     ld a, c                                       ; $58C1
@@ -5395,6 +5587,7 @@ DjEd_DrawModSpeedDigits::
     add $7f                                       ; $58C8
     call Oam_AddMeta_B01_5D2B                     ; $58CA
 
+    ; The units.
 jr_005_58cd:
     pop af                                        ; $58CD
     ld bc, $8130                                  ; $58CE
@@ -5414,6 +5607,7 @@ jr_005_58cd:
 ; ================================================================================================================
 ; C: loop digits; during print also the printer loop (A / rows)
 DjEd_DrawLoopDigitsAndPrint::
+    ; The tens (always 1), only when there are any.
     push af                                       ; $58D7
     call DjEd_DivMod10                            ; $58D8
     push af                                       ; $58DB
@@ -5425,11 +5619,14 @@ DjEd_DrawLoopDigitsAndPrint::
     ld a, $80                                     ; $58E3
     call Oam_AddMeta_B01_5D2B                     ; $58E5
 
+    ; The units.
 jr_005_58e8:
     pop af                                        ; $58E8
     ld bc, $0e4a                                  ; $58E9
     add $7f                                       ; $58EC
     call Oam_AddMeta_B01_5D2B                     ; $58EE
+
+    ; The mark at the end of the loop, 8 pixels per step.
     pop af                                        ; $58F1
     sla a                                         ; $58F2
     sla a                                         ; $58F4
@@ -5613,6 +5810,7 @@ jr_005_5996:
 DjPrint_SendBand::
     ldh [hScratchA], a                            ; $5998
 
+    ; One try per frame until the packet has gone.
 jr_005_599a:
     rst Rst08_WaitVBlank                          ; $599A
     ldh a, [hScratchA]                            ; $599B
@@ -5626,10 +5824,12 @@ jr_005_599a:
     cp $ff                                        ; $59AC
     jr z, jr_005_59b2                             ; $59AE
 
+    ; Sent: no carry.
     and a                                         ; $59B0
     ret                                           ; $59B1
 
 
+    ; Printer error: carry.
 jr_005_59b2:
     scf                                           ; $59B2
     ret                                           ; $59B3
@@ -5647,6 +5847,7 @@ jr_005_59b2:
 ; ================================================================================================================
 ; C: print command with the margins of the band
 DjPrint_SendPrint::
+    ; First band: a feed of 3 before it.
     ld a, $01                                     ; $59B4
     ld [wPrnSheets], a                            ; $59B6
     xor a                                         ; $59B9
@@ -5657,6 +5858,7 @@ DjPrint_SendPrint::
     or $30                                        ; $59C1
     res 0, [hl]                                   ; $59C3
 
+    ; Last band: a feed of 3 after it. Both flags are used once.
 jr_005_59c5:
     bit 1, [hl]                                   ; $59C5
     jr z, jr_005_59cd                             ; $59C7
@@ -5668,6 +5870,8 @@ jr_005_59cd:
     ld [wPrnMargin], a                            ; $59CD
     ld a, $e4                                     ; $59D0
     ld [wPrnPalette], a                           ; $59D2
+
+    ; One try per frame. A retry finds the flags already cleared.
     call Prn_SendPrint                            ; $59D5
     cp $f0                                        ; $59D8
     jr nz, jr_005_59df                            ; $59DA
@@ -5679,10 +5883,12 @@ jr_005_59df:
     cp $ff                                        ; $59DF
     jr z, jr_005_59e5                             ; $59E1
 
+    ; Accepted: no carry.
     and a                                         ; $59E3
     ret                                           ; $59E4
 
 
+    ; Printer error: carry.
 jr_005_59e5:
     scf                                           ; $59E5
     ret                                           ; $59E6
@@ -6377,6 +6583,7 @@ DjPrintRow_NsNotes3_Tbl5C46::
 ; ================================================================================================================
 ; C: SOUND I duty and length line
 DjPrintRow_S1Duty::
+    ; The 20-character template.
     ld hl, DjPrintRow_S1Duty_Tbl5C84              ; $5C5E
     ld de, wTextLineSrc                           ; $5C61
     ld b, $14                                     ; $5C64
@@ -6388,6 +6595,7 @@ jr_005_5c66:
     dec b                                         ; $5C69
     jr nz, jr_005_5c66                            ; $5C6A
 
+    ; The duty: two characters side by side.
     ld de, wTextLineSrc + $5                      ; $5C6C
     ld a, [wSound1DutyLen]                        ; $5C6F
     ld c, a                                       ; $5C72
@@ -6399,6 +6607,8 @@ jr_005_5c66:
     inc de                                        ; $5C7B
     inc a                                         ; $5C7C
     ld [de], a                                    ; $5C7D
+
+    ; The row drawn.
     ld hl, wTextLineSrc                           ; $5C7E
     jp DjPrint_RenderTextRow                      ; $5C81
 
@@ -6485,6 +6695,7 @@ DjPrintRow_NsEnvelope::
 ; C: shared tail of the two envelope rows (callers 5CFB, 5D12): copies the template Tbl5D4A to $C480 and writes the
 ; step number, the dash and the envelope values (branch target; code read)
 DjPrintRow_NsEnvelope_Build::
+    ; The 20-character template.
     ld hl, DjPrintRow_NsEnvelope_Tbl5CFE          ; $5CC9
     ld de, wTextLineSrc                           ; $5CCC
     ld b, $14                                     ; $5CCF
@@ -6496,10 +6707,13 @@ jr_005_5cd1:
     dec b                                         ; $5CD4
     jr nz, jr_005_5cd1                            ; $5CD5
 
+    ; The sign of the envelope's direction.
     ld de, wTextLineSrc + $5                      ; $5CD7
     ldh a, [hScratchA]                            ; $5CDA
     add $42                                       ; $5CDC
     ld [de], a                                    ; $5CDE
+
+    ; Volume, period and length after it, with dashes between them.
     inc de                                        ; $5CDF
     call DjPrint_PutDash                          ; $5CE0
     ldh a, [hScratchB]                            ; $5CE3
@@ -6510,6 +6724,8 @@ jr_005_5cd1:
     call DjPrint_PutDash                          ; $5CF0
     ldh a, [hScratchD]                            ; $5CF3
     call DjPrint_PutDigitOrBlank                  ; $5CF5
+
+    ; The row drawn.
     ld hl, wTextLineSrc                           ; $5CF8
     jp DjPrint_RenderTextRow                      ; $5CFB
 
@@ -6539,6 +6755,7 @@ DjPrintRow_NsEnvelope_Tbl5CFE::
 ; ================================================================================================================
 ; C: SOUND II wave pattern line
 DjPrintRow_S2WavePattern::
+    ; The 20-character template.
     ld hl, DjPrintRow_S2WavePattern_Tbl5D2F       ; $5D12
     ld de, wTextLineSrc                           ; $5D15
     ld b, $14                                     ; $5D18
@@ -6550,9 +6767,12 @@ jr_005_5d1a:
     dec b                                         ; $5D1D
     jr nz, jr_005_5d1a                            ; $5D1E
 
+    ; The length of SOUND II.
     ld de, wTextLineSrc + $5                      ; $5D20
     ld a, [wSound2WaveLen + $1]                   ; $5D23
     call DjPrint_PutDigitOrBlank                  ; $5D26
+
+    ; The row drawn.
     ld hl, wTextLineSrc                           ; $5D29
     jp DjPrint_RenderTextRow                      ; $5D2C
 
@@ -6623,6 +6843,7 @@ DjPrintRow_S2Modulation::
 ; C: shared tail of the two modulation rows (callers 5D9E, 5DB0): copies the template Tbl5DE8 to $C480, then the
 ; numbers with DjPrint_PutNumber2 / DjPrint_PutDash (branch target; code read)
 DjPrintRow_S2Modulation_Build::
+    ; The 20-character template.
     ld hl, DjPrintRow_S2Modulation_Tbl5D9C        ; $5D67
     ld de, wTextLineSrc                           ; $5D6A
     ld b, $14                                     ; $5D6D
@@ -6634,12 +6855,15 @@ jr_005_5d6f:
     dec b                                         ; $5D72
     jr nz, jr_005_5d6f                            ; $5D73
 
+    ; Depth and speed.
     ld de, wTextLineSrc + $5                      ; $5D75
     ldh a, [hScratchA]                            ; $5D78
     call DjPrint_PutNumber2                       ; $5D7A
     call DjPrint_PutDash                          ; $5D7D
     ldh a, [hScratchB]                            ; $5D80
     call DjPrint_PutNumber2                       ; $5D82
+
+    ; The mode: two characters side by side.
     call DjPrint_PutDash                          ; $5D85
     ldh a, [hScratchC]                            ; $5D88
     ld c, a                                       ; $5D8A
@@ -6651,6 +6875,8 @@ jr_005_5d6f:
     inc de                                        ; $5D93
     inc a                                         ; $5D94
     ld [de], a                                    ; $5D95
+
+    ; The row drawn.
     ld hl, wTextLineSrc                           ; $5D96
     jp DjPrint_RenderTextRow                      ; $5D99
 
@@ -6741,6 +6967,7 @@ DjPrintRow_NsLoop::
 ; C: shared tail of the three loop rows (callers 5E04, 5E0C, 5E14): template Tbl5E33 to $C480, step number, then
 ; DjPrint_RenderTextRow (branch target; code read)
 DjPrintRow_NsLoop_Build::
+    ; The 20-character template.
     ld hl, DjPrintRow_NsLoop_Tbl5DE7              ; $5DCB
     ld de, wTextLineSrc                           ; $5DCE
     ld b, $14                                     ; $5DD1
@@ -6752,9 +6979,12 @@ jr_005_5dd3:
     dec b                                         ; $5DD6
     jr nz, jr_005_5dd3                            ; $5DD7
 
+    ; The number of steps in the loop.
     ld de, wTextLineSrc + $5                      ; $5DD9
     ldh a, [hScratchA]                            ; $5DDC
     call DjPrint_PutNumber2                       ; $5DDE
+
+    ; The row drawn.
     ld hl, wTextLineSrc                           ; $5DE1
     jp DjPrint_RenderTextRow                      ; $5DE4
 
@@ -6784,6 +7014,7 @@ DjPrintRow_NsLoop_Tbl5DE7::
 ; ================================================================================================================
 ; C: tempo line
 DjPrintRow_Tempo::
+    ; The 20-character template.
     ld hl, DjPrintRow_Tempo_Tbl5E18               ; $5DFB
     ld de, wTextLineSrc                           ; $5DFE
     ld b, $14                                     ; $5E01
@@ -6795,9 +7026,12 @@ jr_005_5e03:
     dec b                                         ; $5E06
     jr nz, jr_005_5e03                            ; $5E07
 
+    ; The tempo.
     ld de, wTextLineSrc + $6                      ; $5E09
     ld a, [wTempo]                                ; $5E0C
     call DjPrint_PutTempo                         ; $5E0F
+
+    ; The row drawn.
     ld hl, wTextLineSrc                           ; $5E12
     jp DjPrint_RenderTextRow                      ; $5E15
 
@@ -6828,6 +7062,7 @@ DjPrintRow_Tempo_Tbl5E18::
 ; C: SOUND II wave title line. L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrintRow_S2WaveTitle::
+    ; The 20-character template.
     ld hl, DjPrintRow_S2WaveTitle_Tbl5E5E         ; $5E2C
     ld de, wTextLineSrc                           ; $5E2F
     ld b, $14                                     ; $5E32
@@ -6844,6 +7079,7 @@ jr_005_5e34:
     cp $02                                        ; $5E40
     jr z, jr_005_5e58                             ; $5E42
 
+    ; A wave of the ROM: its name, two characters, and the 4 rows of the graph are skipped.
     ld c, a                                       ; $5E44
     ld b, $00                                     ; $5E45
     ld hl, DjPrintRow_S2WaveTitle_Tbl5E72         ; $5E47
@@ -6857,6 +7093,7 @@ jr_005_5e34:
     add $04                                       ; $5E53
     ld [wPerfPrintRow], a                         ; $5E55
 
+    ; The row drawn. The user's wave (2) has its graph after it.
 jr_005_5e58:
     ld hl, wTextLineSrc                           ; $5E58
     jp DjPrint_RenderTextRow                      ; $5E5B
@@ -6899,6 +7136,7 @@ DjPrintRow_S2WaveTitle_Tbl5E72::
 ; ================================================================================================================
 ; C: wave graph band 0 (never run until the printer runs)
 DjPrintRow_S2WaveGraph0::
+    ; The frame: ruler, left edge, top line.
     call DjPrint_ClearBand                        ; $5E74
     call DjPrint_DrawRuler                        ; $5E77
     ld hl, wBandBuffer + $20                      ; $5E7A
@@ -6909,6 +7147,7 @@ DjPrintRow_S2WaveGraph0::
     ld hl, wBandBuffer + $20                      ; $5E89
     ld b, $10                                     ; $5E8C
 
+    ; Two samples per 16 x 16 cell. Levels 12 to 15 reach this band.
 jr_005_5e8e:
     ld a, [de]                                    ; $5E8E
     inc de                                        ; $5E8F
@@ -6919,6 +7158,7 @@ jr_005_5e8e:
     ld c, $e0                                     ; $5E96
     call DjPrint_PlotBars4                        ; $5E98
 
+    ; The second sample, in the right half.
 jr_005_5e9b:
     ld a, [de]                                    ; $5E9B
     inc de                                        ; $5E9C
@@ -6929,6 +7169,7 @@ jr_005_5e9b:
     ld c, $0e                                     ; $5EA3
     call DjPrint_PlotBars4                        ; $5EA5
 
+    ; The next cell.
 jr_005_5ea8:
     ld a, l                                       ; $5EA8
     add $10                                       ; $5EA9
@@ -6955,6 +7196,7 @@ jr_005_5eaf:
 ; ================================================================================================================
 ; C
 DjPrintRow_S2WaveGraph1::
+    ; The frame: ruler and one line.
     call DjPrint_ClearBand                        ; $5EB3
     call DjPrint_DrawRuler                        ; $5EB6
     ld hl, wBandBuffer + $16f                     ; $5EB9
@@ -6963,6 +7205,7 @@ DjPrintRow_S2WaveGraph1::
     ld hl, wBandBuffer + $20                      ; $5EC2
     ld b, $10                                     ; $5EC5
 
+    ; Two samples per 16 x 16 cell. Levels from 8 on; over 11 the band is full.
 jr_005_5ec7:
     ld a, [de]                                    ; $5EC7
     inc de                                        ; $5EC8
@@ -6973,6 +7216,7 @@ jr_005_5ec7:
     ld c, $e0                                     ; $5ECF
     call DjPrint_PlotBars4                        ; $5ED1
 
+    ; The second sample, in the right half.
 jr_005_5ed4:
     ld a, [de]                                    ; $5ED4
     inc de                                        ; $5ED5
@@ -6983,6 +7227,7 @@ jr_005_5ed4:
     ld c, $0e                                     ; $5EDC
     call DjPrint_PlotBars4                        ; $5EDE
 
+    ; The next cell.
 jr_005_5ee1:
     ld a, l                                       ; $5EE1
     add $10                                       ; $5EE2
@@ -7009,6 +7254,7 @@ jr_005_5ee8:
 ; ================================================================================================================
 ; C
 DjPrintRow_S2WaveGraph2::
+    ; The frame of the band.
     call DjPrint_ClearBand                        ; $5EEC
     call DjPrint_DrawRuler                        ; $5EEF
     ld hl, wBandBuffer + $16e                     ; $5EF2
@@ -7017,6 +7263,8 @@ DjPrintRow_S2WaveGraph2::
     ld hl, wBandBuffer + $20                      ; $5EFB
     ld b, $10                                     ; $5EFE
 
+    ; Two samples per 16 x 16 cell. The lower half of the graph hangs from the middle: only low levels reach this
+    ; band.
 jr_005_5f00:
     ld a, [de]                                    ; $5F00
     inc de                                        ; $5F01
@@ -7028,6 +7276,7 @@ jr_005_5f00:
     ld c, $e0                                     ; $5F09
     call DjPrint_PlotBars4B                       ; $5F0B
 
+    ; The second sample, in the right half.
 jr_005_5f0e:
     ld a, [de]                                    ; $5F0E
     inc de                                        ; $5F0F
@@ -7039,6 +7288,7 @@ jr_005_5f0e:
     ld c, $0e                                     ; $5F17
     call DjPrint_PlotBars4B                       ; $5F19
 
+    ; The next cell.
 jr_005_5f1c:
     ld a, l                                       ; $5F1C
     add $10                                       ; $5F1D
@@ -7065,6 +7315,7 @@ jr_005_5f23:
 ; ================================================================================================================
 ; C
 DjPrintRow_S2WaveGraph3::
+    ; The frame of the band.
     call DjPrint_ClearBand                        ; $5F27
     call DjPrint_DrawRuler                        ; $5F2A
     ld hl, wBandBuffer + $16e                     ; $5F2D
@@ -7073,6 +7324,8 @@ DjPrintRow_S2WaveGraph3::
     ld hl, wBandBuffer + $20                      ; $5F36
     ld b, $10                                     ; $5F39
 
+    ; Two samples per 16 x 16 cell. The lower half of the graph hangs from the middle: only low levels reach this
+    ; band.
 jr_005_5f3b:
     ld a, [de]                                    ; $5F3B
     inc de                                        ; $5F3C
@@ -7084,6 +7337,7 @@ jr_005_5f3b:
     ld c, $e0                                     ; $5F44
     call DjPrint_PlotBars4B                       ; $5F46
 
+    ; The second sample, in the right half.
 jr_005_5f49:
     ld a, [de]                                    ; $5F49
     inc de                                        ; $5F4A
@@ -7095,6 +7349,7 @@ jr_005_5f49:
     ld c, $0e                                     ; $5F52
     call DjPrint_PlotBars4B                       ; $5F54
 
+    ; The next cell.
 jr_005_5f57:
     ld a, l                                       ; $5F57
     add $10                                       ; $5F58
@@ -7166,6 +7421,7 @@ DjPrint_DrawRuler::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_RulerLong::
+    ; A tile line across the top tile,
     ld b, $08                                     ; $5F8D
 
 jr_005_5f8f:
@@ -7174,6 +7430,7 @@ jr_005_5f8f:
     dec b                                         ; $5F91
     jr nz, jr_005_5f8f                            ; $5F92
 
+    ; and across the one below it.
     ld bc, $0130                                  ; $5F94
     add hl, bc                                    ; $5F97
     ld b, $08                                     ; $5F98
@@ -7196,6 +7453,7 @@ jr_005_5f9a:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_RulerShort::
+    ; Every other byte in the top tile (one bit plane),
     ld b, $08                                     ; $5FA0
 
 jr_005_5fa2:
@@ -7204,6 +7462,7 @@ jr_005_5fa2:
     dec b                                         ; $5FA4
     jr nz, jr_005_5fa2                            ; $5FA5
 
+    ; and in the one below it.
     ld bc, $0130                                  ; $5FA7
     add hl, bc                                    ; $5FAA
     ld b, $08                                     ; $5FAB
@@ -7272,6 +7531,7 @@ jr_005_5fc8:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4::
+    ; 4 levels or more: the bar at the top of the cell.
     push de                                       ; $5FCE
     cp $04                                        ; $5FCF
     jr c, jr_005_5fd8                             ; $5FD1
@@ -7280,6 +7540,7 @@ DjPrint_PlotBars4::
     call DjPrint_OrC3                             ; $5FD4
     pop hl                                        ; $5FD7
 
+    ; 3 or more: 4 lines lower.
 jr_005_5fd8:
     cp $03                                        ; $5FD8
     jr c, jr_005_5fe5                             ; $5FDA
@@ -7290,6 +7551,7 @@ jr_005_5fd8:
     call DjPrint_OrC3                             ; $5FE1
     pop hl                                        ; $5FE4
 
+    ; 2 or more: the tile below ($140 bytes further, one row of 20 tiles).
 jr_005_5fe5:
     cp $02                                        ; $5FE5
     jr c, jr_005_5ff2                             ; $5FE7
@@ -7300,6 +7562,7 @@ jr_005_5fe5:
     call DjPrint_OrC3                             ; $5FEE
     pop hl                                        ; $5FF1
 
+    ; 1 or more: 4 lines lower. The offset is $148, not the header byte it equals.
 jr_005_5ff2:
     cp $01                                        ; $5FF2
     jr c, jr_005_5fff                             ; $5FF4
@@ -7325,6 +7588,7 @@ jr_005_5fff:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4B::
+    ; 4 levels or more: the bar at the bottom of the cell. The offset is $148, not the header byte it equals.
     push de                                       ; $6001
     cp $04                                        ; $6002
     jr c, jr_005_600f                             ; $6004
@@ -7335,6 +7599,7 @@ DjPrint_PlotBars4B::
     call DjPrint_OrC3                             ; $600B
     pop hl                                        ; $600E
 
+    ; 3 or more: 4 lines higher.
 jr_005_600f:
     cp $03                                        ; $600F
     jr c, jr_005_601c                             ; $6011
@@ -7345,6 +7610,7 @@ jr_005_600f:
     call DjPrint_OrC3                             ; $6018
     pop hl                                        ; $601B
 
+    ; 2 or more: the tile above.
 jr_005_601c:
     cp $02                                        ; $601C
     jr c, jr_005_6029                             ; $601E
@@ -7355,6 +7621,7 @@ jr_005_601c:
     call DjPrint_OrC3                             ; $6025
     pop hl                                        ; $6028
 
+    ; 1 or more: the top.
 jr_005_6029:
     cp $01                                        ; $6029
     jr c, jr_005_6032                             ; $602B
@@ -7378,6 +7645,7 @@ jr_005_6032:
 ; C: ORs C into three bytes at HL. L3 pass: executed in BGB in the scenarios dj_print 1F:09
 ; (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_OrC3::
+    ; 6 bytes: 3 pixel lines, both bit planes.
     ld a, [hl]                                    ; $6034
     or c                                          ; $6035
     ld [hl+], a                                   ; $6036
@@ -7450,6 +7718,7 @@ jr_005_6054:
 DjPrint_PutNumber2::
     ld c, $00                                     ; $6059
 
+    ; Tens in C, units in A.
 jr_005_605b:
     cp $0a                                        ; $605B
     jr c, jr_005_6064                             ; $605D
@@ -7458,6 +7727,7 @@ jr_005_605b:
     inc c                                         ; $6061
     jr jr_005_605b                                ; $6062
 
+    ; The tens, only when there are any; $21 is the figure 0.
 jr_005_6064:
     push af                                       ; $6064
     ld a, c                                       ; $6065
@@ -7468,6 +7738,7 @@ jr_005_6064:
     ld [de], a                                    ; $606B
     inc de                                        ; $606C
 
+    ; The units.
 jr_005_606d:
     pop af                                        ; $606D
     add $21                                       ; $606E
@@ -7487,6 +7758,7 @@ jr_005_606d:
 DjPrint_PutTempo::
     ld bc, $0000                                  ; $6073
 
+    ; Hundreds in B,
 jr_005_6076:
     cp $64                                        ; $6076
     jr c, jr_005_607f                             ; $6078
@@ -7495,6 +7767,7 @@ jr_005_6076:
     inc b                                         ; $607C
     jr jr_005_6076                                ; $607D
 
+    ; tens in C, units in A.
 jr_005_607f:
     cp $0a                                        ; $607F
     jr c, jr_005_6088                             ; $6081
@@ -7503,6 +7776,7 @@ jr_005_607f:
     inc c                                         ; $6085
     jr jr_005_607f                                ; $6086
 
+    ; With hundreds, the tens are always written;
 jr_005_6088:
     push af                                       ; $6088
     ld a, b                                       ; $6089
@@ -7515,6 +7789,7 @@ jr_005_6088:
     ld a, c                                       ; $6091
     jr jr_005_6098                                ; $6092
 
+    ; without, only when there are any.
 jr_005_6094:
     ld a, c                                       ; $6094
     and a                                         ; $6095
@@ -7525,6 +7800,7 @@ jr_005_6098:
     ld [de], a                                    ; $609A
     inc de                                        ; $609B
 
+    ; The units.
 jr_005_609c:
     pop af                                        ; $609C
     add $21                                       ; $609D
@@ -7728,10 +8004,13 @@ DjPrint_PutTempo_Tbl615A::
 ; C: toggles the double buffer and loads the performer tiles; C: the routine is executed in this build's coverage run
 ; and at most a quarter of its Japanese instructions are unpaired
 DjTitle_LoadPerformerGfx::
+    ; The other of two sets each time.
     ld a, [wDjTitlePerformerToggle]               ; $617A
     inc a                                         ; $617D
     and $01                                       ; $617E
     ld [wDjTitlePerformerToggle], a               ; $6180
+
+    ; Three pictures of the performer, $380 bytes each, taken from a table of far addresses.
     call DjTitle_PickGraphicsBank                 ; $6183
     push af                                       ; $6186
     ld c, $00                                     ; $6187
@@ -7834,6 +8113,7 @@ DjEd_LoadPerformerTiles9480::
 ; ================================================================================================================
 ; C: bank for the performer set (hidden Game Face set when present)
 DjTitle_PickGraphicsBank::
+    ; Choice 2 is the Game Face;
     push bc                                       ; $620F
     ld a, [wStartPerformerSet]                    ; $6210
     cp $02                                        ; $6213
@@ -7843,8 +8123,10 @@ DjTitle_PickGraphicsBank::
     bit 0, [hl]                                   ; $621A
     jr nz, jr_005_6221                            ; $621C
 
+    ; without one, the choice alternates between the two others.
     ld a, [wDjTitlePerformerToggle]               ; $621E
 
+    ; The set number.
 jr_005_6221:
     ld c, a                                       ; $6221
     ld b, $00                                     ; $6222
@@ -7885,6 +8167,7 @@ DjTitle_PickGraphicsBank_Tbl622B::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_LoadPresetTune::
+    ; 3-byte far pointers; the packed tune is $59 bytes.
     ld c, a                                       ; $622E
     sla a                                         ; $622F
     add c                                         ; $6231
@@ -7902,6 +8185,8 @@ Dj_LoadPresetTune::
     ld de, wSettingsPreset                        ; $6240
     ld bc, $0059                                  ; $6243
     call Mem_CopyFromBank                         ; $6246
+
+    ; Unpacked into the editor's variables.
     ld de, wSettingsPreset                        ; $6249
     ldh [hFarcallAArg], a                         ; $624C
     farcall Dj_LoadTune_FromDE_Far                ; $624E
@@ -7975,14 +8260,19 @@ jr_005_627c:
 ; ================================================================================================================
 ; C
 DjS1_DrawAllValues::
+    ; The envelope.
     ld a, [wSound1Envelope + $2]                  ; $627D
     call DjEd_DrawVolumeDigits                    ; $6280
     ld a, [wSound1Envelope + $1]                  ; $6283
     call DjEd_DrawEnvPeriodDigit                  ; $6286
+
+    ; Length and modulation.
     ld a, [wSound1DutyLen + $1]                   ; $6289
     call DjEd_DrawLengthDigit                     ; $628C
     ld a, [wSound1Modulation]                     ; $628F
     call DjEd_DrawModDepthDigits                  ; $6292
+
+    ; Loop length.
     ld a, [wSound1Modulation + $1]                ; $6295
     call DjEd_DrawModSpeedDigits                  ; $6298
     ld a, [wLoopLengths]                          ; $629B
@@ -8025,9 +8315,12 @@ DjS1_DrawModAndLoop::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 0
 DjS1_Field00_Duty::
+    ; Cursor, value, drawing.
     call DjS1_Field00_SyncCursor                  ; $62B5
     call DjS1_Field00_Edit                        ; $62B8
     call DjS1_Field00_DrawCursor                  ; $62BB
+
+    ; Right: the envelope.
     ldh a, [hKeysNew]                             ; $62BE
     bit PADB_RIGHT, a                             ; $62C0
     jr z, jr_005_62d8                             ; $62C2
@@ -8041,6 +8334,7 @@ DjS1_Field00_Duty::
     ret                                           ; $62D7
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_62d8:
     bit 7, a                                      ; $62D8
     ret z                                         ; $62DA
@@ -8069,11 +8363,13 @@ jr_005_62d8:
 ; ================================================================================================================
 ; C
 DjS1_Field00_SyncCursor::
+    ; Only when the field has just been entered.
     ld a, [wSound1FieldCursor]                    ; $62F5
     ld hl, wSound1FieldCursor + $1                ; $62F8
     cp [hl]                                       ; $62FB
     ret z                                         ; $62FC
 
+    ; The three choices of the column in their open form.
     ld [hl], a                                    ; $62FD
     ld a, $51                                     ; $62FE
     ld hl, $9861                                  ; $6300
@@ -8123,9 +8419,12 @@ DjS1_Field00_Edit::
 ; ================================================================================================================
 ; C
 DjS1_Field00_DrawCursor::
+    ; The frame of the field.
     ld bc, $051c                                  ; $6327
     ld a, $92                                     ; $632A
     call DjEd_DrawFieldCursor                     ; $632C
+
+    ; 16 frames in 32: the hand beside the current choice, 8 pixels per choice.
     ldh a, [hFrameCounter]                        ; $632F
     bit 4, a                                      ; $6331
     ret z                                         ; $6333
@@ -8181,9 +8480,12 @@ DjS1_Field00_DrawMarker::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 1
 DjS1_Field01_EnvDir::
+    ; Cursor, value, drawing.
     call DjS1_Field01_SyncCursor                  ; $635A
     call DjS1_Field01_Edit                        ; $635D
     call DjS1_Field01_DrawCursor                  ; $6360
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $6363
     bit PADB_LEFT, a                              ; $6365
     jr z, jr_005_637a                             ; $6367
@@ -8196,6 +8498,7 @@ DjS1_Field01_EnvDir::
     ret                                           ; $6379
 
 
+    ; Right: the field after.
 jr_005_637a:
     bit 4, a                                      ; $637A
     jr z, jr_005_638b                             ; $637C
@@ -8206,6 +8509,7 @@ jr_005_637a:
     ret                                           ; $638A
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_638b:
     bit 7, a                                      ; $638B
     ret z                                         ; $638D
@@ -8280,9 +8584,12 @@ DjS1_Field01_Edit::
 ; ================================================================================================================
 ; C
 DjS1_Field01_DrawCursor::
+    ; The frame of the field.
     ld bc, $1c1c                                  ; $63C7
     ld a, $95                                     ; $63CA
     call DjEd_DrawFieldCursor                     ; $63CC
+
+    ; 16 frames in 32: the hand beside the current choice, 4 pixels per choice.
     ldh a, [hFrameCounter]                        ; $63CF
     bit 4, a                                      ; $63D1
     ret z                                         ; $63D3
@@ -8313,9 +8620,12 @@ DjS1_Field01_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 2
 DjS1_Field02_Volume::
+    ; Cursor, value, drawing.
     call DjS1_Field02_SyncCursor                  ; $63E6
     call DjS1_Field02_Edit                        ; $63E9
     call DjS1_Field02_DrawCursor                  ; $63EC
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $63EF
     bit PADB_LEFT, a                              ; $63F1
     jr z, jr_005_6402                             ; $63F3
@@ -8326,6 +8636,7 @@ DjS1_Field02_Volume::
     ret                                           ; $6401
 
 
+    ; Right: the field after.
 jr_005_6402:
     bit 4, a                                      ; $6402
     jr z, jr_005_6413                             ; $6404
@@ -8336,6 +8647,7 @@ jr_005_6402:
     ret                                           ; $6412
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_6413:
     bit 7, a                                      ; $6413
     ret z                                         ; $6415
@@ -8435,9 +8747,12 @@ DjS1_Field02_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 3
 DjS1_Field03_EnvPeriod::
+    ; Cursor, value, drawing.
     call DjS1_Field03_SyncCursor                  ; $645D
     call DjS1_Field03_Edit                        ; $6460
     call DjS1_Field03_DrawCursor                  ; $6463
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $6466
     bit PADB_LEFT, a                              ; $6468
     jr z, jr_005_6479                             ; $646A
@@ -8448,6 +8763,7 @@ DjS1_Field03_EnvPeriod::
     ret                                           ; $6478
 
 
+    ; Right: the field after.
 jr_005_6479:
     bit 4, a                                      ; $6479
     jr z, jr_005_648a                             ; $647B
@@ -8458,6 +8774,7 @@ jr_005_6479:
     ret                                           ; $6489
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_648a:
     bit 7, a                                      ; $648A
     ret z                                         ; $648C
@@ -8557,9 +8874,12 @@ DjS1_Field03_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 4
 DjS1_Field04_Length::
+    ; Cursor, value, drawing.
     call DjS1_Field04_SyncCursor                  ; $64D4
     call DjS1_Field04_Edit                        ; $64D7
     call DjS1_Field04_DrawCursor                  ; $64DA
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $64DD
     bit PADB_LEFT, a                              ; $64DF
     jr z, jr_005_64f0                             ; $64E1
@@ -8570,6 +8890,7 @@ DjS1_Field04_Length::
     ret                                           ; $64EF
 
 
+    ; Right: the field after.
 jr_005_64f0:
     bit 4, a                                      ; $64F0
     jr z, jr_005_6505                             ; $64F2
@@ -8582,6 +8903,7 @@ jr_005_64f0:
     ret                                           ; $6504
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_6505:
     bit 7, a                                      ; $6505
     ret z                                         ; $6507
@@ -8681,9 +9003,12 @@ DjS1_Field04_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 5
 DjS1_Field05_ModDepth::
+    ; Cursor, value, drawing.
     call DjS1_Field05_SyncCursor                  ; $654F
     call DjS1_Field05_Edit                        ; $6552
     call DjS1_Field05_DrawCursor                  ; $6555
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $6558
     bit PADB_LEFT, a                              ; $655A
     jr z, jr_005_656f                             ; $655C
@@ -8696,6 +9021,7 @@ DjS1_Field05_ModDepth::
     ret                                           ; $656E
 
 
+    ; Right: the field after.
 jr_005_656f:
     bit 4, a                                      ; $656F
     jr z, jr_005_6580                             ; $6571
@@ -8706,6 +9032,7 @@ jr_005_656f:
     ret                                           ; $657F
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_6580:
     bit 7, a                                      ; $6580
     ret z                                         ; $6582
@@ -8801,9 +9128,12 @@ DjS1_Field05_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 6
 DjS1_Field06_ModSpeed::
+    ; Cursor, value, drawing.
     call DjS1_Field06_SyncCursor                  ; $65C7
     call DjS1_Field06_Edit                        ; $65CA
     call DjS1_Field06_DrawCursor                  ; $65CD
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $65D0
     bit PADB_LEFT, a                              ; $65D2
     jr z, jr_005_65e3                             ; $65D4
@@ -8814,6 +9144,7 @@ DjS1_Field06_ModSpeed::
     ret                                           ; $65E2
 
 
+    ; Right: the field after.
 jr_005_65e3:
     bit 4, a                                      ; $65E3
     jr z, jr_005_65f4                             ; $65E5
@@ -8824,6 +9155,7 @@ jr_005_65e3:
     ret                                           ; $65F3
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_65f4:
     bit 7, a                                      ; $65F4
     ret z                                         ; $65F6
@@ -8919,9 +9251,12 @@ DjS1_Field06_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 7
 DjS1_Field07_ModMode::
+    ; Cursor, value, drawing.
     call DjS1_Field07_SyncCursor                  ; $663B
     call DjS1_Field07_Edit                        ; $663E
     call DjS1_Field07_DrawCursor                  ; $6641
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $6644
     bit PADB_LEFT, a                              ; $6646
     jr z, jr_005_665a                             ; $6648
@@ -8933,6 +9268,7 @@ DjS1_Field07_ModMode::
     ret                                           ; $6659
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_665a:
     bit 7, a                                      ; $665A
     ret z                                         ; $665C
@@ -8961,11 +9297,13 @@ jr_005_665a:
 ; ================================================================================================================
 ; C
 DjS1_Field07_SyncCursor::
+    ; Only when the field has just been entered.
     ld a, [wSound1FieldCursor]                    ; $6677
     ld hl, wSound1FieldCursor + $1                ; $667A
     cp [hl]                                       ; $667D
     ret z                                         ; $667E
 
+    ; The three choices of the column in their open form.
     ld [hl], a                                    ; $667F
     ld a, $55                                     ; $6680
     ld hl, $9871                                  ; $6682
@@ -9011,9 +9349,12 @@ DjS1_Field07_Edit::
 ; ================================================================================================================
 ; C
 DjS1_Field07_DrawCursor::
+    ; The frame of the field.
     ld bc, $661c                                  ; $66A6
     ld a, $98                                     ; $66A9
     call DjEd_DrawFieldCursor                     ; $66AB
+
+    ; 16 frames in 32: the hand beside the current choice, 8 pixels per choice.
     ldh a, [hFrameCounter]                        ; $66AE
     bit 4, a                                      ; $66B0
     ret z                                         ; $66B2
@@ -9067,9 +9408,12 @@ DjS1_Field07_DrawMarker::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 8
 DjS1_Field08_LoopLength::
+    ; Cursor, value, drawing.
     call DjS1_Field08_SyncCursor                  ; $66D9
     call DjS1_Field08_Edit                        ; $66DC
     call DjS1_Field08_DrawCursor                  ; $66DF
+
+    ; Up: back to the field the cursor came from.
     ldh a, [hKeysNew]                             ; $66E2
     bit PADB_UP, a                                ; $66E4
     jr z, jr_005_66fa                             ; $66E6
@@ -9082,6 +9426,7 @@ DjS1_Field08_LoopLength::
     ret                                           ; $66F9
 
 
+    ; Down: the notes.
 jr_005_66fa:
     bit 7, a                                      ; $66FA
     ret z                                         ; $66FC
@@ -9177,9 +9522,12 @@ DjS1_Field08_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS1 field cursor value 9
 DjS1_Field09_NoteGrid::
+    ; Cursor, step, drawing.
     call DjS1_Field09_SyncCursor                  ; $674A
     call DjS1_Field09_Edit                        ; $674D
     call DjS1_Field09_DrawCursor                  ; $6750
+
+    ; Up: the loop length.
     ldh a, [hKeysNew]                             ; $6753
     bit PADB_UP, a                                ; $6755
     jr z, jr_005_676a                             ; $6757
@@ -9192,6 +9540,7 @@ DjS1_Field09_NoteGrid::
     ret                                           ; $6769
 
 
+    ; Start: the stereo of the step.
 jr_005_676a:
     bit 3, a                                      ; $676A
     jr z, jr_005_677b                             ; $676C
@@ -9202,6 +9551,7 @@ jr_005_676a:
     ret                                           ; $677A
 
 
+    ; A: its note.
 jr_005_677b:
     bit 0, a                                      ; $677B
     ret z                                         ; $677D
@@ -9247,9 +9597,12 @@ DjS1_Field09_SyncCursor::
 ; ================================================================================================================
 ; C
 DjS1_Field09_Edit::
+    ; Left / Right: the step, 0 to 15.
     ld a, [wSound1NoteCursor]                     ; $6795
     ld bc, $000f                                  ; $6798
     call DjEd_StepLeftRight                       ; $679B
+
+    ; Down: its note is removed.
     ld [wSound1NoteCursor], a                     ; $679E
     ld a, [wSound1NoteCursor]                     ; $67A1
     ld c, a                                       ; $67A4
@@ -9282,9 +9635,12 @@ DjS1_Field09_Edit::
 ; ================================================================================================================
 ; C
 DjS1_Field09_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $67BC
     ld a, $9e                                     ; $67BF
     call DjEd_DrawFieldCursor                     ; $67C1
+
+    ; The hand under the step, 16 frames in 32.
     ldh a, [hFrameCounter]                        ; $67C4
     bit 4, a                                      ; $67C6
     jr z, jr_005_67dd                             ; $67C8
@@ -9299,6 +9655,7 @@ DjS1_Field09_DrawCursor::
     ld a, $7c                                     ; $67D8
     call Oam_AddMeta_B01_5D2B                     ; $67DA
 
+    ; The step's own marks: note, name, stereo.
 jr_005_67dd:
     ld a, [wSound1NoteCursor]                     ; $67DD
     call DjEd_DrawNoteMarker                      ; $67E0
@@ -9372,6 +9729,7 @@ DjS1_Field0A_SyncCursor::
 ; ================================================================================================================
 ; C
 DjS1_Field0A_Edit::
+    ; Left / Right: the note of the step, 0 to $25.
     ld a, [wSound1NoteCursor]                     ; $6820
     ld c, a                                       ; $6823
     ld b, $00                                     ; $6824
@@ -9381,6 +9739,8 @@ DjS1_Field0A_Edit::
     ld a, [hl]                                    ; $682D
     push hl                                       ; $682E
     call DjEd_StepLeftRight                       ; $682F
+
+    ; A new one is stored and shown.
     pop hl                                        ; $6832
     cp [hl]                                       ; $6833
     ret z                                         ; $6834
@@ -9404,9 +9764,12 @@ DjS1_Field0A_Edit::
 ; ================================================================================================================
 ; C
 DjS1_Field0A_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $683A
     ld a, $9e                                     ; $683D
     call DjEd_DrawFieldCursor                     ; $683F
+
+    ; The note; it blinks while no direction is held.
     ld hl, wSound1Notes                           ; $6842
     ld a, [wSound1NoteCursor]                     ; $6845
     call DjEd_DrawNoteStepCursor                  ; $6848
@@ -9415,6 +9778,8 @@ DjS1_Field0A_DrawCursor::
     ld hl, wSound1Notes                           ; $684F
     ld a, [wSound1NoteCursor]                     ; $6852
     call z, DjEd_DrawNoteCursorBlink              ; $6855
+
+    ; The hand under the step, steady here.
     ld a, [wSound1NoteCursor]                     ; $6858
     sla a                                         ; $685B
     sla a                                         ; $685D
@@ -9424,6 +9789,8 @@ DjS1_Field0A_DrawCursor::
     ld c, $57                                     ; $6864
     ld a, $7c                                     ; $6866
     call Oam_AddMeta_B01_5D2B                     ; $6868
+
+    ; The stereo of the step.
     ld e, $00                                     ; $686B
     ld hl, wSound1Stereo                          ; $686D
     ld a, [wSound1NoteCursor]                     ; $6870
@@ -9488,11 +9855,13 @@ DjS1_Field0B_StereoEdit::
 ; ================================================================================================================
 ; C
 DjS1_Field0B_SyncCursor::
+    ; Only when the field has just been entered.
     ld a, [wSound1FieldCursor]                    ; $689C
     ld hl, wSound1FieldCursor + $1                ; $689F
     cp [hl]                                       ; $68A2
     ret z                                         ; $68A3
 
+    ; A copy of the step's stereo code to work on.
     ld [hl], a                                    ; $68A4
     ld a, [wSound1NoteCursor]                     ; $68A5
     ld c, a                                       ; $68A8
@@ -9546,9 +9915,12 @@ DjS1_Field0B_Edit::
 ; ================================================================================================================
 ; C
 DjS1_Field0B_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $68D1
     ld a, $9e                                     ; $68D4
     call DjEd_DrawFieldCursor                     ; $68D6
+
+    ; The hand under the step, steady here.
     ld a, [wSound1NoteCursor]                     ; $68D9
     sla a                                         ; $68DC
     sla a                                         ; $68DE
@@ -9558,9 +9930,13 @@ DjS1_Field0B_DrawCursor::
     ld c, $57                                     ; $68E5
     ld a, $7c                                     ; $68E7
     call Oam_AddMeta_B01_5D2B                     ; $68E9
+
+    ; The note.
     ld hl, wSound1Notes                           ; $68EC
     ld a, [wSound1NoteCursor]                     ; $68EF
     call DjEd_DrawNoteStepCursor                  ; $68F2
+
+    ; The stereo sign blinks, 8 frames each way.
     ldh a, [hFrameCounter]                        ; $68F5
     srl a                                         ; $68F7
     srl a                                         ; $68F9
@@ -9615,6 +9991,7 @@ DjS1_DrawCursorAndLoopBar::
 ; ================================================================================================================
 ; C
 DjS2_RedrawWaveGraphStep::
+    ; The length; 0 is shown as an empty place.
     ld a, [wSound2WaveLen + $1]                   ; $6924
     ld bc, $5a2e                                  ; $6927
     and a                                         ; $692A
@@ -9622,6 +9999,7 @@ DjS2_RedrawWaveGraphStep::
 
     ld a, $0a                                     ; $692D
 
+    ; Modulation and loop length.
 jr_005_692f:
     add $7f                                       ; $692F
     call Oam_AddMeta_B01_5D2B                     ; $6931
@@ -9631,6 +10009,8 @@ jr_005_692f:
     call DjEd_DrawModSpeedDigits                  ; $693D
     ld a, [wLoopLengths + $1]                     ; $6940
     call DjEd_DrawLoopDigitsAndPrint              ; $6943
+
+    ; The pen beside the wave, except when its field draws it.
     ld a, [wSound2FieldCursor]                    ; $6946
     cp $00                                        ; $6949
     ret z                                         ; $694B
@@ -9670,9 +10050,12 @@ DjS2_DrawAllValues::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 0
 DjS2_Field00_WavePattern::
+    ; Cursor, value, drawing.
     call DjS2_Field00_SyncCursor                  ; $695C
     call DjS2_Field00_Edit                        ; $695F
     call DjS2_Field00_DrawCursor                  ; $6962
+
+    ; Right.
     ldh a, [hKeysNew]                             ; $6965
     bit PADB_RIGHT, a                             ; $6967
     jr z, jr_005_699c                             ; $6969
@@ -9681,6 +10064,7 @@ DjS2_Field00_WavePattern::
     cp $02                                        ; $696E
     jr nz, jr_005_6988                            ; $6970
 
+    ; With A held on the user's wave: into the wave, to draw it.
     ldh a, [hKeysHeld]                            ; $6972
     bit PADB_A, a                                 ; $6974
     jr z, jr_005_6988                             ; $6976
@@ -9692,6 +10076,7 @@ DjS2_Field00_WavePattern::
     ret                                           ; $6987
 
 
+    ; Otherwise the length.
 jr_005_6988:
     ui_sfx $01                                    ; $6988
     call DjS2_Field00_DrawMarker                  ; $698F
@@ -9702,6 +10087,7 @@ jr_005_6988:
     ret                                           ; $699B
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_699c:
     bit 7, a                                      ; $699C
     ret z                                         ; $699E
@@ -9730,11 +10116,13 @@ jr_005_699c:
 ; ================================================================================================================
 ; C
 DjS2_Field00_SyncCursor::
+    ; Only when the field has just been entered.
     ld a, [wSound2FieldCursor]                    ; $69B9
     ld hl, wSound2FieldCursor + $1                ; $69BC
     cp [hl]                                       ; $69BF
     ret z                                         ; $69C0
 
+    ; The three choices of the column in their open form, and the mark of the wave.
     ld [hl], a                                    ; $69C1
     ld a, $51                                     ; $69C2
     ld hl, $9861                                  ; $69C4
@@ -9748,6 +10136,8 @@ DjS2_Field00_SyncCursor::
     ld a, $6f                                     ; $69DA
     ld hl, $9842                                  ; $69DC
     call Vram_WriteByteSafe                       ; $69DF
+
+    ; The graph of the current wave.
     call DjSnd_BuildWaveStaging                   ; $69E2
     call DjS2_WaveRedrawStart                     ; $69E5
     ret                                           ; $69E8
@@ -9791,9 +10181,12 @@ DjS2_Field00_Edit::
 ; ================================================================================================================
 ; C
 DjS2_Field00_DrawCursor::
+    ; The frame of the field.
     ld bc, $051c                                  ; $69FF
     ld a, $a1                                     ; $6A02
     call DjEd_DrawFieldCursor                     ; $6A04
+
+    ; On the user's wave the pen blinks, 8 frames each way: it can be edited.
     ld a, [wSound2WaveLen]                        ; $6A07
     cp $02                                        ; $6A0A
     jr nz, jr_005_6a1e                            ; $6A0C
@@ -9807,11 +10200,13 @@ DjS2_Field00_DrawCursor::
     call Oam_AddMeta_B01_5D2B                     ; $6A19
     jr jr_005_6a26                                ; $6A1C
 
+    ; The pen at rest.
 jr_005_6a1e:
     ld bc, $0b31                                  ; $6A1E
     ld a, $8a                                     ; $6A21
     call Oam_AddMeta_B01_5D2B                     ; $6A23
 
+    ; 16 frames in 32: the hand beside the current choice.
 jr_005_6a26:
     ldh a, [hFrameCounter]                        ; $6A26
     bit 4, a                                      ; $6A28
@@ -9863,9 +10258,12 @@ DjS2_Field00_DrawMarker::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 1
 DjS2_Field01_WaveGrid::
+    ; Cursor, value, drawing.
     call DjS2_Field01_SyncCursor                  ; $6A51
     call DjS2_Field01_Edit                        ; $6A54
     call DjS2_Field01_DrawCursor                  ; $6A57
+
+    ; The field lasts as long as A is held, or until the cursor leaves on the left ($FF).
     ld a, [wSound2WaveCursor]                     ; $6A5A
     cp $ff                                        ; $6A5D
     jr z, jr_005_6a66                             ; $6A5F
@@ -9874,6 +10272,7 @@ DjS2_Field01_WaveGrid::
     bit PADB_A, a                                 ; $6A63
     ret nz                                        ; $6A65
 
+    ; Back to the pattern.
 jr_005_6a66:
     xor a                                         ; $6A66
     ld [wSndCursorPopFrames], a                   ; $6A67
@@ -9925,6 +10324,7 @@ DjS2_Field01_SyncCursor::
 ; ================================================================================================================
 ; C
 DjS2_Field01_Edit::
+    ; Left / Right: the sample.
     ld a, [wSound2WaveCursor]                     ; $6A8C
     ld bc, $ff1f                                  ; $6a8f: $01 $1f $ff (a number, not a RAM address: ram_exclude)
     call DjEd_StepValueA_LeftRight                ; $6A92
@@ -9934,6 +10334,7 @@ DjS2_Field01_Edit::
 
     ld [hl], a                                    ; $6A9B
 
+    ; Up / Down: its level, 0 to 15.
 jr_005_6a9c:
     ld c, a                                       ; $6A9C
     ld b, $00                                     ; $6A9D
@@ -9949,6 +10350,7 @@ jr_005_6a9c:
     cp [hl]                                       ; $6AAE
     ret z                                         ; $6AAF
 
+    ; The user's wave takes it too; its column is drawn again.
     ld [hl], a                                    ; $6AB0
     ld hl, wSound2UserWave                        ; $6AB1
     add hl, bc                                    ; $6AB4
@@ -9969,9 +10371,12 @@ jr_005_6a9c:
 ; ================================================================================================================
 ; C
 DjS2_Field01_DrawCursor::
+    ; The frame of the field.
     ld bc, $051c                                  ; $6ABA
     ld a, $a4                                     ; $6ABD
     call Oam_AddMeta_B01_5D2B                     ; $6ABF
+
+    ; 16 frames in 32: the mark of the sample, 2 pixels each.
     ldh a, [hFrameCounter]                        ; $6AC2
     bit 4, a                                      ; $6AC4
     ret z                                         ; $6AC6
@@ -10019,9 +10424,12 @@ DjS2_Field01_DrawMarker::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 2
 DjS2_Field02_Length::
+    ; Cursor, value, drawing.
     call DjS2_Field02_SyncCursor                  ; $6AE0
     call DjS2_Field02_Edit                        ; $6AE3
     call DjS2_Field02_DrawCursor                  ; $6AE6
+
+    ; Left: the pattern.
     ldh a, [hKeysNew]                             ; $6AE9
     bit PADB_LEFT, a                              ; $6AEB
     jr z, jr_005_6b00                             ; $6AED
@@ -10034,6 +10442,7 @@ DjS2_Field02_Length::
     ret                                           ; $6AFF
 
 
+    ; Right: the modulation.
 jr_005_6b00:
     bit 4, a                                      ; $6B00
     jr z, jr_005_6b15                             ; $6B02
@@ -10046,6 +10455,7 @@ jr_005_6b00:
     ret                                           ; $6B14
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_6b15:
     bit 7, a                                      ; $6B15
     ret z                                         ; $6B17
@@ -10143,9 +10553,12 @@ DjS2_Field02_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 3
 DjS2_Field03_ModDepth::
+    ; Cursor, value, drawing.
     call DjS2_Field03_SyncCursor                  ; $6B5E
     call DjS2_Field03_Edit                        ; $6B61
     call DjS2_Field03_DrawCursor                  ; $6B64
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $6B67
     bit PADB_LEFT, a                              ; $6B69
     jr z, jr_005_6b7e                             ; $6B6B
@@ -10158,6 +10571,7 @@ DjS2_Field03_ModDepth::
     ret                                           ; $6B7D
 
 
+    ; Right: the field after.
 jr_005_6b7e:
     bit 4, a                                      ; $6B7E
     jr z, jr_005_6b8f                             ; $6B80
@@ -10168,6 +10582,7 @@ jr_005_6b7e:
     ret                                           ; $6B8E
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_6b8f:
     bit 7, a                                      ; $6B8F
     ret z                                         ; $6B91
@@ -10265,9 +10680,12 @@ DjS2_Field03_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 4
 DjS2_Field04_ModSpeed::
+    ; Cursor, value, drawing.
     call DjS2_Field04_SyncCursor                  ; $6BD9
     call DjS2_Field04_Edit                        ; $6BDC
     call DjS2_Field04_DrawCursor                  ; $6BDF
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $6BE2
     bit PADB_LEFT, a                              ; $6BE4
     jr z, jr_005_6bf5                             ; $6BE6
@@ -10278,6 +10696,7 @@ DjS2_Field04_ModSpeed::
     ret                                           ; $6BF4
 
 
+    ; Right: the field after.
 jr_005_6bf5:
     bit 4, a                                      ; $6BF5
     jr z, jr_005_6c06                             ; $6BF7
@@ -10288,6 +10707,7 @@ jr_005_6bf5:
     ret                                           ; $6C05
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_6c06:
     bit 7, a                                      ; $6C06
     ret z                                         ; $6C08
@@ -10385,9 +10805,12 @@ DjS2_Field04_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 5
 DjS2_Field05_ModMode::
+    ; Cursor, value, drawing.
     call DjS2_Field05_SyncCursor                  ; $6C50
     call DjS2_Field05_Edit                        ; $6C53
     call DjS2_Field05_DrawCursor                  ; $6C56
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $6C59
     bit PADB_LEFT, a                              ; $6C5B
     jr z, jr_005_6c6f                             ; $6C5D
@@ -10399,6 +10822,7 @@ DjS2_Field05_ModMode::
     ret                                           ; $6C6E
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_6c6f:
     bit 7, a                                      ; $6C6F
     ret z                                         ; $6C71
@@ -10428,11 +10852,13 @@ jr_005_6c6f:
 ; ================================================================================================================
 ; C
 DjS2_Field05_SyncCursor::
+    ; Only when the field has just been entered; it is also noted for the way back.
     ld a, [wSound2FieldCursor]                    ; $6C8C
     ld hl, wSound2FieldCursor + $1                ; $6C8F
     cp [hl]                                       ; $6C92
     ret z                                         ; $6C93
 
+    ; The three choices of the column in their open form.
     ld [hl], a                                    ; $6C94
     ld [wSound2FieldCursor + $2], a               ; $6C95
     ld a, $55                                     ; $6C98
@@ -10479,9 +10905,12 @@ DjS2_Field05_Edit::
 ; ================================================================================================================
 ; C
 DjS2_Field05_DrawCursor::
+    ; The frame of the field.
     ld bc, $661c                                  ; $6CBE
     ld a, $98                                     ; $6CC1
     call DjEd_DrawFieldCursor                     ; $6CC3
+
+    ; 16 frames in 32: the hand beside the current choice, 8 pixels per choice.
     ldh a, [hFrameCounter]                        ; $6CC6
     bit 4, a                                      ; $6CC8
     ret z                                         ; $6CCA
@@ -10535,9 +10964,12 @@ DjS2_Field05_DrawMarker::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 6
 DjS2_Field06_LoopLength::
+    ; Cursor, value, drawing.
     call DjS2_Field06_SyncCursor                  ; $6CF1
     call DjS2_Field06_Edit                        ; $6CF4
     call DjS2_Field06_DrawCursor                  ; $6CF7
+
+    ; Up: back to the field the cursor came from.
     ldh a, [hKeysNew]                             ; $6CFA
     bit PADB_UP, a                                ; $6CFC
     jr z, jr_005_6d12                             ; $6CFE
@@ -10550,6 +10982,7 @@ DjS2_Field06_LoopLength::
     ret                                           ; $6D11
 
 
+    ; Down: the notes.
 jr_005_6d12:
     bit 7, a                                      ; $6D12
     ret z                                         ; $6D14
@@ -10645,9 +11078,12 @@ DjS2_Field06_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjS2 field cursor value 7
 DjS2_Field07_NoteGrid::
+    ; Cursor, step, drawing.
     call DjS2_Field07_SyncCursor                  ; $6D62
     call DjS2_Field07_Edit                        ; $6D65
     call DjS2_Field07_DrawCursor                  ; $6D68
+
+    ; Up: the loop length.
     ldh a, [hKeysNew]                             ; $6D6B
     bit PADB_UP, a                                ; $6D6D
     jr z, jr_005_6d82                             ; $6D6F
@@ -10660,6 +11096,7 @@ DjS2_Field07_NoteGrid::
     ret                                           ; $6D81
 
 
+    ; Start: the stereo of the step.
 jr_005_6d82:
     bit 3, a                                      ; $6D82
     jr z, jr_005_6d93                             ; $6D84
@@ -10670,6 +11107,7 @@ jr_005_6d82:
     ret                                           ; $6D92
 
 
+    ; A: its note.
 jr_005_6d93:
     bit 0, a                                      ; $6D93
     ret z                                         ; $6D95
@@ -10715,9 +11153,12 @@ DjS2_Field07_SyncCursor::
 ; ================================================================================================================
 ; C
 DjS2_Field07_Edit::
+    ; Left / Right: the step, 0 to 15.
     ld a, [wSound2NoteCursor]                     ; $6DAD
     ld bc, $000f                                  ; $6DB0
     call DjEd_StepLeftRight                       ; $6DB3
+
+    ; Down: its note is removed.
     ld [wSound2NoteCursor], a                     ; $6DB6
     ld a, [wSound2NoteCursor]                     ; $6DB9
     ld c, a                                       ; $6DBC
@@ -10750,9 +11191,12 @@ DjS2_Field07_Edit::
 ; ================================================================================================================
 ; C
 DjS2_Field07_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $6DD4
     ld a, $9e                                     ; $6DD7
     call DjEd_DrawFieldCursor                     ; $6DD9
+
+    ; The hand under the step, 16 frames in 32.
     ldh a, [hFrameCounter]                        ; $6DDC
     bit 4, a                                      ; $6DDE
     jr z, jr_005_6df5                             ; $6DE0
@@ -10767,6 +11211,7 @@ DjS2_Field07_DrawCursor::
     ld a, $7c                                     ; $6DF0
     call Oam_AddMeta_B01_5D2B                     ; $6DF2
 
+    ; The step's own marks: note, name, stereo.
 jr_005_6df5:
     ld a, [wSound2NoteCursor]                     ; $6DF5
     call DjEd_DrawNoteMarker                      ; $6DF8
@@ -10840,6 +11285,7 @@ DjS2_Field08_SyncCursor::
 ; ================================================================================================================
 ; C
 DjS2_Field08_Edit::
+    ; Left / Right: the note of the step, 0 to $25.
     ld a, [wSound2NoteCursor]                     ; $6E38
     ld c, a                                       ; $6E3B
     ld b, $00                                     ; $6E3C
@@ -10849,6 +11295,8 @@ DjS2_Field08_Edit::
     ld a, [hl]                                    ; $6E45
     push hl                                       ; $6E46
     call DjEd_StepLeftRight                       ; $6E47
+
+    ; A new one is stored and shown.
     pop hl                                        ; $6E4A
     cp [hl]                                       ; $6E4B
     ret z                                         ; $6E4C
@@ -10872,9 +11320,12 @@ DjS2_Field08_Edit::
 ; ================================================================================================================
 ; C
 DjS2_Field08_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $6E52
     ld a, $9e                                     ; $6E55
     call DjEd_DrawFieldCursor                     ; $6E57
+
+    ; The note; it blinks while no direction is held.
     ld hl, wSound2Notes                           ; $6E5A
     ld a, [wSound2NoteCursor]                     ; $6E5D
     call DjEd_DrawNoteStepCursor                  ; $6E60
@@ -10883,6 +11334,8 @@ DjS2_Field08_DrawCursor::
     ld hl, wSound2Notes                           ; $6E67
     ld a, [wSound2NoteCursor]                     ; $6E6A
     call z, DjEd_DrawNoteCursorBlink              ; $6E6D
+
+    ; The hand under the step, steady here.
     ld a, [wSound2NoteCursor]                     ; $6E70
     sla a                                         ; $6E73
     sla a                                         ; $6E75
@@ -10892,6 +11345,8 @@ DjS2_Field08_DrawCursor::
     ld c, $57                                     ; $6E7C
     ld a, $7c                                     ; $6E7E
     call Oam_AddMeta_B01_5D2B                     ; $6E80
+
+    ; The stereo of the step.
     ld e, $00                                     ; $6E83
     ld hl, wSound2Stereo                          ; $6E85
     ld a, [wSound2NoteCursor]                     ; $6E88
@@ -10956,11 +11411,13 @@ DjS2_Field09_StereoEdit::
 ; ================================================================================================================
 ; C
 DjS2_Field09_SyncCursor::
+    ; Only when the field has just been entered.
     ld a, [wSound2FieldCursor]                    ; $6EB4
     ld hl, wSound2FieldCursor + $1                ; $6EB7
     cp [hl]                                       ; $6EBA
     ret z                                         ; $6EBB
 
+    ; A copy of the step's stereo code to work on.
     ld [hl], a                                    ; $6EBC
     ld a, [wSound2NoteCursor]                     ; $6EBD
     ld c, a                                       ; $6EC0
@@ -11014,9 +11471,12 @@ DjS2_Field09_Edit::
 ; ================================================================================================================
 ; C
 DjS2_Field09_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $6EE9
     ld a, $9e                                     ; $6EEC
     call DjEd_DrawFieldCursor                     ; $6EEE
+
+    ; The hand under the step, steady here.
     ld a, [wSound2NoteCursor]                     ; $6EF1
     sla a                                         ; $6EF4
     sla a                                         ; $6EF6
@@ -11026,9 +11486,13 @@ DjS2_Field09_DrawCursor::
     ld c, $57                                     ; $6EFD
     ld a, $7c                                     ; $6EFF
     call Oam_AddMeta_B01_5D2B                     ; $6F01
+
+    ; The note.
     ld hl, wSound2Notes                           ; $6F04
     ld a, [wSound2NoteCursor]                     ; $6F07
     call DjEd_DrawNoteStepCursor                  ; $6F0A
+
+    ; The stereo sign blinks, 8 frames each way.
     ldh a, [hFrameCounter]                        ; $6F0D
     srl a                                         ; $6F0F
     srl a                                         ; $6F11
@@ -11098,6 +11562,7 @@ DjS2_WaveRedrawStart::
 ; ================================================================================================================
 ; C: 8 columns per frame
 DjS2_WaveRedrawColumns::
+    ; Four phases, from the last 8 samples to the first.
     ld a, [wWaveGraphPhase]                       ; $6F42
     and a                                         ; $6F45
     ret z                                         ; $6F46
@@ -11113,6 +11578,7 @@ DjS2_WaveRedrawColumns::
     add hl, bc                                    ; $6F57
     ld b, $08                                     ; $6F58
 
+    ; One column per sample.
 jr_005_6f5a:
     ld a, [hl+]                                   ; $6F5A
     push bc                                       ; $6F5B
@@ -11137,6 +11603,7 @@ jr_005_6f5a:
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjS2_WaveGraphColumn::
+    ; Two pixels per sample, 4 samples per tile: the tile is C / 4, on two rows of 4. Falls through to the 15 levels.
     push hl                                       ; $6F65
     push af                                       ; $6F66
     ld a, c                                       ; $6F67
@@ -11278,6 +11745,7 @@ DjS2_WaveGraphColumn_Tbl6FC9::
 ; ================================================================================================================
 ; C: copies the wave graph to VRAM $9200 / $9300
 DjS2_WaveGraphToVram::
+    ; Two frames of copying, so that each fits in a frame.
     ld a, [wWaveRedrawCountdown]                  ; $6FCD
     and a                                         ; $6FD0
     ret z                                         ; $6FD1
@@ -11286,6 +11754,7 @@ DjS2_WaveGraphToVram::
     ld [wWaveRedrawCountdown], a                  ; $6FD3
     jr nz, jr_005_6ff5                            ; $6FD6
 
+    ; The last one: the bottom half.
     ld a, $00                                     ; $6FD8
     ld hl, wLevelTileStaging + $100               ; $6FDA
     ld de, $9200                                  ; $6FDD
@@ -11299,10 +11768,12 @@ DjS2_WaveGraphToVram::
     ret                                           ; $6FF4
 
 
+    ; The one before.
 jr_005_6ff5:
     cp $01                                        ; $6FF5
     ret nz                                        ; $6FF7
 
+    ; The top half.
     ld a, $00                                     ; $6FF8
     ld hl, wLevelTileStaging                      ; $6FFA
     ld de, $9000                                  ; $6FFD
@@ -11353,9 +11824,12 @@ DjNs_DrawAllValues::
 ; ================================================================================================================
 ; C: handler of the DjNs field cursor value 0
 DjNs_Field00_EnvDir::
+    ; Cursor, value, drawing.
     call DjNs_Field00_SyncCursor                  ; $702E
     call DjNs_Field00_Edit                        ; $7031
     call DjNs_Field00_DrawCursor                  ; $7034
+
+    ; Right: the volume.
     ldh a, [hKeysNew]                             ; $7037
     bit PADB_RIGHT, a                             ; $7039
     jr z, jr_005_704a                             ; $703B
@@ -11366,6 +11840,7 @@ DjNs_Field00_EnvDir::
     ret                                           ; $7049
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_704a:
     bit 7, a                                      ; $704A
     ret z                                         ; $704C
@@ -11440,9 +11915,12 @@ DjNs_Field00_Edit::
 ; ================================================================================================================
 ; C
 DjNs_Field00_DrawCursor::
+    ; The frame of the field.
     ld bc, $1c1c                                  ; $7086
     ld a, $95                                     ; $7089
     call DjEd_DrawFieldCursor                     ; $708B
+
+    ; 16 frames in 32: the hand beside the current choice, 4 pixels per choice.
     ldh a, [hFrameCounter]                        ; $708E
     bit 4, a                                      ; $7090
     ret z                                         ; $7092
@@ -11473,9 +11951,12 @@ DjNs_Field00_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjNs field cursor value 1
 DjNs_Field01_Volume::
+    ; Cursor, value, drawing.
     call DjNs_Field01_SyncCursor                  ; $70A5
     call DjNs_Field01_Edit                        ; $70A8
     call DjNs_Field01_DrawCursor                  ; $70AB
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $70AE
     bit PADB_LEFT, a                              ; $70B0
     jr z, jr_005_70c1                             ; $70B2
@@ -11486,6 +11967,7 @@ DjNs_Field01_Volume::
     ret                                           ; $70C0
 
 
+    ; Right: the field after.
 jr_005_70c1:
     bit 4, a                                      ; $70C1
     jr z, jr_005_70d2                             ; $70C3
@@ -11496,6 +11978,7 @@ jr_005_70c1:
     ret                                           ; $70D1
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_70d2:
     bit 7, a                                      ; $70D2
     ret z                                         ; $70D4
@@ -11595,9 +12078,12 @@ DjNs_Field01_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjNs field cursor value 2
 DjNs_Field02_EnvPeriod::
+    ; Cursor, value, drawing.
     call DjNs_Field02_SyncCursor                  ; $711C
     call DjNs_Field02_Edit                        ; $711F
     call DjNs_Field02_DrawCursor                  ; $7122
+
+    ; Left: the field before.
     ldh a, [hKeysNew]                             ; $7125
     bit PADB_LEFT, a                              ; $7127
     jr z, jr_005_7138                             ; $7129
@@ -11608,6 +12094,7 @@ DjNs_Field02_EnvPeriod::
     ret                                           ; $7137
 
 
+    ; Right: the field after.
 jr_005_7138:
     bit 4, a                                      ; $7138
     jr z, jr_005_7149                             ; $713A
@@ -11618,6 +12105,7 @@ jr_005_7138:
     ret                                           ; $7148
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_7149:
     bit 7, a                                      ; $7149
     ret z                                         ; $714B
@@ -11719,9 +12207,12 @@ DjNs_Field02_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjNs field cursor value 3
 DjNs_Field03_Gate::
+    ; Cursor, value, drawing.
     call DjNs_Field03_SyncCursor                  ; $7196
     call DjNs_Field03_Edit                        ; $7199
     call DjNs_Field03_DrawCursor                  ; $719C
+
+    ; Left: the envelope period.
     ldh a, [hKeysNew]                             ; $719F
     bit PADB_LEFT, a                              ; $71A1
     jr z, jr_005_71b2                             ; $71A3
@@ -11732,6 +12223,7 @@ DjNs_Field03_Gate::
     ret                                           ; $71B1
 
 
+    ; Down: the loop length; this field is remembered for the way back.
 jr_005_71b2:
     bit 7, a                                      ; $71B2
     ret z                                         ; $71B4
@@ -11833,9 +12325,12 @@ DjNs_Field03_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjNs field cursor value 4
 DjNs_Field04_LoopLength::
+    ; Cursor, value, drawing.
     call DjNs_Field04_SyncCursor                  ; $71FF
     call DjNs_Field04_Edit                        ; $7202
     call DjNs_Field04_DrawCursor                  ; $7205
+
+    ; Up: back to the field the cursor came from.
     ldh a, [hKeysNew]                             ; $7208
     bit PADB_UP, a                                ; $720A
     jr z, jr_005_7220                             ; $720C
@@ -11848,6 +12343,7 @@ DjNs_Field04_LoopLength::
     ret                                           ; $721F
 
 
+    ; Down: the notes.
 jr_005_7220:
     bit 7, a                                      ; $7220
     ret z                                         ; $7222
@@ -11944,9 +12440,12 @@ DjNs_Field04_DrawCursor::
 ; ================================================================================================================
 ; C: handler of the DjNs field cursor value 5
 DjNs_Field05_NoteGrid::
+    ; Cursor, step, drawing.
     call DjNs_Field05_SyncCursor                  ; $7273
     call DjNs_Field05_Edit                        ; $7276
     call DjNs_Field05_DrawCursor                  ; $7279
+
+    ; Up: the loop length.
     ldh a, [hKeysNew]                             ; $727C
     bit PADB_UP, a                                ; $727E
     jr z, jr_005_7293                             ; $7280
@@ -11959,6 +12458,7 @@ DjNs_Field05_NoteGrid::
     ret                                           ; $7292
 
 
+    ; Start: the stereo of the step.
 jr_005_7293:
     bit 3, a                                      ; $7293
     jr z, jr_005_72a4                             ; $7295
@@ -11969,6 +12469,7 @@ jr_005_7293:
     ret                                           ; $72A3
 
 
+    ; A: its note.
 jr_005_72a4:
     bit 0, a                                      ; $72A4
     ret z                                         ; $72A6
@@ -12014,9 +12515,12 @@ DjNs_Field05_SyncCursor::
 ; ================================================================================================================
 ; C
 DjNs_Field05_Edit::
+    ; Left / Right: the step, 0 to 15.
     ld a, [wNoiseNoteCursor]                      ; $72BE
     ld bc, $000f                                  ; $72C1
     call DjEd_StepLeftRight                       ; $72C4
+
+    ; Down: its note is removed.
     ld [wNoiseNoteCursor], a                      ; $72C7
     ld a, [wNoiseNoteCursor]                      ; $72CA
     ld c, a                                       ; $72CD
@@ -12049,9 +12553,12 @@ DjNs_Field05_Edit::
 ; ================================================================================================================
 ; C
 DjNs_Field05_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $72E5
     ld a, $9e                                     ; $72E8
     call DjEd_DrawFieldCursor                     ; $72EA
+
+    ; The hand under the step, 16 frames in 32.
     ldh a, [hFrameCounter]                        ; $72ED
     bit 4, a                                      ; $72EF
     jr z, jr_005_7306                             ; $72F1
@@ -12066,6 +12573,7 @@ DjNs_Field05_DrawCursor::
     ld a, $7c                                     ; $7301
     call Oam_AddMeta_B01_5D2B                     ; $7303
 
+    ; The step's own marks: note, name, stereo, width.
 jr_005_7306:
     ld a, [wNoiseNoteCursor]                      ; $7306
     call DjEd_DrawNoteMarker                      ; $7309
@@ -12143,6 +12651,7 @@ DjNs_Field06_SyncCursor::
 ; ================================================================================================================
 ; C
 DjNs_Field06_Edit::
+    ; Left / Right: the note of the step, 0 to $25.
     ld a, [wNoiseNoteCursor]                      ; $7354
     ld c, a                                       ; $7357
     ld b, $00                                     ; $7358
@@ -12159,6 +12668,7 @@ DjNs_Field06_Edit::
     ld [hl], a                                    ; $736A
     call DjNs_Field06_DrawMarker                  ; $736B
 
+    ; Up / Down: its width flag, bit 4 of the stereo byte.
 jr_005_736e:
     ld a, [wNoiseNoteCursor]                      ; $736E
     ld c, a                                       ; $7371
@@ -12176,6 +12686,7 @@ jr_005_736e:
     cp e                                          ; $7386
     ret z                                         ; $7387
 
+    ; The stereo code in the low nibble is kept.
     swap a                                        ; $7388
     ld e, a                                       ; $738A
     ld a, [hl]                                    ; $738B
@@ -12199,9 +12710,12 @@ jr_005_736e:
 ; ================================================================================================================
 ; C
 DjNs_Field06_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $7391
     ld a, $9e                                     ; $7394
     call DjEd_DrawFieldCursor                     ; $7396
+
+    ; The note; it blinks while no direction is held.
     ld hl, wNoiseNotes                            ; $7399
     ld a, [wNoiseNoteCursor]                      ; $739C
     call DjEd_DrawNoteStepCursor                  ; $739F
@@ -12210,6 +12724,8 @@ DjNs_Field06_DrawCursor::
     ld hl, wNoiseNotes                            ; $73A6
     ld a, [wNoiseNoteCursor]                      ; $73A9
     call z, DjEd_DrawNoteCursorBlink              ; $73AC
+
+    ; The hand under the step, steady here.
     ld a, [wNoiseNoteCursor]                      ; $73AF
     sla a                                         ; $73B2
     sla a                                         ; $73B4
@@ -12219,6 +12735,8 @@ DjNs_Field06_DrawCursor::
     ld c, $57                                     ; $73BB
     ld a, $7c                                     ; $73BD
     call Oam_AddMeta_B01_5D2B                     ; $73BF
+
+    ; Stereo and width of the step.
     ld e, $00                                     ; $73C2
     ld hl, wNoiseStereoWidth                      ; $73C4
     ld a, [wNoiseNoteCursor]                      ; $73C7
@@ -12287,11 +12805,13 @@ DjNs_Field07_StereoEdit::
 ; ================================================================================================================
 ; C
 DjNs_Field07_SyncCursor::
+    ; Only when the field has just been entered.
     ld a, [wNoiseFieldCursor]                     ; $73FE
     ld hl, wNoiseFieldCursor + $1                 ; $7401
     cp [hl]                                       ; $7404
     ret z                                         ; $7405
 
+    ; A copy of the step's stereo code to work on.
     ld [hl], a                                    ; $7406
     ld a, [wNoiseNoteCursor]                      ; $7407
     ld c, a                                       ; $740A
@@ -12318,9 +12838,12 @@ DjNs_Field07_SyncCursor::
 ; ================================================================================================================
 ; C
 DjNs_Field07_Edit::
+    ; Left / Right: the stereo code, 0 to 2.
     ld a, [wNoiseStereoEdit]                      ; $7418
     ld bc, $0002                                  ; $741B
     call DjEd_StepLeftRight                       ; $741E
+
+    ; Stored under the width flag, which is kept.
     ld [wNoiseStereoEdit], a                      ; $7421
     ld a, [wNoiseNoteCursor]                      ; $7424
     ld c, a                                       ; $7427
@@ -12351,9 +12874,12 @@ DjNs_Field07_Edit::
 ; ================================================================================================================
 ; C
 DjNs_Field07_DrawCursor::
+    ; The frame of the field.
     ld bc, $0557                                  ; $7439
     ld a, $9e                                     ; $743C
     call DjEd_DrawFieldCursor                     ; $743E
+
+    ; The hand under the step, steady here.
     ld a, [wNoiseNoteCursor]                      ; $7441
     sla a                                         ; $7444
     sla a                                         ; $7446
@@ -12363,9 +12889,13 @@ DjNs_Field07_DrawCursor::
     ld c, $57                                     ; $744D
     ld a, $7c                                     ; $744F
     call Oam_AddMeta_B01_5D2B                     ; $7451
+
+    ; The note.
     ld hl, wNoiseNotes                            ; $7454
     ld a, [wNoiseNoteCursor]                      ; $7457
     call DjEd_DrawNoteStepCursor                  ; $745A
+
+    ; The stereo sign blinks, 8 frames each way,
     ldh a, [hFrameCounter]                        ; $745D
     srl a                                         ; $745F
     srl a                                         ; $7461
@@ -12375,6 +12905,8 @@ DjNs_Field07_DrawCursor::
     ld hl, wNoiseStereoWidth                      ; $7468
     ld a, [wNoiseNoteCursor]                      ; $746B
     call DjEd_DrawNoteColumn                      ; $746E
+
+    ; and the width sign with it.
     ldh a, [hFrameCounter]                        ; $7471
     srl a                                         ; $7473
     srl a                                         ; $7475
@@ -12470,6 +13002,7 @@ Mode20_StateTable::
 ; ================================================================================================================
 ; C: character / music pick menu
 Mode20_State00_MenuInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $74BF
     ldh [hLcdcShadow], a                          ; $74C1
     ld a, DMGPAL_0123_NORMAL                      ; $74C3
@@ -12482,6 +13015,8 @@ Mode20_State00_MenuInit::
     ldh [hScyShadow], a                           ; $74D3
     ld [wMenuRow], a                              ; $74D5
     ldh [hFarcallAArg], a                         ; $74D8
+
+    ; With a Game Face, it is the juggler offered first.
     farcall GameFace_LoadTiles_Far                ; $74DA
     ld a, [wGamefacePresent]                      ; $74E2
     and a                                         ; $74E5
@@ -12490,6 +13025,7 @@ Mode20_State00_MenuInit::
     ld a, $02                                     ; $74E8
     ld [wPickCharacter], a                        ; $74EA
 
+    ; The menu's tiles and map.
 jr_005_74ed:
     farcopy Mem_CopyFromBank, Gfx_1A_6400_Mode20_State00_MenuInit, $9000, $0800 ; $74ED
     farcopy Mem_CopyFromBank, Gfx_1A_6C00_Mode20_State00_MenuInit, $8800, $0800 ; $74FB
@@ -12498,6 +13034,8 @@ jr_005_74ed:
     screen_on                                     ; $7525
     xor a                                         ; $752E
     call Ball_DrawMenuBall                        ; $752F
+
+    ; Music and fade in.
     play_music MUSIC_BALL_MENU                    ; $7532
     call Pal_FadeIn                               ; $7539
     next_state                                    ; $753C
@@ -12518,6 +13056,7 @@ jr_005_74ed:
 ; ================================================================================================================
 ; C
 Mode20_State01_Menu::
+    ; Rows, cursor, animations.
     call Ball_MenuInput                           ; $7541
     call Ball_MenuDrawCursor                      ; $7544
     call Ball_MenuAnimA                           ; $7547
@@ -12528,6 +13067,7 @@ Mode20_State01_Menu::
     bit PADB_A, a                                 ; $7553
     jr z, jr_005_7574                             ; $7555
 
+    ; A: the choice blinks, then the game; the mode it was started from is kept for the way back.
     play_sfx1 SFX1_CHOOSE_D                       ; $7557
     ld a, $01                                     ; $755E
     call Ball_MenuBlinkSelection                  ; $7560
@@ -12538,6 +13078,7 @@ Mode20_State01_Menu::
     ret                                           ; $7573
 
 
+    ; B: it blinks too, then the main menu.
 jr_005_7574:
     bit 1, a                                      ; $7574
     ret z                                         ; $7576
@@ -12565,6 +13106,7 @@ jr_005_7574:
 ; ================================================================================================================
 ; C
 Ball_MenuInput::
+    ; Up: row 0. Down: row 1.
     ldh a, [hKeysNew]                             ; $7594
     bit PADB_UP, a                                ; $7596
     jr z, jr_005_759d                             ; $7598
@@ -12578,6 +13120,7 @@ jr_005_759d:
 
     ld a, $01                                     ; $75A1
 
+    ; A new row is drawn.
 jr_005_75a3:
     ld hl, wMenuRow                               ; $75A3
     cp [hl]                                       ; $75A6
@@ -12587,6 +13130,7 @@ jr_005_75a3:
     play_sfx1 SFX1_MENU_CHOOSE                    ; $75AA
     call Ball_MenuLoadRow                         ; $75B1
 
+    ; The value of the row; the last one is row + 1.
 jr_005_75b4:
     ld a, [wMenuRow]                              ; $75B4
     ld c, a                                       ; $75B7
@@ -12606,6 +13150,7 @@ jr_005_75b4:
     dec a                                         ; $75C9
     jr jr_005_75d2                                ; $75CA
 
+    ; Left was one down, Right is one up.
 jr_005_75cc:
     bit 4, b                                      ; $75CC
     ret z                                         ; $75CE
@@ -12615,6 +13160,7 @@ jr_005_75cc:
 
     inc a                                         ; $75D1
 
+    ; Stored and heard.
 jr_005_75d2:
     ld [hl], a                                    ; $75D2
     play_sfx1 SFX1_KEY_LEFT_RIGHT                 ; $75D3
@@ -12634,6 +13180,7 @@ jr_005_75d2:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuDrawCursor::
+    ; Three places per row; shown 8 frames in 16.
     ld a, [wMenuRow]                              ; $75DB
     ld c, a                                       ; $75DE
     ld b, $00                                     ; $75DF
@@ -12700,6 +13247,7 @@ Ball_MenuAnimate::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimB::
+    ; This picture moves only when its row (0) is chosen.
     ld a, [wMenuRow]                              ; $7615
     and a                                         ; $7618
     jr z, jr_005_7621                             ; $7619
@@ -12708,6 +13256,7 @@ Ball_MenuAnimB::
     ld [wMenuAnimBPhase], a                       ; $761C
     jr jr_005_763a                                ; $761F
 
+    ; 4 frames per picture, 4 pictures.
 jr_005_7621:
     ld a, [wMenuAnimBTick]                        ; $7621
     inc a                                         ; $7624
@@ -12729,6 +13278,7 @@ jr_005_7636:
     inc a                                         ; $7636
     ld [wMenuAnimBTick], a                        ; $7637
 
+    ; At the place of the chosen music.
 jr_005_763a:
     ld a, [wPickMusic]                            ; $763A
     sla a                                         ; $763D
@@ -12787,6 +13337,7 @@ Ball_MenuAnimB_Tbl765E::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimC::
+    ; This picture moves only when its row (1) is chosen.
     ld a, [wMenuRow]                              ; $7662
     and a                                         ; $7665
     jr nz, jr_005_766e                            ; $7666
@@ -12795,6 +13346,7 @@ Ball_MenuAnimC::
     ld [wMenuAnimCPhase], a                       ; $7669
     jr jr_005_7687                                ; $766C
 
+    ; 4 frames per picture, 4 pictures.
 jr_005_766e:
     ld a, [wMenuAnimCTick]                        ; $766E
     inc a                                         ; $7671
@@ -12816,6 +13368,7 @@ jr_005_7683:
     inc a                                         ; $7683
     ld [wMenuAnimCTick], a                        ; $7684
 
+    ; At the place of the chosen face.
 jr_005_7687:
     ld a, [wPickCharacter]                        ; $7687
     sla a                                         ; $768A
@@ -12874,6 +13427,7 @@ Ball_MenuAnimC_Tbl76AB::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 5 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_MenuAnimA::
+    ; 3 frames per picture, 12 pictures.
     ld a, [wMenuAnimATick]                        ; $76AF
     inc a                                         ; $76B2
     cp $03                                        ; $76B3
@@ -12890,6 +13444,7 @@ jr_005_76c0:
     ld [wMenuAnimAPhase], a                       ; $76C0
     xor a                                         ; $76C3
 
+    ; At the place of the current row.
 jr_005_76c4:
     inc a                                         ; $76C4
     ld [wMenuAnimATick], a                        ; $76C5
@@ -12969,12 +13524,16 @@ Ball_MenuBlinkSelection::
     ldh [hScratchA], a                            ; $76FF
     call Oam_HideUnused                           ; $7701
     rst Rst08_WaitVBlank                          ; $7704
+
+    ; Three rounds.
     ld b, $03                                     ; $7705
 
+    ; First at rest, then the picture given in A.
 jr_005_7707:
     ld d, $00                                     ; $7707
     ld c, $02                                     ; $7709
 
+    ; Each round is one frame shorter than the last: the blinking gets faster.
 jr_005_770b:
     push bc                                       ; $770B
     ld a, b                                       ; $770C
@@ -13043,11 +13602,14 @@ jr_005_773c:
 ; ================================================================================================================
 ; C
 Mode20_State02_GameSetup::
+    ; Display and palettes.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $774B
     ldh [hLcdcShadow], a                          ; $774D
     ld a, DMGPAL_0123_NORMAL                      ; $774F
     ld [wPaletteTarget], a                        ; $7751
     ld [wPaletteTarget + $1], a                   ; $7754
+
+    ; The scroll of the three bands.
     ld a, $d2                                     ; $7757
     ld [wPaletteTarget + $2], a                   ; $7759
     ld a, $00                                     ; $775C
@@ -13060,12 +13622,16 @@ Mode20_State02_GameSetup::
     ld a, $98                                     ; $7769
     ldh [hScyBand2], a                            ; $776B
     ldh [hFarcallAArg], a                         ; $776D
+
+    ; The best score, the tiles, the two maps, the juggler.
     farcall Counters_Load_Far                     ; $776F
     farcopy Mem_CopyFromBank, Gfx_1D_5D00_Mode20_State02_GameSetup, $8000, $0d80 ; $7777
     farcopy Mem_CopyFromBank, Map_22_7740_Mode20_State02_GameSetup, $9800, $0400 ; $7785
     farcopy Mem_CopyFromBank, Map_22_5F40_Mode20_State02_GameSetup, $9c00, $0400 ; $7793
     ldh [hFarcallAArg], a                         ; $77A1
     farcall GameFace_LoadTiles_Far                ; $77A3
+
+    ; The raster split at line $27.
     call Ball_LoadCharacterGfx                    ; $77AB
     ld a, $27                                     ; $77AE
     ldh [hLycShadowSplit1], a                     ; $77B0
@@ -13076,6 +13642,8 @@ Mode20_State02_GameSetup::
     set 1, [hl]                                   ; $77BC
     ld a, $05                                     ; $77BE
     ldh [hStatHandlerIndex], a                    ; $77C0
+
+    ; The LCD on, the scores.
     screen_on                                     ; $77C2
     call Ball_DrawHud                             ; $77CB
     next_state                                    ; $77CE
@@ -13135,6 +13703,7 @@ Mode20_State03_GameStart_Tbl77F2::
 ; ================================================================================================================
 ; C
 Mode20_State04_Play::
+    ; One frame: balls first, then the juggler, then the catches.
     call Ball_DrawHud                             ; $77F6
     call Ball_StepObjects                         ; $77F9
     call Ball_PlayerInput                         ; $77FC
@@ -13144,6 +13713,8 @@ Mode20_State04_Play::
     call Ball_PoseScroll                          ; $7808
     call Ball_DrawObjects                         ; $780B
     call Ball_Collide                             ; $780E
+
+    ; Start: the pause.
     ldh a, [hKeysNew]                             ; $7811
     bit PADB_START, a                             ; $7813
     ret z                                         ; $7815
@@ -13169,9 +13740,12 @@ Mode20_State04_Play::
 ; ================================================================================================================
 ; C: input from the demo / autopilot (7DCC)
 Mode20_State05_PlayDemo::
+    ; The real keys are kept aside: the demo writes its own.
     ldh a, [hKeysNew]                             ; $7830
     push af                                       ; $7832
     call Ball_DemoInput                           ; $7833
+
+    ; One frame of the game.
     call Ball_DrawHud                             ; $7836
     call Ball_StepObjects                         ; $7839
     call Ball_PlayerInput                         ; $783C
@@ -13181,6 +13755,8 @@ Mode20_State05_PlayDemo::
     call Ball_PoseScroll                          ; $7848
     call Ball_DrawObjects                         ; $784B
     call Ball_Collide                             ; $784E
+
+    ; A real key: a new game.
     pop af                                        ; $7851
     bit 1, a                                      ; $7852
     jr z, jr_005_7863                             ; $7854
@@ -13284,6 +13860,7 @@ jr_005_78ba:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Mode20_State07_Pause::
+    ; Nothing moves.
     call Ball_DrawHud                             ; $78DA
     call Ball_DrawPlayer                          ; $78DD
     call Ball_DrawPauseText                       ; $78E0
@@ -13294,6 +13871,7 @@ Mode20_State07_Pause::
     bit PADB_START, a                             ; $78E9
     jr z, jr_005_7909                             ; $78EB
 
+    ; A or Start: the music again, on with the game.
 jr_005_78ed:
     play_sfx1 SFX1_KEY_START                      ; $78ED
     ld bc, $000a                                  ; $78F4
@@ -13305,6 +13883,7 @@ jr_005_78ed:
     ret                                           ; $7908
 
 
+    ; B: out.
 jr_005_7909:
     bit 1, a                                      ; $7909
     ret z                                         ; $790B
@@ -13371,6 +13950,7 @@ jr_005_7945:
 ; ================================================================================================================
 ; C
 Mode20_State09_ResultInit::
+    ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BLK01 | LCDCF_OBJON | LCDCF_BGON ; $794B
     ldh [hLcdcShadow], a                          ; $794D
     ld a, DMGPAL_0123_NORMAL                      ; $794F
@@ -13381,6 +13961,8 @@ Mode20_State09_ResultInit::
     xor a                                         ; $795C
     ldh [hScxShadow], a                           ; $795D
     ldh [hScyShadow], a                           ; $795F
+
+    ; The result screen.
     farcopy Mem_CopyFromBank, Gfx_1B_5100_Ball_LoseScreen_Tiles, $8000, $1000 ; $7961
     farcopy Mem_CopyFromBank, Map_23_4CC0_Ball_LoseScreen_Map, $9800, $0400 ; $796F
     screen_on                                     ; $797D
@@ -13430,6 +14012,7 @@ jr_005_79a6:
 ; ================================================================================================================
 ; C
 Mode20_State0B_ResultLeave::
+    ; A: another game.
     screen_off                                    ; $79B2
     ld a, [wAbResult]                             ; $79B8
     bit 0, a                                      ; $79BB
@@ -13439,6 +14022,7 @@ Mode20_State0B_ResultLeave::
     ret                                           ; $79C4
 
 
+    ; B: back to the mode that opened the game,
 jr_005_79c5:
     ld a, [wMode20Caller]                         ; $79C5
     cp MODE_SHUTTERBUG_MAGIC                      ; $79C8
@@ -13448,6 +14032,7 @@ jr_005_79c5:
     set_state STATE_20_MENU                       ; $79CF
     jr jr_005_79db                                ; $79D4
 
+    ; or to its own menu.
 jr_005_79d6:
     set_state STATE_20_MENU_INIT                  ; $79D6
 
@@ -13467,6 +14052,7 @@ jr_005_79db:
 ; ================================================================================================================
 ; C: score; positions; directions; speed
 Ball_ResetGame::
+    ; Ball 1 goes down; pose, places, speed and score at 0.
     ld a, $ff                                     ; $79DC
     ld [wBallDir + $1], a                         ; $79DE
     inc a                                         ; $79E1
@@ -13479,11 +14065,15 @@ Ball_ResetGame::
     ld [wBallScoreBcd], a                         ; $79F4
     ld [wBallScoreBcd + $1], a                    ; $79F7
     ld [wBallBlinkCounter], a                     ; $79FA
+
+    ; Balls 0 and 2 go up; the juggler in the middle.
     inc a                                         ; $79FD
     ld [wBallDir], a                              ; $79FE
     ld [wBallDir + $2], a                         ; $7A01
     ld [wBallBlinkPhase], a                       ; $7A04
     ld [wBallPlayerPos], a                        ; $7A07
+
+    ; Ball 1 starts high, so that the balls do not fall together.
     ld a, $09                                     ; $7A0A
     ld [wBallPos + $1], a                         ; $7A0C
     ret                                           ; $7A0F
@@ -13501,6 +14091,7 @@ Ball_ResetGame::
 ; ================================================================================================================
 ; C
 Ball_PlayerInput::
+    ; Left or B.
     ld a, [wBallPlayerPos]                        ; $7A10
     ld hl, hKeysNew                               ; $7A13
     bit 5, [hl]                                   ; $7A16
@@ -13517,6 +14108,7 @@ jr_005_7a1e:
     dec a                                         ; $7A27
     jr jr_005_7a3c                                ; $7A28
 
+    ; Right or A.
 jr_005_7a2a:
     bit 4, [hl]                                   ; $7A2A
     jr nz, jr_005_7a31                            ; $7A2C
@@ -13547,6 +14139,7 @@ jr_005_7a3c:
 ; ================================================================================================================
 ; C
 Ball_DrawPlayer::
+    ; Two sprites per place: x and picture of each.
     ld a, [wBallPlayerPos]                        ; $7A40
     sla a                                         ; $7A43
     sla a                                         ; $7A45
@@ -13631,6 +14224,7 @@ Ball_ScrollBg_Tbl7A80::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 4 replay(s) of the organic corpus, modes 20 (roms/jp_rev_a/experiments/l3_names/)
 Ball_PoseScroll::
+    ; The background map holds the juggler in each place and pose: scroll X picks the place,
     ld a, [wBallPlayerPos]                        ; $7A86
     ld c, a                                       ; $7A89
     ld b, $00                                     ; $7A8A
@@ -13638,6 +14232,8 @@ Ball_PoseScroll::
     add hl, bc                                    ; $7A8F
     ld a, [hl]                                    ; $7A90
     ldh [hScxBand1], a                            ; $7A91
+
+    ; scroll Y the pose.
     ld a, [wBallPose]                             ; $7A93
     ld c, a                                       ; $7A96
     ld b, $00                                     ; $7A97
@@ -13888,6 +14484,7 @@ Ball_DrawObjects::
 ; ================================================================================================================
 ; C
 Ball_DrawObject::
+    ; The place of this step.
     inc a                                         ; $7BDA
     sla a                                         ; $7BDB
     ld c, a                                       ; $7BDD
@@ -13904,10 +14501,13 @@ Ball_DrawObject::
     ret                                           ; $7BED
 
 
+    ; A fallen ball. The phase read here is overwritten at once: it never changes the picture.
 jr_005_7bee:
     ld a, [wBallBlinkPhase]                       ; $7BEE  The blink phase read here is overwritten by the next load: the fallen ball does not blink; the phase still flips every 18 frames.
     ld a, $bc                                     ; $7BF1
     call Oam_AddMeta_B01_5D2B                     ; $7BF3
+
+    ; The phase turns every 18 frames, for nothing (see above).
     ld a, [wBallBlinkCounter]                     ; $7BF6
     cp $12                                        ; $7BF9
     jr nz, jr_005_7c06                            ; $7BFB
@@ -14106,10 +14706,13 @@ jr_005_7cd6:
 ; ================================================================================================================
 ; C
 Ball_Animate::
+    ; The clock of the balls.
     ld a, [wBallAnimTick]                         ; $7CEC
     ld hl, wBallStepFlag                          ; $7CEF
     add [hl]                                      ; $7CF2
     ld [wBallAnimTick], a                         ; $7CF3
+
+    ; Frames since the last key, up to 255.
     ld a, [wBallIdleFrames]                       ; $7CF6
     cp $ff                                        ; $7CF9
     jr z, jr_005_7d01                             ; $7CFB
@@ -14117,6 +14720,7 @@ Ball_Animate::
     inc a                                         ; $7CFD
     ld [wBallIdleFrames], a                       ; $7CFE
 
+    ; Long idle: the juggler moves with the balls.
 jr_005_7d01:
     cp $46                                        ; $7D01
     jr c, jr_005_7d0f                             ; $7D03
@@ -14126,6 +14730,7 @@ jr_005_7d01:
     and $01                                       ; $7D0A
     ld [wBallPose], a                             ; $7D0C
 
+    ; A key: how long since the last one?
 jr_005_7d0f:
     ldh a, [hKeysNew]                             ; $7D0F
     and a                                         ; $7D11
@@ -14139,11 +14744,13 @@ jr_005_7d0f:
     cp $0a                                        ; $7D1C
     jr nc, jr_005_7d26                            ; $7D1E
 
+    ; Under 10 frames: a hurried pose.
     ld a, $02                                     ; $7D20
     ld [wBallPose], a                             ; $7D22
     ret                                           ; $7D25
 
 
+    ; Under 60: pose 1 or 2, with the balls.
 jr_005_7d26:
     cp $3c                                        ; $7D26
     ret nc                                        ; $7D28
@@ -14487,6 +15094,7 @@ Ball_DemoInput_SetHoldoff::
 ; ================================================================================================================
 ; C: best score compare and far store
 Ball_StoreBest::
+    ; Compared from the high byte down; lower or equal: done.
     ld de, wBallScoreBcd + $1                     ; $7E71
     ld hl, wBestBall + $1                         ; $7E74
     ld b, $02                                     ; $7E77
@@ -14506,6 +15114,7 @@ jr_005_7e79:
     ret                                           ; $7E83
 
 
+    ; Higher: the new best, saved with the counters.
 jr_005_7e84:
     ld de, wBallScoreBcd                          ; $7E84
     ld hl, wBestBall                              ; $7E87
@@ -14536,10 +15145,13 @@ jr_005_7e8c:
 ; C: C: the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are
 ; unpaired
 Ball_LoadCharacterGfx::
+    ; The other of two sets each time.
     ld a, [wPickGfxToggle]                        ; $7E9D
     inc a                                         ; $7EA0
     and $01                                       ; $7EA1
     ld [wPickGfxToggle], a                        ; $7EA3
+
+    ; Three pictures of the performer, $380 bytes each, taken from a table of far addresses.
     call Ball_PickGfxBank                         ; $7EA6
     push af                                       ; $7EA9
     ld c, $00                                     ; $7EAA
@@ -14640,6 +15252,7 @@ Unused_Ball_LoadGfx9480::
 ; ================================================================================================================
 ; C
 Ball_PickGfxBank::
+    ; Choice 2 is the Game Face;
     push bc                                       ; $7F32
     ld a, [wPickCharacter]                        ; $7F33
     cp $02                                        ; $7F36
@@ -14649,8 +15262,10 @@ Ball_PickGfxBank::
     bit 0, [hl]                                   ; $7F3D
     jr nz, jr_005_7f44                            ; $7F3F
 
+    ; without one, the choice alternates between the two others.
     ld a, [wPickGfxToggle]                        ; $7F41
 
+    ; The set number.
 jr_005_7f44:
     ld c, a                                       ; $7F44
     ld b, $00                                     ; $7F45

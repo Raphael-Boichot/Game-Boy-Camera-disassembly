@@ -1047,6 +1047,7 @@ Delay_Inline::
 Delay_Frames_Busy::
     ld de, $06d6                                  ; $0364  $06D6 loops of the inner wait, about one frame
 
+    ; The inner loop is one frame long, counted in CPU cycles, not in VBlanks.
 jr_000_0367:
     nop                                           ; $0367
     nop                                           ; $0368
@@ -1210,12 +1211,15 @@ Rng_Next::
     ld b, $00                                     ; $03F1
     inc a                                         ; $03F3
     cp $37                                        ; $03F4  55 values used: refill the table
+
+    ; The table of 55 values is used up: refill it and restart at its first value.
     jr nz, jr_000_03ff                            ; $03F6
 
     call Rng_Refill                               ; $03F8
     xor a                                         ; $03FB
     ld bc, $0000                                  ; $03FC
 
+    ; The value at the index.
 jr_000_03ff:
     ld [wRngIndex], a                             ; $03FF
     ld hl, wRngTable                              ; $0402
@@ -1468,6 +1472,7 @@ jr_000_0510:
 ; ================================================================================================================
 ; C: same code as the Japanese Rng_Scaled (00:09D4, 26 bytes, masked match)
 Rng_Scaled::
+    ; Rng_Scaled_Mul8Tbl (Japanese ROM) gives 8 x n, so that a table read replaces the shifts.
     push bc                                       ; $0512
     push hl                                       ; $0513
     ld c, a                                       ; $0514
@@ -1476,6 +1481,8 @@ Rng_Scaled::
     add hl, bc                                    ; $051A
     ld l, [hl]                                    ; $051B
     call Rng_Next                                 ; $051C
+
+    ; (8n x random) / 8, high byte: n x random / 256.
     call Math_MulAL                               ; $051F
     srl h                                         ; $0522  H / 8: (random x 8 n / 256) / 8 = random x n / 256
     srl h                                         ; $0524
@@ -3335,6 +3342,7 @@ Prn_SerialIrq::
     bit 7, a                                      ; $0D66
     jr nz, jr_000_0d78                            ; $0D68
 
+    ; The transfer has ended: note it and let the packet engine send its next byte.
     push bc                                       ; $0D6A
     push de                                       ; $0D6B
     push hl                                       ; $0D6C
@@ -3366,6 +3374,7 @@ jr_000_0d78:
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_VBlankPoll (00:0F2D, 34 bytes, masked match)
 Prn_VBlankPoll::
+    ; Only an idle printer that has answered is polled: state 1, status not $FF, no packet in flight.
     ld a, [wPrnState]                             ; $0D7A
     cp $01                                        ; $0D7D
     ret nz                                        ; $0D7F
@@ -3378,12 +3387,14 @@ Prn_VBlankPoll::
     and a                                         ; $0D89
     ret nz                                        ; $0D8A
 
+    ; One frame in 6.
     ld hl, wPrnPollCnt                            ; $0D8B
     inc [hl]                                      ; $0D8E
     ld a, [hl]                                    ; $0D8F
     cp $06                                        ; $0D90
     ret c                                         ; $0D92
 
+    ; The INQUIRY; its answer updates `wPrnStatus`.
     xor a                                         ; $0D93
     ld [hl], a                                    ; $0D94
     ld [wPrnBusySeen], a                          ; $0D95
@@ -3445,6 +3456,7 @@ Prn_ClearTxFlags::
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_ResetPacketState (00:1931, 35 bytes, masked match)
 Prn_ResetPacketState::
+    ; One 0 for each; the printer's state and status are not touched.
     xor a                                         ; $0DC1
     ld [wPrnSyncDone], a                          ; $0DC2
     ld [wPrnHdrDone], a                           ; $0DC5
@@ -3574,6 +3586,7 @@ jr_000_0e3e:
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_SendPrint (00:19B2, 57 bytes, masked match)
 Prn_SendPrint::
+    ; Allowed in states 1 and 2 only.
     ld a, [wPrnState]                             ; $0E42
     cp $01                                        ; $0E45
     jr z, jr_000_0e54                             ; $0E47
@@ -3581,15 +3594,18 @@ Prn_SendPrint::
     cp $02                                        ; $0E49
     jr z, jr_000_0e54                             ; $0E4B
 
+    ; State 0, no printer: $FF.
     and a                                         ; $0E4D
     ld a, $ff                                     ; $0E4E
     ret z                                         ; $0E50
 
+    ; Busy: $F0, the caller tries again on the next frame.
 jr_000_0e51:
     ld a, $f0                                     ; $0E51
     ret                                           ; $0E53
 
 
+    ; The printer must be neither busy nor in the middle of a packet.
 jr_000_0e54:
     ld a, [wPrnBusySeen]                          ; $0E54
     and a                                         ; $0E57
@@ -3602,6 +3618,7 @@ jr_000_0e54:
     call Prn_CheckTxDone                          ; $0E60
     ret nc                                        ; $0E63
 
+    ; A previous PRINT must have ended.
 jr_000_0e64:
     ld a, [wPrnLastType]                          ; $0E64
     cp $02                                        ; $0E67
@@ -3610,6 +3627,7 @@ jr_000_0e64:
     call Prn_CheckTxDone                          ; $0E6B
     ret nc                                        ; $0E6E
 
+    ; No answer from the printer: return with A = $FF.
 jr_000_0e6f:
     ld a, [wPrnStatus]                            ; $0E6F
     cp $ff                                        ; $0E72
@@ -3890,6 +3908,7 @@ Jump_000_0f7c:
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_SendInquiry (00:1B1E, 40 bytes, masked match)
 Prn_SendInquiry::
+    ; Allowed in states 1 and 3 only.
     ld a, [wPrnState]                             ; $0FBF
     cp $01                                        ; $0FC2
     jr z, jr_000_0fd1                             ; $0FC4
@@ -3897,6 +3916,7 @@ Prn_SendInquiry::
     cp $03                                        ; $0FC6
     jr z, jr_000_0fd1                             ; $0FC8
 
+    ; State 0: $FF (no printer); any other: $F0 (try again).
     and a                                         ; $0FCA
     ld a, $ff                                     ; $0FCB
     ret z                                         ; $0FCD
@@ -3905,6 +3925,7 @@ Prn_SendInquiry::
     ret                                           ; $0FD0
 
 
+    ; A packet in flight must have ended.
 jr_000_0fd1:
     ld a, [wPrnTxBusy]                            ; $0FD1
     and a                                         ; $0FD4
@@ -3913,6 +3934,7 @@ jr_000_0fd1:
     call Prn_CheckTxDone                          ; $0FD7
     ret nc                                        ; $0FDA
 
+    ; No answer from the printer: return with A = $FF.
 jr_000_0fdb:
     ld a, [wPrnStatus]                            ; $0FDB
     cp $ff                                        ; $0FDE
@@ -3936,6 +3958,7 @@ jr_000_0fdb:
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_QueuePacket (00:1B46, 43 bytes, masked match)
 Prn_QueuePacket::
+    ; Type, payload flag, and the source pointer twice: one moves, one is kept to restart the packet.
     ld [wPrnPktType], a                           ; $0FE7
     ld a, d                                       ; $0FEA
     ld [wPrnHasData], a                           ; $0FEB
@@ -3944,6 +3967,8 @@ Prn_QueuePacket::
     ld [wPrnHdrPtr], a                            ; $0FF2
     ld a, h                                       ; $0FF5
     ld [wPrnSrcPtr + $1], a                       ; $0FF6
+
+    ; The length, twice for the same reason.
     ld [wPrnHdrPtr + $1], a                       ; $0FF9
     ld a, c                                       ; $0FFC
     ld [wPrnTargetLen], a                         ; $0FFD
@@ -4006,6 +4031,7 @@ Prn_QueueInit::
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_QueuePrint (00:1BA4, 80 bytes, masked match)
 Prn_QueuePrint::
+    ; The 4 header bytes from ROM.
     ld a, $02                                     ; $1045
     ld d, $00                                     ; $1047
     ld hl, wPrnPktBuf                             ; $1049
@@ -4014,6 +4040,8 @@ Prn_QueuePrint::
     ld hl, Prn_SyncBytes + $A                     ; $1052
     ld de, wPrnPktBuf                             ; $1055
     ld bc, $0004                                  ; $1058
+
+    ; The 4 parameters, each added to the checksum, which starts at 6 (the sum of the header).
     call Mem_Copy                                 ; $105B
     ld de, $0006                                  ; $105E
     ld a, [wPrnSheets]                            ; $1061
@@ -4030,6 +4058,8 @@ Prn_QueuePrint::
     call Prn_AddToChecksumDE                      ; $1082
     ld a, e                                       ; $1085
     ld [wPrnPktBuf + $8], a                       ; $1086
+
+    ; The checksum's high byte and the two trailer bytes.
     ld a, d                                       ; $1089
     ld [wPrnPktBuf + $9], a                       ; $108A
     xor a                                         ; $108D
@@ -4070,6 +4100,7 @@ Prn_AddToChecksumDE::
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_QueueData (00:1BFB, 52 bytes, masked match)
 Prn_QueueData::
+    ; The payload, sent after the header.
     ld a, l                                       ; $109C
     ld [wPrnDataPtr], a                           ; $109D
     ld a, h                                       ; $10A0
@@ -4078,6 +4109,8 @@ Prn_QueueData::
     ld [wPrnDataLen], a                           ; $10A5
     ld a, b                                       ; $10A8
     ld [wPrnDataLen + $1], a                      ; $10A9
+
+    ; A 4-byte header packet of type 3.
     push bc                                       ; $10AC
     ld a, $03                                     ; $10AD
     ld d, $01                                     ; $10AF
@@ -4086,6 +4119,8 @@ Prn_QueueData::
     call Prn_QueuePacket                          ; $10B7
     ld a, [Prn_SyncBytes + $E]                    ; $10BA
     ld [wPrnPktBuf], a                            ; $10BD
+
+    ; Compression flag and payload length in the header.
     ld a, [wPrnBandCompFlag]                      ; $10C0
     ld [wPrnPktBuf + $1], a                       ; $10C3
     pop bc                                        ; $10C6
@@ -4148,6 +4183,7 @@ Prn_QueueDataEnd::
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_StartTransmit (00:1C57, 60 bytes, masked match)
 Prn_StartTransmit::
+    ; State 0 accepts INIT only.
     ld a, [wPrnState]                             ; $10F8
     cp $01                                        ; $10FB
     jr z, jr_000_110b                             ; $10FD
@@ -4159,18 +4195,22 @@ Prn_StartTransmit::
     cp $01                                        ; $1105
     jr z, jr_000_1115                             ; $1107
 
+    ; Refused: carry.
 jr_000_1109:
     scf                                           ; $1109
     ret                                           ; $110A
 
 
+    ; State 1 accepts everything but INIT.
 jr_000_110b:
     ld a, [wPrnPktType]                           ; $110B
     cp $01                                        ; $110E
     jr z, jr_000_1109                             ; $1110
 
+    ; The packet type becomes the engine's state.
     ld [wPrnState], a                             ; $1112
 
+    ; Phase 0; the first sync byte goes out here and the serial interrupt sends the rest.
 jr_000_1115:
     xor a                                         ; $1115
     ld [wPrnTxPhase], a                           ; $1116
@@ -4260,6 +4300,7 @@ jr_000_1168:
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_SendSyncByte (00:17AD, 37 bytes, masked match)
 Prn_SendSyncByte::
+    ; The next sync byte into SB; the index moves on.
     ld hl, wPrnTxIdx                              ; $116C
     ld c, [hl]                                    ; $116F
     inc [hl]                                      ; $1170
@@ -4268,6 +4309,8 @@ Prn_SendSyncByte::
     add hl, bc                                    ; $1176
     ld a, [hl]                                    ; $1177
     ldh [rSB], a                                  ; $1178
+
+    ; Started on the internal clock. After the second byte, the sync phase is over.
     ld a, SCF_SOURCE                              ; $117A
     ldh [rSC], a                                  ; $117C
     ld a, SCF_START | SCF_SOURCE                  ; $117E
@@ -4445,6 +4488,7 @@ Prn_RestoreHeaderPtr::
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_SendChecksumByte (00:188C, 23 bytes, masked match)
 Prn_SendChecksumByte::
+    ; The low or the high byte of the sum, sent on the internal clock.
     ld c, a                                       ; $124A
     ld b, $00                                     ; $124B
     ld hl, wPrnChecksum                           ; $124D
@@ -4473,6 +4517,7 @@ Prn_SendChecksumByte::
 ; ================================================================================================================
 ; C: same code as the Japanese Prn_SendTrailerByte (00:18A3, 26 bytes, masked match)
 Prn_SendTrailerByte::
+    ; SB still holds the printer's reply to the byte before: kept, then a 0 is sent.
     ldh a, [rSB]                                  ; $1261
     ld [wPrnDevId], a                             ; $1263
     xor a                                         ; $1266
@@ -4481,6 +4526,8 @@ Prn_SendTrailerByte::
     ldh [rSC], a                                  ; $126B
     ld a, SCF_START | SCF_SOURCE                  ; $126D
     ldh [rSC], a                                  ; $126F
+
+    ; After the second trailer, on to the last state of the packet.
     ld hl, wPrnTrailCnt                           ; $1271
     inc [hl]                                      ; $1274
     ld a, [hl]                                    ; $1275
@@ -4913,10 +4960,12 @@ Link_Irq_BulkData::
     cp $ff                                        ; $1478
     jr z, jr_000_1480                             ; $147A
 
+    ; Stored.
     add hl, de                                    ; $147C
     ldh a, [rSB]                                  ; $147D
     ld [hl], a                                    ; $147F
 
+    ; The next byte to send, at the next index.
 jr_000_1480:
     inc de                                        ; $1480
     ld a, [wLnkTxBase]                            ; $1481
@@ -4926,6 +4975,8 @@ jr_000_1480:
     add hl, de                                    ; $1489
     ld a, [hl]                                    ; $148A
     ldh [rSB], a                                  ; $148B
+
+    ; Until the page count is reached, the timer starts the next exchange.
     ld a, d                                       ; $148D
     ld [wLnkIndex], a                             ; $148E
     ld a, e                                       ; $1491
@@ -4936,6 +4987,7 @@ jr_000_1480:
     cp b                                          ; $149C
     jp nz, Link_Irq_StartTimer                    ; $149D
 
+    ; $10 pages: a photo has been transferred, the link closes. Otherwise it was a thumbnail page.
     ld a, [wLnkPages]                             ; $14A0
     cp $10                                        ; $14A3
     jr z, jr_000_14cf                             ; $14A5
@@ -4952,6 +5004,7 @@ jr_000_1480:
 ; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_HalfDone (00:2CC7, 40 bytes, masked match)
 Link_Irq_HalfDone::
+    ; No command, no size, the index back before the first byte.
     xor a                                         ; $14A7
     ld [wLnkCmdArmed], a                          ; $14A8
     ld [wLnkPages], a                             ; $14AB
@@ -4960,6 +5013,8 @@ Link_Irq_HalfDone::
     dec a                                         ; $14B4
     ld [wLnkIndex], a                             ; $14B5
     ld [wLnkIndex + $1], a                        ; $14B8
+
+    ; Ready for the next request; the initiator has the turn.
     ld a, $01                                     ; $14BB
     ld [wLnkHalfDone], a                          ; $14BD
     ld [wLnkStage], a                             ; $14C0
@@ -4993,6 +5048,7 @@ jr_000_14cf:
 ; ================================================================================================================
 ; C: same code as the Japanese Link_Irq_Abort_ClearState (00:2CF3, 66 bytes, masked match)
 Link_Irq_Abort_ClearState::
+    ; The state bytes, all to the 0 in A.
     ld [wLnkConnected], a                         ; $14D3
     ld [wLnkTurn], a                              ; $14D6
     ld [wLnkInitiator], a                         ; $14D9
@@ -5189,10 +5245,12 @@ Link_Stop::
 ; ================================================================================================================
 ; C: same code as the Japanese Link_SendHello29 (00:2DED, 33 bytes, masked match)
 Link_SendHello29::
+    ; Only before a connection.
     ld a, [wLnkStage]                             ; $15CD
     and a                                         ; $15D0
     ret nz                                        ; $15D1
 
+    ; The info byte: the photo count and bit 6 for a full album.
     ld a, [wLnkAlbumFull]                         ; $15D2
     and a                                         ; $15D5
     jr z, jr_000_15da                             ; $15D6
@@ -5208,6 +5266,8 @@ jr_000_15da:
     ldh [rSB], a                                  ; $15E4
     ld a, SCF_START | SCF_SOURCE                  ; $15E6
     ldh [rSC], a                                  ; $15E8
+
+    ; This side is the initiator.
     ld [wLnkInitiator], a                         ; $15EA
     ret                                           ; $15ED
 
@@ -5226,6 +5286,7 @@ jr_000_15da:
 ; ================================================================================================================
 ; C: same code as the Japanese Link_QueueCommand (00:2E0E, 51 bytes, masked match)
 Link_QueueCommand::
+    ; Three conditions: initiator, no command pending, its turn.
     ld a, [wLnkInitiator]                         ; $15EE
     and a                                         ; $15F1
     ret z                                         ; $15F2
@@ -5238,6 +5299,7 @@ Link_QueueCommand::
     and a                                         ; $15FB
     ret z                                         ; $15FC
 
+    ; The data phase will send from `wLinkBuffer`. A cancel ($EF) already queued is not replaced.
     ld hl, wLinkBuffer                            ; $15FD
     ld a, h                                       ; $1600
     ld [wLnkTxBase], a                            ; $1601
@@ -5247,12 +5309,14 @@ Link_QueueCommand::
     cp $ef                                        ; $160B
     jr z, jr_000_1619                             ; $160D
 
+    ; Request for one photo.
     ld a, [wLnkSlot]                              ; $160F
     ld b, a                                       ; $1612
     ld a, $40                                     ; $1613
     or b                                          ; $1615
     ld [wLnkCmdTx], a                             ; $1616
 
+    ; The prelude byte goes out; the interrupt sends the command after it.
 jr_000_1619:
     ld a, SCF_START | SCF_SOURCE                  ; $1619
     ldh [rSC], a                                  ; $161B
@@ -5273,6 +5337,7 @@ jr_000_1619:
 ; ================================================================================================================
 ; C: same code as the Japanese Link_QueuePageRequest (00:2E41, 39 bytes, masked match)
 Link_QueuePageRequest::
+    ; Two conditions: initiator, no command pending.
     ld a, [wLnkInitiator]                         ; $1621
     and a                                         ; $1624
     ret z                                         ; $1625
@@ -5281,6 +5346,7 @@ Link_QueuePageRequest::
     and a                                         ; $1629
     ret nz                                        ; $162A
 
+    ; The data phase will send from `wLinkBuffer`; the command asks for a page of thumbnails.
     ld hl, wLinkBuffer                            ; $162B
     ld a, h                                       ; $162E
     ld [wLnkTxBase], a                            ; $162F
@@ -5309,6 +5375,7 @@ Link_QueuePageRequest::
 ; ================================================================================================================
 ; C: same code as the Japanese Link_UpdateInfoByte (00:2E68, 26 bytes, masked match)
 Link_UpdateInfoByte::
+    ; Bit 6 for a full album.
     ld a, [wLnkInfoTx]                            ; $1648
     ld b, a                                       ; $164B
     ld a, [wLnkAlbumFull]                         ; $164C
@@ -5317,6 +5384,7 @@ Link_UpdateInfoByte::
 
     ld a, $40                                     ; $1652
 
+    ; The photo count and the bit are ORed into what is already there.
 jr_000_1654:
     ld c, a                                       ; $1654
     ld a, [wLnkOwnCount]                          ; $1655
@@ -8786,10 +8854,12 @@ Mode1D_ReadByteFromBank::
     scf                                           ; $2368
     jr jr_000_236f                                ; $2369
 
+    ; Else SRAM bank A, no carry.
 jr_000_236b:
     ld [rRAMB], a                                 ; $236B
     and a                                         ; $236E
 
+    ; The byte; in the ROM case the bank is put back.
 jr_000_236f:
     push af                                       ; $236F
     ld c, [hl]                                    ; $2370
@@ -8814,6 +8884,7 @@ jr_000_236f:
 ; ================================================================================================================
 ; C: same code as the Japanese Mode1D_CopyDescriptors (00:3214, 53 bytes, masked match)
 Mode1D_CopyDescriptors::
+    ; Bank $FF stands for a blank source.
     cp $ff                                        ; $237A
     jp z, Mode1D_FillBlank                        ; $237C
 
@@ -8829,6 +8900,7 @@ Mode1D_CopyDescriptors::
     scf                                           ; $238F
     jr jr_000_2396                                ; $2390
 
+    ; Else SRAM bank A, no carry.
 jr_000_2392:
     ld [rRAMB], a                                 ; $2392
     and a                                         ; $2395
@@ -8836,6 +8908,7 @@ jr_000_2392:
 jr_000_2396:
     push af                                       ; $2396
 
+    ; 4 bytes per record.
 jr_000_2397:
     ld a, [hl+]                                   ; $2397
     ld [de], a                                    ; $2398
@@ -8852,6 +8925,7 @@ jr_000_2397:
     dec c                                         ; $23A3
     jr nz, jr_000_2397                            ; $23A4
 
+    ; The ROM bank back, if it was changed.
     pop af                                        ; $23A6
     ret nc                                        ; $23A7
 
@@ -9497,6 +9571,7 @@ jr_000_2642:
 ; ================================================================================================================
 ; C: same code as the Japanese Img_PairLookup (00:261B, 22 bytes, exact match)
 Img_PairLookup::
+    ; Plane 0: one count per nibble.
     push bc                                       ; $264C
     push hl                                       ; $264D
     ld b, $00                                     ; $264E
@@ -9505,6 +9580,8 @@ Img_PairLookup::
     ld l, a                                       ; $2652
     ld h, HIGH(Img_PairLookupTbl)                 ; $2653
     ld b, [hl]                                    ; $2655
+
+    ; Plane 1 counts double: a shade is plane 0 + 2 x plane 1.
     ld a, [de]                                    ; $2656
     inc de                                        ; $2657
     ld l, a                                       ; $2658
@@ -9530,6 +9607,7 @@ Img_PackQuadBits::
     ld bc, $0000                                  ; $2662
     ld a, $04                                     ; $2665
 
+    ; First sum of the pair: bit 4 of the result goes to plane B or C by two shifts through the carry.
 jr_000_2667:
     push af                                       ; $2667
     ld a, [hl+]                                   ; $2668
@@ -9539,6 +9617,8 @@ jr_000_2667:
     rl c                                          ; $266E
     srl a                                         ; $2670
     rl b                                          ; $2672
+
+    ; Second sum, then 2 bytes skipped to the next pair.
     ld a, [hl+]                                   ; $2674
     add e                                         ; $2675
     swap a                                        ; $2676
@@ -9763,6 +9843,8 @@ Thumb_DrawCopyBadge::
     ld hl, Thumb_CopyBadgeTbl                     ; $2A65
     ld b, $06                                     ; $2A68
 
+    ; One tile line: both plane bytes, OR then XOR with the same two masks (badge pixels set, then its drawing cut
+    ; out).
 jr_000_2a6a:
     ld e, [hl]                                    ; $2A6A
     inc hl                                        ; $2A6B

@@ -3539,6 +3539,7 @@ Cam_CopyTileRows::
 ; ================================================================================================================
 ; C: jumps to entry A of the effect table 04:5E8A with SRAM bank 0 (as the Japanese 0A:5406 Cam_DispatchEffect)
 Cam_DispatchEffect::
+    ; The effect's routine; the photo in bank 0 of the save RAM.
     sla a                                         ; $5E73
     ld c, a                                       ; $5E75
     ld b, $00                                     ; $5E76
