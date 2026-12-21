@@ -13,7 +13,7 @@ In all three calibrated saves the echo at `0x11FF2` equals the primary, both che
 
 ## Calibrations at four temperatures
 
-Four more saves, each made by a factory calibration at a known temperature (hardware). They have the same layout as the three above: every slot formatted, RAM bank 0 holding the last raw capture of the calibration (a frame of sensor noise), no photo. The camera serial and the ROM are not recorded in the files. The study of the vector against temperature is `ROADMAP.md` item 29.
+Four more saves, each made by a factory calibration at a known temperature (hardware). They have the same layout as the three above: every slot formatted, RAM bank 0 holding the last raw capture of the calibration (a frame of sensor noise), no photo. The camera serial and the ROM are not recorded in the files. The study of the vector against temperature is in docs §18.13 (`tools/jp/calib_temperature.py`, table `../calib_vectors_temperature.csv`).
 
 | file | temperature | vector `0x04FF2-0x04FFD` | checksum | md5 |
 |---|---|---|---|---|

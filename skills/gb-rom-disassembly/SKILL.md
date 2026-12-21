@@ -27,9 +27,9 @@ Pocket Camera JP (docs §1.3; every count here is checked by the repository's co
 * L3 done (5,351 names: C 5,271 / I 80 / ? 0, the 80 I all settled as unused, evidence I: no run, loader or reader reaches them, 0 doubtful rows on 0 distinct bytes).
 * L4 done: 798 RAM names applied to 10,239 instructions; 1,066 operands, 62 mode-table bytes and 230 sound-list bytes read as `MODE_*`, key-mask, hardware-flag and `MUSIC_*` / `SFX*_*` sound-id constants; 372 `STATE_*` constants of 34 modes at all 406 constant state stores and 39 table bytes.
 * L5 done (`roms/jp_rev_a/src/`: tiles as PNG, big blocks as INCBIN, `make check`).
-* L6 partial: it is declared done when every open item of `ROADMAP.md` is closed (the checks of items 25-28). The decoded texts are checked against each ROM's character table, and the names tagged I were reviewed.
+* L6 done: every routine is commented and no item of `ROADMAP.md` is open. The decoded texts are checked against each ROM's character table, and the names tagged I were reviewed.
 
-The five builds of the repository (Japanese, international, Gold, Hello Kitty, the DEBAGAME prototype) are all at L5. Do L0-L2 first, but start L4 and L5 as soon as L2 exists: they were left to the end. For L5, `rgbgfx -r` needs the same `-x` as the forward conversion when the tile count does not fill the last row. A byte-exact tree is not yet editable: classify every ROM-address-like operand and table word, then move whole banks and replay a corpus (all banks in one build, bisect by bank). The listing's labeller turns data words equal to a label address into labels (sync bytes, sound frequencies), and only a move reveals them.
+The five builds of the repository (Japanese, international, Gold, Hello Kitty, the DEBAGAME prototype) are all at L6. Do L0-L2 first, but start L4 and L5 as soon as L2 exists: they were left to the end. For L5, `rgbgfx -r` needs the same `-x` as the forward conversion when the tile count does not fill the last row. A byte-exact tree is not yet editable: classify every ROM-address-like operand and table word, then move whole banks and replay a corpus (all banks in one build, bisect by bank). The listing's labeller turns data words equal to a label address into labels (sync bytes, sound frequencies), and only a move reveals them.
 
 ## Stages, in order
 
@@ -127,8 +127,8 @@ The five builds of the repository (Japanese, international, Gold, Hello Kitty, t
 
 ## Discipline
 
-Tag claims C / I / ?; never guess, say what was not checked. Run the repository's consistency checker (`tools/check_repo_consistency.py --rom ROM --roundtrip`) before every commit. Keep the answers to review questions in a CSV, and act on the `<!-- CLAUDE-FIXME: ... -->` comments in tracked files (fetch first: they arrive by push). Uses and names are reviewed by a person, the evidence decides facts. Update README and checklist files together. One commit per batch: `git fetch origin`, `git merge-base --is-ancestor origin/main HEAD`, `git push origin <branch>:main`.
+Tag claims C / I / ?; never guess, say what is unknown. Run the repository's consistency checker (`tools/check_repo_consistency.py --rom ROM --roundtrip`) before every commit. Keep the answers to review questions in a CSV, and act on the `<!-- CLAUDE-FIXME: ... -->` comments in tracked files (fetch first: they arrive by push). Uses and names are reviewed by a person, the evidence decides facts. Update README and checklist files together. One commit per batch: `git fetch origin`, `git merge-base --is-ancestor origin/main HEAD`, `git push origin <branch>:main`.
 
 ## Answering "how far are we from a full disassembly?"
 
-Never give one percentage. Give the level table (L0-L6), the measured counts behind each level (bytes by type, names by tag, raw RAM operand lines, auto labels left, doubtful rows with distinct bytes), and the next step with the best payoff (for a new ROM usually the RAM map; for the Pocket Camera now, the commenting pass).
+Never give one percentage. Give the level table (L0-L6), the measured counts behind each level (bytes by type, names by tag, raw RAM operand lines, auto labels left, doubtful rows with distinct bytes), and the next step with the best payoff (for a new ROM usually the RAM map).

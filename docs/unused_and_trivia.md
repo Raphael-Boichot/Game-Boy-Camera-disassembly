@@ -10,7 +10,13 @@ For each ROM: **Unused assets** (the sheet of what the build never shows), **Hig
 
 **Highlights**
 
-*The two unused full screens*, beside the screen the game really shows (framed in red: unused): the image exchange's stand-by screen as the game draws it (map `24:5180` with the tiles `15:6C00` / `15:7400`, the background layer; the game shows it inverted), its unused alternate version (map `23:5CC0` with the tiles `14:4000`), and the one-page main menu with the "DEBA GAME" logo (map `25:7820` with the tiles `17:5500`; its boxes translated below it, with the names of the same items in the shipped Japanese and the international menus; the text of the two stand-by screens is translated below them). No code loads either unused screen, in either ROM (docs §14.4, §16.24, §16.25; `tools/jp/unused_screens_pair.py`).
+*The two unused full screens*, beside the screen the game really shows (framed in red: unused):
+
+* the image exchange's stand-by screen as the game draws it (map `24:5180` with the tiles `15:6C00` / `15:7400`, the background layer; the game shows it inverted);
+* its unused alternate version (map `23:5CC0` with the tiles `14:4000`);
+* the one-page main menu with the "DEBA GAME" logo (map `25:7820` with the tiles `17:5500`), its boxes translated below it, with the names of the same items in the shipped Japanese and international menus.
+
+The text of the two stand-by screens is translated below them. No code loads either unused screen, in either ROM (docs §14.4, §16.24, §16.25; `tools/jp/unused_screens_pair.py`).
 
 ![The image-exchange stand-by screen the game shows, its unused alternate version, and the unused "DEBA GAME" one-page main menu, side by side](../roms/jp_rev_a/experiments/unidentified/unused_screens_pair.png)
 
@@ -34,7 +40,7 @@ For each ROM: **Unused assets** (the sheet of what the build never shows), **Hig
 
 *Inputs and codes* (each checked in the code, in the project's core and in BGB; docs §15, §16.18; the lines of the [GameFAQs cheats page](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) and of [TCRF](https://tcrf.net/Game_Boy_Camera) are credited where they come from):
 
-**About the Game Genie codes of this page:** a Game Boy Camera cannot physically be plugged into a Game Genie, so these codes can only be tested in an emulator (BGB, or the project's core with the byte patched); none was tried on hardware. Each code is therefore also given as a **hex-editor patch** (file offset in the `.gb` dump, old byte -> new byte), for a flashable camera cartridge: open a copy of the dump, check the old byte at the offset, write the new one, flash the copy. No checksum needs fixing: none of these bytes is in the header (`0x0134-0x014C`, the only part the Game Boy checks), and the global checksum is not checked. A hex patch changes only the intended byte, where an emulator's Game Genie changes every bank that holds the old value at that address while it is mapped (in the Japanese dump the first title-music code also matches banks `0x11` and `0x1F`, the second bank `0x11`, and the hot-spot code banks `0x10` and `0x2E`); the offsets and old values are checked against the dumps by `tools/gg_hex_patches.py`.
+**About the Game Genie codes of this page:** a Game Boy Camera cannot physically be plugged into a Game Genie, so these codes can only be tested in an emulator (BGB, or the project's core with the byte patched); none was tried on hardware. Each code is therefore also given as a **hex-editor patch** (file offset in the `.gb` dump, old byte -> new byte), for a flashable camera cartridge: open a copy of the dump, check the old byte at the offset, write the new one, flash the copy. No checksum needs fixing: none of these bytes is in the header (`0x0134-0x014C`, the only part the Game Boy checks), and nothing checks the global checksum. A hex patch changes only the intended byte, where an emulator's Game Genie changes every bank that holds the old value at that address while it is mapped (in the Japanese dump the first title-music code also matches banks `0x11` and `0x1F`, the second bank `0x11`, and the hot-spot code banks `0x10` and `0x2E`); the offsets and old values are checked against the dumps by `tools/gg_hex_patches.py`.
 
 | What | How | Source, check |
 |---|---|---|
@@ -177,7 +183,7 @@ Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international a
 *The editor UI is a screen*: the picture TCRF shows is the unused tile map `BG_F_SCR` (`03:7481`) drawn with the editor tiles (`02:7581`, ids `0x80-0xFF`); and the settings font of bank `0x3A` is an older one, with 反転 where bank `0x03` has パレット (both in the sheet above).
 
 <!-- pcram_strings:begin -->
-*The development PC in the spare banks* (`tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, 61 labels), 64 distinct strings: 5 file names or paths, 18 environment variables, 30 symbol names, 11 other (the addresses are in [`assets/pcram_strings_proto.csv`](../roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\DEBAGAME\TOOL` and `C:\DEBAGAME\ISD`, Borland C++ (`D:\BC5\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed, what each program is is not checked.
+*The development PC in the spare banks* (`tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, 61 labels), 64 distinct strings: 5 file names or paths, 18 environment variables, 30 symbol names, 11 other (the addresses are in [`assets/pcram_strings_proto.csv`](../roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\DEBAGAME\TOOL` and `C:\DEBAGAME\ISD`, Borland C++ (`D:\BC5\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed; what each program does is **?**.
 
 | Category | Strings (separated by ·) |
 |---|---|

@@ -51,6 +51,8 @@ static void cmp_log(int32_t src, uint8_t val, uint8_t kind, uint32_t pcb){
 static uint32_t rd_ep[0x2080]; static uint8_t rd_val[0x2080];
 static void rd_log(int32_t addr,uint8_t v){ int idx=addr<0xE000?addr-0xC000:0x2000+(addr-0xFF80); if(idx<0||idx>=0x2080) return; rd_ep[idx]=cmp_epoch; rd_val[idx]=v; }
 /* ---- state (snapshotted) ---- */
+static uint32_t vblanks;   /* V-Blank starts, as in gbcov.c: BGB's demo takes one byte per such frame */
+uint32_t gb_vblanks(void){ return vblanks; }
 typedef struct {
   uint8_t a,f,b,c,d,e,h,l; uint16_t sp,pc; uint8_t ime, ei_delay, halted, stopped;
   uint64_t cycles;
@@ -258,7 +260,7 @@ static void tick_hw(int cyc){
   /* lcd */
   if(g.lcd_on){
     g.line_cycle+=cyc;
-    while(g.line_cycle>=456){ g.line_cycle-=456; if(g.ly<154){ uint8_t*q=line_regs+6*g.ly; q[0]=g.io[0x40]; q[1]=g.io[0x42]; q[2]=g.io[0x43]; q[3]=g.io[0x47]; q[4]=g.io[0x4A]; q[5]=g.io[0x4B]; } g.ly++; if(g.ly==144){ req(0); } if(g.ly>153){ g.ly=0; g.frame++; } lcd_stat_eval(); }
+    while(g.line_cycle>=456){ g.line_cycle-=456; if(g.ly<154){ uint8_t*q=line_regs+6*g.ly; q[0]=g.io[0x40]; q[1]=g.io[0x42]; q[2]=g.io[0x43]; q[3]=g.io[0x47]; q[4]=g.io[0x4A]; q[5]=g.io[0x4B]; } g.ly++; if(g.ly==144){ req(0); vblanks++; } if(g.ly>153){ g.ly=0; g.frame++; } lcd_stat_eval(); }
     lcd_stat_eval();
   } else { /* LCD off: frames still counted by cycle */
     g.lcdoff_acc+=cyc; if(g.lcdoff_acc>=70224){ g.lcdoff_acc-=70224; g.frame++; }

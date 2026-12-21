@@ -58,6 +58,8 @@ The link port of a camera was probed (`SOUT`: its serial out, `SIN`: its serial 
 | `picture_exchange_bytes.csv` | every byte of the camera-to-camera capture: time, burst, the byte on `SOUT`, the byte on `SIN` (95,240 bytes) |
 | `picture_exchange_bursts.csv` | one row per burst (bytes less than 0.3 s apart), read with docs §14.3: hello and info bytes, or a request (prelude, command, SYNC until the first non-zero byte, DATA), its duration and byte period |
 | `print_sessions_packets.csv` | one row per printer packet (1,005): command, length, checksum, the printer's `0x81` and status, time, gap since the previous packet, the PRINT arguments |
+| `capture_replay.csv` | the 17 requests of the camera-to-camera capture replayed in two linked cores (`tools/jp/link_capture_replay.py`): the wire bytes against the capture, the counters `DA9A-DA9F` before and after |
+| `capture_replay_bgb.csv` | the 15 transfers replayed in linked BGB pairs (`tools/jp/link_capture_replay_bgb.py`): the counters and `F12-F14` against the core |
 | `report.txt` | the summary below |
 
 **What the camera-to-camera capture shows** (`report.txt`; docs §14.10):

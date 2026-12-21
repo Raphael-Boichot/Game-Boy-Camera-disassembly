@@ -1,6 +1,6 @@
 # Glitch festival — how to trigger every glitch from a save
 
-This guide explains, for each glitch found so far, **which bytes of the save to change, to what, and which buttons to press** to see it,
+This guide explains, for each glitch found, **which bytes of the save to change, to what, and which buttons to press** to see it,
 and what happens then. Everything was run in BGB on the Japanese ROM (Pocket Camera, Rev A); entry 01 also on the international and Gold
 ROMs. The detailed evidence (code addresses, sweeps of every value, contact sheets) is in the numbered entries `01`–`05` of this folder.
 
@@ -197,7 +197,7 @@ The effect byte picks a transition routine from a table of 17 (`$FF`, `$00-$0F`)
 | `$17 $47` | back to the PICTRIP photo grid |
 | `$1F $22 $27 …` (27 values) | nothing: the stray routine returns, no transition |
 
-The full table (every value `$07-$FF`) is in `03_hotspot_jump_and_effect.md`. **These are the only real crashes found so far**, and
+The full table (every value `$07-$FF`) is in `03_hotspot_jump_and_effect.md`. **These are the only real crashes found**, and
 they need nothing but a valid save and normal play.
 
 ---

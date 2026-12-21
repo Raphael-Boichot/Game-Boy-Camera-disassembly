@@ -33,7 +33,7 @@ V-Blank wait.
 The garbage frames are the same family as entry 01 (same records, `results/border_number/pointers_jp.csv`), but not the same pictures: the
 animation screens have other tiles in VRAM around the copied `$600` bytes (I).
 
-## Not done
+## Outside this study
 
 * The editor's border picker keys (Left / Right walk past 18, as in entry 01?), and saving from it.
 * The international and Gold ROMs.

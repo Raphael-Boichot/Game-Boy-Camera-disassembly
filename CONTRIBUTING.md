@@ -64,6 +64,14 @@ Every finding carries a tag.
 
 Never guess an address or a value. A figure is recomputed before it is quoted. A statement that turns out wrong is corrected in place; git keeps the history (from the commit of 2026-11-03 that replaced the earlier history with a single commit). The text stays factual: no record of who asked or answered what (no "owner's request", "owner's verdict" or quoted discussion); a finding stands on its evidence, and an observation on a real unit is tagged `hardware`. The one exception is the record of the human validation: the answers that settled a name, a tag or an open point are kept as data, with their date, in each build's `disasm/owner_answers_<tag>.csv`, and the prose may cite that file as evidence (never quote it as a conversation).
 
+**Prose.** The text states the current finding, not how it was found, in readable pieces. `tools/prose_lint.py` (checker line `prose`) flags three things in every Markdown file except `source/` and `CLAUDE.md`:
+
+* words of a progress note, such as "Not done", "Not checked", "so far", "turned out" (the list is in the tool);
+* sentences of more than 80 words;
+* paragraphs of more than 250 words.
+
+A hit is fixed, or listed in `docs/prose_allow.csv` with its reason. A real limit is written as one: what is unknown and why, or a line of the list at the end of `ROADMAP.md`.
+
 **Writing numbers and register names.** In prose (the docs, the READMEs, the figures) hexadecimal is written `0x00`; the assembly, its comments and the CSV tables keep the rgbasm form (`db $00`), and so does an inline quote of an instruction (`ld a, [$D5CE]`). `tools/hex_prose.py --fix` converts a page and the checker's `hexprose` line fails on a `$` number in prose. The sensor registers and their fields are written in capitals everywhere: O, G, C, V, E, I, Z, N, VH, P, M, X (for example the exposure C, not e; the gain G that the boot's probe picks, not g).
 
 ## What stays out of the repository

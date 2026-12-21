@@ -1,6 +1,6 @@
 # Screens reached in BGB
 
-*The screen trees* (all ROMs): power-on at the left, each column one step further; one panel per mode (or part of one) with its BGB screenshots at 1x, each arrow labelled with its keys and drawn in the colour of the panel it leaves (panels whose arrows cross or run close get different colours; dashed orange: evidence I), a two-headed arrow when B leads back (measured in BGB, `tools/screen_cancel.py`), grey notes under a screenshot for the keys inside the panel and for B elsewhere. Drawn by `tools/make_screen_trees.py`; the checker redraws them.
+*The screen trees* (all ROMs): power-on at the left, each column one step further. One panel per mode (or part of one) with its BGB screenshots at 1x, each arrow labelled with its keys and drawn in the colour of the panel it leaves (panels whose arrows cross or run close get different colours; dashed orange: evidence I), a two-headed arrow when B leads back (measured in BGB, `tools/screen_cancel.py`), grey notes under a screenshot for the keys inside the panel and for B elsewhere. Drawn by `tools/make_screen_trees.py`; the checker redraws them.
 
 ### Pocket Camera (Japan) (Rev A)
 

@@ -1,0 +1,13 @@
+file,rule,text,reason
+docs/00_overview.md,history,used (withdrawn),the name of a tier in unused_manual.csv
+docs/16_menus_international_rom_bgb.md,history,withdrawn,the name of a tier in unused_manual.csv
+roms/jp_rev_a/experiments/unidentified/really_unused.md,sentence,Tbl2 / Tbl3 (07:7C33,a row of a table written by tools/jp/display_report.py from unused_manual.csv: one record per cell
+roms/jp_rev_a/experiments/unidentified/really_unused.md,sentence,never on screen; read only,a row of a table written by tools/jp/display_report.py from unused_manual.csv: one record per cell
+roms/jp_rev_a/wram/wram_d600_jp.md,sentence,`$D607` (1; cursor_vx),"a list of names, not a sentence"
+coverage/results/report_v6/state_graph.md,sentence,,a generated listing of the states and their edges
+coverage/v8/report_v8/state_graph.md,sentence,,a generated listing of the states and their edges
+tcrf_check/TCRF_CHECKLIST.md,paragraph,GG verified,a row of the checklist written by tcrf_check/tools/tcrf_checklist.py: the evidence of one TCRF item in one cell
+tcrf_check/TCRF_CHECKLIST.md,sentence,L3 loader hunt,a row of the checklist written by tcrf_check/tools/tcrf_checklist.py: the evidence of one TCRF item in one cell
+tcrf_check/TCRF_CHECKLIST.md,sentence,The TCRF picture (341,a row of the checklist written by tcrf_check/tools/tcrf_checklist.py: the evidence of one TCRF item in one cell
+tcrf_check/TCRF_CHECKLIST.md,sentence,The two ROMs differ by one call,a row of the checklist written by tcrf_check/tools/tcrf_checklist.py: the evidence of one TCRF item in one cell
+CONTRIBUTING.md,history,"""so far"", ""turned out""",the rule itself quotes the words

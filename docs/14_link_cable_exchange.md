@@ -2,6 +2,8 @@
 
 ## 14. Game Link Cable photo exchange: protocol and SRAM effects (two emulated cameras, and a capture of real ones)
 
+**To write your own program,** read the guide first: §22 ([`22_link_guide.md`](22_link_guide.md)) explains the exchange step by step, with tested C code. This section is the full reference.
+
 *Status of this section.* Labels: **code** = read in the ROM, **observed** = seen in the two-core runs, **real** = seen in the capture of real Game Boys (§14.10), **inferred** = reasoning only.
 
 * **Code.** The byte values and state machines come from the ROM code (`00:2AE9-2E7A`, `07:4000-51B6`, `02:462F`, `07:4A17`, `07:4ADA`). The *byte values and the order* follow from the ROM.
@@ -148,5 +150,10 @@ Not exchanged, therefore never in a received tag: the receiver's own owner ID, t
 * **The SYNC loop while the sender's player decides:** 1,802 to 7,550 exchanges (about 2.5 to 10.6 s), against 2 when the sender leads (its photo is ready). The emulator log `receive` (`link_protocol/sniff_logs/`) ran 9,677.
 * **A hello nobody answers** reads `0x00`, not `0xFF`, from a partner camera that is not on the link screen (its `SB` left at `0x00` by the tear-down `00:2CEF`): four such hellos, each followed by a successful one when the partner arrived (the code re-arms on any byte other than `0x12` / `0x55`, §14.3; `0xFF` stays what a unit reads with nothing on the cable).
 * **Timing:** a bit is 122 µs (61 µs low, 61 µs high: 8,192 Hz); a byte exchange 1.404 to 1.442 ms in the DATA phase (the core: 1.439 ms; §14.2); a photo 5.77 to 5.89 s, a page 2.92 to 2.98 s.
+* **The same exchanges replayed give the same bytes and move the counters as §14.6 says.** The 17 requests of the capture (15 photos given, 2 refusals) were replayed from two new cameras, with the same leader, choice and photo each time.
+  * *Core* (`tools/jp/link_capture_replay.py`, `link_protocol/real_datalogs/capture_replay.csv`): the info bytes, the command, the answer, the sender's owner byte and the hop counters `F12-F14` equal the capture in all 17.
+  * *BGB* (`tools/jp/link_capture_replay_bgb.py`, `capture_replay_bgb.csv`): the 15 transfers, each in its own pair of linked BGB, leave the same counters and the same `F12-F14` as the core. The ROM copy has the 180-frame page deadline switched off, because a page takes 201 frames in BGB.
+  * *Counters:* each transfer adds 1 to `0xDA9A` on both cameras, 15 at the end. `0xDA9E` and `0xDA9F` stay 0, because the owner byte on the wire is `0x00` (no gender set). A refusal changes nothing.
+  * The counters of the two real cameras were not read: the agreement is on the wire bytes that drive them (C, hardware for the bytes, core and BGB for the counters).
 * Channel 3 of the capture carries only 0.4 µs spikes (not a link signal).
 

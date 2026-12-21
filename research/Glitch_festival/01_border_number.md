@@ -1,6 +1,6 @@
 # 01 — Border number out of range (photo tag byte `F54`)
 
-Work in progress. Evidence tags as in `CONTRIBUTING.md`: **C** = code-traced, run in BGB or in the core (the sentence says which), **I** = inferred, **?** = not checked.
+Work in progress. Evidence tags as in `CONTRIBUTING.md`: **C** = code-traced, run in BGB or in the core (the sentence says which), **I** = inferred, **?** = unknown.
 
 ## The byte
 
@@ -83,10 +83,10 @@ The wild-frame number is WRAM only: `wPageIndex8` (`$D5FF`) is zeroed at boot an
 `wCoroFlag` is set from the CoroCoro tag in SRAM (`Title_CheckCoroTag`, `Mode19_State00` `08:72B9`) but only ever holds 0 or 1.
 So no save can push a wild frame out of range; the only SRAM lever is 6 vs 8 pages. The wild frames' own data
 (`WildFrame_PageSrcTbl`, `WildFrame_LoadForPrintScreen` `08:543C`) share the same unchecked pattern, so an out-of-range page would
-read the same kind of garbage, but only a WRAM poke can reach that (not done: outside "glitches from SRAM").
+read the same kind of garbage, but only a WRAM poke can reach that (outside "glitches from SRAM", so not run).
 
-## Not done
+## Outside this study
 
-* Hello Kitty and the prototype: not checked.
+* Hello Kitty and the prototype.
 * The animation border `wAnimBorder` (settings byte `$1060`, read by `Mode12_State22_BorderPickerReturn` `03:528D`): next candidate.
 * Values `$81-$FF` other than those listed were not run (same records as `n - $80`; only the number differs).

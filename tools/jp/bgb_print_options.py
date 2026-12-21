@@ -3,18 +3,16 @@
 
   tools/jp/bgb_print_options.py JP.gb OUTDIR [--jobs dens00,dens7F,...] [--port 8800] [--tail 2400]
 
-The save is made in the core, no real save needed: the SRAM of a new camera (all $AA + a valid calibration record, as
-tools/jp/owner_id_first_boot.py), first boot, A on the title at frame 500, SHOOT, five photos saved (the core's synthetic
-sensor), back to the main menu; the SRAM is written to OUTDIR/photos5.sav (re-made on every run, the same bytes each
-time). The blood-type jobs use a copy whose slot-1 tag (photo number 1) has F0D = $09 / $0E / $10 and a birth date
+The save is made in the core, no real save needed (link_host.new_camera): a new camera, its first boot, SHOOT, five photos saved, back to the main
+menu; the SRAM is written to OUTDIR/photos5.sav (re-made on every run, the same bytes each time). The blood-type jobs use a copy whose slot-1 tag (photo number 1) has F0D = $09 / $0E / $10 and a birth date
 F0E-F11 = 22 33 44 55, both tag checksums and the echo rewritten (rule of docs §3: lo = sum + $4E, hi = xor ^ $54).
 Each job is one key sequence; its demo is built by stepping the core (bgb_run.core_demo, one byte per V-Blank start,
 printer attached in the core too), then BGB plays it with tools/jp/bgb_printer.py on the link. OUTDIR/<job>/ gets
 run.bmp, printer_log.json and page_NN.png; OUTDIR/print_options.csv one row per PRINT packet (job, page, sheets, margins,
 palette, exposure, height in pixels) plus the core's end (mode, state) and BGB's.
 Jobs: dens00 / dens7F (density slider 1C:05 held Left / Right 150 frames), border2 (1C:06 SELECT, border picker, Right x2),
-wild1 (1C:06 OMAKE, wild-frame picker, Right x1), feed0 / feed9 (1E:01 feed set to 0 / 9, photos 1-3 marked),
-bloodB / bloodO / bloodAB (Start = comment card).
+wild0 / wild1 / wild3 (1C:06 OMAKE, wild-frame picker, Right x0 / x1 / x3), feed0 / feed9 (1E:01 feed set to 0 / 9, photos 1-3 marked),
+bloodB / bloodO / bloodAB (Start = comment card), cap_multi / cap_single / cap_wild_card (the three jobs of the real capture of docs §17.11).
 """
 import argparse, csv, json, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
@@ -32,26 +30,21 @@ JOBS = {
     'dens7F': ('photos5', ALBUM + [('Select', 4, 60), ('Up', 4, 60), ('Right', 150, 30), ('A', 4, 60), ('A', 4, 100)]),
     'border2': ('photos5', ALBUM + [('Select', 4, 60), ('Down', 4, 60), ('A', 4, 200), ('Right', 4, 30), ('Right', 4, 30), ('A', 4, 200), ('A', 4, 100)]),
     'wild1': ('photos5', ALBUM + [('Select', 4, 60), ('Down', 4, 60), ('Right', 4, 30), ('A', 4, 200), ('Right', 4, 30), ('A', 4, 200), ('A', 4, 100)]),
+    'wild0': ('photos5', ALBUM + [('Select', 4, 60), ('Down', 4, 60), ('Right', 4, 30), ('A', 4, 200), ('A', 4, 200), ('A', 4, 100)]),
+    'wild3': ('photos5', ALBUM + [('Select', 4, 60), ('Down', 4, 60), ('Right', 4, 30), ('A', 4, 200)] + [('Right', 4, 30)] * 3 + [('A', 4, 200), ('A', 4, 100)]),
     'feed0': ('photos5', MULTI + [('Left', 4, 30)] * 4 + MARK3),
     'feed9': ('photos5', MULTI + [('Right', 4, 30)] * 7 + MARK3),
     'bloodB': ('blood09', ALBUM + [('Start', 4, 60), ('A', 4, 100)]),
     'bloodO': ('blood0E', ALBUM + [('Start', 4, 60), ('A', 4, 100)]),
+    'cap_multi': ('photos5', MULTI + MARK3),
+    'cap_single': ('photos5', ALBUM + [('A', 4, 60), ('A', 4, 100)]),
+    'cap_wild_card': ('photos5', ALBUM + [('Select', 4, 60), ('Down', 4, 60), ('Right', 4, 30), ('A', 4, 200), ('Right', 4, 30), ('A', 4, 200), ('A', 4, 2400), ('Start', 4, 60), ('A', 4, 100)]),
     'bloodAB': ('blood10', ALBUM + [('Start', 4, 60), ('A', 4, 100)]),
 }
 
-def factory_sram(v=0x7C):
-    s = bytearray(b'\xaa' * 0x20000); vec = bytes([v] * 12); x = 0
-    for c in vec: x ^= c
-    rec = vec + bytes([(sum(vec) + 0x0D) & 0xFF, (x + 0x23) & 0xFF])
-    s[0x4FF0:0x5000] = b'\x1b\x13' + rec; s[0x11FF2:0x12000] = rec
-    return bytes(s)
 def make_photos5():
-    import lib; from lib import g
-    g.set_organic(1); g.reset(factory_sram()); g.L.gb_attach_printer(0); g.run(500)
-    def tap(k, w): g.keys(lib.KEY[k]); g.run(4); g.keys(0); g.run(w)
-    for k, w in [('A', 300), ('A', 200), ('A', 300)] + [('A', 200)] * 12 + [('B', 60), ('B', 200), ('B', 200)]: tap(k, w)
-    s = bytes(g.sram()); assert lib.cur() == (0, 1) and s[0x11B2:0x11B7] == bytes(range(5)), (lib.cur(), s[0x11B2:0x11BC].hex())
-    return s
+    from link_host import new_camera
+    p = os.path.join(a.out, 'photos5.sav'); new_camera(a.rom, p, 5); return open(p, 'rb').read()
 def with_blood(s, v):
     s = bytearray(s); b = 0x2000                     # slot 1 = photo number 1 (vector 00 01 02 03 04)
     s[b + 0xF0D] = v; s[b + 0xF0E:b + 0xF12] = bytes([0x22, 0x33, 0x44, 0x55]); t = s[b + 0xF00:b + 0xF5A]; x = 0

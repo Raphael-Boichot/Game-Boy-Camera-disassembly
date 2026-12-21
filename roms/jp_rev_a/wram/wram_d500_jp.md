@@ -6,7 +6,6 @@ Status tags: **C** code-traced (instructions cited as `bank:addr`), **I** inferr
 
 **Overlays.** `$D500-$D51F` and `$D5D0-$D5FF` are reused with a different meaning by each mode bank (a bank only runs while its mode is active); every row names the bank(s). `$D5CE` (mode) and `$D5CF` (state) are the only shared bytes besides the palette targets, `D5D8` and the cursor helpers.
 
-
 ## $D500-$D51F: sprite-animation pairs
 
 | Address | Size | Name | Type/format | Used by (bank:function) | Meaning, values, init | Status |
@@ -112,9 +111,6 @@ Status tags: **C** code-traced (instructions cited as `bank:addr`), **I** inferr
 | `$D5FE` | 1 | `yesno_v7` | u8 0/1 | 07:5497 (Up/Down via `$FFA3`, sound $38), 07:544C, 07:54B8 | 2-way vertical choice of mode 7 (07:54ED): `07:5495` = ($1A, $17) gives the next mode (mode `$1A` or `$17`); without A (`D5DF` bit 0 clear) returns to mode 0 | C |
 | `$D5FF` | 1 | `page_index_8` | u8 0..5 (0..7 if D582 = 1) | 08:52A0 (draw `D5FF+1` as two digits), 08:52DB (Left/Right via `$FFA3`, wrap at 6 or 8), 08:5315 / 08:5365 (write + 10-step slide), 08:53BC-5481 | Page number of a paged bank-8 screen: 6 pages, 8 when the CoroCoro flag `D582` is set (08:52E0-52E7); a 10-step transition slides to the new page. Which screen it is: ? | C |
 
-
-**Renamed by the sensor pass (docs §18):** `cam_boot_matrix_ref[3]` (was `cam_targets[3]`), `cam_boot_v[5]` (was `cam_boot_reg4[5]`), `cam_boot_o[5]` (was `cam_boot_reg5[5]`), `cam_factory_vo[24]` (was `cam_factory_raw[24]`), `cam_brightness_setpoint` (was `cam_meter_divisor`), `cam_contrast_row` (was `cam_dither_row`).
-
 ## Notes per overlay / mechanism
 
 **`$D500-$D51F` sprite-animation pairs.** Slot n has a frame byte at `$D500+n` and a tick byte at `$D510+n`. A per-frame routine draws the sprite group of the current frame, increments the tick, and when the tick equals the duration stored with the frame in a ROM table it advances the frame and zeroes the tick (verified for the `$D50F/$D51F` pair at `04:7832-786E`; the other pairs use the same pattern, e.g. `03:649B`, `03:7117`, `03:7162`, `03:7774`, `07:55BA`, `07:620F`, `04:72E3`). `00:100B` clears the whole 32-byte area (callers `03:6371`, `07:558F`); other screens zero individual slots on entry. Which sprite each slot drives is only inferred (bank 3: cursor blink, sprite loops and two-actor scripts of the registration screens; bank 7: frame/stamp screens; bank 8: print animation, frame 0..4; bank 4: mode-1 cursor and the pointer-arrow `$D50F`). `$D509`, `$D50A`, `$D50E`, `$D516`, `$D51E` do not appear in the access table; `$D506` has no tick partner.
@@ -180,7 +176,6 @@ The 217-byte settings block (SRAM bank 0 `$B000-$B0D8`, flat `$01000`) has **no 
 - **`$D5D9`** page-flip encoding (low bits), **`$D5FB`** (bank 3), **`$D5FC`** which screen (bank 7 `07:7037/7138`).
 - **`$D5D6` / `$D5D7` bank-7 tables** (`07:4F8B`, `07:4FD7`) not decoded.
 - **`$D5F5`**: docs §3.3 attributes states 9/17 to a link-cable receive path; the WRAM copy itself (`$DC52`) is another region's.
-
 
 ## Appendix: every address of the page, with access counts (r / w / ptr-loads) from `wram_summary_jp.csv`
 

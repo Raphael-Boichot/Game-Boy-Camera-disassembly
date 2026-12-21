@@ -1,0 +1,5 @@
+layout,step,core_state,core_photos,bgb_state,bgb_photos,same
+SPLIT,result,17:09,3,17:09,3,yes
+SPLIT,kept,17:01,4,17:01,4,yes
+FUSION,result,17:0F,3,17:0F,3,yes
+FUSION,kept,17:01,4,17:01,4,yes

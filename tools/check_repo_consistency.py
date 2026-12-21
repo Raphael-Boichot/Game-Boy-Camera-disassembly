@@ -9,6 +9,7 @@ What it checks (each line of the report is one check)
   names      sym_names_jp.csv: tags C / I / ?, duplicate names, a name that carries another address than its own (only `_Part<addr>` / `_Cont` may),
              a `Map_*` label on a `Gfx` type row (and `Gfx_*` on a `Map` row; the type rows are applied in order, the last row wins, as in sym_build.py)
   maps       the layout maps of the Gold, Hello Kitty and prototype ROMs exist and the README shows them; with --rom-gold / --rom-kitty / --rom-proto they are redrawn and compared
+  prose      the prose rules of CONTRIBUTING.md: no history words, no over-long sentence or paragraph (tools/prose_lint.py, docs/prose_allow.csv)
   hexprose   the prose of docs/, the top-level .md files, SKILL.md and every README.md writes hexadecimal as 0x00, not $00 (tools/hex_prose.py)
   romhash    with each --rom*, the ROM's SHA-256 and md5 are those of the hash list under the ROM table of README.md
   realcap    the decoded captures of real hardware (link_protocol/real_datalogs/, sensor/real_datalogs_*) come out of the .sal files again
@@ -1606,6 +1607,14 @@ sys.path.insert(0, os.path.join(ROOT, 'tools')); import hex_prose as _hp
 _hx = [f for f in _hp.files() if _hp.convert(open(P(f), encoding='utf-8').read()) != open(P(f), encoding='utf-8').read()]
 if _hx: bad('hexprose', '%d file(s) write a $ number in prose (0x00 is the rule): %s; run tools/hex_prose.py --fix' % (len(_hx), ', '.join(_hx[:5])))
 else: ok('hexprose', '%d Markdown files: hexadecimal written 0x00 in prose' % len(_hp.files()))
+
+# ------------------------------------------------------------------ the prose rules (tools/prose_lint.py, docs/prose_allow.csv): history words, long sentences, long paragraphs
+import prose_lint as _pl
+_ph, _ps, _pn = _pl.check()
+for _h in _ph[:10]: bad('prose', '%s:%d: %s: %s' % _h)
+if len(_ph) > 10: bad('prose', '%d more hits: run tools/prose_lint.py' % (len(_ph) - 10))
+for _a in _ps: bad('prose', 'docs/prose_allow.csv: matches nothing: %(file)s, %(rule)s, %(text)s' % _a)
+if not _ph and not _ps: ok('prose', '%d Markdown files: no history words, no sentence over 80 words, no paragraph over 250 (%d hits allowed with a reason)' % (len(_pl.files()), _pn))
 print('%d failed, %d warnings, %d skipped' % (len(FAIL), len(WARN), len(SKIP)))
 if A.strict and SKIP: print('strict: %d skipped check(s) count as failures: %s' % (len(SKIP), ', '.join(sorted(set(SKIP)))))
 sys.exit(1 if FAIL or (A.strict and SKIP) else 0)

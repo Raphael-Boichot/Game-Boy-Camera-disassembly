@@ -1,7 +1,7 @@
 # 02 — Photo state vector with duplicates and junk (`$11B2`, echo `$11D7`)
 
 Work in progress (2026-11-29). Evidence tags as in `CONTRIBUTING.md`: **C** = code-traced or run in BGB (the sentence says which),
-**I** = inferred, **?** = not checked. Not the calibration record (`FF0-FFF` of slots 3 and 16): only the photo vector is touched here.
+**I** = inferred, **?** = unknown. Not the calibration record (`FF0-FFF` of slots 3 and 16): only the photo vector is touched here.
 
 ## The block
 
@@ -50,7 +50,7 @@ Sheets: `view_cases_hand_made.png`, `view_cases_random.png` (the "many Rights" c
 
 Sheets: `actions_delete_shoot.png`, `after_reboot.png`. Every block stays valid in every run (`tags_bad` empty, vector OK).
 
-## Not done
+## Outside this study
 
 * Edit, copy, print, link transfer and the hotspot "jump to photo" on a ghost.
 * The international and Gold ROMs (same code at the same addresses in `02`, I).

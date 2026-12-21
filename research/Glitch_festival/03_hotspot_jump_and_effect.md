@@ -89,7 +89,7 @@ So entry 03 is not only a crash: a crafted but fully valid save, reached by norm
 core's `rd()` returns SRAM without testing `ramen`, its `wr()` gates writes on `ramen == $0A`, `coverage/src/gbcov.c`), and a useful
 unrestricted payload — this is a minimal diagnostic primitive, not a finished exploit.
 
-## Not done
+## Outside this study
 
 * The other ROMs (international, Gold, Hello Kitty): same dispatch expected (I).
 * What each wild handler does in detail (only the end state is recorded); a sound byte `F45` out of range (0-63 legal).

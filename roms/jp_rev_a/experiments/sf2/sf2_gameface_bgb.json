@@ -1,0 +1,45 @@
+{
+ "fight": {
+  "end": "07:02",
+  "wave_state": 9,
+  "boss_variant": 2,
+  "score": "00001280",
+  "gameface": 1,
+  "third_boss_test": [
+   "THIRD_BOSS_TEST variant 02 gameface 01",
+   "THIRD_BOSS_TEST variant 02 gameface 01"
+  ],
+  "destroyed": [
+   "BOSS_DESTROYED variant 00 gameface 01",
+   "BOSS_DESTROYED variant 00 gameface 01",
+   "BOSS_DESTROYED variant 01 gameface 01",
+   "BOSS_DESTROYED variant 01 gameface 01"
+  ]
+ },
+ "end": {
+  "end": "07:02",
+  "wave_state": 11,
+  "boss_variant": 0,
+  "score": "00002087",
+  "gameface": 1,
+  "third_boss_test": [
+   "THIRD_BOSS_TEST variant 02 gameface 01",
+   "THIRD_BOSS_TEST variant 02 gameface 01"
+  ],
+  "destroyed": [
+   "BOSS_DESTROYED variant 00 gameface 01",
+   "BOSS_DESTROYED variant 00 gameface 01",
+   "BOSS_DESTROYED variant 01 gameface 01",
+   "BOSS_DESTROYED variant 01 gameface 01",
+   "BOSS_DESTROYED variant 02 gameface 01",
+   "BOSS_DESTROYED variant 02 gameface 01"
+  ]
+ },
+ "core_end": {
+  "end": "07:02",
+  "wave_state": 11,
+  "boss_variant": 0,
+  "score": "00002087",
+  "gameface": 1
+ }
+}

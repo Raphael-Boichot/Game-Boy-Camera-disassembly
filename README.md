@@ -22,11 +22,11 @@ So, here is the project. Like all my previous work, it will be improved step by 
 
 | ROM | Folder | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|---|---|
-| Pocket Camera (Japan) (Rev A) (SGB Enhanced) | [`roms/jp_rev_a/`](roms/jp_rev_a/) | done | done | done | done | done | done | partial |
-| Game Boy Camera (USA, Europe) (SGB Enhanced) | [`roms/us_eu/`](roms/us_eu/) | done | done | done | done | done | done | partial |
-| Game Boy Camera Gold (USA) (SGB Enhanced) | [`roms/gold/`](roms/gold/) | done | done | done | done | done | done | partial |
-| Pocket Camera (Hello Kitty) (prototype) | [`roms/hello_kitty/`](roms/hello_kitty/) | done | done | done | done | done | done | partial |
-| Pocket Camera Prototype (Japan) ("DEBAGAME") | [`roms/prototype_debagame/`](roms/prototype_debagame/) | done | done | done | done | done | done | partial |
+| Pocket Camera (Japan) (Rev A) (SGB Enhanced) | [`roms/jp_rev_a/`](roms/jp_rev_a/) | done | done | done | done | done | done | done |
+| Game Boy Camera (USA, Europe) (SGB Enhanced) | [`roms/us_eu/`](roms/us_eu/) | done | done | done | done | done | done | done |
+| Game Boy Camera Gold (USA) (SGB Enhanced) | [`roms/gold/`](roms/gold/) | done | done | done | done | done | done | done |
+| Pocket Camera (Hello Kitty) (prototype) | [`roms/hello_kitty/`](roms/hello_kitty/) | done | done | done | done | done | done | done |
+| Pocket Camera Prototype (Japan) ("DEBAGAME") | [`roms/prototype_debagame/`](roms/prototype_debagame/) | done | done | done | done | done | done | done |
 
 **The ROMs' hashes** (the files the trees rebuild byte-exact):
 
@@ -72,6 +72,7 @@ The work is produced by AI (Claude). It comes from reading the code and running 
 | [`docs/`](docs/) | the project notes: the four pages of what each ROM holds (linked above), then one file per section (memory maps, SRAM, boot, sensor, link cable, printing, coverage, TCRF, menus and the international ROM), mapped by [`docs/index.md`](docs/index.md) |
 | [`docs/unused_and_trivia.md`](docs/unused_and_trivia.md) | **Unused content and trivia**, ROM by ROM: the sheet of the assets the build never shows, the highlights among them, and the hidden screens, button combinations and codes, each checked in the code or in BGB |
 | [`docs/19_sensor_guide.md`](docs/19_sensor_guide.md) | **The sensor guide**: what the camera does with its M64282FP sensor (factory calibration, sanity check, boot re-calibration, auto-exposure, dither matrix) and how to do the same in GBDK-2020, with C code for every step |
+| [`docs/22_link_guide.md`](docs/22_link_guide.md) | **The image exchange guide**: how two cameras exchange a photo over the Game Link Cable, and how to give a photo to a camera or take one from it in GBDK-2020, with C code for every step, tested against the ROM |
 | [`docs/21_pandocs_crosscheck.md`](docs/21_pandocs_crosscheck.md) | **Crosschecking with Pan Docs (gbdev)**: every claim of the project checked against [Pan Docs](https://gbdev.io/pandocs/) (camera, printer, link): where they agree, what the project corrected, and where the project's evidence differs from Pan Docs |
 | [`tools/`](tools/) | the pipeline: static tracer, symbol-file builder, source generator, RAM / constant / state / charmap generators, comment layers, doubts list, consistency checker |
 | [`sensor/`](sensor/) | the sensor: calibration saves, BGB sensor recordings, bus recordings of two real cameras with their raw logic-analyser captures (`recordings/`, docs §18.16) |
@@ -151,6 +152,7 @@ Every public source the project used since the start, in one place, grouped by a
 - [GameFAQs cheats](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/cheats) and [FAQs](https://gamefaqs.gamespot.com/gameboy/564359-game-boy-camera/faqs): the cheat and secret list, each line tried in BGB (§16.18).
 - [The Spriters Resource, Game Boy Camera](https://www.spriters-resource.com/game_boy_gbc/gameboycamera/): 16 sheets matched tile by tile against the ROM (§1.1.1, §16.13).
 - [Nintendo Wiki (Fandom), Totaka's Song](https://nintendo.fandom.com/wiki/Totaka%27s_Song): the tune of the "no blank frames" screen (§16.20).
+- [Nookipedia, Totaka's Song](https://nookipedia.com/wiki/Totaka%27s_Song): the sheet music the ROM's tune is compared with (§16.20).
 - [みんなで決めるゲーム音楽ベスト100まとめwiki, ポケットカメラ](https://w.atwiki.jp/gamemusicbest100/pages/6150.html): composers and a track list, matched against the song table (§16.37).
 
 ## Acknowledgements
