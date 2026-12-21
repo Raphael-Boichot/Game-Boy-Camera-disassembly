@@ -14,7 +14,7 @@ MD5 `0a323bddc4f0159cea76cf44ed0c1a3c`, 1 MiB, cartridge type `0xFC` (Pocket Cam
 | L3 | done | `disasm/sym_names_kitty.csv`: <!--f:kitty.names-->2,164 names (C <!--f:kitty.names.C-->2,079 / I <!--f:kitty.names.I-->85 / ? <!--f:kitty.names.Q-->0), every routine entry and data block named, the I names all settled (`disasm/sym_settled_unused_kitty.csv`), <!--f:kitty.doubts-->0 doubts |
 | L4 | done | `wram/`, `sram/`, `disasm/ram_names_kitty.csv` (<!--f:kitty.ram-->478 RAM names), the constants `disasm/const_*_kitty.csv`; all written by `tools/kitty_l4.py` |
 | L5 | done | `src/`: `make TREE=hello_kitty check` builds the ROM byte-exact; written by `tools/make_source.py --tree hello_kitty`; relocation tested on the 22 banks that can move |
-| L6 | partial | the character set (`disasm/charset_kitty.csv`); every doubt settled by organic runs; its table checked against the Japanese one (`tools/text_check.py`, docs §16.27); left: the commenting pass (`ROADMAP.md` item 16) |
+| L6 | partial | the character set (`disasm/charset_kitty.csv`); every doubt settled by organic runs; its table checked against the Japanese one (`tools/text_check.py`, docs §16.27); left: the open items of `ROADMAP.md` (16, 25-28) |
 
 | Path | What it is |
 |---|---|

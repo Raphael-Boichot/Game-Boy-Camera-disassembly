@@ -1,6 +1,6 @@
 # Roadmap: what is left, every ROM
 
-**Where it stands.** Every ROM is at L5 done; L6 is partial everywhere, and what is left of it is the commenting pass outside the sensor code (item 16); the names still tagged I were reviewed group by group and keep I where the proof is an absence of evidence (keys `names_g*` of each build's `disasm/owner_answers_<tag>.csv`); the decoded texts were checked against each ROM's own character table (docs §16.27, `tools/text_check.py`). Every open point of the documents is settled (`roms/jp_rev_a/disasm/owner_answers_jp.csv`), the real-hardware captures were checked against the findings (docs §14.10, §17.11, §18.16), and what the ROMs cannot tell is listed at the end. The levels and the status words are those of `HOWTO_NEW_ROM.md` section 0: `done` only when the level's test holds in full for that ROM, `partial` with what is left, `not started`. The **Status** column of each table must equal the Levels table of the ROM's README; `tools/check_repo_consistency.py` compares them, and the summary at the top of `README.md` too.
+**Where it stands.** Every ROM is at L5 done; L6 is partial everywhere: it is declared done when every open item of this file is closed (the commenting pass outside the sensor code, item 16, and the checks of items 25-28); the names still tagged I were reviewed group by group and keep I where the proof is an absence of evidence (keys `names_g*` of each build's `disasm/owner_answers_<tag>.csv`); the decoded texts were checked against each ROM's own character table (docs §16.27, `tools/text_check.py`). Every open point of the documents is settled (`roms/jp_rev_a/disasm/owner_answers_jp.csv`), the real-hardware captures were checked against the findings (docs §14.10, §17.11, §18.16), and what the ROMs cannot tell is listed at the end. The levels and the status words are those of `HOWTO_NEW_ROM.md` section 0: `done` only when the level's test holds in full for that ROM, `partial` with what is left, `not started`. The **Status** column of each table must equal the Levels table of the ROM's README; `tools/check_repo_consistency.py` compares them, and the summary at the top of `README.md` too.
 
 
 ## Pocket Camera (Japan) (Rev A): the reference
@@ -13,7 +13,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass (item 16) |
+| L6 | partial | the open items of this file (16, 25-28) |
 
 ## Game Boy Camera (USA, Europe)
 
@@ -25,7 +25,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass (item 16) |
+| L6 | partial | the open items of this file (16, 25-28) |
 
 ## Game Boy Camera Gold (USA)
 
@@ -37,7 +37,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass (item 16) |
+| L6 | partial | the open items of this file (16, 25-28) |
 
 ## Pocket Camera (Hello Kitty)
 
@@ -49,7 +49,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass (item 16) |
+| L6 | partial | the open items of this file (16, 25-28) |
 
 ## Pocket Camera Prototype (Japan) ("DEBAGAME")
 
@@ -61,7 +61,7 @@
 | L3 | done | - |
 | L4 | done | - |
 | L5 | done | - |
-| L6 | partial | the commenting pass (item 16) |
+| L6 | partial | the open items of this file (16, 25-28) |
 
 ## Open work
 
