@@ -48,8 +48,8 @@ The project notes (formerly one README) are split into one file per section; the
 | 6 | [Calibration procedure (the `0x04FF2`/`0x11FF2` question)](06_calibration.md#6-calibration-procedure-the-04ff211ff2-question) | `06_calibration.md` |
 | 7 | [Dithering pattern selection (high/low)](07_dithering.md#7-dithering-pattern-selection-highlow) | `07_dithering.md` |
 | 8 | [Boot procedure, the factory calibration and the fast calibration sanity check](08_boot_factory_calibration_and_sanity_check.md#8-boot-procedure-the-factory-calibration-and-the-fast-calibration-sanity-check) | `08_boot_factory_calibration_and_sanity_check.md` |
-| 8 | &nbsp;&nbsp;[The factory calibration (every button, or a blank record)](08_boot_factory_calibration_and_sanity_check.md#the-factory-calibration-every-button-or-a-blank-record) | `08_boot_factory_calibration_and_sanity_check.md` |
-| 8 | &nbsp;&nbsp;[The fast calibration sanity check (every button except B)](08_boot_factory_calibration_and_sanity_check.md#the-fast-calibration-sanity-check-every-button-except-b) | `08_boot_factory_calibration_and_sanity_check.md` |
+|  | &nbsp;&nbsp;[The factory calibration (every button, or a blank record)](08_boot_factory_calibration_and_sanity_check.md#the-factory-calibration-every-button-or-a-blank-record) | `08_boot_factory_calibration_and_sanity_check.md` |
+|  | &nbsp;&nbsp;[The fast calibration sanity check (every button except B)](08_boot_factory_calibration_and_sanity_check.md#the-fast-calibration-sanity-check-every-button-except-b) | `08_boot_factory_calibration_and_sanity_check.md` |
 | 9 | [Masked pixel lines (123–128)](09_masked_pixel_lines.md#9-masked-pixel-lines-123128) | `09_masked_pixel_lines.md` |
 | 10 | [Auto-exposure: what part of the image, and the full algorithm](10_auto_exposure.md#10-auto-exposure-what-part-of-the-image-and-the-full-algorithm) | `10_auto_exposure.md` |
 | 11 | [SRAM structure: evidence from the 33 real saves](11_sram_evidence_real_saves.md#11-sram-structure-evidence-from-the-33-real-saves) | `11_sram_evidence_real_saves.md` |
