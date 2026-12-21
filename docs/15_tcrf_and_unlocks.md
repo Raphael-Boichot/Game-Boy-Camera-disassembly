@@ -86,8 +86,6 @@ The effect dispatcher `03:6543-655A` reads the effect number of the triggered ho
 
 The lower page of the main menu has four items; the table at `07:7804 + item` sends them to modes `0x04, 0x06, 0x03, 0x05` (items 3, 4, 5, 6). The labels shown next to the cursor in the atlas screenshots (`00:04-00:07`) are, in order, **らくがき, つうしん, とくしゅ, へんしゅう**, and the four target modes show screens that fit those labels: `0x04` carries the caption スタンプ (tool pick of the doodle menu), `0x06` is the "ACCESS" screen with プリント / こうかん (print / exchange) bubbles, `0x03` offers ピクトリップ and ごうせい (hot-spot and compose), `0x05` offers アルバム and アニメーション. Four-for-four consistency was good evidence for the mapping; the cursor-order assumption is now **confirmed (C)** by the international screens (DOODLE, LINK, SPECIAL, EDIT) and by the guide's *Studio Menu* (§16.2). Mode `0x02` (two choices みる / どみーる, over an animated background) is the VIEW menu: ALBUM / SHOW (§16.2).
 
-### 15.8 Caveats
+### 15.8 The core's pictures
 
-* **BGB.** When this section was written BGB was not available; it was used afterwards (§16.6) for the credits gate, the CoroCoro tag, the Pokémon pages, the hold-A flip (both ROMs), the hot-spot effects, the link exchange and the gender bits, all by demo replay and state comparison. **Not done:** BGB's debugger breakpoints (`BGB_TEST_SHEET.md` keeps the list) and its printer core.
-* The core renders two things wrongly although the ROM data are clean: the second stamp slot of category 2 (VRAM `0x8510`) and the bottom band of the View screen (BGB draws both correctly: **use BGB for any screenshot or asset comparison**). The VRAM census may therefore miss or invent a few candidates.
-* The two confirmation runs poke the hot-spot mirror in WRAM (the key press is real); the hold-A run is joypad only.
+The project's core draws two things wrongly, although the ROM data are clean: the second stamp slot of category 2 (VRAM `0x8510`) and the bottom band of the View screen. BGB draws both correctly, so **use BGB for any screenshot or asset comparison**. For the same reason the VRAM tile census of §15.1 can miss or invent a few candidates.

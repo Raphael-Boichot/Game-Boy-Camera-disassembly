@@ -70,7 +70,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 13.4 | &nbsp;&nbsp;[Code that never ran, and why](13_coverage_run.md#134-code-that-never-ran-and-why) | `13_coverage_run.md` |
 | 13.5 | &nbsp;&nbsp;[The 14 data banks that no code references](13_coverage_run.md#135-the-14-data-banks-that-no-code-references) | `13_coverage_run.md` |
 | 13.6 | &nbsp;&nbsp;[Consequences for the disassembly (D1-D4)](13_coverage_run.md#136-consequences-for-the-disassembly-d1-d4) | `13_coverage_run.md` |
-| 13.7 | &nbsp;&nbsp;[Caveats and inconclusive points](13_coverage_run.md#137-caveats-and-inconclusive-points) | `13_coverage_run.md` |
+| 13.7 | &nbsp;&nbsp;[How to read these numbers](13_coverage_run.md#137-how-to-read-these-numbers) | `13_coverage_run.md` |
 | 13.8 | &nbsp;&nbsp;[Files and how to reproduce](13_coverage_run.md#138-files-and-how-to-reproduce) | `13_coverage_run.md` |
 | 13.9 | &nbsp;&nbsp;[The rerun with the sensor model: one recipe for every ROM (ROADMAP item 14)](13_coverage_run.md#139-the-rerun-with-the-sensor-model-one-recipe-for-every-rom--roadmap-item-14) | `13_coverage_run.md` |
 | 14 | [Game Link Cable photo exchange: protocol and SRAM effects (two emulated cameras, and a capture of real ones)](14_link_cable_exchange.md#14-game-link-cable-photo-exchange-protocol-and-sram-effects-two-emulated-cameras-and-a-capture-of-real-ones) | `14_link_cable_exchange.md` |
@@ -92,7 +92,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 15.5 | &nbsp;&nbsp;[Reclassified: the hot-spot effect handlers (C) and the "S = wave" claim (C in BGB, §16.8)](15_tcrf_and_unlocks.md#155-reclassified-the-hot-spot-effect-handlers-c-and-the-s--wave-claim-c-in-bgb-168) | `15_tcrf_and_unlocks.md` |
 | 15.6 | &nbsp;&nbsp;[Asset inventory (all retrieved from the ROM or from the emulator, `tcrf_check/assets/` and `roms/jp_rev_a/experiments/`)](15_tcrf_and_unlocks.md#156-asset-inventory-all-retrieved-from-the-rom-or-from-the-emulator-tcrf_checkassets-and-romsjp_rev_aexperiments) | `15_tcrf_and_unlocks.md` |
 | 15.7 | &nbsp;&nbsp;[Screens matched to the main-menu items (I, new names)](15_tcrf_and_unlocks.md#157-screens-matched-to-the-main-menu-items-i-new-names) | `15_tcrf_and_unlocks.md` |
-| 15.8 | &nbsp;&nbsp;[Caveats](15_tcrf_and_unlocks.md#158-caveats) | `15_tcrf_and_unlocks.md` |
+| 15.8 | &nbsp;&nbsp;[The core's pictures](15_tcrf_and_unlocks.md#158-the-cores-pictures) | `15_tcrf_and_unlocks.md` |
 | 16 | [Menu names, the international ROM, and BGB cross-validation](16_menus_international_rom_bgb.md#16-menu-names-the-international-rom-and-bgb-cross-validation) | `16_menus_international_rom_bgb.md` |
 | 16.1 | &nbsp;&nbsp;[The Japanese and the international ROM are two different builds (C)](16_menus_international_rom_bgb.md#161-the-japanese-and-the-international-rom-are-two-different-builds-c) | `16_menus_international_rom_bgb.md` |
 | 16.2 | &nbsp;&nbsp;[Names of the 34 modes (screen text, Japanese / international / guide)](16_menus_international_rom_bgb.md#162-names-of-the-34-modes-screen-text-japanese--international--guide) | `16_menus_international_rom_bgb.md` |

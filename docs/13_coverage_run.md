@@ -160,8 +160,8 @@ What this says, grouped by cause (I where marked):
 5. **Dispatch slots nobody selected.**
    * `09:6441` (525 instructions behind states 11 and 12 of bank 9), `05:5EC0` (262, states 23-26 of the `05:5A67` table), `03:657F` (252, slots 1, 6, 7 of the effect-handler table `03:655D` used by the hotspot viewer, mode `0x0C`), `07:45FD`, `04:4D1B`.
    * 24 entries of the `0A:541A` effect table whose handler contains never-executed code (indices 13, 19, 21, 25, 27-31, 45, 51, 53, 57, 59-61, 63, 83, 89, 91-95); the whole-handler case is `0A:5853` = index 13 and the like.
-   * The handlers of the hotspot effect table were executed in forced runs (they are in the forced-only count), never from a save with hotspot bytes by buttons alone. So **"which on-screen effect is it" is not answered** (**limit**).
-6. **`04:5E4C`** (255 instructions, a stamp-tool routine behind a `ret nz` at `04:5E4B`): the condition is a register, the variable was not identified; **inconclusive** (§13.7).
+   * The handlers of the hotspot effect table were executed in forced runs (they are in the forced-only count), never from a save with hotspot bytes by buttons alone. What each one shows is in §15.5 and §16.8.
+6. **`04:5E4C`** (255 instructions, a stamp-tool routine behind a `ret nz` at `04:5E4B`): it runs while A is held in the stamp tool (timer `0xD641`, §15.4); the search never held A long enough.
 7. **Dead code**: 43 components, 527 instructions (942 bytes), all behind the dead-code roots. Library stubs and twin routines, as predicted in §1.2.
 
 **Later status.** The final merge leaves 5,268 B of this code never run; later runs executed 4,076 B of them (the SGB sender of item 2, the printer-only code of item 3 for `08:46A3` and the retry code `00:1A7B`, the slots of item 5 for `05:5EC0`, `03:657F` and the end of the race `09:6441`, the stamp routine of item 6; §16.14, §16.16, §16.18, §16.19, §16.21); the rest is sorted by cause in §16.15 and §16.21.
@@ -197,20 +197,20 @@ Footnotes. (a) "bytes read (organic)": bytes of the bank read at least once as d
 - **D4 (character table): untouched.** The run does not produce text. (The kana sheets of banks `2D 2E 30` are the natural source; extracting them is a separate step. The name / comment table came later from bank `0x2A`, §16.27.)
 - **Boot labels** (checked against the code): `0A:6A41` is the tail of the outer loop of the block reduction `FxShared_ReduceBody_G2` (`FxShared_ReduceBody_G2_OuterLoopTail`: `ldh a,[$ff8a] ; dec a ; ret z …`), not a hidden-combination test. The test is at `0A:6A52` (`ldh a,[$ffa1] ; cp $fd` = all keys but B held, jump to the fast calibration sanity check; `cp $ff` = all keys held, jump to `0A:6B73`), `Cam_BootSelfTest_Entry`. `0A:7D04` and `0A:7D10` are the far stubs `Cam_FarStub_ValidityCheck` and `Cam_FarStub_LiveInit` of `Cam_Calib_ValidityCheck` and `Cam_LiveInit` (they are not pings), and `0A:6B73` is `Cam_FactoryCalibration` (the STORE PLEASE WAIT factory calibration); `Cam_ExposureBandSelect` (`0A:4859`) is the gain probe, not an register set selector (name kept: it is used throughout this README). And symbol-based statistics are misleading wherever one label precedes a large unlabelled region: `Cam_PopcountSampleLoop_inner` (`0A:5091`) "contains" 4,581 instructions of effect code, `Bank005_State12` 6,283.
 
-### 13.7 Caveats and inconclusive points
+### 13.7 How to read these numbers
 
 1. **Core fidelity.** Not compared cycle-exactly with BGB or hardware. Timing-dependent code (STAT / LY loops, serial, sensor timing, DMA timing) was exercised only as far as the approximations allow. Every covered path should be confirmed in BGB before it is quoted as a hardware fact. For hypotheses that matter, the BGB check is cheap: load the same save, press the same keys (the corpus entries are replayable key sequences).
 2. **Forced is not reachable.** The 8,073 forced-only instructions show the code runs from a plausible state; they do not show that the buttons reach it. 52 instructions are suspect (6 runs, table above).
 3. **Never executed is not dead.** 4,514 instructions never ran, almost all behind a named gate (§13.4). Only the 43 DEAD components are unreferenced by construction.
 4. **Not modelled:** link partner, SGB, printer faults, real sensor noise, real lighting (a fixed synthetic image), real time-of-day / RTC-like state (none exists on the camera). Anything those gate stays open.
-5. **`04:5E4C`** (255 instructions, stamp tool, bank 4): the gating variable is not identified.
-6. **Bank 07 states 9 and 17** (callers of `bank2:0x462F`; the link runs of §14 enter them) and the other seven states never entered by a run of this section: no input sequence or poke entered them. Unknown whether they are reachable on a real camera.
+5. **`04:5E4C`** (stamp tool) runs while A is held (§15.4).
+6. **The ten state slots no run of this section entered** (§13.3): bank 07 states 9 and 17 run in the link runs of §14; the verdict on every never-run piece is in §16.15 and §16.21.
 7. **56,947 bytes of non-padding content were never read in passes 1-9** (banks `3B`, `0B`, `33`, `3C`, `2B`, …; 10,020 B in the final merge, largest in banks `0B`, `2A`, `33`, `14`, `32`, §15.1). They may be pictures that only appear in modes or conditions not exercised (the 128x112 stock pictures of `3B`-`3D` are read only in part), or unused assets. The log cannot tell which.
    * **Closed.** In the final merged coverage (`coverage/v8/merged_v8/cov.npz`), 10,022 content bytes (not code, not a run of 16+ `00` / `FF`) are neither executed nor read, and **every one of them lies inside a named, typed asset**: 45 labels of `sym_names_jp.csv` (`roms/jp_rev_a/assets/never_touched_jp.csv`).
    * They are led by the Super Game Boy border tiles, map, palettes and packets of bank `0x0B` (3,002 B, sent only to a Super Game Boy), the small-kana stamp category `2A:6000` (1,610 B), the unused exchange stand-by tile set `14:4000` (1,117 B), the lateral strips of wild frames 1, 2, 6 and 7 (2,089 B), the unused maps `26:4500` and `25:4B00`, glyphs of the name font, blank map rows and the small tile gaps.
    * So their type and extent are known. Whether a player can see them is the question of §16.24 (the never-reached assets), not one of typing.
 8. **"Read" means the CPU copied or read the byte**, not that it was displayed. A bulk copy of 2 KB into VRAM marks 2 KB as read.
-9. Hotspot effect handlers (`03:655D`, `0A:541A` slots): run only in forced states; their on-screen meaning is in §16.8.
+9. Hotspot effect handlers (`03:655D`, `0A:541A` slots) run only in forced states here; their on-screen meaning is in §16.8.
 
 ### 13.8 Files and how to reproduce
 
