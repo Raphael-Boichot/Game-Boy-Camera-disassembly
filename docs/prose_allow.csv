@@ -11,3 +11,5 @@ tcrf_check/TCRF_CHECKLIST.md,sentence,L3 loader hunt,a row of the checklist writ
 tcrf_check/TCRF_CHECKLIST.md,sentence,The TCRF picture (341,a row of the checklist written by tcrf_check/tools/tcrf_checklist.py: the evidence of one TCRF item in one cell
 tcrf_check/TCRF_CHECKLIST.md,sentence,The two ROMs differ by one call,a row of the checklist written by tcrf_check/tools/tcrf_checklist.py: the evidence of one TCRF item in one cell
 CONTRIBUTING.md,history,"""so far"", ""turned out""",the rule itself quotes the words
+docs/16_menus_international_rom_bgb.md,sentence,Tbl2 / Tbl3 (07:7C33,a row copied from really_unused.md (the checker compares the two): one record per cell
+docs/16_menus_international_rom_bgb.md,sentence,never on screen; read only,a row copied from really_unused.md (the checker compares the two): one record per cell
