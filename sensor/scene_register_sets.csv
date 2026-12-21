@@ -1,0 +1,11 @@
+rom,register_set,scene_lux,light,reg1,reg7,reg0,C,C_ms,C_at_setpoint_84,first_threshold,table,setpoint
+Japanese ROM,0,30000,daylight,$20,$03,$A1,$0018,0.37,$0016,$89,High Light,72
+Japanese ROM,1,5000,daylight,$E0,$03,$A2,$007D,1.91,$0072,$89,High Light,72
+Japanese ROM,2,300,led,$E4,$03,$A4,$0CA8,49.44,$0CA8,$8C,Low Light,84
+Japanese ROM,3,20,led,$E8,$03,$A9,$6072,376.74,$57CF,$89,High Light,72
+Japanese ROM,4,2,led,$0A,$03,$AB,$C39A,764.07,$9F07,$89,High Light,72
+Hello Kitty,0,30000,daylight,$20,$03,$A1,$001D,0.44,$001D,$8C,Low Light,0
+Hello Kitty,1,5000,daylight,$E0,$03,$A2,$0082,1.98,$0082,$8C,Low Light,0
+Hello Kitty,2,300,led,$E4,$03,$A4,$0CA5,49.39,$0CA5,$8C,Low Light,0
+Hello Kitty,3,20,led,$E8,$03,$A9,$67B8,405.15,$67B8,$8C,Low Light,0
+Hello Kitty,4,2,led,$0A,$03,$AB,$B11E,691.86,$B11E,$8C,Low Light,0
