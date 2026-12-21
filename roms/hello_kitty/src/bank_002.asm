@@ -1178,7 +1178,7 @@ Obj_CopyD4ToD7::
 
 ; ================================================================================================================
 ; Obj_AdvanceFrame30
-; HFFCD-hFFCE + $30: the next animation frame of the object.
+; hFFCD-hFFCE + $30: the next animation frame of the object.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_ObjFollowD9FD, KeyPrompt_TickA, KeyPrompt_TickB, KeyPrompt_TickC, KeyPrompt_TickD,
 ;     KeyPrompt_TickE, KeyPrompt_TickF, KeyPrompt_TickG
@@ -1188,6 +1188,7 @@ Obj_CopyD4ToD7::
 ; ================================================================================================================
 ; C: hFFCD-hFFCE + $30: the next animation frame of the object
 Obj_AdvanceFrame30::
+    ; The vertical speed grows by $30.
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $4A5A
     ld l, a                                       ; $4A5C
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $4A5D
@@ -1196,6 +1197,8 @@ Obj_AdvanceFrame30::
     add hl, bc                                    ; $4A63
     ld a, l                                       ; $4A64
     ldh [hCopyReqSrcDstCnt + $2], a               ; $4A65
+
+    ; Has it reached its line?
     ld a, h                                       ; $4A67
     ldh [hCopyReqSrcDstCnt + $3], a               ; $4A68
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $4A6A
@@ -1204,6 +1207,7 @@ Obj_AdvanceFrame30::
     cp b                                          ; $4A6F
     jr nc, jr_002_4a7e                            ; $4A70
 
+    ; Yes: it stops, or goes up again by one pixel a frame, at random.
     xor a                                         ; $4A72
     ldh [hCopyReqSrcDstCnt + $2], a               ; $4A73
     call Rng_Next                                 ; $4A75
@@ -1332,6 +1336,7 @@ jr_002_4aa8:
 ; ================================================================================================================
 ; C: hFFD8 - 1; at 0 the key into $D8DF and the object ends (00:2212)
 KeyPrompt_Wait::
+    ; The time is over: the answer is given.
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $4ABB
     dec [hl]                                      ; $4ABE
     jr nz, jr_002_4aca                            ; $4ABF
@@ -1342,6 +1347,7 @@ KeyPrompt_Wait::
     ret                                           ; $4AC9
 
 
+    ; Until then it blinks, 4 frames each way.
 jr_002_4aca:
     ldh a, [hFrameCounter]                        ; $4ACA
     and $04                                       ; $4ACC
@@ -2417,6 +2423,7 @@ ObjScript_02_4F15_Mode03_ViewAlbum_State02::
 ; C: the 4-byte record [$D8F4] of 02:4F7A: $C0 bytes of tiles from bank $0D into VRAM (the graphic of the selected
 ; item; script callback); runs in the album (mode $03)
 Album_MenuItemGfx::
+    ; 4 bytes per item: source and target.
     push hl                                       ; $4F59
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $4F5A
     sla a                                         ; $4F5D
@@ -2770,10 +2777,12 @@ Puzzle15_ObjWaitMove::
 ; C: while $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099; runs on its screen (0F:0A 0F:0B) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjMoving::
+    ; The puzzle is moving: 20 more frames.
     ld a, [wPuzzle15_ObjWaitMove_D975]            ; $50AB
     bit 0, a                                      ; $50AE
     jr nz, jr_002_50c3                            ; $50B0
 
+    ; It rests: after them, the waiting pose.
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $50B2
     dec [hl]                                      ; $50B5
     ret nz                                        ; $50B6
@@ -3023,6 +3032,7 @@ jr_002_51a9:
 ; C: compares the object position with Puzzle15_ScreenPosPrev (script callback); runs on its screen (0F:05) in the
 ; core replays (port/entry_modes_kitty.csv); code read
 Puzzle15_ObjArrived::
+    ; Is the piece at its new place?
     ld b, BANK(Puzzle15_ScreenPosPrev)            ; $51AA
     ld hl, Puzzle15_ScreenPosPrev                 ; $51AC
     call Far_Call                                 ; $51AF
@@ -3035,10 +3045,13 @@ Puzzle15_ObjArrived::
     cp b                                          ; $51B9
     ret nz                                        ; $51BA
 
+    ; Yes: the map is drawn there,
     ld de, Map_01_50B8_Mode0F_FifteenPuzzle_State0A ; $51BB
     ld b, BANK(ScriptSlots_Add)                   ; $51BE
     ld hl, ScriptSlots_Add                        ; $51C0
     call Far_Call                                 ; $51C3
+
+    ; and the two cells exchange their numbers.
     ld b, BANK(Puzzle15_CellAddr)                 ; $51C6
     ld hl, Puzzle15_CellAddr                      ; $51C8
     call Far_Call                                 ; $51CB
@@ -3050,6 +3063,8 @@ Puzzle15_ObjArrived::
     ld c, [hl]                                    ; $51D8
     ld a, [de]                                    ; $51D9
     ld [hl], a                                    ; $51DA
+
+    ; No more speed.
     ld a, c                                       ; $51DB
     ld [de], a                                    ; $51DC
     xor a                                         ; $51DD
@@ -3543,6 +3558,7 @@ jr_002_5323:
 ; C: tests whether the direction in A can move the empty cell; runs on its screen (0F:05) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_ShuffleCheckDir::
+    ; Which direction?
     bit 5, a                                      ; $5334
     jr nz, jr_002_5346                            ; $5336
 
@@ -3559,6 +3575,7 @@ Puzzle15_ShuffleCheckDir::
     ret                                           ; $5345
 
 
+    ; Left: not from the last column.
 jr_002_5346:
     ld a, [wPuzzleEmptyX]                         ; $5346
     cp $03                                        ; $5349
@@ -3569,6 +3586,7 @@ jr_002_5346:
     ret                                           ; $5351
 
 
+    ; Right: not from the first one.
 jr_002_5352:
     ld a, [wPuzzleEmptyX]                         ; $5352
     and a                                         ; $5355
@@ -3579,6 +3597,7 @@ jr_002_5352:
     ret                                           ; $535C
 
 
+    ; Up: not from the last row.
 jr_002_535d:
     ld a, [wPuzzleEmptyY]                         ; $535D
     cp $03                                        ; $5360
@@ -3589,6 +3608,7 @@ jr_002_535d:
     ret                                           ; $5368
 
 
+    ; Down: not from the first one. The opposite direction is kept in each case.
 jr_002_5369:
     ld a, [wPuzzleEmptyY]                         ; $5369
     and a                                         ; $536C
@@ -3852,6 +3872,7 @@ jr_002_547f:
 ; Takes the address of: wObjCmd_SetDC63, wScratch_CursorUpdate_D952, wScratch_CursorUpdate_D95E
 ; ================================================================================================================
 Jump_002_5480:
+    ; A spot already scratched: nothing.
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $5480
     ld c, a                                       ; $5483
     ld b, $00                                     ; $5484
@@ -3860,10 +3881,13 @@ Jump_002_5480:
     bit 7, [hl]                                   ; $548A
     jr nz, jr_002_54da                            ; $548C
 
+    ; Marked; its prize.
     set 7, [hl]                                   ; $548E
     ld a, [hl]                                    ; $5490
     and $0f                                       ; $5491
     ld [wScratch_CursorUpdate_D95F], a            ; $5493
+
+    ; The entry of the spot: the next mode and state.
     ldh a, [hMode07_StateTable_FFD1]              ; $5496
     ld c, a                                       ; $5498
     ldh a, [hMode07_StateTable_FFD3]              ; $5499
@@ -3885,13 +3909,19 @@ Jump_002_5480:
     ldh [hMenuState], a                           ; $54B4
     ld a, $01                                     ; $54B6
     ld [wObjResult], a                            ; $54B8
+
+    ; The script that draws the prize.
     ld de, Script_01_5046_Puzzle15_ScriptSetPtrByItem + $C ; $54BB
     ld b, BANK(ScriptSlots_Add)                   ; $54BE
     ld hl, ScriptSlots_Add                        ; $54C0
     call Far_Call                                 ; $54C3
+
+    ; The cursor waits.
     call Obj_ClearCallback                        ; $54C6
     ld de, ObjScript_02_54E3_Scratch_CursorUpdate + $5A ; $54C9
     call Call_000_2205                            ; $54CC
+
+    ; A sound; one more spot.
     ld hl, wObjCmd_SetDC63                        ; $54CF
     call Obj_Sound                                ; $54D2
     ld hl, wScratch_CursorUpdate_D95E             ; $54D5
@@ -4614,6 +4644,7 @@ jr_002_57f8:
 ; C: the item record [$D8F4] of the table at hFFD1-hFFD3; runs on its screen (0E:13) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 KittHost_ItemRecord::
+    ; 8 bytes per item.
     ldh a, [hMode07_StateTable_FFD1]              ; $582F
     ld c, a                                       ; $5831
     ldh a, [hMode07_StateTable_FFD3]              ; $5832
@@ -4967,6 +4998,7 @@ ObjScript_02_5AFF_PlayMenu_ObjFollowItem::
 ; C: hFFD8 = $D8F4, the position from the 4-byte record of that item (02:5B35) and its $240-byte BG map from bank $1A
 ; into $9800 (the Play menu picture of the item); runs in the Play menu (mode $04)
 PlayMenu_ObjItemRecord::
+    ; 4 bytes per item: X, Y, map.
     push hl                                       ; $5B0D
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $5B0E
     ldh [hExchange_ObjFollowD9FD_FFD8], a         ; $5B11
@@ -4978,6 +5010,8 @@ PlayMenu_ObjItemRecord::
     add hl, bc                                    ; $5B1D
     ld a, [hl+]                                   ; $5B1E
     ldh [hMode07_StateTable_FFD2], a              ; $5B1F
+
+    ; The picture of the item.
     ld a, [hl+]                                   ; $5B21
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $5B22
     ld a, [hl+]                                   ; $5B24
@@ -5174,12 +5208,14 @@ Menu_ObjSkipIfSameItem::
     cp c                                          ; $5BDF
     jr nz, jr_002_5be6                            ; $5BE0
 
+    ; The same item: past the address.
     inc hl                                        ; $5BE2
     inc hl                                        ; $5BE3
     scf                                           ; $5BE4
     ret                                           ; $5BE5
 
 
+    ; Another one: the script jumps there.
 jr_002_5be6:
     ld a, [hl+]                                   ; $5BE6
     ld c, a                                       ; $5BE7
@@ -5253,6 +5289,7 @@ jr_002_5c0e:
 ; C: Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 MainMenu_ObjTick::
+    ; Another item than the last time?
     call Menu_EndOnStart                          ; $5C0F
     ldh a, [hExchange_ObjFollowD9FD_FFD8]         ; $5C12
     ld c, a                                       ; $5C14
@@ -5260,6 +5297,7 @@ MainMenu_ObjTick::
     cp c                                          ; $5C18
     jr nz, jr_002_5c29                            ; $5C19
 
+    ; Yes: the script of this item.
     sla c                                         ; $5C1B
     ld b, $00                                     ; $5C1D
     ld hl, ObjScript_02_5C2A_MainMenu_ObjTick     ; $5C1F
@@ -5369,6 +5407,7 @@ ObjScript_02_5C2A_MainMenu_ObjTick::
 ; C: Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 MainMenu_ObjTickB::
+    ; Another item than the last time?
     call Menu_EndOnStart                          ; $5CB3
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $5CB6
     ld c, a                                       ; $5CB9
@@ -5376,6 +5415,7 @@ MainMenu_ObjTickB::
     cp c                                          ; $5CBC
     jr z, jr_002_5ccd                             ; $5CBD
 
+    ; Yes: the script of this item.
     sla c                                         ; $5CBF
     ld b, $00                                     ; $5CC1
     ld hl, ObjScript_02_5CCE_MainMenu_ObjTickB    ; $5CC3
@@ -5564,6 +5604,7 @@ ObjScript_02_5D96_Mode01_MainMenu_State05::
 ; C: an object of the camera view that moves to y $48 and reads the keys; runs on its screen (02:01) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjCursor::
+    ; In place at y $48: it stops.
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $5E4F
     cp $48                                        ; $5E51
     jr nz, jr_002_5e5a                            ; $5E53
@@ -5572,6 +5613,7 @@ TakePhotos_ObjCursor::
     ldh [hCopyReqSrcDstCnt + $2], a               ; $5E56
     ldh [hCopyReqSrcDstCnt + $3], a               ; $5E58
 
+    ; A, B, UP or DOWN ends the object.
 jr_002_5e5a:
     ld a, [wKeysNew]                              ; $5E5A
     and PADF_A | PADF_B | PADF_UP | PADF_DOWN     ; $5E5D
@@ -5632,10 +5674,12 @@ ObjScript_02_5E6B_Mode02_TakePhotos_State01::
 ; C: ends unless Start is held; the distance to the target position; runs on its screen (02:01 02:0B) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosDelta::
+    ; START released: the object ends.
     ld a, [wKeysHeld]                             ; $5E94
     bit PADB_START, a                             ; $5E97
     jp z, Obj_End                                 ; $5E99
 
+    ; Minus the current y, and the target's height from the brightness step.
     ldh a, [hMode07_StateTable_FFD3]              ; $5E9C
     xor $ff                                       ; $5E9E
     ld e, a                                       ; $5EA0
@@ -5647,6 +5691,8 @@ TakePhotos_ObjPosDelta::
     ld a, [wTakePhotos_FrameCallback2_DA1E]       ; $5EAA
     dec a                                         ; $5EAD
     call Mul_8x16                                 ; $5EAE
+
+    ; An eighth of the distance: the speed.
     ld a, h                                       ; $5EB1
     add $20                                       ; $5EB2
     ld h, a                                       ; $5EB4
@@ -5724,6 +5770,7 @@ jr_002_5ee6:
 ; C: position from [$DA1E] - 1 (00:0C25); runs on its screen (02:01 02:0B) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosFromDA1E::
+    ; The brightness step times $054C, from y $20.
     push hl                                       ; $5EE7
     ld bc, $054c                                  ; $5EE8
     ld a, [wTakePhotos_FrameCallback2_DA1E]       ; $5EEB
@@ -5732,6 +5779,8 @@ TakePhotos_ObjPosFromDA1E::
     ld a, h                                       ; $5EF2
     add $20                                       ; $5EF3
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $5EF5
+
+    ; At the right edge, x $98.
     ld a, $98                                     ; $5EF7
     ldh [hMode07_StateTable_FFD2], a              ; $5EF9
     pop hl                                        ; $5EFB
@@ -5822,10 +5871,12 @@ ObjScript_02_5F2E_Mode02_TakePhotos_State01::
 ; C: ends at frame $08 ($D8FD); follows $D8FE / $D8FC; runs on its screen (02:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_FrameCursorTick::
+    ; Lens 8: the object ends.
     ld a, [wLensSel]                              ; $5F3C
     cp $08                                        ; $5F3F
     jp z, Obj_End                                 ; $5F41
 
+    ; In two cases the cursor is hidden.
     ld a, [wTakePhotos_FrameCallback3_D8FE]       ; $5F44
     cp $04                                        ; $5F47
     jr z, jr_002_5f52                             ; $5F49
@@ -5841,6 +5892,7 @@ jr_002_5f52:
     xor a                                         ; $5F59
     ldh [hObject_RunAll_FFCA], a                  ; $5F5A
 
+    ; Without START, UP or DOWN ends the object.
 jr_002_5f5c:
     ld a, [wKeysHeld]                             ; $5F5C
     bit PADB_START, a                             ; $5F5F
@@ -6744,6 +6796,7 @@ Album_ObjDrawIndexB::
 ; C: Photo_FindSlotA with [$D933], then a photo load (script callback); runs on its screen (03:03) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Album_ObjLoadSlot::
+    ; Is there a photo at this place of the album?
     push hl                                       ; $637A
     ld a, [wMode03_State02_D933]                  ; $637B
     ld b, BANK(Photo_FindSlotA)                   ; $637E
@@ -6751,6 +6804,7 @@ Album_ObjLoadSlot::
     call Far_CallKeepA                            ; $6383
     jr c, jr_002_63a1                             ; $6386
 
+    ; Yes: its thumbnail, its frame number and its comment.
     ld b, BANK(Photo_LoadThumbToVram)             ; $6388
     ld hl, Photo_LoadThumbToVram                  ; $638A
     call Far_CallKeepA                            ; $638D
@@ -6764,6 +6818,7 @@ Album_ObjLoadSlot::
     ret                                           ; $63A0
 
 
+    ; No: the empty thumbnail and a blank comment.
 jr_002_63a1:
     ld a, $01                                     ; $63A1
     call Photo_LoadEmptyThumb                     ; $63A3
@@ -6911,10 +6966,12 @@ ObjScript_02_648E_Mode03_ViewAlbum_State05::
 ; C: unless the keys are blocked ($D8D4), A or Start ($D8D9 & 9) ends the wait (hFFC9 = 1, callback cleared); in an
 ; object script of the printing screens (02:6576), runs in mode $06 state $04
 Printing_ObjWaitAorStart::
+    ; Nothing during a fade.
     ld a, [wFadeRunning]                          ; $649C
     and a                                         ; $649F
     ret nz                                        ; $64A0
 
+    ; A or START ends the wait.
     ld a, [wKeysNew]                              ; $64A1
     and PADF_A | PADF_START                       ; $64A4
     jr z, jr_002_64b2                             ; $64A6
@@ -6926,6 +6983,7 @@ Printing_ObjWaitAorStart::
     jp Obj_ClearCallback                          ; $64AF
 
 
+    ; UP or DOWN: the other script.
 jr_002_64b2:
     ld a, [wKeysNewRepeat]                        ; $64B2
     and PADF_UP | PADF_DOWN                       ; $64B5
@@ -7011,6 +7069,7 @@ Printing_ObjCall1918::
 ; ================================================================================================================
 ; C: $C000 into tiles $9000 ($800) and $C800 into $8000 (script callback)
 Printing_ObjPhotoToVram::
+    ; The picture, in two blocks of tiles.
     push hl                                       ; $64E5
     ld de, $c000                                  ; $64E6
     ld hl, $9000                                  ; $64E9
@@ -7020,6 +7079,8 @@ Printing_ObjPhotoToVram::
     ld hl, $8000                                  ; $64F5
     ld bc, $0600                                  ; $64F8
     call Vram_CopyHBlank                          ; $64FB
+
+    ; Its map.
     ld de, Map_20_7C00_Mode06_Printing_State07    ; $64FE
     ld a, $20                                     ; $6501
     ld hl, $9882                                  ; $6503
@@ -7257,6 +7318,7 @@ Obj_CallSetD882Bit4::
 ; ================================================================================================================
 ; C: $D935 + 1, wrapping at 6 (script callback)
 PrintFrame_Next::
+    ; The next of the six frames, then the first again.
     push hl                                       ; $6623
     ld a, [wPrintFrame_Next_D935]                 ; $6624
     inc a                                         ; $6627
@@ -7265,6 +7327,7 @@ PrintFrame_Next::
 
     xor a                                         ; $662C
 
+    ; Its tiles.
 jr_002_662d:
     ld [wPrintFrame_Next_D935], a                 ; $662D
     ld a, [wPrintFrame_Next_D935]                 ; $6630
@@ -7288,6 +7351,7 @@ jr_002_662d:
 ; ================================================================================================================
 ; C: $D935 - 1, wrapping to 5 (script callback)
 PrintFrame_Prev::
+    ; The previous of the six frames, then the last again.
     push hl                                       ; $663E
     ld a, [wPrintFrame_Next_D935]                 ; $663F
     dec a                                         ; $6642
@@ -7296,6 +7360,7 @@ PrintFrame_Prev::
 
     ld a, $05                                     ; $6647
 
+    ; Its tiles.
 jr_002_6649:
     ld [wPrintFrame_Next_D935], a                 ; $6649
     ld a, [wPrintFrame_Next_D935]                 ; $664C
@@ -7622,6 +7687,7 @@ Stamp_ObjLoadSelected::
 ; ================================================================================================================
 ; C: Stamp_SelectCategory and Stamp_LoadWindowMapDefault (script callback)
 Stamp_ObjSelectCategory::
+    ; The new category, then its window map and its small tiles.
     push hl                                       ; $6A76
     ld b, BANK(Stamp_SelectCategory)              ; $6A77
     ld hl, Stamp_SelectCategory                   ; $6A79
@@ -7947,6 +8013,7 @@ jr_002_6c09:
 ; C: keeps the stamp x inside the photo ($D9AD); runs on its screen (05:06) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Stamp_ObjClampX::
+    ; Past the left edge, or past the right one (159)?
     push hl                                       ; $6C0A
     ld a, [wStamp_ObjPlaceOnStart_D9AD]           ; $6C0B
     ld e, a                                       ; $6C0E
@@ -7962,12 +8029,14 @@ Stamp_ObjClampX::
 
     jr jr_002_6c23                                ; $6C1B
 
+    ; Back by the excess.
 jr_002_6c1d:
     xor $ff                                       ; $6C1D
     inc a                                         ; $6C1F
     add c                                         ; $6C20
     ldh [hMode07_StateTable_FFD2], a              ; $6C21
 
+    ; The same for y, up to 143.
 jr_002_6c23:
     ld a, [wStamp_ObjPlaceOnStart_D9AE]           ; $6C23
     ld d, a                                       ; $6C26
@@ -8054,6 +8123,7 @@ ObjScript_02_6C3E_Mode05_StampWindow_State06::
 ; ================================================================================================================
 ; C: restarts the script 02:6D05 when $D994 is not 0
 Stamp_ObjStepNot0::
+    ; The window slides or is open: the other script.
     ld a, [wStamp_ObjSlideIn_D994]                ; $6C86
     cp $00                                        ; $6C89
     jr z, jr_002_6c93                             ; $6C8B
@@ -8062,6 +8132,7 @@ Stamp_ObjStepNot0::
     jp Jump_000_2205                              ; $6C90
 
 
+    ; Not in state 6: hidden.
 jr_002_6c93:
     ldh a, [hState]                               ; $6C93
     cp $06                                        ; $6C95
@@ -8072,6 +8143,7 @@ jr_002_6c93:
     jp Obj_HideSprite                             ; $6C9F
 
 
+    ; The position from the table, less the stamp's half size.
 jr_002_6ca2:
     ld a, [wStamp_ObjPlaceOnStart_D9AD]           ; $6CA2
     ld e, a                                       ; $6CA5
@@ -8388,6 +8460,7 @@ ObjScript_02_6DD0_Mode05_StampWindow_State06::
 ; C: the distance between the object position and its target; runs on its screen (06:0D) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Printing_ObjPosDelta::
+    ; Minus the current y, and the target's height from the print intensity.
     ldh a, [hMode07_StateTable_FFD3]              ; $6E06
     xor $ff                                       ; $6E08
     ld e, a                                       ; $6E0A
@@ -8398,6 +8471,8 @@ Printing_ObjPosDelta::
     ld bc, $00cc                                  ; $6E11
     ld a, [wPrintIntensity]                       ; $6E14
     call Mul_8x16                                 ; $6E17
+
+    ; An eighth of the distance: the speed.
     ld a, h                                       ; $6E1A
     add $18                                       ; $6E1B
     ld h, a                                       ; $6E1D
@@ -8763,6 +8838,7 @@ AppleGame_ObjSetD886::
 ; C: by the frame hFFD2 ($C0, $C1, $C2 ...); runs on its screen (06:20) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 AppleGame_ObjFruitKind::
+    ; One of the x positions $C0 to $C3?
     ldh a, [hMode07_StateTable_FFD2]              ; $6FA8
     cp $c0                                        ; $6FAA
     jr z, jr_002_6fba                             ; $6FAC
@@ -8776,6 +8852,7 @@ AppleGame_ObjFruitKind::
     cp $c3                                        ; $6FB6
     jr nz, jr_002_6fc7                            ; $6FB8
 
+    ; Yes: bit 2 of the choice flag, and the object stops.
 jr_002_6fba:
     ld a, $04                                     ; $6FBA
     ld [wObjResult], a                            ; $6FBC
@@ -8919,6 +8996,7 @@ ObjScript_02_7023_Mode06_Printing_State1F::
 ; replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06
 ; states $23 / $24); code read
 PrintGame_ObjCheckLanded::
+    ; At x $D0 or $D1?
     call AppleGame_ObjSetD886                     ; $7029
     ldh a, [hMode07_StateTable_FFD2]              ; $702C
     cp $d0                                        ; $702E
@@ -8927,6 +9005,7 @@ PrintGame_ObjCheckLanded::
     cp $d1                                        ; $7032
     jr nz, jr_002_7043                            ; $7034
 
+    ; Yes: bit 3 of the choice flag, and the object stops.
 jr_002_7036:
     ld a, $08                                     ; $7036
     ld [wObjResult], a                            ; $7038
@@ -8993,9 +9072,12 @@ Call_002_7066:
 ; Listed in: ObjScript_02_70A8_Mode06_Printing_State24
 ; ================================================================================================================
 ObjScript_02_7044_Mode06_Printing_State1F_706D:
+    ; The vertical speed changed by one step.
     call Obj_GetSpriteBC                          ; $706D
     call Call_002_7066                            ; $7070
     call Obj_SetSpriteBC                          ; $7073
+
+    ; Off the screen: the object ends.
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $7076
     cp $f0                                        ; $7078
     jp nc, Obj_End                                ; $707A
@@ -9003,6 +9085,7 @@ ObjScript_02_7044_Mode06_Printing_State1F_706D:
     ret                                           ; $707D
 
 
+    ; The height, in tiles, picks the points.
     push hl                                       ; $707E
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $707F
     sub $28                                       ; $7081
@@ -9010,6 +9093,8 @@ ObjScript_02_7044_Mode06_Printing_State1F_706D:
     sra a                                         ; $7085
     sra a                                         ; $7087
     ldh [hExchange_ObjFollowD9FD_FFD8], a         ; $7089
+
+    ; Added to the score.
     ld c, a                                       ; $708B
     ld b, $00                                     ; $708C
     ld hl, ObjScript_02_7044_Mode06_Printing_State1F + $63 ; $708E
@@ -9017,6 +9102,8 @@ ObjScript_02_7044_Mode06_Printing_State1F_706D:
     ld a, [wMode06_State23_D94F]                  ; $7092
     add [hl]                                      ; $7095
     ld [wMode06_State23_D94F], a                  ; $7096
+
+    ; The new score drawn.
     ld de, $97a0                                  ; $7099
     ld b, BANK(Number_DrawTwoDigits)              ; $709C
     ld hl, Number_DrawTwoDigits                   ; $709E
@@ -9071,6 +9158,7 @@ ObjScript_02_70A8_Mode06_Printing_State24::
 ; C: is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ObjCheckCatch::
+    ; Within 8 pixels of Kitty in x?
     ld a, [wPrintGame_ObjCheckCatch_D94D]         ; $70DE
     add $08                                       ; $70E1
     ld c, a                                       ; $70E3
@@ -9085,6 +9173,7 @@ PrintGame_ObjCheckCatch::
     cp b                                          ; $70EF
     jr c, jr_002_7102                             ; $70F0
 
+    ; At the right height too? The carry says so.
     ld a, [wPrintGame_ObjCheckCatch_D94E]         ; $70F2
     sub $10                                       ; $70F5
     ld c, a                                       ; $70F7
@@ -9098,6 +9187,7 @@ PrintGame_ObjCheckCatch::
     ret                                           ; $7101
 
 
+    ; No: carry clear.
 jr_002_7102:
     and a                                         ; $7102
     ret                                           ; $7103
@@ -9241,6 +9331,7 @@ jr_002_7174:
 ; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
 PrintGame_ObjRandomStart::
+    ; x: a random place on the screen, 16 to 143 pixels from its left edge.
     push hl                                       ; $7175
     call Rng_Next                                 ; $7176
     and $7f                                       ; $7179
@@ -9249,6 +9340,8 @@ PrintGame_ObjRandomStart::
     add c                                         ; $717F
     add $10                                       ; $7180
     ldh [hMode07_StateTable_FFD2], a              ; $7182
+
+    ; y: $28 to $37.
     call Rng_Next                                 ; $7184
     and $0f                                       ; $7187
     add $28                                       ; $7189
@@ -9558,6 +9651,7 @@ Obj_GetSpeed::
 ; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
 PrintGame_ClampX::
+    ; The left edge: x 8, speed 0.
     ldh a, [hMode07_StateTable_FFD2]              ; $737B
     cp $08                                        ; $737D
     jr nc, jr_002_738c                            ; $737F
@@ -9568,6 +9662,7 @@ PrintGame_ClampX::
     ld a, $08                                     ; $7388
     ldh [hMode07_StateTable_FFD2], a              ; $738A
 
+    ; The right edge: x $97, speed 0.
 jr_002_738c:
     cp $98                                        ; $738C
     jr c, jr_002_739b                             ; $738E
@@ -9578,6 +9673,7 @@ jr_002_738c:
     ld a, $97                                     ; $7397
     ldh [hMode07_StateTable_FFD2], a              ; $7399
 
+    ; The speed stored back.
 jr_002_739b:
     ld a, c                                       ; $739B
     ldh [hCopyReqSrcDstCnt], a                    ; $739C
@@ -9936,9 +10032,12 @@ jr_002_74e5:
 ; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 PrintGame_ObjKitty_74E6:
+    ; The speed from the keys, the position kept on the screen.
     call Obj_GetSpeed                             ; $74E6
     call PrintGame_SpeedFromKeys                  ; $74E9
     call Call_002_73b0                            ; $74EC
+
+    ; A: a sound and the jump.
     call PrintGame_ClampX                         ; $74EF
     call PrintGame_SaveKittyPos                   ; $74F2
     ld a, [wKeysNew]                              ; $74F5
@@ -9954,6 +10053,7 @@ PrintGame_ObjKitty_74E6:
     ret                                           ; $7509
 
 
+    ; RIGHT: the walk to the right.
 jr_002_750a:
     ld a, [wKeysHeld]                             ; $750A
     bit PADB_RIGHT, a                             ; $750D
@@ -9964,6 +10064,7 @@ jr_002_750a:
     ret                                           ; $7517
 
 
+    ; No LEFT and no speed: she stands still.
 jr_002_7518:
     ld a, [wKeysHeld]                             ; $7518
     bit PADB_LEFT, a                              ; $751B
@@ -9993,9 +10094,12 @@ jr_002_752a:
 ; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 PrintGame_ObjKitty_752B:
+    ; The speed from the keys, the position kept on the screen.
     call Obj_GetSpeed                             ; $752B
     call PrintGame_SpeedFromKeys                  ; $752E
     call Call_002_73b0                            ; $7531
+
+    ; A: a sound and the jump.
     call PrintGame_ClampX                         ; $7534
     call PrintGame_SaveKittyPos                   ; $7537
     ld a, [wKeysNew]                              ; $753A
@@ -10011,6 +10115,7 @@ PrintGame_ObjKitty_752B:
     ret                                           ; $754E
 
 
+    ; LEFT: the walk to the left.
 jr_002_754f:
     ld a, [wKeysHeld]                             ; $754F
     bit PADB_LEFT, a                              ; $7552
@@ -10021,6 +10126,7 @@ jr_002_754f:
     ret                                           ; $755C
 
 
+    ; No RIGHT and no speed: she stands still.
 jr_002_755d:
     ld a, [wKeysHeld]                             ; $755D
     bit PADB_RIGHT, a                             ; $7560
@@ -10064,6 +10170,7 @@ Call_002_7570:
 ; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 PrintGame_ObjKitty_7577:
+    ; In the air: gravity. A released during the rise stops it.
     call Obj_GetSpriteBC                          ; $7577
     call Call_002_7570                            ; $757A
     ld a, [wKeysHeld]                             ; $757D
@@ -10075,6 +10182,7 @@ PrintGame_ObjKitty_7577:
 
     ld bc, $0000                                  ; $7588
 
+    ; On the ground, y $78: she lands and stands.
 jr_002_758b:
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $758B
     cp $78                                        ; $758D
@@ -10086,6 +10194,7 @@ jr_002_758b:
     ld de, ObjScript_02_75F0_Mode06_Printing_State24 + $E ; $7598
     call Call_000_2205                            ; $759B
 
+    ; The sideways speed, the position kept on the screen.
 jr_002_759e:
     call Obj_SetSpriteBC                          ; $759E
     call Obj_GetSpeed                             ; $75A1
@@ -10105,6 +10214,7 @@ jr_002_759e:
 ; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 PrintGame_ObjKitty_75AE:
+    ; In the air: gravity. A released during the rise stops it.
     call Obj_GetSpriteBC                          ; $75AE
     call Call_002_7570                            ; $75B1
     ld a, [wKeysHeld]                             ; $75B4
@@ -10116,6 +10226,7 @@ PrintGame_ObjKitty_75AE:
 
     ld bc, $0000                                  ; $75BF
 
+    ; On the ground, y $78: she lands and stands.
 jr_002_75c2:
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $75C2
     cp $78                                        ; $75C4
@@ -10385,27 +10496,33 @@ ObjScript_02_7725_PrintGame_ShowResult::
 ; or less pick the message (02:7777 ...); first run in the core replays of tools/kitty_core_paths.py
 ; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states ...
 PrintGame_ShowResult::
+    ; The saved record.
     ld a, [wMode06_State23_D94F]                  ; $7793
     push af                                       ; $7796
     ld b, BANK(Counters_Load)                     ; $7797
     ld hl, Counters_Load                          ; $7799
     call Far_Call                                 ; $779C
+
+    ; As many apples or more: a new record.
     pop af                                        ; $779F
     ld hl, wPrintGameRecord                       ; $77A0
     cp [hl]                                       ; $77A3
     jr nc, jr_002_77b3                            ; $77A4
 
+    ; 50 or 30 and more share one message.
     cp $32                                        ; $77A6
     jr nc, jr_002_77d4                            ; $77A8
 
     cp $1e                                        ; $77AA
     jr nc, jr_002_77d4                            ; $77AC
 
+    ; Fewer: another message.
     ld hl, ObjScript_02_7725_PrintGame_ShowResult + $52 ; $77AE
     scf                                           ; $77B1
     ret                                           ; $77B2
 
 
+    ; The record saved.
 jr_002_77b3:
     push hl                                       ; $77B3
     ld hl, wMode06_State0A_D896                   ; $77B4
@@ -10416,6 +10533,8 @@ jr_002_77b3:
     ld b, BANK(Counters_Store)                    ; $77C0
     ld hl, Counters_Store                         ; $77C2
     call Far_Call                                 ; $77C5
+
+    ; The message of the new record.
     push hl                                       ; $77C8
     ld hl, wMode06_State0A_D896                   ; $77C9
     res 0, [hl]                                   ; $77CC
@@ -10468,6 +10587,7 @@ ObjScript_02_77DE_Mode06_Printing_State2A::
 ; C: in step 2 ($D994) follows the text cursor $D98C, else hidden at y $A0; runs in the album text window (mode $03
 ; state $0B)
 AlbumText_ObjCursor::
+    ; Hidden unless the keyboard is open.
     ld a, [wStamp_ObjSlideIn_D994]                ; $77EE
     cp $02                                        ; $77F1
     jr z, jr_002_77fa                             ; $77F3
@@ -10477,6 +10597,7 @@ AlbumText_ObjCursor::
     ret                                           ; $77F9
 
 
+    ; The position of the character.
 jr_002_77fa:
     ld a, [wAlbumText_CursorUpdate_D98C]          ; $77FA
     sla a                                         ; $77FD
@@ -10486,6 +10607,8 @@ jr_002_77fa:
     add hl, bc                                    ; $7805
     ld a, [hl+]                                   ; $7806
     ldh [hMode07_StateTable_FFD2], a              ; $7807
+
+    ; Moved since the last frame: the cursor's blink starts again.
     ld a, [hl+]                                   ; $7809
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $780A
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $780C
@@ -11010,10 +11133,12 @@ ObjScript_02_79EE_Mode0B_NameCardEdit_State04::
 ; C: ends at step 0 ($D994); else follows field [$D97E]; runs on its screen (0B:04) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 NameCardEdit_ObjFieldTick::
+    ; The field's window closed: the object ends.
     ld a, [wStamp_ObjSlideIn_D994]                ; $79F0
     cp $00                                        ; $79F3
     jp z, Obj_End                                 ; $79F5
 
+    ; The field's table, then the position of its item.
     ld a, [wNameCardEdit_PhotoCursorUpdate_D97E]  ; $79F8
     sla a                                         ; $79FB
     ld c, a                                       ; $79FD
@@ -11031,6 +11156,8 @@ NameCardEdit_ObjFieldTick::
     add hl, bc                                    ; $7A10
     ld a, [hl+]                                   ; $7A11
     ldh [hMode07_StateTable_FFD2], a              ; $7A12
+
+    ; Moved since the last frame?
     ld a, [hl+]                                   ; $7A14
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $7A15
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $7A17
@@ -11039,6 +11166,7 @@ NameCardEdit_ObjFieldTick::
     ld [hl], a                                    ; $7A1E
     jr z, jr_002_7a34                             ; $7A1F
 
+    ; Yes: the field's cursor script starts again.
     ld a, [wNameCardEdit_PhotoCursorUpdate_D97E]  ; $7A21
     sla a                                         ; $7A24
     ld c, a                                       ; $7A26
@@ -11494,10 +11622,12 @@ jr_002_7c0b:
 ; Address taken by: Exchange_ObjFollowD9FD
 ; ================================================================================================================
 Exchange_ObjFollowD9FD_7C0C:
+    ; The countdown.
     ldh a, [hExchange_ObjFollowD9FD_FFD8]         ; $7C0C
     and a                                         ; $7C0E
     jr z, jr_002_7c24                             ; $7C0F
 
+    ; Shown and hidden by turns, four frames each.
     dec a                                         ; $7C11
     ldh [hExchange_ObjFollowD9FD_FFD8], a         ; $7C12
     ldh a, [hFrameCounter]                        ; $7C14
@@ -11515,6 +11645,7 @@ jr_002_7c1f:
     ret                                           ; $7C23
 
 
+    ; At 0: bit 2 of the choice flag.
 jr_002_7c24:
     ld a, $04                                     ; $7C24
     ld [wObjResult], a                            ; $7C26
@@ -11827,12 +11958,14 @@ ObjScript_02_7E32_Mode0C_RecordBook_State01::
 ; C: adds one step of the three palettes $D88C-$D88E (each pair of bits) to the accumulators $D88F-$D894 and writes
 ; the result into $D883-$D885 (fade in); code read
 Fade_StepIn::
+    ; Three palettes.
     push hl                                       ; $7E58
     ld de, wPaletteTarget                         ; $7E59
     ld hl, wFadeLevel                             ; $7E5C
     ld bc, wBgpShadow                             ; $7E5F
     ld a, $03                                     ; $7E62
 
+    ; Colors 0 and 2 of the palette, one step more.
 jr_002_7e64:
     push af                                       ; $7E64
     push bc                                       ; $7E65
@@ -11840,6 +11973,8 @@ jr_002_7e64:
     and $33                                       ; $7E67
     add [hl]                                      ; $7E69
     ld [hl+], a                                   ; $7E6A
+
+    ; Colors 1 and 3, the same.
     srl a                                         ; $7E6B
     srl a                                         ; $7E6D
     and $33                                       ; $7E6F
@@ -11850,6 +11985,8 @@ jr_002_7e64:
     srl a                                         ; $7E77
     add [hl]                                      ; $7E79
     ld [hl+], a                                   ; $7E7A
+
+    ; Both halves joined: the palette of this frame.
     and $cc                                       ; $7E7B
     or c                                          ; $7E7D
     pop bc                                        ; $7E7E
@@ -11966,12 +12103,14 @@ ObjScript_02_7EB2_Mode00_BootAndTitle_State00::
 ; ================================================================================================================
 ; C: the same step subtracted (fade out); code read
 Fade_StepOut::
+    ; Three palettes.
     push hl                                       ; $7EEE
     ld de, wPaletteTarget                         ; $7EEF
     ld hl, wFadeLevel                             ; $7EF2
     ld bc, wBgpShadow                             ; $7EF5
     ld a, $03                                     ; $7EF8
 
+    ; Colors 0 and 2 of the palette, one step less.
 jr_002_7efa:
     push af                                       ; $7EFA
     push bc                                       ; $7EFB
@@ -11981,6 +12120,8 @@ jr_002_7efa:
     ld a, [hl]                                    ; $7F00
     sub c                                         ; $7F01
     ld [hl+], a                                   ; $7F02
+
+    ; Colors 1 and 3, the same.
     srl a                                         ; $7F03
     srl a                                         ; $7F05
     and $33                                       ; $7F07
@@ -11993,6 +12134,8 @@ jr_002_7efa:
     ld a, [hl]                                    ; $7F12
     sub b                                         ; $7F13
     ld [hl+], a                                   ; $7F14
+
+    ; Both halves joined: the palette of this frame.
     and $cc                                       ; $7F15
     or c                                          ; $7F17
     pop bc                                        ; $7F18
@@ -12021,6 +12164,7 @@ jr_002_7efa:
 ; C: keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 loaded from the palettes $D883-$D885 (the start of a fade
 ; out); code read
 Fade_StartOut::
+    ; The background palette, split in two halves.
     ld a, $01                                     ; $7F23
     ld [wFadeRunning], a                          ; $7F25
     ld a, [wBgpShadow]                            ; $7F28
@@ -12031,6 +12175,8 @@ Fade_StartOut::
     ld a, [wBgpShadow]                            ; $7F34
     and $cc                                       ; $7F37
     ld [wFadeLevel + $1], a                       ; $7F39
+
+    ; The first object palette.
     ld a, [wObp0Shadow]                           ; $7F3C
     and $33                                       ; $7F3F
     sla a                                         ; $7F41
@@ -12039,6 +12185,8 @@ Fade_StartOut::
     ld a, [wObp0Shadow]                           ; $7F48
     and $cc                                       ; $7F4B
     ld [wFadeLevel + $3], a                       ; $7F4D
+
+    ; The second object palette.
     ld a, [wObp1Shadow]                           ; $7F50
     and $33                                       ; $7F53
     sla a                                         ; $7F55

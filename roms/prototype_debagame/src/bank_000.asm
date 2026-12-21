@@ -853,8 +853,11 @@ jr_000_0279:
 ; C: developers' name: same code as VBLANK_SUB in the old build of table 2A at old 0280 and 35 at old 0280 (63 bytes,
 ; masked match)
 VBLANK_SUB::
+    ; The sprites, for every screen.
     call $ffb6                                    ; $027A
     ld a, [wGAME_SEQ]                             ; $027D
+
+    ; Then the part of the screen that runs.
     cp SEQ_MOVIE                                  ; $0280
     jr nz, jr_000_0288                            ; $0282
 
@@ -894,6 +897,7 @@ jr_000_02a0:
     ret                                           ; $02A7
 
 
+    ; COM has none.
 jr_000_02a8:
     cp SEQ_EMI                                    ; $02A8
     jr nz, jr_000_02ad                            ; $02AA
@@ -981,11 +985,13 @@ jr_000_02c8:
 ; C: developers' name: same code as LCDCOFF in the old build of table 2A at old 02D3 and 35 at old 05DA (25 bytes,
 ; exact match)
 LCDCOFF::
+    ; No vertical-blank interrupt meanwhile.
     ldh a, [rIE]                                  ; $02CD
     ldh [hR1], a                                  ; $02CF
     res 0, a                                      ; $02D1
     ldh [rIE], a                                  ; $02D3
 
+    ; The LCD may only stop in the vertical blank.
 jr_000_02d5:
     ldh a, [rLY]                                  ; $02D5
     cp $91                                        ; $02D7
@@ -994,6 +1000,8 @@ jr_000_02d5:
     ldh a, [rLCDC]                                ; $02DB
     and $7f                                       ; $02DD
     ldh [rLCDC], a                                ; $02DF
+
+    ; The interrupts again.
     ldh a, [hR1]                                  ; $02E1
     ldh [rIE], a                                  ; $02E3
     ret                                           ; $02E5
@@ -1013,6 +1021,7 @@ jr_000_02d5:
 ; C: developers' name: same code as INKEY in the old build of table 2A at old 02EC and 35 at old 05F3 (49 bytes, exact
 ; match)
 INKEY::
+    ; The four directions, into the high nibble.
     ld a, $20                                     ; $02E6
     ldh [rP1], a                                  ; $02E8
     ldh a, [rP1]                                  ; $02EA
@@ -1023,6 +1032,8 @@ INKEY::
     ld b, a                                       ; $02F3
     ld a, $10                                     ; $02F4
     ldh [rP1], a                                  ; $02F6
+
+    ; A, B, Select, Start; read six times, until the lines are stable.
     ldh a, [rP1]                                  ; $02F8
     ldh a, [rP1]                                  ; $02FA
     ldh a, [rP1]                                  ; $02FC
@@ -1033,10 +1044,14 @@ INKEY::
     and $0f                                       ; $0305
     or b                                          ; $0307
     ld c, a                                       ; $0308
+
+    ; Down now, and not the time before.
     ldh a, [hCNT1]                                ; $0309
     xor c                                         ; $030B
     and c                                         ; $030C
     ldh [hTRG1], a                                ; $030D
+
+    ; No line selected.
     ld a, c                                       ; $030F
     ldh [hCNT1], a                                ; $0310
     ld a, $30                                     ; $0312
@@ -1112,33 +1127,41 @@ jr_000_0343:
 ; ================================================================================================================
 ; C: developers' name: same code as SIO_INT in the old build of table 2A at old 0351 (65 bytes, masked match)
 SIO_INT::
+    ; Ready for the next byte.
     push af                                       ; $034B
     push bc                                       ; $034C
     push de                                       ; $034D
     push hl                                       ; $034E
     ld a, $80                                     ; $034F
     ldh [rSC], a                                  ; $0351
+
+    ; The role is known: only the data.
     ld a, [wN_COM_FLG]                            ; $0353
     and a                                         ; $0356
     jr nz, jr_000_037c                            ; $0357
 
+    ; $00: the other unit is the master.
     ldh a, [rSB]                                  ; $0359
     cp $00                                        ; $035B
     jr z, jr_000_0371                             ; $035D
 
+    ; $FE: the other unit waits.
     cp $fe                                        ; $035F
     jr z, jr_000_036a                             ; $0361
 
+    ; Anything else: this unit says that it waits.
     ld a, $fe                                     ; $0363
     ldh [rSB], a                                  ; $0365
     jp Jump_000_0387                              ; $0367
 
 
+    ; This one is the master.
 jr_000_036a:
     ld a, $02                                     ; $036A
     ld [wN_COM_FLG], a                            ; $036C
     jr jr_000_0376                                ; $036F
 
+    ; This one follows.
 jr_000_0371:
     ld a, $01                                     ; $0371
     ld [wN_COM_FLG], a                            ; $0373
@@ -1148,6 +1171,7 @@ jr_000_0376:
     ldh [rSB], a                                  ; $0377
     ld [wS_DATA], a                               ; $0379
 
+    ; The byte is kept, and sent back plus 1.
 jr_000_037c:
     ldh a, [rSB]                                  ; $037C
     ld [wR_DATA], a                               ; $037E
@@ -1428,6 +1452,7 @@ MEN_FADE::
     and a                                         ; $0463
     ret z                                         ; $0464
 
+    ; Black already: the last frames of the wait.
     ld a, [wMEN_FADE_T]                           ; $0465
     and a                                         ; $0468
     jr z, jr_000_0472                             ; $0469
@@ -1439,6 +1464,7 @@ MEN_FADE::
     ret                                           ; $0471
 
 
+    ; One step every 4 frames.
 jr_000_0472:
     ld hl, wMEN_FADE_C                            ; $0472
     inc [hl]                                      ; $0475
@@ -1446,6 +1472,7 @@ jr_000_0472:
     cp $04                                        ; $0477
     ret nz                                        ; $0479
 
+    ; Sprites, then background.
     ld [hl], $00                                  ; $047A
     ldh a, [hOBP0W]                               ; $047C
     call MEN_FADE_DEC                             ; $047E
@@ -1458,6 +1485,7 @@ jr_000_0472:
     and a                                         ; $048E
     ret nz                                        ; $048F
 
+    ; The background is black: 5 more frames.
     ld a, $05                                     ; $0490
     ld [wMEN_FADE_T], a                           ; $0492
     ret                                           ; $0495
@@ -1497,10 +1525,12 @@ MEN_FADE_END::
 ; C: developers' name: same code as MEN_FADE_DEC in the old build of table 2A at old 04A6 and 35 at old 07A0 (26
 ; bytes, exact match)
 MEN_FADE_DEC::
+    ; Four shades of 2 bits.
     ld c, a                                       ; $04A0
     ld e, $04                                     ; $04A1
     ld b, $00                                     ; $04A3
 
+    ; One less, never below 0.
 jr_000_04a5:
     ld a, c                                       ; $04A5
     and $03                                       ; $04A6
@@ -1536,14 +1566,19 @@ jr_000_04ab:
 ; C: developers' name: same code as TITL_GAMEN in the old build of table 2A at old 04C0 and 35 at old 07BA (37 bytes,
 ; masked match)
 TITL_GAMEN::
+    ; Tiles.
     ld hl, Gfx_01_4001_FNTOOE1                    ; $04BA
     ld de, $8000                                  ; $04BD
     ld bc, $1800                                  ; $04C0
     call DATA_MOV                                 ; $04C3
+
+    ; Map.
     ld hl, Map_01_5801_TITLE1                     ; $04C6
     ld de, $9800                                  ; $04C9
     ld bc, $0240                                  ; $04CC
     call DATA_MOV                                 ; $04CF
+
+    ; Four sprites.
     ld hl, TITLE_OBJ                              ; $04D2
     ld de, wOBJRAM                                ; $04D5
     ld bc, $0010                                  ; $04D8
@@ -1579,6 +1614,7 @@ TITLE_OBJ::
 ; C: developers' name: same code as GAME_TITL in the old build of table 2A at old 04F5 and 35 at old 07EF (84 bytes,
 ; masked match)
 GAME_TITL::
+    ; The clock of the dog.
     ld a, [wTITLE_FLAG]                           ; $04EF
     inc a                                         ; $04F2
     ld [wTITLE_FLAG], a                           ; $04F3
@@ -1588,6 +1624,7 @@ GAME_TITL::
     cp $10                                        ; $04FA
     jr nz, jr_000_052c                            ; $04FC
 
+    ; At 16: one picture, and from 0 again.
     ld a, $10                                     ; $04FE
     ld [wDOG_ANIME_C002], a                       ; $0500
     ld a, $12                                     ; $0503
@@ -1600,6 +1637,7 @@ GAME_TITL::
     ld [wTITLE_FLAG], a                           ; $0513
     jr jr_000_052c                                ; $0516
 
+    ; At 8: the other one.
 jr_000_0518:
     ld a, $18                                     ; $0518
     ld [wDOG_ANIME_C002], a                       ; $051A
@@ -1610,10 +1648,13 @@ jr_000_0518:
     ld a, $1e                                     ; $0527
     ld [wGAME_TITL_C00E], a                       ; $0529
 
+    ; A key: the fade starts.
 jr_000_052c:
     ldh a, [hTRG1]                                ; $052C
     and $0f                                       ; $052E
     call nz, MenFade_Start                        ; $0530
+
+    ; The fade is over: the menu.
     call MEN_FADE                                 ; $0533
     ld a, [wMEN_CHG_F]                            ; $0536
     and a                                         ; $0539
@@ -1642,14 +1683,19 @@ jr_000_0543:
 ; C: developers' name: same code as MAKE_MENU in the old build of table 2A at old 054A and 35 at old 0844 (43 bytes,
 ; masked match)
 MAKE_MENU::
+    ; Everything cleared, LCD off.
     call LCDCOFF                                  ; $0544
     call VRAM_CLR                                 ; $0547
     call DMACLR                                   ; $054A
+
+    ; Bank 1; the old bank stays on the stack for the end of the routine.
     ldh a, [hBANK_BUF]                            ; $054D
     push af                                       ; $054F
     ld a, $01                                     ; $0550
     ldh [hBANK_BUF], a                            ; $0552
     ld [$2100], a                                 ; $0554
+
+    ; Tiles and map.
     ld hl, Gfx_01_4001_FNTOOE1                    ; $0557
     ld de, $8000                                  ; $055A
     ld bc, $1800                                  ; $055D
@@ -1675,6 +1721,7 @@ MAKE_MENU::
 ; C: developers' name: same code as WANKO in the old build of table 2A at old 0575 and 35 at old 086F (58 bytes,
 ; masked match)
 WANKO::
+    ; The line of the row: $34, and 16 more for each.
     ld a, [wINF_CUR]                              ; $056F
     ld b, a                                       ; $0572
     ld a, $34                                     ; $0573
@@ -1691,6 +1738,7 @@ jr_000_0575:
     add $10                                       ; $057F
     jr jr_000_0575                                ; $0581
 
+    ; Its two halves.
 jr_000_0583:
     ld hl, wOBJRAM                                ; $0583
     ldh a, [hR0]                                  ; $0586
@@ -1707,6 +1755,8 @@ jr_000_0583:
     ld [hl+], a                                   ; $0596
     ld a, $06                                     ; $0597
     ld [hl+], a                                   ; $0599
+
+    ; Scroll, palettes, LCD on.
     xor a                                         ; $059A
     ld [hl+], a                                   ; $059B
     call SCYX_SET0                                ; $059C
@@ -1856,6 +1906,7 @@ jr_000_0635:
 ; Writes: hOBJ_CT, wDOG_ANIME_C002, wDOG_ANIME_C006, wMAIN_MENU_C004, wOBJRAM
 ; ================================================================================================================
 Jump_000_0639:
+    ; Up: from the first row to the last.
     ld a, [wOBJRAM]                               ; $0639
     cp $34                                        ; $063C
     jr nz, jr_000_0644                            ; $063E
@@ -1863,12 +1914,16 @@ Jump_000_0639:
     add $50                                       ; $0640
     jr jr_000_0646                                ; $0642
 
+    ; One row higher.
 jr_000_0644:
     sub $10                                       ; $0644
 
+    ; Both halves of the dog.
 jr_000_0646:
     ld [wOBJRAM], a                               ; $0646
     ld [wMAIN_MENU_C004], a                       ; $0649
+
+    ; It stands while it moves, for 24 frames.
     ld a, $00                                     ; $064C
     ld [wDOG_ANIME_C002], a                       ; $064E
     ld a, $02                                     ; $0651
@@ -1902,10 +1957,12 @@ jr_000_065a:
 ; C: developers' name: same code as DOG_ANIME in the old build of table 2A at old 0661 and 35 at old 095B (70 bytes,
 ; exact match)
 DOG_ANIME::
+    ; It has just moved.
     ldh a, [hOBJ_CT]                              ; $065B
     and a                                         ; $065D
     jr nz, jr_000_068f                            ; $065E
 
+    ; The clock is out: 33 frames again.
     ldh a, [hOBJ_CT2]                             ; $0660
     and a                                         ; $0662
     jr nz, jr_000_066a                            ; $0663
@@ -1928,6 +1985,7 @@ jr_000_066a:
     ret                                           ; $0678
 
 
+    ; At 32: one picture,
 jr_000_0679:
     ld a, $04                                     ; $0679
     ld [wDOG_ANIME_C002], a                       ; $067B
@@ -1936,6 +1994,7 @@ jr_000_0679:
     ret                                           ; $0683
 
 
+    ; at 16: the other one.
 jr_000_0684:
     ld a, $0c                                     ; $0684
     ld [wDOG_ANIME_C002], a                       ; $0686
@@ -1944,6 +2003,7 @@ jr_000_0684:
     ret                                           ; $068E
 
 
+    ; The move is over: it sits down.
 jr_000_068f:
     dec a                                         ; $068F
     ldh [hOBJ_CT], a                              ; $0690
@@ -2004,11 +2064,14 @@ BankTest_InitScreen::
 ; C: developers' name: same code as CB2 in the old build of table 2A at old 06B3 and 35 at old 09AD (53 bytes, masked
 ; match)
 CB2::
+    ; Bank 2, the old one kept.
     ldh a, [hBANK_BUF]                            ; $06AD
     push af                                       ; $06AF
     ld a, $02                                     ; $06B0
     ldh [hBANK_BUF], a                            ; $06B2
     ld [$2100], a                                 ; $06B4
+
+    ; Tiles and map.
     ld hl, Gfx_02_4001_FNTOOE2                    ; $06B7
     ld de, $8000                                  ; $06BA
     ld bc, $1800                                  ; $06BD
@@ -2017,10 +2080,14 @@ CB2::
     ld de, $9800                                  ; $06C6
     ld bc, $0240                                  ; $06C9
     call DATA_MOV                                 ; $06CC
+
+    ; LCD on; the screen's number.
     ld a, $c7                                     ; $06CF
     ldh [rLCDC], a                                ; $06D1
     ld a, SEQ_BANK_TEST                           ; $06D3
     ld [wGAME_SEQ], a                             ; $06D5
+
+    ; The test has not run yet.
     xor a                                         ; $06D8
     ldh [hR0], a                                  ; $06D9
     pop af                                        ; $06DB
@@ -2123,9 +2190,11 @@ jr_000_0726:
 ; C: developers' name: same code as TEST4M in the old build of table 2A at old 073D and 35 at old 0A37 (72 bytes,
 ; masked match)
 TEST4M::
+    ; D: the bank. C: what it should contain.
     ld d, $01                                     ; $0737
     ld c, $01                                     ; $0739
 
+    ; The first and the last byte of the bank.
 jr_000_073b:
     ld a, d                                       ; $073B
     ld [rROMB0], a                                ; $073C
@@ -2141,12 +2210,14 @@ jr_000_073b:
     cp $3f                                        ; $074C
     jr z, jr_000_076a                             ; $074E
 
+    ; The next bank; only 5 bits of its number count.
     inc d                                         ; $0750
     ld a, d                                       ; $0751
     and $1f                                       ; $0752
     ld c, a                                       ; $0754
     jr jr_000_073b                                ; $0755
 
+    ; NG.
 jr_000_0757:
     call LCDCOFF                                  ; $0757
     ld a, $ce                                     ; $075A
@@ -2157,6 +2228,7 @@ jr_000_0757:
     ldh [rLCDC], a                                ; $0766
     jr jr_000_077b                                ; $0768
 
+    ; OK.
 jr_000_076a:
     call LCDCOFF                                  ; $076A
     ld a, $cf                                     ; $076D
@@ -2166,6 +2238,7 @@ jr_000_076a:
     ld a, $c1                                     ; $0777
     ldh [rLCDC], a                                ; $0779
 
+    ; The test has run.
 jr_000_077b:
     ld a, $ff                                     ; $077B
     ldh [hR0], a                                  ; $077D
@@ -2390,6 +2463,7 @@ VB_SRAM_MENU::
     or a                                          ; $0866
     jr nz, jr_000_087c                            ; $0867
 
+    ; 0: both places empty.
     ld a, $a0                                     ; $0869
     ld [$98ce], a                                 ; $086B
     ld [$98cf], a                                 ; $086E
@@ -2402,6 +2476,7 @@ jr_000_087c:
     cp $01                                        ; $087C
     jr nz, jr_000_088c                            ; $087E
 
+    ; 1: OK.
     ld a, $cf                                     ; $0880
     ld [$98ce], a                                 ; $0882
     ld a, $cb                                     ; $0885
@@ -2412,6 +2487,7 @@ jr_000_088c:
     cp $02                                        ; $088C
     jr nz, jr_000_089c                            ; $088E
 
+    ; 2: NG.
     ld a, $ce                                     ; $0890
     ld [$98ce], a                                 ; $0892
     ld a, $c7                                     ; $0895
@@ -2422,6 +2498,7 @@ jr_000_089c:
     cp $03                                        ; $089C
     jr nz, jr_000_08b1                            ; $089E
 
+    ; 3: the sign that the writing is done.
     ld a, $38                                     ; $08A0
     ld [$990d], a                                 ; $08A2
     ld a, $39                                     ; $08A5
@@ -2531,9 +2608,11 @@ jr_000_08f4:
 ; C: developers' name: same code as SRAM_WRITE in the old build of table 2A at old 0900 and 35 at old 0BFA (56 bytes,
 ; exact match)
 SRAM_WRITE::
+    ; D: the bank. BC: the pattern.
     ld d, $00                                     ; $08FA
     ld bc, $55aa                                  ; $08FC
 
+    ; One bank per frame.
 jr_000_08ff:
     or $ff                                        ; $08FF
     ldh [hMAIN_AFURE], a                          ; $0901
@@ -2550,6 +2629,7 @@ jr_000_0903:
     ld a, d                                       ; $0910
     ld [rRAMB], a                                 ; $0911
 
+    ; The counter, high byte first, then one less.
 jr_000_0914:
     ld a, b                                       ; $0914
     ld [hl+], a                                   ; $0915
@@ -2562,11 +2642,13 @@ jr_000_0914:
 
     dec b                                         ; $091E
 
+    ; Up to the end of the bank.
 jr_000_091f:
     ld a, h                                       ; $091F
     cp $c0                                        ; $0920
     jr nz, jr_000_0914                            ; $0922
 
+    ; The next one, 16 in all.
     ld a, d                                       ; $0924
     cp $0f                                        ; $0925
     jr z, jr_000_092c                             ; $0927
@@ -2574,6 +2656,7 @@ jr_000_091f:
     inc d                                         ; $0929
     jr jr_000_08ff                                ; $092A
 
+    ; Done.
 jr_000_092c:
     ld a, $03                                     ; $092C
     ld [wOK_FLAG], a                              ; $092E
@@ -2667,6 +2750,7 @@ MK_SRAM_DATA::
 ; C: developers' name: same code as SRAM_DATA_SEL in the old build of table 2A at old 0995 and 35 at old 0C8F (86
 ; bytes, masked match)
 SRAM_DATA_SEL::
+    ; Down, Up; then B and A, the bits shifted out one by one.
     ldh a, [hTRG1]                                ; $098F
     sla a                                         ; $0991
     jr c, jr_000_09c2                             ; $0993
@@ -2684,21 +2768,25 @@ SRAM_DATA_SEL::
     sla a                                         ; $09A5
     jr c, jr_000_09b8                             ; $09A7
 
+    ; No key: the face moves.
     call KAO_ANIME                                ; $09A9
     jr jr_000_09e4                                ; $09AC
 
+    ; B: back to the menu.
 jr_000_09ae:
     ld a, $02                                     ; $09AE
     ld [wINF_CUR], a                              ; $09B0
     call MK_SRAM_MENU                             ; $09B3
     jr jr_000_09e4                                ; $09B6
 
+    ; A: the test, with the pattern of this row.
 jr_000_09b8:
     ld a, [wOBJRAM]                               ; $09B8
     ldh [hR0], a                                  ; $09BB
     call MK_SRAM_AGING                            ; $09BD
     jr jr_000_09e4                                ; $09C0
 
+    ; Down: past the last row, the first.
 jr_000_09c2:
     ld a, [wOBJRAM]                               ; $09C2
     cp $75                                        ; $09C5
@@ -2711,6 +2799,7 @@ jr_000_09cd:
     add $10                                       ; $09CD
     jr jr_000_09de                                ; $09CF
 
+    ; Up: above the first, the last.
 jr_000_09d1:
     ld a, [wOBJRAM]                               ; $09D1
     cp $35                                        ; $09D4
@@ -2722,6 +2811,7 @@ jr_000_09d1:
 jr_000_09dc:
     sub $10                                       ; $09DC
 
+    ; Both halves of the cursor.
 jr_000_09de:
     ld [wOBJRAM], a                               ; $09DE
     ld [wMAIN_MENU_C004], a                       ; $09E1
@@ -2870,9 +2960,12 @@ jr_000_0a68:
 ; C: developers' name: same code as MK_SRAM_AGING in the old build of table 2A at old 0A6F and 35 at old 0D69 (95
 ; bytes, masked match)
 MK_SRAM_AGING::
+    ; Everything cleared, LCD off.
     call LCDCOFF                                  ; $0A69
     call VRAM_CLR                                 ; $0A6C
     call DMACLR                                   ; $0A6F
+
+    ; Bank 2, tiles and map.
     ldh a, [hBANK_BUF]                            ; $0A72
     push af                                       ; $0A74
     ld a, $02                                     ; $0A75
@@ -2886,6 +2979,8 @@ MK_SRAM_AGING::
     ld de, $9800                                  ; $0A8B
     ld bc, $0240                                  ; $0A8E
     call DATA_MOV                                 ; $0A91
+
+    ; The row of the cursor tells the pattern: its name on the screen.
     ld bc, $98a7                                  ; $0A94
     ldh a, [hR0]                                  ; $0A97
     cp $35                                        ; $0A99
@@ -2963,9 +3058,12 @@ jr_000_0aca:
 ; C: developers' name: same code as PAT_END in the old build of table 2A at old 0AD8 and 35 at old 0DD2 (56 bytes,
 ; masked match)
 PAT_END::
+    ; Scroll and palettes.
     call SCYX_SET0                                ; $0AD2
     call OBJP_DEF_SET                             ; $0AD5
     call BGP_DEF_SET                              ; $0AD8
+
+    ; The window's map: the character $AA, 256 times.
     ld c, $00                                     ; $0ADB
     ld b, $aa                                     ; $0ADD
     ld hl, $9c00                                  ; $0ADF
@@ -2978,14 +3076,19 @@ jr_000_0ae2:
     or a                                          ; $0AE6
     jr nz, jr_000_0ae2                            ; $0AE7
 
+    ; It covers the lower part of the screen.
     xor a                                         ; $0AE9
     ldh [rWX], a                                  ; $0AEA
     ld a, $50                                     ; $0AEC
     ldh [rWY], a                                  ; $0AEE
+
+    ; LCD on; the screen's number.
     ld a, $e7                                     ; $0AF0
     ldh [rLCDC], a                                ; $0AF2
     ld a, SEQ_SRAM_AGING                          ; $0AF4
     ld [wGAME_SEQ], a                             ; $0AF6
+
+    ; The counters at 0.
     xor a                                         ; $0AF9
     ld [wAGE_CNT_H], a                            ; $0AFA
     ld [wAGE_CNT_L], a                            ; $0AFD
@@ -3458,11 +3561,14 @@ Unreached_00_0CC0::
 ; C: developers' name: same code as AGING_ERROR in the old build of table 2A at old 0CC7 and 35 at old 0FC1 (55 bytes,
 ; masked match)
 AGING_ERROR::
+    ; The bank.
     call LCDCOFF                                  ; $0CC1
     ld hl, $99c3                                  ; $0CC4
     ld a, [wE_BANK]                               ; $0CC7
     ld b, a                                       ; $0CCA
     call PUT_BYTE                                 ; $0CCB
+
+    ; The address.
     inc hl                                        ; $0CCE
     ld a, [wE_ADDR_H]                             ; $0CCF
     ld b, a                                       ; $0CD2
@@ -3470,15 +3576,21 @@ AGING_ERROR::
     ld a, [wE_ADDR_L]                             ; $0CD6
     ld b, a                                       ; $0CD9
     call PUT_BYTE                                 ; $0CDA
+
+    ; The byte that was read or expected: `wR_DATA`,
     inc hl                                        ; $0CDD
     inc hl                                        ; $0CDE
     ld a, [wR_DATA]                               ; $0CDF
     ld b, a                                       ; $0CE2
     call PUT_BYTE                                 ; $0CE3
+
+    ; then the other one: `wE_DATA`.
     inc hl                                        ; $0CE6
     ld a, [wE_DATA]                               ; $0CE7
     ld b, a                                       ; $0CEA
     call PUT_BYTE                                 ; $0CEB
+
+    ; LCD on; the test stops here.
     ld a, $c7                                     ; $0CEE
     ldh [rLCDC], a                                ; $0CF0
     ld a, $ff                                     ; $0CF2
@@ -3524,6 +3636,7 @@ PUT_BYTE::
 ; C: developers' name: same code as VB_SRAM_AGING in the old build of table 2A at old 0D11 and 35 at old 100B (48
 ; bytes, exact match)
 VB_SRAM_AGING::
+    ; The high byte, two digits.
     ld hl, $98e8                                  ; $0D0B
     ld a, [wAGE_CNT_H]                            ; $0D0E
     srl a                                         ; $0D11
@@ -3536,6 +3649,8 @@ VB_SRAM_AGING::
     and $0f                                       ; $0D1F
     add $80                                       ; $0D21
     ld [hl+], a                                   ; $0D23
+
+    ; The low byte.
     ld a, [wAGE_CNT_L]                            ; $0D24
     srl a                                         ; $0D27
     srl a                                         ; $0D29
@@ -3565,9 +3680,12 @@ VB_SRAM_AGING::
 ; C: developers' name: same code as MK_SRAM_DUMP in the old build of table 2A at old 0D41 and 35 at old 103B (71
 ; bytes, masked match)
 MK_SRAM_DUMP::
+    ; Everything cleared, LCD off.
     call LCDCOFF                                  ; $0D3B
     call VRAM_CLR                                 ; $0D3E
     call DMACLR                                   ; $0D41
+
+    ; Bank 2, tiles and map.
     ldh a, [hBANK_BUF]                            ; $0D44
     push af                                       ; $0D46
     ld a, $02                                     ; $0D47
@@ -3581,6 +3699,8 @@ MK_SRAM_DUMP::
     ld de, $9800                                  ; $0D5D
     ld bc, $0240                                  ; $0D60
     call DATA_MOV                                 ; $0D63
+
+    ; Scroll, palettes, LCD on; the screen's number.
     call SCYX_SET0                                ; $0D66
     call OBJP_DEF_SET                             ; $0D69
     call BGP_DEF_SET                              ; $0D6C
@@ -3588,6 +3708,8 @@ MK_SRAM_DUMP::
     ldh [rLCDC], a                                ; $0D71
     ld a, SEQ_SRAM_DUMP                           ; $0D73
     ld [wGAME_SEQ], a                             ; $0D75
+
+    ; The first page of data.
     pop af                                        ; $0D78
     ldh [hBANK_BUF], a                            ; $0D79
     ld [$2100], a                                 ; $0D7B
@@ -4124,12 +4246,14 @@ Jump_000_0fb3:
 ; Writes: wDRAWING_F, wIKKAI_FLAG
 ; ================================================================================================================
 Jump_000_0fba:
+    ; The picture goes to the screen.
     ld a, $01                                     ; $0FBA
     ld [wDRAWING_F], a                            ; $0FBC
     call H_BLANK_TX                               ; $0FBF
     ret                                           ; $0FC2
 
 
+    ; The keys held: A, then the four directions.
 jr_000_0fc3:
     ldh a, [hCNT1]                                ; $0FC3
     bit 0, a                                      ; $0FC5
@@ -4147,11 +4271,13 @@ jr_000_0fc3:
     bit 4, a                                      ; $0FD7
     jr nz, Seq06_MovieMain_Part101F               ; $0FD9
 
+    ; None: the next A counts again.
     xor a                                         ; $0FDB
     ld [wIKKAI_FLAG], a                           ; $0FDC
     jp Jump_000_1077                              ; $0FDF
 
 
+    ; A: the picture is saved, once per press.
 jr_000_0fe2:
     ld a, [wIKKAI_FLAG]                           ; $0FE2
     or a                                          ; $0FE5
@@ -4192,6 +4318,7 @@ Leftover_00_0FF2_MOVIE_MODE_VariantPart4F83::
 ; ================================================================================================================
 ; C: continuation of Seq06_MovieMain after a data label or a never-traced byte
 Seq06_MovieMain_Part101F::
+    ; Right: more contrast, up to $83.
     ld a, [wCONTRAST]                             ; $101F
     cp $83                                        ; $1022
     jr z, jr_000_1077                             ; $1024
@@ -4206,6 +4333,7 @@ Seq06_MovieMain_Part101F::
     call SET_DITH_MATRIX                          ; $1035
     jr jr_000_1077                                ; $1038
 
+    ; Left: less, down to 1.
 jr_000_103a:
     ld a, [wCONTRAST]                             ; $103A
     cp $01                                        ; $103D
@@ -4269,6 +4397,7 @@ Jump_000_1066:
 ; Takes the address of: wIMMAGE_ADD_L, wVRAM_ADD_L
 ; ================================================================================================================
 Jump_000_1077:
+    ; From the start of the picture again, on the screen at $8800.
 jr_000_1077:
     xor a                                         ; $1077
     ld [wDRAWING_F], a                            ; $1078
@@ -4278,11 +4407,15 @@ jr_000_1077:
     ld a, $88                                     ; $1080
     ld [hl], a                                    ; $1082
     ld hl, wIMMAGE_ADD_L                          ; $1083
+
+    ; And in memory at $D000. The next picture is taken.
     xor a                                         ; $1086
     ld [hl+], a                                   ; $1087
     ld a, $d0                                     ; $1088
     ld [hl+], a                                   ; $108A
     call GET_A_IMMAGE                             ; $108B
+
+    ; Its end, then around again.
     call WAIT_DONE_VBLNK                          ; $108E
     jp Jump_000_0fba                              ; $1091
 
@@ -4483,6 +4616,7 @@ PUT_BYTE_OBJ::
 ; ================================================================================================================
 ; C: developers' name: same code as AKARUSA_HYOUJI in the old build of table 2A at old 114F (31 bytes, exact match)
 AKARUSA_HYOUJI::
+    ; The high digit: Y, X, tile, attributes.
     ld b, a                                       ; $1149
     ld hl, wAKARUSA_HYOUJI_C01C                   ; $114A
     ld a, $10                                     ; $114D
@@ -4495,6 +4629,8 @@ AKARUSA_HYOUJI::
     ld [hl+], a                                   ; $1158
     xor a                                         ; $1159
     ld [hl+], a                                   ; $115A
+
+    ; The low digit, 8 pixels further.
     ld a, $10                                     ; $115B
     ld [hl+], a                                   ; $115D
     ld a, $14                                     ; $115E
@@ -4519,6 +4655,7 @@ AKARUSA_HYOUJI::
 ; ================================================================================================================
 ; C: developers' name: same code as CONTRAST_HYOUJI in the old build of table 2A at old 116E (34 bytes, exact match)
 CONTRAST_HYOUJI::
+    ; The high digit: Y, X, tile, attributes.
     ld b, a                                       ; $1168
     ld hl, wCONTRAST_HYOUJI_C024                  ; $1169
     ld a, $95                                     ; $116C
@@ -4531,6 +4668,8 @@ CONTRAST_HYOUJI::
     ld [hl+], a                                   ; $1177
     xor a                                         ; $1178
     ld [hl+], a                                   ; $1179
+
+    ; The low digit, 8 pixels further.
     ld hl, wCONTRAST_HYOUJI_C044                  ; $117A
     ld a, $95                                     ; $117D
     ld [hl+], a                                   ; $117F
@@ -4556,6 +4695,7 @@ CONTRAST_HYOUJI::
 ; ================================================================================================================
 ; C: developers' name: same code as BUNKATU_HYOUJI in the old build of table 2A at old 1190 (34 bytes, exact match)
 BUNKATU_HYOUJI::
+    ; The high digit: Y, X, tile, attributes.
     ld b, a                                       ; $118A
     ld hl, wBUNKATU_HYOUJI_C028                   ; $118B
     ld a, $10                                     ; $118E
@@ -4568,6 +4708,8 @@ BUNKATU_HYOUJI::
     ld [hl+], a                                   ; $1199
     xor a                                         ; $119A
     ld [hl+], a                                   ; $119B
+
+    ; The low digit, 8 pixels further.
     ld hl, wBUNKATU_HYOUJI_C048                   ; $119C
     ld a, $10                                     ; $119F
     ld [hl+], a                                   ; $11A1
@@ -5227,6 +5369,7 @@ jr_000_145d:
 ; Writes: hMAIN_AFURE, hR0, hVBFLG, wB_MODE, wDITHER, wPALETTE
 ; ================================================================================================================
 Jump_000_1461:
+    ; The cursor on DITHER: the one before, the last after the first.
     ld a, [wOBJRAM]                               ; $1461
     cp $15                                        ; $1464
     jr nz, jr_000_147e                            ; $1466
@@ -5245,6 +5388,7 @@ jr_000_1471:
     ldh [hR0], a                                  ; $147A
     jr jr_000_14ec                                ; $147C
 
+    ; On B_MODE, the low digit: the one before.
 jr_000_147e:
     cp $25                                        ; $147E
     jr nz, jr_000_14b3                            ; $1480
@@ -5263,6 +5407,8 @@ jr_000_148e:
     and $f0                                       ; $1492
     or b                                          ; $1494
     ld [wB_MODE], a                               ; $1495
+
+    ; The settings of this mode; a full redraw, then a wait of one frame.
     call ParaSet_ByMode                           ; $1498
     ld a, $02                                     ; $149B
     ldh [hR0], a                                  ; $149D
@@ -5281,6 +5427,7 @@ jr_000_14a3:
     ldh [hR0], a                                  ; $14AF
     jr jr_000_14ec                                ; $14B1
 
+    ; On B_MODE, the high digit: the one before.
 jr_000_14b3:
     cp $35                                        ; $14B3
     jr nz, jr_000_14d5                            ; $14B5
@@ -5304,6 +5451,7 @@ jr_000_14c5:
     ld a, $03                                     ; $14D1
     ldh [hR0], a                                  ; $14D3
 
+    ; On PALETTE: the one before.
 jr_000_14d5:
     cp $95                                        ; $14D5
     jr nz, jr_000_14ec                            ; $14D7
@@ -5321,6 +5469,7 @@ jr_000_14e3:
     ldh [hR0], a                                  ; $14E8
     jr jr_000_14ec                                ; $14EA
 
+    ; The cursor.
 jr_000_14ec:
     call CONF_SET_OBJ                             ; $14EC
     ret                                           ; $14EF
@@ -5335,6 +5484,7 @@ jr_000_14ec:
 ; Writes: wCNF_CUR, wOBJRAM
 ; ================================================================================================================
 Jump_000_14f0:
+    ; Up: from $15 to $95, from $95 to $35, else one row higher.
     ld a, [wOBJRAM]                               ; $14F0
     cp $15                                        ; $14F3
     jr z, jr_000_1503                             ; $14F5
@@ -5367,6 +5517,7 @@ jr_000_1505:
 ; Writes: wCNF_CUR, wOBJRAM
 ; ================================================================================================================
 Jump_000_150c:
+    ; Down: from $35 to $95, from $95 to $15, else one row lower.
     ld a, [wOBJRAM]                               ; $150C
     cp $35                                        ; $150F
     jr z, jr_000_151f                             ; $1511
@@ -5432,6 +5583,7 @@ Unreached_00_1533::
 ; ================================================================================================================
 ; C: continuation of Config_PutItem after a data label or a never-traced byte
 Config_PutItem_Part1535::
+    ; What this setting changes on the screen, redrawn.
     cp $02                                        ; $1535
     jr nz, jr_000_1544                            ; $1537
 
@@ -5491,6 +5643,7 @@ jr_000_1580:
     call PUT_PALETTE                              ; $1584
     jr jr_000_1589                                ; $1587
 
+    ; Done: nothing more to redraw.
 jr_000_1589:
     xor a                                         ; $1589
     ldh [hR0], a                                  ; $158A
@@ -5646,6 +5799,7 @@ Stub_Ret_163A::
 ; ================================================================================================================
 ; C: developers' name: same code as PUT_MODE in the old build of table 2A at old 1617 (37 bytes, masked match)
 PUT_MODE::
+    ; 24 bytes per name.
     ld hl, MODE0                                  ; $163B
     ld de, $0018                                  ; $163E
     ld a, [wB_MODE]                               ; $1641
@@ -5659,6 +5813,7 @@ jr_000_1646:
     dec a                                         ; $164A
     jr jr_000_1646                                ; $164B
 
+    ; The upper row of letters, then the lower one.
 jr_000_164d:
     ld de, $9846                                  ; $164D
     ld bc, $000c                                  ; $1650
@@ -5682,6 +5837,7 @@ jr_000_164d:
 ; ================================================================================================================
 ; C: developers' name: same code as PUT_EDGE in the old build of table 2A at old 163C (39 bytes, masked match)
 PUT_EDGE::
+    ; 8 bytes per value.
     ld hl, EDGE0                                  ; $1660
     ld de, $0008                                  ; $1663
     ld a, [wB_MODE]                               ; $1666
@@ -5696,6 +5852,7 @@ jr_000_166d:
     dec a                                         ; $1671
     jr jr_000_166d                                ; $1672
 
+    ; The upper row, then the lower one.
 jr_000_1674:
     ld de, $9886                                  ; $1674
     ld bc, $0004                                  ; $1677
@@ -5719,6 +5876,7 @@ jr_000_1674:
 ; ================================================================================================================
 ; C: developers' name: same code as PUT_VREF in the old build of table 2A at old 1663 (37 bytes, masked match)
 PUT_VREF::
+    ; 8 bytes per value.
     ld hl, VREF0                                  ; $1687
     ld de, $0008                                  ; $168A
     ld a, [wB_CNTR4]                              ; $168D
@@ -5732,6 +5890,7 @@ jr_000_1692:
     dec a                                         ; $1696
     jr jr_000_1692                                ; $1697
 
+    ; The upper row, then the lower one.
 jr_000_1699:
     ld de, $98c6                                  ; $1699
     ld bc, $0004                                  ; $169C
@@ -5753,6 +5912,7 @@ jr_000_1699:
 ; ================================================================================================================
 ; C: code read: prints one of two entries of ZERO0 ($1911, step $1C) chosen by bit 7 of wB_CNTR5 ($C0FD)
 Config_PutC0FDFlag::
+    ; Bit 7 set: the third entry; clear: the first.
     ld hl, ZERO0                                  ; $16AC
     ld de, $001c                                  ; $16AF
     ld a, [wB_CNTR5]                              ; $16B2
@@ -5773,6 +5933,7 @@ jr_000_16be:
     dec a                                         ; $16C2
     jr jr_000_16be                                ; $16C3
 
+    ; The upper row, then the lower one.
 jr_000_16c5:
     ld de, $9906                                  ; $16C5
     ld bc, $000e                                  ; $16C8
@@ -5817,6 +5978,7 @@ PUT_PALETTE::
 ; C: developers' name: same code as PUT_CHG_T in the old build of table 2A at old 16B8 and 35 at old 1F60 (65 bytes,
 ; exact match)
 PUT_CHG_T::
+    ; Each digit is two tiles, the lower one 16 further.
     ld a, [wB_CNTR2]                              ; $16E6
     swap a                                        ; $16E9
     and $0f                                       ; $16EB
@@ -5830,6 +5992,8 @@ PUT_CHG_T::
     ld [$99c7], a                                 ; $16FE
     add $10                                       ; $1701
     ld [$99e7], a                                 ; $1703
+
+    ; The low byte.
     ld a, [wB_CNTR3]                              ; $1706
     swap a                                        ; $1709
     and $0f                                       ; $170B
@@ -5859,6 +6023,7 @@ PUT_CHG_T::
 ; C: developers' name: same code as PUT_OFS in the old build of table 2A at old 16F9 and 35 at old 1FA1 (54 bytes,
 ; exact match)
 PUT_OFS::
+    ; The sign.
     ld a, [wB_CNTR5]                              ; $1727
     bit 5, a                                      ; $172A
     jr z, jr_000_1732                             ; $172C
@@ -5873,6 +6038,8 @@ jr_000_1734:
     ld [$9986], a                                 ; $1734
     add $10                                       ; $1737
     ld [$99a6], a                                 ; $1739
+
+    ; Bit 4.
     ld a, [wB_CNTR5]                              ; $173C
     swap a                                        ; $173F
     and $01                                       ; $1741
@@ -5880,6 +6047,8 @@ jr_000_1734:
     ld [$9987], a                                 ; $1745
     add $10                                       ; $1748
     ld [$99a7], a                                 ; $174A
+
+    ; The low nibble.
     ld a, [wB_CNTR5]                              ; $174D
     and $0f                                       ; $1750
     add $80                                       ; $1752
@@ -5899,6 +6068,7 @@ jr_000_1734:
 ; ================================================================================================================
 ; C: writes the two nibbles of $C0F9 as tiles $80+n to BG $9946 / $9966
 Config_PutHexC0F9::
+    ; Bit 4.
     ld a, [wB_CNTR1]                              ; $175D
     swap a                                        ; $1760
     and $01                                       ; $1762
@@ -5906,6 +6076,8 @@ Config_PutHexC0F9::
     ld [$9946], a                                 ; $1766
     add $10                                       ; $1769
     ld [$9966], a                                 ; $176B
+
+    ; The low nibble.
     ld a, [wB_CNTR1]                              ; $176E
     and $0f                                       ; $1771
     add $80                                       ; $1773
@@ -5929,6 +6101,7 @@ Config_PutHexC0F9::
 ; C: developers' name: same code as PUT_DITH_PAT in the old build of table 2A at old 1750 and 35 at old 1FF8 (35
 ; bytes, masked match); other names on this address: PUT_REV, PUT_ZERO
 PUT_DITH_PAT::
+    ; 6 bytes per name.
     ld hl, DITH_P0                                ; $177E
     ld de, $0006                                  ; $1781
     ld a, [wDITHER]                               ; $1784
@@ -5941,6 +6114,7 @@ jr_000_1787:
     dec a                                         ; $178B
     jr jr_000_1787                                ; $178C
 
+    ; The upper row, then the lower one.
 jr_000_178e:
     ld de, $9806                                  ; $178E
     ld bc, $0003                                  ; $1791
@@ -6256,11 +6430,13 @@ jr_000_1a7c:
 ; C: developers' name: same code as PROT_TEST in the old build of table 2A at old 1A4F and 35 at old 264B (58 bytes,
 ; exact match)
 PROT_TEST::
+    ; No interrupt; the camera's register.
     di                                            ; $1A7D
     ld d, $00                                     ; $1A7E
     ld a, $01                                     ; $1A80
     ld [$6000], a                                 ; $1A82
 
+    ; The first byte of the bank: does it change?
 jr_000_1a85:
     ld a, d                                       ; $1A85
     ld [rRAMB], a                                 ; $1A86
@@ -6273,6 +6449,7 @@ jr_000_1a85:
     cp b                                          ; $1A92
     jr nz, jr_000_1ab0                            ; $1A93
 
+    ; The last one.
     ld hl, $bfff                                  ; $1A95
     ld a, [hl]                                    ; $1A98
     ld b, a                                       ; $1A99
@@ -6282,6 +6459,7 @@ jr_000_1a85:
     cp b                                          ; $1A9E
     jr nz, jr_000_1ab0                            ; $1A9F
 
+    ; The next bank, 16 in all.
     ld a, d                                       ; $1AA1
     cp $0f                                        ; $1AA2
     jr z, jr_000_1aa9                             ; $1AA4
@@ -6289,6 +6467,7 @@ jr_000_1a85:
     inc d                                         ; $1AA6
     jr jr_000_1a85                                ; $1AA7
 
+    ; Nothing changed: protected, OK.
 jr_000_1aa9:
     ld a, $01                                     ; $1AA9
     ld [wOK_FLAG], a                              ; $1AAB
@@ -6296,6 +6475,7 @@ jr_000_1aa9:
     ret                                           ; $1AAF
 
 
+    ; A write got through: NG.
 jr_000_1ab0:
     ld a, $02                                     ; $1AB0
     ld [wOK_FLAG], a                              ; $1AB2
@@ -6317,13 +6497,17 @@ jr_000_1ab0:
 ; C: developers' name: same code as OFF_TEST in the old build of table 2A at old 1A89 and 35 at old 2685 (63 bytes,
 ; exact match)
 OFF_TEST::
+    ; No interrupt; the camera's register.
     di                                            ; $1AB7
     ld d, $00                                     ; $1AB8
     ld a, $01                                     ; $1ABA
     ld [$6000], a                                 ; $1ABC
+
+    ; Protection off.
     ld a, $0a                                     ; $1ABF
     ld [rRAMG], a                                 ; $1AC1
 
+    ; The first byte of the bank: does it change?
 jr_000_1ac4:
     ld a, d                                       ; $1AC4
     ld [rRAMB], a                                 ; $1AC5
@@ -6336,6 +6520,7 @@ jr_000_1ac4:
     cp b                                          ; $1AD1
     jr nz, jr_000_1aef                            ; $1AD2
 
+    ; The last one.
     ld hl, $bfff                                  ; $1AD4
     ld a, [hl]                                    ; $1AD7
     xor $ff                                       ; $1AD8
@@ -6345,6 +6530,7 @@ jr_000_1ac4:
     cp b                                          ; $1ADD
     jr nz, jr_000_1aef                            ; $1ADE
 
+    ; The next bank, 16 in all.
     ld a, d                                       ; $1AE0
     cp $0f                                        ; $1AE1
     jr z, jr_000_1ae8                             ; $1AE3
@@ -6352,6 +6538,7 @@ jr_000_1ac4:
     inc d                                         ; $1AE5
     jr jr_000_1ac4                                ; $1AE6
 
+    ; All of them changed: OK.
 jr_000_1ae8:
     ld a, $03                                     ; $1AE8
     ld [wOK_FLAG], a                              ; $1AEA
@@ -6359,6 +6546,7 @@ jr_000_1ae8:
     ret                                           ; $1AEE
 
 
+    ; One did not: NG.
 jr_000_1aef:
     ld a, $04                                     ; $1AEF
     ld [wOK_FLAG], a                              ; $1AF1
@@ -6379,13 +6567,17 @@ jr_000_1aef:
 ; C: developers' name: same code as ON_TEST in the old build of table 2A at old 1AC8 and 35 at old 26C4 (63 bytes,
 ; exact match)
 ON_TEST::
+    ; No interrupt; the camera's register.
     di                                            ; $1AF6
     ld d, $00                                     ; $1AF7
     ld a, $01                                     ; $1AF9
     ld [$6000], a                                 ; $1AFB
+
+    ; Protection on.
     ld a, $00                                     ; $1AFE
     ld [rRAMG], a                                 ; $1B00
 
+    ; The first byte of the bank: does it change?
 jr_000_1b03:
     ld a, d                                       ; $1B03
     ld [rRAMB], a                                 ; $1B04
@@ -6398,6 +6590,7 @@ jr_000_1b03:
     cp b                                          ; $1B10
     jr nz, jr_000_1b2e                            ; $1B11
 
+    ; The last one.
     ld hl, $bfff                                  ; $1B13
     ld a, [hl]                                    ; $1B16
     ld b, a                                       ; $1B17
@@ -6407,6 +6600,7 @@ jr_000_1b03:
     cp b                                          ; $1B1C
     jr nz, jr_000_1b2e                            ; $1B1D
 
+    ; The next bank, 16 in all.
     ld a, d                                       ; $1B1F
     cp $0f                                        ; $1B20
     jr z, jr_000_1b27                             ; $1B22
@@ -6414,6 +6608,7 @@ jr_000_1b03:
     inc d                                         ; $1B24
     jr jr_000_1b03                                ; $1B25
 
+    ; Nothing changed: OK.
 jr_000_1b27:
     ld a, $05                                     ; $1B27
     ld [wOK_FLAG], a                              ; $1B29
@@ -6421,6 +6616,7 @@ jr_000_1b27:
     ret                                           ; $1B2D
 
 
+    ; A write got through: NG.
 jr_000_1b2e:
     ld a, $06                                     ; $1B2E
     ld [wOK_FLAG], a                              ; $1B30
@@ -6751,6 +6947,7 @@ Jump_000_1c9b:
 ; C: developers' name: same code as PICT_SAVE_GO in the old build of table 2A at old 1C78 and 35 at old 2874 (38
 ; bytes, masked match)
 PICT_SAVE_GO::
+    ; Two pictures per bank: $A000 or $B000.
     ld hl, wB_ADR                                 ; $1CA6
     ld de, $a000                                  ; $1CA9
     ld bc, $1000                                  ; $1CAC
@@ -6760,6 +6957,7 @@ PICT_SAVE_GO::
 
     ld de, $b000                                  ; $1CB6
 
+    ; From bank 1 on. The save RAM is open for the copy only.
 jr_000_1cb9:
     add $01                                       ; $1CB9
     ld [rRAMB], a                                 ; $1CBB
@@ -6786,6 +6984,7 @@ jr_000_1cb9:
 ; C: developers' name: same code as PUT_BYTE_OBJ2 in the old build of table 2A at old 1C9E and 35 at old 289A (49
 ; bytes, exact match)
 PUT_BYTE_OBJ2::
+    ; Counted one by one: tens in B, units in A.
     ld c, a                                       ; $1CCC
     xor a                                         ; $1CCD
     ld b, a                                       ; $1CCE
@@ -6811,6 +7010,8 @@ jr_000_1cde:
     ldh [hR0], a                                  ; $1CDE
     ld a, b                                       ; $1CE0
     ldh [hR1], a                                  ; $1CE1
+
+    ; The tens: Y, X, tile, attributes.
     ld hl, wPUT_BYTE_OBJ2_C014                    ; $1CE3
     ld a, $96                                     ; $1CE6
     ld [hl+], a                                   ; $1CE8
@@ -6819,6 +7020,8 @@ jr_000_1cde:
     ldh a, [hR1]                                  ; $1CEC
     ld [hl+], a                                   ; $1CEE
     xor a                                         ; $1CEF
+
+    ; The units, 8 pixels further.
     ld [hl+], a                                   ; $1CF0
     ld a, $96                                     ; $1CF1
     ld [hl+], a                                   ; $1CF3
@@ -7231,6 +7434,7 @@ jr_000_1e9d:
 ; C: developers' name: same code as GALLERY_OBJ_SET in the old build of table 2A at old 1E96 and 35 at old 2A92 (53
 ; bytes, exact match)
 GALLERY_OBJ_SET::
+    ; Counted one by one: tens in B, units in A.
     ld a, [wPICT_NUM]                             ; $1EC1
     ld c, a                                       ; $1EC4
     xor a                                         ; $1EC5
@@ -7257,6 +7461,8 @@ jr_000_1ed6:
     ldh [hR0], a                                  ; $1ED6
     ld a, b                                       ; $1ED8
     ldh [hR1], a                                  ; $1ED9
+
+    ; The tens: Y, X, tile, attributes.
     ld b, a                                       ; $1EDB
     ld hl, wOBJRAM                                ; $1EDC
     ld a, $10                                     ; $1EDF
@@ -7266,6 +7472,8 @@ jr_000_1ed6:
     ldh a, [hR1]                                  ; $1EE5
     ld [hl+], a                                   ; $1EE7
     xor a                                         ; $1EE8
+
+    ; The units, 8 pixels further.
     ld [hl+], a                                   ; $1EE9
     ld a, $10                                     ; $1EEA
     ld [hl+], a                                   ; $1EEC
@@ -7608,6 +7816,7 @@ Jump_000_20ea:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_20ee:
+    ; A line as it is on the left, its bits reversed on the right.
     ld a, [hl+]                                   ; $20EE
     ld [de], a                                    ; $20EF
     ld c, a                                       ; $20F0
@@ -7618,6 +7827,8 @@ Jump_000_20ee:
     ld e, a                                       ; $20F6
     ld a, c                                       ; $20F7
     ld [de], a                                    ; $20F8
+
+    ; The second byte of the line.
     inc e                                         ; $20F9
     ld a, [hl+]                                   ; $20FA
     ld c, a                                       ; $20FB
@@ -7628,6 +7839,8 @@ Jump_000_20ee:
     ld e, a                                       ; $2101
     ld a, c                                       ; $2102
     ld [de], a                                    ; $2103
+
+    ; The seven other lines of the tile.
     inc e                                         ; $2104
     ld a, [hl+]                                   ; $2105
     ld [de], a                                    ; $2106
@@ -7775,6 +7988,8 @@ Jump_000_20ee:
     ld e, a                                       ; $21A2
     ld a, c                                       ; $21A3
     ld [de], a                                    ; $21A4
+
+    ; The next tile.
     inc e                                         ; $21A5
     ldh a, [hR1]                                  ; $21A6
     dec a                                         ; $21A8
@@ -7784,6 +7999,7 @@ Jump_000_20ee:
     jp Jump_000_20ee                              ; $21AD
 
 
+    ; The next row.
 jr_000_21b0:
     ldh a, [hR0]                                  ; $21B0
     dec a                                         ; $21B2
@@ -7848,6 +8064,7 @@ Jump_000_21cd:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_21d1:
+    ; A line, written also at the mirrored place.
     ld a, [hl+]                                   ; $21D1
     ld [de], a                                    ; $21D2
     ld [bc], a                                    ; $21D3
@@ -7856,6 +8073,8 @@ Jump_000_21d1:
     ld a, [hl+]                                   ; $21D6
     ld [de], a                                    ; $21D7
     ld [bc], a                                    ; $21D8
+
+    ; The copy goes one line up.
     inc e                                         ; $21D9
     dec c                                         ; $21DA
     dec c                                         ; $21DB
@@ -7940,6 +8159,8 @@ Jump_000_21d1:
     ld a, [hl+]                                   ; $222A
     ld [de], a                                    ; $222B
     ld [bc], a                                    ; $222C
+
+    ; The next tile.
     inc e                                         ; $222D
     ldh a, [hR1]                                  ; $222E
     dec a                                         ; $2230
@@ -7952,6 +8173,7 @@ Jump_000_21d1:
     jp Jump_000_21d1                              ; $2239
 
 
+    ; The next row; the copy goes one row up.
 jr_000_223c:
     ldh a, [hR0]                                  ; $223C
     dec a                                         ; $223E
@@ -8004,6 +8226,7 @@ Jump_000_2258:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_225c:
+    ; A line, written also at the mirrored place.
     ld a, [hl+]                                   ; $225C
     ld [de], a                                    ; $225D
     ld [bc], a                                    ; $225E
@@ -8012,6 +8235,8 @@ Jump_000_225c:
     ld a, [hl+]                                   ; $2261
     ld [de], a                                    ; $2262
     ld [bc], a                                    ; $2263
+
+    ; The copy goes one line up.
     inc e                                         ; $2264
     dec c                                         ; $2265
     dec c                                         ; $2266
@@ -8096,6 +8321,8 @@ Jump_000_225c:
     ld a, [hl+]                                   ; $22B5
     ld [de], a                                    ; $22B6
     ld [bc], a                                    ; $22B7
+
+    ; The next tile.
     inc e                                         ; $22B8
     ldh a, [hR1]                                  ; $22B9
     dec a                                         ; $22BB
@@ -8159,6 +8386,7 @@ Jump_000_22e0:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_22e4:
+    ; Each line is written twice, one under the other.
     ld a, [hl+]                                   ; $22E4
     ld [de], a                                    ; $22E5
     inc e                                         ; $22E6
@@ -8206,6 +8434,8 @@ Jump_000_22e4:
     inc e                                         ; $2310
     inc e                                         ; $2311
     ld [de], a                                    ; $2312
+
+    ; The lower half goes to the tile below.
     inc d                                         ; $2313
     ld a, e                                       ; $2314
     and $f0                                       ; $2315
@@ -8257,6 +8487,8 @@ Jump_000_22e4:
     inc e                                         ; $2344
     inc e                                         ; $2345
     ld [de], a                                    ; $2346
+
+    ; The next tile.
     inc e                                         ; $2347
     dec d                                         ; $2348
     ldh a, [hR1]                                  ; $2349
@@ -8267,6 +8499,7 @@ Jump_000_22e4:
     jp Jump_000_22e4                              ; $2350
 
 
+    ; The next row.
 jr_000_2353:
     ldh a, [hR0]                                  ; $2353
     dec a                                         ; $2355
@@ -8316,17 +8549,22 @@ Jump_000_2368:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_236c:
+    ; The left half of a byte, each pixel twice as wide.
     ld a, [hl+]                                   ; $236C
     ld c, a                                       ; $236D
     ld b, HIGH(BitDoubleHigh_Table)               ; $236E
     ld a, [bc]                                    ; $2370
     ld [de], a                                    ; $2371
+
+    ; The right half, one tile to the right.
     ld a, e                                       ; $2372
     add $10                                       ; $2373
     ld e, a                                       ; $2375
     ld b, HIGH(BitDouble_Table)                   ; $2376
     ld a, [bc]                                    ; $2378
     ld [de], a                                    ; $2379
+
+    ; The 15 other bytes of the tile.
     ld a, e                                       ; $237A
     add $f1                                       ; $237B
     ld e, a                                       ; $237D
@@ -8537,6 +8775,8 @@ Jump_000_236c:
     ld b, HIGH(BitDouble_Table)                   ; $2484
     ld a, [bc]                                    ; $2486
     ld [de], a                                    ; $2487
+
+    ; The next tile.
     inc e                                         ; $2488
     ldh a, [hR1]                                  ; $2489
     dec a                                         ; $248B
@@ -8546,6 +8786,7 @@ Jump_000_236c:
     jp Jump_000_236c                              ; $2490
 
 
+    ; The next row.
 jr_000_2493:
     ldh a, [hR0]                                  ; $2493
     dec a                                         ; $2495
@@ -8596,6 +8837,7 @@ Jump_000_24aa:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_24ae:
+    ; The left half of a byte, twice as wide, on two lines.
     ld a, [hl+]                                   ; $24AE
     ld c, a                                       ; $24AF
     ld b, HIGH(BitDoubleHigh_Table)               ; $24B0
@@ -8604,6 +8846,8 @@ Jump_000_24ae:
     inc e                                         ; $24B4
     inc e                                         ; $24B5
     ld [de], a                                    ; $24B6
+
+    ; The right half, one tile to the right.
     ld a, e                                       ; $24B7
     add $0e                                       ; $24B8
     ld e, a                                       ; $24BA
@@ -8613,6 +8857,8 @@ Jump_000_24ae:
     inc e                                         ; $24BF
     inc e                                         ; $24C0
     ld [de], a                                    ; $24C1
+
+    ; The other lines of the upper half.
     ld a, e                                       ; $24C2
     add $ef                                       ; $24C3
     ld e, a                                       ; $24C5
@@ -8753,6 +8999,8 @@ Jump_000_24ae:
     inc e                                         ; $2567
     inc e                                         ; $2568
     ld [de], a                                    ; $2569
+
+    ; The lower half goes to the tiles below.
     inc d                                         ; $256A
     ld a, e                                       ; $256B
     add $e1                                       ; $256C
@@ -8914,6 +9162,8 @@ Jump_000_24ae:
     inc e                                         ; $2628
     inc e                                         ; $2629
     ld [de], a                                    ; $262A
+
+    ; The next tile.
     ldh a, [hR1]                                  ; $262B
     dec a                                         ; $262D
     jr z, jr_000_2637                             ; $262E
@@ -8924,6 +9174,7 @@ Jump_000_24ae:
     jp Jump_000_24ae                              ; $2634
 
 
+    ; The next row.
 jr_000_2637:
     ldh a, [hR0]                                  ; $2637
     dec a                                         ; $2639
@@ -8976,10 +9227,13 @@ Jump_000_2651:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_2655:
+    ; The left tile gives four pixels.
     ld c, [hl]                                    ; $2655
     ld a, [bc]                                    ; $2656
     swap a                                        ; $2657
     ldh [hR2], a                                  ; $2659
+
+    ; The tile to its right gives the four others.
     ld a, l                                       ; $265B
     add $10                                       ; $265C
     ld l, a                                       ; $265E
@@ -8990,6 +9244,8 @@ Jump_000_2655:
     or c                                          ; $2664
     ld c, a                                       ; $2665
     ld [de], a                                    ; $2666
+
+    ; The same byte in the three other quarters.
     ld a, e                                       ; $2667
     add $80                                       ; $2668
     ld e, a                                       ; $266A
@@ -9005,6 +9261,8 @@ Jump_000_2655:
     ld e, a                                       ; $2676
     ld a, c                                       ; $2677
     ld [de], a                                    ; $2678
+
+    ; The next lines, one of two.
     ld a, d                                       ; $2679
     sub $07                                       ; $267A
     ld d, a                                       ; $267C
@@ -9257,6 +9515,8 @@ Jump_000_2655:
     ld e, a                                       ; $27B1
     ld a, c                                       ; $27B2
     ld [de], a                                    ; $27B3
+
+    ; The lower half, from the tiles below.
     ld a, d                                       ; $27B4
     sub $07                                       ; $27B5
     ld d, a                                       ; $27B7
@@ -9546,6 +9806,8 @@ Jump_000_2655:
     ld e, a                                       ; $291A
     ld a, c                                       ; $291B
     ld [de], a                                    ; $291C
+
+    ; The next pair of tiles.
     ld a, d                                       ; $291D
     sub $07                                       ; $291E
     ld d, a                                       ; $2920
@@ -9562,6 +9824,7 @@ Jump_000_2655:
     jp Jump_000_2655                              ; $292E
 
 
+    ; The next row.
 jr_000_2931:
     ldh a, [hR0]                                  ; $2931
     dec a                                         ; $2933
@@ -9678,6 +9941,7 @@ Jump_000_2964:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_2968:
+    ; 16 bytes, one tile, unrolled.
     REPT 16                                       ; $2968
         ld a, [hl+]
         ld [de], a
@@ -9687,10 +9951,12 @@ Jump_000_2968:
     dec a                                         ; $299A
     jr z, jr_000_29a2                             ; $299B
 
+    ; The next tile of the row.
     ldh [hR1], a                                  ; $299D
     jp Jump_000_2968                              ; $299F
 
 
+    ; The next row: 8 tiles of the screen are skipped.
 jr_000_29a2:
     ldh a, [hR0]                                  ; $29A2
     dec a                                         ; $29A4
@@ -9743,6 +10009,7 @@ Jump_000_29bd:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_29c1:
+    ; 16 bytes, one tile, unrolled.
     REPT 16                                       ; $29C1
         ld a, [hl+]
         ld [de], a
@@ -9752,10 +10019,12 @@ Jump_000_29c1:
     dec a                                         ; $29F3
     jr z, jr_000_29fb                             ; $29F4
 
+    ; The next tile of the row.
     ldh [hR1], a                                  ; $29F6
     jp Jump_000_29c1                              ; $29F8
 
 
+    ; The next row; the source starts at the middle of its page.
 jr_000_29fb:
     ldh a, [hR0]                                  ; $29FB
     dec a                                         ; $29FD
@@ -9951,6 +10220,7 @@ Jump_000_2a69:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_2a6d:
+    ; 16 bytes, one tile, unrolled.
     REPT 16                                       ; $2A6D
         ld a, [hl+]
         ld [de], a
@@ -9960,10 +10230,12 @@ Jump_000_2a6d:
     dec a                                         ; $2A9F
     jr z, jr_000_2aa7                             ; $2AA0
 
+    ; The next tile of the row.
     ldh [hR1], a                                  ; $2AA2
     jp Jump_000_2a6d                              ; $2AA4
 
 
+    ; The next row: 8 tiles of the screen are skipped.
 jr_000_2aa7:
     ldh a, [hR0]                                  ; $2AA7
     dec a                                         ; $2AA9
@@ -10110,6 +10382,7 @@ Jump_000_2ac9:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_2acd:
+    ; The left tile gives four pixels, the right one the four others.
     ld c, [hl]                                    ; $2ACD
     ld a, [bc]                                    ; $2ACE
     swap a                                        ; $2ACF
@@ -10123,6 +10396,8 @@ Jump_000_2acd:
     ldh a, [hR2]                                  ; $2ADA
     or c                                          ; $2ADC
     ld [de], a                                    ; $2ADD
+
+    ; The next lines, one of two.
     inc e                                         ; $2ADE
     ld a, l                                       ; $2ADF
     add $f1                                       ; $2AE0
@@ -10242,6 +10517,8 @@ Jump_000_2acd:
     ldh a, [hR2]                                  ; $2B74
     or c                                          ; $2B76
     ld [de], a                                    ; $2B77
+
+    ; The lower half, from the tiles below.
     inc e                                         ; $2B78
     inc h                                         ; $2B79
     ld a, l                                       ; $2B7A
@@ -10379,6 +10656,8 @@ Jump_000_2acd:
     ldh a, [hR2]                                  ; $2C25
     or c                                          ; $2C27
     ld [de], a                                    ; $2C28
+
+    ; The next pair of tiles.
     inc e                                         ; $2C29
     ldh a, [hR1]                                  ; $2C2A
     dec a                                         ; $2C2C
@@ -10392,6 +10671,7 @@ Jump_000_2acd:
     jp Jump_000_2acd                              ; $2C36
 
 
+    ; The next row.
 jr_000_2c39:
     ldh a, [hR0]                                  ; $2C39
     dec a                                         ; $2C3B
@@ -10454,10 +10734,13 @@ Jump_000_2c54:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 Jump_000_2c58:
+    ; The left tile gives four pixels.
     ld c, [hl]                                    ; $2C58
     ld a, [bc]                                    ; $2C59
     swap a                                        ; $2C5A
     ldh [hR2], a                                  ; $2C5C
+
+    ; The tile to its right gives the four others.
     ld a, l                                       ; $2C5E
     add $10                                       ; $2C5F
     ld l, a                                       ; $2C61
@@ -10468,6 +10751,8 @@ Jump_000_2c58:
     or c                                          ; $2C67
     ld c, a                                       ; $2C68
     ld [de], a                                    ; $2C69
+
+    ; The same byte in the other half of the picture.
     ld a, e                                       ; $2C6A
     add $80                                       ; $2C6B
     ld e, a                                       ; $2C6D
@@ -10476,6 +10761,8 @@ Jump_000_2c58:
     ld d, a                                       ; $2C71
     ld a, c                                       ; $2C72
     ld [de], a                                    ; $2C73
+
+    ; The next lines, one of two.
     ld a, d                                       ; $2C74
     sub $07                                       ; $2C75
     ld d, a                                       ; $2C77
@@ -10693,6 +10980,8 @@ Jump_000_2c58:
     ld d, a                                       ; $2D89
     ld a, c                                       ; $2D8A
     ld [de], a                                    ; $2D8B
+
+    ; The lower half, from the tiles below.
     ld a, d                                       ; $2D8C
     sub $07                                       ; $2D8D
     ld d, a                                       ; $2D8F
@@ -10942,6 +11231,8 @@ Jump_000_2c58:
     ld d, a                                       ; $2ECA
     ld a, c                                       ; $2ECB
     ld [de], a                                    ; $2ECC
+
+    ; The next pair of tiles.
     ld a, d                                       ; $2ECD
     sub $07                                       ; $2ECE
     ld d, a                                       ; $2ED0
@@ -10960,6 +11251,7 @@ Jump_000_2c58:
     jp Jump_000_2c58                              ; $2EE1
 
 
+    ; The next row.
 jr_000_2ee4:
     ldh a, [hR0]                                  ; $2EE4
     dec a                                         ; $2EE6
@@ -11090,6 +11382,7 @@ MAKE_EMI::
 ; ================================================================================================================
 ; C: developers' name: same code as EMI_MAIN in the old build of table 2A at old 2A60 (39 bytes, masked match)
 EMI_MAIN::
+    ; B: the menu.
     ldh a, [hTRG1]                                ; $326E
     bit 1, a                                      ; $3270
     jr z, jr_000_327d                             ; $3272
@@ -11100,17 +11393,20 @@ EMI_MAIN::
     ret                                           ; $327C
 
 
+    ; The link runs: `N_TU_SIN`.
 jr_000_327d:
     ld a, [wGAME_SSEQ]                            ; $327D
     cp $02                                        ; $3280
     jr z, N_TU_SIN                                ; $3282
 
+    ; Else A opens it, and the role is awaited.
     call N_KEY_INPUT                              ; $3284
     call N_OBJ_HYOUJI                             ; $3287
     ld a, [wN_COM_FLG]                            ; $328A
     and a                                         ; $328D
     ret z                                         ; $328E
 
+    ; There is one: the link runs.
     ld a, $02                                     ; $328F
     ld [wGAME_SSEQ], a                            ; $3291
     ret                                           ; $3294
@@ -11205,6 +11501,7 @@ N_OBJ_HYOUJI::
 ; ================================================================================================================
 ; C: developers' name: same code as N_OBJ_HYOUJI2 in the old build of table 2A at old 2AB8 (29 bytes, exact match)
 N_OBJ_HYOUJI2::
+    ; The high digit.
     ld hl, wDOG_ANIME_C002                        ; $32C6
     ld a, [wR_DATA]                               ; $32C9
     srl a                                         ; $32CC
@@ -11212,6 +11509,8 @@ N_OBJ_HYOUJI2::
     srl a                                         ; $32D0
     srl a                                         ; $32D2
     ld [hl+], a                                   ; $32D4
+
+    ; The second sprite, 8 pixels further, and the low digit.
     inc hl                                        ; $32D5
     ld a, $54                                     ; $32D6
     ld [hl+], a                                   ; $32D8
@@ -12285,6 +12584,7 @@ jr_000_37fd:
 ; C: A (BUNKATU_MODE $C167, from GET_A_IMMAGE 00:10A7) and $1F, x2: jp through ImageCopy_ModeTable to one of 32 SRAM-
 ; to-WRAM copies
 ImageCopy_Dispatch::
+    ; One of 32 routines, with bank 0 of the save RAM.
     and $1f                                       ; $380C
     sla a                                         ; $380E
     ld c, a                                       ; $3810

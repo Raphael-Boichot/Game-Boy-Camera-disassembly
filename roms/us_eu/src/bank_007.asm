@@ -275,13 +275,18 @@ jr_007_416f:
 Mode0E_AbortReasonMsgTbl::
     db $09, $09, $0a, $0b
 
+    ; The role that the other camera sent back.
 jr_007_418a:
     ld a, [wLnkRoleRx]                            ; $418A
     ld [wSavedDc52], a                            ; $418D
     play_sfx1 SFX1_CHOOSE                         ; $4190
+
+    ; One frame with the chosen side lit.
     call Link_AnimateLamps                        ; $4197
     call Oam_HideUnused                           ; $419A
     rst Rst08_WaitVBlank                          ; $419D
+
+    ; 40 frames of the "go" animation.
     ld b, $28                                     ; $419E
 
 jr_007_41a0:
@@ -294,6 +299,7 @@ jr_007_41a0:
     dec b                                         ; $41AC
     jr nz, jr_007_41a0                            ; $41AD
 
+    ; The initiator picks a photo first; the responder waits for a command.
     screen_off                                    ; $41AF
     ld a, [wLnkInitiator]                         ; $41B5
     cp $01                                        ; $41B8
@@ -1060,9 +1066,12 @@ Mode0E_State0A_ExchangeSetupB::
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode0E_State0B_ExchangeBarsB::
+    ; The lamps and the bars move.
     ld a, $01                                     ; $468A
     ld [wLinkBarDir], a                           ; $468C
     call Link_DrawProgressBars                    ; $468F
+
+    ; The partner's command.
     ld a, [wLnkCmdRx]                             ; $4692
     bit 7, a                                      ; $4695
     jr z, jr_007_46c6                             ; $4697
@@ -1070,12 +1079,15 @@ Mode0E_State0B_ExchangeBarsB::
     cp $ef                                        ; $4699
     jr z, jr_007_46f0                             ; $469B
 
+    ; A page: its eight thumbnails into the link buffer.
     and $03                                       ; $469D
     sla a                                         ; $469F
     sla a                                         ; $46A1
     sla a                                         ; $46A3
     ldh [hFarcallAArg], a                         ; $46A5
     farcall Album_LoadThumbPage_Far               ; $46A7
+
+    ; Ready. The partner has three seconds.
     ld a, $01                                     ; $46AF
     ld [wLnkReadyTx], a                           ; $46B1
     xor a                                         ; $46B4
@@ -1088,16 +1100,20 @@ Mode0E_State0B_ExchangeBarsB::
     ret                                           ; $46C5
 
 
+    ; A photo.
 jr_007_46c6:
     bit 6, a                                      ; $46C6
     ret z                                         ; $46C8
 
+    ; The partner has 512 frames.
     and $1f                                       ; $46C9
     ld [wPhotoIndex], a                           ; $46CB
     ld a, $00                                     ; $46CE
     ld [wLinkTimeout], a                          ; $46D0
     ld a, $02                                     ; $46D3
     ld [wLinkTimeout + $1], a                     ; $46D5
+
+    ; A unit that sends shows the photo.
     ld a, [wSavedDc52]                            ; $46D8
     and a                                         ; $46DB
     jr nz, jr_007_46ea                            ; $46DC
@@ -1107,11 +1123,13 @@ jr_007_46c6:
     ret                                           ; $46E9
 
 
+    ; A unit that receives waits.
 jr_007_46ea:
     set_state STATE_0E_EXCHANGE_WAIT_C            ; $46EA
     ret                                           ; $46EF
 
 
+    ; $EF: the partner has left.
 jr_007_46f0:
     screen_off                                    ; $46F0
     jp Mode0E_LeaveToLinkMenu                     ; $46F6
@@ -1175,11 +1193,14 @@ jr_007_4717:
 ; sends (2 hits): it builds the confirmation screen of the photo the initiator asked for; FORCED run
 ; (tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with ...
 Mode0E_State0D_PickSecond::
+    ; The link buffer cleared.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4721
     ldh [hLcdcShadow], a                          ; $4723
     ld hl, wLinkBuffer                            ; $4725
     ld bc, $1000                                  ; $4728
     call Mem_Zero                                 ; $472B
+
+    ; The photo and its owner into the buffer.
     ld a, [wPhotoIndex]                           ; $472E
     ldh [hFarcallAArg], a                         ; $4731
     farcall Photo_LoadImage_Far                   ; $4733
@@ -1187,6 +1208,8 @@ Mode0E_State0D_PickSecond::
     farcall Owner_Load_Far                        ; $473D
     ld a, [wOwnerGenderBlood]                     ; $4745
     ld [wLinkPeerGenderBlood], a                  ; $4748
+
+    ; The photo on the screen.
     ld a, $00                                     ; $474B
     ld hl, wPhotoImage                            ; $474D
     ld de, $9000                                  ; $4750
@@ -1202,6 +1225,8 @@ Mode0E_State0D_PickSecond::
     ld de, $8000                                  ; $476C
     ld bc, $0500                                  ; $476F
     call Mem_CopyFromBank                         ; $4772
+
+    ; The question's tiles and map.
     farcopy Mem_CopyFromBank, Map_20_7542_Mode17_State08_Split_Build, $9800, $02c0 ; $4775
     farcopy Mem_CopyFromBank, Gfx_17_4950_Shoot_DrawTimerMinutes, $8ff0, $0010 ; $4783
     farcopy Mem_CopyFromBank, Gfx_17_4680_Mode0F_State05_ConfirmInit, $8500, $0080 ; $4791
@@ -1209,6 +1234,8 @@ Mode0E_State0D_PickSecond::
     farcopy Mem_CopyFromBank, Gfx_17_4A60_Mode0E_State04_PickDone, $8620, $0020 ; $47AD
     farcopy Mem_CopyFromBank, Gfx_17_4B60_Mode0E_State04_PickDone, $8640, $0030 ; $47BB
     farcopy Mem_CopyFromBank, Gfx_17_4B90_Mode0E_State04_PickDone, $8720, $0050 ; $47C9
+
+    ; The split at line $54.
     ld a, $54                                     ; $47D7
     ldh [hLycShadowSplit1], a                     ; $47D9
     ldh [hSplit1Latch], a                         ; $47DB
@@ -1218,6 +1245,8 @@ Mode0E_State0D_PickSecond::
     set 1, [hl]                                   ; $47E5
     ld a, $01                                     ; $47E7
     ldh [hStatHandlerIndex], a                    ; $47E9
+
+    ; The LCD, then the fade in.
     call Oam_ClearShadow                          ; $47EB
     call Lcd_On                                   ; $47EE
     call Pal_FadeIn                               ; $47F1
@@ -8187,11 +8216,13 @@ jr_007_697d:
 ; ================================================================================================================
 ; C
 SaveDialog_Substate1_WaitKey::
+    ; A or B, kept for the next substate.
     ldh a, [hKeysNew]                             ; $69AA
     and PADF_A | PADF_B                           ; $69AC
     ld [wAbResult], a                             ; $69AE
     jp z, Far_Call_Return                         ; $69B1
 
+    ; Each has its sound.
     push af                                       ; $69B4
     bit 0, a                                      ; $69B5
     ld a, SFX3_DELETE_DIALOG_FIRST                ; $69B7
@@ -8337,11 +8368,13 @@ SaveDialog_Substate3_ExitInit::
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in 1 replay(s) of the organic corpus, modes 10 (roms/jp_rev_a/experiments/l3_names/)
 SaveDialog_Substate4_WaitKey::
+    ; A or B, kept for the next substate.
     ldh a, [hKeysNew]                             ; $6A77
     and PADF_A | PADF_B                           ; $6A79
     ld [wAbResult], a                             ; $6A7B
     jp z, Far_Call_Return                         ; $6A7E
 
+    ; Each has its sound.
     push af                                       ; $6A81
     bit 0, a                                      ; $6A82
     ld a, SFX3_DELETE_DIALOG_FIRST                ; $6A84
@@ -8507,6 +8540,7 @@ Mode0D_StateTable::
 ; ================================================================================================================
 ; C: hub screen
 Mode0D_State00_Init::
+    ; The palettes for the fade, the scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $6B05
     ldh [hLcdcShadow], a                          ; $6B07
     ld a, DMGPAL_0123_NORMAL                      ; $6B09
@@ -8518,6 +8552,8 @@ Mode0D_State00_Init::
     ldh [hScyShadow], a                           ; $6B18
     xor a                                         ; $6B1A
     ldh [hScxShadow], a                           ; $6B1B
+
+    ; The animation of both figures from the start.
     ld hl, wActorFrame                            ; $6B1D
     ld b, $08                                     ; $6B20
 
@@ -8526,6 +8562,7 @@ jr_007_6b22:
     dec b                                         ; $6B23
     jr nz, jr_007_6b22                            ; $6B24
 
+    ; Their places.
     ld de, Mode0D_State00_Init_Gfx6B99            ; $6B26
     ld b, $08                                     ; $6B29
 
@@ -8536,10 +8573,13 @@ jr_007_6b2b:
     dec b                                         ; $6B2E
     jr nz, jr_007_6b2b                            ; $6B2F
 
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_14_5800_Mode0D_State00_Init, $9000, $0800 ; $6B31
     farcopy Mem_CopyFromBank, Gfx_14_6000_Mode0D_State00_Init, $8800, $0800 ; $6B3F
     farcopy Mem_CopyFromBank, Gfx_14_6800_Mode0D_State00_Init, $8000, $0800 ; $6B4D
     farcopy Mem_CopyFromBank, Map_24_4840_Mode0D_State00_Init, $9840, $0240 ; $6B5B
+
+    ; The rest of the map in black.
     ld hl, $8f00                                  ; $6B69
     ld bc, $0010                                  ; $6B6C
     ld de, $ffff                                  ; $6B6F
@@ -8548,6 +8588,8 @@ jr_007_6b2b:
     ld bc, $0140                                  ; $6B78
     ld a, $f0                                     ; $6B7B
     call Mem_FillBc1                              ; $6B7D
+
+    ; The music, then the fade in.
     screen_on                                     ; $6B80
     play_music MUSIC_SLIDESHOW_INIT               ; $6B89
     call Pal_FadeIn                               ; $6B90
@@ -10378,6 +10420,7 @@ MainMenu_TransitionToLowerPage_74BF:
 ; ================================================================================================================
 ; C: lower page item 3 selected
 Mode00_State04_Item3_Doodle::
+    ; A: a sound, the item starts.
     call MainMenu_DrawLowerItem3                  ; $74C0
     ldh a, [hKeysNew]                             ; $74C3
     bit PADB_A, a                                 ; $74C5
@@ -10391,6 +10434,7 @@ Mode00_State04_Item3_Doodle::
     ret                                           ; $74DE
 
 
+    ; UP: LINK.
 jr_007_74df:
     ldh a, [hKeysNew]                             ; $74DF
     bit PADB_UP, a                                ; $74E1
@@ -10406,6 +10450,7 @@ jr_007_74df:
     ret                                           ; $7508
 
 
+    ; RIGHT: SPECIAL.
 jr_007_7509:
     bit 4, a                                      ; $7509
     jr z, jr_007_7531                             ; $750B
@@ -10420,6 +10465,7 @@ jr_007_7509:
     ret                                           ; $7530
 
 
+    ; DOWN: EDIT.
 jr_007_7531:
     bit 7, a                                      ; $7531
     jr z, jr_007_7559                             ; $7533
@@ -10434,6 +10480,7 @@ jr_007_7531:
     ret                                           ; $7558
 
 
+    ; SELECT or B: the upper page.
 jr_007_7559:
     bit 2, a                                      ; $7559
     jr nz, jr_007_7560                            ; $755B
@@ -10460,6 +10507,7 @@ jr_007_7560:
 ; ================================================================================================================
 ; C: lower page item 4 selected
 Mode00_State05_Item4_Link::
+    ; A: a sound, the item starts.
     call MainMenu_DrawLowerItem4                  ; $7568
     ldh a, [hKeysNew]                             ; $756B
     bit PADB_A, a                                 ; $756D
@@ -10473,6 +10521,7 @@ Mode00_State05_Item4_Link::
     ret                                           ; $7586
 
 
+    ; LEFT: DOODLE.
 jr_007_7587:
     ldh a, [hKeysNew]                             ; $7587
     bit PADB_LEFT, a                              ; $7589
@@ -10488,6 +10537,7 @@ jr_007_7587:
     ret                                           ; $75B0
 
 
+    ; RIGHT: SPECIAL.
 jr_007_75b1:
     bit 4, a                                      ; $75B1
     jr z, jr_007_75d9                             ; $75B3
@@ -10502,6 +10552,7 @@ jr_007_75b1:
     ret                                           ; $75D8
 
 
+    ; DOWN: EDIT.
 jr_007_75d9:
     bit 7, a                                      ; $75D9
     jr z, jr_007_7601                             ; $75DB
@@ -10516,6 +10567,7 @@ jr_007_75d9:
     ret                                           ; $7600
 
 
+    ; SELECT or B: the upper page.
 jr_007_7601:
     bit 2, a                                      ; $7601
     jr nz, jr_007_7608                            ; $7603
@@ -10542,6 +10594,7 @@ jr_007_7608:
 ; ================================================================================================================
 ; C: lower page item 5 selected
 Mode00_State06_Item5_Special::
+    ; A: a sound, the item starts.
     call MainMenu_DrawLowerItem5                  ; $7611
     ldh a, [hKeysNew]                             ; $7614
     bit PADB_A, a                                 ; $7616
@@ -10555,6 +10608,7 @@ Mode00_State06_Item5_Special::
     ret                                           ; $762F
 
 
+    ; UP: LINK.
 jr_007_7630:
     ldh a, [hKeysNew]                             ; $7630
     bit PADB_UP, a                                ; $7632
@@ -10570,6 +10624,7 @@ jr_007_7630:
     ret                                           ; $7659
 
 
+    ; LEFT: DOODLE.
 jr_007_765a:
     bit 5, a                                      ; $765A
     jr z, jr_007_7682                             ; $765C
@@ -10584,6 +10639,7 @@ jr_007_765a:
     ret                                           ; $7681
 
 
+    ; DOWN: EDIT.
 jr_007_7682:
     bit 7, a                                      ; $7682
     jr z, jr_007_76aa                             ; $7684
@@ -10598,6 +10654,7 @@ jr_007_7682:
     ret                                           ; $76A9
 
 
+    ; SELECT or B: the upper page.
 jr_007_76aa:
     bit 2, a                                      ; $76AA
     jr nz, jr_007_76b1                            ; $76AC
@@ -10624,6 +10681,7 @@ jr_007_76b1:
 ; ================================================================================================================
 ; C: lower page item 6 selected
 Mode00_State07_Item6_Edit::
+    ; A: a sound, the item starts.
     call MainMenu_DrawLowerItem6                  ; $76BA
     ldh a, [hKeysNew]                             ; $76BD
     bit PADB_A, a                                 ; $76BF
@@ -10637,6 +10695,7 @@ Mode00_State07_Item6_Edit::
     ret                                           ; $76D8
 
 
+    ; UP: LINK.
 jr_007_76d9:
     ldh a, [hKeysNew]                             ; $76D9
     bit PADB_UP, a                                ; $76DB
@@ -10652,6 +10711,7 @@ jr_007_76d9:
     ret                                           ; $7702
 
 
+    ; RIGHT: SPECIAL.
 jr_007_7703:
     bit 4, a                                      ; $7703
     jr z, jr_007_772b                             ; $7705
@@ -10666,6 +10726,7 @@ jr_007_7703:
     ret                                           ; $772A
 
 
+    ; LEFT: DOODLE.
 jr_007_772b:
     bit 5, a                                      ; $772B
     jr z, jr_007_7753                             ; $772D
@@ -10680,6 +10741,7 @@ jr_007_772b:
     ret                                           ; $7752
 
 
+    ; SELECT or B: the upper page.
 jr_007_7753:
     bit 2, a                                      ; $7753
     jr nz, jr_007_775a                            ; $7755

@@ -4884,6 +4884,7 @@ jr_004_63d4:
 ; ================================================================================================================
 ; C: same code as the Japanese Fx12_CopyQuads_TR_BL_BR (0A:59A1, 72 bytes, masked match)
 Fx12_CopyQuads_TR_BL_BR::
+    ; Seven rows of tiles, the right half only.
     ld hl, $a180                                  ; $6411
     ld de, wPhotoImage + $80                      ; $6414
     ld c, $07                                     ; $6417
@@ -4891,6 +4892,7 @@ Fx12_CopyQuads_TR_BL_BR::
 jr_004_6419:
     ld b, $08                                     ; $6419
 
+    ; 16 bytes a turn, eight turns.
 jr_004_641b:
     REPT 16                                       ; $641B
         ld a, [hl+]
@@ -4900,6 +4902,7 @@ jr_004_641b:
     dec b                                         ; $644B
     jr nz, jr_004_641b                            ; $644C
 
+    ; The bottom half is then copied whole.
     dec c                                         ; $644E
     jp z, Fx10_CopyBottomHalf                     ; $644F
 
@@ -5352,12 +5355,14 @@ jr_004_659b:
 ; C: entry $23 of the effect table 04:5E8A, the same entry as the Japanese 0A:5B37 Fx23_MirrorBtoT_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx23_MirrorBtoT_OnFlipH::
+    ; Seven rows of tiles.
     ld hl, $a800                                  ; $65A7
     ld de, $c7f0                                  ; $65AA
     ld bc, $c6fe                                  ; $65AD
     ld a, $07                                     ; $65B0
     ldh [hScratchA], a                            ; $65B2
 
+    ; 16 tiles a row, from the right.
 jr_004_65b4:
     ld a, $10                                     ; $65B4
     ldh [hScratchB], a                            ; $65B6
@@ -5366,6 +5371,7 @@ jr_004_65b8:
     ld a, $08                                     ; $65B8
     ldh [hScratchD], a                            ; $65BA
 
+    ; Each byte with its bits in reverse order, written twice.
 jr_004_65bc:
     ld a, [hl+]                                   ; $65BC
     push hl                                       ; $65BD
@@ -5385,6 +5391,8 @@ jr_004_65bc:
     pop hl                                        ; $65CD
     ld [de], a                                    ; $65CE
     ld [bc], a                                    ; $65CF
+
+    ; The copy goes one line up.
     inc e                                         ; $65D0
     dec c                                         ; $65D1
     dec c                                         ; $65D2
@@ -5394,6 +5402,7 @@ jr_004_65bc:
     ldh [hScratchD], a                            ; $65D7
     jr nz, jr_004_65bc                            ; $65D9
 
+    ; One tile to the left.
     ldh a, [hScratchB]                            ; $65DB
     dec a                                         ; $65DD
     jr z, jr_004_65e8                             ; $65DE
@@ -5404,6 +5413,7 @@ jr_004_65bc:
     ld e, a                                       ; $65E5
     jr jr_004_65b8                                ; $65E6
 
+    ; The next row; the copy goes one row up.
 jr_004_65e8:
     ldh a, [hScratchA]                            ; $65E8
     dec a                                         ; $65EA
@@ -5432,6 +5442,7 @@ jr_004_65e8:
 ; C: entry $24 of the effect table 04:5E8A, the same entry as the Japanese 0A:5B86 Fx24_MirrorTtoB_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx24_MirrorTtoB_OnFlipH::
+    ; Seven rows of tiles.
     ld hl, $a100                                  ; $65F6
     ld de, $c0f0                                  ; $65F9
     ld bc, $cdfe                                  ; $65FC
@@ -6339,12 +6350,14 @@ jr_004_6921:
 ; C: entry $2F of the effect table 04:5E8A, the same entry as the Japanese 0A:5EBF Fx2F_CopyTopHalf_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx2F_CopyTopHalf_OnFlipH::
+    ; Seven rows of tiles, each written from its right end.
     ld hl, $a100                                  ; $692F
     ld de, $c0f0                                  ; $6932
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6935
     ld a, $07                                     ; $6937
     ldh [hScratchA], a                            ; $6939
 
+    ; 16 tiles a row.
 jr_004_693b:
     ld a, $10                                     ; $693B
     ldh [hScratchB], a                            ; $693D
@@ -6353,6 +6366,7 @@ jr_004_693f:
     ld a, $08                                     ; $693F
     ldh [hScratchD], a                            ; $6941
 
+    ; Each byte with its bits in reverse order.
 jr_004_6943:
     ld a, [hl+]                                   ; $6943
     ld c, a                                       ; $6944
@@ -6369,6 +6383,7 @@ jr_004_6943:
     ldh [hScratchD], a                            ; $6950
     jr nz, jr_004_6943                            ; $6952
 
+    ; One tile to the left.
     ldh a, [hScratchB]                            ; $6954
     dec a                                         ; $6956
     jr z, jr_004_6961                             ; $6957
@@ -6379,6 +6394,7 @@ jr_004_6943:
     ld e, a                                       ; $695E
     jr jr_004_693f                                ; $695F
 
+    ; The next row.
 jr_004_6961:
     ldh a, [hScratchA]                            ; $6961
     dec a                                         ; $6963
@@ -6406,6 +6422,7 @@ jr_004_6961:
 ; C: entry $30 of the effect table 04:5E8A, the same entry as the Japanese 0A:5EFC Fx30_CopyBottomHalf_OnFlipH (the
 ; two tables pair one to one); same code shape
 Fx30_CopyBottomHalf_OnFlipH::
+    ; Seven rows of tiles, each written from its right end.
     ld hl, $a800                                  ; $696C
     ld de, $c7f0                                  ; $696F
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6972
@@ -6734,12 +6751,14 @@ jr_004_6a9c:
 ; C: entry $33 of the effect table 04:5E8A, the same entry as the Japanese 0A:6037 Fx33_CopyTop10Rows_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx33_CopyTop10Rows_OnFlipH::
+    ; Ten rows of tiles, each written from its right end.
     ld hl, $a100                                  ; $6AA7
     ld de, $c0f0                                  ; $6AAA
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6AAD
     ld a, $0a                                     ; $6AAF
     ldh [hScratchA], a                            ; $6AB1
 
+    ; 16 tiles a row.
 jr_004_6ab3:
     ld a, $10                                     ; $6AB3
     ldh [hScratchB], a                            ; $6AB5
@@ -6748,6 +6767,7 @@ jr_004_6ab7:
     ld a, $08                                     ; $6AB7
     ldh [hScratchD], a                            ; $6AB9
 
+    ; Each byte with its bits in reverse order.
 jr_004_6abb:
     ld a, [hl+]                                   ; $6ABB
     ld c, a                                       ; $6ABC
@@ -6764,6 +6784,7 @@ jr_004_6abb:
     ldh [hScratchD], a                            ; $6AC8
     jr nz, jr_004_6abb                            ; $6ACA
 
+    ; One tile to the left.
     ldh a, [hScratchB]                            ; $6ACC
     dec a                                         ; $6ACE
     jr z, jr_004_6ad9                             ; $6ACF
@@ -6774,6 +6795,7 @@ jr_004_6abb:
     ld e, a                                       ; $6AD6
     jr jr_004_6ab7                                ; $6AD7
 
+    ; The next row.
 jr_004_6ad9:
     ldh a, [hScratchA]                            ; $6AD9
     dec a                                         ; $6ADB
@@ -6801,6 +6823,7 @@ jr_004_6ad9:
 ; C: entry $34 of the effect table 04:5E8A, the same entry as the Japanese 0A:6074 Fx34_CopyBottom4Rows_OnFlipH (the
 ; two tables pair one to one); same code shape
 Fx34_CopyBottom4Rows_OnFlipH::
+    ; Four rows of tiles, each written from its right end.
     ld hl, $ab00                                  ; $6AE4
     ld de, $caf0                                  ; $6AE7
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6AEA
@@ -6868,6 +6891,7 @@ jr_004_6b16:
 ; C: entry $35 of the effect table 04:5E8A, the same entry as the Japanese 0A:60B1 Fx35_CopyTop4Rows_OnFlipH (the two
 ; tables pair one to one); same code shape
 Fx35_CopyTop4Rows_OnFlipH::
+    ; Four rows of tiles, each written from its right end.
     ld hl, $a100                                  ; $6B21
     ld de, $c0f0                                  ; $6B24
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6B27
@@ -6935,6 +6959,7 @@ jr_004_6b53:
 ; C: entry $36 of the effect table 04:5E8A, the same entry as the Japanese 0A:60EE Fx36_CopyBottom10Rows_OnFlipH (the
 ; two tables pair one to one); same code shape
 Fx36_CopyBottom10Rows_OnFlipH::
+    ; Ten rows of tiles, each written from its right end.
     ld hl, $a500                                  ; $6B5E
     ld de, $c4f0                                  ; $6B61
     ld b, HIGH(Cam_BitReverseTbl)                 ; $6B64
@@ -8448,11 +8473,13 @@ jr_004_7043:
 ; C: entry $50 of the effect table 04:5E8A, the same entry as the Japanese 0A:65DE Fx50_CopyBottomHalf_OnFlipV (the
 ; two tables pair one to one); same code shape
 Fx50_CopyBottomHalf_OnFlipV::
+    ; Seven rows of tiles, from the bottom of the picture upwards.
     ld hl, $a100                                  ; $704E
     ld bc, $cd0e                                  ; $7051
     ld a, $07                                     ; $7054
     ldh [hScratchA], a                            ; $7056
 
+    ; 16 tiles a row.
 jr_004_7058:
     ld a, $10                                     ; $7058
     ldh [hScratchB], a                            ; $705A
@@ -8461,6 +8488,7 @@ jr_004_705c:
     ld a, $08                                     ; $705C
     ldh [hScratchD], a                            ; $705E
 
+    ; The two bytes of a line, then the line above.
 jr_004_7060:
     ld a, [hl+]                                   ; $7060
     ld [bc], a                                    ; $7061
@@ -8475,6 +8503,7 @@ jr_004_7060:
     ldh [hScratchD], a                            ; $706B
     jr nz, jr_004_7060                            ; $706D
 
+    ; One tile to the right.
     ldh a, [hScratchB]                            ; $706F
     dec a                                         ; $7071
     jr z, jr_004_707c                             ; $7072
@@ -8485,6 +8514,7 @@ jr_004_7060:
     ld c, a                                       ; $7079
     jr jr_004_705c                                ; $707A
 
+    ; The row above.
 jr_004_707c:
     ldh a, [hScratchA]                            ; $707C
     dec a                                         ; $707E
@@ -8898,6 +8928,7 @@ jr_004_71db:
 ; C: entry $55 of the effect table 04:5E8A, the same entry as the Japanese 0A:6776 Fx55_CopyTop4Rows_OnFlipV (the two
 ; tables pair one to one); same code shape
 Fx55_CopyTop4Rows_OnFlipV::
+    ; Four rows of tiles, from the last one upwards.
     ld hl, $ab00                                  ; $71E6
     ld bc, $c30e                                  ; $71E9
     ld a, $04                                     ; $71EC
@@ -8962,6 +8993,7 @@ jr_004_7214:
 ; C: entry $56 of the effect table 04:5E8A, the same entry as the Japanese 0A:67AF Fx56_CopyBottom10Rows_OnFlipV (the
 ; two tables pair one to one); same code shape
 Fx56_CopyBottom10Rows_OnFlipV::
+    ; Ten rows of tiles, from the bottom of the picture upwards.
     ld hl, $a100                                  ; $721F
     ld bc, $cd0e                                  ; $7222
     ld a, $0a                                     ; $7225

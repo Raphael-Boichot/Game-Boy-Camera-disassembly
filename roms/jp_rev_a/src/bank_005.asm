@@ -2701,6 +2701,7 @@ DjPerf_Init::
 ; ================================================================================================================
 ; C: performer; equaliser; speaker and control sprites
 DjPerf_Animate::
+    ; The performer and the cursor, on the beat.
     call DjPerf_AnimateControlCursor              ; $4D98
     call DjPerf_UpdatePose                        ; $4D9B
     call DjPerf_ScrollPerformer                   ; $4D9E
@@ -2708,6 +2709,8 @@ DjPerf_Animate::
     call DjPerf_BounceOffset                      ; $4DA4
     call DjPerf_PerformerScript                   ; $4DA7
     call DjPerf_UpdatePerformerTiles              ; $4DAA
+
+    ; The speakers, the equaliser, then the controls.
     call DjPerf_AnimateSpeakerBlink               ; $4DAD
     call DjPerf_Equaliser                         ; $4DB0
     call DjPerf_DrawPlayIcon                      ; $4DB3
@@ -13751,14 +13754,18 @@ Mode20_State05_PlayDemo::
 ; ================================================================================================================
 ; C
 Mode20_State06_GameOver::
+    ; The game goes on being drawn.
     call Ball_DrawHud                             ; $7886
     call Ball_DrawPlayer                          ; $7889
     call Ball_DrawObjects                         ; $788C
+
+    ; Each count that ends inverts the palettes.
     ld a, [wBallGameoverBlink]                    ; $788F
     dec a                                         ; $7892
     call z, Ball_FlipPalettes                     ; $7893
     jr nz, jr_005_78a7                            ; $7896
 
+    ; At the last one, the music and the last face.
     play_music MUSIC_BALL_GAME_OVER               ; $7898
     push af                                       ; $789F
     rst Rst08_WaitVBlank                          ; $78A0
@@ -13766,17 +13773,20 @@ Mode20_State06_GameOver::
     call Ball_LoadGfx8D80                         ; $78A3
     pop af                                        ; $78A6
 
+    ; The next count.
 jr_005_78a7:
     bit 7, a                                      ; $78A7
     jr nz, jr_005_78ae                            ; $78A9
 
     ld [wBallGameoverBlink], a                    ; $78AB
 
+    ; Two seconds without the keys.
 jr_005_78ae:
     ld a, [wBallGameoverTimeout]                  ; $78AE
     dec a                                         ; $78B1
     jr nz, jr_005_78cf                            ; $78B2
 
+    ; Then any key: the result.
     ldh a, [hKeysNew]                             ; $78B4
     and a                                         ; $78B6
     jr z, jr_005_78d2                             ; $78B7
@@ -13790,6 +13800,7 @@ jr_005_78ae:
 jr_005_78cf:
     ld [wBallGameoverTimeout], a                  ; $78CF
 
+    ; The demo comes after eight times 256 frames.
 jr_005_78d2:
     ldh a, [hFrameCounter]                        ; $78D2
     and a                                         ; $78D4
@@ -13799,6 +13810,7 @@ jr_005_78d2:
     dec [hl]                                      ; $78D9
     ret nz                                        ; $78DA
 
+    ; A new game for the demo.
     ld c, $00                                     ; $78DB
     call Ball_LoadGfx8D80                         ; $78DD
     set_state STATE_20_PLAY_DEMO                  ; $78E0

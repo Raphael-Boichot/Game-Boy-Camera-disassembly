@@ -879,10 +879,12 @@ jr_008_6b16:
 ; C: when $D8E3 (SGB found): the DATA_SND packets 08:4030, 08:4040, 08:4050 ... with delays (the standard SGB start-up
 ; packets)
 Sgb_InitDataSnd::
+    ; Only on a Super Game Boy.
     ld a, [wBoot_D8E3]                            ; $6B45
     and a                                         ; $6B48
     jp z, Jump_008_6bee                           ; $6B49
 
+    ; The screen held still.
     call Delay_Inline                             ; $6B4C
 
     dw $0078
@@ -890,6 +892,8 @@ Sgb_InitDataSnd::
     ld b, BANK(Sgb_FreezeScreen)                  ; $6B51
     ld hl, Sgb_FreezeScreen                       ; $6B53
     call Far_Call                                 ; $6B56
+
+    ; The eight packets.
     call Sgb_SendPacketInline                     ; $6B59
 
     db $30, $40, $08
@@ -954,6 +958,7 @@ Sgb_InitDataSnd::
 
     dw $0004
 
+    ; Two transfers through VRAM.
     call Sgb_VramTransferInline                   ; $6BB1
 
     db $46, $41, $08
@@ -970,6 +975,7 @@ Sgb_InitDataSnd::
 
     dw $0004
 
+    ; One packet, then three more transfers.
     call Sgb_SendPacketInline                     ; $6BC7
 
     dwb Sgb_PalSetPacket
@@ -1020,6 +1026,7 @@ Jump_008_6bee:
 ; ================================================================================================================
 ; C: when on an SGB and not frozen: MASK_EN 1 (08:40B0), $D8E4 = $FF
 Sgb_FreezeScreen::
+    ; Only on a Super Game Boy, and once.
     ld a, [wBoot_D8E3]                            ; $6BF1
     and a                                         ; $6BF4
     jr z, jr_008_6c10                             ; $6BF5
@@ -1028,6 +1035,7 @@ Sgb_FreezeScreen::
     and a                                         ; $6BFA
     jr nz, jr_008_6c10                            ; $6BFB
 
+    ; The screen held still, then four frames.
     ld a, BANK(Sgb_PalSetPacket)                  ; $6BFD
     ld hl, Sgb_PalSetPacket + $90                 ; $6BFF
     call Sgb_SendPacket                           ; $6C02
@@ -1052,6 +1060,7 @@ jr_008_6c10:
 ; ================================================================================================================
 ; C: when frozen: MASK_EN 0 (08:40C0), $D8E4 = 0
 Sgb_UnfreezeScreen::
+    ; Only on a Super Game Boy, when held.
     ld a, [wBoot_D8E3]                            ; $6C13
     and a                                         ; $6C16
     jr z, jr_008_6c37                             ; $6C17
@@ -1062,6 +1071,7 @@ Sgb_UnfreezeScreen::
     and a                                         ; $6C22
     jr z, jr_008_6c37                             ; $6C23
 
+    ; The screen free again, then four frames.
     ld a, BANK(Sgb_PalSetPacket)                  ; $6C25
     ld hl, Sgb_PalSetPacket + $A0                 ; $6C27
     call Sgb_SendPacket                           ; $6C2A

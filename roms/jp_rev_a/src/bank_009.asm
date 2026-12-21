@@ -738,6 +738,7 @@ CommentEditor_SubstateTbl::
 ; ================================================================================================================
 ; C
 CommentEditor_Sub0_Init::
+    ; The palettes for the fade, the scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $428D
     ldh [hLcdcShadow], a                          ; $428F
     ld a, DMGPAL_0123_NORMAL                      ; $4291
@@ -748,21 +749,31 @@ CommentEditor_Sub0_Init::
     xor a                                         ; $429E
     ldh [hScxShadow], a                           ; $429F
     ldh [hScyShadow], a                           ; $42A1
+
+    ; The cursors on their first cell.
     ld [wCmtGridRow], a                           ; $42A3
     ld [wCmtCursor], a                            ; $42A6
     ld [wCmtGridCell], a                          ; $42A9
     ld [wCmtCtrl], a                              ; $42AC
+
+    ; The window waits below the screen.
     ld a, $07                                     ; $42AF
     ldh [hWxShadow], a                            ; $42B1
     ld a, $94                                     ; $42B3
     ldh [hWyShadow], a                            ; $42B5
+
+    ; The owner of the photo.
     ldh [hFarcallAArg], a                         ; $42B7
     farcall Owner_Load_Far                        ; $42B9
+
+    ; Tiles and maps.
     farcopy Mem_CopyFromBank, Gfx_1B_4000_Mode1C_State08_PrintJob, $9000, $0800 ; $42C1
     farcopy Mem_CopyFromBank, Gfx_1B_4800_Mode1C_State08_PrintJob, $8800, $0800 ; $42CF
     farcopy Mem_CopyFromBank, Gfx_1B_5000_CommentEditor_Sub0_Init, $8000, $0030 ; $42DD
     farcopy Mem_CopyFromBank, Map_21_7CC0_CommentEditor_Sub0_Init, $9800, $0240 ; $42EB
     farcopy Mem_CopyFromBank, Map_21_7F00_CommentEditor_Sub0_Init, $9c00, $0100 ; $42F9
+
+    ; The LCD, then the card, field by field.
     screen_on                                     ; $4307
     ldh [hFarcallAArg], a                         ; $4310
     farcall CommentCard_UploadThumbnail_Far       ; $4312
@@ -784,6 +795,8 @@ CommentEditor_Sub0_Init::
     farcall CommentCard_DrawCopyBadge_Far         ; $4362
     ldh [hFarcallAArg], a                         ; $436A
     farcall CommentCard_DrawPhotoNumber_Far       ; $436C
+
+    ; The music and the fade in, then the next step.
     play_music MUSIC_COMMENT_EDITOR               ; $4374
     call Pal_FadeIn                               ; $437B
     ld hl, wSubstate                              ; $437E
@@ -2847,6 +2860,7 @@ Mode08_CreditsAbort::
 ; ================================================================================================================
 ; C: record >= $7799 chooses the real credits
 Mode08_State12_CreditsEntry::
+    ; The record of the race opens the real credits.
     ldh [hFarcallAArg], a                         ; $4CF2
     farcall Counters_Load_Far                     ; $4CF4
     ld a, [wBestRun + $1]                         ; $4CFC
@@ -2859,6 +2873,7 @@ Mode08_State12_CreditsEntry::
     cp $99                                        ; $4D09
     jp z, Mode08_CreditsReal                      ; $4D0B
 
+    ; Too slow: the dancing man alone.
 jr_009_4d0e:
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4D0E
     ldh [hLcdcShadow], a                          ; $4D10
@@ -2866,6 +2881,8 @@ jr_009_4d0e:
     ld [wPaletteTarget], a                        ; $4D14
     ld [wPaletteTarget + $1], a                   ; $4D17
     ld [wPaletteTarget + $2], a                   ; $4D1A
+
+    ; His animation from the start.
     xor a                                         ; $4D1D
     ldh [hScxShadow], a                           ; $4D1E
     ldh [hScyShadow], a                           ; $4D20
@@ -2873,12 +2890,16 @@ jr_009_4d0e:
     ld [wCredFrameTimer], a                       ; $4D25
     ld [wCredSpritePhase], a                      ; $4D28
     ld [wCredSubDivider], a                       ; $4D2B
+
+    ; His tiles and his map.
     farcopy Mem_CopyFromBank, Gfx_22_4500_CreditsNishimuraDanceFrame00, $9000, $0470 ; $4D2E
     farcopy Mem_CopyFromBank, Map_26_5E80_CreditsNishimuraDanceMap0, $9800, $0240 ; $4D3C
     ld hl, $9a40                                  ; $4D4A
     ld bc, $01c0                                  ; $4D4D
     ld a, $ff                                     ; $4D50
     call Mem_FillBc1                              ; $4D52
+
+    ; A black tile and a white one.
     ld hl, $8fe0                                  ; $4D55
     ld bc, $0010                                  ; $4D58
     ld de, $ffff                                  ; $4D5B
@@ -2887,6 +2908,8 @@ jr_009_4d0e:
     ld bc, $0010                                  ; $4D64
     ld de, $0000                                  ; $4D67
     call Mem_FillWords                            ; $4D6A
+
+    ; The jingle and the fade in.
     screen_on                                     ; $4D6D
     call Pal_FadeIn                               ; $4D76
     play_music MUSIC_JINGLE                       ; $4D79
@@ -7077,11 +7100,14 @@ Mode21_PickCharacterTbl3::
 ; ================================================================================================================
 ; C
 Mode21_State02_RaceSceneInit::
+    ; The palettes for the fade.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $614A
     ldh [hLcdcShadow], a                          ; $614C
     ld a, DMGPAL_0123_NORMAL                      ; $614E
     ld [wPaletteTarget], a                        ; $6150
     ld [wPaletteTarget + $1], a                   ; $6153
+
+    ; The three parts of the screen, each with its scroll.
     ld a, $d2                                     ; $6156
     ld [wPaletteTarget + $2], a                   ; $6158
     ld a, $b8                                     ; $615B
@@ -7094,15 +7120,23 @@ Mode21_State02_RaceSceneInit::
     ldh [hScxShadow], a                           ; $6168
     ldh [hScxBand2], a                            ; $616A
     ldh [hScyBand2], a                            ; $616C
+
+    ; The record.
     ldh [hFarcallAArg], a                         ; $616E
     farcall Counters_Load_Far                     ; $6170
+
+    ; Tiles and maps.
     farcopy Mem_CopyFromBank, Gfx_1B_6100_Mode21_State02_RaceSceneInit, $8a80, $0580 ; $6178
     farcopy Mem_CopyFromBank, Gfx_1B_6680_Mode21_State02_RaceSceneInit, $8000, $0800 ; $6186
     farcopy Mem_CopyFromBank, Map_22_7340_Mode21_State02_RaceSceneInit, $9800, $0400 ; $6194
     farcopy Mem_CopyFromBank, Map_25_61A0_Mode21_State02_RaceSceneInit, $9c00, $0240 ; $61A2
+
+    ; The player's face, then the runner.
     ldh [hFarcallAArg], a                         ; $61B0
     farcall GameFace_LoadTiles_Far                ; $61B2
     call Run_LoadCharacterGraphicsA               ; $61BA
+
+    ; The splits at lines 8 and $5B.
     ld a, $08                                     ; $61BD
     ldh [hLycShadowSplit1], a                     ; $61BF
     ldh [hSplit1Latch], a                         ; $61C1
@@ -7115,6 +7149,8 @@ Mode21_State02_RaceSceneInit::
     set 1, [hl]                                   ; $61D1
     ld a, $07                                     ; $61D3
     ldh [hStatHandlerIndex], a                    ; $61D5
+
+    ; The music, then the fade in.
     screen_on                                     ; $61D7
     play_music MUSIC_RUN_RACE_SCENE               ; $61E0
     call Pal_FadeIn                               ; $61E7

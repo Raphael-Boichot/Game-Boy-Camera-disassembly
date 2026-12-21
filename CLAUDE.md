@@ -101,9 +101,9 @@ This file holds the rules and the layout. Numbers and findings live in `docs/` (
 * Link cable (§14, `link_protocol/`), printer (§16.16, §17), Album B and the unlock gates (§15, §16.18), stamps and CoroCoro (§16.8, §16.9, §16.12), credits and parlor (§16.22), really unused assets (§16.24, §16.25).
   The recorded answers are in `roms/jp_rev_a/disasm/owner_answers_jp.csv`.
 * Never-run code is closed as far as keys, saves and WRAM / SRAM pokes go (§16.21, §16.26); the proven-dead pieces stay evidence I; the 45 dead roots are assembled as code tagged unused, prefix `Unused_`. Lessons for forcing: `HOWTO_NEW_ROM.md` §6.
-* Open work (`ROADMAP.md`): item 16, the commenting pass (a comment layer per build, `roms/<rom>/disasm/comments_<tag>.csv`: label or address, place, text, tag,
+* The commenting pass is done, down to the routines of 13 instructions (docs §1.4: a comment layer per build, `roms/<rom>/disasm/comments_<tag>.csv`: label or address, place, text, tag,
   that `tools/make_source.py` merges into the generated source, carried to the other builds through the byte map where the bytes are equal, with checker
-  rules; the `.asm` files stay generated: never comment them by hand, a rebuild erases it; left: the optional step comments on routines under 40 instructions);
+  rules; the `.asm` files stay generated: never comment them by hand, a rebuild erases it);
   the names tagged I were reviewed group by group on 2026-12-20 (keys `names_g*` of each build's `disasm/owner_answers_<tag>.csv`; item 23, closed). The decoded texts are checked against each ROM's own table by `tools/text_check.py`
   (checker line `texts`, docs §16.27): rerun it after any change to a charset, a text table or a quoted text.
 * Every open point of the docs was settled or closed from 2026-11-23 to 2026-11-30 (the last verdicts: song `0x32`, sfx4 `0x05`); what the ROMs cannot tell is listed at the end of `ROADMAP.md`.

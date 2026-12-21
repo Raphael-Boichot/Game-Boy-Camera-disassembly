@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The comment layer of a source tree (ROADMAP item 16, the commenting pass;).
+"""The comment layer of a source tree (docs §1.4).
 
 The comments live in one CSV per ROM, `roms/<folder>/disasm/comments_<tag>.csv`, so that a regeneration of src/ keeps them;
 tools/make_source.py merges them as its last step (`apply`). The label notes of sym_names_*.csv stay above each label as the
@@ -18,7 +18,7 @@ Columns: bank, addr (ROM address of an instruction or data block, hex), place, l
 Checks (a failure stops the generator): every row lands on an instruction or data line of its bank, once; a header's label is
 at its address; a step's or trailing row's label is the routine it falls in; every backquoted name exists.
 """
-import csv, os, re, textwrap
+import csv, os, re, sys, textwrap
 
 FRAME = '; ' + '=' * 112
 WRAP = 112
@@ -180,6 +180,8 @@ def apply(out, csv_path):
     """merge csv_path into the bank files of `out`, with the generated cross-references of every global label; -> stats dict"""
     st = dict(comment_rows=0, comment_headers=0, comment_steps=0, comment_trailing=0, xref_headers=0)
     rows = list(csv.DictReader(open(csv_path, encoding='utf-8'))) if os.path.exists(csv_path) else []
+    for r in rows:
+        if None in r: sys.exit('source_comments: %s: a comma without quotes in the row %s:%s %r' % (csv_path, r['bank'], r['addr'], r))
     names = known_names(out)
     scr = {}
     d = os.path.dirname(csv_path)

@@ -14,7 +14,7 @@ MD5 `19b50a5f67ef4f0d015e7d813370756e` as dumped (`1d8097de3497db8b182bcd2a984b6
 | L3 | done | `disasm/sym_names_proto.csv`: every routine entry (131 of 131) and every block the code loads or reads named, the leftovers named by what they are (tag I, final: `disasm/sym_settled_unused_proto.csv`), <!--f:proto.doubts-->0 doubts (`disasm/sym_unconclusive_proto.md`) |
 | L4 | done | `disasm/ram_names_proto.csv` (163 addresses, WRAM 143, HRAM 20; C 126, I 37), `wram/` (982 access sites on 180 addresses), `sram/` (83 sites), the 14 `SEQ_*` constants of `wGAME_SEQ` (`disasm/const_names_proto.csv`); 0 raw `ld` / `ldh` RAM operand in `src/` |
 | L5 | done | `src/` (`tools/make_source.py --tree prototype_debagame`: 64 banks, 324 INCBIN files, 39 tile blocks as PNG); `make TREE=prototype_debagame check` builds the image as dumped, without rgbfix; relocation tested on the 24 banks that can move |
-| L6 | partial | the menu font's character set and every screen text (`disasm/charset_proto.csv`, `assets/screen_text_proto.csv`); the order of the older builds (`disasm/build_history_proto.csv`); its decoded texts checked against its own table (`tools/text_check.py`, docs §16.27); left: the open items of `ROADMAP.md` (16, 25-28) |
+| L6 | partial | the menu font's character set and every screen text (`disasm/charset_proto.csv`, `assets/screen_text_proto.csv`); the order of the older builds (`disasm/build_history_proto.csv`); its decoded texts checked against its own table (`tools/text_check.py`, docs §16.27); every routine of the source tree has its comment (<!--f:proto.comments.header-->189 headers), and the steps of every routine of 13 instructions or more are commented (<!--f:proto.comments.step-->394 step comments; docs §1.4); left: the open items of `ROADMAP.md` (25-28) |
 
 | Path | What it is |
 |---|---|
@@ -267,4 +267,4 @@ Every unused block is in [`assets/unused_proto.csv`](assets/unused_proto.csv) (`
 
 ## Left
 
-The commenting pass (`ROADMAP.md` item 16); what the two arrays held; whether this build came before or after the build of the bank-`0x11` records (`ROADMAP.md`, what the ROMs cannot tell).
+What the two arrays held; whether this build came before or after the build of the bank-`0x11` records (`ROADMAP.md`, what the ROMs cannot tell).

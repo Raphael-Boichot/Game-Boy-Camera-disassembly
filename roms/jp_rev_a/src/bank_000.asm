@@ -1918,6 +1918,7 @@ jr_000_0686:
 ; I: unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code
 ; tagged unused (README 13.6).
 Unused_Vram_CopyFromBank_8::
+    ; A source in ROM: its bank, the old one kept.
     bit 7, h                                      ; $069F
     jr nz, jr_000_06b2                            ; $06A1
 
@@ -1930,10 +1931,12 @@ Unused_Vram_CopyFromBank_8::
     scf                                           ; $06AF
     jr jr_000_06b6                                ; $06B0
 
+    ; In save RAM: its bank.
 jr_000_06b2:
     ld [rRAMB], a                                 ; $06B2
     and a                                         ; $06B5
 
+    ; The count in groups of eight bytes.
 jr_000_06b6:
     push af                                       ; $06B6
     srl b                                         ; $06B7
@@ -1948,6 +1951,7 @@ jr_000_06b6:
     pop hl                                        ; $06C6
     call Vram_WaitHBlank                          ; $06C7
 
+    ; Two bytes are read before the horizontal blank.
 jr_000_06ca:
     push bc                                       ; $06CA
     ld a, [de]                                    ; $06CB
@@ -1963,6 +1967,7 @@ jr_000_06d4:
     and $03                                       ; $06D6
     jr nz, jr_000_06d4                            ; $06D8
 
+    ; The eight bytes, in one horizontal blank.
     ld a, b                                       ; $06DA
     ld [hl+], a                                   ; $06DB
     ld a, c                                       ; $06DC
@@ -1984,6 +1989,8 @@ jr_000_06d4:
     inc e                                         ; $06EC
     ld a, [de]                                    ; $06ED
     ld [hl+], a                                   ; $06EE
+
+    ; The next group.
     inc de                                        ; $06EF
     pop bc                                        ; $06F0
     dec bc                                        ; $06F1
@@ -1991,6 +1998,7 @@ jr_000_06d4:
     or c                                          ; $06F3
     jr nz, jr_000_06ca                            ; $06F4
 
+    ; The old ROM bank.
     pop af                                        ; $06F6
     ret nc                                        ; $06F7
 
@@ -5157,12 +5165,15 @@ DjSnd_StepNoise_Tbl1350::
 ; ================================================================================================================
 ; C: writes the 32-nibble staging buffer to wave RAM $FF30-$FF3F
 DjSnd_LoadWaveRam::
+    ; The first two samples, in one byte.
     ld c, $30                                     ; $1353
     ld hl, wWaveStaging                           ; $1355
     ld a, [hl+]                                   ; $1358
     swap a                                        ; $1359
     or [hl]                                       ; $135B
     ldh [c], a                                    ; $135C
+
+    ; The 15 other bytes, the same way.
     inc hl                                        ; $135D
     inc c                                         ; $135E
     ld a, [hl+]                                   ; $135F
@@ -5536,6 +5547,7 @@ jr_000_14e6:
 ; ================================================================================================================
 ; C: vibrato / LFO of SOUND II
 DjSnd_ModulateSoundII::
+    ; The speed of the modulation, from the setting and its base.
     ld a, [wSound2Modulation]                     ; $14ED
     ld l, a                                       ; $14F0
     ld a, [wSound2ModBase]                        ; $14F1
@@ -5547,6 +5559,8 @@ DjSnd_ModulateSoundII::
     add $64                                       ; $14FD
     ld l, $80                                     ; $14FF
     call Math_MulAL                               ; $1501
+
+    ; The phase moves on.
     ld bc, $0d80                                  ; $1504
     add hl, bc                                    ; $1507
     ld c, l                                       ; $1508
@@ -5558,6 +5572,8 @@ DjSnd_ModulateSoundII::
     ld a, [hl]                                    ; $1510
     adc b                                         ; $1511
     ld [hl], a                                    ; $1512
+
+    ; The wave: a sine, a square or random steps.
     ld a, [wSound2Modulation + $2]                ; $1513
     and a                                         ; $1516
     jr z, jr_000_155c                             ; $1517
@@ -5565,6 +5581,7 @@ DjSnd_ModulateSoundII::
     dec a                                         ; $1519
     jr z, jr_000_1562                             ; $151A
 
+    ; Random: a new value at each half turn.
     ld a, [wModRandPhase + $1]                    ; $151C
     xor [hl]                                      ; $151F
     bit 6, a                                      ; $1520
@@ -5574,6 +5591,7 @@ DjSnd_ModulateSoundII::
     ret                                           ; $1525
 
 
+    ; The depth times the wave.
 jr_000_1526:
     pop hl                                        ; $1526
     push af                                       ; $1527
@@ -5581,6 +5599,7 @@ jr_000_1526:
     pop af                                        ; $152B
     jr nz, jr_000_153e                            ; $152C
 
+    ; Added to the pitch.
     ld a, [wSound2FreqBase]                       ; $152E
     add h                                         ; $1531
     ld [wSound2FreqCur], a                        ; $1532
@@ -5590,6 +5609,7 @@ jr_000_1526:
     ret                                           ; $153D
 
 
+    ; Or taken from it, by the sign.
 jr_000_153e:
     ld a, [wSound2FreqBase]                       ; $153E
     sub h                                         ; $1541
@@ -5600,6 +5620,7 @@ jr_000_153e:
     ret                                           ; $154D
 
 
+    ; The new random value.
 jr_000_154e:
     ld a, [hl]                                    ; $154E
     ld [wModRandPhase + $1], a                    ; $154F
@@ -5611,11 +5632,13 @@ jr_000_154e:
     ld a, c                                       ; $1559
     jr jr_000_1526                                ; $155A
 
+    ; The sine.
 jr_000_155c:
     ld a, [hl]                                    ; $155C
     call Math_Sin                                 ; $155D
     jr jr_000_1526                                ; $1560
 
+    ; The square: full depth, up or down.
 jr_000_1562:
     ld a, [hl]                                    ; $1562
     bit 7, a                                      ; $1563
@@ -9821,6 +9844,7 @@ jr_000_27f0:
 ; C: every other pair of lines, 2 x 2 blocks: 64 x 28 to $C000-$C1BF (6 callers in bank 06, the FUSION preview). L3
 ; pass: executed in BGB in 4 replay(s) of the organic corpus, modes 17 (roms/jp_rev_a/experiments/l3_names/)
 Img_ReduceAlternateLinePairs::
+    ; The photo's address; $A000 and up is save RAM.
     push bc                                       ; $27F4
     push de                                       ; $27F5
     push hl                                       ; $27F6
@@ -9832,6 +9856,7 @@ Img_ReduceAlternateLinePairs::
     ld a, [hl]                                    ; $27FD
     jr nc, jr_000_280f                            ; $27FE
 
+    ; In ROM: its bank, the old one kept.
     ldh [hBankTmp], a                             ; $2800
     ldh a, [hRomBankShadow]                       ; $2802
     push af                                       ; $2804
@@ -9841,10 +9866,12 @@ Img_ReduceAlternateLinePairs::
     scf                                           ; $280C
     jr jr_000_2813                                ; $280D
 
+    ; In save RAM: its bank.
 jr_000_280f:
     ld [rRAMB], a                                 ; $280F
     and a                                         ; $2812
 
+    ; The flag kept: which bank to put back.
 jr_000_2813:
     push af                                       ; $2813
     ld h, b                                       ; $2814

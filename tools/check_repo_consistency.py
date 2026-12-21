@@ -269,7 +269,7 @@ if os.path.exists(US + 'disasm/sym_names_us.csv'):
         shutil.rmtree(tmp, ignore_errors=True)
 else:
     bad('port', 'roms/us_eu/disasm/sym_names_us.csv missing')
-# ------------------------------------------------------------------ the comment layers carried from the Japanese one (tools/comments_port.py, ROADMAP item 16)
+# ------------------------------------------------------------------ the comment layers carried from the Japanese one (tools/comments_port.py, docs §1.4)
 for _t, _f in (('us', 'us_eu'), ('gold', 'gold'), ('kitty', 'hello_kitty')):
     _c = os.path.join(ROOT, 'roms', _f, 'disasm', 'comments_%s.csv' % _t)
     if not os.path.exists(_c): continue

@@ -20,6 +20,7 @@ SECTION "ROM Bank $007", ROMX[$4000], BANK[$7]
 ; ================================================================================================================
 ; C: handler of state $00 of mode $1A (word 0 of Mode1A_StateTable)
 Mode1A_State00::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $4000
     call Lcd_Off                                  ; $4001
     call Oam_ClearShadow                          ; $4004
@@ -29,6 +30,8 @@ Mode1A_State00::
     ld b, BANK(ScriptSlots_Clear)                 ; $400F
     ld hl, ScriptSlots_Clear                      ; $4011
     call Far_Call                                 ; $4014
+
+    ; Tiles and map.
     call Copy_FarInline                           ; $4017
 
     dwb Gfx_23_7350_Mode02_TakePhotos_State00
@@ -39,6 +42,7 @@ Mode1A_State00::
     dwb Gfx_31_75F0_Mode02_TakePhotos_State00
     db $00, $98, $00, $04
 
+    ; The callbacks, one object and the LCD.
     call Stat_SetTileToggleCAt1F                  ; $402B
     ld bc, $3800                                  ; $402E
     ld de, ObjScript_02_6DD0_Mode05_StampWindow_State06 + $30 ; $4031
@@ -51,6 +55,7 @@ Mode1A_State00::
 
     db $a3, $e4, $e4, $d0, $10, $10, $07, $90, $ff, $40, $03
 
+    ; Photo 0, with its frame.
     ei                                            ; $404B
     ld a, $00                                     ; $404C
     ld b, BANK(Photo_LoadToBufferAndVram)         ; $404E
@@ -60,6 +65,8 @@ Mode1A_State00::
     ld [wMode06_State00_D931], a                  ; $4059
     ld a, [wMode06_State00_D931]                  ; $405C
     call FrameRec_LoadDefault                     ; $405F
+
+    ; The fade in.
     ld b, MODE_EMPTY_FRAME1_A                     ; $4062
     ld c, STATE_1A_EMPTY_PHOTO_FRAME              ; $4064
     call Fade_GoTo                                ; $4066
@@ -214,6 +221,7 @@ Mode1B_State00::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $1B (word 1 of Mode1B_StateTable)
 Mode1B_State01::
+    ; Bit 1 of the choice flag: the play menu.
     ld a, [wObjResult]                            ; $4118
     bit 1, a                                      ; $411B
     jr z, jr_007_4127                             ; $411D
@@ -224,6 +232,7 @@ Mode1B_State01::
     ret                                           ; $4126
 
 
+    ; SELECT: the same.
 jr_007_4127:
     ld a, [wKeysNew]                              ; $4127
     bit PADB_SELECT, a                            ; $412A
@@ -284,6 +293,7 @@ Mode1B_StateTable::
 ; ================================================================================================================
 ; C: handler of state $00 of mode $1C (word 0 of Mode1C_StateTable)
 Mode1C_State00::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $4146
     call Lcd_Off                                  ; $4147
     call Oam_ClearShadow                          ; $414A
@@ -293,6 +303,8 @@ Mode1C_State00::
     ld b, BANK(ScriptSlots_Clear)                 ; $4155
     ld hl, ScriptSlots_Clear                      ; $4157
     call Far_Call                                 ; $415A
+
+    ; Tiles and map.
     call Copy_FarInline                           ; $415D
 
     dwb Gfx_23_7350_Mode02_TakePhotos_State00
@@ -303,6 +315,7 @@ Mode1C_State00::
     dwb Gfx_31_75F0_Mode02_TakePhotos_State00
     db $00, $98, $00, $04
 
+    ; The callbacks, one object and the LCD.
     call Stat_SetTileToggleCAt1F                  ; $4171
     ld bc, $3800                                  ; $4174
     ld de, ObjScript_02_6DD0_Mode05_StampWindow_State06 + $30 ; $4177
@@ -315,6 +328,7 @@ Mode1C_State00::
 
     db $a3, $e4, $e4, $d0, $10, $10, $07, $90, $ff, $40, $03
 
+    ; Photo 0, with its frame.
     ei                                            ; $4191
     ld a, $00                                     ; $4192
     ld b, BANK(Photo_LoadToBufferAndVram)         ; $4194
@@ -324,6 +338,8 @@ Mode1C_State00::
     ld [wMode06_State00_D931], a                  ; $419F
     ld a, [wMode06_State00_D931]                  ; $41A2
     call FrameRec_LoadDefault                     ; $41A5
+
+    ; The fade in.
     ld b, MODE_EMPTY_FRAME1_C                     ; $41A8
     ld c, STATE_1C_EMPTY_PHOTO_FRAME              ; $41AA
     call Fade_GoTo                                ; $41AC
@@ -614,14 +630,17 @@ FrameCorner_Draw_Tbl41CE::
 ; C: animation channel A of the camera frame: timer $D903 - 1; at 0 the index $D8FF + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepA::
+    ; This image lasts a little longer?
     ld hl, wFrameAnim_StepA_D903                  ; $4312
     dec [hl]                                      ; $4315
     jr nz, jr_007_432b                            ; $4316
 
+    ; No: the next one.
     ld a, [wFrameAnim_StepA_D8FF]                 ; $4318
     inc a                                         ; $431B
     ld [wFrameAnim_StepA_D8FF], a                 ; $431C
 
+    ; Its entry: the duration, then the pieces.
 jr_007_431f:
     call FrameAnim_KeyAddrA                       ; $431F
     ld a, [hl+]                                   ; $4322
@@ -632,12 +651,14 @@ jr_007_431f:
     ret                                           ; $432A
 
 
+    ; Yes: the same entry.
 jr_007_432b:
     call FrameAnim_KeyAddrA                       ; $432B
     inc hl                                        ; $432E
     ret                                           ; $432F
 
 
+    ; $FF: the first image again.
 jr_007_4330:
     xor a                                         ; $4330
     ld [wFrameAnim_StepA_D8FF], a                 ; $4331
@@ -677,14 +698,17 @@ FrameAnim_KeyAddrA::
 ; C: animation channel B of the camera frame: timer $D904 - 1; at 0 the index $D900 + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepB::
+    ; This image lasts a little longer?
     ld hl, wFrameAnim_StepB_D904                  ; $4340
     dec [hl]                                      ; $4343
     jr nz, jr_007_4359                            ; $4344
 
+    ; No: the next one.
     ld a, [wFrameAnim_StepB_D900]                 ; $4346
     inc a                                         ; $4349
     ld [wFrameAnim_StepB_D900], a                 ; $434A
 
+    ; Its entry: the duration, then the pieces.
 jr_007_434d:
     call FrameAnim_KeyAddrB                       ; $434D
     ld a, [hl+]                                   ; $4350
@@ -695,12 +719,14 @@ jr_007_434d:
     ret                                           ; $4358
 
 
+    ; Yes: the same entry.
 jr_007_4359:
     call FrameAnim_KeyAddrB                       ; $4359
     inc hl                                        ; $435C
     ret                                           ; $435D
 
 
+    ; $FF: the first image again.
 jr_007_435e:
     xor a                                         ; $435E
     ld [wFrameAnim_StepB_D900], a                 ; $435F
@@ -739,14 +765,17 @@ FrameAnim_KeyAddrB::
 ; C: animation channel C of the camera frame: timer $D905 - 1; at 0 the index $D901 + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepC::
+    ; This image lasts a little longer?
     ld hl, wFrameAnim_StepC_D905                  ; $436E
     dec [hl]                                      ; $4371
     jr nz, jr_007_4387                            ; $4372
 
+    ; No: the next one.
     ld a, [wFrameAnim_StepC_D901]                 ; $4374
     inc a                                         ; $4377
     ld [wFrameAnim_StepC_D901], a                 ; $4378
 
+    ; Its entry: the duration, then the pieces.
 jr_007_437b:
     call FrameAnim_KeyAddrC                       ; $437B
     ld a, [hl+]                                   ; $437E
@@ -757,12 +786,14 @@ jr_007_437b:
     ret                                           ; $4386
 
 
+    ; Yes: the same entry.
 jr_007_4387:
     call FrameAnim_KeyAddrC                       ; $4387
     inc hl                                        ; $438A
     ret                                           ; $438B
 
 
+    ; $FF: the first image again.
 jr_007_438c:
     xor a                                         ; $438C
     ld [wFrameAnim_StepC_D901], a                 ; $438D
@@ -801,14 +832,17 @@ FrameAnim_KeyAddrC::
 ; C: animation channel D of the camera frame: timer $D906 - 1; at 0 the index $D902 + 1 and the next 5-byte keyframe
 ; (DE + 5 x index) gives the new timer, $FF loops to 0; HL = the keyframe
 FrameAnim_StepD::
+    ; This image lasts a little longer?
     ld hl, wFrameAnim_StepD_D906                  ; $439C
     dec [hl]                                      ; $439F
     jr nz, jr_007_43b5                            ; $43A0
 
+    ; No: the next one.
     ld a, [wFrameAnim_StepD_D902]                 ; $43A2
     inc a                                         ; $43A5
     ld [wFrameAnim_StepD_D902], a                 ; $43A6
 
+    ; Its entry: the duration, then the pieces.
 jr_007_43a9:
     call FrameAnim_KeyAddrD                       ; $43A9
     ld a, [hl+]                                   ; $43AC
@@ -819,12 +853,14 @@ jr_007_43a9:
     ret                                           ; $43B4
 
 
+    ; Yes: the same entry.
 jr_007_43b5:
     call FrameAnim_KeyAddrD                       ; $43B5
     inc hl                                        ; $43B8
     ret                                           ; $43B9
 
 
+    ; $FF: the first image again.
 jr_007_43ba:
     xor a                                         ; $43BA
     ld [wFrameAnim_StepD_D902], a                 ; $43BB
@@ -1032,8 +1068,10 @@ Jump_007_4433:
 ; ================================================================================================================
 ; C: 8 x 16 bytes of the 2-byte pattern DE at HL
 Fill_PatternRow::
+    ; Eight tiles.
     ld c, $08                                     ; $443B
 
+    ; The two bytes of a line, eight times.
 jr_007_443d:
     ld a, e                                       ; $443D
     ld [hl+], a                                   ; $443E
@@ -1083,6 +1121,7 @@ jr_007_443d:
 ; ================================================================================================================
 ; C: seven Fill_PatternRow, $80 bytes apart
 Fill_CornerBlock::
+    ; Seven rows, $80 bytes apart.
     call Fill_PatternRow                          ; $4461
     ld bc, $0080                                  ; $4464
     add hl, bc                                    ; $4467
@@ -1181,6 +1220,7 @@ CameraFrame_RunType_JumpTbl449C::
 ; ================================================================================================================
 ; C: frame types 0-3: steps channel A over the keyframes of 07:4501 by [$D92F], draws the four corners
 CameraFrame_Type00to03::
+    ; The images of this type.
     ld a, [wTakePhotos_FrameCallback_D92F]        ; $44DC
     sla a                                         ; $44DF
     ld c, a                                       ; $44E1
@@ -1191,6 +1231,7 @@ CameraFrame_Type00to03::
     inc hl                                        ; $44E9
     ld d, [hl]                                    ; $44EA
 
+    ; The current one: its four corners.
 jr_007_44eb:
     call FrameAnim_StepA                          ; $44EB
     ld a, [hl+]                                   ; $44EE
@@ -1496,10 +1537,13 @@ CameraFrame_Type11::
 ; C: frame type 12 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type12::
+    ; Effect 0 on the photo.
     ld a, $00                                     ; $45BB
     ld b, BANK(Cam_DispatchEffect_Far)            ; $45BD
     ld hl, Cam_DispatchEffect_Far                 ; $45BF
     call Far_CallKeepA                            ; $45C2
+
+    ; Two corners, each at its own pace.
     ld de, Mode04_StateTable + $189               ; $45C5
     call FrameAnim_StepA                          ; $45C8
     ld a, [hl+]                                   ; $45CB
@@ -1523,14 +1567,19 @@ CameraFrame_Type12::
 ; C: frame type 13 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type13::
+    ; The first corner.
     ld de, Mode04_StateTable + $189               ; $45DC
     call FrameAnim_StepA                          ; $45DF
     ld a, [hl+]                                   ; $45E2
     call FrameCorner_DrawTopRight                 ; $45E3
+
+    ; Effect $10 on the photo.
     ld a, $10                                     ; $45E6
     ld b, BANK(Cam_DispatchEffect_Far)            ; $45E8
     ld hl, Cam_DispatchEffect_Far                 ; $45EA
     call Far_CallKeepA                            ; $45ED
+
+    ; The second corner.
     ld de, Mode04_StateTable + $189               ; $45F0
     call FrameAnim_StepB                          ; $45F3
     ld a, [hl+]                                   ; $45F6
@@ -1592,6 +1641,7 @@ CameraFrame_Type15::
 ; C: frame type 16 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type16::
+    ; Two corners, each at its own pace.
     ld de, Mode04_StateTable + $189               ; $4621
     call FrameAnim_StepA                          ; $4624
     ld a, [hl+]                                   ; $4627
@@ -1600,6 +1650,8 @@ CameraFrame_Type16::
     call FrameAnim_StepB                          ; $462E
     ld a, [hl+]                                   ; $4631
     call FrameCorner_DrawBottomRight              ; $4632
+
+    ; Effect $11 on the photo.
     ld a, $11                                     ; $4635
     ld b, BANK(Cam_DispatchEffect_Far)            ; $4637
     ld hl, Cam_DispatchEffect_Far                 ; $4639
@@ -1685,6 +1737,7 @@ CameraFrame_Type19::
 ; C: frame type 20 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type20::
+    ; Four corners, each at its own pace.
     ld de, Mode04_StateTable + $189               ; $467D
     call FrameAnim_StepA                          ; $4680
     ld a, [hl+]                                   ; $4683
@@ -1717,6 +1770,7 @@ CameraFrame_Type20::
 ; C: frame type 21 of CameraFrame_RunType: steps one or two animation channels over a keyframe table of bank 7 and
 ; draws corners; some call 04:4A26 with an effect number
 CameraFrame_Type21::
+    ; Three corners, each at its own pace.
     ld de, Mode04_StateTable + $189               ; $46A8
     call FrameAnim_StepB                          ; $46AB
     ld a, [hl+]                                   ; $46AE
@@ -1785,12 +1839,15 @@ CameraFrame_Type23::
 ; ================================================================================================================
 ; C: the four corner pieces of record A (4 bytes) of 07:470B; first run in the 15 puzzle
 FrameCorner_DrawSet::
+    ; The record, four bytes.
     sla a                                         ; $46ED
     sla a                                         ; $46EF
     ld c, a                                       ; $46F1
     ld b, $00                                     ; $46F2
     ld hl, FrameCorner_DrawSet_Tbl470B            ; $46F4
     add hl, bc                                    ; $46F7
+
+    ; One piece a corner.
     ld a, [hl+]                                   ; $46F8
     call FrameCorner_DrawTopLeft                  ; $46F9
     ld a, [hl+]                                   ; $46FC
@@ -1902,6 +1959,7 @@ jr_007_4751:
 ; Writes: wMenu07_CursorUpdate_D907, wMenu07_CursorUpdate_D908, wSndSfx1
 ; ================================================================================================================
 Jump_007_4771:
+    ; Which line of the menu?
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $4771
     and a                                         ; $4774
     ret z                                         ; $4775
@@ -1909,6 +1967,7 @@ Jump_007_4771:
     cp $02                                        ; $4776
     jr z, jr_007_478b                             ; $4778
 
+    ; A sound; one step less, down to 0.
     push af                                       ; $477A
     ld a, SFX1_MENU07_34                          ; $477B
     ld [wSndSfx1], a                              ; $477D
@@ -1922,6 +1981,7 @@ Jump_007_4771:
     ret                                           ; $478A
 
 
+    ; The order: a sound, the first choice.
 jr_007_478b:
     xor a                                         ; $478B
     ld [wMenu07_CursorUpdate_D908], a             ; $478C
@@ -1941,6 +2001,7 @@ jr_007_478b:
 ; Writes: wMenu07_CursorUpdate_D907, wMenu07_CursorUpdate_D908, wSndSfx1
 ; ================================================================================================================
 Jump_007_4797:
+    ; Which line of the menu?
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $4797
     and a                                         ; $479A
     ret z                                         ; $479B
@@ -1948,6 +2009,7 @@ Jump_007_4797:
     cp $02                                        ; $479C
     jr z, jr_007_47b2                             ; $479E
 
+    ; A sound; one step more, up to 4.
     push af                                       ; $47A0
     ld a, SFX1_MENU07_34                          ; $47A1
     ld [wSndSfx1], a                              ; $47A3
@@ -1961,6 +2023,7 @@ Jump_007_4797:
     ret                                           ; $47B1
 
 
+    ; The order: a sound, the second choice.
 jr_007_47b2:
     ld a, $01                                     ; $47B2
     ld [wMenu07_CursorUpdate_D908], a             ; $47B4
@@ -1982,6 +2045,7 @@ jr_007_47b2:
 ; Takes the address of: wObjCmd_SetDC61
 ; ================================================================================================================
 Jump_007_47bf:
+    ; The entry of the item, eight bytes, in the table of the direction pressed.
     ldh a, [hMode07_StateTable_FFD1]              ; $47BF
     ld c, a                                       ; $47C1
     ldh a, [hMode07_StateTable_FFD3]              ; $47C2
@@ -1998,9 +2062,12 @@ Jump_007_47bf:
     add hl, bc                                    ; $47D7
     add hl, de                                    ; $47D8
     ld a, [hl]                                    ; $47D9
+
+    ; $FF: nothing on that side.
     cp $ff                                        ; $47DA
     jr z, jr_007_47fd                             ; $47DC
 
+    ; The cursor and its position, then a sound.
     ld [wMenu07_CursorUpdate_D8F4], a             ; $47DE
     ld l, a                                       ; $47E1
     ld h, $00                                     ; $47E2
@@ -2127,6 +2194,7 @@ SlideShow_SetInterval_Tbl48A5::
 ; ================================================================================================================
 ; C: handler of state $00 of mode $12 (word 0 of Mode12_StateTable)
 Mode12_State00::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $48AA
     call Lcd_Off                                  ; $48AB
     call Oam_ClearShadow                          ; $48AE
@@ -2136,6 +2204,8 @@ Mode12_State00::
     ld b, BANK(ScriptSlots_Clear)                 ; $48B9
     ld hl, ScriptSlots_Clear                      ; $48BB
     call Far_Call                                 ; $48BE
+
+    ; The callbacks, the cursor where it was.
     call Serial_SetFarCallback                    ; $48C1
 
     dwb Frame_UpdateAll
@@ -2145,6 +2215,8 @@ Mode12_State00::
     ld [wObjResult], a                            ; $48CB
     ld a, [wMode12_State01_D8FB]                  ; $48CE
     ld [wMenu07_CursorUpdate_D8F4], a             ; $48D1
+
+    ; Tiles and map.
     call Copy_FarInline                           ; $48D4
 
     dwb Gfx_1D_4000_Mode12_SlideShow_State00
@@ -2155,6 +2227,7 @@ Mode12_State00::
     dwb Map_25_7900_Mode12_SlideShow_State00
     db $00, $98, $40, $02
 
+    ; The music and the LCD.
     push af                                       ; $48E8
     ld a, MUSIC_SLIDE_SHOW                        ; $48E9
     ld [wSndMusicReq], a                          ; $48EB
@@ -2163,6 +2236,7 @@ Mode12_State00::
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $40, $03
 
+    ; Three objects and one script.
     ld de, Gfx_00_1CBA_Mode12_SlideShow_State01 + $14 ; $48FD
     call Object_Create                            ; $4900
     ld de, Gfx_00_1D5C_Mode12_SlideShow_State00   ; $4903
@@ -2173,6 +2247,8 @@ Mode12_State00::
     ld b, BANK(ScriptSlots_Add)                   ; $4912
     ld hl, ScriptSlots_Add                        ; $4914
     call Far_Call                                 ; $4917
+
+    ; The fade in.
     ei                                            ; $491A
     ld b, MODE_SLIDE_SHOW                         ; $491B
     ld c, STATE_12_SLIDE_SHOW_SETTINGS            ; $491D
@@ -2194,6 +2270,7 @@ Mode12_State00::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $12 (word 1 of Mode12_StateTable)
 Mode12_State01::
+    ; A choice: the cursor kept, the show starts.
     ld a, [wObjResult]                            ; $4923
     bit 0, a                                      ; $4926
     jr z, jr_007_4938                             ; $4928
@@ -2206,6 +2283,7 @@ Mode12_State01::
     ret                                           ; $4937
 
 
+    ; B: a sound, the cursor kept, the play menu.
 jr_007_4938:
     ld a, [wKeysNew]                              ; $4938
     bit PADB_B, a                                 ; $493B
@@ -2325,9 +2403,12 @@ jr_007_49c0:
 ; C: 00:1AC5 then B (sound $1A) leaves; frame callback set during the fade into the slide show; runs on its screen
 ; (12:04) in the core replays (port/entry_modes_kitty.csv); code read
 SlideShow_FrameCallback::
+    ; The objects and the scripts.
     ld b, $00                                     ; $49D1
     ld hl, Frame_UpdateAll                        ; $49D3
     call Far_Call                                 ; $49D6
+
+    ; B, except during a fade?
     ld a, [wFadeRunning]                          ; $49D9
     and a                                         ; $49DC
     jr nz, jr_007_49fb                            ; $49DD
@@ -2336,6 +2417,7 @@ SlideShow_FrameCallback::
     bit PADB_B, a                                 ; $49E2
     jr z, jr_007_49fb                             ; $49E4
 
+    ; A sound; the plain callback comes back.
     push af                                       ; $49E6
     ld a, SFX1_1A                                 ; $49E7
     ld [wSndSfx1], a                              ; $49E9
@@ -2344,6 +2426,7 @@ SlideShow_FrameCallback::
 
     dwb Frame_UpdateAll
 
+    ; Bit 1 of the choice flag: the show stops.
     ld a, $02                                     ; $49F3
     ld [wObjResult], a                            ; $49F5
     jp Far_Return                                 ; $49F8
@@ -3035,6 +3118,7 @@ StrawberryCh_PickRandomPage::
 ; ================================================================================================================
 ; C: HL = word [$D92B] of the page table of channel [$D92A] (07:4EE0)
 StrawberryCh_PageAddr::
+    ; The table of the channel, then its page.
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $4F09
     sla a                                         ; $4F0C
     ld c, a                                       ; $4F0E
@@ -3053,6 +3137,8 @@ StrawberryCh_PageAddr::
     inc hl                                        ; $4F22
     ld d, [hl]                                    ; $4F23
     call FrameAnim_StepA                          ; $4F24
+
+    ; The current image: its four corners.
     ld a, [hl+]                                   ; $4F27
     call FrameCorner_DrawTopLeft                  ; $4F28
     ld a, [hl+]                                   ; $4F2B
@@ -3088,6 +3174,7 @@ StrawberryCh_CheckAfford_Tbl4F3A::
 ; ================================================================================================================
 ; C: Kitts_CheckAfford with the price of channel [$D92A] (word of 07:4F3A)
 StrawberryCh_CheckAfford::
+    ; The price of the channel.
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $4F48
     sla a                                         ; $4F4B
     ld c, a                                       ; $4F4D
@@ -3097,6 +3184,8 @@ StrawberryCh_CheckAfford::
     ld e, [hl]                                    ; $4F54
     inc hl                                        ; $4F55
     ld d, [hl]                                    ; $4F56
+
+    ; Enough Kitts? The carry says no.
     ld b, BANK(Kitts_CheckAfford)                 ; $4F57
     ld hl, Kitts_CheckAfford                      ; $4F59
     call Far_Call                                 ; $4F5C
@@ -3214,10 +3303,12 @@ Mode11_State00::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $11 (word 1 of Mode11_StateTable)
 Mode11_State01::
+    ; The fade first.
     ld a, [wFadeRunning]                          ; $5013
     and a                                         ; $5016
     ret nz                                        ; $5017
 
+    ; Can the player pay for the channel?
     di                                            ; $5018
     ld a, $ff                                     ; $5019
     ld [wObjResult], a                            ; $501B
@@ -3226,6 +3317,7 @@ Mode11_State01::
     call Far_Call                                 ; $5023
     jr c, jr_007_503f                             ; $5026
 
+    ; Yes: its script, then state 2.
     call Serial_SetFarCallback                    ; $5028
 
     dwb StrawberryCh_FrameCallbackA
@@ -3240,6 +3332,7 @@ Mode11_State01::
     ret                                           ; $503E
 
 
+    ; No: the snow's script, then state 3.
 jr_007_503f:
     call Serial_SetFarCallback                    ; $503F
 
@@ -3268,10 +3361,12 @@ jr_007_503f:
 ; ================================================================================================================
 ; C: handler of state $02 of mode $11 (word 2 of Mode11_StateTable)
 Mode11_State02::
+    ; The script first.
     ld a, [wObjResult]                            ; $5056
     and a                                         ; $5059
     ret nz                                        ; $505A
 
+    ; Two objects and the channel's music.
     ld de, ObjScript_02_5032_Mode11_StrawberryChannel_State04 + $1D ; $505B
     call Object_Create                            ; $505E
     ld de, ObjScript_02_5032_Mode11_StrawberryChannel_State04 + $32 ; $5061
@@ -3297,10 +3392,12 @@ Mode11_State02::
 ; ================================================================================================================
 ; C: handler of state $03 of mode $11 (word 3 of Mode11_StateTable)
 Mode11_State03::
+    ; The script first.
     ld a, [wObjResult]                            ; $5074
     and a                                         ; $5077
     ret nz                                        ; $5078
 
+    ; Two objects and the music of the snow.
     ld de, ObjScript_02_5032_Mode11_StrawberryChannel_State04 + $1D ; $5079
     call Object_Create                            ; $507C
     ld de, ObjScript_02_5032_Mode11_StrawberryChannel_State04 + $32 ; $507F
@@ -3618,6 +3715,7 @@ Mode11_State08::
 ; ================================================================================================================
 ; C: handler of state $0B of mode $11 (word 11 of Mode11_StateTable)
 Mode11_State0B::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $519D
     call Lcd_Off                                  ; $519E
     call Oam_ClearShadow                          ; $51A1
@@ -3627,6 +3725,8 @@ Mode11_State0B::
     ld b, BANK(ScriptSlots_Clear)                 ; $51AC
     ld hl, ScriptSlots_Clear                      ; $51AE
     call Far_Call                                 ; $51B1
+
+    ; The picture from before the print, in its two parts.
     ld de, wMode0B_State04_D400                   ; $51B4
     ld hl, $c000                                  ; $51B7
     ld bc, $0200                                  ; $51BA
@@ -3852,6 +3952,7 @@ jr_007_52c2:
 ; Takes the address of: wLcdcShadow, wMode0B_State04_D400
 ; ================================================================================================================
 Jump_007_5309:
+    ; No: the picture stays.
     ld a, [wMode06_State0A_D8DF]                  ; $5309
     bit 1, a                                      ; $530C
     jr z, jr_007_531a                             ; $530E
@@ -3864,11 +3965,13 @@ jr_007_5310:
     ret                                           ; $5319
 
 
+    ; Print?
 jr_007_531a:
     ld a, [wMode06_State0A_D8DF]                  ; $531A
     bit 3, a                                      ; $531D
     jr z, jr_007_5348                             ; $531F
 
+    ; The picture kept in two free places.
     ld de, $c000                                  ; $5321
     ld hl, wMode0B_State04_D400                   ; $5324
     ld bc, $0200                                  ; $5327
@@ -3877,6 +3980,8 @@ jr_007_531a:
     ld hl, $ce00                                  ; $5330
     ld bc, $0200                                  ; $5333
     call Copy_DEtoHL                              ; $5336
+
+    ; The print screen, which comes back to state $0B.
     ld b, MODE_STRAWBERRY_CHANNEL                 ; $5339
     ld c, $0b                                     ; $533B
     call Mode_SaveReturnD93D                      ; $533D
@@ -3903,6 +4008,7 @@ jr_007_5348:
 ; ================================================================================================================
 ; C: handler of state $0D of mode $11 (word 13 of Mode11_StateTable)
 Mode11_State0D::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $5349
     call Lcd_Off                                  ; $534A
     call Oam_ClearShadow                          ; $534D
@@ -3912,6 +4018,8 @@ Mode11_State0D::
     ld b, BANK(ScriptSlots_Clear)                 ; $5358
     ld hl, ScriptSlots_Clear                      ; $535A
     call Far_Call                                 ; $535D
+
+    ; The callbacks, the LCD and the music.
     call Stat_SetTileToggleAt4F                   ; $5360
     call Serial_SetFarCallback                    ; $5363
 
@@ -3924,6 +4032,8 @@ Mode11_State0D::
     push af                                       ; $5377
     ld a, MUSIC_TAKE_PHOTOS_02_0D                 ; $5378
     ld [wSndMusicReq], a                          ; $537A
+
+    ; Photo 1 on the screen.
     pop af                                        ; $537D
     ld a, $01                                     ; $537E
     ld b, BANK(Photo_FindSlotA)                   ; $5380
@@ -3932,12 +4042,16 @@ Mode11_State0D::
     ld b, BANK(Photo_LoadToVram)                  ; $5388
     ld hl, Photo_LoadToVram                       ; $538A
     call Far_CallKeepA                            ; $538D
+
+    ; Its frame and the question.
     ld a, $24                                     ; $5390
     call FrameRec_LoadDefault                     ; $5392
     ld a, $01                                     ; $5395
     ld b, BANK(KeyPrompt_LoadSounds)              ; $5397
     ld hl, KeyPrompt_LoadSounds                   ; $5399
     call Far_CallKeepA                            ; $539C
+
+    ; The fade in.
     ld b, MODE_STRAWBERRY_CHANNEL                 ; $539F
     ld c, $0e                                     ; $53A1
     call Fade_GoTo                                ; $53A3
@@ -4082,9 +4196,12 @@ Mode11_StateTable::
 ; C: 00:1AC5, then the keys unless $D8E0 or $D8D4 is set (A, ...); mode $11 state $02; runs on its screen (11:02) in
 ; the core replays (port/entry_modes_kitty.csv); code read
 StrawberryCh_FrameCallbackA::
+    ; The objects and the scripts.
     ld b, $00                                     ; $543D
     ld hl, Frame_UpdateAll                        ; $543F
     call Far_Call                                 ; $5442
+
+    ; Nothing during a choice or a fade.
     ld a, [wObjResult]                            ; $5445
     and a                                         ; $5448
     jp nz, Jump_007_5566                          ; $5449
@@ -4093,6 +4210,7 @@ StrawberryCh_FrameCallbackA::
     and a                                         ; $544F
     jp nz, Jump_007_5566                          ; $5450
 
+    ; A: a sound, the dots start.
     ld a, [wKeysNew]                              ; $5453
     bit PADB_A, a                                 ; $5456
     jp z, Jump_007_5474                           ; $5458
@@ -4103,6 +4221,8 @@ StrawberryCh_FrameCallbackA::
     pop af                                        ; $5461
     ld a, $ff                                     ; $5462
     ld [wStrawberryCh_DotTick_D92C], a            ; $5464
+
+    ; The other callback, then state 9.
     call Serial_SetFarCallback                    ; $5467
 
     dwb Frame_UpdateAll
@@ -4136,9 +4256,12 @@ Jump_007_5474:
 ; C: frame callback of a channel the Kitts do not pay for (StrawberryCh_CheckAfford sets carry; mode $11 states $03 /
 ; $08): A shows the notice (StrawberryCh_LockedNoticeCallback); BGB with 0 Kitts: the snow screen
 StrawberryCh_LockedCallback::
+    ; The objects and the scripts.
     ld b, $00                                     ; $5477
     ld hl, Frame_UpdateAll                        ; $5479
     call Far_Call                                 ; $547C
+
+    ; Nothing during a choice or a fade.
     ld a, [wObjResult]                            ; $547F
     and a                                         ; $5482
     jp nz, Jump_007_5566                          ; $5483
@@ -4147,6 +4270,7 @@ StrawberryCh_LockedCallback::
     and a                                         ; $5489
     jp nz, Jump_007_5566                          ; $548A
 
+    ; A: a sound.
     ld a, [wKeysNew]                              ; $548D
     bit PADB_A, a                                 ; $5490
     jp z, Jump_007_54b5                           ; $5492
@@ -4154,6 +4278,8 @@ StrawberryCh_LockedCallback::
     push af                                       ; $5495
     ld a, SFX1_0E                                 ; $5496
     ld [wSndSfx1], a                              ; $5498
+
+    ; The notice with the price.
     pop af                                        ; $549B
     ld a, $ff                                     ; $549C
     ld [wObjResult], a                            ; $549E
@@ -4161,6 +4287,8 @@ StrawberryCh_LockedCallback::
     ld b, BANK(ScriptSlots_Add)                   ; $54A4
     ld hl, ScriptSlots_Add                        ; $54A6
     call Far_Call                                 ; $54A9
+
+    ; The notice's callback.
     call Serial_SetFarCallback                    ; $54AC
 
     dwb StrawberryCh_LockedNoticeCallback
@@ -4455,6 +4583,7 @@ Puzzle15_CellAddrPrev::
 ; C: the piece of the cell at the cursor (value x 32 into 07:55FB) drawn into the map; runs on its screen (0F:05) in
 ; the core replays (port/entry_modes_kitty.csv); code read
 Puzzle15_DrawCell::
+    ; The piece in the cell, 32 bytes of pointers.
     ld b, BANK(Puzzle15_CellAddr)                 ; $55C1
     ld hl, Puzzle15_CellAddr                      ; $55C3
     call Far_Call                                 ; $55C6
@@ -4471,6 +4600,7 @@ Puzzle15_DrawCell::
     ld hl, $8700                                  ; $55D9
     ld c, $10                                     ; $55DC
 
+    ; Its 16 tiles, to $8700.
 jr_007_55de:
     push bc                                       ; $55DE
     push hl                                       ; $55DF
@@ -4544,6 +4674,7 @@ Puzzle15_PosRecord_Tbl57FB::
 ; ================================================================================================================
 ; C: HL = 07:57FB + 2 x + 8 y of $D970-$D971
 Puzzle15_PosRecord::
+    ; The record of the empty cell.
     ld a, [wPuzzleEmptyX]                         ; $581B
     ld c, a                                       ; $581E
     ld a, [wPuzzleEmptyY]                         ; $581F
@@ -4556,6 +4687,8 @@ Puzzle15_PosRecord::
     ld b, $00                                     ; $582C
     ld hl, Puzzle15_PosRecord_Tbl57FB             ; $582E
     add hl, bc                                    ; $5831
+
+    ; The first byte, then the second one.
     ld a, [hl+]                                   ; $5832
     ldh [hCopyReqSrcDstCnt + $4], a               ; $5833
     ld a, [hl+]                                   ; $5835
@@ -4601,6 +4734,7 @@ Puzzle15_ScreenPosAddr::
 ; ================================================================================================================
 ; C: the same of $D972-$D973
 Puzzle15_ScreenPosAddrPrev::
+    ; The record of the cell it was in.
     ld a, [wPuzzle15_SavePos_D972]                ; $5864
     ld c, a                                       ; $5867
     ld a, [wPuzzle15_SavePos_D973]                ; $5868
@@ -4705,6 +4839,7 @@ Puzzle15_MapAddr::
 ; ================================================================================================================
 ; C: the same of $D972-$D973
 Puzzle15_MapAddrPrev::
+    ; The record of the cell it was in.
     ld a, [wPuzzle15_SavePos_D972]                ; $58DA
     ld c, a                                       ; $58DD
     ld a, [wPuzzle15_SavePos_D973]                ; $58DE
@@ -4800,9 +4935,11 @@ jr_007_5929:
 ; ================================================================================================================
 ; C: the tiles of each cell value (7C20 + 32 x value) for the 16 cells of $D960
 Puzzle15_DrawBoard::
+    ; The 16 cells.
     ld hl, wPuzzleBoard                           ; $593B
     xor a                                         ; $593E
 
+    ; The tiles of the piece in the cell, then the cell's place on the map.
 jr_007_593f:
     push af                                       ; $593F
     ld a, [hl+]                                   ; $5940
@@ -4830,6 +4967,8 @@ jr_007_593f:
     ld bc, $9800                                  ; $595E
     add hl, bc                                    ; $5961
     call Puzzle15_CopyPiece                       ; $5962
+
+    ; The next cell.
     pop hl                                        ; $5965
     pop af                                        ; $5966
     inc a                                         ; $5967
@@ -4851,6 +4990,7 @@ jr_007_593f:
 ; C: the map address of the empty cell from 07:58B1 by $D970-$D971; runs on its screen (0F:01) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 Puzzle15_EmptyCellMapAddr::
+    ; The place of the empty cell on the map.
     ld a, [wPuzzleEmptyY]                         ; $596F
     sla a                                         ; $5972
     sla a                                         ; $5974
@@ -4868,6 +5008,8 @@ Puzzle15_EmptyCellMapAddr::
     ld l, a                                       ; $5988
     ld bc, $9800                                  ; $5989
     add hl, bc                                    ; $598C
+
+    ; The blank piece.
     ld de, $7e20                                  ; $598D
     call Puzzle15_CopyPiece                       ; $5990
     jp Far_Return                                 ; $5993
@@ -4887,6 +5029,7 @@ Puzzle15_EmptyCellMapAddr::
 ; C: the next key of the shuffle script 07:59AF + 16 x A + [$D979] written into $D8D9 (new keys), $D979 + 1: the board
 ; is shuffled by played moves
 Puzzle15_ScriptedKey::
+    ; The key at this step, as if the player had pressed it.
     swap a                                        ; $5996
     ld c, a                                       ; $5998
     ld b, $00                                     ; $5999
@@ -4897,6 +5040,8 @@ Puzzle15_ScriptedKey::
     add hl, bc                                    ; $59A3
     ld a, [hl]                                    ; $59A4
     ld [wKeysNew], a                              ; $59A5
+
+    ; The next step.
     ld hl, wPuzzle15_ScriptedKey_D979             ; $59A8
     inc [hl]                                      ; $59AB
     jp Far_Return                                 ; $59AC
@@ -4943,6 +5088,7 @@ Leftover_07_59BE::
 ; ================================================================================================================
 ; C: handler of state $02 of mode $0F (word 2 of Mode0F_StateTable)
 Mode0F_State02::
+    ; The number of drawings solved.
     ld b, BANK(Counters_Load)                     ; $59EF
     ld hl, Counters_Load                          ; $59F1
     call Far_Call                                 ; $59F4
@@ -4950,9 +5096,11 @@ Mode0F_State02::
     cp $05                                        ; $59FA
     jr nz, jr_007_5a03                            ; $59FC
 
+    ; All five: one at random.
     ld a, $05                                     ; $59FE
     call Rng_Scaled                               ; $5A00
 
+    ; The drawing.
 jr_007_5a03:
     ld [wPuzzlePicture], a                        ; $5A03
     ld b, BANK(FrameCorner_DrawSet)               ; $5A06
@@ -5060,10 +5208,13 @@ Puzzle15_InitScreen::
 ; ================================================================================================================
 ; C: handler of state $04 of mode $0F (word 4 of Mode0F_StateTable)
 Mode0F_State04::
+    ; Brightness 7, contrast 8.
     ld a, $07                                     ; $5A7E
     ld [wTakePhotos_FrameCallback2_DA1E], a       ; $5A80
     ld a, $08                                     ; $5A83
     ld [wTakePhotos_FrameCallback2_DA1F], a       ; $5A85
+
+    ; The dither matrix for them.
     ld a, $01                                     ; $5A88
     ld [wMode02_State00_DA20], a                  ; $5A8A
     ld a, $08                                     ; $5A8D
@@ -5075,6 +5226,8 @@ Mode0F_State04::
     ld b, BANK(Cam_BuildDitherMatrix_Far)         ; $5A98  B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
     ld hl, Cam_BuildDitherMatrix_Far              ; $5A9A
     call Far_CallKeepA                            ; $5A9D
+
+    ; The LCD, then the first capture.
     call Lcd_SetupInline                          ; $5AA0
 
     db $87, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
@@ -5330,6 +5483,7 @@ Puzzle15_FadeToState0C::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $0F (word 1 of Mode0F_StateTable)
 Mode0F_State01::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $5B9B
     call Lcd_Off                                  ; $5B9C
     call Oam_ClearShadow                          ; $5B9F
@@ -5339,6 +5493,8 @@ Mode0F_State01::
     ld b, BANK(ScriptSlots_Clear)                 ; $5BAA
     ld hl, ScriptSlots_Clear                      ; $5BAC
     call Far_Call                                 ; $5BAF
+
+    ; The callback and the tiles.
     call Serial_SetFarCallback                    ; $5BB2
 
     dwb Puzzle15_FrameCallback2
@@ -5346,12 +5502,16 @@ Mode0F_State01::
     xor a                                         ; $5BB8
     ld [wObjResult], a                            ; $5BB9
     call Puzzle15_LoadGfx                         ; $5BBC
+
+    ; The board as it was, with its empty cell.
     ld b, BANK(Puzzle15_DrawBoard)                ; $5BBF
     ld hl, Puzzle15_DrawBoard                     ; $5BC1
     call Far_Call                                 ; $5BC4
     ld b, BANK(Puzzle15_EmptyCellMapAddr)         ; $5BC7
     ld hl, Puzzle15_EmptyCellMapAddr              ; $5BC9
     call Far_Call                                 ; $5BCC
+
+    ; The picture, then the fade in.
     call Puzzle15_DispatchB                       ; $5BCF
     ei                                            ; $5BD2
     ld b, MODE_FIFTEEN_PUZZLE                     ; $5BD3
@@ -5372,18 +5532,22 @@ Mode0F_State01::
 ; ================================================================================================================
 ; C: Object_RunAll, ScriptSlots_Run, 00:21BE, 00:03D5, then a callback change when $D8E0 bit 2 is set
 Puzzle15_FrameCallback::
+    ; The objects and the scripts.
     ld b, $00                                     ; $5BDB
     ld hl, Object_RunAll                          ; $5BDD
     call Far_Call                                 ; $5BE0
     ld b, BANK(ScriptSlots_Run)                   ; $5BE3
     ld hl, ScriptSlots_Run                        ; $5BE5
     call Far_Call                                 ; $5BE8
+
+    ; Drawn. Did they set bit 2 of the choice flag?
     call Objects_DrawAll                          ; $5BEB
     call Oam_HideUnused                           ; $5BEE
     ld a, [wObjResult]                            ; $5BF1
     bit 2, a                                      ; $5BF4
     jr z, jr_007_5c0f                             ; $5BF6
 
+    ; Yes: the other callback, then state 6.
     call Serial_SetFarCallback                    ; $5BF8
 
     dwb Frame_UpdateAll
@@ -5489,6 +5653,7 @@ jr_007_5c50:
 ; ================================================================================================================
 ; C: handler of state $08 of mode $0F (word 8 of Mode0F_StateTable)
 Mode0F_State08::
+    ; Objects and scripts cleared.
     di                                            ; $5C51
     call Oam_ClearShadow                          ; $5C52
     ld b, BANK(Objects_ClearAll)                  ; $5C55
@@ -5497,6 +5662,8 @@ Mode0F_State08::
     ld b, BANK(ScriptSlots_Clear)                 ; $5C5D
     ld hl, ScriptSlots_Clear                      ; $5C5F
     call Far_Call                                 ; $5C62
+
+    ; One script and four objects.
     ld de, Script_01_5240_Mode0F_FifteenPuzzle_State08 ; $5C65
     ld b, BANK(ScriptSlots_Add)                   ; $5C68
     ld hl, ScriptSlots_Add                        ; $5C6A
@@ -5513,11 +5680,15 @@ Mode0F_State08::
     ld bc, $484f                                  ; $5C8B
     ld de, ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A ; $5C8E
     call Object_CreateWithParam                   ; $5C91
+
+    ; The three tiles of the time bar.
     ld de, Gfx_24_6BC0_Mode0F_FifteenPuzzle_State00 ; $5C94
     ld hl, $81c0                                  ; $5C97
     ld bc, $0030                                  ; $5C9A
     ld a, $24                                     ; $5C9D
     call Vram_CopyHBlankFar                       ; $5C9F
+
+    ; The callback, then the state of this kind of puzzle.
     call Serial_SetFarCallback                    ; $5CA2
 
     dwb Puzzle15_FrameCallback2
@@ -5760,6 +5931,7 @@ jr_007_5d7a:
 ; ================================================================================================================
 ; C: handler of state $0D of mode $0F (word 13 of Mode0F_StateTable)
 Mode0F_State0D::
+    ; Objects and scripts cleared.
     call Oam_ClearShadow                          ; $5D9D
     ld b, BANK(Objects_ClearAll)                  ; $5DA0
     ld hl, Objects_ClearAll                       ; $5DA2
@@ -5767,14 +5939,19 @@ Mode0F_State0D::
     ld b, BANK(ScriptSlots_Clear)                 ; $5DA8
     ld hl, ScriptSlots_Clear                      ; $5DAA
     call Far_Call                                 ; $5DAD
+
+    ; The music.
     push af                                       ; $5DB0
     ld a, MUSIC_FIFTEEN_PUZZLE_0F_0D              ; $5DB1
     ld [wSndMusicReq], a                          ; $5DB3
+
+    ; Time left?
     pop af                                        ; $5DB6
     ld a, [wPuzzleTimeLeft]                       ; $5DB7
     and a                                         ; $5DBA
     jr z, jr_007_5dd6                             ; $5DBB
 
+    ; Yes: the end of the time bar drawn, in a horizontal blank.
     ld c, a                                       ; $5DBD
     ld b, $00                                     ; $5DBE
     ld hl, $9801                                  ; $5DC0
@@ -5794,12 +5971,15 @@ jr_007_5dcd:
     ld a, $7e                                     ; $5DD3
     ld [hl+], a                                   ; $5DD5
 
+    ; The whole picture.
 jr_007_5dd6:
     ld de, Map_26_7840_Mode0F_FifteenPuzzle_State00 ; $5DD6
     ld hl, $9820                                  ; $5DD9
     ld bc, $0220                                  ; $5DDC
     ld a, $26                                     ; $5DDF
     call Vram_CopyHBlankFar                       ; $5DE1
+
+    ; One object, then state $0E.
     ld bc, $48c0                                  ; $5DE4
     ld de, ObjScript_02_539F_Mode0F_FifteenPuzzle_State07 + $36 ; $5DE7
     call Object_CreateWithParam                   ; $5DEA
@@ -6068,6 +6248,7 @@ jr_007_5eee:
 ; ================================================================================================================
 ; C: a random spot (Rng_Scaled 6) of $D952 that is still 0
 Scratch_PickFreeSpot::
+    ; A spot at random, until a free one comes.
     push af                                       ; $5EF1
 
 jr_007_5ef2:
@@ -6081,6 +6262,7 @@ jr_007_5ef2:
     and a                                         ; $5EFF
     jr nz, jr_007_5ef2                            ; $5F00
 
+    ; The prize goes there.
     pop af                                        ; $5F02
     ld [hl], a                                    ; $5F03
     ret                                           ; $5F04
@@ -6221,6 +6403,7 @@ Scratch_PickCardArt::
 ; ================================================================================================================
 ; C: the card picture $D95B again into $8F40
 Scratch_ReloadCardArt::
+    ; The first drawing.
     ld a, [wScratch_PickCardArt_D95B]             ; $5FC7
     ld c, a                                       ; $5FCA
     ld b, $00                                     ; $5FCB
@@ -6233,6 +6416,8 @@ Scratch_ReloadCardArt::
     ld bc, $0230                                  ; $5FD7
     ld a, $33                                     ; $5FDA
     call Copy_FarDEtoHL                           ; $5FDC
+
+    ; The second.
     ld a, [wScratch_PickCardArt_D95C]             ; $5FDF
     ld c, a                                       ; $5FE2
     ld b, $00                                     ; $5FE3
@@ -6245,6 +6430,8 @@ Scratch_ReloadCardArt::
     ld bc, $0230                                  ; $5FEF
     ld a, $33                                     ; $5FF2
     call Copy_FarDEtoHL                           ; $5FF4
+
+    ; The third.
     ld a, [wScratch_PickCardArt_D95D]             ; $5FF7
     ld c, a                                       ; $5FFA
     ld b, $00                                     ; $5FFB
@@ -6272,6 +6459,7 @@ Scratch_ReloadCardArt::
 ; ================================================================================================================
 ; C: the first spot with bit 7 set into $D8F4
 Scratch_FirstMarkedSpot::
+    ; The six spots, from the first.
     xor a                                         ; $6012
     ld hl, wScratch_CursorUpdate_D952             ; $6013
 
@@ -6287,6 +6475,7 @@ jr_007_6016:
     jp Far_Return                                 ; $6020
 
 
+    ; The cursor there, and the script that draws it.
 jr_007_6023:
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6023
     ld de, Script_01_5046_Puzzle15_ScriptSetPtrByItem + $C ; $6026
@@ -6309,8 +6498,10 @@ jr_007_6023:
 ; C: for spot 5 down to 0: the prize (low nibble) into $D95F and its drawing; runs on its screen (10:03) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 Scratch_DrawSpots::
+    ; The six spots, from the last.
     ld a, $05                                     ; $6034
 
+    ; The prize of the spot.
 jr_007_6036:
     push af                                       ; $6036
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6037
@@ -6321,6 +6512,8 @@ jr_007_6036:
     ld a, [hl]                                    ; $6041
     and $0f                                       ; $6042
     ld [wScratch_CursorUpdate_D95F], a            ; $6044
+
+    ; The script that draws it, one spot a frame.
     ld de, Script_01_5046_Puzzle15_ScriptSetPtrByItem + $C ; $6047
     ld b, BANK(ScriptSlots_Add)                   ; $604A
     ld hl, ScriptSlots_Add                        ; $604C
@@ -6531,6 +6724,7 @@ jr_007_6178:
 ; ================================================================================================================
 ; C: handler of state $02 of mode $10 (word 2 of Mode10_StateTable)
 Mode10_State02::
+    ; Leaving: a sound.
     ld a, [wObjResult]                            ; $618C
     bit 1, a                                      ; $618F
     jr z, jr_007_61a7                             ; $6191
@@ -6538,6 +6732,8 @@ Mode10_State02::
     push af                                       ; $6193
     ld a, SFX1_1A                                 ; $6194
     ld [wSndSfx1], a                              ; $6196
+
+    ; The host, with line $1C.
     pop af                                        ; $6199
     ld a, $1c                                     ; $619A
     ld [wMode0E_State1E_D943], a                  ; $619C
@@ -6547,6 +6743,7 @@ Mode10_State02::
     ret                                           ; $61A6
 
 
+    ; Two spots scratched: the result.
 jr_007_61a7:
     ld a, [wObjResult]                            ; $61A7
     bit 2, a                                      ; $61AA
@@ -6755,10 +6952,12 @@ Scratch_PrizeWord_Tbl626F::
 ; ================================================================================================================
 ; C: handler of state $04 of mode $10 (word 4 of Mode10_StateTable)
 Mode10_State04::
+    ; The animation first.
     ld a, [wObjResult]                            ; $627B
     bit 3, a                                      ; $627E
     jr z, jr_007_62a5                             ; $6280
 
+    ; The line of the host depends on the prize.
     ld a, [wMode10_State03_D940]                  ; $6282
     cp $01                                        ; $6285
     jr nz, jr_007_628d                            ; $6287
@@ -6777,6 +6976,7 @@ jr_007_628d:
 jr_007_6298:
     ld a, $14                                     ; $6298
 
+    ; The host.
 jr_007_629a:
     ld [wMode0E_State1E_D943], a                  ; $629A
     ld b, MODE_KITT_GAMES_HOST                    ; $629D
@@ -7244,6 +7444,7 @@ Mode0E_State00_Tbl668C::
 ; C: screen off, objects and slots cleared, $D8E0 / $D946 / $D947 = 0, ...; mode $0E state $01; runs on its screen
 ; (0E:01) in the core replays (port/entry_modes_kitty.csv); code read
 KittHost_InitScreen::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $6728
     call Lcd_Off                                  ; $6729
     call Oam_ClearShadow                          ; $672C
@@ -7253,11 +7454,15 @@ KittHost_InitScreen::
     ld b, BANK(ScriptSlots_Clear)                 ; $6737
     ld hl, ScriptSlots_Clear                      ; $6739
     call Far_Call                                 ; $673C
+
+    ; The text from its start.
     xor a                                         ; $673F
     ld [wObjResult], a                            ; $6740
     ld [wKittHost_TextStep_D946], a               ; $6743
     ld [wKittHost_TextStep_D947], a               ; $6746
     ld [wKittHost_TextStep_D948], a               ; $6749
+
+    ; The font.
     ld a, Gfx_11_4000_Mode0B_NameCardEdit_State08 & $FF ; $674C
     ld [wMode14_State01_D8EF], a                  ; $674E
     ld a, (Gfx_11_4000_Mode0B_NameCardEdit_State08 >> 8) & $FF ; $6751
@@ -7269,10 +7474,13 @@ KittHost_InitScreen::
     dwb Gfx_13_5F80_KittHost_InitScreen
     db $00, $80, $00, $18
 
+    ; The text's tiles blank.
     ld hl, $9480                                  ; $6765
     ld de, $0000                                  ; $6768
     ld bc, $0380                                  ; $676B
     call Mem_FillWord                             ; $676E
+
+    ; The Kitts and the callback.
     ld b, BANK(Kitts_DrawAt9420)                  ; $6771
     ld hl, Kitts_DrawAt9420                       ; $6773
     call Far_Call                                 ; $6776
@@ -7298,10 +7506,13 @@ KittHost_InitScreen::
 ; ================================================================================================================
 ; C: handler of state $00 of mode $0E (word 0 of Mode0E_StateTable)
 Mode0E_State00::
+    ; The host's screen and the music.
     call KittHost_InitScreen                      ; $6780
     push af                                       ; $6783
     ld a, MUSIC_KITT_GAMES_HOST                   ; $6784
     ld [wSndMusicReq], a                          ; $6786
+
+    ; The map and the LCD.
     pop af                                        ; $6789
     call Copy_FarInline                           ; $678A
 
@@ -7312,10 +7523,13 @@ Mode0E_State00::
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
 
+    ; The texts of the puzzle and their table.
     ld de, Mode0E_State00_Tbl668C + $34           ; $67A2
     call KittHost_SetTextPtr                      ; $67A5
     ld de, Mode0E_State00_Tbl668C                 ; $67A8
     call KittHost_SetTablePtr                     ; $67AB
+
+    ; The fade in.
     ei                                            ; $67AE
     ld b, MODE_KITT_GAMES_HOST                    ; $67AF
     ld c, $02                                     ; $67B1
@@ -7336,10 +7550,13 @@ Mode0E_State00::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $0E (word 1 of Mode0E_StateTable)
 Mode0E_State01::
+    ; The host's screen and the music.
     call KittHost_InitScreen                      ; $67B7
     push af                                       ; $67BA
     ld a, MUSIC_KITT_GAMES_HOST_0E_01             ; $67BB
     ld [wSndMusicReq], a                          ; $67BD
+
+    ; The tiles, the map and the LCD.
     pop af                                        ; $67C0
     call Copy_FarInline                           ; $67C1
 
@@ -7355,10 +7572,13 @@ Mode0E_State01::
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
 
+    ; The texts of the scratch card and their table.
     ld de, Mode0E_State00_Tbl668C + $68           ; $67E3
     call KittHost_SetTextPtr                      ; $67E6
     ld de, Mode0E_State00_Tbl668C + $1A           ; $67E9
     call KittHost_SetTablePtr                     ; $67EC
+
+    ; The fade in.
     ei                                            ; $67EF
     ld b, MODE_KITT_GAMES_HOST                    ; $67F0
     ld c, $02                                     ; $67F2
@@ -7445,6 +7665,7 @@ Mode0E_State04::
 ; ================================================================================================================
 ; C: handler of state $05 of mode $0E (word 5 of Mode0E_StateTable)
 Mode0E_State05::
+    ; A or B: a sound.
     ld a, [wKeysNew]                              ; $682E
     and PADF_A | PADF_B                           ; $6831
     jr z, jr_007_6849                             ; $6833
@@ -7452,6 +7673,8 @@ Mode0E_State05::
     push af                                       ; $6835
     ld a, SFX1_03                                 ; $6836
     ld [wSndSfx1], a                              ; $6838
+
+    ; The second byte after the line: the next line.
     pop af                                        ; $683B
     call KittHost_NextTextByte                    ; $683C
     call KittHost_NextTextByte                    ; $683F
@@ -7532,12 +7755,14 @@ Mode0E_State07_JumpTbl6871::
 ; ================================================================================================================
 ; C: Kitts_CheckAfford $0025, then Kitts_Subtract $0025 (25 Kitts, the 15 puzzle)
 KittHost_PayPuzzle::
+    ; Are there 25 Kitts?
     ld de, $0025                                  ; $6875
     ld b, BANK(Kitts_CheckAfford)                 ; $6878
     ld hl, Kitts_CheckAfford                      ; $687A
     call Far_Call                                 ; $687D
     jr c, jr_007_68a9                             ; $6880
 
+    ; Yes: paid, with the save open.
     push hl                                       ; $6882
     ld hl, wMode06_State0A_D896                   ; $6883
     set 0, [hl]                                   ; $6886
@@ -7546,6 +7771,8 @@ KittHost_PayPuzzle::
     ld b, BANK(Kitts_Subtract)                    ; $688C
     ld hl, Kitts_Subtract                         ; $688E
     call Far_Call                                 ; $6891
+
+    ; The animation of the Kitts, then state 8.
     push hl                                       ; $6894
     ld hl, wMode06_State0A_D896                   ; $6895
     res 0, [hl]                                   ; $6898
@@ -7558,6 +7785,7 @@ KittHost_PayPuzzle::
     ret                                           ; $68A8
 
 
+    ; No: the counters stored as they are; line $18.
 jr_007_68a9:
     push hl                                       ; $68A9
     ld hl, wMode06_State0A_D896                   ; $68AA
@@ -7636,6 +7864,7 @@ jr_007_68e1:
 ; ================================================================================================================
 ; C: handler of state $09 of mode $0E (word 9 of Mode0E_StateTable)
 Mode0E_State09::
+    ; The drawings solved, from the save.
     xor a                                         ; $68E2
     ld [wMenu07_CursorUpdate_D8F4], a             ; $68E3
     ld b, BANK(Counters_Load)                     ; $68E6
@@ -7645,6 +7874,7 @@ Mode0E_State09::
     cp $05                                        ; $68F1
     jr z, jr_007_690c                             ; $68F3
 
+    ; Some left, no photo in the album.
     ld a, [wAlbum_SlotOp6D18_D932]                ; $68F5
     cp $00                                        ; $68F8
     jr nz, jr_007_6904                            ; $68FA
@@ -7653,11 +7883,13 @@ Mode0E_State09::
     ld bc, ObjScript_02_594D_Mode0E_KittGamesHost_State13 + $1E ; $68FF
     jr jr_007_6921                                ; $6902
 
+    ; Some left, with photos.
 jr_007_6904:
     ld de, ObjScript_02_584A_KittHost_YesNoCursor + $D6 ; $6904
     ld bc, ObjScript_02_594D_Mode0E_KittGamesHost_State13 + $18 ; $6907
     jr jr_007_6921                                ; $690A
 
+    ; All solved: are there photos?
 jr_007_690c:
     ld a, [wAlbum_SlotOp6D18_D932]                ; $690C
     cp $00                                        ; $690F
@@ -7671,6 +7903,7 @@ jr_007_691b:
     ld de, ObjScript_02_584A_KittHost_YesNoCursor + $8A ; $691B
     ld bc, ObjScript_02_594D_Mode0E_KittGamesHost_State13 + $C ; $691E
 
+    ; The menu of that case, then its cursor.
 jr_007_6921:
     push bc                                       ; $6921
     ld bc, $5850                                  ; $6922
@@ -7767,15 +8000,20 @@ jr_007_695a:
 ; ================================================================================================================
 ; C: handler of state $10 of mode $0E (word 16 of Mode0E_StateTable)
 Mode0E_State10::
+    ; The cursor on no.
     di                                            ; $6966
     ld a, $01                                     ; $6967
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6969
+
+    ; The cursor and its window.
     ld bc, $5850                                  ; $696C
     ld de, ObjScript_02_584A_KittHost_YesNoCursor + $5C ; $696F
     call Object_CreateWithParam                   ; $6972
     ld bc, $5850                                  ; $6975
     ld de, ObjScript_02_594D_Mode0E_KittGamesHost_State13 + $6 ; $6978
     call Object_CreateWithParam                   ; $697B
+
+    ; State $11.
     ei                                            ; $697E
     ld a, $11                                     ; $697F
     ldh [hState], a                               ; $6981
@@ -7884,6 +8122,7 @@ Mode0E_State0D::
 ; ================================================================================================================
 ; C: handler of state $0E of mode $0E (word 14 of Mode0E_StateTable)
 Mode0E_State0E::
+    ; A or B: a sound.
     ld a, [wKeysNew]                              ; $69B5
     and PADF_A | PADF_B                           ; $69B8
     jr z, jr_007_69ee                             ; $69BA
@@ -7891,6 +8130,8 @@ Mode0E_State0E::
     push af                                       ; $69BC
     ld a, SFX1_03                                 ; $69BD
     ld [wSndSfx1], a                              ; $69BF
+
+    ; The prize, added with the save open.
     pop af                                        ; $69C2
     push hl                                       ; $69C3
     ld hl, wMode06_State0A_D896                   ; $69C4
@@ -7903,6 +8144,8 @@ Mode0E_State0E::
     ld b, BANK(Kitts_Add)                         ; $69D2
     ld hl, Kitts_Add                              ; $69D4
     call Far_Call                                 ; $69D7
+
+    ; The animation of the Kitts, then state $0F.
     push hl                                       ; $69DA
     ld hl, wMode06_State0A_D896                   ; $69DB
     res 0, [hl]                                   ; $69DE
@@ -7931,10 +8174,12 @@ jr_007_69ee:
 ; ================================================================================================================
 ; C: handler of state $0F of mode $0E (word 15 of Mode0E_StateTable)
 Mode0E_State0F::
+    ; The animation first.
     ld a, [wObjResult]                            ; $69EF
     bit 0, a                                      ; $69F2
     jr z, jr_007_6a3a                             ; $69F4
 
+    ; A drawing, and not all of them solved yet?
     ld a, [wPuzzleKind]                           ; $69F6
     cp $00                                        ; $69F9
     jr nz, jr_007_6a31                            ; $69FB
@@ -7946,6 +8191,7 @@ Mode0E_State0F::
     cp $05                                        ; $6A08
     jr z, jr_007_6a31                             ; $6A0A
 
+    ; Yes: one more, with the save open.
     inc a                                         ; $6A0C
     ld [wPuzzleDrawingsDone], a                   ; $6A0D
     push hl                                       ; $6A10
@@ -7955,6 +8201,8 @@ Mode0E_State0F::
     ld b, BANK(Counters_Store)                    ; $6A17
     ld hl, Counters_Store                         ; $6A19
     call Far_Call                                 ; $6A1C
+
+    ; All five now: line $24.
     push hl                                       ; $6A1F
     ld hl, wMode06_State0A_D896                   ; $6A20
     res 0, [hl]                                   ; $6A23
@@ -7966,6 +8214,7 @@ Mode0E_State0F::
     ld a, $24                                     ; $6A2D
     jr jr_007_6a33                                ; $6A2F
 
+    ; Otherwise line $1C.
 jr_007_6a31:
     ld a, $1c                                     ; $6A31
 
@@ -8046,12 +8295,14 @@ Mode0E_State13_JumpTbl6A62::
 ; ================================================================================================================
 ; C: Kitts_CheckAfford $0010, then Kitts_Subtract $0010 (10 Kitts, the scratch card)
 KittHost_PayScratch::
+    ; Are there 10 Kitts?
     ld de, $0010                                  ; $6A66
     ld b, BANK(Kitts_CheckAfford)                 ; $6A69
     ld hl, Kitts_CheckAfford                      ; $6A6B
     call Far_Call                                 ; $6A6E
     jr c, jr_007_6a9a                             ; $6A71
 
+    ; Yes: paid, with the save open.
     push hl                                       ; $6A73
     ld hl, wMode06_State0A_D896                   ; $6A74
     set 0, [hl]                                   ; $6A77
@@ -8060,6 +8311,8 @@ KittHost_PayScratch::
     ld b, BANK(Kitts_Subtract)                    ; $6A7D
     ld hl, Kitts_Subtract                         ; $6A7F
     call Far_Call                                 ; $6A82
+
+    ; The animation of the Kitts, then state $14.
     push hl                                       ; $6A85
     ld hl, wMode06_State0A_D896                   ; $6A86
     res 0, [hl]                                   ; $6A89
@@ -8072,6 +8325,7 @@ KittHost_PayScratch::
     ret                                           ; $6A99
 
 
+    ; No: the counters stored as they are; line $0C.
 jr_007_6a9a:
     push hl                                       ; $6A9A
     ld hl, wMode06_State0A_D896                   ; $6A9B
@@ -8194,15 +8448,20 @@ jr_007_6af6:
 ; ================================================================================================================
 ; C: handler of state $1F of mode $0E (word 31 of Mode0E_StateTable)
 Mode0E_State1F::
+    ; The cursor on no.
     di                                            ; $6AF7
     ld a, $01                                     ; $6AF8
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6AFA
+
+    ; The cursor and its window.
     ld bc, $5850                                  ; $6AFD
     ld de, ObjScript_02_584A_KittHost_YesNoCursor + $5C ; $6B00
     call Object_CreateWithParam                   ; $6B03
     ld bc, $5850                                  ; $6B06
     ld de, ObjScript_02_594D_Mode0E_KittGamesHost_State13 + $6 ; $6B09
     call Object_CreateWithParam                   ; $6B0C
+
+    ; State $20.
     ei                                            ; $6B0F
     ld a, $20                                     ; $6B10
     ldh [hState], a                               ; $6B12
@@ -8310,6 +8569,7 @@ Mode0E_State18::
 ; ================================================================================================================
 ; C: handler of state $19 of mode $0E (word 25 of Mode0E_StateTable)
 Mode0E_State19::
+    ; A or B: a sound.
     ld a, [wKeysNew]                              ; $6B46
     and PADF_A | PADF_B                           ; $6B49
     jr z, jr_007_6b7f                             ; $6B4B
@@ -8317,6 +8577,8 @@ Mode0E_State19::
     push af                                       ; $6B4D
     ld a, SFX1_03                                 ; $6B4E
     ld [wSndSfx1], a                              ; $6B50
+
+    ; The prize, added with the save open.
     pop af                                        ; $6B53
     push hl                                       ; $6B54
     ld hl, wMode06_State0A_D896                   ; $6B55
@@ -8329,6 +8591,8 @@ Mode0E_State19::
     ld b, BANK(Kitts_Add)                         ; $6B63
     ld hl, Kitts_Add                              ; $6B65
     call Far_Call                                 ; $6B68
+
+    ; The animation of the Kitts, then state $1A.
     push hl                                       ; $6B6B
     ld hl, wMode06_State0A_D896                   ; $6B6C
     res 0, [hl]                                   ; $6B6F
@@ -8510,6 +8774,7 @@ Mode0E_StateTable::
 ; ================================================================================================================
 ; C: handler of state $00 of mode $04 (word 0 of Mode04_StateTable)
 Mode04_State00::
+    ; Screen off; tiles and map.
     di                                            ; $6C16
     call Lcd_Off                                  ; $6C17
     call Copy_FarInline                           ; $6C1A
@@ -8522,11 +8787,14 @@ Mode04_State00::
     dwb Map_1A_7000_Mode04_PlayMenu_State00
     db $00, $98, $00, $04
 
+    ; The cursor where it was; the place to return to.
     ld a, [wMode04_State01_D8F8]                  ; $6C2E
     ld [wMenu07_CursorUpdate_D8F4], a             ; $6C31
     ld b, MODE_PLAY_MENU                          ; $6C34
     ld c, $00                                     ; $6C36
     call Mode_SaveReturnD8F2                      ; $6C38
+
+    ; The callback and the LCD.
     call Serial_SetFarCallback                    ; $6C3B
 
     dwb Frame_UpdateAll
@@ -8535,6 +8803,7 @@ Mode04_State00::
 
     db $87, $e4, $d0, $e4, $00, $00, $00, $00, $ff, $00, $01
 
+    ; Objects and scripts cleared, then two objects.
     ld b, BANK(Objects_ClearAll)                  ; $6C4F
     ld hl, Objects_ClearAll                       ; $6C51
     call Far_Call                                 ; $6C54
@@ -8545,6 +8814,8 @@ Mode04_State00::
     call Object_Create                            ; $6C62
     ld de, ObjScript_02_5B35_PlayMenu_ObjItemRecord + $10 ; $6C65
     call Object_Create                            ; $6C68
+
+    ; The fade in and the music.
     ld b, MODE_PLAY_MENU                          ; $6C6B
     ld c, STATE_04_PLAY_MENU_SCRATCH_CARD_15      ; $6C6D
     call Fade_GoTo                                ; $6C6F

@@ -2818,6 +2818,7 @@ Compose_DrawLayoutCursor_Tbl4E5C::
 ; ================================================================================================================
 ; C: four-picture layout: pick a quadrant
 Mode17_State02_Split_Cursor::
+    ; DOWN from a lower quarter: MAKE.
     call Compose_DrawLayoutCursor                 ; $4E62
     ldh a, [hKeysNew]                             ; $4E65
     bit PADB_DOWN, a                              ; $4E67
@@ -2832,6 +2833,7 @@ Mode17_State02_Split_Cursor::
     ret                                           ; $4E7E
 
 
+    ; UP from an upper quarter: the choice of the layout.
 jr_006_4e7f:
     ldh a, [hKeysNew]                             ; $4E7F
     bit PADB_UP, a                                ; $4E81
@@ -2846,6 +2848,7 @@ jr_006_4e7f:
     ret                                           ; $4E98
 
 
+    ; The cursor on the four quarters.
 jr_006_4e99:
     call Compose_Split_ReadKeys                   ; $4E99
     call Compose_Split_DrawCursor                 ; $4E9C
@@ -2853,6 +2856,7 @@ jr_006_4e99:
     bit PADB_A, a                                 ; $4EA1
     jr z, jr_006_4ec9                             ; $4EA3
 
+    ; A: the photo number of the quarter.
     play_sfx1 SFX1_KEY_A                          ; $4EA5
     ld a, [wCompose4Cursor]                       ; $4EAC
     ld c, a                                       ; $4EAF
@@ -2861,6 +2865,8 @@ jr_006_4e99:
     add hl, bc                                    ; $4EB5
     ld a, [hl]                                    ; $4EB6
     call Compose_DrawPhotoNumber                  ; $4EB7
+
+    ; The state that picks its photo.
     ld a, [wCompose4Cursor]                       ; $4EBA
     ld c, a                                       ; $4EBD
     ld b, $00                                     ; $4EBE
@@ -2871,6 +2877,7 @@ jr_006_4e99:
     ret                                           ; $4EC8
 
 
+    ; B: leave.
 jr_006_4ec9:
     bit 1, a                                      ; $4EC9
     ret z                                         ; $4ECB
@@ -6051,6 +6058,7 @@ Mode18_LoadThumb_Tbl5D54::
 ; C: BGB watchpoint pass: ran only in mode 18 (44 hits in 9 runs: 18:00 x28 18:01 x16;
 ; roms/jp_rev_a/experiments/mode_state_wp/)
 Mode18_DrawSlotNumber::
+    ; An empty slot: three blank tiles.
     push af                                       ; $5D6C
     push bc                                       ; $5D6D
     push hl                                       ; $5D6E
@@ -6066,6 +6074,7 @@ Mode18_DrawSlotNumber::
     ret                                           ; $5DA0
 
 
+    ; 30 and up are the stock pictures: a mark, and a count of their own.
 jr_006_5da1:
     ld bc, $0000                                  ; $5DA1
     cp $1e                                        ; $5DA4
@@ -6077,6 +6086,7 @@ jr_006_5da1:
 jr_006_5dab:
     inc a                                         ; $5DAB
 
+    ; The tens and the units.
 jr_006_5dac:
     cp $0a                                        ; $5DAC
     jr c, jr_006_5db5                             ; $5DAE
@@ -6085,6 +6095,7 @@ jr_006_5dac:
     inc c                                         ; $5DB2
     jr jr_006_5dac                                ; $5DB3
 
+    ; The mark, the tens, the units.
 jr_006_5db5:
     push af                                       ; $5DB5
     push bc                                       ; $5DB6
@@ -10095,6 +10106,7 @@ Shoot_FxXorRows::
 ; ================================================================================================================
 ; C: XORs the 16-bit mask shoot_fx_vector over A tile rows at HL
 Shoot_FxXorRowsBody::
+    ; 16 tiles a row. The first pass inverts planes; 0: skipped.
     swap a                                        ; $7480
     ldh [hScratchA], a                            ; $7482
     ld a, [wShootFxVector]                        ; $7484
@@ -10108,6 +10120,7 @@ Shoot_FxXorRowsBody::
     ldh a, [hScratchA]                            ; $7490
     ld e, a                                       ; $7492
 
+    ; One tile, eight lines of two bytes.
 jr_006_7493:
     ld a, [hl]                                    ; $7493
     xor c                                         ; $7494
@@ -10162,6 +10175,7 @@ jr_006_7493:
 
     pop hl                                        ; $74C6
 
+    ; The second pass mixes the planes; 0: skipped.
 jr_006_74c7:
     ld a, [wShootFxVector + $2]                   ; $74C7
     ld c, a                                       ; $74CA
@@ -10175,6 +10189,7 @@ jr_006_74c7:
     ldh a, [hScratchA]                            ; $74D4
     ld e, a                                       ; $74D6
 
+    ; Each plane inverted where the other one is set, through its mask.
 jr_006_74d7:
     ld a, [hl-]                                   ; $74D7
     and c                                         ; $74D8
@@ -10266,6 +10281,7 @@ jr_006_752a:
 
     pop hl                                        ; $752D
 
+    ; The third pass swaps the planes; 0: skipped.
 jr_006_752e:
     ld a, [wShootFxVector + $4]                   ; $752E
     ld c, a                                       ; $7531
@@ -10276,6 +10292,7 @@ jr_006_752e:
     ldh a, [hScratchA]                            ; $7535
     ld e, a                                       ; $7537
 
+    ; The bits that differ, inverted in both.
 jr_006_7538:
     ld a, [hl-]                                   ; $7538
     xor [hl]                                      ; $7539
@@ -10381,6 +10398,7 @@ jr_006_758b:
 ; ================================================================================================================
 ; C: same over a block of 8 tiles
 Shoot_FxXorBlockBody::
+    ; The first pass inverts planes; 0: skipped.
     ldh [hScratchA], a                            ; $758F
     ld a, [wShootFxVector]                        ; $7591
     ld c, a                                       ; $7594
@@ -10392,6 +10410,7 @@ Shoot_FxXorBlockBody::
     push hl                                       ; $759C
     ldh a, [hScratchA]                            ; $759D
 
+    ; One row of eight tiles.
 jr_006_759f:
     ldh [hScratchB], a                            ; $759F
     ld e, $08                                     ; $75A1
@@ -10448,6 +10467,7 @@ jr_006_75a3:
     dec e                                         ; $75D3
     jr nz, jr_006_75a3                            ; $75D4
 
+    ; The next row, 16 tiles further.
     ld de, $0080                                  ; $75D6
     add hl, de                                    ; $75D9
     ldh a, [hScratchB]                            ; $75DA
@@ -10456,6 +10476,7 @@ jr_006_75a3:
 
     pop hl                                        ; $75DF
 
+    ; The second pass mixes the planes; 0: skipped.
 jr_006_75e0:
     ld a, [wShootFxVector + $2]                   ; $75E0
     ld c, a                                       ; $75E3
@@ -10472,6 +10493,7 @@ jr_006_75ef:
     ldh [hScratchB], a                            ; $75EF
     ld e, $08                                     ; $75F1
 
+    ; Each plane inverted where the other one is set, through its mask.
 jr_006_75f3:
     ld a, [hl-]                                   ; $75F3
     and c                                         ; $75F4
@@ -10569,6 +10591,7 @@ jr_006_7646:
 
     pop hl                                        ; $7652
 
+    ; The third pass swaps the planes; 0: skipped.
 jr_006_7653:
     ld a, [wShootFxVector + $4]                   ; $7653
     ld c, a                                       ; $7656
@@ -10582,6 +10605,7 @@ jr_006_765c:
     ldh [hScratchB], a                            ; $765C
     ld e, $08                                     ; $765E
 
+    ; The bits that differ, inverted in both.
 jr_006_7660:
     ld a, [hl-]                                   ; $7660
     xor [hl]                                      ; $7661
@@ -10692,6 +10716,7 @@ jr_006_76b3:
 ; C: masked variant for the single tile region. L3 pass: not reached by the 206 BGB replays; executed in the organic
 ; runs of the core emulator (coverage/results/merged_state/cov.npz)
 Shoot_FxMaskBlockBody::
+    ; The first pass inverts planes; 0: skipped.
     ldh [hScratchA], a                            ; $76C0
     ld a, [wShootFxVector]                        ; $76C2
     ld c, a                                       ; $76C5
@@ -10703,6 +10728,7 @@ Shoot_FxMaskBlockBody::
     push hl                                       ; $76CD
     ldh a, [hScratchA]                            ; $76CE
 
+    ; One row of ten tiles.
 jr_006_76d0:
     ldh [hScratchB], a                            ; $76D0
     ld e, $0a                                     ; $76D2
@@ -10759,6 +10785,7 @@ jr_006_76d4:
     dec e                                         ; $7704
     jr nz, jr_006_76d4                            ; $7705
 
+    ; The next row, 16 tiles further.
     ld de, $0060                                  ; $7707
     add hl, de                                    ; $770A
     ldh a, [hScratchB]                            ; $770B
@@ -10767,6 +10794,7 @@ jr_006_76d4:
 
     pop hl                                        ; $7710
 
+    ; The second pass mixes the planes; 0: skipped.
 jr_006_7711:
     ld a, [wShootFxVector + $2]                   ; $7711
     ld c, a                                       ; $7714
@@ -10783,6 +10811,7 @@ jr_006_7720:
     ldh [hScratchB], a                            ; $7720
     ld e, $0a                                     ; $7722
 
+    ; Each plane inverted where the other one is set, through its mask.
 jr_006_7724:
     ld a, [hl-]                                   ; $7724
     and c                                         ; $7725
@@ -10880,6 +10909,7 @@ jr_006_7777:
 
     pop hl                                        ; $7783
 
+    ; The third pass swaps the planes; 0: skipped.
 jr_006_7784:
     ld a, [wShootFxVector + $4]                   ; $7784
     ld c, a                                       ; $7787
@@ -10893,6 +10923,7 @@ jr_006_778d:
     ldh [hScratchB], a                            ; $778D
     ld e, $0a                                     ; $778F
 
+    ; The bits that differ, inverted in both.
 jr_006_7791:
     ld a, [hl-]                                   ; $7791
     xor [hl]                                      ; $7792

@@ -2673,15 +2673,22 @@ DjPerf_Init::
 ; ================================================================================================================
 ; C: performer; equaliser; speaker and control sprites
 DjPerf_Animate::
+    ; The performer.
     call DjPerf_AnimateControlCursor              ; $4D42
     call DjPerf_UpdatePose                        ; $4D45
     call DjPerf_ScrollPerformer                   ; $4D48
     call DjPerf_StepBeatPhase                     ; $4D4B
     call DjPerf_BounceOffset                      ; $4D4E
     call DjPerf_PerformerScript                   ; $4D51
+
+    ; The speakers and the bars.
     call DjPerf_UpdatePerformerTiles              ; $4D54
+
+    ; The speakers, the equaliser, then the controls.
     call DjPerf_AnimateSpeakerBlink               ; $4D57
     call DjPerf_Equaliser                         ; $4D5A
+
+    ; The controls.
     call DjPerf_DrawPlayIcon                      ; $4D5D
     call DjPerf_DrawTempoNeedle                   ; $4D60
     call DjPerf_DrawSpeakingIcon                  ; $4D63
@@ -4539,6 +4546,7 @@ DjPerf_Input_Tbl54F7::
     db SFX1_DJ_PERFORM_SE_8, SNDCH_SFX1  ; #8
     db SFX1_DJ_PERFORM_SE_9, SNDCH_SFX1  ; #9
 
+    ; Up or Down: the tempo.
 jr_005_5509:
     ldh a, [hKeysNewRepeat]                       ; $5509
     and PADF_UP | PADF_DOWN                       ; $550B
@@ -4547,6 +4555,8 @@ jr_005_5509:
     ld a, [wTempo]                                ; $550F
     ld bc, $0ff0                                  ; $5512
     call DjEd_StepDownUp                          ; $5515
+
+    ; Drawn, and marked as changed, only if it moved.
     ld hl, wTempo                                 ; $5518
     cp [hl]                                       ; $551B
     ret z                                         ; $551C
@@ -4558,6 +4568,7 @@ jr_005_5509:
     ret                                           ; $5525
 
 
+    ; The key is released:
 jr_005_5526:
     ldh a, [hKeysReleased]                        ; $5526
     and PADF_UP | PADF_DOWN                       ; $5528
@@ -4568,6 +4579,7 @@ jr_005_5526:
     cp [hl]                                       ; $5531
     ret z                                         ; $5532
 
+    ; the performer reacts to the new tempo, unless it is busy.
     ld [hl], a                                    ; $5533
     ld a, [wPerformerScriptId]                    ; $5534
     and a                                         ; $5537
@@ -5771,6 +5783,7 @@ DjPrint_BeginSerial::
 ; C: Prn_SendInit until the answer is not $F0; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 DjPrint_SendInitWait::
+    ; Busy: once more in the next frame.
     call Prn_SendInit                             ; $597F
     cp $f0                                        ; $5982
     jr nz, jr_005_5989                            ; $5984
@@ -5778,6 +5791,7 @@ DjPrint_SendInitWait::
     rst Rst08_WaitVBlank                          ; $5986
     jr DjPrint_SendInitWait                       ; $5987
 
+    ; No printer, or not a printer: carry.
 jr_005_5989:
     cp $ff                                        ; $5989
     jr z, jr_005_5996                             ; $598B
@@ -8222,6 +8236,7 @@ Dj_PresetTuneTbl::
 ; ================================================================================================================
 ; C: A = step: unless wTickFlag, subtracts wPerfStepIncrement, wrapping below 0 to C; new in this build; code read
 DjEd_ApplyStepIncrement::
+    ; The step is read before it moves on: one less.
     ld b, a                                       ; $6266
     ld a, [wTickFlag]                             ; $6267
     and a                                         ; $626A
@@ -8231,6 +8246,7 @@ DjEd_ApplyStepIncrement::
     ld hl, wPerfStepIncrement                     ; $626E
     sub [hl]                                      ; $6271
 
+    ; Below 0: the last step.
 jr_005_6272:
     bit 7, a                                      ; $6272
     jr z, jr_005_6278                             ; $6274
@@ -8238,6 +8254,7 @@ jr_005_6272:
     ld a, c                                       ; $6276
     dec a                                         ; $6277
 
+    ; Past the end: step 0.
 jr_005_6278:
     cp c                                          ; $6278
     jr c, jr_005_627c                             ; $6279
@@ -9962,10 +9979,13 @@ DjS1_Field0B_DrawCursor::
 ; C: L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 DjS1_DrawCursorAndLoopBar::
+    ; The cursor on the step that plays.
     ld a, [wLoopLengths]                          ; $690A
     ld c, a                                       ; $690D
     ld a, [wSound1PlayStep]                       ; $690E
     call DjEd_StepAndDrawPlayCursor               ; $6911
+
+    ; These three fields take the place of the bar.
     ld a, [wSound1FieldCursor]                    ; $6914
     cp $09                                        ; $6917
     ret z                                         ; $6919
@@ -11516,10 +11536,13 @@ DjS2_Field09_DrawCursor::
 ; ================================================================================================================
 ; C
 DjS2_WaveRedrawTick::
+    ; The cursor on the step that plays.
     ld a, [wLoopLengths + $1]                     ; $6F22
     ld c, a                                       ; $6F25
     ld a, [wSound2PlayStep]                       ; $6F26
     call DjEd_StepAndDrawPlayCursor               ; $6F29
+
+    ; These three fields take the place of the bar.
     ld a, [wSound2FieldCursor]                    ; $6F2C
     cp $07                                        ; $6F2F
     ret z                                         ; $6F31
@@ -12930,10 +12953,13 @@ DjNs_Field07_DrawCursor::
 ; ================================================================================================================
 ; C
 DjNs_DrawPlayCursor::
+    ; The cursor on the step that plays.
     ld a, [wNoiseGateLoop + $1]                   ; $7486
     ld c, a                                       ; $7489
     ld a, [wNoisePlayStep]                        ; $748A
     call DjEd_StepAndDrawPlayCursor               ; $748D
+
+    ; These three fields take the place of the bars.
     ld a, [wNoiseFieldCursor]                     ; $7490
     cp $05                                        ; $7493
     ret z                                         ; $7495
@@ -13791,14 +13817,18 @@ jr_005_7863:
 ; ================================================================================================================
 ; C
 Mode20_State06_GameOver::
+    ; The game goes on being drawn.
     call Ball_DrawHud                             ; $786E
     call Ball_DrawPlayer                          ; $7871
     call Ball_DrawObjects                         ; $7874
+
+    ; Each count that ends inverts the palettes.
     ld a, [wBallGameoverBlink]                    ; $7877
     dec a                                         ; $787A
     call z, Ball_FlipPalettes                     ; $787B
     jr nz, jr_005_788f                            ; $787E
 
+    ; At the last one, the music and the last face.
     play_music MUSIC_BALL_GAME_OVER               ; $7880
     push af                                       ; $7887
     rst Rst08_WaitVBlank                          ; $7888
@@ -13806,17 +13836,20 @@ Mode20_State06_GameOver::
     call Ball_LoadGfx8D80                         ; $788B
     pop af                                        ; $788E
 
+    ; The next count.
 jr_005_788f:
     bit 7, a                                      ; $788F
     jr nz, jr_005_7896                            ; $7891
 
     ld [wBallGameoverBlink], a                    ; $7893
 
+    ; Two seconds without the keys.
 jr_005_7896:
     ld a, [wBallGameoverTimeout]                  ; $7896
     dec a                                         ; $7899
     jr nz, jr_005_78b7                            ; $789A
 
+    ; Then any key: the result.
     ldh a, [hKeysNew]                             ; $789C
     and a                                         ; $789E
     jr z, jr_005_78ba                             ; $789F
@@ -13830,6 +13863,7 @@ jr_005_7896:
 jr_005_78b7:
     ld [wBallGameoverTimeout], a                  ; $78B7
 
+    ; The demo comes after eight times 256 frames.
 jr_005_78ba:
     ldh a, [hFrameCounter]                        ; $78BA
     and a                                         ; $78BC
@@ -13839,6 +13873,7 @@ jr_005_78ba:
     dec [hl]                                      ; $78C1
     ret nz                                        ; $78C2
 
+    ; A new game for the demo.
     ld c, $00                                     ; $78C3
     call Ball_LoadGfx8D80                         ; $78C5
     set_state STATE_20_PLAY_DEMO                  ; $78C8

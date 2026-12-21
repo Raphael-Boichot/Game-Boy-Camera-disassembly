@@ -540,6 +540,7 @@ JumpTable_Inline::
 ; ================================================================================================================
 ; C: far call of record A of the {lo; hi; bank} table at HL through $015B
 FarJumpTable_ByA::
+    ; 3 bytes per record: address and bank.
     ld e, a                                       ; $01A0
     ld d, $00                                     ; $01A1
     add hl, de                                    ; $01A3
@@ -689,6 +690,7 @@ jr_000_01fe:
 ; ================================================================================================================
 ; C: copy with inline {source; destination; count} after the call
 Copy_Inline::
+    ; The return address points to the three words.
     pop hl                                        ; $0206
     ld a, [hl+]                                   ; $0207
     ld e, a                                       ; $0208
@@ -696,6 +698,8 @@ Copy_Inline::
     ld d, a                                       ; $020A
     ld a, [hl+]                                   ; $020B
     ldh [hCopy_Inline_FF9E], a                    ; $020C
+
+    ; It is put back past them: the copy returns after the data.
     ld a, [hl+]                                   ; $020E
     ldh [hCopy_Inline_FF9F], a                    ; $020F
     ld a, [hl+]                                   ; $0211
@@ -785,6 +789,7 @@ Mem_FillWord::
 ; ================================================================================================================
 ; C: copy with inline {source; bank; destination; count} after the call
 Copy_FarInline::
+    ; The return address points to the seven bytes.
     pop hl                                        ; $0245
     ld a, [hl+]                                   ; $0246
     ld e, a                                       ; $0247
@@ -796,6 +801,8 @@ Copy_FarInline::
     ldh [hCopy_Inline_FF9E], a                    ; $024E
     ld a, [hl+]                                   ; $0250
     ldh [hCopy_Inline_FF9F], a                    ; $0251
+
+    ; It is put back past them: the copy returns after the data.
     ld a, [hl+]                                   ; $0253
     ld c, a                                       ; $0254
     ld a, [hl+]                                   ; $0255
@@ -845,6 +852,7 @@ Copy_FarDEtoHL::
 ; ================================================================================================================
 ; C: bank A: BC bytes from DE to HL, each complemented (xor $FF)
 Copy_FarInverted::
+    ; The source's bank, the old one kept.
     ldh [hBankTmp], a                             ; $0276
     ldh a, [hRomBankShadow]                       ; $0278
     push af                                       ; $027A
@@ -852,6 +860,7 @@ Copy_FarInverted::
     ldh [hRomBankShadow], a                       ; $027D
     ld [$2100], a                                 ; $027F
 
+    ; Each byte turned around: black for white.
 jr_000_0282:
     ld a, [de]                                    ; $0282
     xor $ff                                       ; $0283
@@ -862,6 +871,7 @@ jr_000_0282:
     or b                                          ; $0289
     jr nz, jr_000_0282                            ; $028A
 
+    ; The old bank.
     pop af                                        ; $028C
     ldh [hRomBankShadow], a                       ; $028D
     ld [$2100], a                                 ; $028F
@@ -877,6 +887,7 @@ jr_000_0282:
 ; ================================================================================================================
 ; C: unrolled copy of $20 x 8 = $100 bytes from DE to HL; code read
 Copy_Unrolled::
+    ; 32 times 8 bytes.
     ld c, $20                                     ; $0293
 
 jr_000_0295:
@@ -952,15 +963,20 @@ Copy_FarUnrolled::
 ; ================================================================================================================
 ; C: 11 inline bytes: LCDC; BGP; OBP0; OBP1; SCY; SCX; WY; WX; -; STAT; IE
 Lcd_SetupInline::
+    ; The return address points to the values.
     pop hl                                        ; $02F9
     ld a, [hl+]                                   ; $02FA
     ld [wLcdcShadow], a                           ; $02FB
+
+    ; Three palettes, for the fade that follows.
     ld a, [hl+]                                   ; $02FE
     ld [wPaletteTarget], a                        ; $02FF
     ld a, [hl+]                                   ; $0302
     ld [wPaletteTarget + $1], a                   ; $0303
     ld a, [hl+]                                   ; $0306
     ld [wPaletteTarget + $2], a                   ; $0307
+
+    ; The scroll, the window, the interrupts of the LCD.
     ld a, [hl+]                                   ; $030A
     ld [wScxShadow], a                            ; $030B
     ld a, [hl+]                                   ; $030E
@@ -972,6 +988,8 @@ Lcd_SetupInline::
     ld a, [hl+]                                   ; $031A
     ld a, [hl+]                                   ; $031B
     ld [wStatShadow], a                           ; $031C
+
+    ; LCD on; the call returns after the data.
     ld a, [wLcdcShadow]                           ; $031F
     ldh [rLCDC], a                                ; $0322
     ld a, [wStatShadow]                           ; $0324
@@ -993,15 +1011,20 @@ Lcd_SetupInline::
 ; ================================================================================================================
 ; C: 10 inline bytes: the same without IE
 Lcd_SetupInlineNoIE::
+    ; The return address points to the values.
     pop hl                                        ; $032D
     ld a, [hl+]                                   ; $032E
     ld [wLcdcShadow], a                           ; $032F
+
+    ; Three palettes, for the fade that follows.
     ld a, [hl+]                                   ; $0332
     ld [wPaletteTarget], a                        ; $0333
     ld a, [hl+]                                   ; $0336
     ld [wPaletteTarget + $1], a                   ; $0337
     ld a, [hl+]                                   ; $033A
     ld [wPaletteTarget + $2], a                   ; $033B
+
+    ; The scroll, the window, the interrupts of the LCD.
     ld a, [hl+]                                   ; $033E
     ld [wScxShadow], a                            ; $033F
     ld a, [hl+]                                   ; $0342
@@ -1013,6 +1036,8 @@ Lcd_SetupInlineNoIE::
     ld a, [hl+]                                   ; $034E
     ld a, [hl+]                                   ; $034F
     ld [wStatShadow], a                           ; $0350
+
+    ; LCD on; the call returns after the data.
     ld a, [wLcdcShadow]                           ; $0353
     ldh [rLCDC], a                                ; $0356
     ld a, [wStatShadow]                           ; $0358
@@ -1168,11 +1193,13 @@ jr_000_03c6:
 ; ================================================================================================================
 ; C: the OAM shadow entries from [$D880] on hidden (y = $F0)
 Oam_HideUnused::
+    ; From the first entry that nobody used.
     ld a, [wOamUsedEnd]                           ; $03D5
     ld l, a                                       ; $03D8
     ld h, $d6                                     ; $03D9
     ld a, $f0                                     ; $03DB
 
+    ; Below the screen, up to the end of the page.
 jr_000_03dd:
     ld [hl+], a                                   ; $03DD
     inc hl                                        ; $03DE
@@ -1181,6 +1208,7 @@ jr_000_03dd:
     bit 0, h                                      ; $03E1
     jr z, jr_000_03dd                             ; $03E3
 
+    ; The next frame starts from the first entry.
     xor a                                         ; $03E5
     ld [wOamUsedEnd], a                           ; $03E6
     ret                                           ; $03E9
@@ -1565,6 +1593,7 @@ jr_000_056e:
 ; ================================================================================================================
 ; C: copies from DE to HL during HBlank (Vram_WaitHBlankLine, then mode 0/1); code read
 Vram_CopyBytesSafe::
+    ; A whole horizontal blank, from its start.
     push bc                                       ; $056F
     call Vram_WaitHBlankLine                      ; $0570
 
@@ -1578,6 +1607,7 @@ jr_000_0579:
     and $03                                       ; $057B
     jr nz, jr_000_0579                            ; $057D
 
+    ; 4 bytes in it.
     ld a, [de]                                    ; $057F
     ld [hl+], a                                   ; $0580
     inc de                                        ; $0581
@@ -2296,6 +2326,7 @@ jr_000_08d5:
 ; ================================================================================================================
 ; C: C groups of 5 bytes from DE, each + $A0, written at HL one group per HBlank; code read
 Map_Write5PlusA0Safe::
+    ; Two tile numbers prepared beforehand.
     push bc                                       ; $08F2
     ld a, [de]                                    ; $08F3
     add $a0                                       ; $08F4
@@ -2307,6 +2338,7 @@ Map_Write5PlusA0Safe::
     inc de                                        ; $08FC
     call Vram_WaitHBlankLine                      ; $08FD
 
+    ; A whole horizontal blank, from its start.
 jr_000_0900:
     ldh a, [rSTAT]                                ; $0900
     and $03                                       ; $0902
@@ -2317,6 +2349,7 @@ jr_000_0906:
     and $03                                       ; $0908
     jr nz, jr_000_0906                            ; $090A
 
+    ; The two, then the other three.
     ld a, c                                       ; $090C
     ld [hl+], a                                   ; $090D
     ld a, b                                       ; $090E
@@ -2549,6 +2582,7 @@ jr_000_09e5:
 ; ================================================================================================================
 ; C: 08F2 with plain writes (screen off); code read
 Map_WritePairsPlusA0::
+    ; 5 tile numbers, each + $A0.
     push bc                                       ; $0A0D
     ld a, [de]                                    ; $0A0E
     add $a0                                       ; $0A0F
@@ -2591,12 +2625,15 @@ Map_WritePairsPlusA0::
 ; ================================================================================================================
 ; C: FrameRec_LoadDefault with plain copies; code read
 FrameRec_LoadDefaultScreenOff::
+    ; Two tiles of the frame.
     push af                                       ; $0A30
     ld de, Gfx_23_7530_Mode02_TakePhotos_State00  ; $0A31
     ld a, $23                                     ; $0A34
     ld hl, $8fe0                                  ; $0A36
     ld bc, $0020                                  ; $0A39
     call Copy_FarDEtoHL                           ; $0A3C
+
+    ; The map of record $2F first, then the frame's own tiles and map.
     ld a, $2f                                     ; $0A3F
     call FrameRec_LoadMapScreenOff                ; $0A41
     pop af                                        ; $0A44
@@ -2622,6 +2659,7 @@ FrameRec_LoadDefaultScreenOff::
 ; C: the 6-byte record A of 05:69E7: bytes 0-2 into $D396-$D398, bytes 3-5 into $D386-$D388 (screen off variant, no
 ; drawing); code read
 FrameRec_SetRecords::
+    ; 6 bytes per frame, in bank 5.
     ld b, a                                       ; $0A4E
     ldh a, [hRomBankShadow]                       ; $0A4F
     push af                                       ; $0A51
@@ -2633,6 +2671,8 @@ FrameRec_SetRecords::
     ld a, $05                                     ; $0A5C
     ldh [hRomBankShadow], a                       ; $0A5E
     ld [$2100], a                                 ; $0A60
+
+    ; The map, then the tiles.
     ld a, [hl+]                                   ; $0A63
     ld [wPrintSrcTable2 + $4], a                  ; $0A64
     ld a, [hl+]                                   ; $0A67
@@ -2645,6 +2685,8 @@ FrameRec_SetRecords::
     ld [wPrintSrcTable + $5], a                   ; $0A74
     ld a, [hl+]                                   ; $0A77
     ld [wPrintSrcTable + $6], a                   ; $0A78
+
+    ; The old bank.
     pop af                                        ; $0A7B
     ldh [hRomBankShadow], a                       ; $0A7C
     ld [$2100], a                                 ; $0A7E
@@ -2664,6 +2706,7 @@ FrameRec_SetRecords::
 ; ================================================================================================================
 ; C: 14-byte rows from the records of [$D386] (bank [$D388]) into the map at HL
 MapRows_Copy14::
+    ; The tiles' bank, the old one kept.
     ldh a, [hRomBankShadow]                       ; $0A82
     push af                                       ; $0A84
     ld a, [wPrintSrcTable + $6]                   ; $0A85
@@ -2671,6 +2714,7 @@ MapRows_Copy14::
     ld [$2100], a                                 ; $0A8A
     ld c, $0e                                     ; $0A8D
 
+    ; A horizontal blank per row.
 jr_000_0a8f:
     push bc                                       ; $0A8F
     ld b, $a0                                     ; $0A90
@@ -2686,6 +2730,7 @@ jr_000_0a9b:
     and $03                                       ; $0A9D
     jr nz, jr_000_0a9b                            ; $0A9F
 
+    ; Two cells, each + $A0.
     ld a, [de]                                    ; $0AA1
     add b                                         ; $0AA2
     ld [hl+], a                                   ; $0AA3
@@ -2693,6 +2738,8 @@ jr_000_0a9b:
     ld a, [de]                                    ; $0AA5
     add b                                         ; $0AA6
     ld [hl+], a                                   ; $0AA7
+
+    ; Three bytes left out; the next row of the map.
     inc de                                        ; $0AA8
     inc de                                        ; $0AA9
     inc de                                        ; $0AAA
@@ -2702,6 +2749,7 @@ jr_000_0a9b:
     dec c                                         ; $0AB0
     jr nz, jr_000_0a8f                            ; $0AB1
 
+    ; The old bank.
     pop af                                        ; $0AB3
     ldh [hRomBankShadow], a                       ; $0AB4
     ld [$2100], a                                 ; $0AB6
@@ -2732,6 +2780,7 @@ MapRows_Copy7::
 ; ================================================================================================================
 ; C: 13-byte rows from the records of [$D386] into the map at HL
 MapRows_Copy13::
+    ; The tiles' bank, the old one kept.
     ld c, $0d                                     ; $0ABE
 
 jr_000_0ac0:
@@ -2741,6 +2790,7 @@ jr_000_0ac0:
     ldh [hRomBankShadow], a                       ; $0AC6
     ld [$2100], a                                 ; $0AC8
 
+    ; A horizontal blank per cell.
 jr_000_0acb:
     push bc                                       ; $0ACB
     ld b, $a0                                     ; $0ACC
@@ -2756,6 +2806,7 @@ jr_000_0ad7:
     and $03                                       ; $0AD9
     jr nz, jr_000_0ad7                            ; $0ADB
 
+    ; One cell, + $A0.
     ld a, [de]                                    ; $0ADD
     add b                                         ; $0ADE
     ld [hl+], a                                   ; $0ADF
@@ -2764,6 +2815,7 @@ jr_000_0ad7:
     dec c                                         ; $0AE2
     jr nz, jr_000_0acb                            ; $0AE3
 
+    ; The old bank.
     pop af                                        ; $0AE5
     ldh [hRomBankShadow], a                       ; $0AE6
     ld [$2100], a                                 ; $0AE8
@@ -2922,6 +2974,7 @@ Fade_GoToC::
 ; ================================================================================================================
 ; C: unrolled copy of $20 x 4 = $80 bytes; code read
 Copy_Unrolled_B::
+    ; 32 times 4 bytes.
     ld c, $20                                     ; $0B69
 
 jr_000_0b6b:
@@ -2956,12 +3009,15 @@ jr_000_0b6b:
 ; ================================================================================================================
 ; C: bank A: seven blocks of $80 bytes from DE to HL, $100 apart (half-width picture rows into a 16-tile-wide buffer)
 Copy_PictureHalfRows::
+    ; The source's bank, the old one kept.
     ldh [hBankTmp], a                             ; $0B7B
     ldh a, [hRomBankShadow]                       ; $0B7D
     push af                                       ; $0B7F
     ldh a, [hBankTmp]                             ; $0B80
     ldh [hRomBankShadow], a                       ; $0B82
     ld [$2100], a                                 ; $0B84
+
+    ; 7 rows of 8 tiles; 8 tiles of the buffer are left out after each.
     call Copy_Unrolled_B                          ; $0B87
     ld bc, $0080                                  ; $0B8A
     add hl, bc                                    ; $0B8D
@@ -2981,6 +3037,8 @@ Copy_PictureHalfRows::
     ld bc, $0080                                  ; $0BAD
     add hl, bc                                    ; $0BB0
     call Copy_Unrolled_B                          ; $0BB1
+
+    ; The old bank.
     pop af                                        ; $0BB4
     ldh [hRomBankShadow], a                       ; $0BB5
     ld [$2100], a                                 ; $0BB7
@@ -2999,6 +3057,7 @@ Copy_PictureHalfRows::
 ; ================================================================================================================
 ; C: 13 rows of 4 bytes of the map record at HL (bank, column A / 8, rows $20 apart) into $D810; code read
 Map_CopyColumnToD810::
+    ; The bank of the map, the old one kept.
     ld c, a                                       ; $0BBB
     ldh a, [hRomBankShadow]                       ; $0BBC
     push af                                       ; $0BBE
@@ -3009,6 +3068,8 @@ Map_CopyColumnToD810::
     ld a, [hl+]                                   ; $0BC3
     ldh [hRomBankShadow], a                       ; $0BC4
     ld [$2100], a                                 ; $0BC6
+
+    ; The column in tiles.
     srl c                                         ; $0BC9
     srl c                                         ; $0BCB
     srl c                                         ; $0BCD
@@ -3021,6 +3082,7 @@ Map_CopyColumnToD810::
     ld hl, wMode14_State01_D810                   ; $0BD6
     ld c, $0d                                     ; $0BD9
 
+    ; Four tiles, then the next row.
 jr_000_0bdb:
     push de                                       ; $0BDB
     ld b, $04                                     ; $0BDC
@@ -3044,6 +3106,7 @@ jr_000_0bde:
     dec c                                         ; $0BEF
     jr nz, jr_000_0bdb                            ; $0BF0
 
+    ; The old bank.
     pop af                                        ; $0BF2
     ldh [hRomBankShadow], a                       ; $0BF3
     ld [$2100], a                                 ; $0BF5
@@ -3120,6 +3183,7 @@ jr_000_0c2f:
 ; ================================================================================================================
 ; C: A to BCD: B = hundreds, C = tens and units
 Bin_ToBcd::
+    ; Hundreds.
     ld bc, $0000                                  ; $0C9A
     jr jr_000_0ca0                                ; $0C9D
 
@@ -3133,6 +3197,7 @@ jr_000_0ca0:
     add $64                                       ; $0CA4
     jr jr_000_0ca9                                ; $0CA6
 
+    ; Tens.
 jr_000_0ca8:
     inc c                                         ; $0CA8
 
@@ -3140,6 +3205,7 @@ jr_000_0ca9:
     sub $0a                                       ; $0CA9
     jr nc, jr_000_0ca8                            ; $0CAB
 
+    ; Units, in the low half.
     add $0a                                       ; $0CAD
     swap c                                        ; $0CAF
     or c                                          ; $0CB1
@@ -3157,6 +3223,7 @@ jr_000_0ca9:
 ; ================================================================================================================
 ; C: C bytes of BCD at HL + DE (daa), low byte first; carry out
 Bcd_Add::
+    ; The low byte.
     push hl                                       ; $0CB4
     push bc                                       ; $0CB5
     ld a, [hl]                                    ; $0CB6
@@ -3166,6 +3233,7 @@ Bcd_Add::
     dec c                                         ; $0CBA
     jr z, jr_000_0cc9                             ; $0CBB
 
+    ; The second one.
     ld a, [hl]                                    ; $0CBD
     adc d                                         ; $0CBE
     daa                                           ; $0CBF
@@ -3173,6 +3241,7 @@ Bcd_Add::
     dec c                                         ; $0CC1
     jr z, jr_000_0cc9                             ; $0CC2
 
+    ; The third one: only the carry.
     ld a, [hl]                                    ; $0CC4
     adc $00                                       ; $0CC5
     daa                                           ; $0CC7
@@ -3183,6 +3252,7 @@ jr_000_0cc9:
     pop hl                                        ; $0CCA
     ret nc                                        ; $0CCB
 
+    ; Too much: 99 everywhere.
     ld a, $99                                     ; $0CCC
 
 jr_000_0cce:
@@ -3202,6 +3272,7 @@ jr_000_0cce:
 ; ================================================================================================================
 ; C: C bytes of BCD at HL - DE (daa), low byte first; carry when negative
 Bcd_Sub::
+    ; The low byte.
     push hl                                       ; $0CD3
     push bc                                       ; $0CD4
     ld a, [hl]                                    ; $0CD5
@@ -3211,6 +3282,7 @@ Bcd_Sub::
     dec c                                         ; $0CD9
     jr z, jr_000_0ce8                             ; $0CDA
 
+    ; The second one.
     ld a, [hl]                                    ; $0CDC
     sbc d                                         ; $0CDD
     daa                                           ; $0CDE
@@ -3218,6 +3290,7 @@ Bcd_Sub::
     dec c                                         ; $0CE0
     jr z, jr_000_0ce8                             ; $0CE1
 
+    ; The third one: only the borrow.
     ld a, [hl]                                    ; $0CE3
     sbc $00                                       ; $0CE4
     daa                                           ; $0CE6
@@ -3228,6 +3301,7 @@ jr_000_0ce8:
     pop hl                                        ; $0CE9
     ret nc                                        ; $0CEA
 
+    ; Below 0: 0 everywhere.
     ld a, $00                                     ; $0CEB
 
 jr_000_0ced:
@@ -3733,27 +3807,32 @@ jr_000_0ed8:
 ; Takes the address of: wPrnChunkCnt
 ; ================================================================================================================
 Jump_000_0edb:
+    ; The data packet goes out.
     call Prn_QueueData                            ; $0EDB
     jp Prn_StartTransmit                          ; $0EDE
 
 
+    ; Still sending: busy.
 jr_000_0ee1:
     ld a, [wPrnTxPhase]                           ; $0EE1
     cp $02                                        ; $0EE4
     ld a, $f0                                     ; $0EE6
     jp nz, Jump_000_0f7b                          ; $0EE8
 
+    ; The printer's answer: an error,
     ld hl, wPrnChunkCnt                           ; $0EEB
     ld a, [wPrnStatus]                            ; $0EEE
     bit 4, a                                      ; $0EF1
     jp nz, Prn_SendData_Abort                     ; $0EF3
 
+    ; or it prints, or the checksum was wrong.
     bit 1, a                                      ; $0EF6
     jp nz, Jump_000_0f13                          ; $0EF8
 
     bit 0, a                                      ; $0EFB
     jp nz, Jump_000_0f13                          ; $0EFD
 
+    ; The packets left to send.
     ld a, [hl]                                    ; $0F00
     and a                                         ; $0F01
     ld a, [wPrnStatus]                            ; $0F02
@@ -3777,17 +3856,20 @@ jr_000_0ee1:
 ; Takes the address of: wPrinterDc0cTable, wPrinterLenTable
 ; ================================================================================================================
 Jump_000_0f13:
+    ; The count at 1: the end.
     ld a, [hl]                                    ; $0F13
     cp $01                                        ; $0F14
     ld a, $f0                                     ; $0F16
     jp z, Jump_000_0f7b                           ; $0F18
 
+    ; A band of $280 bytes, unless it is compressed.
     ld bc, $0280                                  ; $0F1B
     ld a, [wPrnCompEnable]                        ; $0F1E
     ld [wPrnBandCompFlag], a                      ; $0F21
     and a                                         ; $0F24
     jr z, jr_000_0f48                             ; $0F25
 
+    ; Compressed: its flag and its length, from the two tables.
     ld a, [wPrnChunkCnt]                          ; $0F27
     dec a                                         ; $0F2A
     dec a                                         ; $0F2B
@@ -3812,11 +3894,13 @@ Jump_000_0f13:
     pop hl                                        ; $0F46
     ld c, a                                       ; $0F47
 
+    ; Is the printer still printing?
 jr_000_0f48:
     ld a, [wPrnStatus]                            ; $0F48
     bit 1, a                                      ; $0F4B
     jp nz, Jump_000_0f60                          ; $0F4D
 
+    ; No: the source moves on by one band.
     ld a, [wPrnDataPtr]                           ; $0F50
     add $80                                       ; $0F53
     ld [wPrnDataPtr], a                           ; $0F55
@@ -5959,6 +6043,7 @@ Stat_SetIdle::
 ; C: STAT callback: from line hFFA8 switches the tile data area at a line (same code as the Japanese
 ; Stat_01_TileDataToggle)
 Stat_TileToggle::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld hl, hSplit1Latch                           ; $18F5
     ld c, [hl]                                    ; $18F8
     ldh a, [rLY]                                  ; $18F9
@@ -5972,6 +6057,7 @@ Stat_TileToggle::
     cp c                                          ; $1903
     jp nc, Jump_000_18de                          ; $1904
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $1907
 
 jr_000_190a:
@@ -5979,6 +6065,7 @@ jr_000_190a:
     and $03                                       ; $190B
     jr nz, jr_000_190a                            ; $190D
 
+    ; The tile area is switched.
     ldh a, [hLcdcShadow]                          ; $190F
     xor $10                                       ; $1911
     ldh [rLCDC], a                                ; $1913
@@ -6030,6 +6117,7 @@ Stat_SetTileToggleAt4F_B::
 ; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleB::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld hl, hSplit1Latch                           ; $192E
     ld c, [hl]                                    ; $1931
     ldh a, [rLY]                                  ; $1932
@@ -6043,6 +6131,7 @@ Stat_TileToggleB::
     cp c                                          ; $193C
     jp nc, Jump_000_18de                          ; $193D
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $1940
 
 jr_000_1943:
@@ -6050,9 +6139,12 @@ jr_000_1943:
     and $03                                       ; $1944
     jr nz, jr_000_1943                            ; $1946
 
+    ; The tile area is switched.
     ldh a, [hLcdcShadow]                          ; $1948
     xor $10                                       ; $194A
     ldh [rLCDC], a                                ; $194C
+
+    ; The next interrupt, at line $7F.
     ld a, $7f                                     ; $194E
     ldh [rLYC], a                                 ; $1950
     ld de, Stat_TileToggleAt7F                    ; $1952
@@ -6071,6 +6163,7 @@ jr_000_1943:
 ; ================================================================================================================
 ; C: STAT callback: the switch at line $7F
 Stat_TileToggleAt7F::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld c, $7f                                     ; $195B
     ldh a, [rLY]                                  ; $195D
     cp c                                          ; $195F
@@ -6083,6 +6176,7 @@ Stat_TileToggleAt7F::
     cp c                                          ; $1967
     jp nc, Jump_000_18de                          ; $1968
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $196B
 
 jr_000_196e:
@@ -6090,6 +6184,7 @@ jr_000_196e:
     and $03                                       ; $196F
     jr nz, jr_000_196e                            ; $1971
 
+    ; The scroll X changes; then the first line again.
     ld a, [wMode14_State01_D801]                  ; $1973
     ldh [rSCX], a                                 ; $1976
     ld de, Stat_TileToggleB                       ; $1978
@@ -6125,6 +6220,7 @@ Stat_SetTileToggleBAt4F::
 ; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleC::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld hl, hSplit1Latch                           ; $198C
     ld c, [hl]                                    ; $198F
     ldh a, [rLY]                                  ; $1990
@@ -6138,6 +6234,7 @@ Stat_TileToggleC::
     cp c                                          ; $199A
     jp nc, Jump_000_18de                          ; $199B
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $199E
 
 jr_000_19a1:
@@ -6145,6 +6242,7 @@ jr_000_19a1:
     and $03                                       ; $19A2
     jr nz, jr_000_19a1                            ; $19A4
 
+    ; The window moves; the next interrupt, at line $4F.
     ld a, [wDoodleFromShutterbug]                 ; $19A6
     ldh [rWY], a                                  ; $19A9
     ld a, $4f                                     ; $19AB
@@ -6165,6 +6263,7 @@ jr_000_19a1:
 ; ================================================================================================================
 ; C: STAT callback: the switch at line $4F
 Stat_TileToggleAt4F::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld c, $4f                                     ; $19B8
     ldh a, [rLY]                                  ; $19BA
     cp c                                          ; $19BC
@@ -6177,6 +6276,7 @@ Stat_TileToggleAt4F::
     cp c                                          ; $19C4
     jp nc, Jump_000_18de                          ; $19C5
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $19C8
 
 jr_000_19cb:
@@ -6184,6 +6284,7 @@ jr_000_19cb:
     and $03                                       ; $19CC
     jr nz, jr_000_19cb                            ; $19CE
 
+    ; The tile area is switched; then the first line again.
     ldh a, [hLcdcShadow]                          ; $19D0
     xor $10                                       ; $19D2
     ldh [rLCDC], a                                ; $19D4
@@ -6220,6 +6321,7 @@ Stat_SetTileToggleCAt1F::
 ; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleD::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld hl, hSplit1Latch                           ; $19EA
     ld c, [hl]                                    ; $19ED
     ldh a, [rLY]                                  ; $19EE
@@ -6233,6 +6335,7 @@ Stat_TileToggleD::
     cp c                                          ; $19F8
     jp nc, Jump_000_18de                          ; $19F9
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $19FC
 
 jr_000_19ff:
@@ -6240,6 +6343,7 @@ jr_000_19ff:
     and $03                                       ; $1A00
     jr nz, jr_000_19ff                            ; $1A02
 
+    ; The scroll X changes; the next interrupt, at line $6F.
     ld a, [wDoodleFromShutterbug]                 ; $1A04
     ldh [rSCX], a                                 ; $1A07
     ld a, $6f                                     ; $1A09
@@ -6260,6 +6364,7 @@ jr_000_19ff:
 ; ================================================================================================================
 ; C: STAT callback: the switch at line $6F
 Stat_TileToggleAt6F::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld c, $6f                                     ; $1A16
     ldh a, [rLY]                                  ; $1A18
     cp c                                          ; $1A1A
@@ -6272,6 +6377,7 @@ Stat_TileToggleAt6F::
     cp c                                          ; $1A22
     jp nc, Jump_000_18de                          ; $1A23
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $1A26
 
 jr_000_1a29:
@@ -6279,6 +6385,7 @@ jr_000_1a29:
     and $03                                       ; $1A2A
     jr nz, jr_000_1a29                            ; $1A2C
 
+    ; The scroll X changes; then the first line again.
     ld a, [wScxShadow]                            ; $1A2E
     ldh [rSCX], a                                 ; $1A31
     ld de, Stat_TileToggleD                       ; $1A33
@@ -6313,6 +6420,7 @@ Stat_SetTileToggleDAt07::
 ; ================================================================================================================
 ; C: STAT callback like Stat_TileToggle (another register pattern)
 Stat_TileToggleE::
+    ; Only between this line and 4 lines below: another interrupt otherwise.
     ld hl, hSplit1Latch                           ; $1A47
     ld c, [hl]                                    ; $1A4A
     ldh a, [rLY]                                  ; $1A4B
@@ -6326,6 +6434,7 @@ Stat_TileToggleE::
     cp c                                          ; $1A55
     jp nc, Jump_000_18de                          ; $1A56
 
+    ; The horizontal blank.
     ld hl, $ff41                                  ; $1A59
 
 jr_000_1a5c:
@@ -6333,6 +6442,7 @@ jr_000_1a5c:
     and $03                                       ; $1A5D
     jr nz, jr_000_1a5c                            ; $1A5F
 
+    ; The tile area is switched.
     ldh a, [hLcdcShadow]                          ; $1A61
     xor $10                                       ; $1A63
     ldh [rLCDC], a                                ; $1A65
@@ -6657,6 +6767,7 @@ jr_000_1b6c:
 ; Takes the address of: wLcdcShadow
 ; ================================================================================================================
 Jump_000_1b8f:
+    ; The LCD registers from their copies.
     ld hl, wLcdcShadow                            ; $1B8F
     ld a, [hl+]                                   ; $1B92
     ldh [rLCDC], a                                ; $1B93
@@ -6679,13 +6790,19 @@ Jump_000_1b8f:
     ld a, [hl+]                                   ; $1BAE
     ldh [hSplit1Latch], a                         ; $1BAF
     ldh [rLYC], a                                 ; $1BB1
+
+    ; The callback of the line interrupt.
     ldh a, [hFrame_UpdateAll_FFA6]                ; $1BB3
     ldh [hLcdc_SetCallback_FFA4], a               ; $1BB5
     ldh a, [hFrame_UpdateAll_FFA7]                ; $1BB7
     ldh [hLcdc_SetCallback_FFA5], a               ; $1BB9
+
+    ; The printer, if there is a print.
     ld a, [wFrame_UpdateAll_DD40]                 ; $1BBB
     and a                                         ; $1BBE
     call nz, Prn_VBlankPoll                       ; $1BBF
+
+    ; The sound, then the banks as they were.
     call Snd_Tick_Tramp                           ; $1BC2
     pop af                                        ; $1BC5
     ldh [hSram_Format_FF8C], a                    ; $1BC6
@@ -6713,6 +6830,7 @@ Jump_000_1b8f:
 ; Reads: wFrame_UpdateAll_D8E5
 ; ================================================================================================================
 Jump_000_1bda:
+    ; Who uses the serial port?
     push af                                       ; $1BDA
     push bc                                       ; $1BDB
     push de                                       ; $1BDC
@@ -6721,6 +6839,7 @@ Jump_000_1bda:
     and a                                         ; $1BE1
     jr z, jr_000_1bec                             ; $1BE2
 
+    ; The link.
     call Link_SerialIrq                           ; $1BE4
     pop hl                                        ; $1BE7
     pop de                                        ; $1BE8
@@ -6729,6 +6848,7 @@ Jump_000_1bda:
     reti                                          ; $1BEB
 
 
+    ; The printer.
 jr_000_1bec:
     call Prn_SerialIrq                            ; $1BEC
     pop hl                                        ; $1BEF
@@ -6980,9 +7100,12 @@ Gfx_00_1DAB_Mode12_SlideShow_State00::
 ; Writes: hCopyReqSrcDstCnt, wScxShadow
 ; ================================================================================================================
 Call_000_1db1:
+    ; The background moves by one pixel.
     ld a, [wScxShadow]                            ; $1DB1
     inc a                                         ; $1DB4
     ld [wScxShadow], a                            ; $1DB5
+
+    ; The object's vertical speed grows by 10.
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $1DB8
     ld l, a                                       ; $1DBA
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $1DBB
@@ -6991,6 +7114,8 @@ Call_000_1db1:
     add hl, bc                                    ; $1DC1
     ld a, l                                       ; $1DC2
     ldh [hCopyReqSrcDstCnt + $2], a               ; $1DC3
+
+    ; Has it reached its line?
     ld a, h                                       ; $1DC5
     ldh [hCopyReqSrcDstCnt + $3], a               ; $1DC6
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $1DC8
@@ -6999,6 +7124,7 @@ Call_000_1db1:
     cp b                                          ; $1DCD
     jr nc, jr_000_1dd7                            ; $1DCE
 
+    ; Yes: the speed is upwards again, one pixel a frame.
     xor a                                         ; $1DD0
     ldh [hCopyReqSrcDstCnt + $2], a               ; $1DD1
     ld a, $ff                                     ; $1DD3
@@ -7141,11 +7267,14 @@ ObjScript_00_1E44_Mode09_ExchangeCommunicating_State03::
     db $09, $1f, $16, $1f, $98, $1e, $03, $80, $84, $6d, $03, $80, $a4, $6d, $03, $80
     db $d4, $6d, $50, $80, $e4, $6c, $09, $1f
 
+    ; $FF: the object stops here.
     call Call_000_1db1                            ; $1E7C
     ld a, [wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE] ; $1E7F
     cp $ff                                        ; $1E82
     ld de, ObjScript_02_7FBA_Puzzle15_ObjWaitMove ; $1E84
     call z, Call_000_2205                         ; $1E87
+
+    ; 0: the other animation.
     ld a, [wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE] ; $1E8A
     cp $00                                        ; $1E8D
     jr nz, jr_000_1e97                            ; $1E8F
@@ -7157,11 +7286,14 @@ jr_000_1e97:
     ret                                           ; $1E97
 
 
+    ; $FF: the object stops here.
     call Call_000_1db1                            ; $1E98
     ld a, [wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE] ; $1E9B
     cp $ff                                        ; $1E9E
     ld de, ObjScript_02_7FBA_Puzzle15_ObjWaitMove ; $1EA0
     call z, Call_000_2205                         ; $1EA3
+
+    ; 1: the other animation.
     ld a, [wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE] ; $1EA6
     cp $01                                        ; $1EA9
     jr nz, jr_000_1eb3                            ; $1EAB
@@ -7652,6 +7784,7 @@ ObjCmd_WaitBitsSet::
 ; C: object-script command {address, mask}: the script waits (one frame at a time, the command run again) until
 ; [address] & mask is 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfNoBits owner)
 ObjCmd_WaitBitsClear::
+    ; The bits of this address.
     ld a, [hl+]                                   ; $1FA2
     ld c, a                                       ; $1FA3
     ld a, [hl+]                                   ; $1FA4
@@ -7660,6 +7793,7 @@ ObjCmd_WaitBitsClear::
     and [hl]                                      ; $1FA7
     jr z, jr_000_1fb4                             ; $1FA8
 
+    ; Not all clear: back to the command, for one frame.
 jr_000_1faa:
     dec hl                                        ; $1FAA
     dec hl                                        ; $1FAB
@@ -7671,6 +7805,7 @@ jr_000_1faa:
     ret                                           ; $1FB3
 
 
+    ; Clear: on with the script.
 jr_000_1fb4:
     inc hl                                        ; $1FB4
     scf                                           ; $1FB5
@@ -7693,10 +7828,12 @@ jr_000_1fb4:
 ; ================================================================================================================
 ; C: waits for line $20, then a copy from the record that follows; code read
 ObjCmd_CopyAtLine20::
+    ; Line $20.
     ldh a, [rLY]                                  ; $1FCC
     cp $20                                        ; $1FCE
     jr nz, ObjCmd_CopyAtLine20                    ; $1FD0
 
+    ; The record: a word, source, target, size, bank.
     push hl                                       ; $1FD2
     ld a, [hl+]                                   ; $1FD3
     ld c, a                                       ; $1FD4
@@ -7719,6 +7856,8 @@ ObjCmd_CopyAtLine20::
     ld a, [hl+]                                   ; $1FE5
     pop hl                                        ; $1FE6
     call Vram_CopyHBlankFar                       ; $1FE7
+
+    ; A 0 as the first word: the script goes on at once.
     pop bc                                        ; $1FEA
     pop hl                                        ; $1FEB
     ld de, $0009                                  ; $1FEC
@@ -7749,9 +7888,12 @@ jr_000_1ff6:
 ; the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game,
 ; mode $06 states $23 / $24); code read
 ObjCmd_JumpRandom::
+    ; One of n.
     ld a, [hl+]                                   ; $1FF8
     push hl                                       ; $1FF9
     call Rng_Scaled                               ; $1FFA
+
+    ; Its address.
     sla a                                         ; $1FFD
     ld c, a                                       ; $1FFF
     ld b, $00                                     ; $2000
@@ -7775,6 +7917,7 @@ ObjCmd_JumpRandom::
 ; ================================================================================================================
 ; C: reads the byte at the address of the next word and jumps through the word table that follows
 ObjCmd_JumpByByte::
+    ; The byte at this address picks the word.
     ld a, [hl+]                                   ; $2009
     ld e, a                                       ; $200A
     ld a, [hl+]                                   ; $200B
@@ -8195,6 +8338,7 @@ jr_000_2174:
 ; ================================================================================================================
 ; C: position (hFFD1-hFFD4) + speed (hFFCB-hFFCC)
 Obj_ApplySpeed::
+    ; X: a fraction, then a whole byte.
     ldh a, [hCopyReqSrcDstCnt]                    ; $217B
     ld c, a                                       ; $217D
     ldh a, [hCopyReqSrcDstCnt + $1]               ; $217E
@@ -8205,6 +8349,8 @@ Obj_ApplySpeed::
     ldh a, [hMode07_StateTable_FFD2]              ; $2186
     adc b                                         ; $2188
     ldh [hMode07_StateTable_FFD2], a              ; $2189
+
+    ; Y: the same.
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $218B
     ld c, a                                       ; $218D
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $218E
@@ -8229,12 +8375,14 @@ Obj_ApplySpeed::
 ; ================================================================================================================
 ; C: bank A: the OAM entries of the sprite layout at HL at the object position, into the OAM shadow from [$D880]
 Obj_DrawSprite::
+    ; The layout's bank; the first free entry.
     ldh [hRomBankShadow], a                       ; $219C
     ld [$2100], a                                 ; $219E
     ld a, [wOamUsedEnd]                           ; $21A1
     ld e, a                                       ; $21A4
     ld d, $d6                                     ; $21A5
 
+    ; Y, X, tile, attributes.
 jr_000_21a7:
     ld a, [hl+]                                   ; $21A7
     add c                                         ; $21A8
@@ -8249,6 +8397,8 @@ jr_000_21a7:
     inc e                                         ; $21B1
     ld a, [hl+]                                   ; $21B2
     ld [de], a                                    ; $21B3
+
+    ; Bit 0 of the attributes: the last one.
     inc e                                         ; $21B4
     and $01                                       ; $21B5
     jr z, jr_000_21a7                             ; $21B7
@@ -8573,9 +8723,11 @@ ScriptSlot_StartScript::
 ; ================================================================================================================
 ; C: goes over the 6 script slots of $DC67; code read
 ScriptSlots_Tick::
+    ; 6 slots of 21 bytes.
     ld hl, wScriptSlots_Tick_DC67                 ; $2270
     ld b, $06                                     ; $2273
 
+    ; Bit 7: this slot has a picture to draw; $80 alone: nothing yet.
 jr_000_2275:
     ld a, [hl+]                                   ; $2275
     ld a, [hl]                                    ; $2276
@@ -8585,6 +8737,7 @@ jr_000_2275:
     cp $80                                        ; $227B
     jr z, jr_000_229e                             ; $227D
 
+    ; It is drawn once.
     res 7, [hl]                                   ; $227F
     push bc                                       ; $2281
     push hl                                       ; $2282
@@ -8632,6 +8785,7 @@ jr_000_229e:
 ; ================================================================================================================
 ; C: bank A: C rows of B bytes from DE into the map at HL (the rest of each 32-byte row skipped); code read
 Map_CopyRect::
+    ; The bank; the cells to leave out on each row.
     ldh [hRomBankShadow], a                       ; $22A6
     ld [$2100], a                                 ; $22A8
     ld a, b                                       ; $22AB
@@ -8640,6 +8794,7 @@ Map_CopyRect::
     sub b                                         ; $22B0
     ldh [hCopy_Inline_FF9F], a                    ; $22B1
 
+    ; One row.
 jr_000_22b3:
     ldh a, [hCopy_Inline_FF9E]                    ; $22B3
     ld b, a                                       ; $22B5
@@ -8651,6 +8806,7 @@ jr_000_22b6:
     dec b                                         ; $22B9
     jr nz, jr_000_22b6                            ; $22BA
 
+    ; The next one.
     ldh a, [hCopy_Inline_FF9F]                    ; $22BC
     add l                                         ; $22BE
     ld l, a                                       ; $22BF
@@ -9179,6 +9335,7 @@ jr_000_2469:
 ; C: record A of 00:249D (A = 1 at every call: 11:7000) loaded as $800 bytes of tiles at $9000 and $600 at $8000: the
 ; picture shown for a slot without a photo (called when Photo_FindSlotA returns carry); code read
 Photo_LoadEmptyPicture::
+    ; 3 bytes per picture: address and bank.
     ld b, a                                       ; $24A6
     ldh a, [hRomBankShadow]                       ; $24A7
     push af                                       ; $24A9
@@ -9196,6 +9353,8 @@ Photo_LoadEmptyPicture::
     ld a, [hl+]                                   ; $24B9
     ldh [hRomBankShadow], a                       ; $24BA
     ld [$2100], a                                 ; $24BC
+
+    ; The upper part, then the rest.
     push de                                       ; $24BF
     ld hl, $9000                                  ; $24C0
     ld bc, $0800                                  ; $24C3
@@ -9208,6 +9367,8 @@ Photo_LoadEmptyPicture::
     ld hl, $8000                                  ; $24D0
     ld bc, $0600                                  ; $24D3
     call Vram_CopyHBlank                          ; $24D6
+
+    ; The old bank.
     pop af                                        ; $24D9
     ldh [hRomBankShadow], a                       ; $24DA
     ld [$2100], a                                 ; $24DC
@@ -9370,6 +9531,7 @@ jr_000_2524:
 ; C: the same record halved by Img_ReduceHalf into $C000 and $380 bytes into $9000: the thumbnail of a slot without a
 ; photo; code read
 Photo_LoadEmptyThumb::
+    ; 3 bytes per picture: address and bank.
     ld b, a                                       ; $256F
     ldh a, [hRomBankShadow]                       ; $2570
     push af                                       ; $2572
@@ -9387,12 +9549,16 @@ Photo_LoadEmptyThumb::
     ld a, [hl+]                                   ; $2582
     ldh [hRomBankShadow], a                       ; $2583
     ld [$2100], a                                 ; $2585
+
+    ; Reduced to a quarter of its tiles.
     ld hl, $c000                                  ; $2588
     call Img_ReduceHalf                           ; $258B
     ld de, $c000                                  ; $258E
     ld hl, $9000                                  ; $2591
     ld bc, $0380                                  ; $2594
     call Vram_CopyHBlank                          ; $2597
+
+    ; The old bank.
     pop af                                        ; $259A
     ldh [hRomBankShadow], a                       ; $259B
     ld [$2100], a                                 ; $259D
@@ -9895,15 +10061,20 @@ Thumb_CopyBadgeTbl::
 ; ================================================================================================================
 ; C: $CE00 cleared, Img_ReduceToThumbnail of the picture into $CE00, ...; code read
 Photo_MakeThumbnail::
+    ; The buffer cleared, the picture reduced into it.
     ld hl, $ce00                                  ; $2A8F
     ld bc, $0100                                  ; $2A92
     call Call_000_01fe                            ; $2A95
     ld hl, Photo_MakeThumbnail_Tbl2AB6            ; $2A98
     ld bc, $ce00                                  ; $2A9B
     call Img_ReduceToThumbnail                    ; $2A9E
+
+    ; The frame of the thumbnail.
     ld hl, $ce00                                  ; $2AA1
     ld a, $03                                     ; $2AA4
     call Thumb_DrawFrame                          ; $2AA6
+
+    ; A copy has a mark.
     ld a, [wSlotTagCopyFlag]                      ; $2AA9
     and a                                         ; $2AAC
     jr z, jr_000_2ab5                             ; $2AAD

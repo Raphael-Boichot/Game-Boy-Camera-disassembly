@@ -1901,6 +1901,7 @@ jr_004_4a7a:
 ; ================================================================================================================
 ; C: loads the DELETE?? YES / NO screen
 Mode0F_State05_ConfirmInit::
+    ; The palettes for the fade, the scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $4AA5
     ldh [hLcdcShadow], a                          ; $4AA7
     ld a, DMGPAL_0123_NORMAL                      ; $4AA9
@@ -1911,6 +1912,8 @@ Mode0F_State05_ConfirmInit::
     ld a, $10                                     ; $4AB6
     ldh [hScxShadow], a                           ; $4AB8
     ldh [hScyShadow], a                           ; $4ABA
+
+    ; Tiles and map.
     farcopy Mem_CopyFromBank, Gfx_0D_7900_Mode0F_State05_ConfirmInit, $8900, $0700 ; $4ABC
     farcopy Mem_CopyFromBank, Gfx_1C_58A0_Mode0C_State02_Setup, $8580, $0280 ; $4ACA
     farcopy Mem_CopyFromBank, Gfx_1C_5B60_Mode0C_State02_Setup, $8660, $0060 ; $4AD8
@@ -1921,6 +1924,8 @@ Mode0F_State05_ConfirmInit::
     farcopy Mem_CopyFromBank, Gfx_18_7D60_Mode0F_State05_ConfirmInit, $8640, $0020 ; $4B1E
     farcopy Mem_CopyFromBank, Gfx_18_7C40_Mode0F_State05_ConfirmInit, $8520, $0120 ; $4B2C
     farcopy Mem_CopyFromBank, Map_23_54C0_Mode0F_State05_ConfirmInit, $9800, $0400 ; $4B3A
+
+    ; The photo, its hot spots and its border.
     ld a, [wPhotoIndex]                           ; $4B48
     ld [wCopyPhotoIdxC], a                        ; $4B4B
     ldh [hFarcallAArg], a                         ; $4B4E
@@ -1933,6 +1938,8 @@ Mode0F_State05_ConfirmInit::
     farcall Photo_LoadBorder_Far                  ; $4B6A
     ldh [hFarcallAArg], a                         ; $4B72
     farcall Border_LoadMap_LcdOff                 ; $4B74
+
+    ; The split at line $54.
     ld a, $54                                     ; $4B7C
     ldh [hLycShadowSplit1], a                     ; $4B7E
     ldh [hSplit1Latch], a                         ; $4B80
@@ -1942,6 +1949,8 @@ Mode0F_State05_ConfirmInit::
     set 1, [hl]                                   ; $4B8A
     ld a, $01                                     ; $4B8C
     ldh [hStatHandlerIndex], a                    ; $4B8E
+
+    ; The music, then the fade in.
     screen_on                                     ; $4B90
     play_music MUSIC_ALBUM_VIEWER                 ; $4B99
     call Pal_FadeIn                               ; $4BA0
@@ -2050,10 +2059,12 @@ jr_004_4bdc:
 ; ================================================================================================================
 ; C: YES: erases the photo and its references; then back to mode 09 or 0A
 Mode0F_State07_ConfirmApply::
+    ; From the grid or from the album?
     ld a, [wCallerCode]                           ; $4C0B
     and a                                         ; $4C0E
     jr nz, jr_004_4c30                            ; $4C0F
 
+    ; The grid. NO: back to it.
     call Mode0F_LeaveScreen                       ; $4C11
     ld a, [wAbResult]                             ; $4C14
     and $01                                       ; $4C17
@@ -2065,6 +2076,7 @@ Mode0F_State07_ConfirmApply::
     ret                                           ; $4C25
 
 
+    ; YES: the erase strip.
 jr_004_4c26:
     ld a, $03                                     ; $4C26
     ld [wMsgStripSel], a                          ; $4C28
@@ -2072,20 +2084,26 @@ jr_004_4c26:
     ret                                           ; $4C2F
 
 
+    ; The album. YES: the jingle.
 jr_004_4c30:
     ld a, [wAbResult]                             ; $4C30
     and $01                                       ; $4C33
     jr z, jr_004_4c57                             ; $4C35
 
     call Mode0F_EraseJingleTiles                  ; $4C37
+
+    ; The photo leaves the hot spots of the others, then the album.
     ld a, [wPhotoIndex]                           ; $4C3A
     ldh [hFarcallAArg], a                         ; $4C3D
     farcall Photo_Erase_UnlinkAll_Far             ; $4C3F
     ld a, [wPhotoIndex]                           ; $4C47
     ldh [hFarcallAArg], a                         ; $4C4A
     farcall Photo_Erase_Far                       ; $4C4C
+
+    ; One more photo erased.
     call Counters_IncErased                       ; $4C54
 
+    ; Back to the screen it came from.
 jr_004_4c57:
     call Mode0F_LeaveScreen                       ; $4C57
     ld a, [wCallerCode]                           ; $4C5A
@@ -7627,6 +7645,7 @@ Mode09_StateTable::
 ; ================================================================================================================
 ; C
 Mode09_State00_Init::
+    ; The palettes for the fade, the scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $685F
     ldh [hLcdcShadow], a                          ; $6861
     ld a, DMGPAL_0123_NORMAL                      ; $6863
@@ -7637,11 +7656,15 @@ Mode09_State00_Init::
     ld a, $10                                     ; $6870
     ldh [hScxShadow], a                           ; $6872
     ldh [hScyShadow], a                           ; $6874
+
+    ; The cursors on their first item.
     xor a                                         ; $6876
     ld [wChoiceCursorA], a                        ; $6877
     ld [wChoiceCursorB], a                        ; $687A
     ld [wSliderRedraw], a                         ; $687D
     ld [wSliderTimer], a                          ; $6880
+
+    ; Tiles and map, the lower rows in black.
     farcopy Mem_CopyFromBank, Gfx_0C_7800_Mode09_State00_Init, $8900, $0300 ; $6883
     farcopy Mem_CopyFromBank, Gfx_0C_7B00_Mode09_State00_Init, $8500, $0300 ; $6891
     farcopy Mem_CopyFromBank, Gfx_0C_7930_Mode09_State00_Init, $8ff0, $0010 ; $689F
@@ -7651,9 +7674,13 @@ Mode09_State00_Init::
     ld bc, $0140                                  ; $68CC
     ld a, $ff                                     ; $68CF
     call Mem_FillBc1                              ; $68D1
+
+    ; The photo.
     ld a, [wPhotoNumberSel]                       ; $68D4
     ldh [hFarcallAArg], a                         ; $68D7
     farcall Photo_LoadToVram_Far                  ; $68D9
+
+    ; The split at line $54.
     ld a, $54                                     ; $68E1
     ldh [hLycShadowSplit1], a                     ; $68E3
     ldh [hSplit1Latch], a                         ; $68E5
@@ -7663,9 +7690,13 @@ Mode09_State00_Init::
     set 1, [hl]                                   ; $68EF
     ld a, $01                                     ; $68F1
     ldh [hStatHandlerIndex], a                    ; $68F3
+
+    ; The music and the photo's number.
     screen_on                                     ; $68F5
     play_music MUSIC_ALBUM_VIEWER                 ; $68FE
     call Album_DrawPhotoNumber                    ; $6905
+
+    ; The fade in.
     call Pal_FadeIn                               ; $6908
     set_state STATE_09_SLIDER_BROWSE              ; $690B
     ret                                           ; $6910
@@ -7994,6 +8025,7 @@ jr_004_6b03:
 ; C: tail of the page-left key: clears the OAM shadow and slides the page with the 16-step table Tbl2FB5 (rSCX -
 ; table), then state 2 or the fade-out (branch target; code read)
 Mode09_State03_PageLeft_SlideOut::
+    ; The page slides back in 16 frames, by the steps of a table.
     call Oam_ClearShadow                          ; $6B11
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $6B14
     ld b, $10                                     ; $6B17
@@ -8011,6 +8043,7 @@ jr_004_6b19:
     dec b                                         ; $6B24
     jr nz, jr_004_6b19                            ; $6B25
 
+    ; B: back to the arrows.
     pop af                                        ; $6B27
     bit 0, a                                      ; $6B28
     jr nz, jr_004_6b32                            ; $6B2A
@@ -8019,15 +8052,20 @@ jr_004_6b19:
     ret                                           ; $6B31
 
 
+    ; A: screen off.
 jr_004_6b32:
     screen_off                                    ; $6B32
     stat_irq_off                                  ; $6B38
+
+    ; The photo and the screen to come back to.
     ld a, [wPhotoNumberSel]                       ; $6B42
     ld [wPhotoIndex], a                           ; $6B45
     ld a, $01                                     ; $6B48
     ld [wAbResult], a                             ; $6B4A
     ld a, $01                                     ; $6B4D
     ld [wCallerCode], a                           ; $6B4F
+
+    ; The first item paints, the second one stamps.
     xor a                                         ; $6B52
     ld [wDoodleFromShutterbug], a                 ; $6B53
     ld a, [wChoiceCursorA]                        ; $6B56
@@ -10165,11 +10203,13 @@ jr_004_74e1:
 ; ================================================================================================================
 ; C
 Mode0A_State03_SliderBrowse::
+    ; Is there a new photo to show?
     call Slider_DrawTimerSpark                    ; $7593
     ld a, [wSliderRedraw]                         ; $7596
     and a                                         ; $7599
     jr z, jr_004_75e8                             ; $759A
 
+    ; The photo, then its border.
     call Oam_HideUnused                           ; $759C
     ld a, [wCopyPhotoIdxA]                        ; $759F
     ldh [hFarcallAArg], a                         ; $75A2
@@ -10185,10 +10225,12 @@ Mode0A_State03_SliderBrowse::
     cp c                                          ; $75C2
     jr z, jr_004_75dd                             ; $75C3
 
+    ; Another border: the map again.
     farcopy Vram_CopyFromBank, Map_27_4470_Mode0D_State06_PlayInit, $9800, $02c0 ; $75C5
     ldh [hFarcallAArg], a                         ; $75D3
     farcall Border_LoadMap_Safe                   ; $75D5
 
+    ; The number.
 jr_004_75dd:
     call Album_DrawSliderNumber                   ; $75DD
     rst Rst08_WaitVBlank                          ; $75E0
@@ -10196,6 +10238,7 @@ jr_004_75dd:
     xor a                                         ; $75E4
     ld [wSliderRedraw], a                         ; $75E5
 
+    ; A or SELECT: the page of four arrows, for a photo of the album.
 jr_004_75e8:
     ldh a, [hKeysNewSticky]                       ; $75E8
     and PADF_A | PADF_SELECT                      ; $75EA
@@ -10212,6 +10255,7 @@ jr_004_75e8:
     ret                                           ; $7604
 
 
+    ; B: back to the grid.
 jr_004_7605:
     ldh a, [hKeysNewSticky]                       ; $7605
     bit PADB_B, a                                 ; $7607
@@ -10472,6 +10516,7 @@ jr_004_77a8:
 ; ================================================================================================================
 ; C: same tail as Mode09_State03_PageLeft_SlideOut in mode $0A (shares the table Tbl2FB5) (branch target; code read)
 Mode0A_State05_PageLeft_SlideOut::
+    ; The page slides back in 16 frames, by the steps of a table.
     call Oam_ClearShadow                          ; $77B6
     ld hl, Mode09_State03_PageLeft_Tbl2FB5        ; $77B9
     ld b, $10                                     ; $77BC
@@ -10489,6 +10534,7 @@ jr_004_77be:
     dec b                                         ; $77C9
     jr nz, jr_004_77be                            ; $77CA
 
+    ; B: back to the arrows.
     pop af                                        ; $77CC
     bit 0, a                                      ; $77CD
     jr nz, jr_004_77d7                            ; $77CF
@@ -10497,15 +10543,20 @@ jr_004_77be:
     ret                                           ; $77D6
 
 
+    ; A: screen off.
 jr_004_77d7:
     screen_off                                    ; $77D7
     stat_irq_off                                  ; $77DD
+
+    ; The photo and the screen to come back to.
     ld a, [wCopyPhotoIdxA]                        ; $77E7
     ld [wPhotoIndex], a                           ; $77EA
     ld a, $01                                     ; $77ED
     ld [wAbResult], a                             ; $77EF
     ld a, $02                                     ; $77F2
     ld [wCallerCode], a                           ; $77F4
+
+    ; The first item paints, the second one stamps.
     xor a                                         ; $77F7
     ld [wDoodleFromShutterbug], a                 ; $77F8
     ld a, [wChoiceCursorA]                        ; $77FB

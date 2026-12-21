@@ -4278,11 +4278,13 @@ jr_002_50c9:
 ; C: loads the eight thumbnails of a page (AE00 area of the slots). L3 pass: executed in BGB in the scenarios
 ; link_exchange 0E:03 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 Album_LoadThumbPage_Far::
+    ; The first photo of the page.
     and $18                                       ; $50CD
     ld c, a                                       ; $50CF
     ld de, wPhotoImage                            ; $50D0
     ld b, $08                                     ; $50D3
 
+    ; The slot of the photo; slot 0 when there is none.
 jr_002_50d5:
     push bc                                       ; $50D5
     push de                                       ; $50D6
@@ -4293,10 +4295,13 @@ jr_002_50d5:
 
     xor a                                         ; $50E4
 
+    ; Two slots a bank, from bank 1.
 jr_002_50e5:
     srl a                                         ; $50E5
     inc a                                         ; $50E7
     ld [rRAMB], a                                 ; $50E8
+
+    ; The thumbnail, $E00 bytes into the slot.
     ld de, $0000                                  ; $50EB
     rl d                                          ; $50EE
     swap d                                        ; $50F0
@@ -4305,6 +4310,7 @@ jr_002_50e5:
     pop de                                        ; $50F6
     ld b, $40                                     ; $50F7
 
+    ; $100 bytes, four at a time.
 jr_002_50f9:
     ld a, [hl+]                                   ; $50F9
     ld [de], a                                    ; $50FA
@@ -4321,6 +4327,7 @@ jr_002_50f9:
     dec b                                         ; $5105
     jr nz, jr_002_50f9                            ; $5106
 
+    ; The next photo.
     pop bc                                        ; $5108
     inc c                                         ; $5109
     dec b                                         ; $510A

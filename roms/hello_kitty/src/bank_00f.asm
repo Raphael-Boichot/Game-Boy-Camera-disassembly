@@ -553,10 +553,12 @@ Sfx1_Init_1E_26::
 ; C: Sfx1 step handler of the Kitty sound ids $26; same code as the Japanese Sfx1_Step_26_SpaceFeverBossDeath (its
 ; game role belongs to the Japanese ROM)
 Sfx1_Step_26::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $43D4
     and a                                         ; $43D7
     ret nz                                        ; $43D8
 
+    ; A noise each time; one of two notes, by turns.
     ld a, SFX4_03                                 ; $43D9
     ld [wSndSfx4], a                              ; $43DB
     ld hl, wSndSfx1 + $4                          ; $43DE
@@ -684,12 +686,14 @@ Sfx1_Init_0E::
 ; C: Sfx1 step handler of the Kitty sound ids $0E; same code as the Japanese Sfx1_Step_0E_ChooseD (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_0E::
+    ; The end after $19 steps.
     ld hl, wSndSfx1 + $4                          ; $4440
     ld a, [hl]                                    ; $4443
     inc [hl]                                      ; $4444
     cp $19                                        ; $4445
     jp z, Sfx1_Stop                               ; $4447
 
+    ; Two values, four frames each.
     ld hl, wSndSfx1 + $6                          ; $444A
     ld c, $70                                     ; $444D
     bit 2, a                                      ; $444F
@@ -697,6 +701,7 @@ Sfx1_Step_0E::
 
     ld c, $b0                                     ; $4453
 
+    ; The pitch.
 jr_00f_4455:
     ld a, c                                       ; $4455
     add [hl]                                      ; $4456
@@ -743,16 +748,19 @@ Sfx1_Init_1A::
 ; C: Sfx1 step handler of the Kitty sound ids $1A, $1E; same code as the Japanese
 ; Sfx1_Step_1A_1E_HotspotSound07_Choose (its game role belongs to the Japanese ROM)
 Sfx1_Step_1A_1E::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $446C
     and a                                         ; $446F
     ret nz                                        ; $4470
 
+    ; The end after four steps.
     ld hl, wSndSfx1 + $4                          ; $4471
     ld a, [hl]                                    ; $4474
     inc [hl]                                      ; $4475
     cp $04                                        ; $4476
     jp z, Sfx1_Stop                               ; $4478
 
+    ; One of two notes, by turns.
     bit 0, a                                      ; $447B
     jr nz, jr_00f_4485                            ; $447D
 
@@ -804,16 +812,19 @@ Sfx1_Init_03::
 ; C: Sfx1 step handler of the Kitty sound ids $03; same code as the Japanese Sfx1_Step_03_KeyA (its game role belongs
 ; to the Japanese ROM)
 Sfx1_Step_03::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $449D
     and a                                         ; $44A0
     ret nz                                        ; $44A1
 
+    ; The end at the second step.
     ld hl, wSndSfx1 + $4                          ; $44A2
     inc [hl]                                      ; $44A5
     ld a, [hl]                                    ; $44A6
     cp $02                                        ; $44A7
     jp z, Sfx1_Stop                               ; $44A9
 
+    ; One of two notes, by turns.
     ld hl, Snd_0F_448B_Mode00_BootAndTitle_State08; $44AC
     bit 0, a                                      ; $44AF
     jr z, jr_00f_44b6                             ; $44B1
@@ -1125,16 +1136,19 @@ Sfx1_Init_29::
 ; C: Sfx1 step handler of the Kitty sound ids $29; same code as the Japanese Sfx1_Step_29_ChooseB (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_29::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4591
     and a                                         ; $4594
     ret nz                                        ; $4595
 
+    ; The end after six steps.
     ld hl, wSndSfx1 + $4                          ; $4596
     ld a, [hl]                                    ; $4599
     inc [hl]                                      ; $459A
     cp $06                                        ; $459B
     jp z, Sfx1_Stop                               ; $459D
 
+    ; One of two notes, by turns.
     bit 0, a                                      ; $45A0
     jr nz, jr_00f_45aa                            ; $45A2
 
@@ -1187,10 +1201,12 @@ Sfx1_Init_05::
 ; C: Sfx1 step handler of the Kitty sound ids $05; same code as the Japanese Sfx1_Step_05_KeyStart (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_05::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $45C7
     and a                                         ; $45CA
     ret nz                                        ; $45CB
 
+    ; Three notes; the first comes back at the end.
     ld hl, wSndSfx1 + $4                          ; $45CC
     inc [hl]                                      ; $45CF
     ld a, [hl]                                    ; $45D0
@@ -1206,6 +1222,7 @@ Sfx1_Step_05::
     cp $03                                        ; $45E2
     jr z, jr_00f_45ec                             ; $45E4
 
+    ; The end at the fourth step.
     cp $04                                        ; $45E6
     jp z, Sfx1_Stop                               ; $45E8
 
@@ -1246,19 +1263,23 @@ Sfx1_Init_0A::
 ; C: Sfx1 step handler of the Kitty sound ids $0A; same code as the Japanese Sfx1_Step_0A_MainMenuPageTurn (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_0A::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $460E
     and a                                         ; $4611
     ret nz                                        ; $4612
 
+    ; The fifth step plays a note with all its registers.
     ld hl, wSndSfx1 + $4                          ; $4613
     ld a, [hl]                                    ; $4616
     inc [hl]                                      ; $4617
     cp $04                                        ; $4618
     jr z, jr_00f_4632                             ; $461A
 
+    ; Silence before it.
     cp $04                                        ; $461C
     ret c                                         ; $461E
 
+    ; After it, only the pitch changes; 0 ends.
     ld c, a                                       ; $461F
     ld b, $00                                     ; $4620
     ld hl, Sfx1_Step_05 + $32                     ; $4622
@@ -1525,16 +1546,19 @@ Sfx1_Init_10::
 ; C: Sfx1 step handler of the Kitty sound ids $10; same code as the Japanese Sfx1_Step_10_TagDigitsJingle (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_10::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4715
     and a                                         ; $4718
     ret nz                                        ; $4719
 
+    ; The end at the fourth step.
     ld hl, wSndSfx1 + $4                          ; $471A
     inc [hl]                                      ; $471D
     ld a, [hl]                                    ; $471E
     cp $04                                        ; $471F
     jp z, Sfx1_Stop                               ; $4721
 
+    ; The note of the digit.
     ld c, [hl]                                    ; $4724
     ld b, $00                                     ; $4725
     ld hl, wSndDurTabHi                           ; $4727
@@ -1685,10 +1709,12 @@ Sfx1_Init_06_0D::
 ; C: Sfx1 step handler of the Kitty sound ids $06, $0D; same code as the Japanese
 ; Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill (its game role belongs to the Japanese ROM)
 Sfx1_Step_06_0D::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4788
     and a                                         ; $478B
     ret nz                                        ; $478C
 
+    ; One more note, then the end.
     ld hl, wSndSfx1 + $4                          ; $478D
     ld a, [hl]                                    ; $4790
     inc [hl]                                      ; $4791
@@ -1748,10 +1774,12 @@ Sfx1_Init_09::
 ; C: Sfx1 step handler of the Kitty sound ids $09; same code as the Japanese Sfx1_Step_09_MainMenuPageUp (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_09::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $47BC
     and a                                         ; $47BF
     ret nz                                        ; $47C0
 
+    ; The next byte of the list; 0 ends.
     ld hl, wSndSfx1 + $4                          ; $47C1
     ld c, [hl]                                    ; $47C4
     inc [hl]                                      ; $47C5
@@ -1762,6 +1790,7 @@ Sfx1_Step_09::
     and a                                         ; $47CD
     jp z, Jump_00f_47da                           ; $47CE
 
+    ; It is both the pitch and the volume.
     ldh [rNR13], a                                ; $47D1
     ldh [rNR12], a                                ; $47D3
     ld a, $87                                     ; $47D5
@@ -2364,11 +2393,13 @@ jr_00f_4a17:
 ; C: Sfx1 init handler of the Kitty sound ids $34; same code as the Japanese Sfx1_Init_34_SeqStep (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Init_34::
+    ; After the 24th note: nothing.
     ld hl, wSndSeqIdx                             ; $4A19
     ld a, [hl]                                    ; $4A1C
     cp $18                                        ; $4A1D
     jr z, jr_00f_4a17                             ; $4A1F
 
+    ; The next note of the list, then its registers.
     inc [hl]                                      ; $4A21
     ld c, a                                       ; $4A22
     ld b, $00                                     ; $4A23
@@ -2850,10 +2881,12 @@ Sfx1_Init_11::
 ; C: Sfx1 step handler of the Kitty sound ids $11; same code as the Japanese Sfx1_Step_11_Confirm (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_11::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4BAB
     and a                                         ; $4BAE
     ret nz                                        ; $4BAF
 
+    ; The next pitch of the list; 0 ends.
     ld hl, wSndSfx1 + $4                          ; $4BB0
     ld c, [hl]                                    ; $4BB3
     inc [hl]                                      ; $4BB4
@@ -2868,6 +2901,7 @@ jr_00f_4bba:
 
     ld b, $86                                     ; $4BBF
 
+    ; The volume, the pitch, then the start.
 jr_00f_4bc1:
     ld c, $12                                     ; $4BC1
     ldh [c], a                                    ; $4BC3
@@ -2912,10 +2946,12 @@ Sfx1_Init_13::
 ; C: Sfx1 step handler of the Kitty sound ids $13; same code as the Japanese Sfx1_Step_13_PanelClose (its game role
 ; belongs to the Japanese ROM)
 Sfx1_Step_13::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4BE6
     and a                                         ; $4BE9
     ret nz                                        ; $4BEA
 
+    ; The next pitch of the list; 0 ends.
     ld hl, wSndSfx1 + $4                          ; $4BEB
     ld c, [hl]                                    ; $4BEE
     inc [hl]                                      ; $4BEF
@@ -2969,10 +3005,12 @@ Sfx1_Init_19_3A::
 ; C: Sfx1 step handler of the Kitty sound ids $19, $3A; same code as the Japanese
 ; Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto (its game role belongs to the Japanese ROM)
 Sfx1_Step_19_3A::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4C18
     and a                                         ; $4C1B
     ret nz                                        ; $4C1C
 
+    ; The next pitch of the list; 0 ends.
     ld hl, wSndSfx1 + $4                          ; $4C1D
     ld c, [hl]                                    ; $4C20
     inc [hl]                                      ; $4C21
@@ -3031,10 +3069,12 @@ Sfx1_Init_08::
 ; C: Sfx1 step handler of the Kitty sound ids $08; same code as the Japanese Sfx1_Step_08_MainMenuPageDown (its game
 ; role belongs to the Japanese ROM)
 Sfx1_Step_08::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4C44
     and a                                         ; $4C47
     ret nz                                        ; $4C48
 
+    ; The last four steps have a note each.
     ld hl, wSndSfx1 + $4                          ; $4C49
     ld a, [hl]                                    ; $4C4C
     inc [hl]                                      ; $4C4D
@@ -3050,9 +3090,11 @@ Sfx1_Step_08::
     cp $0a                                        ; $4C5A
     jr z, jr_00f_4c80                             ; $4C5C
 
+    ; The end.
     cp $0b                                        ; $4C5E
     jp z, Sfx1_Stop                               ; $4C60
 
+    ; Before them, the pitch rises.
     ld hl, wSndSfx1 + $6                          ; $4C63
     inc [hl]                                      ; $4C66
     inc [hl]                                      ; $4C67
@@ -3307,10 +3349,12 @@ Sfx4_Init_01::
 ; C: Sfx4 step handler of the Kitty sound ids $01; same code as the Japanese Sfx4_Step_01_StampCommit (its game role
 ; belongs to the Japanese ROM)
 Sfx4_Step_01::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4D63
     and a                                         ; $4D66
     ret nz                                        ; $4D67
 
+    ; A second noise, then the end.
     ld hl, wSndSfx4 + $4                          ; $4D68
     inc [hl]                                      ; $4D6B
     ld a, [hl]                                    ; $4D6C
@@ -3435,10 +3479,12 @@ Sfx4_Init_07::
 ; C: Sfx4 step handler of the Kitty sound ids $07; same code as the Japanese Sfx4_Step_07_SpaceFeverFireShots (its
 ; game role belongs to the Japanese ROM)
 Sfx4_Step_07::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4DFE
     and a                                         ; $4E01
     ret nz                                        ; $4E02
 
+    ; The next value of the list; 0 ends.
     ld hl, wSndSfx4 + $4                          ; $4E03
     ld c, [hl]                                    ; $4E06
     inc [hl]                                      ; $4E07
@@ -3549,10 +3595,12 @@ Sfx4_Init_12::
 ; ================================================================================================================
 ; C: Sfx4 step handler of the sound ids $12 (entries of Sfx4_StepTbl)
 Sfx4_Step_12::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4E4B
     and a                                         ; $4E4E
     ret nz                                        ; $4E4F
 
+    ; A second noise, then the end.
     ld hl, wSndSfx4 + $4                          ; $4E50
     ld a, [hl]                                    ; $4E53
     inc [hl]                                      ; $4E54
@@ -3608,10 +3656,12 @@ Sfx4_Init_04::
 ; ================================================================================================================
 ; C: Sfx4 step handler of the sound ids $04 (entries of Sfx4_StepTbl)
 Sfx4_Step_04::
+    ; Not yet.
     call Snd_Sfx_TickCounter                      ; $4E74
     and a                                         ; $4E77
     ret nz                                        ; $4E78
 
+    ; A second noise, then the end.
     ld hl, wSndSfx4 + $4                          ; $4E79
     ld a, [hl]                                    ; $4E7C
     inc [hl]                                      ; $4E7D
@@ -3979,12 +4029,14 @@ Snd_0F_4F94_Mode00_BootAndTitle_State08::
 ; C: Sfx3 step handler of the Kitty sound ids $09; same code as the Japanese Sfx3_Step_09_DeleteDialogSecond (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_09::
+    ; One step every six frames.
     ld hl, wSndSfx3 + $4                          ; $4F9D
     inc [hl]                                      ; $4FA0
     ld a, [hl]                                    ; $4FA1
     cp $06                                        ; $4FA2
     ret nz                                        ; $4FA4
 
+    ; The channel off, then the next pitch.
     xor a                                         ; $4FA5
     ld [hl], a                                    ; $4FA6
     ldh [rNR30], a                                ; $4FA7
@@ -4034,12 +4086,14 @@ Snd_0F_4FBC_Mode01_MainMenu_State06::
 ; C: Sfx3 step handler of the Kitty sound ids $08; same code as the Japanese Sfx3_Step_08_DeleteDialogFirst (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_08::
+    ; One step every four frames.
     ld hl, wSndSfx3 + $4                          ; $4FC5
     inc [hl]                                      ; $4FC8
     ld a, [hl]                                    ; $4FC9
     cp $04                                        ; $4FCA
     ret nz                                        ; $4FCC
 
+    ; The channel off, then the next pitch.
     xor a                                         ; $4FCD
     ld [hl], a                                    ; $4FCE
     ldh [rNR30], a                                ; $4FCF
@@ -4053,10 +4107,13 @@ jr_00f_4fd9:
     add hl, bc                                    ; $4FD9
     ld a, $80                                     ; $4FDA
     ldh [rNR30], a                                ; $4FDC
+
+    ; 0 ends.
     ld a, [hl]                                    ; $4FDE
     and a                                         ; $4FDF
     jp z, Sfx3_Stop                               ; $4FE0
 
+    ; The pitch, the length, the start.
     ldh [rNR33], a                                ; $4FE3
     ld a, $f6                                     ; $4FE5
     ldh [rNR31], a                                ; $4FE7
@@ -4104,12 +4161,14 @@ Snd_0F_4FF7_Mode06_Printing_State1F::
 ; C: Sfx3 step handler of the Kitty sound ids $03; same code as the Japanese Sfx3_Step_03_SpaceFeverBossHit (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_03::
+    ; The end after $20 frames.
     ld hl, wSndSfx3 + $4                          ; $4FFC
     inc [hl]                                      ; $4FFF
     ld a, [hl]                                    ; $5000
     cp $20                                        ; $5001
     jp z, Sfx3_Stop                               ; $5003
 
+    ; The counter rises for 15 frames, then falls.
     cp $10                                        ; $5006
     jr c, jr_00f_5013                             ; $5008
 
@@ -4118,6 +4177,7 @@ Sfx3_Step_03::
     dec [hl]                                      ; $500C
     dec [hl]                                      ; $500D
 
+    ; The pitch is random.
 jr_00f_500e:
     ldh a, [rDIV]                                 ; $500E
     ldh [rNR33], a                                ; $5010
@@ -4162,12 +4222,14 @@ Sfx3_Init_03::
 ; C: Sfx3 step handler of the Kitty sound ids $02; same code as the Japanese Sfx3_Step_02_MainMenuViewArcade (its game
 ; role belongs to the Japanese ROM)
 Sfx3_Step_02::
+    ; The end after $20 frames.
     ld hl, wSndSfx3 + $4                          ; $5029
     inc [hl]                                      ; $502C
     ld a, [hl]                                    ; $502D
     cp $20                                        ; $502E
     jp z, Sfx3_Stop                               ; $5030
 
+    ; The pitch rises for nine frames, then falls.
     cp $0a                                        ; $5033
     jr c, jr_00f_504a                             ; $5035
 
@@ -4179,6 +4241,7 @@ Sfx3_Step_02::
     dec [hl]                                      ; $503C
     dec [hl]                                      ; $503D
 
+    ; Its three low bits are random.
 jr_00f_503e:
     ld a, [hl]                                    ; $503E
     and $f8                                       ; $503F
@@ -4310,15 +4373,18 @@ Snd_0F_5089_Mode06_Printing_State05::
 ; C: Sfx3 step handler of the Kitty sound ids $01; same code as the Japanese Sfx3_Step_01_MainMenuShoot (its game role
 ; belongs to the Japanese ROM)
 Sfx3_Step_01::
+    ; The end after $16 frames.
     ld hl, wSndSfx3 + $4                          ; $508E
     inc [hl]                                      ; $5091
     ld a, [hl]                                    ; $5092
     cp $16                                        ; $5093
     jp z, Sfx3_Stop                               ; $5095
 
+    ; The first four frames have their own step.
     cp $05                                        ; $5098
     jr c, jr_00f_5077                             ; $509A
 
+    ; After them the pitch rises by six a frame.
     inc l                                         ; $509C
     inc [hl]                                      ; $509D
     inc [hl]                                      ; $509E
@@ -5155,6 +5221,7 @@ Snd_Tick::
 ; ================================================================================================================
 ; C: same code as the Japanese Snd_Tick_RunMusic (1F:5391, 21 bytes, masked match)
 Snd_Tick_RunMusic::
+    ; The music, then the four requests cleared.
     call Snd_MusicTick                            ; $534B
     xor a                                         ; $534E
     ld [wSndSfx1], a                              ; $534F
@@ -5168,6 +5235,7 @@ Snd_Tick_RunMusic::
     ret                                           ; $535F
 
 
+    ; A new song first.
 jr_00f_5360:
     call Snd_RequestSong                          ; $5360
     jr Snd_Tick_RunMusic                          ; $5363
@@ -5874,6 +5942,7 @@ jr_00f_55aa:
 ; Takes the address of: wSndTrack4
 ; ================================================================================================================
 Jump_00f_55af:
+    ; The noise's registers, from the table of the note.
     push hl                                       ; $55AF
     ld de, wSndTrack4 + $6                        ; $55B0
     ld hl, Snd_FreqTbl + $90                      ; $55B3
@@ -5887,6 +5956,7 @@ jr_00f_55b7:
     cp $4b                                        ; $55BB
     jr nz, jr_00f_55b7                            ; $55BD
 
+    ; The channel.
     ld c, $20                                     ; $55BF
     ld hl, wSndTrack4 + $4                        ; $55C1
     ld b, $00                                     ; $55C4
@@ -5900,6 +5970,7 @@ jr_00f_55b7:
 ; Reads: wSndCurTrack, wSndTrack3
 ; ================================================================================================================
 Jump_00f_55c8:
+    ; Which channel?
 jr_00f_55c8:
     push hl                                       ; $55C8
     ld b, $00                                     ; $55C9
@@ -5910,6 +5981,7 @@ jr_00f_55c8:
     cp $02                                        ; $55D2
     jr z, jr_00f_55ef                             ; $55D4
 
+    ; Channel 3: off, then on again.
     ld c, $1a                                     ; $55D6
     ld a, [wSndTrack3 + $f]                       ; $55D8
     bit 7, a                                      ; $55DB
@@ -5931,10 +6003,12 @@ jr_00f_55e4:
     ld d, $00                                     ; $55EB
     jr jr_00f_561a                                ; $55ED
 
+    ; Channel 2.
 jr_00f_55ef:
     ld c, $16                                     ; $55EF
     jr jr_00f_560e                                ; $55F1
 
+    ; Channel 1.
 jr_00f_55f3:
     ld c, $10                                     ; $55F3
     jr jr_00f_560b                                ; $55F5
@@ -5942,10 +6016,12 @@ jr_00f_55f3:
     db $fa, $69, $d0, $fe, $01, $28, $06, $fe, $1e, $28, $02, $18, $07, $06, $33, $3e
     db $1d, $e2, $18, $02
 
+    ; No sweep.
 jr_00f_560b:
     ld a, $00                                     ; $560B
     inc c                                         ; $560D
 
+    ; The length and the volume.
 jr_00f_560e:
     inc l                                         ; $560E
     inc l                                         ; $560F
@@ -5962,6 +6038,7 @@ jr_00f_5617:
     ld a, [hl+]                                   ; $5618
     ld d, a                                       ; $5619
 
+    ; A shorter length when an effect is set.
 jr_00f_561a:
     push hl                                       ; $561A
     inc l                                         ; $561B
@@ -5982,6 +6059,7 @@ jr_00f_5623:
     bit 7, a                                      ; $562A
     jr nz, jr_00f_563c                            ; $562C
 
+    ; The registers, then the start.
     ld a, d                                       ; $562E
     or b                                          ; $562F
     ldh [c], a                                    ; $5630
@@ -5996,6 +6074,7 @@ jr_00f_5623:
     or $c0                                        ; $5639
     ldh [c], a                                    ; $563B
 
+    ; The pitch is kept.
 jr_00f_563c:
     pop hl                                        ; $563C
     dec l                                         ; $563D

@@ -193,6 +193,7 @@ jr_005_40c3:
 ; ================================================================================================================
 ; C: handler of state $01 of mode $00 (word 1 of Mode00_StateTable)
 Mode00_State01::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $40CB
     call Lcd_Off                                  ; $40CC
     ld b, BANK(Objects_ClearAll)                  ; $40CF
@@ -201,6 +202,8 @@ Mode00_State01::
     ld b, BANK(ScriptSlots_Clear)                 ; $40D7
     ld hl, ScriptSlots_Clear                      ; $40D9
     call Far_Call                                 ; $40DC
+
+    ; Tiles and map.
     call Copy_FarInline                           ; $40DF
 
     dwb Gfx_24_7400_Mode00_BootAndTitle_State01
@@ -211,6 +214,7 @@ Mode00_State01::
     dwb Gfx_31_7830_Mode00_BootAndTitle_State01
     db $00, $98, $40, $02
 
+    ; The frame callback and the LCD.
     call Serial_SetFarCallback                    ; $40F3
 
     dwb Frame_UpdateAll
@@ -219,6 +223,7 @@ Mode00_State01::
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
 
+    ; The music, then the fade in.
     push af                                       ; $4107
     ld a, MUSIC_BOOT_AND_TITLE                    ; $4108
     ld [wSndMusicReq], a                          ; $410A
@@ -243,6 +248,7 @@ Mode00_State01::
 ; ================================================================================================================
 ; C: handler of state $02 of mode $00 (word 2 of Mode00_StateTable)
 Mode00_State02::
+    ; A: a sound, and the save is erased.
     ld a, [wKeysNew]                              ; $4117
     bit PADB_A, a                                 ; $411A
     jr z, jr_005_4135                             ; $411C
@@ -260,6 +266,7 @@ Mode00_State02::
     ret                                           ; $4134
 
 
+    ; B: a sound, and the save stays.
 jr_005_4135:
     ld a, [wKeysNew]                              ; $4135
     bit PADB_B, a                                 ; $4138
@@ -414,6 +421,7 @@ jr_005_41ed:
 ; ================================================================================================================
 ; C: handler of state $04 of mode $00 (word 4 of Mode00_StateTable)
 Mode00_State04::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $41F6
     call Lcd_Off                                  ; $41F7
     ld b, BANK(Objects_ClearAll)                  ; $41FA
@@ -422,6 +430,8 @@ Mode00_State04::
     ld b, BANK(ScriptSlots_Clear)                 ; $4202
     ld hl, ScriptSlots_Clear                      ; $4204
     call Far_Call                                 ; $4207
+
+    ; Tiles and map.
     call Copy_FarInline                           ; $420A
 
     dwb Gfx_1E_7800_Mode00_BootAndTitle_State04
@@ -432,6 +442,7 @@ Mode00_State04::
     dwb Gfx_31_6770_Mode00_BootAndTitle_State04
     db $00, $98, $40, $02
 
+    ; The frame callback and the LCD.
     call Serial_SetFarCallback                    ; $421E
 
     dwb Frame_UpdateAll
@@ -440,12 +451,15 @@ Mode00_State04::
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
 
+    ; Every menu starts from its first item.
     xor a                                         ; $4232
     ld [wMode01_State02_D8F5], a                  ; $4233
     ld [wMode01_State05_D8F6], a                  ; $4236
     ld [wMode03_State02_D8F7], a                  ; $4239
     ld [wMode04_State01_D8F8], a                  ; $423C
     ld [wMode0B_State02_D8F9], a                  ; $423F
+
+    ; The music, then the fade in.
     push af                                       ; $4242
     ld a, MUSIC_BOOT_AND_TITLE                    ; $4243
     ld [wSndMusicReq], a                          ; $4245
@@ -490,6 +504,7 @@ Mode00_State05::
 ; ================================================================================================================
 ; C: handler of state $06 of mode $00 (word 6 of Mode00_StateTable)
 Mode00_State06::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $4265
     call Lcd_Off                                  ; $4266
     ld b, BANK(Objects_ClearAll)                  ; $4269
@@ -498,6 +513,8 @@ Mode00_State06::
     ld b, BANK(ScriptSlots_Clear)                 ; $4271
     ld hl, ScriptSlots_Clear                      ; $4273
     call Far_Call                                 ; $4276
+
+    ; Tiles and map.
     call Copy_FarInline                           ; $4279
 
     dwb Gfx_15_5800_Mode00_BootAndTitle_State00
@@ -513,6 +530,7 @@ Mode00_State06::
     dwb Map_2E_7E40_Mode00_BootAndTitle_State06
     db $80, $98, $c0, $01
 
+    ; The frame callback and the LCD.
     call Serial_SetFarCallback                    ; $4297
 
     dwb Frame_UpdateAll
@@ -521,6 +539,7 @@ Mode00_State06::
 
     db $87, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00, $01
 
+    ; The title music, then the fade in.
     push af                                       ; $42AB
     ld a, MUSIC_BOOT_AND_TITLE_00_06              ; $42AC
     ld [wSndMusicReq], a                          ; $42AE
@@ -1326,6 +1345,7 @@ jr_005_46ad:
 ; ================================================================================================================
 ; C: handler of state $03 of mode $01 (word 3 of Mode01_StateTable)
 Mode01_State03::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $46AE
     call Lcd_Off                                  ; $46AF
     call Oam_ClearShadow                          ; $46B2
@@ -1335,6 +1355,8 @@ Mode01_State03::
     ld b, BANK(ScriptSlots_Clear)                 ; $46BD
     ld hl, ScriptSlots_Clear                      ; $46BF
     call Far_Call                                 ; $46C2
+
+    ; The main menu's tiles and map.
     call Copy_FarInline                           ; $46C5
 
     dwb Gfx_17_5800_Mode01_MainMenu_State00
@@ -1345,6 +1367,7 @@ Mode01_State03::
     dwb Map_31_7A70_Mode01_MainMenu_State00
     db $00, $98, $40, $02
 
+    ; The window over it, the cursor where it was.
     ld a, [wMode01_State05_D8F6]                  ; $46D9
     ld [wMenu07_CursorUpdate_D8F4], a             ; $46DC
     ld de, Map_26_6A00_Mode01_MainMenu_State05    ; $46DF
@@ -1352,6 +1375,8 @@ Mode01_State03::
     ld hl, $9860                                  ; $46E4
     ld bc, $0180                                  ; $46E7
     call Copy_FarDEtoHL                           ; $46EA
+
+    ; The frame callback, the LCD and the key repeat.
     call Serial_SetFarCallback                    ; $46ED
 
     dwb Frame_UpdateAll
@@ -1370,11 +1395,15 @@ Mode01_State03::
     ld b, BANK(ScriptSlots_Clear)                 ; $470E
     ld hl, ScriptSlots_Clear                      ; $4710
     call Far_Call                                 ; $4713
+
+    ; The window's objects and the music.
     ld de, ObjScript_02_4E39_Mode01_MainMenu_State03 ; $4716
     call Object_Create                            ; $4719
     push af                                       ; $471C
     ld a, MUSIC_MAIN_MENU                         ; $471D
     ld [wSndMusicReq], a                          ; $471F
+
+    ; The fade in.
     pop af                                        ; $4722
     ld b, MODE_MAIN_MENU                          ; $4723
     ld c, STATE_01_OPTION_MENU_NAME_RECORD_BOOK   ; $4725
@@ -1396,6 +1425,7 @@ Mode01_State03::
 ; ================================================================================================================
 ; C: handler of state $04 of mode $01 (word 4 of Mode01_StateTable)
 Mode01_State04::
+    ; Objects and scripts cleared.
     call Oam_ClearShadow                          ; $472C
     ld b, BANK(Objects_ClearAll)                  ; $472F
     ld hl, Objects_ClearAll                       ; $4731
@@ -1407,6 +1437,7 @@ Mode01_State04::
 
     dw $0a28
 
+    ; The cursor where it was, and the two objects of the window.
     ld a, [wMode01_State05_D8F6]                  ; $4744
     ld [wMenu07_CursorUpdate_D8F4], a             ; $4747
     ld de, ObjScript_02_4E39_Mode01_MainMenu_State03 + $6 ; $474A
@@ -1506,6 +1537,7 @@ jr_005_47b0:
 ; ================================================================================================================
 ; C: handler of state $06 of mode $01 (word 6 of Mode01_StateTable)
 Mode01_State06::
+    ; The window has closed: the cursor is kept.
     ld a, [wObjResult]                            ; $47B1
     bit 0, a                                      ; $47B4
     jr z, jr_005_47cb                             ; $47B6
@@ -1514,6 +1546,8 @@ Mode01_State06::
     ld [wMode01_State05_D8F6], a                  ; $47BB
     xor a                                         ; $47BE
     ld [wObjResult], a                            ; $47BF
+
+    ; The next mode and state, without a fade.
     ldh a, [hMenuMode]                            ; $47C2
     ldh [hMode], a                                ; $47C4
     ldh a, [hMenuState]                           ; $47C6
@@ -1575,6 +1609,7 @@ Mode01_StateTable::
 ; follows; called only by Mode02_State0C, a state nothing enters (no store of state $0C for mode $02, no ModeState_Set
 ; / inline / saved return with (2, $0C): byte search of the ROM)
 Unused_TakePhotos_SetPlaneMasks::
+    ; The row of five bytes.
     ld c, a                                       ; $47E5
     sla a                                         ; $47E6
     sla a                                         ; $47E8
@@ -1585,6 +1620,8 @@ Unused_TakePhotos_SetPlaneMasks::
     add hl, bc                                    ; $47F1
     ld a, [hl+]                                   ; $47F2
     ldh [hUnused_TakePhotos_SetPlaneMasks_FFAE], a ; $47F3
+
+    ; Copied to the five masks.
     ld a, [hl+]                                   ; $47F5
     ldh [hUnused_TakePhotos_SetPlaneMasks_FFAF], a ; $47F6
     ld a, [hl+]                                   ; $47F8
@@ -1870,6 +1907,7 @@ jr_005_4ac7:
 ; ================================================================================================================
 ; C: handler of state $05 of mode $02 (word 5 of Mode02_StateTable)
 Mode02_State05::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $4AEA
     call Lcd_Off                                  ; $4AEB
     call Oam_ClearShadow                          ; $4AEE
@@ -1879,6 +1917,8 @@ Mode02_State05::
     ld b, BANK(ScriptSlots_Clear)                 ; $4AF9
     ld hl, ScriptSlots_Clear                      ; $4AFB
     call Far_Call                                 ; $4AFE
+
+    ; The picture from before the print, in its two parts.
     ld de, wMode0B_State04_D400                   ; $4B01
     ld hl, $c000                                  ; $4B04
     ld bc, $0200                                  ; $4B07
@@ -1904,6 +1944,7 @@ Mode02_State05::
 ; ================================================================================================================
 ; C: handler of state $04 of mode $02 (word 4 of Mode02_StateTable)
 Mode02_State04::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $4B1B
     call Lcd_Off                                  ; $4B1C
     call Oam_ClearShadow                          ; $4B1F
@@ -1914,6 +1955,7 @@ Mode02_State04::
     ld hl, ScriptSlots_Clear                      ; $4B2C
     call Far_Call                                 ; $4B2F
 
+    ; Tiles, map and the picture.
 jr_005_4b32:
     call Copy_FarInline                           ; $4B32
 
@@ -1933,6 +1975,7 @@ jr_005_4b32:
 
     db $00, $c8, $00, $00, $80, $00, $06
 
+    ; The music and the LCD.
     call Stat_SetTileToggleAt4F                   ; $4B5A
     push af                                       ; $4B5D
     ld a, MUSIC_TAKE_PHOTOS                       ; $4B5E
@@ -1942,11 +1985,13 @@ jr_005_4b32:
 
     db $83, $e4, $d0, $e4, $10, $10, $00, $00, $ff, $40, $03
 
+    ; The frame's objects and the key repeat.
     call TakePhotos_PlaceFrameObjects             ; $4B72
     call Keys_SetRepeatInline                     ; $4B75
 
     dw $0a14
 
+    ; The frame, then the fade in.
     ei                                            ; $4B7A
     ld a, [wMode06_State00_D931]                  ; $4B7B
     call FrameRec_LoadDefault                     ; $4B7E
@@ -2198,6 +2243,7 @@ jr_005_4cc2:
 ; ================================================================================================================
 ; C: handler of state $09 of mode $02 (word 9 of Mode02_StateTable)
 Mode02_State09::
+    ; The overlay's frame and tiles.
     ld a, $21                                     ; $4CC3
     call FrameRec_LoadDefault                     ; $4CC5
     ld de, Gfx_23_7950_Mode02_TakePhotos_State01  ; $4CC8
@@ -2205,6 +2251,8 @@ Mode02_State09::
     ld hl, $8c00                                  ; $4CCD
     ld bc, $0300                                  ; $4CD0
     call Vram_CopyHBlankFar                       ; $4CD3
+
+    ; The key repeat and the two cursors.
     call Keys_SetRepeatInline                     ; $4CD6
 
     dw $0a14
@@ -2213,6 +2261,8 @@ Mode02_State09::
     call Object_Create                            ; $4CDE
     ld de, ObjScript_02_5F2E_Mode02_TakePhotos_State01 + $8 ; $4CE1
     call Object_Create                            ; $4CE4
+
+    ; The overlay's callback, then state 1.
     di                                            ; $4CE7
     call Serial_SetFarCallback                    ; $4CE8
 
@@ -2487,16 +2537,21 @@ jr_005_4f06:
 ; C: $D8FF-$D902 = $FF, $D903-$D906 = 1, $D92D-$D92E = $41CE (a pointer); runs on its screen (02:01) in the core
 ; replays (port/entry_modes_kitty.csv); code read
 TakePhotos_ResetFrameState::
+    ; The four channels before their first image.
     ld a, $ff                                     ; $4F07
     ld [wFrameAnim_StepA_D8FF], a                 ; $4F09
     ld [wFrameAnim_StepB_D900], a                 ; $4F0C
     ld [wFrameAnim_StepC_D901], a                 ; $4F0F
     ld [wFrameAnim_StepD_D902], a                 ; $4F12
+
+    ; The first step comes on the next frame.
     ld a, $01                                     ; $4F15
     ld [wFrameAnim_StepA_D903], a                 ; $4F17
     ld [wFrameAnim_StepB_D904], a                 ; $4F1A
     ld [wFrameAnim_StepC_D905], a                 ; $4F1D
     ld [wFrameAnim_StepD_D906], a                 ; $4F20
+
+    ; The table of the corner pieces.
     ld a, FrameCorner_Draw_Tbl41CE & $FF          ; $4F23
     ld [wTakePhotos_ResetFrameState_D92D], a      ; $4F25
     ld a, (FrameCorner_Draw_Tbl41CE >> 8) & $FF   ; $4F28
@@ -3070,6 +3125,7 @@ jr_005_51e2:
 ; ================================================================================================================
 ; C: handler of state $0D of mode $02 (word 13 of Mode02_StateTable)
 Mode02_State0D::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $51E5
     call Lcd_Off                                  ; $51E6
     call Oam_ClearShadow                          ; $51E9
@@ -3084,6 +3140,7 @@ Mode02_State0D::
 
     dwb Bank05_FrameUpdate
 
+    ; The music and the LCD.
     push af                                       ; $5205
     ld a, MUSIC_TAKE_PHOTOS_02_0D                 ; $5206
     ld [wSndMusicReq], a                          ; $5208
@@ -3092,6 +3149,7 @@ Mode02_State0D::
 
     db $87, $e4, $d0, $e4, $10, $10, $00, $00, $ff, $40, $03
 
+    ; Photo 1 on the screen.
     ld a, $01                                     ; $521A
     ld b, BANK(Photo_FindSlotA)                   ; $521C
     ld hl, Photo_FindSlotA                        ; $521E
@@ -3099,12 +3157,16 @@ Mode02_State0D::
     ld b, BANK(Photo_LoadToVram)                  ; $5224
     ld hl, Photo_LoadToVram                       ; $5226
     call Far_CallKeepA                            ; $5229
+
+    ; Its frame and the question.
     ld a, $24                                     ; $522C
     call FrameRec_LoadDefault                     ; $522E
     ld a, $01                                     ; $5231
     ld b, BANK(KeyPrompt_LoadSounds)              ; $5233
     ld hl, KeyPrompt_LoadSounds                   ; $5235
     call Far_CallKeepA                            ; $5238
+
+    ; The fade in.
     ld b, MODE_TAKE_PHOTOS                        ; $523B
     ld c, $0e                                     ; $523D
     call Fade_GoTo                                ; $523F
@@ -3451,6 +3513,7 @@ Stamp_LoadWindowMapDefault::
 ; C: tiles of stamp [$D998 + $D996] (00:0C25 multiply) from bank [$D9C8] into $8A00, length [$D9D2]; runs on its
 ; screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
 Stamp_LoadPageTiles::
+    ; The number of the stamp times the size of a page.
     ld a, [wStamp_LoadPageTiles_D9D4]             ; $54F8
     ld c, a                                       ; $54FB
     ld a, [wStamp_LoadPageTiles_D9D5]             ; $54FC
@@ -3462,6 +3525,8 @@ Stamp_LoadPageTiles::
     add hl, de                                    ; $5509
     ld a, [hl]                                    ; $550A
     call Mul_8x16                                 ; $550B
+
+    ; From the start of the category, to $8A00.
     ld a, [wStamp_SelectCategory_D9C6]            ; $550E
     ld e, a                                       ; $5511
     ld a, [wStamp_LoadPageTiles_D9C7]             ; $5512
@@ -3492,6 +3557,7 @@ Stamp_LoadPageTiles::
 ; C: two blocks of $60 bytes from [$D9E2] and [$D9E4] (bank $0D) into $8600 and $8660; runs on its screen (05:06) in
 ; the core replays (port/entry_modes_kitty.csv); code read
 Stamp_LoadSmallTiles::
+    ; The first six tiles.
     ld a, [wStamp_LoadSmallTiles_D9E2]            ; $552D
     ld e, a                                       ; $5530
     ld a, [wStamp_LoadSmallTiles_D9E3]            ; $5531
@@ -3500,6 +3566,8 @@ Stamp_LoadSmallTiles::
     ld bc, $0060                                  ; $5538
     ld a, $0d                                     ; $553B
     call Vram_CopyHBlankFar                       ; $553D
+
+    ; The six others.
     ld a, [wStamp_LoadSmallTiles_D9E4]            ; $5540
     ld e, a                                       ; $5543
     ld a, [wStamp_LoadSmallTiles_D9E5]            ; $5544
@@ -3525,6 +3593,7 @@ Stamp_LoadSmallTiles::
 ; C: clears the four stamp buffers (00:01F2 x4), loads graphics and mask (05:559C, 05:55E2), Stamp_BuildGraphicsLayer,
 ; Stamp_BuildMaskLayer, Stamp_MirrorIfFlagged, then copies $C000 to $8A00 and $C1E0 to $8C00
 Stamp_LoadSelected::
+    ; The four work buffers cleared.
     call Mem_ZeroInline                           ; $5556
 
     db $00, $c0, $e0, $01
@@ -3541,11 +3610,16 @@ Stamp_LoadSelected::
 
     db $a0, $c5, $f0, $00
 
+    ; The drawing and the mask, laid out as 2bpp tiles.
     call Stamp_LoadGfx                            ; $5572
     call Stamp_LoadMask                           ; $5575
     call Stamp_BuildGraphicsLayer                 ; $5578
+
+    ; Mirrored if asked.
     call Stamp_BuildMaskLayer                     ; $557B
     call Stamp_MirrorIfFlagged                    ; $557E
+
+    ; The drawing, then the mask, into VRAM.
     ld de, $c000                                  ; $5581
     ld hl, $8a00                                  ; $5584
     ld bc, $01e0                                  ; $5587
@@ -3571,6 +3645,7 @@ Stamp_LoadSelected::
 ; ================================================================================================================
 ; C: the graphics of stamp [$D998 + $D996] from bank [$D9C8], offset [$D9C6], into $C3C0 (Copy_FarDEtoHL)
 Stamp_LoadGfx::
+    ; The number of the stamp times the size of a page.
     ld a, [wStamp_LoadPageTiles_D9D4]             ; $559C
     ld c, a                                       ; $559F
     ld a, [wStamp_LoadPageTiles_D9D5]             ; $55A0
@@ -3582,6 +3657,8 @@ Stamp_LoadGfx::
     add hl, de                                    ; $55AD
     ld a, [hl]                                    ; $55AE
     call Mul_8x16                                 ; $55AF
+
+    ; Plus the chosen size of the stamp.
     ld e, l                                       ; $55B2
     ld d, h                                       ; $55B3
     ld a, [wStamp_LoadMask_D9D6]                  ; $55B4
@@ -3591,6 +3668,8 @@ Stamp_LoadGfx::
     ld a, [wStamp_CursorUpdate_D9A8]              ; $55BC
     sub $02                                       ; $55BF
     call Mul_8x16                                 ; $55C1
+
+    ; From the start of the category, to $C3C0.
     add hl, de                                    ; $55C4
     ld a, [wStamp_SelectCategory_D9C6]            ; $55C5
     ld e, a                                       ; $55C8
@@ -4469,6 +4548,7 @@ jr_005_5969:
 ; Takes the address of: wStamp_CursorUpdate_D998
 ; ================================================================================================================
 Jump_005_596a:
+    ; The last stamp of the category: nothing.
     ld a, [wStamp_CursorUpdate_D9C9]              ; $596A
     ld e, a                                       ; $596D
     ld hl, wStamp_CursorUpdate_D998               ; $596E
@@ -4481,8 +4561,10 @@ Jump_005_596a:
     cp e                                          ; $597A
     jr z, jr_005_5969                             ; $597B
 
+    ; The next one.
     ld [hl], a                                    ; $597D
 
+    ; A sound, the category's data and the page of tiles.
 jr_005_597e:
     push af                                       ; $597E
     ld a, SFX1_20                                 ; $597F
@@ -4563,9 +4645,12 @@ jr_005_59be:
 ; Takes the address of: wStamp_CursorUpdate_D998, wStamp_ObjPlaceOnStart_D993, wStamp_ObjPlaceOnStart_D9B1
 ; ================================================================================================================
 Jump_005_59e1:
+    ; A sound.
     push af                                       ; $59E1
     ld a, SFX1_31                                 ; $59E2
     ld [wSndSfx1], a                              ; $59E4
+
+    ; The choices kept when the list was opened come back.
     pop af                                        ; $59E7
     ld a, [wStamp_ObjPlaceOnStart_D9AF]           ; $59E8
     ld [wStamp_CursorUpdate_D996], a              ; $59EB
@@ -4575,11 +4660,15 @@ Jump_005_59e1:
     ld hl, wStamp_CursorUpdate_D998               ; $59F7
     ld bc, $0010                                  ; $59FA
     call Copy_DEtoHL                              ; $59FD
+
+    ; The size too, and the category's data.
     ld a, [wStamp_ObjPlaceOnStart_D9C1]           ; $5A00
     ld [wStamp_CursorUpdate_D9A8], a              ; $5A03
     ld b, BANK(Stamp_SelectCategory)              ; $5A06
     ld hl, Stamp_SelectCategory                   ; $5A08
     call Far_Call                                 ; $5A0B
+
+    ; The list is closed.
     ld hl, wStamp_ObjPlaceOnStart_D993            ; $5A0E
     res 0, [hl]                                   ; $5A11
     ret                                           ; $5A13
@@ -4613,12 +4702,15 @@ Stamp_CursorUpdate_Tbl5A14::
 ; C: $D9F1-$D9F5 from the stamp position and size ($D9AB-$D9AE) and the buffer $C3C0, before Stamp_BlitOnPhoto; runs
 ; on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
 Stamp_SetBlitArea::
+    ; Twice the half width; the left edge.
     ldh a, [hRomBankShadow]                       ; $5E5A
     push af                                       ; $5E5C
     ld a, [wStamp_ObjPlaceOnStart_D9AD]           ; $5E5D
     ld b, a                                       ; $5E60
     sla a                                         ; $5E61
     ld [wStamp_SetShiftMasks_D9F1], a             ; $5E63
+
+    ; Twice the half height; the top edge.
     ld a, [wStamp_ObjPlaceOnStart_D9AB]           ; $5E66
     sub b                                         ; $5E69
     ld b, a                                       ; $5E6A
@@ -4626,6 +4718,8 @@ Stamp_SetBlitArea::
     ld c, a                                       ; $5E6E
     sla a                                         ; $5E6F
     ld [wStamp_SetBlitArea_D9F2], a               ; $5E71
+
+    ; The drawing at $C3C0, the mask at $C5A0, both in bank 0.
     ld a, [wStamp_ObjPlaceOnStart_D9AC]           ; $5E74
     sub c                                         ; $5E77
     ld c, a                                       ; $5E78
@@ -4639,9 +4733,13 @@ Stamp_SetBlitArea::
     ld [wBlit_MaskPass_SrcB_D9F6], a              ; $5E8A
     ld a, $c5                                     ; $5E8D
     ld [wBlit_MaskPass_SrcB_D9F7], a              ; $5E8F
+
+    ; The stamp put on the photo.
     ld a, $00                                     ; $5E92
     ld [wBlit_MaskPass_SrcB_D9F8], a              ; $5E94
     call Stamp_BlitOnPhoto                        ; $5E97
+
+    ; The bank again.
     pop af                                        ; $5E9A
     ldh [hRomBankShadow], a                       ; $5E9B
     ld [$2100], a                                 ; $5E9D
@@ -4662,9 +4760,12 @@ Stamp_SetBlitArea::
 ; C: Blit_BuildPatchList, the shift masks (05:5F29), Blit_MaskPass_SrcA or _SrcB by $D9E1 bit 7, 00:2BB9,
 ; Blit_ApplyPatchList; first run in mode $05 state $06 (core)
 Stamp_BlitOnPhoto::
+    ; The list of the photo's tiles under the stamp, and the shift masks.
     call Blit_BuildPatchList                      ; $5EA3
     push bc                                       ; $5EA6
     call Stamp_SetShiftMasks                      ; $5EA7
+
+    ; The mask pass, by the mirror flag.
     ld a, [wStamp_MirrorIfFlagged_D9E1]           ; $5EAA
     and $80                                       ; $5EAD
     jr nz, jr_005_5eb6                            ; $5EAF
@@ -4675,6 +4776,7 @@ Stamp_BlitOnPhoto::
 jr_005_5eb6:
     call Blit_MaskPass_SrcA                       ; $5EB6
 
+    ; The drawing, then the tiles back into the photo.
 jr_005_5eb9:
     call Stamp_BlitFromD9F3                       ; $5EB9
     pop bc                                        ; $5EBC
@@ -5086,6 +5188,7 @@ Mode05_State06::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $05 (word 1 of Mode05_StateTable)
 Mode05_State01::
+    ; The list is open, or no B: back to stamping.
     ld a, [wStamp_ObjPlaceOnStart_D993]           ; $607B
     bit 1, a                                      ; $607E
     jr nz, jr_005_60ab                            ; $6080
@@ -5094,10 +5197,12 @@ Mode05_State01::
     bit PADB_B, a                                 ; $6085
     jr z, jr_005_60ab                             ; $6087
 
+    ; Has a stamp been put on the photo?
     ld a, [wStamp_ObjPlaceOnStart_D993]           ; $6089
     bit 2, a                                      ; $608C
     jr z, jr_005_609c                             ; $608E
 
+    ; Yes: a sound, then the question.
     push af                                       ; $6090
     ld a, SFX1_35                                 ; $6091
     ld [wSndSfx1], a                              ; $6093
@@ -5107,6 +5212,7 @@ Mode05_State01::
     ret                                           ; $609B
 
 
+    ; No: a sound and the album.
 jr_005_609c:
     push af                                       ; $609C
     ld a, SFX3_09                                 ; $609D
@@ -5164,6 +5270,7 @@ Mode05_State02::
 ; ================================================================================================================
 ; C: handler of state $03 of mode $05 (word 3 of Mode05_StateTable)
 Mode05_State03::
+    ; Yes: the save opens.
     ld a, [wMode06_State0A_D8DF]                  ; $60C4
     bit 0, a                                      ; $60C7
     jr z, jr_005_610e                             ; $60C9
@@ -5172,6 +5279,8 @@ Mode05_State03::
     ld hl, wMode06_State0A_D896                   ; $60CC
     set 0, [hl]                                   ; $60CF
     pop hl                                        ; $60D1
+
+    ; No stamp left to keep; the picture back from VRAM.
     ld hl, wStamp_ObjPlaceOnStart_D993            ; $60D2
     res 2, [hl]                                   ; $60D5
     ld de, $9000                                  ; $60D7
@@ -5182,6 +5291,8 @@ Mode05_State03::
     ld hl, $c800                                  ; $60E6
     ld bc, $0180                                  ; $60E9
     call Vram_CopyBytesSafe                       ; $60EC
+
+    ; Checksum, thumbnail, and the photo stored.
     ld b, BANK(Sram_ComputeImageChecksums)        ; $60EF
     ld hl, Sram_ComputeImageChecksums             ; $60F1
     call Far_Call                                 ; $60F4
@@ -5189,6 +5300,8 @@ Mode05_State03::
     ld b, BANK(Photo_StoreCurrent)                ; $60FA
     ld hl, Photo_StoreCurrent                     ; $60FC
     call Far_Call                                 ; $60FF
+
+    ; The save closes; the next question.
     push hl                                       ; $6102
     ld hl, wMode06_State0A_D896                   ; $6103
     res 0, [hl]                                   ; $6106
@@ -5198,6 +5311,7 @@ Mode05_State03::
     ret                                           ; $610D
 
 
+    ; No: the next question at once.
 jr_005_610e:
     ld a, [wMode06_State0A_D8DF]                  ; $610E
     bit 1, a                                      ; $6111
@@ -5250,6 +5364,7 @@ Mode05_State04::
 ; ================================================================================================================
 ; C: handler of state $05 of mode $05 (word 5 of Mode05_StateTable)
 Mode05_State05::
+    ; Yes: the album.
     ld a, [wMode06_State0A_D8DF]                  ; $612F
     bit 0, a                                      ; $6132
     jr z, jr_005_613e                             ; $6134
@@ -5260,6 +5375,7 @@ Mode05_State05::
     ret                                           ; $613D
 
 
+    ; No: the stamp window's tiles.
 jr_005_613e:
     ld a, [wMode06_State0A_D8DF]                  ; $613E
     bit 1, a                                      ; $6141
@@ -5272,6 +5388,8 @@ jr_005_613e:
     ld hl, $8800                                  ; $614F
     ld bc, $0200                                  ; $6152
     call Vram_CopyHBlankFar                       ; $6155
+
+    ; The chosen stamp again, then back to stamping.
     ld b, BANK(Stamp_LoadSelected)                ; $6158
     ld hl, Stamp_LoadSelected                     ; $615A
     call Far_Call                                 ; $615D
@@ -5438,6 +5556,7 @@ jr_005_622b:
 ;     wAlbumText_CursorUpdate_D991, wAlbumText_ObjPosFromD990, wSndSfx1
 ; ================================================================================================================
 Jump_005_625d:
+    ; The entry of the key, eight bytes, in the table of the direction pressed.
 jr_005_625d:
     ld bc, Mode05_StateTable + $18                ; $625D
     ld a, [wAlbumText_CursorUpdate_D98F]          ; $6260
@@ -5452,6 +5571,8 @@ jr_005_625d:
     add hl, bc                                    ; $6272
     add hl, de                                    ; $6273
     ld a, [hl]                                    ; $6274
+
+    ; $F8 and $F9 change the page, $FF: nothing on that side.
     cp $f8                                        ; $6275
     jp z, Jump_005_62be                           ; $6277
 
@@ -5461,6 +5582,7 @@ jr_005_625d:
     cp $ff                                        ; $627F
     jr z, jr_005_62bd                             ; $6281
 
+    ; The cursor and its position.
     ld [wAlbumText_CursorUpdate_D98F], a          ; $6283
     ld l, a                                       ; $6286
     ld h, $00                                     ; $6287
@@ -5477,6 +5599,8 @@ jr_005_625d:
     ld a, [hl+]                                   ; $629C
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $629D
     ld [wAlbumText_CursorUpdate_D991], a          ; $629F
+
+    ; The cursor's script for this key.
     ld bc, $0004                                  ; $62A2
     add hl, bc                                    ; $62A5
     ld a, [hl]                                    ; $62A6
@@ -5489,6 +5613,8 @@ jr_005_625d:
     ld e, a                                       ; $62B1
     ld d, [hl]                                    ; $62B2
     call Call_000_2205                            ; $62B3
+
+    ; A sound.
     push af                                       ; $62B6
     ld a, SFX1_20                                 ; $62B7
     ld [wSndSfx1], a                              ; $62B9
@@ -5533,9 +5659,12 @@ jr_005_62d2:
 ; Writes: wAlbumText_CursorUpdate_D992, wSndSfx1
 ; ================================================================================================================
 Jump_005_62d3:
+    ; A sound.
     push af                                       ; $62D3
     ld a, SFX1_20                                 ; $62D4
     ld [wSndSfx1], a                              ; $62D6
+
+    ; The next page of the keyboard, up to $2F.
     pop af                                        ; $62D9
     ld a, [wAlbumText_CursorUpdate_D992]          ; $62DA
     inc a                                         ; $62DD
@@ -5544,6 +5673,7 @@ Jump_005_62d3:
 
     ld [wAlbumText_CursorUpdate_D992], a          ; $62E2
 
+    ; Its glyphs.
 jr_005_62e5:
     ld b, BANK(Text_LoadBigGlyphPage)             ; $62E5
     ld hl, Text_LoadBigGlyphPage                  ; $62E7
@@ -5670,10 +5800,12 @@ jr_005_6366:
 ; Takes the address of: wSlotTagComment
 ; ================================================================================================================
 Jump_005_6367:
+    ; The last character: nothing to push.
     ld a, [wAlbumText_CursorUpdate_D98C]          ; $6367
     cp $1a                                        ; $636A
     jr z, jr_005_6388                             ; $636C
 
+    ; A sound; the text after the cursor moves one place to the right.
     push af                                       ; $636E
     ld a, SFX4_12                                 ; $636F
     ld [wSndSfx4], a                              ; $6371
@@ -5692,6 +5824,7 @@ jr_005_637d:
     cp c                                          ; $6385
     jr nz, jr_005_637d                            ; $6386
 
+    ; A blank at the cursor, and the line drawn again.
 jr_005_6388:
     ld a, $00                                     ; $6388
     call Text_PutCharAtCursor                     ; $638A
@@ -5712,10 +5845,12 @@ jr_005_6388:
 ; Takes the address of: wSlotTagComment
 ; ================================================================================================================
 Jump_005_6396:
+    ; The last character: only itself.
     ld a, [wAlbumText_CursorUpdate_D98C]          ; $6396
     cp $1a                                        ; $6399
     jr z, jr_005_63b8                             ; $639B
 
+    ; A sound; the text after the cursor moves one place to the left.
     push af                                       ; $639D
     ld a, SFX4_0C                                 ; $639E
     ld [wSndSfx4], a                              ; $63A0
@@ -5738,6 +5873,7 @@ jr_005_63af:
     cp c                                          ; $63B5
     jr nz, jr_005_63af                            ; $63B6
 
+    ; A blank at the end, and the line drawn again.
 jr_005_63b8:
     ld c, $1a                                     ; $63B8
     ld a, $00                                     ; $63BA
@@ -5820,6 +5956,7 @@ jr_005_63eb:
 ; ================================================================================================================
 ; C: DE = $4000 + 32 x A: an 8x16 glyph of bank $12
 Text_SmallGlyphAddr::
+    ; The number times 32.
     swap a                                        ; $63EC
     push af                                       ; $63EE
     and $f0                                       ; $63EF
@@ -5829,6 +5966,8 @@ Text_SmallGlyphAddr::
     ld b, a                                       ; $63F5
     sla c                                         ; $63F6
     rl b                                          ; $63F8
+
+    ; From the start of the font.
     ld hl, Font8x16Thin_Bank12                    ; $63FA
     add hl, bc                                    ; $63FD
     ld e, l                                       ; $63FE
@@ -5847,10 +5986,12 @@ Text_SmallGlyphAddr::
 ; ================================================================================================================
 ; C: the 30 bytes at $DA67 as 8x16 glyphs of bank $12 into tiles $8100 (Vram_CopyHBlankFar)
 Text_DrawSmallLine::
+    ; The 30 characters.
     ld hl, wSlotTagComment                        ; $6401
     ld de, $8100                                  ; $6404
     ld b, $1e                                     ; $6407
 
+    ; Each one's glyph, two tiles.
 jr_005_6409:
     push bc                                       ; $6409
     ld a, [hl+]                                   ; $640A
@@ -5881,6 +6022,7 @@ jr_005_6409:
 ; ================================================================================================================
 ; C: DE = $4000 + 64 x A: a 16x16 glyph of bank $09 (Font16x16_Bank09)
 Text_BigGlyphAddr::
+    ; The number times 64.
     swap a                                        ; $6424
     push af                                       ; $6426
     and $f0                                       ; $6427
@@ -5892,6 +6034,8 @@ Text_BigGlyphAddr::
     rl b                                          ; $6430
     sla c                                         ; $6432
     rl b                                          ; $6434
+
+    ; From the start of the font.
     ld hl, Font16x16_Bank09                       ; $6436
     add hl, bc                                    ; $6439
     ld e, l                                       ; $643A
@@ -5913,6 +6057,7 @@ Text_BigGlyphAddr::
 ; C: the 27 characters at $DA67 as 16x16 glyphs of bank $09 into $9000, or into $C000 in mode $06 (printing);
 ; Copy_FarDEtoHL
 Text_CopyBigLine::
+    ; To the print buffer when printing, to VRAM otherwise.
     ld hl, wSlotTagComment                        ; $643D
     ldh a, [hMode]                                ; $6440
     cp MODE_PRINTING                              ; $6442
@@ -5924,6 +6069,7 @@ Text_CopyBigLine::
 jr_005_644b:
     ld de, $9000                                  ; $644B
 
+    ; The 27 characters, four tiles each.
 jr_005_644e:
     ld b, $1b                                     ; $644E
 
@@ -5960,6 +6106,7 @@ jr_005_6450:
 ; ================================================================================================================
 ; C: 05:643D through Vram_CopyHBlankFar
 Text_CopyBigLineVram::
+    ; To the print buffer when printing, to VRAM otherwise.
     ld hl, wSlotTagComment                        ; $646B
     ldh a, [hMode]                                ; $646E
     cp MODE_PRINTING                              ; $6470
@@ -5971,6 +6118,7 @@ Text_CopyBigLineVram::
 jr_005_6479:
     ld de, $9000                                  ; $6479
 
+    ; The 27 characters, four tiles each.
 jr_005_647c:
     ld b, $1b                                     ; $647C
 
@@ -6007,6 +6155,7 @@ jr_005_647e:
 ; ================================================================================================================
 ; C: the 16x16 glyph of the character at the cursor ($DA67 + [$D98C]) into $9000 + 64 x cursor
 Text_DrawBigCharAtCursor::
+    ; The glyph of the character at the cursor.
     ld a, [wAlbumText_CursorUpdate_D98C]          ; $6499
     ld c, a                                       ; $649C
     ld b, $00                                     ; $649D
@@ -6015,6 +6164,8 @@ Text_DrawBigCharAtCursor::
     ld a, [hl+]                                   ; $64A3
     dec a                                         ; $64A4
     call Text_BigGlyphAddr                        ; $64A5
+
+    ; Its place in VRAM: 64 bytes a character.
     ld a, [wAlbumText_CursorUpdate_D98C]          ; $64A8
     ld l, a                                       ; $64AB
     ld h, $00                                     ; $64AC
@@ -6048,6 +6199,7 @@ Text_DrawBigCharAtCursor::
 ; ================================================================================================================
 ; C: DE = 0C:7B40 + 16 x (low nibble of $DA60[A]); $B gives 0
 Digits_LowNibbleTileAddr::
+    ; The low digit; $B, the blank, is drawn as 0.
     push hl                                       ; $64D5
     ld c, a                                       ; $64D6
     ld b, $00                                     ; $64D7
@@ -6061,6 +6213,7 @@ Digits_LowNibbleTileAddr::
 
     xor a                                         ; $64E6
 
+    ; Its tile.
 jr_005_64e7:
     ld c, a                                       ; $64E7
     ld b, $00                                     ; $64E8
@@ -6082,6 +6235,7 @@ jr_005_64e7:
 ; ================================================================================================================
 ; C: DE = 0C:7B40 + (high nibble of $DA60[A]) x 16; $B gives 0
 Digits_HighNibbleTileAddr::
+    ; The high digit; $B, the blank, is drawn as 0.
     push hl                                       ; $64F2
     ld c, a                                       ; $64F3
     ld b, $00                                     ; $64F4
@@ -6094,6 +6248,7 @@ Digits_HighNibbleTileAddr::
 
     xor a                                         ; $6501
 
+    ; Its tile.
 jr_005_6502:
     ld c, a                                       ; $6502
     ld b, $00                                     ; $6503
@@ -6115,6 +6270,7 @@ jr_005_6502:
 ; ================================================================================================================
 ; C: DE = $4000 + 32 x ($DA56[A] - 1)
 Text_SmallGlyphAddrDA56::
+    ; The character, numbered from 1.
     ld c, a                                       ; $650D
     push hl                                       ; $650E
     ld hl, wSlotTagOwnerCopy + $4                 ; $650F
@@ -6123,6 +6279,8 @@ Text_SmallGlyphAddrDA56::
     dec a                                         ; $6514
     ld c, a                                       ; $6515
     ld b, $00                                     ; $6516
+
+    ; Times 32, from the start of the font.
     sla c                                         ; $6518
     rl b                                          ; $651A
     sla c                                         ; $651C
@@ -6425,10 +6583,12 @@ jr_005_6659:
 ; ================================================================================================================
 ; C: handler of state $0B of mode $03 (word 11 of Mode03_StateTable)
 Mode03_State0B::
+    ; Not while the keyboard slides.
     ld a, [wStamp_ObjSlideIn_D994]                ; $66BD
     cp $00                                        ; $66C0
     jr nz, jr_005_66f6                            ; $66C2
 
+    ; B: a sound.
     ld a, [wKeysNew]                              ; $66C4
     bit PADB_B, a                                 ; $66C7
     jr z, jr_005_66f6                             ; $66C9
@@ -6436,6 +6596,8 @@ Mode03_State0B::
     push af                                       ; $66CB
     ld a, SFX3_09                                 ; $66CC
     ld [wSndSfx3], a                              ; $66CE
+
+    ; The save opens; the text and the frame stored with the photo.
     pop af                                        ; $66D1
     push hl                                       ; $66D2
     ld hl, wMode06_State0A_D896                   ; $66D3
@@ -6446,6 +6608,8 @@ Mode03_State0B::
     ld b, BANK(Photo_StoreCurrent)                ; $66DF
     ld hl, Photo_StoreCurrent                     ; $66E1
     call Far_Call                                 ; $66E4
+
+    ; The save closes; back to the frame screen.
     push hl                                       ; $66E7
     ld hl, wMode06_State0A_D896                   ; $66E8
     res 0, [hl]                                   ; $66EB
@@ -7276,6 +7440,7 @@ jr_005_6cb0:
 ; ================================================================================================================
 ; C: handler of state $09 of mode $03 (word 9 of Mode03_StateTable)
 Mode03_State09::
+    ; No: back to the frames.
     ld a, [wMode06_State0A_D8DF]                  ; $6CB1
     bit 1, a                                      ; $6CB4
     jr z, jr_005_6cbd                             ; $6CB6
@@ -7285,6 +7450,7 @@ Mode03_State09::
     ret                                           ; $6CBC
 
 
+    ; Yes: the text editor.
 jr_005_6cbd:
     ld a, [wMode06_State0A_D8DF]                  ; $6CBD
     bit 0, a                                      ; $6CC0
@@ -7313,14 +7479,19 @@ jr_005_6ccc:
 ; run in mode $02 state $06 (photo taken); runs on its screen (02:06) in the core replays
 ; (port/entry_modes_kitty.csv); code read
 TakePhotos_StorePhoto::
+    ; Checksum and thumbnail.
     ld b, BANK(Sram_ComputeImageChecksums)        ; $6CCD
     ld hl, Sram_ComputeImageChecksums             ; $6CCF
     call Far_Call                                 ; $6CD2
     call Photo_MakeThumbnail                      ; $6CD5
+
+    ; A free slot.
     ld a, $ff                                     ; $6CD8
     ld b, BANK(Photo_FindSlotA)                   ; $6CDA
     ld hl, Photo_FindSlotA                        ; $6CDC
     call Far_CallKeepA                            ; $6CDF
+
+    ; The slot added to the album's order, then the order saved.
     push af                                       ; $6CE2
     ld b, BANK(Photo_AddToVector)                 ; $6CE3
     ld hl, Photo_AddToVector                      ; $6CE5
@@ -7328,6 +7499,8 @@ TakePhotos_StorePhoto::
     ld b, BANK(Sram_StoreVector)                  ; $6CEB
     ld hl, Sram_StoreVector                       ; $6CED
     call Far_Call                                 ; $6CF0
+
+    ; The photo stored in the slot.
     pop af                                        ; $6CF3
     ld b, BANK(Photo_Store)                       ; $6CF4
     ld hl, Photo_Store                            ; $6CF6
@@ -7377,6 +7550,7 @@ jr_005_6d15:
 ; C: $D933 - 1 when equal to $D932, then 01:4D81, 01:4DCC, 01:4DE4, 01:49BD; mode $03 state $0D; runs on its screen
 ; (03:0D) in the core replays (port/entry_modes_kitty.csv); code read
 Album_SlotOp6D18::
+    ; The last photo: the cursor moves one back.
     ld a, [wMode03_State02_D933]                  ; $6D18
     push af                                       ; $6D1B
     ld hl, wAlbum_SlotOp6D18_D932                 ; $6D1C
@@ -7386,12 +7560,14 @@ Album_SlotOp6D18::
     ld hl, wMode03_State02_D933                   ; $6D22
     dec [hl]                                      ; $6D25
 
+    ; The slot of the photo.
 jr_005_6d26:
     ld b, BANK(Photo_FindSlotA)                   ; $6D26
     ld hl, Photo_FindSlotA                        ; $6D28
     call Far_CallKeepA                            ; $6D2B
     jr c, jr_005_6d52                             ; $6D2E
 
+    ; Taken out of the album's order, which is saved.
     push af                                       ; $6D30
     ld b, BANK(Photo_RemoveFromVector)            ; $6D31
     ld hl, Photo_RemoveFromVector                 ; $6D33
@@ -7399,6 +7575,8 @@ jr_005_6d26:
     ld b, BANK(Sram_StoreVector)                  ; $6D39
     ld hl, Sram_StoreVector                       ; $6D3B
     call Far_Call                                 ; $6D3E
+
+    ; The slot marked free, one more photo erased.
     pop af                                        ; $6D41
     ld b, BANK(Sram_WritePhotoInfo)               ; $6D42
     ld hl, Sram_WritePhotoInfo                    ; $6D44
@@ -7407,6 +7585,7 @@ jr_005_6d26:
     ld hl, Counters_AddErased                     ; $6D4C
     call Far_Call                                 ; $6D4F
 
+    ; The cursor stays within the album.
 jr_005_6d52:
     pop af                                        ; $6D52
     ld c, a                                       ; $6D53
@@ -7434,13 +7613,17 @@ jr_005_6d5b:
 ; C: 00:2A8F, a free slot by 01:4D81 with A = $FF, 01:4D9F, 01:4DE4, 01:4C2B (05:6CCD without the checksums); mode $03
 ; state $11; runs on its screen (03:11) in the core replays (port/entry_modes_kitty.csv); code read
 Album_StorePhoto6D60::
+    ; The thumbnail, then a free slot.
     call Photo_MakeThumbnail                      ; $6D60
     ld a, $ff                                     ; $6D63
     ld b, BANK(Photo_FindSlotA)                   ; $6D65
     ld hl, Photo_FindSlotA                        ; $6D67
     call Far_CallKeepA                            ; $6D6A
+
+    ; None: nothing is stored.
     jr c, jr_005_6d89                             ; $6D6D
 
+    ; The slot added to the album's order, then the order saved.
     push af                                       ; $6D6F
     ld b, BANK(Photo_AddToVector)                 ; $6D70
     ld hl, Photo_AddToVector                      ; $6D72
@@ -7448,6 +7631,8 @@ Album_StorePhoto6D60::
     ld b, BANK(Sram_StoreVector)                  ; $6D78
     ld hl, Sram_StoreVector                       ; $6D7A
     call Far_Call                                 ; $6D7D
+
+    ; The photo stored in the slot.
     pop af                                        ; $6D80
     ld b, BANK(Photo_Store)                       ; $6D81
     ld hl, Photo_Store                            ; $6D83
@@ -7487,10 +7672,12 @@ NameCard_NameGlyphAddr::
 ; ================================================================================================================
 ; C: the 9 characters at $DADF as 8x16 glyphs of bank $12 into tiles $8A00; mode $03 state $00
 NameCard_DrawName::
+    ; The nine characters.
     ld hl, wIdCard + $4                           ; $6D96
     ld de, $8a00                                  ; $6D99
     ld b, $09                                     ; $6D9C
 
+    ; Each one's glyph, two tiles.
 jr_005_6d9e:
     push bc                                       ; $6D9E
     ld a, [hl+]                                   ; $6D9F
@@ -7614,6 +7801,7 @@ jr_005_6df5:
 ; C: glyph ($DAE8 & 3) of 30:7FA0 into $8B20 (0 drawn as glyph 2); the blood type of the ID card (I); runs on its
 ; screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read
 NameCard_DrawBloodType::
+    ; The field; 0 is drawn as glyph 2.
     ld a, [wIdCard + $d]                          ; $6E0E
     and $03                                       ; $6E11
     dec a                                         ; $6E13
@@ -7622,6 +7810,7 @@ NameCard_DrawBloodType::
 
     ld a, $02                                     ; $6E18
 
+    ; Its two tiles.
 jr_005_6e1a:
     ld c, $20                                     ; $6E1A
     call Mul_8x8                                  ; $6E1C
@@ -7648,6 +7837,7 @@ jr_005_6e1a:
 ; C: glyph (($DAE8 >> 2) & 7) of 1D:7F40 into $8B40 (0 drawn as glyph 4); the boy / girl field of the ID card (I);
 ; runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read
 NameCard_DrawSex::
+    ; The field; 0 is drawn as glyph 4.
     ld a, [wIdCard + $d]                          ; $6E33
     sra a                                         ; $6E36
     sra a                                         ; $6E38
@@ -7658,6 +7848,7 @@ NameCard_DrawSex::
 
     ld a, $04                                     ; $6E41
 
+    ; Its two tiles.
 jr_005_6e43:
     ld c, $20                                     ; $6E43
     call Mul_8x8                                  ; $6E45
@@ -7788,6 +7979,7 @@ jr_005_6eaf:
 ; C: five blocks of $C0 bytes from bank $0D ($4600-$4A00) into $9380 and $84C0; mode $03 state $00; runs on its screen
 ; (03:00) in the core replays (port/entry_modes_kitty.csv); code read
 Album_LoadTilesBank0D::
+    ; Three blocks one after the other, from $9380.
     ld de, Gfx_0D_4600_Mode03_ViewAlbum_State02   ; $6EE4
     ld hl, $9380                                  ; $6EE7
     ld bc, $00c0                                  ; $6EEA
@@ -7801,6 +7993,8 @@ Album_LoadTilesBank0D::
     ld bc, $00c0                                  ; $6F00
     ld a, $0d                                     ; $6F03
     call Vram_CopyHBlankFar                       ; $6F05
+
+    ; Three more, from $84C0.
     ld de, Gfx_0D_4900_Album_LoadTilesBank0D      ; $6F08
     ld hl, $84c0                                  ; $6F0B
     ld bc, $00c0                                  ; $6F0E
@@ -7828,6 +8022,7 @@ Album_LoadTilesBank0D::
 ; C: five blocks of $C0 bytes from bank $15 ($5380-$5500, $44C0-$4580) into $9380 and $84C0; mode $03 state $03; runs
 ; on its screen (03:03) in the core replays (port/entry_modes_kitty.csv); code read
 Album_LoadTilesBank15::
+    ; Three blocks one after the other, from $9380.
     ld de, Gfx_15_5380_Mode03_ViewAlbum_State02   ; $6F2F
     ld hl, $9380                                  ; $6F32
     ld bc, $00c0                                  ; $6F35
@@ -7841,6 +8036,8 @@ Album_LoadTilesBank15::
     ld bc, $00c0                                  ; $6F4B
     ld a, $15                                     ; $6F4E
     call Vram_CopyHBlankFar                       ; $6F50
+
+    ; Three more, from $84C0.
     ld de, Gfx_15_44C0_Album_LoadTilesBank15      ; $6F53
     ld hl, $84c0                                  ; $6F56
     ld bc, $00c0                                  ; $6F59
@@ -8669,6 +8866,7 @@ jr_005_741f:
 ; ================================================================================================================
 ; C: handler of state $0C of mode $03 (word 12 of Mode03_StateTable)
 Mode03_State0C::
+    ; Screen off, objects and scripts cleared.
     di                                            ; $7428
     call Lcd_Off                                  ; $7429
     call Oam_ClearShadow                          ; $742C
@@ -8678,6 +8876,8 @@ Mode03_State0C::
     ld b, BANK(ScriptSlots_Clear)                 ; $7437
     ld hl, ScriptSlots_Clear                      ; $7439
     call Far_Call                                 ; $743C
+
+    ; Tiles and map.
     call Copy_FarInline                           ; $743F
 
     dwb Gfx_23_7350_Mode02_TakePhotos_State00
@@ -8688,6 +8888,7 @@ Mode03_State0C::
     dwb Gfx_31_75F0_Mode02_TakePhotos_State00
     db $00, $98, $00, $04
 
+    ; The callback, the LCD and the music.
     call Stat_SetTileToggleAt4F                   ; $7453
     call Serial_SetFarCallback                    ; $7456
 
@@ -8700,6 +8901,8 @@ Mode03_State0C::
     push af                                       ; $746A
     ld a, MUSIC_VIEW_ALBUM_03_0C                  ; $746B
     ld [wSndMusicReq], a                          ; $746D
+
+    ; The photo.
     pop af                                        ; $7470
     ei                                            ; $7471
     ld a, [wMode03_State02_D933]                  ; $7472
@@ -8709,6 +8912,8 @@ Mode03_State0C::
     ld b, BANK(Photo_LoadToBufferAndVram)         ; $747D
     ld hl, Photo_LoadToBufferAndVram              ; $747F
     call Far_CallKeepA                            ; $7482
+
+    ; Its frame and the fade in.
     ld a, $25                                     ; $7485
     call FrameRec_LoadDefault                     ; $7487
     ld hl, wLcdcShadow                            ; $748A
@@ -8716,6 +8921,8 @@ Mode03_State0C::
     ld b, MODE_VIEW_ALBUM                         ; $748F
     ld c, $0d                                     ; $7491
     call Fade_GoTo                                ; $7493
+
+    ; The question.
     ld a, $06                                     ; $7496
     ld b, BANK(KeyPrompt_LoadSounds)              ; $7498
     ld hl, KeyPrompt_LoadSounds                   ; $749A
@@ -8737,6 +8944,7 @@ Mode03_State0C::
 ; ================================================================================================================
 ; C: handler of state $0D of mode $03 (word 13 of Mode03_StateTable)
 Mode03_State0D::
+    ; Yes: the save opens, the photo is erased, the save closes.
     ld a, [wMode06_State0A_D8DF]                  ; $74A1
     bit 0, a                                      ; $74A4
     jr z, jr_005_74be                             ; $74A6
@@ -8755,6 +8963,7 @@ Mode03_State0D::
     ret                                           ; $74BD
 
 
+    ; No: back to the album.
 jr_005_74be:
     ld a, [wMode06_State0A_D8DF]                  ; $74BE
     bit 1, a                                      ; $74C1
@@ -8782,9 +8991,12 @@ jr_005_74cd:
 ; ================================================================================================================
 ; C: handler of state $0E of mode $03 (word 14 of Mode03_StateTable)
 Mode03_State0E::
+    ; A random number: 0, 2, 4 or 6.
     xor a                                         ; $74CE
     ld [wObjResult], a                            ; $74CF
     call Rng_Next                                 ; $74D2
+
+    ; The script of that animation.
     and $06                                       ; $74D5
     ld c, a                                       ; $74D7
     ld b, $00                                     ; $74D8
@@ -8926,6 +9138,7 @@ Mode03_State10::
 ; ================================================================================================================
 ; C: handler of state $11 of mode $03 (word 17 of Mode03_StateTable)
 Mode03_State11::
+    ; Yes, with room in the album?
     ld a, [wMode06_State0A_D8DF]                  ; $7581
     bit 0, a                                      ; $7584
     jr z, jr_005_75b1                             ; $7586
@@ -8934,6 +9147,7 @@ Mode03_State11::
     cp $1e                                        ; $758B
     jp z, Jump_005_75ab                           ; $758D
 
+    ; The save opens; the photo is stored, marked as a copy.
     push hl                                       ; $7590
     ld hl, wMode06_State0A_D896                   ; $7591
     set 0, [hl]                                   ; $7594
@@ -8941,6 +9155,8 @@ Mode03_State11::
     ld a, $01                                     ; $7597
     ld [wSlotTagCopyFlag], a                      ; $7599
     call Album_StorePhoto6D60                     ; $759C
+
+    ; The save closes; the animation.
     push hl                                       ; $759F
     ld hl, wMode06_State0A_D896                   ; $75A0
     res 0, [hl]                                   ; $75A3

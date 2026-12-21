@@ -85,6 +85,7 @@ jr_001_470a:
 Sram_Checksum::
     ld hl, $0000                                  ; $4711
 
+    ; L: the sum. H: the XOR.
 jr_001_4714:
     ld a, [de]                                    ; $4714
     add l                                         ; $4715
@@ -158,6 +159,7 @@ Sram_PhotoSlotAddr::
 ; ================================================================================================================
 ; C: renumbers the order numbers of the 30-slot table $DAA9 so that they run 0, 1, 2 ... in the same order
 Photo_RenumberVector::
+    ; D: the next number. E: the old number that is looked for.
     ld b, $1e                                     ; $4740
     ld de, $0000                                  ; $4742
 
@@ -170,10 +172,12 @@ jr_001_474b:
     cp [hl]                                       ; $474B
     jr nz, jr_001_4752                            ; $474C
 
+    ; Found: it gets the next number.
     ld [hl], d                                    ; $474E
     inc d                                         ; $474F
     jr jr_001_4756                                ; $4750
 
+    ; A number that is missing leaves no hole.
 jr_001_4752:
     inc hl                                        ; $4752
     dec c                                         ; $4753
@@ -356,6 +360,7 @@ jr_001_47da:
 ; ================================================================================================================
 ; C: Z when the checksum stored at HL (+$4E, xor $54) matches Sram_Checksum of BC bytes at DE
 Sram_VerifyChecksum::
+    ; The sum is stored + $4E,
     push hl                                       ; $47DB
     call Sram_Checksum                            ; $47DC
     ld e, l                                       ; $47DF
@@ -366,6 +371,7 @@ Sram_VerifyChecksum::
     cp [hl]                                       ; $47E5
     ret nz                                        ; $47E6
 
+    ; the XOR is stored XOR $54.
     inc hl                                        ; $47E7
     ld a, d                                       ; $47E8
     xor $54                                       ; $47E9
@@ -456,6 +462,7 @@ jr_001_4830:
 ; ================================================================================================================
 ; C: bank 0: Magic at $B1D0 and checksum at $B1D5 of the $23 bytes from $B1B2 (the slot table); carry when bad
 Sram_VerifyVector::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4840
     push af                                       ; $4842
     ld a, $00                                     ; $4843
@@ -464,17 +471,21 @@ Sram_VerifyVector::
     push af                                       ; $484A
     ld a, $0a                                     ; $484B
     ld [rRAMG], a                                 ; $484D
+
+    ; The signature.
     pop af                                        ; $4850
     ld hl, $b1d0                                  ; $4851
     call Sram_CompareMagic                        ; $4854
     jr nz, jr_001_4877                            ; $4857
 
+    ; The checksum.
     ld de, $b1b2                                  ; $4859
     ld hl, $b1d5                                  ; $485C
     ld bc, $0023                                  ; $485F
     call Sram_VerifyChecksum                      ; $4862
     jr nz, jr_001_4877                            ; $4865
 
+    ; Good: closed, the old bank, no carry.
     push af                                       ; $4867
     xor a                                         ; $4868
     ld [rRAMG], a                                 ; $4869
@@ -486,6 +497,7 @@ Sram_VerifyVector::
     jp Far_ReturnSramBank                         ; $4874
 
 
+    ; Bad: the same, with carry.
 jr_001_4877:
     push af                                       ; $4877
     xor a                                         ; $4878
@@ -510,6 +522,7 @@ jr_001_4877:
 ; ================================================================================================================
 ; C: bank 1: Magic at $AFCA and checksum at $AFCF of the $17 bytes from $AFB8 (the ID card record); carry when bad
 Sram_VerifyIdCard::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4887
     push af                                       ; $4889
     ld a, $01                                     ; $488A
@@ -518,17 +531,21 @@ Sram_VerifyIdCard::
     push af                                       ; $4891
     ld a, $0a                                     ; $4892
     ld [rRAMG], a                                 ; $4894
+
+    ; The signature.
     pop af                                        ; $4897
     ld hl, $afca                                  ; $4898
     call Sram_CompareMagic                        ; $489B
     jr nz, jr_001_48be                            ; $489E
 
+    ; The checksum.
     ld de, $afb8                                  ; $48A0
     ld hl, $afcf                                  ; $48A3
     ld bc, $0017                                  ; $48A6
     call Sram_VerifyChecksum                      ; $48A9
     jr nz, jr_001_48be                            ; $48AC
 
+    ; Good: closed, the old bank, no carry.
     push af                                       ; $48AE
     xor a                                         ; $48AF
     ld [rRAMG], a                                 ; $48B0
@@ -540,6 +557,7 @@ Sram_VerifyIdCard::
     jp Far_ReturnSramBank                         ; $48BB
 
 
+    ; Bad: the same, with carry.
 jr_001_48be:
     push af                                       ; $48BE
     xor a                                         ; $48BF
@@ -564,6 +582,7 @@ jr_001_48be:
 ; ================================================================================================================
 ; C: bank 0: the Magic at $B012 after the counters $B000-$B011; no checksum on the counters
 Sram_CheckCountersMagic::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $48CE
     push af                                       ; $48D0
     ld a, $00                                     ; $48D1
@@ -572,11 +591,14 @@ Sram_CheckCountersMagic::
     push af                                       ; $48D8
     ld a, $0a                                     ; $48D9
     ld [rRAMG], a                                 ; $48DB
+
+    ; The signature.
     pop af                                        ; $48DE
     ld hl, $b012                                  ; $48DF
     call Sram_CompareMagic                        ; $48E2
     jr nz, jr_001_48f7                            ; $48E5
 
+    ; Good: closed, the old bank, no carry.
     push af                                       ; $48E7
     xor a                                         ; $48E8
     ld [rRAMG], a                                 ; $48E9
@@ -588,6 +610,7 @@ Sram_CheckCountersMagic::
     jp Far_ReturnSramBank                         ; $48F4
 
 
+    ; Bad: the same, with carry.
 jr_001_48f7:
     push af                                       ; $48F7
     xor a                                         ; $48F8
@@ -787,6 +810,7 @@ Sram_WritePhotoInfo::
 ; ================================================================================================================
 ; C: bank 0: the slot table $B1B2 cleared (30 bytes), Magic, checksum, echo at $B1D7
 Sram_FormatVector::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4A13
     push af                                       ; $4A15
     ld a, $00                                     ; $4A16
@@ -795,21 +819,29 @@ Sram_FormatVector::
     push af                                       ; $4A1D
     ld a, $0a                                     ; $4A1E
     ld [rRAMG], a                                 ; $4A20
+
+    ; No photo in any slot.
     pop af                                        ; $4A23
     ld e, $ff                                     ; $4A24
     ld hl, $b1b2                                  ; $4A26
     ld bc, $001e                                  ; $4A29
     call Mem_FillByte                             ; $4A2C
+
+    ; Signature and checksum.
     ld hl, $b1d0                                  ; $4A2F
     call Sram_WriteMagic                          ; $4A32
     ld de, $b1b2                                  ; $4A35
     ld hl, $b1d5                                  ; $4A38
     ld bc, $0023                                  ; $4A3B
     call Sram_WriteChecksum                       ; $4A3E
+
+    ; A second copy of it all.
     ld de, $b1b2                                  ; $4A41
     ld hl, $b1d7                                  ; $4A44
     ld bc, $0025                                  ; $4A47
     call Copy_DEtoHL                              ; $4A4A
+
+    ; Closed, the old bank.
     xor a                                         ; $4A4D
     ld [wAlbum_SlotOp6D18_D932], a                ; $4A4E
     push af                                       ; $4A51
@@ -834,6 +866,7 @@ Sram_FormatVector::
 ; ================================================================================================================
 ; C: bank 1: the ID card record $AFB8 cleared ($12 bytes), Magic, checksum, echo at $AFD1
 Sram_FormatIdCard::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4A60
     push af                                       ; $4A62
     ld a, $01                                     ; $4A63
@@ -842,21 +875,29 @@ Sram_FormatIdCard::
     push af                                       ; $4A6A
     ld a, $0a                                     ; $4A6B
     ld [rRAMG], a                                 ; $4A6D
+
+    ; An empty card.
     pop af                                        ; $4A70
     ld e, $00                                     ; $4A71
     ld hl, $afb8                                  ; $4A73
     ld bc, $0012                                  ; $4A76
     call Mem_FillByte                             ; $4A79
+
+    ; Signature and checksum.
     ld hl, $afca                                  ; $4A7C
     call Sram_WriteMagic                          ; $4A7F
     ld de, $afb8                                  ; $4A82
     ld hl, $afcf                                  ; $4A85
     ld bc, $0017                                  ; $4A88
     call Sram_WriteChecksum                       ; $4A8B
+
+    ; A second copy of it all.
     ld de, $afb8                                  ; $4A8E
     ld hl, $afd1                                  ; $4A91
     ld bc, $0025                                  ; $4A94
     call Copy_DEtoHL                              ; $4A97
+
+    ; Closed, the old bank.
     push af                                       ; $4A9A
     xor a                                         ; $4A9B
     ld [rRAMG], a                                 ; $4A9C
@@ -879,6 +920,7 @@ Sram_FormatIdCard::
 ; ================================================================================================================
 ; C: bank 0: the counters $B000-$B011 cleared and the Magic written at $B012
 Sram_FormatCounters::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4AA9
     push af                                       ; $4AAB
     ld a, $00                                     ; $4AAC
@@ -887,15 +929,21 @@ Sram_FormatCounters::
     push af                                       ; $4AB3
     ld a, $0a                                     ; $4AB4
     ld [rRAMG], a                                 ; $4AB6
+
+    ; All counters at 0,
     pop af                                        ; $4AB9
     ld e, $00                                     ; $4ABA
     ld hl, $b000                                  ; $4ABC
     ld bc, $0012                                  ; $4ABF
     call Mem_FillByte                             ; $4AC2
+
+    ; except one, which starts at $60; the signature.
     ld a, $60                                     ; $4AC5
     ld [$b00d], a                                 ; $4AC7
     ld hl, $b012                                  ; $4ACA
     call Sram_WriteMagic                          ; $4ACD
+
+    ; Closed, the old bank.
     push af                                       ; $4AD0
     xor a                                         ; $4AD1
     ld [rRAMG], a                                 ; $4AD2
@@ -918,6 +966,7 @@ Sram_FormatCounters::
 ; ================================================================================================================
 ; C: bank 0: $690 bytes from $B1FC cleared: the three photos of the name card (05:41B2 at boot, 0F:4AFE); code read
 Sram_ClearCardPhotos::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4ADF
     push af                                       ; $4AE1
     ld a, $00                                     ; $4AE2
@@ -926,11 +975,15 @@ Sram_ClearCardPhotos::
     push af                                       ; $4AE9
     ld a, $0a                                     ; $4AEA
     ld [rRAMG], a                                 ; $4AEC
+
+    ; Three empty pictures.
     pop af                                        ; $4AEF
     ld e, $00                                     ; $4AF0
     ld hl, $b1fc                                  ; $4AF2
     ld bc, $0690                                  ; $4AF5
     call Mem_FillByte                             ; $4AF8
+
+    ; Closed, the old bank.
     push af                                       ; $4AFB
     xor a                                         ; $4AFC
     ld [rRAMG], a                                 ; $4AFD
@@ -1072,6 +1125,7 @@ Photo_LoadToVram::
 ; ================================================================================================================
 ; C: photo slot A: $F00 bytes into $C000 and its information into $DA52
 Photo_LoadToBuffer::
+    ; The slot's bank and address; both kept for the printer.
     ld b, a                                       ; $4BB1
     ldh a, [hSram_Format_FF8C]                    ; $4BB2
     push af                                       ; $4BB4
@@ -1084,12 +1138,16 @@ Photo_LoadToBuffer::
     ld [wPrintSrcTable], a                        ; $4BC2
     ld a, h                                       ; $4BC5
     ld [wPrintSrcTable + $1], a                   ; $4BC6
+
+    ; The picture and its thumbnail.
     push hl                                       ; $4BC9
     ld e, l                                       ; $4BCA
     ld d, h                                       ; $4BCB
     ld hl, $c000                                  ; $4BCC
     ld bc, $0f00                                  ; $4BCF
     call Copy_DEtoHL                              ; $4BD2
+
+    ; What is written about it.
     pop hl                                        ; $4BD5
     push hl                                       ; $4BD6
     ld de, $0f00                                  ; $4BD7
@@ -1099,6 +1157,8 @@ Photo_LoadToBuffer::
     ld hl, wSlotTagOwnerCopy                      ; $4BDD
     ld bc, $0055                                  ; $4BE0
     call Copy_DEtoHL                              ; $4BE3
+
+    ; The old bank.
     pop hl                                        ; $4BE6
     pop af                                        ; $4BE7
     ldh [hSram_Format_FF8C], a                    ; $4BE8
@@ -1118,6 +1178,7 @@ Photo_LoadToBuffer::
 ; ================================================================================================================
 ; C: photo slot A: $E00 bytes into tiles $8800 and into $C000
 Photo_LoadTiles8800::
+    ; The slot's bank and address; both kept for the printer.
     ld b, a                                       ; $4BF0
     ldh a, [hSram_Format_FF8C]                    ; $4BF1
     push af                                       ; $4BF3
@@ -1130,12 +1191,16 @@ Photo_LoadTiles8800::
     ld [wPrintSrcTable], a                        ; $4C01
     ld a, h                                       ; $4C04
     ld [wPrintSrcTable + $1], a                   ; $4C05
+
+    ; The picture on the screen,
     push hl                                       ; $4C08
     ld e, l                                       ; $4C09
     ld d, h                                       ; $4C0A
     ld hl, $8800                                  ; $4C0B
     ld bc, $0e00                                  ; $4C0E
     call Vram_CopyHBlank                          ; $4C11
+
+    ; and in the buffer.
     pop hl                                        ; $4C14
     push hl                                       ; $4C15
     ld e, l                                       ; $4C16
@@ -1143,6 +1208,8 @@ Photo_LoadTiles8800::
     ld hl, $c000                                  ; $4C18
     ld bc, $0e00                                  ; $4C1B
     call Copy_DEtoHL                              ; $4C1E
+
+    ; The old bank.
     pop hl                                        ; $4C21
     pop af                                        ; $4C22
     ldh [hSram_Format_FF8C], a                    ; $4C23
@@ -1243,15 +1310,20 @@ Photo_Store::
 ; Mode0B_State05 makes them from the album photos picked at $0B:$04, the card screens and 07:608D / 07:6122 load
 ; them); code read
 Sram_LoadCardPhotos::
+    ; This bank; reading needs no opening.
     ldh a, [hSram_Format_FF8C]                    ; $4C93
     push af                                       ; $4C95
     ld a, $00                                     ; $4C96
     ldh [hSram_Format_FF8C], a                    ; $4C98
     ld [rRAMB], a                                 ; $4C9A
+
+    ; The copy.
     ld de, $b1fc                                  ; $4C9D
     ld hl, wCardPhotos                            ; $4CA0
     ld bc, $0690                                  ; $4CA3
     call Copy_DEtoHL                              ; $4CA6
+
+    ; The old bank.
     pop af                                        ; $4CA9
     ldh [hSram_Format_FF8C], a                    ; $4CAA
     ld [rRAMB], a                                 ; $4CAC
@@ -1273,6 +1345,7 @@ Sram_LoadCardPhotos::
 ; C: bank 0: $690 bytes from $C230 into $B1FC: the three photos of the name card (called from Mode0B_State06, 06:53E0,
 ; when the card is finished); code read
 Sram_StoreCardPhotos::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4CB2
     push af                                       ; $4CB4
     ld a, $00                                     ; $4CB5
@@ -1281,11 +1354,15 @@ Sram_StoreCardPhotos::
     push af                                       ; $4CBC
     ld a, $0a                                     ; $4CBD
     ld [rRAMG], a                                 ; $4CBF
+
+    ; The copy.
     pop af                                        ; $4CC2
     ld de, wCardPhotos                            ; $4CC3
     ld hl, $b1fc                                  ; $4CC6
     ld bc, $0690                                  ; $4CC9
     call Copy_DEtoHL                              ; $4CCC
+
+    ; Closed, the old bank.
     push af                                       ; $4CCF
     xor a                                         ; $4CD0
     ld [rRAMG], a                                 ; $4CD1
@@ -1319,15 +1396,20 @@ Sram_StoreCardPhotos::
 ; ================================================================================================================
 ; C: bank 0: the slot table $B1B2 (30 bytes) into $DAA9
 Sram_LoadVector::
+    ; This bank; reading needs no opening.
     ldh a, [hSram_Format_FF8C]                    ; $4D62
     push af                                       ; $4D64
     ld a, $00                                     ; $4D65
     ldh [hSram_Format_FF8C], a                    ; $4D67
     ld [rRAMB], a                                 ; $4D69
+
+    ; The copy.
     ld de, $b1b2                                  ; $4D6C
     ld hl, wPhotoVectorRam                        ; $4D6F
     ld bc, $001e                                  ; $4D72
     call Copy_DEtoHL                              ; $4D75
+
+    ; The old bank.
     pop af                                        ; $4D78
     ldh [hSram_Format_FF8C], a                    ; $4D79
     ld [rRAMB], a                                 ; $4D7B
@@ -1398,6 +1480,7 @@ jr_001_4d97:
 ; ================================================================================================================
 ; C: slot A of $DAA9 gets the next order number, then Photo_RenumberVector and Photo_CountUsed
 Photo_AddToVector::
+    ; The slot's place.
     ld e, a                                       ; $4D9F
     ld d, $00                                     ; $4DA0
     ld hl, wPhotoVectorRam                        ; $4DA2
@@ -1407,6 +1490,7 @@ Photo_AddToVector::
     ld c, $00                                     ; $4DAA
     ld b, $1e                                     ; $4DAC
 
+    ; The highest number so far, + 1.
 jr_001_4dae:
     ld a, [hl]                                    ; $4DAE
     cp $ff                                        ; $4DAF
@@ -1423,6 +1507,7 @@ jr_001_4db8:
     dec b                                         ; $4DB9
     jr nz, jr_001_4dae                            ; $4DBA
 
+    ; The slot gets it; the numbers are tidied up, the photos counted.
     pop hl                                        ; $4DBC
     ld [hl], c                                    ; $4DBD
     call Photo_RenumberVector                     ; $4DBE
@@ -1470,6 +1555,7 @@ Photo_RemoveFromVector::
 ; ================================================================================================================
 ; C: bank 0: $DAA9 (30 bytes) into $B1B2, Magic, checksum, echo
 Sram_StoreVector::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4DE4
     push af                                       ; $4DE6
     ld a, $00                                     ; $4DE7
@@ -1478,21 +1564,29 @@ Sram_StoreVector::
     push af                                       ; $4DEE
     ld a, $0a                                     ; $4DEF
     ld [rRAMG], a                                 ; $4DF1
+
+    ; The data.
     pop af                                        ; $4DF4
     ld de, wPhotoVectorRam                        ; $4DF5
     ld hl, $b1b2                                  ; $4DF8
     ld bc, $001e                                  ; $4DFB
     call Copy_DEtoHL                              ; $4DFE
+
+    ; Signature and checksum.
     ld hl, $b1d0                                  ; $4E01
     call Sram_WriteMagic                          ; $4E04
     ld de, $b1b2                                  ; $4E07
     ld hl, $b1d5                                  ; $4E0A
     ld bc, $0023                                  ; $4E0D
     call Sram_WriteChecksum                       ; $4E10
+
+    ; A second copy of it all.
     ld de, $b1b2                                  ; $4E13
     ld hl, $b1d7                                  ; $4E16
     ld bc, $0025                                  ; $4E19
     call Copy_DEtoHL                              ; $4E1C
+
+    ; Closed, the old bank.
     push af                                       ; $4E1F
     xor a                                         ; $4E20
     ld [rRAMG], a                                 ; $4E21
@@ -1516,15 +1610,20 @@ Sram_StoreVector::
 ; ================================================================================================================
 ; C: bank 1: the ID card record $AFB8 ($12 bytes) into $DADB
 Sram_LoadIdCard::
+    ; This bank; reading needs no opening.
     ldh a, [hSram_Format_FF8C]                    ; $4E2E
     push af                                       ; $4E30
     ld a, $01                                     ; $4E31
     ldh [hSram_Format_FF8C], a                    ; $4E33
     ld [rRAMB], a                                 ; $4E35
+
+    ; The copy.
     ld de, $afb8                                  ; $4E38
     ld hl, wIdCard                                ; $4E3B
     ld bc, $0012                                  ; $4E3E
     call Copy_DEtoHL                              ; $4E41
+
+    ; The old bank.
     pop af                                        ; $4E44
     ldh [hSram_Format_FF8C], a                    ; $4E45
     ld [rRAMB], a                                 ; $4E47
@@ -1544,6 +1643,7 @@ Sram_LoadIdCard::
 ; ================================================================================================================
 ; C: bank 1: $DADB ($12 bytes) into $AFB8, Magic, checksum, echo
 Sram_StoreIdCard::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4E4D
     push af                                       ; $4E4F
     ld a, $01                                     ; $4E50
@@ -1552,21 +1652,29 @@ Sram_StoreIdCard::
     push af                                       ; $4E57
     ld a, $0a                                     ; $4E58
     ld [rRAMG], a                                 ; $4E5A
+
+    ; The data.
     pop af                                        ; $4E5D
     ld de, wIdCard                                ; $4E5E
     ld hl, $afb8                                  ; $4E61
     ld bc, $0012                                  ; $4E64
     call Copy_DEtoHL                              ; $4E67
+
+    ; Signature and checksum.
     ld hl, $afca                                  ; $4E6A
     call Sram_WriteMagic                          ; $4E6D
     ld de, $afb8                                  ; $4E70
     ld hl, $afcf                                  ; $4E73
     ld bc, $0017                                  ; $4E76
     call Sram_WriteChecksum                       ; $4E79
+
+    ; A second copy of it all.
     ld de, $afb8                                  ; $4E7C
     ld hl, $afd1                                  ; $4E7F
     ld bc, $0025                                  ; $4E82
     call Copy_DEtoHL                              ; $4E85
+
+    ; Closed, the old bank.
     push af                                       ; $4E88
     xor a                                         ; $4E89
     ld [rRAMG], a                                 ; $4E8A
@@ -1591,15 +1699,20 @@ Sram_StoreIdCard::
 ; ================================================================================================================
 ; C: bank 0: the counters $B000 ($12 bytes) into $DAC9
 Counters_Load::
+    ; This bank; reading needs no opening.
     ldh a, [hSram_Format_FF8C]                    ; $4E97
     push af                                       ; $4E99
     ld a, $00                                     ; $4E9A
     ldh [hSram_Format_FF8C], a                    ; $4E9C
     ld [rRAMB], a                                 ; $4E9E
+
+    ; The copy.
     ld de, $b000                                  ; $4EA1
     ld hl, wCountTaken                            ; $4EA4
     ld bc, $0012                                  ; $4EA7
     call Copy_DEtoHL                              ; $4EAA
+
+    ; The old bank.
     pop af                                        ; $4EAD
     ldh [hSram_Format_FF8C], a                    ; $4EAE
     ld [rRAMB], a                                 ; $4EB0
@@ -1620,6 +1733,7 @@ Counters_Load::
 ; ================================================================================================================
 ; C: bank 0: $DAC9 ($12 bytes) into $B000 and the Magic at $B012
 Counters_Store::
+    ; This bank, opened; the old one kept.
     ldh a, [hSram_Format_FF8C]                    ; $4EB6
     push af                                       ; $4EB8
     ld a, $00                                     ; $4EB9
@@ -1628,6 +1742,8 @@ Counters_Store::
     push af                                       ; $4EC0
     ld a, $0a                                     ; $4EC1
     ld [rRAMG], a                                 ; $4EC3
+
+    ; The counters and the signature.
     pop af                                        ; $4EC6
     ld de, wCountTaken                            ; $4EC7
     ld hl, $b000                                  ; $4ECA
@@ -1636,6 +1752,8 @@ Counters_Store::
     ld hl, $b012                                  ; $4ED3
     call Sram_WriteMagic                          ; $4ED6
     push af                                       ; $4ED9
+
+    ; Closed, the old bank.
     xor a                                         ; $4EDA
     ld [rRAMG], a                                 ; $4EDB
     pop af                                        ; $4EDE
@@ -1660,6 +1778,7 @@ Counters_Store::
 ; C: photo slot A decoded by 00:24E0 into $C000, $380 bytes into tiles $9000, its information into $DA52; code read;
 ; runs in the album (mode $03)
 Photo_LoadThumbToVram::
+    ; The slot's bank; the picture reduced.
     ld b, a                                       ; $4EE8
     ldh a, [hSram_Format_FF8C]                    ; $4EE9
     push af                                       ; $4EEB
@@ -1672,10 +1791,14 @@ Photo_LoadThumbToVram::
     ld d, h                                       ; $4EF7
     ld hl, $c000                                  ; $4EF8
     call Img_ReduceHalf                           ; $4EFB
+
+    ; On the screen.
     ld de, $c000                                  ; $4EFE
     ld hl, $9000                                  ; $4F01
     ld bc, $0380                                  ; $4F04
     call Vram_CopyHBlank                          ; $4F07
+
+    ; What is written about it.
     pop hl                                        ; $4F0A
     push hl                                       ; $4F0B
     ld de, $0f00                                  ; $4F0C
@@ -1685,6 +1808,8 @@ Photo_LoadThumbToVram::
     ld hl, wSlotTagOwnerCopy                      ; $4F12
     ld bc, $0055                                  ; $4F15
     call Copy_DEtoHL                              ; $4F18
+
+    ; The old bank.
     pop hl                                        ; $4F1B
     pop af                                        ; $4F1C
     ldh [hSram_Format_FF8C], a                    ; $4F1D
@@ -1706,6 +1831,7 @@ Photo_LoadThumbToVram::
 ; C: 8 photo slots (by A x 8 + 1) found by Photo_FindSlotA and copied into the buffer at $C000 (Copy_Unrolled), the
 ; empty-slot picture 17:7800 for a slot without a photo; code read
 Photos_LoadPage8::
+    ; 8 photos, from the first of the page.
     sla a                                         ; $4F25
     sla a                                         ; $4F27
     sla a                                         ; $4F29
@@ -1715,6 +1841,7 @@ Photos_LoadPage8::
     ld b, $08                                     ; $4F2F
     ld hl, $c000                                  ; $4F31
 
+    ; Is there one with this number?
 jr_001_4f34:
     push bc                                       ; $4F34
     ldh a, [hSram_Format_FF8C]                    ; $4F35
@@ -1726,12 +1853,14 @@ jr_001_4f34:
     call Far_CallKeepA                            ; $4F3F
     jr nc, jr_001_4f4f                            ; $4F42
 
+    ; No: the empty picture.
     ld de, Gfx_17_7800_Mode08_ExchangePhotoTrain_State00 ; $4F44
     ld a, $17                                     ; $4F47
     pop hl                                        ; $4F49
     call Copy_FarUnrolled                         ; $4F4A
     jr jr_001_4f61                                ; $4F4D
 
+    ; Yes: its thumbnail.
 jr_001_4f4f:
     call Sram_PhotoSlotAddr                       ; $4F4F
     ldh [hSram_Format_FF8C], a                    ; $4F52
@@ -1743,6 +1872,7 @@ jr_001_4f4f:
     pop hl                                        ; $4F5D
     call Copy_Unrolled                            ; $4F5E
 
+    ; The old bank, the next one.
 jr_001_4f61:
     pop af                                        ; $4F61
     ldh [hSram_Format_FF8C], a                    ; $4F62
@@ -1863,6 +1993,7 @@ Script_01_5000_Mode10_ScratchCard_State02::
 ; ================================================================================================================
 ; C: script callback: hFFE3-hFFE4 = word [$D8F4] of 01:5046
 Puzzle15_ScriptSetPtrByItem::
+    ; The item's word.
     push hl                                       ; $5030
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $5031
     sla a                                         ; $5034
@@ -1966,13 +2097,18 @@ Script_01_5074_Mode0F_FifteenPuzzle_State05::
 ; C: script callback: Puzzle15_SetMapPtrPrev and the cell of Puzzle15_CellAddrPrev; runs on its screen in the core
 ; replays (port/entry_modes_kitty.csv)
 Puzzle15_ScriptSetMapPtrPrev::
+    ; The cell that moves: its place on the map,
     push hl                                       ; $508A
     ld b, BANK(Puzzle15_SetMapPtrPrev)            ; $508B
     ld hl, Puzzle15_SetMapPtrPrev                 ; $508D
     call Far_Call                                 ; $5090
+
+    ; and the piece in it.
     ld b, BANK(Puzzle15_CellAddrPrev)             ; $5093
     ld hl, Puzzle15_CellAddrPrev                  ; $5095
     call Far_Call                                 ; $5098
+
+    ; 32 bytes per piece.
     ld a, [hl]                                    ; $509B
     swap a                                        ; $509C
     ld c, a                                       ; $509E
@@ -1983,6 +2119,8 @@ Puzzle15_ScriptSetMapPtrPrev::
     add hl, bc                                    ; $50A8
     ld a, l                                       ; $50A9
     ldh [hPuzzle15_ScriptSetMapPtrPrev_FFE6], a   ; $50AA
+
+    ; This part has to be drawn.
     ld a, h                                       ; $50AC
     ldh [hPuzzle15_ScriptSetMapPtrPrev_FFE7], a   ; $50AD
     ldh a, [hPuzzle15_ScriptSetMapPtrPrev_FFDB]   ; $50AF
@@ -2627,9 +2765,12 @@ NameCard_ScriptStepRight::
 ; C: script callback: $D800 = $40, hFFEA-hFFEB from NameCard_LoadBackgroundTiles with $D934: start of a page turn;
 ; runs on its screen in the core replays (port/entry_modes_kitty.csv)
 NameCard_ScriptStartRight::
+    ; Where the turn starts.
     push hl                                       ; $54BD
     ld a, $40                                     ; $54BE
     ld [wDoodleFromShutterbug], a                 ; $54C0
+
+    ; The new background.
     ld a, [wCardBackgroundSel]                    ; $54C3
     ld b, BANK(NameCard_LoadBackgroundTiles)      ; $54C6
     ld hl, NameCard_LoadBackgroundTiles           ; $54C8
@@ -2657,6 +2798,7 @@ NameCard_ScriptStartRight::
 ; C: script callback: $D800 + $20, then 00:0BBB with [$D800] + $A0 and the address in hFFEA; runs on its screen in the
 ; core replays (port/entry_modes_kitty.csv)
 NameCard_ScriptDrawStep::
+    ; One column of tiles further right.
     push hl                                       ; $54D7
     ldh a, [hRecordBook_GetReceivedX11_FFEA]      ; $54D8
     ld l, a                                       ; $54DA
@@ -2665,6 +2807,8 @@ NameCard_ScriptDrawStep::
     ld a, [wDoodleFromShutterbug]                 ; $54DE
     add $20                                       ; $54E1
     ld [wDoodleFromShutterbug], a                 ; $54E3
+
+    ; Drawn.
     add $a0                                       ; $54E6
     call Map_CopyColumnToD810                     ; $54E8
     pop hl                                        ; $54EB
@@ -2827,9 +2971,12 @@ NameCard_ScriptStepLeft::
 ; ================================================================================================================
 ; C: as 01:54BD with $D800 = $C0; runs on its screen in the core replays (port/entry_modes_kitty.csv)
 NameCard_ScriptStartLeft::
+    ; Where the turn starts.
     push hl                                       ; $55A7
     ld a, $c0                                     ; $55A8
     ld [wDoodleFromShutterbug], a                 ; $55AA
+
+    ; The new background.
     ld a, [wCardBackgroundSel]                    ; $55AD
     ld b, BANK(NameCard_LoadBackgroundTiles)      ; $55B0
     ld hl, NameCard_LoadBackgroundTiles           ; $55B2
@@ -2855,6 +3002,7 @@ NameCard_ScriptStartLeft::
 ; ================================================================================================================
 ; C: as 01:54D7 subtracting; runs on its screen in the core replays (port/entry_modes_kitty.csv)
 NameCard_ScriptDrawStepLeft::
+    ; One column of tiles further left.
     push hl                                       ; $55C1
     ldh a, [hRecordBook_GetReceivedX11_FFEA]      ; $55C2
     ld l, a                                       ; $55C4
@@ -2863,6 +3011,8 @@ NameCard_ScriptDrawStepLeft::
     ld a, [wDoodleFromShutterbug]                 ; $55C8
     sub $20                                       ; $55CB
     ld [wDoodleFromShutterbug], a                 ; $55CD
+
+    ; Drawn.
     sub $20                                       ; $55D0
     call Map_CopyColumnToD810                     ; $55D2
     pop hl                                        ; $55D5
@@ -3044,16 +3194,19 @@ RecordBook_CountNone::
 ; C: flowers of the first kind: the hundreds of the 4-digit BCD count in hFFEA-EB, 0-19, 20 from 2,000 on; 0 skips the
 ; kind
 RecordBook_CountHundreds::
+    ; Under 100: none.
     ldh a, [hRecordBook_CountHundreds_FFEB]       ; $5691
     and a                                         ; $5693
     jp z, RecordBook_CountNone                    ; $5694
 
+    ; 2,000 or more: 20.
     cp $20                                        ; $5697
     jr c, jr_001_569f                             ; $5699
 
     ld a, $14                                     ; $569B
     jr RecordBook_CountSetLoop                    ; $569D
 
+    ; Under 1,000: the digit of the hundreds.
 jr_001_569f:
     and $f0                                       ; $569F
     jr nz, jr_001_56a9                            ; $56A1
@@ -3062,6 +3215,7 @@ jr_001_569f:
     and $0f                                       ; $56A5
     jr RecordBook_CountSetLoop                    ; $56A7
 
+    ; 1,000 or more: 10 more.
 jr_001_56a9:
     ldh a, [hRecordBook_CountHundreds_FFEB]       ; $56A9
     and $0f                                       ; $56AB
@@ -3252,6 +3406,7 @@ RecordBook_VineErased::
 ; C: hFFEA-EB += 11 x photos exchanged ($DACD-DACE, BCD adds through $0CB4); BGB: 1 exchange shows 2 flowers (1 ten, 1
 ; unit)
 RecordBook_GetExchangedX11::
+    ; The count, added as many times as it is worth.
     push hl                                       ; $5750
     ld a, [wCountExchanged]                       ; $5751
     ld e, a                                       ; $5754
@@ -3307,6 +3462,7 @@ RecordBook_VineExchanged::
 ; ================================================================================================================
 ; C: hFFEA-EB = 11 x (boys $DAD1 + girls $DAD2 received); BGB: 1 received shows 2 flowers
 RecordBook_GetReceivedX11::
+    ; Girls and boys together.
     push hl                                       ; $577D
     ld hl, hRecordBook_GetReceivedX11_FFEA        ; $577E
     ld a, [wCountReceivedGirl]                    ; $5781
@@ -3319,6 +3475,8 @@ RecordBook_GetReceivedX11::
     ld hl, hRecordBook_GetReceivedX11_FFEA        ; $578D
     ld c, $02                                     ; $5790
     call Bcd_Add                                  ; $5792
+
+    ; The sum, added 11 times.
     ld hl, hRecordBook_GetReceivedX11_FFEA        ; $5795
     ld e, [hl]                                    ; $5798
     inc hl                                        ; $5799
@@ -3377,6 +3535,7 @@ RecordBook_VineReceived::
 ; ================================================================================================================
 ; C: hFFEA-EB += 6 x photos printed ($DACF-DAD0); BGB: 1 print shows 6 flowers
 RecordBook_GetPrintedX6::
+    ; The count, added as many times as it is worth.
     push hl                                       ; $57C5
     ld a, [wCountPrinted]                         ; $57C6
     ld e, a                                       ; $57C9
@@ -3448,6 +3607,7 @@ ScriptCmd_SetD8E0FF::
 ; ================================================================================================================
 ; C: hFFE3-hFFE4 + the next word
 ScriptCmd_AddE3::
+    ; A word of the script, added to the pointer.
     ld a, [hl+]                                   ; $5809
     ld e, a                                       ; $580A
     ld a, [hl+]                                   ; $580B
@@ -3856,6 +4016,7 @@ ScriptCmd_AddEC::
 ; ================================================================================================================
 ; C: hFFE3-hFFE4 + the next word (as 01:5809)
 ScriptCmd_AddE3_B::
+    ; A word of the script, added to the pointer.
     ld a, [hl+]                                   ; $5942
     ld c, a                                       ; $5943
     ld a, [hl+]                                   ; $5944
@@ -3885,6 +4046,7 @@ ScriptCmd_AddE3_B::
 ; ================================================================================================================
 ; C: reads the byte at the address of the next word and jumps through the word table that follows
 ScriptCmd_JumpByByte::
+    ; The byte at this address picks the word.
     ld a, [hl+]                                   ; $5957
     ld e, a                                       ; $5958
     ld a, [hl+]                                   ; $5959
@@ -4207,6 +4369,7 @@ Mode1D_CopyDescriptors_Tbl6050::
 ; ================================================================================================================
 ; C: A as two BCD digits (00:0C9A) with the 8x8 digits of 0C:7C40 at DE (HBlank copy)
 Number_DrawTwoDigits::
+    ; Hundreds, tens, units: three digits, in fact.
     push de                                       ; $67D4
     call Bin_ToBcd                                ; $67D5
     pop hl                                        ; $67D8
@@ -4239,6 +4402,7 @@ Number_DrawTwoDigits::
 ; ================================================================================================================
 ; C: digit A of 0C:7C40 into HL
 Number_DrawDigit::
+    ; 16 bytes per digit.
     push hl                                       ; $67F6
     ld c, a                                       ; $67F7
     swap c                                        ; $67F8
@@ -4270,6 +4434,7 @@ Number_DrawDigit::
 ; $8400; runs in mode $06 state $23, when the game starts while the printer works (BGB, print with the printer helper
 ; on the link); state $23 also draws [$D94F] and [$DAD8] with ...
 PrintGame_DrawAppleCount::
+    ; Hundreds, tens, units.
     ld a, [wMode06_State23_D94F]                  ; $680C
     call Bin_ToBcd                                ; $680F
     ld hl, $8400                                  ; $6812
@@ -4302,6 +4467,7 @@ PrintGame_DrawAppleCount::
 ; ================================================================================================================
 ; C: tall digit A of 0C:7E40 into HL
 Number_DrawTallDigit::
+    ; 32 bytes per digit.
     push hl                                       ; $6832
     ld c, a                                       ; $6833
     ld b, $00                                     ; $6834
@@ -4332,6 +4498,7 @@ Number_DrawTallDigit::
 ; C: the 3-byte record [$D935] of 01:687D into $D386 / $D38A (the records read by TakePhotos_DrawRows*); runs on its
 ; screen in the core replays (port/entry_modes_kitty.csv)
 PrintFrame_Select::
+    ; 3 bytes per frame: address and bank.
     ld a, [wPrintFrame_Next_D935]                 ; $684C
     ld c, a                                       ; $684F
     sla a                                         ; $6850
@@ -4344,6 +4511,8 @@ PrintFrame_Select::
     ld [wPrintSrcTable + $4], a                   ; $685B
     ld [wPrintSrcTable + $4], a                   ; $685E
     ld [wPrintSrcTable + $8], a                   ; $6861
+
+    ; Three pieces for the printer, 2 KB each, in the same bank.
     ld a, [hl+]                                   ; $6864
     ld [wPrintSrcTable + $5], a                   ; $6865
     add $08                                       ; $6868
@@ -4388,6 +4557,7 @@ PrintFrame_Select_Tbl687D::
 ; ================================================================================================================
 ; C: tiles of the record A of 01:687D into $9000; runs on its screen in the core replays (port/entry_modes_kitty.csv)
 PrintFrame_LoadTiles::
+    ; 3 bytes per frame: address and bank.
     ld c, a                                       ; $688F
     sla a                                         ; $6890
     add c                                         ; $6892
@@ -4404,6 +4574,8 @@ PrintFrame_LoadTiles::
     ld hl, $9000                                  ; $68A0
     ld bc, $03c0                                  ; $68A3
     call Vram_CopyHBlankFar                       ; $68A6
+
+    ; The rest goes where VRAM is free, piece by piece.
     pop af                                        ; $68A9
     push af                                       ; $68AA
     ld hl, $8a00                                  ; $68AB
@@ -4552,10 +4724,12 @@ jr_001_6938:
 ; C: by [$D933] odd or even: the print stream pointer $D3F4-$D3F6; runs in mode $06 state $15 (BGB: album print with
 ; START, the second page with the comment lines, the ID card fields and Kitty)
 Print_SetFrameSide::
+    ; Odd pages.
     ld a, [wMode03_State02_D933]                  ; $6941
     and $01                                       ; $6944
     jr nz, jr_001_6959                            ; $6946
 
+    ; Even pages.
     ld a, $50                                     ; $6948
     ld [wPrint_StreamFromD3F4], a                 ; $694A
     ld a, $5b                                     ; $694D
@@ -4628,6 +4802,7 @@ jr_001_6990:
 ; C: the pointer [$D98B] of 01:69DD: $230 bytes into $CBB0; runs on its screen in the core replays
 ; (port/entry_modes_kitty.csv)
 Print_LoadItemPicture::
+    ; The picture of this item.
     ld a, [wPrint_LoadItemPicture_D98B]           ; $6991
     sla a                                         ; $6994
     ld c, a                                       ; $6996
@@ -4646,6 +4821,7 @@ Print_LoadItemPicture::
     dwb Gfx_0B_7F00_Mode0A_NameCard_State00
     db $00, $ca, $00, $01
 
+    ; 6 bytes per background: the tiles,
     ld a, [wCardBackgroundSel]                    ; $69B4
     ld c, $06                                     ; $69B7
     call Mul_8x8                                  ; $69B9
@@ -4660,6 +4836,8 @@ Print_LoadItemPicture::
     ld hl, $c000                                  ; $69C6
     ld bc, $0650                                  ; $69C9
     call Copy_FarDEtoHL                           ; $69CC
+
+    ; then the strips for the printer.
     pop hl                                        ; $69CF
     ld a, [hl+]                                   ; $69D0
     ld [wPrint_StreamFromD3F4], a                 ; $69D1
@@ -4749,6 +4927,7 @@ PrintScript_NextState::
 ; ================================================================================================================
 ; C: B = 6, C = the last byte read again
 PrintScript_SameState::
+    ; The last byte of the script, once more.
     ld b, $06                                     ; $6A4C
     ld a, [wPrintScript_NextState_D93B]           ; $6A4E
     ld l, a                                       ; $6A51
@@ -4884,6 +5063,7 @@ Mode06_State00::
 ; ================================================================================================================
 ; C: handler of state $01 of mode $06 (word 1 of Mode06_StateTable)
 Mode06_State01::
+    ; LCD off, no object, no script.
     di                                            ; $6B1F
     call Lcd_Off                                  ; $6B20
     call Oam_ClearShadow                          ; $6B23
@@ -4893,6 +5073,8 @@ Mode06_State01::
     ld b, BANK(ScriptSlots_Clear)                 ; $6B2E
     ld hl, ScriptSlots_Clear                      ; $6B30
     call Far_Call                                 ; $6B33
+
+    ; The tiles and the map of the frame.
     call Stat_SetTileToggleAt4F                   ; $6B36
     ld de, Gfx_23_7350_Mode02_TakePhotos_State00  ; $6B39
     ld hl, $8600                                  ; $6B3C
@@ -4904,6 +5086,8 @@ Mode06_State01::
     ld bc, $0400                                  ; $6B4D
     ld a, $31                                     ; $6B50
     call Copy_FarDEtoHL                           ; $6B52
+
+    ; The photo, from its buffer.
     ld de, $c000                                  ; $6B55
     ld hl, $9000                                  ; $6B58
     ld bc, $0800                                  ; $6B5B
@@ -4912,6 +5096,8 @@ Mode06_State01::
     ld hl, $8000                                  ; $6B64
     ld bc, $0600                                  ; $6B67
     call Copy_FarDEtoHL                           ; $6B6A
+
+    ; Its own frame, then the screen of the frames.
     ei                                            ; $6B6D
     ld a, [wMode06_State00_D931]                  ; $6B6E
     call FrameRec_LoadDefault                     ; $6B71
@@ -5205,6 +5391,7 @@ jr_001_6c98:
 ; ================================================================================================================
 ; C: handler of state $05 of mode $06 (word 5 of Mode06_StateTable)
 Mode06_State05::
+    ; The frame is in place: on to the photo in it.
     ld hl, wMode06_State0E_D8D3                   ; $6CAB
     bit 6, [hl]                                   ; $6CAE
     jr z, jr_001_6cb7                             ; $6CB0
@@ -5214,11 +5401,13 @@ Mode06_State05::
     ret                                           ; $6CB6
 
 
+    ; B: back to the album.
 jr_001_6cb7:
     ld a, [wKeysNew]                              ; $6CB7
     bit PADB_B, a                                 ; $6CBA
     jp nz, Jump_001_6bcc                          ; $6CBC
 
+    ; Left or Right: back to the ordinary frames.
     ld a, [wKeysNewRepeat]                        ; $6CBF
     and PADF_RIGHT | PADF_LEFT                    ; $6CC2
     jp nz, Jump_001_6c0c                          ; $6CC4
@@ -5241,6 +5430,7 @@ jr_001_6cb7:
 ; ================================================================================================================
 ; C: handler of state $04 of mode $06 (word 4 of Mode06_StateTable)
 Mode06_State04::
+    ; The frame is in place: on to the photo in it.
     ld hl, wMode06_State0E_D8D3                   ; $6CC8
     bit 6, [hl]                                   ; $6CCB
     jr z, jr_001_6cd4                             ; $6CCD
@@ -5250,11 +5440,13 @@ Mode06_State04::
     ret                                           ; $6CD3
 
 
+    ; B: back to the album.
 jr_001_6cd4:
     ld a, [wKeysNew]                              ; $6CD4
     bit PADB_B, a                                 ; $6CD7
     jp nz, Jump_001_6bcc                          ; $6CD9
 
+    ; Up: the frame leaves, the one before comes.
     ld a, [wKeysNewRepeat]                        ; $6CDC
     bit PADB_UP, a                                ; $6CDF
     jr z, jr_001_6cee                             ; $6CE1
@@ -5266,6 +5458,7 @@ jr_001_6cd4:
     ret                                           ; $6CED
 
 
+    ; Down: the same for the next one.
 jr_001_6cee:
     ld a, [wKeysNewRepeat]                        ; $6CEE
     bit PADB_DOWN, a                              ; $6CF1
@@ -5278,6 +5471,7 @@ jr_001_6cee:
     ret                                           ; $6CFF
 
 
+    ; Left or Right: back to the ordinary frames.
 jr_001_6d00:
     ld a, [wKeysNewRepeat]                        ; $6D00
     and PADF_RIGHT | PADF_LEFT                    ; $6D03
@@ -5631,10 +5825,13 @@ jr_001_6e6f:
 ; ================================================================================================================
 ; C: handler of state $0C of mode $06 (word 12 of Mode06_StateTable)
 Mode06_State0C::
+    ; The two parts of the box.
     ld a, $2c                                     ; $6E70
     call FrameRec_LoadDefault                     ; $6E72
     ld a, $26                                     ; $6E75
     call FrameRec_LoadDefault                     ; $6E77
+
+    ; Its tiles, and the squirrel.
     ld de, Gfx_1B_7EF0_Mode06_Printing_State0D    ; $6E7A
     ld a, $1b                                     ; $6E7D
     ld hl, $8ef0                                  ; $6E7F
@@ -5752,11 +5949,13 @@ jr_001_6ef2:
 ; ================================================================================================================
 ; C: handler of state $0F of mode $06 (word 15 of Mode06_StateTable)
 Mode06_State0F::
+    ; Where the box was opened.
     ldh a, [hMode06_State03_FF90]                 ; $6EF3
     ldh [hState], a                               ; $6EF5
     cp $03                                        ; $6EF7
     jr z, jr_001_6f36                             ; $6EF9
 
+    ; On a wild frame: the rows that it covered,
     ld de, Map_20_7C00_Mode06_Printing_State07    ; $6EFB
     ld a, BANK(Map_20_7C00_Mode06_Printing_State07) ; $6EFE
     ld hl, $9882                                  ; $6F00
@@ -5772,6 +5971,8 @@ Mode06_State0F::
     ld hl, $9a42                                  ; $6F1C
     ld bc, $0040                                  ; $6F1F
     call Vram_CopyHBlankFar                       ; $6F22
+
+    ; and the tiles.
     ld a, [wPrintFrame_Next_D935]                 ; $6F25
     ld b, BANK(PrintFrame_LoadPart)               ; $6F28
     ld hl, PrintFrame_LoadPart                    ; $6F2A
@@ -5781,6 +5982,7 @@ Mode06_State0F::
     ret                                           ; $6F35
 
 
+    ; On an ordinary frame: the frame again.
 jr_001_6f36:
     ld a, [wMode06_State00_D931]                  ; $6F36
     call FrameRec_LoadDefault                     ; $6F39
@@ -5954,6 +6156,7 @@ Mode06_State11::
 ; ================================================================================================================
 ; C: handler of state $12 of mode $06 (word 18 of Mode06_StateTable)
 Mode06_State12::
+    ; No object; the LCD goes off at the end of the frame.
     ld b, BANK(Objects_ClearAll)                  ; $701D
     ld hl, Objects_ClearAll                       ; $701F
     call Far_Call                                 ; $7022
@@ -5965,18 +6168,25 @@ jr_001_702d:
     bit 7, [hl]                                   ; $702D
     jr nz, jr_001_702d                            ; $702F
 
+    ; No sprite, no script.
     call Oam_ClearShadow                          ; $7031
     ld b, BANK(ScriptSlots_Clear)                 ; $7034
     ld hl, ScriptSlots_Clear                      ; $7036
     call Far_Call                                 ; $7039
+
+    ; 7 fruits, none counted yet.
     xor a                                         ; $703C
     ld [wMode06_State10_D951], a                  ; $703D
     ld a, $07                                     ; $7040
     ld [wMode06_State10_D950], a                  ; $7042
+
+    ; Margins: 1 before, 0 after.
     ld a, $10                                     ; $7045
     ld [wMode06_State10_D380], a                  ; $7047
     ld a, $00                                     ; $704A
     ld [wMode06_State10_D381], a                  ; $704C
+
+    ; What to print next.
     ld a, (Print_LoadItemPicture_Tbl69DD + $3C) & $FF ; $704F
     ld [wPrintScript_NextState_D93B], a           ; $7051
     ld a, ((Print_LoadItemPicture_Tbl69DD + $3C) >> 8) & $FF ; $7054
@@ -6001,6 +6211,7 @@ jr_001_702d:
 ; ================================================================================================================
 ; C: handler of state $13 of mode $06 (word 19 of Mode06_StateTable)
 Mode06_State13::
+    ; No object; the LCD goes off at the end of the frame.
     ld b, BANK(Objects_ClearAll)                  ; $705E
     ld hl, Objects_ClearAll                       ; $7060
     call Far_Call                                 ; $7063
@@ -6012,14 +6223,19 @@ jr_001_706e:
     bit 7, [hl]                                   ; $706E
     jr nz, jr_001_706e                            ; $7070
 
+    ; No sprite, no script.
     call Oam_ClearShadow                          ; $7072
     ld b, BANK(ScriptSlots_Clear)                 ; $7075
     ld hl, ScriptSlots_Clear                      ; $7077
     call Far_Call                                 ; $707A
+
+    ; 5 fruits, none counted yet.
     xor a                                         ; $707D
     ld [wMode06_State10_D951], a                  ; $707E
     ld a, $05                                     ; $7081
     ld [wMode06_State10_D950], a                  ; $7083
+
+    ; Margins: 1 before, 0 after, on both paths.
     ld a, $10                                     ; $7086
     ld [wMode06_State10_D380], a                  ; $7088
     ld a, [wMode06_State24_D3FC]                  ; $708B
@@ -6034,6 +6250,7 @@ jr_001_7099:
     ld a, $00                                     ; $7099
     ld [wMode06_State10_D381], a                  ; $709B
 
+    ; What to print next.
 jr_001_709e:
     ld a, (Print_LoadItemPicture_Tbl69DD + $42) & $FF ; $709E
     ld [wPrintScript_NextState_D93B], a           ; $70A0
@@ -6127,6 +6344,7 @@ Mode06_State14::
 ; ================================================================================================================
 ; C: handler of state $15 of mode $06 (word 21 of Mode06_StateTable)
 Mode06_State15::
+    ; No object; the LCD goes off at the end of the frame.
     ld b, BANK(Objects_ClearAll)                  ; $7113
     ld hl, Objects_ClearAll                       ; $7115
     call Far_Call                                 ; $7118
@@ -6138,10 +6356,13 @@ jr_001_7123:
     bit 7, [hl]                                   ; $7123
     jr nz, jr_001_7123                            ; $7125
 
+    ; No sprite, no script.
     call Oam_ClearShadow                          ; $7127
     ld b, BANK(ScriptSlots_Clear)                 ; $712A
     ld hl, ScriptSlots_Clear                      ; $712C
     call Far_Call                                 ; $712F
+
+    ; 9 fruits, none counted yet; no margin.
     xor a                                         ; $7132
     ld [wMode06_State10_D951], a                  ; $7133
     ld a, $09                                     ; $7136
@@ -6150,11 +6371,15 @@ jr_001_7123:
     ld [wMode06_State10_D380], a                  ; $713D
     ld a, $00                                     ; $7140
     ld [wMode06_State10_D381], a                  ; $7142
+
+    ; The page's side, its frame, its text.
     call Print_SetFrameSide                       ; $7145
     call Print_LoadFrameGfx                       ; $7148
     ld b, BANK(Text_CopyBigLine)                  ; $714B
     ld hl, Text_CopyBigLine                       ; $714D
     call Far_Call                                 ; $7150
+
+    ; What to print next.
     ld a, (Print_LoadItemPicture_Tbl69DD + $48) & $FF ; $7153
     ld [wPrintScript_NextState_D93B], a           ; $7155
     ld a, ((Print_LoadItemPicture_Tbl69DD + $48) >> 8) & $FF ; $7158
@@ -6249,6 +6474,7 @@ Mode06_State16::
 ; ================================================================================================================
 ; C: handler of state $17 of mode $06 (word 23 of Mode06_StateTable)
 Mode06_State17::
+    ; No object; the LCD goes off at the end of the frame.
     ld b, BANK(Objects_ClearAll)                  ; $71CB
     ld hl, Objects_ClearAll                       ; $71CD
     call Far_Call                                 ; $71D0
@@ -6260,18 +6486,25 @@ jr_001_71db:
     bit 7, [hl]                                   ; $71DB
     jr nz, jr_001_71db                            ; $71DD
 
+    ; No sprite, no script.
     call Oam_ClearShadow                          ; $71DF
     ld b, BANK(ScriptSlots_Clear)                 ; $71E2
     ld hl, ScriptSlots_Clear                      ; $71E4
     call Far_Call                                 ; $71E7
+
+    ; 3 fruits; they are counted at the end.
     ld a, $01                                     ; $71EA
     ld [wMode06_State10_D951], a                  ; $71EC
     ld a, $03                                     ; $71EF
     ld [wMode06_State10_D950], a                  ; $71F1
+
+    ; Margins: 0 before, 3 after.
     ld a, $00                                     ; $71F4
     ld [wMode06_State10_D380], a                  ; $71F6
     ld a, $03                                     ; $71F9
     ld [wMode06_State10_D381], a                  ; $71FB
+
+    ; The strip and its tiles.
     call Copy_FarInline                           ; $71FE
 
     dwb Gfx_1E_7800_Mode00_BootAndTitle_State04
@@ -6281,6 +6514,8 @@ jr_001_71db:
     ld [wPrint_StreamFromD3F4], a                 ; $720A
     ld a, $69                                     ; $720D
     ld [wPrint_StreamFromD3F4_D3F5], a            ; $720F
+
+    ; What to print next.
     ld a, $31                                     ; $7212
     ld [wPrint_SetFrameSide_D3F6], a              ; $7214
     ld a, (Print_LoadItemPicture_Tbl69DD + $54) & $FF ; $7217
@@ -6306,6 +6541,7 @@ jr_001_71db:
 ; ================================================================================================================
 ; C: handler of state $18 of mode $06 (word 24 of Mode06_StateTable)
 Mode06_State18::
+    ; Tiles and map.
     call Copy_FarInline                           ; $7226
 
     dwb Gfx_0E_6800_Mode06_Printing_State18
@@ -6316,6 +6552,7 @@ Mode06_State18::
     dwb Gfx_2F_67B0_Mode06_Printing_State18
     db $00, $98, $c0, $01
 
+    ; The first byte of the script picks the picture.
     ld a, [wPrintScript_NextState_D93B]           ; $723A
     ld l, a                                       ; $723D
     ld a, [wPrintScript_NextState_D93C]           ; $723E
@@ -6337,6 +6574,7 @@ jr_001_7252:
     dwb Gfx_2F_6970_Mode06_Printing_State18
     db $00, $9c, $80, $00
 
+    ; LCD, music.
 jr_001_725c:
     xor a                                         ; $725C
     ld [wFrame_UpdateAll_D8E5], a                 ; $725D
@@ -6370,6 +6608,7 @@ jr_001_725c:
 ; ================================================================================================================
 ; C: handler of state $19 of mode $06 (word 25 of Mode06_StateTable)
 Mode06_State19::
+    ; Tiles and map.
     call Copy_FarInline                           ; $7283
 
     dwb Gfx_0E_6800_Mode06_Printing_State18
@@ -6380,6 +6619,7 @@ Mode06_State19::
     dwb Gfx_2F_67B0_Mode06_Printing_State18
     db $00, $98, $c0, $01
 
+    ; The first byte of the script picks the picture.
     ld a, [wPrintScript_NextState_D93B]           ; $7297
     ld l, a                                       ; $729A
     ld a, [wPrintScript_NextState_D93C]           ; $729B
@@ -6401,6 +6641,7 @@ jr_001_72af:
     dwb Gfx_2F_6970_Mode06_Printing_State18
     db $00, $9c, $80, $00
 
+    ; LCD, music.
 jr_001_72b9:
     call Lcd_SetupInlineNoIE                      ; $72B9
 
@@ -6515,6 +6756,7 @@ jr_001_7335:
 ; ================================================================================================================
 ; C: handler of state $1B of mode $06 (word 27 of Mode06_StateTable)
 Mode06_State1B::
+    ; The list of strips for this frame.
     ld a, [wMode06_State00_D3A2]                  ; $733C
     sla a                                         ; $733F
     ld c, a                                       ; $7341
@@ -6534,6 +6776,8 @@ Mode06_State1B::
     ld de, wPrintBandDesc                         ; $7357
     ld c, $14                                     ; $735A
     call Mode1D_CopyDescriptors                   ; $735C
+
+    ; 80 bytes further for the next band; this one is drawn.
     pop hl                                        ; $735F
     ld bc, $0050                                  ; $7360
     add hl, bc                                    ; $7363
@@ -6560,6 +6804,7 @@ Mode06_State1B::
 ; ================================================================================================================
 ; C: handler of state $1C of mode $06 (word 28 of Mode06_StateTable)
 Mode06_State1C::
+    ; One more band.
     call Print_StreamFromD3F4                     ; $7374
     ld a, [wMode06_State1C_D3F7]                  ; $7377
     inc a                                         ; $737A
@@ -6567,6 +6812,7 @@ Mode06_State1C::
     cp $04                                        ; $737E
     jr nz, jr_001_738f                            ; $7380
 
+    ; The fourth: the tiles of the frame and the digits, for the bottom of the page.
     push af                                       ; $7382
     call Print_LoadFrameGfx                       ; $7383
     ld b, BANK(Digits_CopyDA60)                   ; $7386
@@ -6578,6 +6824,7 @@ jr_001_738f:
     cp $09                                        ; $738F
     jr nz, jr_001_7398                            ; $7391
 
+    ; The ninth is the last.
     ld a, $01                                     ; $7393
     ld [wPrintLastBand], a                        ; $7395
 
@@ -6659,10 +6906,12 @@ jr_001_73cb:
 ; ================================================================================================================
 ; C: handler of state $1F of mode $06 (word 31 of Mode06_StateTable)
 Mode06_State1F::
+    ; Not during a fade.
     ld a, [wFadeRunning]                          ; $73D0
     and a                                         ; $73D3
     ret nz                                        ; $73D4
 
+    ; The band goes out. $FF: an error.
     ld a, [wPrintLastBand]                        ; $73D5
     ld [wPrn_SendData_Abort_DD3C], a              ; $73D8
     ld hl, $d100                                  ; $73DB
@@ -6674,6 +6923,7 @@ Mode06_State1F::
     cp $f0                                        ; $73E8
     jr nz, jr_001_73f9                            ; $73EA
 
+    ; Busy: did an object ask for something? Bit 2: stop. Bit 1: another state.
     ld a, [wObjResult]                            ; $73EC
     bit 2, a                                      ; $73EF
     jp nz, Jump_001_68fd                          ; $73F1
@@ -6684,6 +6934,7 @@ Mode06_State1F::
     ret                                           ; $73F8
 
 
+    ; The band has gone. The last one: the PRINT command.
 jr_001_73f9:
     ld a, [wPrintLastBand]                        ; $73F9
     and a                                         ; $73FC
@@ -6694,6 +6945,7 @@ jr_001_73f9:
     ret                                           ; $7403
 
 
+    ; Else the next band.
 jr_001_7404:
     call PrintScript_SameState                    ; $7404
     call ModeState_Set                            ; $7407
@@ -6766,10 +7018,12 @@ jr_001_742f:
 ; ================================================================================================================
 ; C: handler of state $22 of mode $06 (word 34 of Mode06_StateTable)
 Mode06_State22::
+    ; Not during a fade.
     ld a, [wFadeRunning]                          ; $7430
     and a                                         ; $7433
     ret nz                                        ; $7434
 
+    ; The first page of the job has the margin before it,
     ld a, $01                                     ; $7435
     ld [wPrnSheets], a                            ; $7437
     ld bc, $0000                                  ; $743A
@@ -6780,6 +7034,7 @@ Mode06_State22::
     ld a, [wMode06_State10_D380]                  ; $7443
     ld b, a                                       ; $7446
 
+    ; the last one the margin after it.
 jr_001_7447:
     ld a, [wPrintLastPage]                        ; $7447
     and a                                         ; $744A
@@ -6788,6 +7043,7 @@ jr_001_7447:
     ld a, [wMode06_State10_D381]                  ; $744D
     ld c, a                                       ; $7450
 
+    ; The PRINT command. $FF: an error. $F0: busy.
 jr_001_7451:
     ld a, b                                       ; $7451
     or c                                          ; $7452
@@ -7017,6 +7273,7 @@ jr_001_7591:
 ; ================================================================================================================
 ; C: handler of state $25 of mode $06 (word 37 of Mode06_StateTable)
 Mode06_State25::
+    ; No printer, or an error.
     ld a, [wPrnStatus]                            ; $75A9
     ld b, a                                       ; $75AC
     cp $ff                                        ; $75AD
@@ -7025,9 +7282,11 @@ Mode06_State25::
     and $f0                                       ; $75B2
     jp nz, Jump_001_690c                          ; $75B4
 
+    ; It is still printing.
     bit 1, b                                      ; $75B7
     ret nz                                        ; $75B9
 
+    ; Ready: the next page.
     xor a                                         ; $75BA
     ld [wMode06_State24_D3F9], a                  ; $75BB
     ld [wMode06_State1C_D3F7], a                  ; $75BE
@@ -7051,6 +7310,7 @@ Mode06_State25::
 ; ================================================================================================================
 ; C: handler of state $26 of mode $06 (word 38 of Mode06_StateTable)
 Mode06_State26::
+    ; No printer, or an error.
     ld a, [wPrnStatus]                            ; $75CF
     ld b, a                                       ; $75D2
     cp $ff                                        ; $75D3
@@ -7059,9 +7319,11 @@ Mode06_State26::
     and $f0                                       ; $75D8
     jp nz, Jump_001_690c                          ; $75DA
 
+    ; It is still printing.
     bit 1, b                                      ; $75DD
     ret nz                                        ; $75DF
 
+    ; Ready: the next page.
     xor a                                         ; $75E0
     ld [wMode06_State24_D3F9], a                  ; $75E1
     ld [wMode06_State1C_D3F7], a                  ; $75E4
@@ -7158,6 +7420,7 @@ jr_001_763b:
 ; ================================================================================================================
 ; C: handler of state $28 of mode $06 (word 40 of Mode06_StateTable)
 Mode06_State28::
+    ; No printer, or an error.
     ld a, [wPrnStatus]                            ; $7653
     ld b, a                                       ; $7656
     cp $ff                                        ; $7657
@@ -7166,13 +7429,16 @@ Mode06_State28::
     and $f0                                       ; $765C
     jp nz, Jump_001_690c                          ; $765E
 
+    ; It is still printing.
     bit 1, b                                      ; $7661
     ret nz                                        ; $7663
 
+    ; Which page was it?
     ldh a, [hState]                               ; $7664
     cp $2a                                        ; $7666
     jr z, jr_001_7682                             ; $7668
 
+    ; The page or the card: the last strip.
     xor a                                         ; $766A
     ld [wMode06_State24_D3F9], a                  ; $766B
     ld [wMode06_State24_D3FC], a                  ; $766E
@@ -7185,6 +7451,7 @@ Mode06_State28::
     ret                                           ; $7681
 
 
+    ; The last strip: back to where we came from.
 jr_001_7682:
     call Prn_EngineStop                           ; $7682
     ld a, [wReturnMode]                           ; $7685

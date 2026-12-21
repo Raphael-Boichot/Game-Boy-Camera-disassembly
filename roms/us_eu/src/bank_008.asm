@@ -2699,10 +2699,12 @@ jr_008_4d56:
 ; ================================================================================================================
 ; C: after 10 idle frames the big thumbnail is rebuilt
 Print_IdleThumbnailRefresh::
+    ; Not while a key is held.
     ldh a, [hKeysHeld]                            ; $4D60
     and PADF_B | PADF_SELECT | PADF_RIGHT | PADF_LEFT | PADF_UP | PADF_DOWN ; $4D62
     ret nz                                        ; $4D64
 
+    ; Ten frames of rest; $FF: already done.
     ld a, [wPrintIdleCounter]                     ; $4D65
     cp $0a                                        ; $4D68
     jr z, jr_008_4d74                             ; $4D6A
@@ -2715,6 +2717,7 @@ Print_IdleThumbnailRefresh::
     ret                                           ; $4D73
 
 
+    ; The photo under the cursor, reduced.
 jr_008_4d74:
     inc a                                         ; $4D74
     ld [wPrintIdleCounter], a                     ; $4D75
@@ -2727,12 +2730,16 @@ jr_008_4d74:
     ld hl, sp+$00                                 ; $4D88
     ld bc, wPrintReadback                         ; $4D8A
     call Img_ReduceTo64x56                        ; $4D8D
+
+    ; A key came during the work: the count starts again.
     pop bc                                        ; $4D90
     pop hl                                        ; $4D91
     jr nc, jr_008_4da5                            ; $4D92
 
     xor a                                         ; $4D94
     ld [wPrintIdleCounter], a                     ; $4D95
+
+    ; That key is not lost.
     ldh a, [hKeysHeldSticky]                      ; $4D98
     ldh [hKeysHeld], a                            ; $4D9A
     ldh a, [hKeysNewSticky]                       ; $4D9C
@@ -2742,6 +2749,7 @@ jr_008_4d74:
     ret                                           ; $4DA4
 
 
+    ; Done: the small picture on the screen.
 jr_008_4da5:
     ld a, $00                                     ; $4DA5
     ld hl, wPrintReadback                         ; $4DA7
@@ -3704,6 +3712,7 @@ WildFramePicker_SubstateTbl::
 ; ================================================================================================================
 ; C
 WildFramePicker_Substate0_Init::
+    ; The palettes for the fade, the scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJON | LCDCF_BGON ; $51E5
     ldh [hLcdcShadow], a                          ; $51E7
     ld a, DMGPAL_0123_NORMAL                      ; $51E9
@@ -3717,9 +3726,13 @@ WildFramePicker_Substate0_Init::
     ld [wSpriteAnimFrame], a                      ; $51FB
     ld [wSpriteAnimTick], a                       ; $51FE
     ld [wSpriteAnimFrame], a                      ; $5201
+
+    ; Tiles and maps.
     farcopy Mem_CopyFromBank, Gfx_21_77C0_BorderPicker_Substate0_Init, $8400, $0400 ; $5204
     farcopy Mem_CopyFromBank, Map_25_6AA0_WildFramePicker_Substate0_Init, $9800, $0240 ; $5212
     farcopy Mem_CopyFromBank, Map_25_6AA0_WildFramePicker_Substate0_Init, $9c00, $0240 ; $5220
+
+    ; The top of the window in black.
     ld hl, $9c00                                  ; $522E
     ld a, $ff                                     ; $5231
     ld b, $28                                     ; $5233
@@ -3730,6 +3743,8 @@ WildFramePicker_Substate0_Init::
     ld a, $ff                                     ; $523F
     ld b, $48                                     ; $5241
     call Wild_FillBytes4                          ; $5243
+
+    ; The split at line $38.
     ld a, $38                                     ; $5246
     ldh [hLycShadowSplit1], a                     ; $5248
     ldh [hSplit1Latch], a                         ; $524A
@@ -3739,9 +3754,13 @@ WildFramePicker_Substate0_Init::
     set 1, [hl]                                   ; $5254
     ld a, $01                                     ; $5256
     ldh [hStatHandlerIndex], a                    ; $5258
+
+    ; The LCD, the icon and the current frame.
     screen_on                                     ; $525A
     call WildFramePicker_AnimateIcon              ; $5263
     call WildFramePicker_LoadPage                 ; $5266
+
+    ; The fade in, then the next step.
     call Pal_FadeIn                               ; $5269
     ld hl, wSubstate                              ; $526C
     inc [hl]                                      ; $526F

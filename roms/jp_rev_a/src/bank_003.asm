@@ -11510,6 +11510,7 @@ Mode06_StateTable::
 ; ================================================================================================================
 ; C: loads the link menu graphics (bank 12)
 Mode06_State00_Init::
+    ; The palettes for the fade, the scroll at 0.
     ld a, LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_OBJON | LCDCF_BGON ; $769F
     ldh [hLcdcShadow], a                          ; $76A1
     ld a, DMGPAL_3210_INVERTED                    ; $76A3
@@ -11520,6 +11521,8 @@ Mode06_State00_Init::
     xor a                                         ; $76B0
     ldh [hScxShadow], a                           ; $76B1
     ldh [hScyShadow], a                           ; $76B3
+
+    ; The window's place, its animation from the start.
     ld a, $67                                     ; $76B5
     ldh [hWxShadow], a                            ; $76B7
     ld a, $16                                     ; $76B9
@@ -11527,11 +11530,15 @@ Mode06_State00_Init::
     xor a                                         ; $76BD
     ld [wSpriteAnimFrame], a                      ; $76BE
     ld [wSpriteAnimTick], a                       ; $76C1
+
+    ; Tiles and maps.
     farcopy Mem_CopyFromBank, Gfx_12_4000_Mode06_State00_Init, $9000, $0800 ; $76C4
     farcopy Mem_CopyFromBank, Gfx_12_4800_Mode06_State00_Init, $8800, $0800 ; $76D2
     farcopy Mem_CopyFromBank, Gfx_12_5000_Mode06_State00_Init, $8000, $0800 ; $76E0
     farcopy Mem_CopyFromBank, Map_23_44C0_Mode06_State00_Init, $9800, $0400 ; $76EE
     farcopy Mem_CopyFromBank, Map_22_6340_Mode06_State00_Init, $9c00, $0400 ; $76FC
+
+    ; The split at line $50.
     ld a, $50                                     ; $770A
     ldh [hLycShadowSplit1], a                     ; $770C
     ldh [hSplit2Line], a                          ; $770E
@@ -11541,8 +11548,12 @@ Mode06_State00_Init::
     set 1, [hl]                                   ; $7718
     ld a, $04                                     ; $771A
     ldh [hStatHandlerIndex], a                    ; $771C
+
+    ; The music.
     screen_on                                     ; $771E
     play_music MUSIC_LINK_MENU                    ; $7727
+
+    ; The item without the cursor, then the one with it.
     ld a, [wLinkMenuCursor]                       ; $772E
     push af                                       ; $7731
     xor $01                                       ; $7732
@@ -11551,6 +11562,8 @@ Mode06_State00_Init::
     pop af                                        ; $773A
     ld [wLinkMenuCursor], a                       ; $773B
     call LinkMenu_LoadTilesSelected               ; $773E
+
+    ; The fade in.
     call Pal_FadeIn                               ; $7741
     next_state                                    ; $7744
     ret                                           ; $7748
@@ -11671,6 +11684,7 @@ LinkMenu_WindowAnimTbl::
 ; ================================================================================================================
 ; C: B returns to the main menu (mode 00); A goes to the mode of the item (table 77BF+..)
 Mode06_State02_Dispatch::
+    ; B: the main menu.
     ld a, [wAbResult]                             ; $77BF
     bit 0, a                                      ; $77C2
     jr nz, jr_003_77e1                            ; $77C4
@@ -11683,6 +11697,7 @@ Mode06_State02_Dispatch::
     ret                                           ; $77E0
 
 
+    ; A: the mode of the item.
 jr_003_77e1:
     ld a, [wLinkMenuCursor]                       ; $77E1
     ld e, a                                       ; $77E4
@@ -11693,16 +11708,20 @@ jr_003_77e1:
     cp MODE_COUNT                                 ; $77EC
     jr c, jr_003_77fc                             ; $77EE
 
+    ; No mode: a beep, back to the menu.
     play_sfx1 SFX1_BEEP_REFUSED                   ; $77F0
     ld hl, wState                                 ; $77F7
     dec [hl]                                      ; $77FA
     ret                                           ; $77FB
 
 
+    ; Its first state.
 jr_003_77fc:
     ld [wMode], a                                 ; $77FC
     xor a                                         ; $77FF
     ld [wState], a                                ; $7800
+
+    ; The item blinks for 24 frames.
     ld b, $18                                     ; $7803
 
 jr_003_7805:
@@ -11729,6 +11748,7 @@ jr_003_7817:
     dec b                                         ; $7822
     jr nz, jr_003_7805                            ; $7823
 
+    ; Screen off.
     screen_off                                    ; $7825
     stat_irq_off                                  ; $782B
     ret                                           ; $7835
@@ -12033,6 +12053,7 @@ Mode0B_State01_Choose::
 ; ================================================================================================================
 ; C: B returns to the view menu (mode 02); A goes to the mode of the item (table 79E0)
 Mode0B_State02_Dispatch::
+    ; B: the VIEW menu.
     ld a, [wAbResult]                             ; $7987
     bit 0, a                                      ; $798A
     jr nz, jr_003_799f                            ; $798C
@@ -12044,6 +12065,7 @@ Mode0B_State02_Dispatch::
     ret                                           ; $799E
 
 
+    ; A: the mode of the item.
 jr_003_799f:
     ld a, [wShowMenuCursor]                       ; $799F
     ld e, a                                       ; $79A2
@@ -12054,15 +12076,19 @@ jr_003_799f:
     cp MODE_NONE                                  ; $79AA
     jr nz, jr_003_79b3                            ; $79AC
 
+    ; No mode: back to the menu.
     ld hl, wState                                 ; $79AE
     dec [hl]                                      ; $79B1
     ret                                           ; $79B2
 
 
+    ; Its first state.
 jr_003_79b3:
     ld [wMode], a                                 ; $79B3
     xor a                                         ; $79B6
     ld [wState], a                                ; $79B7
+
+    ; The item blinks for 24 frames.
     ld b, $18                                     ; $79BA
 
 jr_003_79bc:
@@ -12088,6 +12114,7 @@ jr_003_79ce:
     dec b                                         ; $79D6
     jr nz, jr_003_79bc                            ; $79D7
 
+    ; Screen off.
     screen_off                                    ; $79D9
     ret                                           ; $79DF
 
