@@ -145,7 +145,7 @@ Stamps 1-20 of category 2 (ROM `2C:6000 + n × 0x190`), named from left to right
   * *Evidence:* on path `0B:01`, BGB ends in `07:02` without a lead byte and in `0B:01` (the core's end) with one. In the core alone (`coverage/src/gbcov8.c`, stepped by instructions), the same demo with the keys changed at each V-Blank start one byte early ends in `07:02` too, the BGB result.
   * *Fix:* `core_demo` starts with one lead byte (the key held at power-on; `BGB_DEMO_LEAD=0` gives demos without it), and needs no start shift: **the 16 paths 16 / 16 exact, the 30 synthetic-save paths 30 / 30 exact** (`results/sweep_lcd_sync_lead_byte.txt`, `bgb_vs_core_lcd_sync_lead_byte.csv`).
   * The print-option jobs of §17.5a (`tools/jp/bgb_print_options.py`), rerun with the lead byte, all nine print the same 18 pages, pixel for pixel, with the same PRINT packets and the same end screens (`dens00`, `dens7F` and `border2` were run alone: run beside the core jobs, they had hit the 1,500-second limit).
-* **Open: the byte timing of the link in BGB** closed (§14.9): the real exchange completes, the emulator's figures stand.
+* **The byte timing of the link in BGB** (§14.9): the real exchange completes, and the emulator's figures stand.
 
 ### 16.11 The five Funtography flowcharts walked key by key in BGB, on both ROMs (C)
 
@@ -361,7 +361,13 @@ The windows **overlap** (the PAL_TRN window contains the CHR_TRN packet and the 
 
 The matches do not name anything the code does not already say; they tell which sheet a ROM range is. Windows of dithered photos match weakly (many photos share dither patterns), so only clusters of 30 or more windows are kept.
 
-**Not done / open.** (a) Blanking was not run for wild frames 01 and 04; their strips are read by a core print like the others (above). (b) The 48 blank tiles of each sheet: no print path changed when they were blanked, and neither the picker nor the print of frames 01-06 reads them in the core (above): unused padding of the sheet (I). (c) The tile maps of banks `0x25`-`0x27` are rendered and settled in §16.25. (d) The unread kana and Latin glyphs of `0x2A` are stamps on pages nobody walked (C): the Japanese stamp walk of every page of every category (`tools/intl_stamp_walk.py ROM --tag jp`, `roms/jp_rev_a/assets/stamp_pages_jp.csv`; category 3 is not offered by the column with this save, which has no CoroCoro tag) reads the sheet `2A:6000` of categories 4 and 5 over 7,840 of its 8,192 bytes, every byte of `2A:7060-743F` (the voiced and semi-voiced katakana) and of `2A:75D1-7A23` (the Latin letters) included. (e) The SGB DATA_SND payload was not disassembled or run (the border itself is C).
+**The rest of the sheets.**
+
+* Wild frames 01 and 04 were not blanked; their strips are read by a core print like the others (above).
+* The 48 blank tiles of each sheet: no print path changed when they were blanked, and neither the picker nor the print of frames 01-06 reads them in the core (above). They are unused padding of the sheet (I).
+* The tile maps of banks `0x25`-`0x27` are rendered and settled in §16.25.
+* The unread kana and Latin glyphs of `0x2A` are stamps on pages that the runs did not walk (C). The Japanese stamp walk of every page of every category (`tools/intl_stamp_walk.py ROM --tag jp`, `roms/jp_rev_a/assets/stamp_pages_jp.csv`) reads the sheet `2A:6000` of categories 4 and 5 over 7,840 of its 8,192 bytes, every byte of `2A:7060-743F` (the voiced and semi-voiced katakana) and of `2A:75D1-7A23` (the Latin letters) included. Category 3 is not offered by the column with this save, which has no CoroCoro tag.
+* The SGB DATA_SND payload is identified in (e) above.
 
 ### 16.14 Code the v8 run never executed: what later runs already executed (green on the map), and what is left
 
@@ -416,7 +422,7 @@ What each witness is:
 
 So the purple layer is 820 + 371 = 1,191 B (plus 1 B red), listed as 825 + 371 + 1 = 1,197 B in the component list (OPEN 0, PRINTER 0; `roms/jp_rev_a/assets/reach_components_jp.csv`, one row per component; `roms/jp_rev_a/assets/reach_ranges_jp.csv`, its byte runs, which the map draws). The data findings of §16.25 (banks `0x23-0x27`) do not change this count: they concern data, not code. The only code they touch is two dead components already in the list, the 15-byte loaders `Unused_LoadTilemap24_7120` (`04:6403`) and `Unused_LoadTilemap25_4B00` (`04:6412`), which nothing calls (the maps they would copy are yellow / orange). Not counted here: code that ran only in forced or poked runs (class F, 14,182 B, executed), and 3 B of data in `0x1F` that no run read. None of the 1,192 B touches the MAC-GBD register window (§18.11).
 
-**Not done.** Nothing that a joypad, a save or a RAM poke could still reach is known to be open. What is not proven is in §16.15 ("what is not proven") and §16.21 (the desperate cases): the "cannot run" verdicts are inferences from the code (I), the credits of the last two rows are forced states, not played ones, and `00:1137` could not be timed.
+**What stays unproven.** Nothing that a joypad, a save or a RAM poke could still reach is known to be open. What is not proven is in §16.15 ("what is not proven") and §16.21 (the desperate cases): the "cannot run" verdicts are inferences from the code (I), the credits of the last two rows are forced states, not played ones, and `00:1137` could not be timed.
 
 ### 16.15 Sorting the code that is still never run: what keeps each piece out (C for the runs, I for every "cannot run" verdict)
 
@@ -628,7 +634,7 @@ The noise mailbox accepts 1..18 (§2.9: init table `1F:431A`, 18 words, step tab
 
 **What is left of bank 9** (67 B, §16.15): `09:721D` (34 B, UNREFERENCED, a second copy of the character-graphics loader `09:7206` that stores to `0x9700` and `0x8800`), `09:6D00` (18 B, UNREFERENCED, a 16-bit subtraction helper without caller), `09:6435` (6 B, state `09`), `09:63FE` (5 B, above), `09:5CAF` (2 B, OPEN: inside the code of mode `0x08`, the user screens, not of RUN!), `09:66BB` (1 B, state `0D`), `09:7273` (1 B, EDGE). Everything that depends on a place, the race counter, the flag or the result screen of RUN! ran.
 
-**Not done.** The sound was not recorded or heard. Space Fever II and BALL were examined afterwards (§16.18: played to 7,113 and 1,100 points).
+The sounds above are mailbox requests, not recordings. Space Fever II and BALL are played in §16.18 (to 7,113 and 1,100 points).
 
 * The sound-engine handlers `1F:4940` (20 B), `49E3` (16 B) and `4A42` (2 B), listed here as OPEN, are the end-of-table branches of the D.J. sound effects SE 4, SE 8 and SE 9 (§16.18, C).
 * `1F:5234` (8 B) and `522A` (2 B) are tied to no request. Tested with `tools/jp/sfx_start_branches.py` (`roms/jp_rev_a/experiments/forced/sfx_start_branches.csv`): every id `0x01-0xFF` written once to each SFX mailbox from the main menu, a poke per request. They are two branches of `Snd_Sfx_Start` (`1F:520A`), which sets the busy flag of the music track that an SFX takes over, by the slot's pointer: `0x65` track 1 (`522C`, every sfx1 id), `0x7D` track 4 (`523C`, every sfx4 id and six sfx1 ids), `0x75` track 3 (`5234`) and none (`522A`). The sfx3 ids never go through this routine, so the track-3 branch and the fall-through serve a slot that no request uses (I: unreachable by every request id).
@@ -726,14 +732,14 @@ Every cheat of [the GameFAQs cheats page of the Game Boy Camera](https://gamefaq
 
 **What this added to the never-run map (§16.14):** 38 B (`dj_se`: the three sound-engine handlers of §16.17's "Not done"), 92 B (`sf2`) and 36 B (`cheat_checks`: the two erase-all tests), 166 B in all; BALL added none. Of the OPEN components of §16.15, `07:6232`, `07:6767`, `00:16AE`, `07:693A`, `04:491E`, `04:4865`, `1F:4940`, `1F:49E3` and `1F:4A42` are gone (one EDGE verdict, `07:6276`, was a real wrap and is witnessed too).
 
-**Not done:**
+**What these runs do not check:**
 
-* the audio;
-* the real-camera counters `DA9A-DA9F` (transfer, print, receive) by real transfers and prints. The thresholds were tested by writing the counters into the save and by the routine call; the increments by code and, for transfers and receives, by the two-core run of §14.6;
-* the international credits gate and the international 16 s race;
-* the third Space Fever II boss with a stored Game Face (`0xD581` = 1);
-* the effect of the slide-show BGM and shuffle options;
+* the audio: the sounds are mailbox requests;
+* the real-camera counters `DA9A-DA9F` (transfer, print, receive) after real transfers and prints. The thresholds were tested by writing the counters into the save and by the routine call; the increments by code and, for transfers and receives, by the two-core run of §14.6;
+* the international credits gate and the international race times, which were read in the code (table above) but not played;
 * the page's "Animation Album" wording for the delete screen.
+
+The slide-show BGM and shuffle options are read in the code (C, row above). The third Space Fever II boss with a stored Game Face ran only in a forced run (`sf2_gameface`, §16.21).
 
 Space Fever II cannot be replayed in BGB (random wave offsets); every other row has a BGB twin or a code argument as stated.
 
@@ -796,7 +802,7 @@ All nine need **a direction held together with A** (the key searches of §16.15 
 * **Result:** A on item 2 goes to **mode 4, state 1, `0xD800` = 1, with the image in `0xC000`**: the same state `04:01` as the STUDIO / DOODLE flow of §16.11 (STAMP / PAINT choice), now working on the face. A breadth-first search from there with 34 keys (the eight keys and 26 chords) found Left+A (pen tool `10:03`), A+B (exit state `10:09`), Right, A, Right, which runs **`07:6A58-6A61`** (10 B): the editor's save-back with `0xD800` ≠ 0 calls `02:4C37` (the Game Face writer) instead of `02:47C4` (the photo writer, §16.19 above). After that key, the game's own writer has left both settings blocks valid, the flag at 1 in both copies, and the SRAM image identical to the work buffer `0xC000-0xCDFF` and different from the patched image (the pen had drawn).
 * So the hidden item **edits the Game Face with the Studio tools**. That it is the DOODLE item that the international page shows as a third entry is a guess (I: the item of the international ROM was not run).
 * *Control:* the same keys on the blank save run `06:48CB`, leave `0xD581` = 0, the page stays `16:06`, and `06:48E6` does not run (`control_no_face/`). 32 B: `06:48E6-48FB` and `07:6A58-6A61`.
-* **Not done:** what the face looks like on the screen. The games that read `0xD581` (modes 0, 5, 6, 7), among them the third Space Fever II boss, which takes the other entry of the table `07:694C` with a Game Face (§16.18), were not played with one.
+* **Not seen on screen:** the Game Face inside the games. The games that read `0xD581` (modes 0, 5, 6, 7) were not played with one. The third Space Fever II boss, which takes the other entry of the table `07:694C` with a Game Face (§16.18), ran with one only in the forced run `sf2_gameface` (§16.21).
 
 **The COMPOSE photo pickers (C in BGB and in the core; `tools/jp/bgb_compose.py`, `compose_picker.py`, `roms/jp_rev_a/experiments/easy_wins/compose/`).**
 
@@ -805,7 +811,7 @@ All nine need **a direction held together with A** (the key searches of §16.15 
 * *The run,* on the used save `unl_PC10696894` (30 photos), corpus entry 610 (`17:0A`): hold A, then A+Up (`06:523B`), A+Down, A+Down (wrap), A+Up (wrap above the last), release, Right, hold A, A+Up (`06:5276`).
 * **BGB** (logging markers, `bgb/debugmsg.txt`): `06:523B` 4 times, `06:5276` once, `06:5769` once, `06:5779` once, the picker `06:5750` 106 times; end state `17:0A` with `0xD7F7` = 0 and `0xD7F8` = 1. The screenshots show the changed thumbnails and the fused preview (`bgb_compose_picker1_changed.png`: picture 1 selected; `bgb_compose_end_picture2_changed.png`: picture 2 selected). The core gives the same hits; the control (A tap, then each single key) hits none (`core_tap_control/`).
 * 20 B: `06:523B-5243`, `06:5276-527E`, `06:5769-576A`. A head marker credits only the block up to the next call, so the bytes after the two calls are credited from the core run. Same pattern as the D.J. handlers: **a direction pressed while A is held**, which taps and single keys cannot produce.
-* **Not done:** the result of the composition (the つくる step), which §16.11 listed as not walked. The four-photo layout's pickers ran before.
+* **The result of the composition** (the つくる step) is not walked by key presses. Its result screen `Mode17_State0F_Fusion_Result` ran in a forced run (the album-full test switched off, §16.30). The four-photo layout's pickers ran before.
 
 **The slide-show repeat markers (C in BGB and in the core; `tools/jp/slideshow_markers.py`, `bgb_slideshow.py`, `roms/jp_rev_a/experiments/easy_wins/slideshow_markers/`).**
 
@@ -826,7 +832,7 @@ All nine need **a direction held together with A** (the key searches of §16.15 
 
 **`03:4E50` and `03:62BA` (10 B) cannot run (I).** Both are `ld hl,$d72a ; inc [hl] ; ret` behind `dec b ; jr nz` at the end of the scan for the next filled entry (`03:4E4D`, `03:62B7`). B is cleared by `ld b,$00` (`03:4DF0`, `4E26`; `03:625A`, `6290`) before every `dec b`, so the `jr nz` is always taken (the `ld b,$2f` before the loop is dead) and the end of the list is caught by `cp $2f` (`03:4E12`, `03:627C`) instead. They did not run in the core or in BGB with a six-entry list (41 empty entries to skip), with and without the repeat-all flag; hand verdicts UNREACHABLE in `roms/jp_rev_a/assets/reach_manual_jp.csv`. **Not shown:** a range of one entry (`0xC0 + t`), `t` above 2, a range that ends on the last entry, and what the editor itself writes for a range: I wrote the marker bytes into the save, and the format `0x80 + t` / `t` / `0x40 + t` is the reading of the editor code of §1.2 (the player reads it as described, C).
 
-**What is left (§16.15 updated):** OPEN 37 components / 327 B (was 62 / 555 B), INPUT none (was 22 B), UNREACHABLE 35 / 464 B (was 33 / 454 B: the two slide-show loop ends), EDGE 42 (was 44), the rest unchanged. **Not done:** the other 13 bank-5 components, the third Space Fever II boss with a stored Game Face, the `0xD7C1` border items (`04:75C5`, `08:482C`), and the audio of every tune (not asked for).
+**What is left (§16.15 updated):** OPEN 37 components / 327 B (was 62 / 555 B), INPUT none (was 22 B), UNREACHABLE 35 / 464 B (was 33 / 454 B: the two slide-show loop ends), EDGE 42 (was 44), the rest unchanged. The other bank-5 components, the third Space Fever II boss with a stored Game Face and the `0xD7C1` border items (`04:75C5`, `08:482C`) are settled by the forcing of §16.21, where no component stays OPEN.
 
 **Reproduce** (working root of §16.15):
 
@@ -882,7 +888,7 @@ None of the other three has the six + five shape (`roms/jp_rev_a/experiments/eas
 * The camera's random numbers therefore repeat with a period of 55 calls, except at those two places (252 of the 255 seeds; for 3 seeds only one byte moves). The seed changes at each power-on (the next number is saved to SRAM `0xAFFF`).
 * The international, Gold and Hello Kitty ROMs have the same bytes; the DEBAGAME prototype has no such generator.
 * Which face a shutter press gets thus depends on how many numbers have been drawn since power-on, not on chance at the press.
-**Not checked:**
+**What the ROM cannot tell:**
 
 * the pitches against the real Totaka's Song (no note list on the page, the video not readable), and the audio;
 * the texts of the print-error and link-error ids, rendered from the data but not reached in a run (their tune is the same random face tune, C: the picker does not look at the id except for `0x0E`);
@@ -1003,9 +1009,14 @@ The parlor itself: page A (intro music `0x06`, 75 % of the visits) shows a **pri
 
 The hold-A mirror (§15.4; 200-frame holds were included) asks for no sound.
 
-**What changed in the sym.** The recorded answers (`roms/jp_rev_a/disasm/owner_answers_jp.csv`, 42 answers) resolve all 32 asset items of the worklist page by the tables above. His by-ear answers on songs are in the notes of the song headers: `Song1F_Hdr` (from Space Fever II, likely), `Song28_Hdr` ("Who are you running from 1 / error message", sure), `Song19_Hdr` (the header shared by ids `0x19` and `0x2A`; `0x2A` is "Jambo Nintendo !", sure), `Song2D_Hdr` (Ball BGM, sure), `Song30_Hdr` ("Who are you running from 2 / error message", sure) and `Song48_ErrorIncomplete_Hdr` (likely); the credits songs are `Song02_CreditsB_*` and `Song03_CreditsReal_*` (fixed by the code). Effects: `Sfx1_Init_28_Shutter`, `Sfx1_Init_14_HotSpot` / `15`, `Sfx1_Init_24_LoopTone` (C: the handler loops a falling tone of about 910 Hz and nothing requests id `0x24`; by ear it is a Space Fever II sound).
+**What changed in the sym.** The recorded answers (`roms/jp_rev_a/disasm/owner_answers_jp.csv`, 42 answers) resolve all 32 asset items of the worklist page by the tables above. The by-ear answers on songs are in the notes of the song headers: `Song1F_Hdr` (from Space Fever II, likely), `Song28_Hdr` ("Who are you running from 1 / error message", sure), `Song19_Hdr` (the header shared by ids `0x19` and `0x2A`; `0x2A` is "Jambo Nintendo !", sure), `Song2D_Hdr` (Ball BGM, sure), `Song30_Hdr` ("Who are you running from 2 / error message", sure) and `Song48_ErrorIncomplete_Hdr` (likely); the credits songs are `Song02_CreditsB_*` and `Song03_CreditsReal_*` (fixed by the code). Effects: `Sfx1_Init_28_Shutter`, `Sfx1_Init_14_HotSpot` / `15`, `Sfx1_Init_24_LoopTone` (C: the handler loops a falling tone of about 910 Hz and nothing requests id `0x24`; by ear it is a Space Fever II sound).
 
-**Not done.** Nobody listened: every "tune" above is an id and a mailbox log (the 162 rendered clips of the worklist page are the engine's output in an emulator, not a recording). The BGB capture of `0x08` with picture 1; the staff-roll frames were photographed once per frame, not compared pixel by pixel with the VRAM copies; the dancing girl is not identified; no stamp page was re-photographed (the 17 category sheets of §16.8 stand); Space Fever II was replayed from a recorded key log, so waves the log never reached (effect `0x0F`) stay unheard.
+**Limits of this section.**
+
+* Every "tune" above is an id and a mailbox log. The 162 rendered clips of the worklist page are the engine's output in an emulator, not a recording.
+* The staff-roll frames were captured once per frame, not compared pixel by pixel with the VRAM copies.
+* The 17 stamp category sheets of §16.8 stand; no stamp page was captured again.
+* Space Fever II was replayed from a recorded key log, so the waves the log never reached (effect `0x0F`) are not requested in it.
 
 ### 16.23 Frame ranges checked against gb-camera-frames; the open assets on one sheet (C for the layout, the sheet is a view)
 

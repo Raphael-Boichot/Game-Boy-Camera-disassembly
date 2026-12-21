@@ -245,7 +245,7 @@ The datasheet (ver. 1.1E, "preliminary") is a poor translation; these are the po
 * **Interpretations tagged I:** the gain probe as a unit-spread compensation, the vector as a black-level reference, the proxy modes of the boot searches, `E = 2` as the proxy ratio. (The factory calibration is made in the dark, lens covered.)
 * **The `print` sheet** of two of the workbooks (identical in both): a page layout for exporting the data to PDF, not a separate recording session; its 859 rows obey the live-view rule 859 / 859 like the data they lay out. Closed.
 * **BGB limits:** its fake picture is not a sensor model (above), so BGB's live view only visits register sets 1, 2 and 3 (reg 1 = `0xE3`, `0xE5`, `0xE8`: the switches 1 ↔ 2 and 2 ↔ 3 are run by the ROM there), never register set 0 or 4 and no 0 ↔ 1 or 3 ↔ 4 switch (those are validated on the two real recordings only), and its V / gain decisions differ from the real unit's (18.4).
-* **Not done:** the effect of the option cross choices on the matrix beyond what 18.7 states.
+* The option cross choices: their effect on the matrix is in 18.7, the picture each effect slot writes in §16.28, the XOR masks in §16.33.
 
 ### 18.10 Tools and data of this section
 
