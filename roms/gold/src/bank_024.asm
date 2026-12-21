@@ -515,7 +515,7 @@ Map_24_6320_Mode01_State00_Intro::
 ; ================================================================================================================
 ; I: two head rows of the option-page map of mode $16: here Mode16_OptionMapSrcTbl entry 2 is this label + $20, so
 ; Mode16_BuildOptionList copies from 24:6380 (row 1) and only row 0 (24:6360-637F) is never loaded; evidence I: the
-; name says it is unused / never loaded; that something is never used rests ...
+; name says it is unused / never loaded; non-use cannot be proven, so the tag ...
 Map_24_6360_Mode16_OptionPage2_HeadRows::
     INCBIN "data/bank_24/Map_24_6360_Mode16_OptionPage2_HeadRows.tilemap" ; $6360, 64 bytes
 

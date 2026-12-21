@@ -83,9 +83,8 @@ Gfx_0F_5A00_UserMap_LoadPlanetTiles::
 
 ; ================================================================================================================
 ; Gfx_0F_5C0F_UserMap_LoadPlanetTiles
-; Game Boy Camera Gold, code not carried from the Japanese layer: Part of the planet tiles of the USER map
-; (`UserMap_LoadPlanetTiles`): no copy starts here, but its first 16 bytes were seen in VRAM in BGB (menu walk
-; node U02, `tools/jp/guide_nodes.py`).
+; Part of the planet tiles of the USER map (`UserMap_LoadPlanetTiles`): no copy starts here, but its first 16
+; bytes were seen in VRAM in BGB (menu walk node U02, `tools/jp/guide_nodes.py`).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -104,8 +103,8 @@ Gfx_0F_5C0F_UserMap_LoadPlanetTiles::
 
 ; ================================================================================================================
 ; Gfx_0F_5C80_UserMap_LoadPlanetTiles
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the USER planet map: 640 bytes to $8500
-; (`UserMap_LoadPlanetTiles`). The bytes differ from the Japanese ones.
+; Tiles of the USER planet map: 640 bytes to $8500 (`UserMap_LoadPlanetTiles`). The bytes differ from the Japanese
+; ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

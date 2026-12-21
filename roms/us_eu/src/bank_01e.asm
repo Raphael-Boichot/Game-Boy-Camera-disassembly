@@ -133,12 +133,11 @@ Gfx_1E_6590_Mode17_State00_Init_LowerHalves::
 
 ; ================================================================================================================
 ; Unused_TCRF_CannotCombineSamePicture_Gfx
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: TCRF unused graphic "cannot
-; combine the same picture" (prohibition sign + the two lines of Japanese text): exact match of the TCRF image, 56
-; of 56 tiles (the first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never on screen in any replay and
-; never read in an organic run (README 16.24); C: the 848 bytes of the Japanese type row are equal here (the
-; change is after the block); evidence I: the name says it is unused / never loaded; that something is never used
-; rests on the absence of evidence (the Japanese convention). (I)
+; TCRF unused graphic "cannot combine the same picture" (prohibition sign + the two lines of Japanese text): exact
+; match of the TCRF image, 56 of 56 tiles (the first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never
+; on screen in any replay and never read in an organic run (README 16.24); C: the 848 bytes of the Japanese type
+; row are equal here (the change is after the block); evidence I: the name says it is unused / never loaded; non-
+; use cannot be proven, so the tag stays I. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -224,9 +223,8 @@ Gfx_1E_6A00_ResultPic1_WavyBrowFace_Tune29Totaka::
 
 ; ================================================================================================================
 ; Gfx_1E_7800_SaveDialog_Substate3_ExitInit
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the EXIT? dialog: 1,264
-; bytes to $8B00 (`SaveDialog_Substate3_ExitInit`); drawn from the bytes, EXIT? with circled-A YES and circled-B
-; NO. The bytes differ from the Japanese ones.
+; Tiles of the EXIT? dialog: 1,264 bytes to $8B00 (`SaveDialog_Substate3_ExitInit`); drawn from the bytes, EXIT?
+; with circled-A YES and circled-B NO. The bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -330,16 +328,15 @@ Gfx_1E_7CF0_ResultScreen_Substate0_Init::
 
 ; ================================================================================================================
 ; Gfx_1E_7D00_Unref
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tile data that no code points to
-; directly. Drawn from the bytes: the tops of a circled A and a circled B, and two other round glyphs. Evidence I:
-; the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the
-; Japanese convention). (I)
+; Tile data that no code points to directly. Drawn from the bytes: the tops of a circled A and a circled B, and
+; two other round glyphs. Evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the
+; tag stays I. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Review page: graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; Review page: graphic, by eye.; evidence I: the name says it is unused / never loaded; non-use cannot be proven, so
+; the tag stays I
 Gfx_1E_7D00_Unref::
     db $00, $00, $00, $00, $00, $00, $00, $01, $00, $02, $00, $02, $00, $04, $00, $04
     db $00, $1f, $00, $60, $04, $8e, $1f, $0e, $0a, $1b, $3b, $11, $11, $31, $60, $3f

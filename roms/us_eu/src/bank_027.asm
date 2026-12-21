@@ -174,7 +174,7 @@ Map_27_5490_Mode08_State13_CreditsPageA::
 ; ================================================================================================================
 ; I: eight blank rows ($FD) after the 22-row map copied from 27:44B2 and before the map copied from 27:4870; filler;
 ; L3 copy-descr: copied here by Mode08_State13_CreditsPageA; the descriptive name is kept; evidence I: the name says
-; it is unused / never loaded; that something is never used rests on the ...
+; it is unused / never loaded; non-use cannot be proven
 Map_27_54D2_BlankRows::
     INCBIN "data/bank_27/Map_27_54D2_BlankRows.tilemap" ; $54D2, 94 bytes
 
@@ -681,9 +681,8 @@ Map_27_7D84_Mode12_State1A_ClearDialogOpen::
 
 ; ================================================================================================================
 ; Map_27_7DB0_Mode1F_State08_EditPagesSetup
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: The page tabs of the D.J. edit
-; pages: 192 bytes (6 map rows) to the window map $9C00 (`Mode1F_State08_EditPagesSetup`). The 192 bytes are the
-; Japanese ones (the change is after the block).
+; The page tabs of the D.J. edit pages: 192 bytes (6 map rows) to the window map $9C00
+; (`Mode1F_State08_EditPagesSetup`). The 192 bytes are the Japanese ones (the change is after the block).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

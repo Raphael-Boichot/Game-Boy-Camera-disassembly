@@ -1958,8 +1958,7 @@ DjEd_ResetCursors::
 
 ; ================================================================================================================
 ; DjEd_StepAndDrawPlayCursor
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Calls DjEd_ApplyStepIncrement,
-; then falls into DjEd_DrawPlayCursor; new in this build (3 callers).
+; Calls DjEd_ApplyStepIncrement, then falls into DjEd_DrawPlayCursor; new in this build (3 callers).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_DrawPlayCursor, DjS1_DrawCursorAndLoopBar, DjS2_WaveRedrawTick
 ; Calls: DjEd_ApplyStepIncrement
@@ -4377,9 +4376,8 @@ jr_005_54df:
 
 ; ================================================================================================================
 ; DjPerf_Input_Tbl54F7
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Auto: 18 bytes, bytes; referenced
-; by DjPerf_Input.; read in the organic runs of the core emulator ; C: the Japanese bytes with relocated pointers
-; only (every differing byte is in a word that maps through the byte map).
+; Auto: 18 bytes, bytes; referenced by DjPerf_Input.; read in the organic runs of the core emulator ; C: the
+; Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map).
 ; -- cross-references, generated from the code --
 ; Calls: DjEd_StepDownUp, DjPerf_DrawTempo
 ; Reads: hKeysNewRepeat, hKeysReleased, wPerformerScriptId, wTempo
@@ -7792,8 +7790,7 @@ DjEd_LoadPerformerTiles8D80::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_DjEd_LoadPerformerTiles9100 (05:622D) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; Unused_DjEd_LoadPerformerTiles9100 (05:622D) is I; non-use cannot be proven
 Unused_DjEd_LoadPerformerTiles9100::
     call DjTitle_PickGraphicsBank                 ; $61E1
     ldh [hFarcallAArg], a                         ; $61E4
@@ -7932,8 +7929,7 @@ Dj_PresetTuneTbl::
 
 ; ================================================================================================================
 ; DjEd_ApplyStepIncrement
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: A = step: unless wTickFlag,
-; subtracts wPerfStepIncrement, wrapping below 0 to C; new in this build.
+; A = step: unless wTickFlag, subtracts wPerfStepIncrement, wrapping below 0 to C; new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: DjEd_StepAndDrawPlayCursor
 ; Reads: wTickFlag
@@ -14601,7 +14597,7 @@ Ball_LoadGfx8D80::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Ball_LoadGfx9100
-; (05:7F1C) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (05:7F1C) is I; non-use cannot be proven
 Unused_Ball_LoadGfx9100::
     call Ball_PickGfxBank                         ; $7F04
     ldh [hFarcallAArg], a                         ; $7F07
@@ -14622,7 +14618,7 @@ Unused_Ball_LoadGfx9100::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Ball_LoadGfx9480
-; (05:7F33) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (05:7F33) is I; non-use cannot be proven
 Unused_Ball_LoadGfx9480::
     call Ball_PickGfxBank                         ; $7F1B
     ldh [hFarcallAArg], a                         ; $7F1E
@@ -14668,9 +14664,8 @@ jr_005_7f44:
 
 ; ================================================================================================================
 ; Ball_PickGfxBank_Tbl7F4E
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: 3 bytes, $00 $07 $08: the value
-; `Ball_PickGfxBank` returns for index 0, 1 or 2 (the index is `wPickCharacter`, or `wPickGfxToggle` for character
-; 2 when no Game Face is stored).
+; 3 bytes, $00 $07 $08: the value `Ball_PickGfxBank` returns for index 0, 1 or 2 (the index is `wPickCharacter`,
+; or `wPickGfxToggle` for character 2 when no Game Face is stored).
 ; -- cross-references, generated from the code --
 ; Address taken by: Ball_PickGfxBank
 ; ================================================================================================================

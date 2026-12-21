@@ -7,9 +7,9 @@ SECTION "ROM Bank $031", ROMX[$4000], BANK[$31]
 
 ; ================================================================================================================
 ; Frame_31_4000_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as
-; the piece table by `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
+; Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a picture, 7 rows of 8
+; tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as the piece table by
+; `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
 ; `Copy_PictureHalfRows`. This label holds $31:4000 and $4380; $4700 and $4A80 follow in
 ; `Frame_31_4700_Mode02_TakePhotos_State01`.
 ; -- cross-references, generated from the code --
@@ -156,9 +156,9 @@ Frame_31_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Frame_31_4700_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as
-; the piece table by `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
+; Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a picture, 7 rows of 8
+; tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as the piece table by
+; `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
 ; `Copy_PictureHalfRows`. This label holds $31:4700 and $4A80, after $4000 and $4380 in
 ; `Frame_31_4000_Mode02_TakePhotos_State01`.
 ; -- cross-references, generated from the code --

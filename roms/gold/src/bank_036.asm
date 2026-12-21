@@ -38,8 +38,8 @@ AlbumB_UnusedSlotA_Thumb::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: footer with the 'Magic' signature and checksum bytes (README 3.3); L3 unref: no routine of this build names it;
-; bytes equal to us_eu 36:4F00; evidence I: the Japanese label AlbumB_UnusedSlotA_Footer (36:4F00) is I; that
-; something is never used rests on the absence of evidence (the Japanese ...
+; bytes equal to us_eu 36:4F00; evidence I: the Japanese label AlbumB_UnusedSlotA_Footer (36:4F00) is I; non-use
+; cannot be proven
 AlbumB_UnusedSlotA_Footer::
     INCBIN "data/bank_36/AlbumB_UnusedSlotA_Footer.bin" ; $4F00, 256 bytes
 

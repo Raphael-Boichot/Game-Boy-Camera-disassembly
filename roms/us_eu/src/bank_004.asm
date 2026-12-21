@@ -6770,8 +6770,8 @@ jr_004_6399:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: dead code: copies the tilemap 24:7120 to $9800 (UNREFERENCED, README 16.15); L3 unref: no routine of this build
-; names it; evidence I: the Japanese label Unused_LoadTilemap24_7120 (04:6403) is I; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; names it; evidence I: the Japanese label Unused_LoadTilemap24_7120 (04:6403) is I; non-use cannot be proven, so the
+; tag stays I
 Unused_LoadTilemap24_7120::
     farcopy Vram_CopyFromBank, Map_24_7120_Mode10_State02_Setup, $9800, $02c0 ; $63AD
     ret                                           ; $63BB
@@ -6787,8 +6787,8 @@ Unused_LoadTilemap24_7120::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: dead code: copies the tilemap 25:4B00 to $9800 (UNREFERENCED, README 16.15); L3 unref: no routine of this build
-; names it; evidence I: the Japanese label Unused_LoadTilemap25_4B00 (04:6412) is I; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; names it; evidence I: the Japanese label Unused_LoadTilemap25_4B00 (04:6412) is I; non-use cannot be proven, so the
+; tag stays I
 Unused_LoadTilemap25_4B00::
     farcopy Vram_CopyFromBank, BgMap_25_4B00, $9800, $02c0 ; $63BC
     ret                                           ; $63CA
@@ -11358,8 +11358,7 @@ jr_004_7c33:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: Left / Right steps copy_photo_idx_a with wrap in 0..29 / 30..59; L3 unref: no routine of this build
-; names it; evidence I: the Japanese label Unused_Mode0A_PhotoStepWrap (04:7C9D) is I; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; names it; evidence I: the Japanese label Unused_Mode0A_PhotoStepWrap (04:7C9D) is I; non-use cannot be proven
 Unused_Mode0A_PhotoStepWrap::
     ld hl, hKeysRepeatSticky                      ; $7C49
     ld a, [wCopyPhotoIdxA]                        ; $7C4C
@@ -11511,9 +11510,8 @@ Album_LoadNumeralTileB::
 
 ; ================================================================================================================
 ; StockFace_GetGfxPart_Far
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: A = face set (0-8), C = part
-; (0-2): returns A = bank, HL = address of that part from StockFace_GfxTbl; far-called by the Ball and Run!
-; graphics loaders (Ball_LoadCharacterGfx, Run_LoadCharacterGraphicsA..).
+; A = face set (0-8), C = part (0-2): returns A = bank, HL = address of that part from StockFace_GfxTbl; far-
+; called by the Ball and Run! graphics loaders (Ball_LoadCharacterGfx, Run_LoadCharacterGraphicsA..).
 ; -- cross-references, generated from the code --
 ; Called by: Ball_LoadCharacterGfx, Ball_LoadGfx8D80, DjEd_LoadPerformerTiles8D80, DjEd_LoadPerformerTiles9480,
 ;     DjTitle_LoadPerformerGfx, Run_LoadCharacterGraphicsA, Run_LoadCharacterGraphicsB, Run_LoadCharacterGraphicsC
@@ -11549,9 +11547,8 @@ StockFace_GetGfxPart_Far::
 
 ; ================================================================================================================
 ; StockFace_GfxTbl
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: 9 offsets, then per face set 3 x
-; {lo,hi,bank}: the three expressions ($380 bytes each) of the 8 stock faces in ROM, and set 8 = the Game Face in
-; WRAM ($C000/$C380/$C700).
+; 9 offsets, then per face set 3 x {lo,hi,bank}: the three expressions ($380 bytes each) of the 8 stock faces in
+; ROM, and set 8 = the Game Face in WRAM ($C000/$C380/$C700).
 ; -- cross-references, generated from the code --
 ; Address taken by: StockFace_GetGfxPart_Far
 ; ================================================================================================================

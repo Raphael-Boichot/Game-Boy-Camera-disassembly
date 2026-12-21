@@ -170,9 +170,9 @@ Gfx_23_7450_Mode0A_NameCard_State00::
 
 ; ================================================================================================================
 ; Gfx_23_7530_Mode02_TakePhotos_State00
-; Hello Kitty Pocket Camera: Two tiles ($20 bytes) copied to $8FE0 in place of a frame's own tiles for frames $2C
-; and $2F (`FrameRec_LoadTiles`, `FrameRec_LoadTilesScreenOff`) and by `FrameRec_LoadDefault`; the rest of the
-; $420-byte block is not read by these.
+; Two tiles ($20 bytes) copied to $8FE0 in place of a frame's own tiles for frames $2C and $2F
+; (`FrameRec_LoadTiles`, `FrameRec_LoadTilesScreenOff`) and by `FrameRec_LoadDefault`; the rest of the $420-byte
+; block is not read by these.
 ; -- cross-references, generated from the code --
 ; Address taken by: FrameRec_LoadDefault, FrameRec_LoadDefaultScreenOff, FrameRec_LoadTiles,
 ;     FrameRec_LoadTilesScreenOff
@@ -222,8 +222,8 @@ Gfx_23_7530_Mode02_TakePhotos_State00::
 
 ; ================================================================================================================
 ; Gfx_23_7950_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Tiles of the live view's exposure overlay (START held): $300 bytes copied to $8C00 by
-; `Mode02_State09`, with frame record $21; the last $100 bytes are not read here.
+; Tiles of the live view's exposure overlay (START held): $300 bytes copied to $8C00 by `Mode02_State09`, with
+; frame record $21; the last $100 bytes are not read here.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode02_State09
 ; ================================================================================================================

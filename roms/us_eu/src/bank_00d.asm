@@ -90,8 +90,8 @@ Gfx_0D_5A80_Strip06_4B06::
 
 ; ================================================================================================================
 ; Gfx_0D_5D00_MsgStrip
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Entry 13 of the {lo,hi,bank}
-; table 04:4493, 640 bytes each (constant pitch); C: entry 13 of this build's table points here.
+; Entry 13 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 13 of this build's table
+; points here.
 ; -- cross-references, generated from the code --
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67, PhotoPicker_MessageStripTbl, ResultScreen_MessageTbl
 ; ================================================================================================================
@@ -374,7 +374,7 @@ Unused_Gfx_0D_7500_CrossTiles::
 ; ================================================================================================================
 ; C: TCRF unused graphic: the four kanji 中 前 後 持 as one strip of 16 tiles; pixel match against the TCRF image (15 of
 ; 16 unique); never on screen (README 16.24); L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx (0D:7660) is I; that ...
+; label Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx (0D:7660) is I; non-use ...
 Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx::
     INCBIN "data/bank_0d/Unused_TCRF_KanjiMiddleBeforeAfterHave_Gfx.2bpp" ; $7660, 384 bytes
 

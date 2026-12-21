@@ -78,8 +78,8 @@ Sheet_MenusShootMenu_1C_4670::
 
 ; ================================================================================================================
 ; Gfx_1C_4E39_Mode01_State03
-; Game Boy Camera Gold, code not carried from the Japanese layer: Part of the tiles of mode $01 state 3: no copy
-; starts here, but its first 16 bytes were seen in VRAM in BGB (menu walk node H00, `tools/jp/guide_nodes.py`).
+; Part of the tiles of mode $01 state 3: no copy starts here, but its first 16 bytes were seen in VRAM in BGB
+; (menu walk node H00, `tools/jp/guide_nodes.py`).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -116,9 +116,9 @@ Gfx_1C_4F00_Mode01_State03::
 
 ; ================================================================================================================
 ; Gfx_1C_4F60_Mode1A_State02_Setup
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the HOT-SPOT photo picker (mode $1A
-; state 2, 'select photo.'): 448 bytes to $8900 (`Mode1A_State02_Setup`); also inside record 2 of page 1 of
-; `Parlor_PageTbl` (1C:4800 + $0800 -> $8800). The bytes differ from the Japanese ones.
+; Tiles of the HOT-SPOT photo picker (mode $1A state 2, 'select photo.'): 448 bytes to $8900
+; (`Mode1A_State02_Setup`); also inside record 2 of page 1 of `Parlor_PageTbl` (1C:4800 + $0800 -> $8800). The
+; bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -243,7 +243,7 @@ Gfx_1C_5660_HotSpotEd_CopyNumberTile::
 ; ================================================================================================================
 ; I: 18 bytes read by HotSpotEd_ShowJump (from HotSpotEd_PickerSlideIn) and HotSpotEd_CopyNumberTile in this build
 ; (coverage read sites); byte-equal to Japan (the earlier name TileGap_1C_570E); evidence I: the Japanese label
-; TileGap_1C_570E (1C:570E) is I; that something is never used rests on the ...
+; TileGap_1C_570E (1C:570E) is I; non-use cannot be proven
 Gfx_1C_570E_HotSpotEd_ShowJump::
     INCBIN "data/bank_1c/Gfx_1C_570E_HotSpotEd_ShowJump.bin" ; $570E, 2 bytes
 
@@ -268,7 +268,7 @@ Gfx_1C_5710_HotSpotEd_ShowJump::
 ; ================================================================================================================
 ; I: 64 bytes (4 tiles) read by HotSpotEd_CopyNumberTile (from HotSpotEd_ShowSound) in this build, all of them
 ; (coverage read sites): the sound-number tiles of the hot-spot editor; byte-equal to Japan (the earlier name
-; TileGap_1C_5720); evidence I: the Japanese label TileGap_1C_5720 (1C:5720) is I; that ...
+; TileGap_1C_5720); evidence I: the Japanese label TileGap_1C_5720 (1C:5720) is I; ...
 Gfx_1C_5720_HotSpotEd_CopyNumberTile::
     INCBIN "data/bank_1c/Gfx_1C_5720_HotSpotEd_CopyNumberTile.2bpp" ; $5720, 64 bytes
 

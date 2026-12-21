@@ -2373,7 +2373,7 @@ jr_00a_4c4f:
 ; ================================================================================================================
 ; I: tail piece: B vs H compare; result in A. Dead-code root: nothing calls it; assembled as code tagged unused
 ; (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; that something is never used rests on the absence of ...
+; Unused_Cam_PixelTest_Bit3Count (0A:4C53) is I; non-use cannot be proven, so the tag stays I
 Unused_Cam_PixelTest_Bit3Count::
     inc b                                         ; $4C53
 
@@ -10405,8 +10405,7 @@ Cam_DitherRamp_ParamsB::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code; L3 unref: no routine of this build names it; evidence I: the
-; Japanese label Cam_DitherRamp_ParamsUnused (0A:7CA0) is I; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; Japanese label Cam_DitherRamp_ParamsUnused (0A:7CA0) is I; non-use cannot be proven
 Cam_DitherRamp_ParamsUnused::
     db $87, $98, $b7, $ff, $88, $98, $b6, $ff, $89, $97, $b3, $ff, $8a, $97, $b0, $fa
     db $8b, $97, $ae, $f0, $8c, $96, $ab, $e6, $8d, $96, $aa, $dc, $8e, $96, $a4, $d4
@@ -10440,7 +10439,7 @@ Cam_FarStub_CalibSanityCheck::
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code. Dead-code root: nothing calls it; assembled as code tagged unused
 ; (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_Cam_FarStub_GainProbe (0A:7CE6) is I; that something is never used rests on the absence ...
+; Unused_Cam_FarStub_GainProbe (0A:7CE6) is I; non-use cannot be proven, so the tag stays I
 Unused_Cam_FarStub_GainProbe::
     call Cam_ExposureBandSelect                   ; $7CE6
     jp Far_Call_Return                            ; $7CE9
@@ -10457,7 +10456,7 @@ Unused_Cam_FarStub_GainProbe::
 ; ================================================================================================================
 ; I: far stub; no caller found. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3
 ; unref: no routine of this build names it; evidence I: the Japanese label Unused_Cam_FarStub_FactoryMeasure1
-; (0A:7CEC) is I; that something is never used rests on the absence of evidence ...
+; (0A:7CEC) is I; non-use cannot be proven, so the tag stays I
 Unused_Cam_FarStub_FactoryMeasure1::
     call Cam_FactoryMeasure1                      ; $7CEC
     jp Far_Call_Return                            ; $7CEF

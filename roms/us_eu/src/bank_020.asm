@@ -171,8 +171,7 @@ Gfx_20_66C0_Kb_Page0_Press_ToPage1::
 
 ; ================================================================================================================
 ; Gfx_20_67C0_Mode08_State06_EditorInit
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: 32 bytes (2 tiles) to $8440 for
-; the name editor (mode $08 state 6, `Mode08_State06_EditorInit`).
+; 32 bytes (2 tiles) to $8440 for the name editor (mode $08 state 6, `Mode08_State06_EditorInit`).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -269,9 +268,9 @@ Gfx_20_7180_Mode15_DrawTwoDigits::
 
 ; ================================================================================================================
 ; Gfx_20_72C0_Mode15_State01_TimerInit
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Tiles of the self-timer and
-; interval screens (mode $15): 464 bytes to $8500 (`Mode15_State01_TimerInit`, `Mode15_State05_IntervalInit`);
-; drawn from the bytes, the BEGIN button among them. The bytes differ from the Japanese ones.
+; Tiles of the self-timer and interval screens (mode $15): 464 bytes to $8500 (`Mode15_State01_TimerInit`,
+; `Mode15_State05_IntervalInit`); drawn from the bytes, the BEGIN button among them. The bytes differ from the
+; Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

@@ -88,8 +88,8 @@ Unused_WildFrame7_Tiles::
 ; Data: binary (896 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: sheet tiles 280-335 of the unused wild page 7; evidence I: the name says it is unused / never loaded; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; I: sheet tiles 280-335 of the unused wild page 7; evidence I: the name says it is unused / never loaded; non-use
+; cannot be proven
 Unused_WildFrame7_LateralStrips::
     INCBIN "data/bank_33/Unused_WildFrame7_LateralStrips.bin" ; $7980, 896 bytes
 
@@ -99,7 +99,7 @@ Unused_WildFrame7_LateralStrips::
 ; Data: binary (768 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: sheet tiles 336-383 of the unused wild page 7; evidence I: the name says it is unused / never loaded; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; I: sheet tiles 336-383 of the unused wild page 7; evidence I: the name says it is unused / never loaded; non-use
+; cannot be proven
 Unused_WildFrame7_TilesTail::
     INCBIN "data/bank_33/Unused_WildFrame7_TilesTail.bin" ; $7D00, 768 bytes

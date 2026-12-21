@@ -6520,11 +6520,11 @@ Shoot_DrawBrightnessMark::
 
 ; ================================================================================================================
 ; Shoot_DrawContrastMark
-; Game Boy Camera Gold, code not carried from the Japanese layer: Live view: draws the CONTRAST mark, sprite list
-; $35 at X = ((row - 1) x 200 + 16) / 32 + $25, Y $8A (row = `wCamContrastRow`, 1-16). It is the first half of the
-; Japanese Shoot_DrawLevelMarks, which draws both marks; this build split it off so that `Mode14_State01_LiveView`
-; can skip the BRIGHTNESS half (`Shoot_DrawBrightnessMark` here) during a panorama while the CONTRAST mark stays
-; (docs §16.38). 18 of its 19 instructions are the Japanese ones (code_map same / operand).
+; Live view: draws the CONTRAST mark, sprite list $35 at X = ((row - 1) x 200 + 16) / 32 + $25, Y $8A (row =
+; `wCamContrastRow`, 1-16). It is the first half of the Japanese Shoot_DrawLevelMarks, which draws both marks;
+; this build split it off so that `Mode14_State01_LiveView` can skip the BRIGHTNESS half
+; (`Shoot_DrawBrightnessMark` here) during a panorama while the CONTRAST mark stays (docs §16.38). 18 of its 19
+; instructions are the Japanese ones (code_map same / operand).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView
 ; Calls: Math_MulAL, Oam_AddMeta_B01_5D2B
@@ -9104,8 +9104,7 @@ Shoot_SetCaptureMode::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 06:71D0; evidence I: the Japanese
-; label Unused_Shoot_TimerKeys (06:71CC) is I; that something is never used rests on the absence of evidence (the
-; Japanese convention)
+; label Unused_Shoot_TimerKeys (06:71CC) is I; non-use cannot be proven
 Unused_Shoot_TimerKeys::
     ldh a, [hVblankCounter]                       ; $71D0
     ld hl, wTimerLastVbl                          ; $71D2
@@ -10679,9 +10678,9 @@ Shoot_PlayShutterSound::
 
 ; ================================================================================================================
 ; Shoot_PlayShutterSound_Tbl7849
-; Game Boy Camera Gold, code not carried from the Japanese layer: The four shutter sounds of the options
-; (`wShutterSound` 0-3), each a (sound, channel) pair: SFX1 shutter 1, SFX3 shutter 2, SFX3 shutter 3, SFX4
-; shutter 4; read by `Shoot_PlayShutterSound`. The 8 bytes are the Japanese ones (the change is after the block).
+; The four shutter sounds of the options (`wShutterSound` 0-3), each a (sound, channel) pair: SFX1 shutter 1, SFX3
+; shutter 2, SFX3 shutter 3, SFX4 shutter 4; read by `Shoot_PlayShutterSound`. The 8 bytes are the Japanese ones
+; (the change is after the block).
 ; -- cross-references, generated from the code --
 ; Address taken by: Shoot_PlayShutterSound
 ; ================================================================================================================

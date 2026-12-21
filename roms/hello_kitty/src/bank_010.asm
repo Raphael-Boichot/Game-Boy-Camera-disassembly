@@ -7,13 +7,13 @@ SECTION "ROM Bank $010", ROMX[$4000], BANK[$10]
 
 ; ================================================================================================================
 ; Gfx_10_4000_Mode0B_NameCardEdit_State04
-; Hello Kitty Pocket Camera: The lens chooser's tiles, $100 bytes per lens for the 20 lenses (0-$13): record
-; `wLensSel` of `TakePhotos_LoadFrameTiles_Tbl4D21` (8 bytes: source $10:4000 + lens x $100, bank, length $100) is
-; copied to $8800 by `TakePhotos_LoadFrameTiles`. The last $100 ($10:5400): a line of key-prompt text ($A0 bytes,
-; 10 tiles) copied to $8800 for questions 0, 1, 3, 4, 5, 6, 9, 10, from the question records of
-; `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of 11 bytes: source, bank, VRAM address, length,
-; then the object that reads the keys). The code sites that the run evidence once quoted (05:4AC4, 06:52FF,
-; 06:5342) select SRAM bank $10, not this ROM bank.
+; The lens chooser's tiles, $100 bytes per lens for the 20 lenses (0-$13): record `wLensSel` of
+; `TakePhotos_LoadFrameTiles_Tbl4D21` (8 bytes: source $10:4000 + lens x $100, bank, length $100) is copied to
+; $8800 by `TakePhotos_LoadFrameTiles`. The last $100 ($10:5400): a line of key-prompt text ($A0 bytes, 10 tiles)
+; copied to $8800 for questions 0, 1, 3, 4, 5, 6, 9, 10, from the question records of `KeyPrompt_LoadSounds` (the
+; pointer table at $06:5F7F, entries of 11 bytes: source, bank, VRAM address, length, then the object that reads
+; the keys). The code sites that the run evidence once quoted (05:4AC4, 06:52FF, 06:5342) select SRAM bank $10,
+; not this ROM bank.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -358,10 +358,9 @@ Gfx_10_4000_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Gfx_10_5500_Mode02_TakePhotos_State06
-; Hello Kitty Pocket Camera: Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8900 for
-; questions 0, 2, 5, 7, 8, 10, named by the question records of `KeyPrompt_LoadSounds` (the pointer table at
-; $06:5F7F, entries of 11 bytes: source, bank, VRAM address, length, then the object that reads the keys); the
-; last $60 bytes are not read.
+; Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8900 for questions 0, 2, 5, 7, 8,
+; 10, named by the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of 11 bytes:
+; source, bank, VRAM address, length, then the object that reads the keys); the last $60 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -385,10 +384,9 @@ Gfx_10_5500_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Gfx_10_5600_Mode03_ViewAlbum_State11
-; Hello Kitty Pocket Camera: Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8900 for
-; questions 1, 3, 4, 6, 9, named by the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F,
-; entries of 11 bytes: source, bank, VRAM address, length, then the object that reads the keys); the last $60
-; bytes are not read.
+; Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8900 for questions 1, 3, 4, 6, 9,
+; named by the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of 11 bytes:
+; source, bank, VRAM address, length, then the object that reads the keys); the last $60 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -412,10 +410,9 @@ Gfx_10_5600_Mode03_ViewAlbum_State11::
 
 ; ================================================================================================================
 ; Gfx_10_5700_Mode02_TakePhotos_State06
-; Hello Kitty Pocket Camera: Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8800 for
-; question 0, named by the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of
-; 11 bytes: source, bank, VRAM address, length, then the object that reads the keys); the last $60 bytes are not
-; read.
+; Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8800 for question 0, named by the
+; question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of 11 bytes: source, bank,
+; VRAM address, length, then the object that reads the keys); the last $60 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -439,10 +436,10 @@ Gfx_10_5700_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Src_10_5800_Mode09_ExchangeCommunicating_State04
-; Hello Kitty Pocket Camera: Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8800 for
-; questions 5, 10, named by the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries
-; of 11 bytes: source, bank, VRAM address, length, then the object that reads the keys); the runs also read it
-; with `Copy_DEtoHL` on the exchange screen (mode $09 state $04).
+; Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8800 for questions 5, 10, named by
+; the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of 11 bytes: source,
+; bank, VRAM address, length, then the object that reads the keys); the runs also read it with `Copy_DEtoHL` on
+; the exchange screen (mode $09 state $04).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -477,8 +474,7 @@ Gfx_10_5900_Mode0A_NameCard_State02::
 
 ; ================================================================================================================
 ; Leftover_10_5A03
-; Hello Kitty Pocket Camera: Leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 253 bytes (10:5A03-5AFF) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -503,10 +499,9 @@ Leftover_10_5A03::
 
 ; ================================================================================================================
 ; Gfx_10_5B00_Mode03_ViewAlbum_State09
-; Hello Kitty Pocket Camera: Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8800 for
-; question 8, named by the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of
-; 11 bytes: source, bank, VRAM address, length, then the object that reads the keys); the last $60 bytes are not
-; read.
+; Key-prompt text: a line of key-prompt text ($A0 bytes, 10 tiles) copied to $8800 for question 8, named by the
+; question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F, entries of 11 bytes: source, bank,
+; VRAM address, length, then the object that reads the keys); the last $60 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -530,10 +525,10 @@ Gfx_10_5B00_Mode03_ViewAlbum_State09::
 
 ; ================================================================================================================
 ; Gfx_10_5C00_Mode06_Printing_State0A
-; Hello Kitty Pocket Camera: Key-prompt pictures named by the question records of `KeyPrompt_LoadSounds` (the
-; pointer table at $06:5F7F, entries of 11 bytes: source, bank, VRAM address, length, then the object that reads
-; the keys): $10:5C00, $100 bytes to $8600 for question 7, and $10:5D00, $140 bytes to $8600 for question 2 (the
-; larger question pictures, 8 x 16 sprites).
+; Key-prompt pictures named by the question records of `KeyPrompt_LoadSounds` (the pointer table at $06:5F7F,
+; entries of 11 bytes: source, bank, VRAM address, length, then the object that reads the keys): $10:5C00, $100
+; bytes to $8600 for question 7, and $10:5D00, $140 bytes to $8600 for question 2 (the larger question pictures, 8
+; x 16 sprites).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

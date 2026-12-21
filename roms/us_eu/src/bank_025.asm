@@ -90,7 +90,7 @@ Map_25_4A80_BlankRows::
 ; ================================================================================================================
 ; I: 22-row map (0x2C0 bytes): 16x14 photo-area ramp (00-8F, 00-4F) with icon blocks (A0-DF) and two icon; L3 same:
 ; the readers here (Unused_LoadTilemap25_4B00) are the readers of the same name in the Japanese listing; evidence I:
-; the Japanese label BgMap_25_4B00 (25:4B00) is I; that something is never ...
+; the Japanese label BgMap_25_4B00 (25:4B00) is I; non-use cannot be ...
 BgMap_25_4B00::
     INCBIN "data/bank_25/BgMap_25_4B00.tilemap" ; $4B00, 704 bytes
 

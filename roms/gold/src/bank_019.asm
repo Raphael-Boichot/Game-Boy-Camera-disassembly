@@ -7,9 +7,8 @@ SECTION "ROM Bank $019", ROMX[$4000], BANK[$19]
 
 ; ================================================================================================================
 ; Gfx_19_4000_Mode0E_State00_Init
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the SEND / RECEIVE screen (mode $0E:
-; the two figures with their signs, PRESS A TO BEGIN): 2,048 bytes to $9000 (`Mode0E_State00_Init`). The bytes
-; differ from the Japanese ones.
+; Tiles of the SEND / RECEIVE screen (mode $0E: the two figures with their signs, PRESS A TO BEGIN): 2,048 bytes
+; to $9000 (`Mode0E_State00_Init`). The bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1706,8 +1705,8 @@ Gfx_19_7310_Run_PodiumSetup_Part7338::
 
 ; ================================================================================================================
 ; Gfx_19_7310_Run_PodiumSetup_Part7340
-; Game Boy Camera Gold, code not carried from the Japanese layer: Part of the 432 bytes that `Run_PodiumSetup`
-; copies from 19:7310 to $8A40 (the RUN! RUN! RUN! podium); this part's bytes differ from the Japanese ones.
+; Part of the 432 bytes that `Run_PodiumSetup` copies from 19:7310 to $8A40 (the RUN! RUN! RUN! podium); this
+; part's bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1758,9 +1757,8 @@ Gfx_19_7560_Mode0F_State0A_EraseAll::
 
 ; ================================================================================================================
 ; Gfx_19_77E0_Mode0F_State0A_EraseAll
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the erase-all prompt (mode $0F state
-; $0A): 1,536 bytes to $8080 (`Mode0F_State0A_EraseAll`, 04:4D4A); the same reader as the Japanese block of this
-; name.
+; Tiles of the erase-all prompt (mode $0F state $0A): 1,536 bytes to $8080 (`Mode0F_State0A_EraseAll`, 04:4D4A);
+; the same reader as the Japanese block of this name.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

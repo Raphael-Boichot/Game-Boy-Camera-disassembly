@@ -19,10 +19,9 @@ Frame_1B_4000_Mode06_Printing_State02::
 
 ; ================================================================================================================
 ; Frame_1B_5180_WildFrameSides
-; Hello Kitty Pocket Camera: The last $380 bytes (56 tiles) of print frame block 0 of table 01:687D: the left and
-; right borders of a wild frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF,
-; each of the six wild frames prints black side borders beside the photo); PrintFrame_LoadTiles copies the first
-; $1180 bytes only.
+; The last $380 bytes (56 tiles) of print frame block 0 of table 01:687D: the left and right borders of a wild
+; frame, read only when a wild frame is printed (BGB: with the six blocks filled with $FF, each of the six wild
+; frames prints black side borders beside the photo); PrintFrame_LoadTiles copies the first $1180 bytes only.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -93,9 +92,8 @@ Frame_1B_5180_WildFrameSides::
 
 ; ================================================================================================================
 ; Gfx_1B_5800_Mode0B_NameCardEdit_State04
-; Hello Kitty Pocket Camera: Tiles of the name card editor's photos field: $E0 bytes (14 tiles) copied to $8800
-; when the field opens (`Mode0B_State03`), with its window map of bank $22; the last $20 bytes of the block are
-; not read.
+; Tiles of the name card editor's photos field: $E0 bytes (14 tiles) copied to $8800 when the field opens
+; (`Mode0B_State03`), with its window map of bank $22; the last $20 bytes of the block are not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State03
 ; ================================================================================================================
@@ -123,9 +121,8 @@ Gfx_1B_5800_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Gfx_1B_5900_Mode0B_NameCardEdit_State08
-; Hello Kitty Pocket Camera: Tiles of the name card editor's name field: $E0 bytes (14 tiles) copied to $8800 when
-; the field opens (`Mode0B_State07`), with its window map of bank $22; the last $20 bytes of the block are not
-; read.
+; Tiles of the name card editor's name field: $E0 bytes (14 tiles) copied to $8800 when the field opens
+; (`Mode0B_State07`), with its window map of bank $22; the last $20 bytes of the block are not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State07
 ; ================================================================================================================
@@ -153,9 +150,8 @@ Gfx_1B_5900_Mode0B_NameCardEdit_State08::
 
 ; ================================================================================================================
 ; Gfx_1B_5A00_Mode0B_NameCardEdit_State0C
-; Hello Kitty Pocket Camera: Tiles of the name card editor's birthday field: $E0 bytes (14 tiles) copied to $8800
-; when the field opens (`Mode0B_State0B`), with its window map of bank $22; the last $20 bytes of the block are
-; not read.
+; Tiles of the name card editor's birthday field: $E0 bytes (14 tiles) copied to $8800 when the field opens
+; (`Mode0B_State0B`), with its window map of bank $22; the last $20 bytes of the block are not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State0B
 ; ================================================================================================================
@@ -183,9 +179,8 @@ Gfx_1B_5A00_Mode0B_NameCardEdit_State0C::
 
 ; ================================================================================================================
 ; Gfx_1B_5B00_Mode0B_NameCardEdit_State0A
-; Hello Kitty Pocket Camera: Tiles of the name card editor's blood type field: $E0 bytes (14 tiles) copied to
-; $8800 when the field opens (`Mode0B_State09`), with its window map of bank $22; the last $20 bytes of the block
-; are not read.
+; Tiles of the name card editor's blood type field: $E0 bytes (14 tiles) copied to $8800 when the field opens
+; (`Mode0B_State09`), with its window map of bank $22; the last $20 bytes of the block are not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State09
 ; ================================================================================================================
@@ -213,9 +208,8 @@ Gfx_1B_5B00_Mode0B_NameCardEdit_State0A::
 
 ; ================================================================================================================
 ; Gfx_1B_5C00_Mode0B_NameCardEdit_State0E
-; Hello Kitty Pocket Camera: Tiles of the name card editor's boy / girl field: $E0 bytes (14 tiles) copied to
-; $8800 when the field opens (`Mode0B_State0D`), with its window map of bank $22; the last $20 bytes of the block
-; are not read.
+; Tiles of the name card editor's boy / girl field: $E0 bytes (14 tiles) copied to $8800 when the field opens
+; (`Mode0B_State0D`), with its window map of bank $22; the last $20 bytes of the block are not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode0B_State0D
 ; ================================================================================================================
@@ -243,9 +237,9 @@ Gfx_1B_5C00_Mode0B_NameCardEdit_State0E::
 
 ; ================================================================================================================
 ; Gfx_1B_5D00_Mode0B_NameCardEdit_State10
-; Hello Kitty Pocket Camera: The labels of the name card editor's menu items: one $240-byte set of tiles per item,
-; its address in the item records (`Mode14_StateTable` + 4, `Menu06_CursorUpdate_Tbl4781`), copied to $8500 by
-; `NameCardEdit_CursorPlace` when the cursor moves.
+; The labels of the name card editor's menu items: one $240-byte set of tiles per item, its address in the item
+; records (`Mode14_StateTable` + 4, `Menu06_CursorUpdate_Tbl4781`), copied to $8500 by `NameCardEdit_CursorPlace`
+; when the cursor moves.
 ; -- cross-references, generated from the code --
 ; Listed in: Menu06_CursorUpdate_Tbl4781, Mode14_StateTable
 ; ================================================================================================================
@@ -478,8 +472,7 @@ Gfx_1B_6A00_Mode00_BootAndTitle_State08::
 
 ; ================================================================================================================
 ; Leftover_1B_6AA2
-; Hello Kitty Pocket Camera: Leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 94 bytes (1B:6AA2-6AFF) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -509,8 +502,7 @@ Gfx_1B_6B00_Mode00_BootAndTitle_State00::
 
 ; ================================================================================================================
 ; Leftover_1B_6BA2
-; Hello Kitty Pocket Camera: Leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 94 bytes (1B:6BA2-6BFF) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -663,8 +655,7 @@ Map_1B_7A00_Mode0E_KittGamesHost_State14::
 
 ; ================================================================================================================
 ; Leftover_1B_7CA0
-; Hello Kitty Pocket Camera: Leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 592 bytes (1B:7CA0-7EEF) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -699,8 +690,8 @@ Leftover_1B_7CA0::
 
 ; ================================================================================================================
 ; Gfx_1B_7EF0_Mode06_Printing_State0D
-; Hello Kitty Pocket Camera: Tiles of the print intensity screen: $F0 bytes (15 tiles) copied to $8EF0 by
-; `Mode06_State0C` (START held on a print frame); the last $20 bytes are not read here.
+; Tiles of the print intensity screen: $F0 bytes (15 tiles) copied to $8EF0 by `Mode06_State0C` (START held on a
+; print frame); the last $20 bytes are not read here.
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode06_State0C
 ; ================================================================================================================

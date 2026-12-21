@@ -4,7 +4,7 @@
 
 ### 0. What this range really is
 
-The range is **three unrelated subsystems plus unused space**. The previous README called all of `$DC00-$DC5E` "sound engine channel state" and `$DD00-$DD7D` "completely unidentified". Both statements are wrong.
+The range is **three unrelated subsystems plus unused space**.
 
 | Range | What | Code that owns it | Evidence |
 |---|---|---|---|
@@ -21,7 +21,6 @@ The range is **three unrelated subsystems plus unused space**. The previous READ
 * Every claim cites `bank:address` of instructions that belong to the proven-code set (`trace_jp_v1.json` key `code`), read through a private disassembler over exactly that set (`not proven` lines are never used). Accesses made through HL/DE/BC are not in the access table; for those I read the code and cite the instruction.
 * `C` = writer(s) and reader(s) read and role evident; `I` = inferred (what from is said); `U` = unused/dead (only written, only read, or only touched from unreachable code); `?` = inconclusive (facts given).
 * Names are mine and describe the role; sweep labels are not used as evidence.
-* The previous claims listed in the task were each re-derived; the verdicts are in "Corrections to the previous README".
 
 ### 1. `$DC00-$DC42`: GB Printer driver (bank 0)
 
@@ -83,8 +82,8 @@ The range is **three unrelated subsystems plus unused space**. The previous READ
 
 | Address | Size | Name | Type/format | Used by (bank:function) | Meaning, values, init | Status |
 |---|---|---|---|---|---|---|
-| `$DC00-$DC07` | 8 | `prn_band_comp_flags` | u8[] (array starts at $DBFE, 10 bytes up to $DC07) | `ld hl,$DBFE ; add hl,bc` only at 00:1A2E and 00:1A91 (inside the `[DC0B] != 0` branch of `prn_send_band` 00:19EB, with BC = [DC3E]-2) | Per-band "compressed" flags of a variable-length data-packet path (parallel table of 16-bit lengths at `$DBEC`, `ld hl,$DBEC` 00:1A3D/1AA0). Nothing in the proven code ever writes `$DBEC-$DC07` and `[DC0B]` is never non-zero, so this path is dead; `$DC00-$DC07` (and `$DBFE-$DBFF`) are never touched. NOT sound state (old README). | **U** |
-| `$DC08` | 1 | `prn_sheets` | u8 (always 1) | W 00:333E (`ld a,1`, print engine state 5 `00:3339`), W 05:5A02 (`ld a,1`, music-score print `05:5A00`); R 00:1BC0 (copied to `$DC31`) | Data byte 0 of the GB-Printer PRINT command (00:1BA4): **number of sheets** (constant 1). The old README called it "contrast"; the intensity/contrast byte is `[$DAAB]` (data byte 3, 00:1BDB). | **C** |
+| `$DC00-$DC07` | 8 | `prn_band_comp_flags` | u8[] (array starts at $DBFE, 10 bytes up to $DC07) | `ld hl,$DBFE ; add hl,bc` only at 00:1A2E and 00:1A91 (inside the `[DC0B] != 0` branch of `prn_send_band` 00:19EB, with BC = [DC3E]-2) | Per-band "compressed" flags of a variable-length data-packet path (parallel table of 16-bit lengths at `$DBEC`, `ld hl,$DBEC` 00:1A3D/1AA0). Nothing in the proven code ever writes `$DBEC-$DC07` and `[DC0B]` is never non-zero, so this path is dead; `$DC00-$DC07` (and `$DBFE-$DBFF`) are never touched. | **U** |
+| `$DC08` | 1 | `prn_sheets` | u8 (always 1) | W 00:333E (`ld a,1`, print engine state 5 `00:3339`), W 05:5A02 (`ld a,1`, music-score print `05:5A00`); R 00:1BC0 (copied to `$DC31`) | Data byte 0 of the GB-Printer PRINT command (00:1BA4): **number of sheets** (constant 1). The intensity (contrast) byte is `[$DAAB]` (data byte 3, 00:1BDB). | **C** |
 | `$DC09` | 1 | `prn_margin` | u8: hi nibble = lines before, lo nibble = lines after | W 00:3369 (`b/c` merge), 05:5A19; R 00:1BC9 (-> `$DC32`) | PRINT data byte 1 = feed margins. Bank 0 engine: `DE=$1003` default (00:3341) or the two nibbles of `[$D802]` when `[$D801] != 0` (00:3344-3355), top nibble only if `[$DBC4]` (first page), bottom nibble only if `[$DBC5]` (last page) (00:3359-3369). Bank 5 score printer: `$30` if `[$D8C7]` bit 0, `$03` if bit 1, OR-ed (05:5A05-5A19). | **C** |
 | `$DC0A` | 1 | `prn_palette` | u8 (constant $E4) | W 00:336E (`ld a,$E4`), 05:5A1E; R 00:1BD2 (-> `$DC33`) | PRINT data byte 2 = printer palette, always `$E4` (identity 3-2-1-0). | **C** |
 | `$DC0B` | 1 | `prn_comp_enable` | u8 (always 0) | R 00:1A1B and 00:1A7E only; **never written** in proven code (cold boot clears it) | Would select the per-band variable-length/"compressed" data-packet path (tables `$DBEC`/`$DBFE`). Always 0, so every data packet is `bc=$0280` bytes, flag 0 (00:1A48). Dead input. | **U** |
@@ -112,7 +111,7 @@ The range is **three unrelated subsystems plus unused space**. The previous READ
 | `$DC2A` | 1 | `prn_irq_seen` | u8 | W 00:0F22 (:=1 by the printer-mode serial IRQ entry `0F16`), 00:192B (:=0); no reader | Written every printer serial interrupt; never read. | **U** |
 | `$DC2B` | 1 | `prn_pkt_type` | u8: 1 INIT, 2 PRINT, 3 DATA header, 5 INQUIRY, 6 end-of-data | W 00:1B46 (A of the queue routine: callers 1B97 = 1, 1BA4 = 2, 1BFB = 3, 1C3C = 5, 1C49 = 6); R 00:18BD, 1C61, 1C6A | Packet type being sent (internal numbering, not the printer command byte: the printer commands are 1 INIT, 2 PRINT, 4 DATA, 15 INQUIRY). No packet of type 4 is ever queued; the ROM also contains an unreferenced printer BREAK packet (`08 00 00 00 08 00 00 00` at `$1B87`). | **C** |
 | `$DC2C` | 1 | `prn_has_data` | u8 0/1 | W 00:1B4A (D of the queue routine: 1 for DATA header and end-of-data packets), 1AD4 (:=0); R 00:1828, 1900 | Non-zero if the packet continues with a data section/checksum phase after the header section (DATA packets); 0 for INIT/PRINT/INQUIRY whose checksum and dummy bytes are inside the queued block. | **C** |
-| `$DC2D-$DC38` | 12 | `prn_pkt_buf` | u8[12] packet body | W 00:1BA4 (PRINT, 1BA8-1BF0), 00:1BFB (DATA header, 1C10-1C2B); sent by 00:17D2 | Body of the packet being built (sync bytes `88 33` are sent separately). PRINT: `DC2D..30` = `02 00 04 00` (command 2, flag 0, length 4; copied from ROM `$1B7B`), `DC31` = `[DC08]` sheets, `DC32` = `[DC09]` margin, `DC33` = `[DC0A]` palette, `DC34` = `[$DAAB]` intensity (the SRAM `10D0` print intensity), `DC35:36` = checksum (start 6 + the 4 data bytes), `DC37:38` = `00 00` (dummy bytes during which the printer answers `$81` and status). DATA header (only 4 bytes used): `DC2D` = `04`, `DC2E` = `[DC0C]`, `DC2F:30` = data length. Old README: "payload of PRNT packet" - right, but it is not "sound". | **C** |
+| `$DC2D-$DC38` | 12 | `prn_pkt_buf` | u8[12] packet body | W 00:1BA4 (PRINT, 1BA8-1BF0), 00:1BFB (DATA header, 1C10-1C2B); sent by 00:17D2 | Body of the packet being built (sync bytes `88 33` are sent separately). PRINT: `DC2D..30` = `02 00 04 00` (command 2, flag 0, length 4; copied from ROM `$1B7B`), `DC31` = `[DC08]` sheets, `DC32` = `[DC09]` margin, `DC33` = `[DC0A]` palette, `DC34` = `[$DAAB]` intensity (the SRAM `10D0` print intensity), `DC35:36` = checksum (start 6 + the 4 data bytes), `DC37:38` = `00 00` (dummy bytes during which the printer answers `$81` and status). DATA header (only 4 bytes used): `DC2D` = `04`, `DC2E` = `[DC0C]`, `DC2F:30` = data length. It is the payload of the PRNT packet, not sound. | **C** |
 | `$DC39-$DC3A` | 2 | `prn_unused_39` | - | not referenced by any proven instruction | Padding after the packet buffer; zero after boot. | **U** |
 | `$DC3B` | 1 | `prn_tx_busy` | u8 0/1 | W 00:1C80 (:=1 packet transmission started), 18DB, 1907, 192E, 1AD7 (:=0); R 00:0F39, 1954, 19CA, 1A02, 1B33; also R 00:1B30 | 1 while a packet (or its data phase) is in progress; the completion routine 00:196F must return before a new packet may be queued. | **C** |
 | `$DC3C` | 1 | `prn_abort` | u8 0/1 | W 00:1ACE (:=1 on status bit 4 = packet error), 194D (:=0); R 00:176F | When set the printer-mode serial IRQ step 00:176F returns immediately (transmission halted). | **C** |
@@ -343,14 +342,14 @@ DD7C  R  0 W  0 P 10  banks 1f:10                  -> snd_sfx4 (C)
 DD7D  R  0 W  0 P  2  banks 1f:2                   -> snd_sfx4 (C)
 ```
 
-### Corrections to the previous README
+### Notes on the table
 
-1. **"`$DC00-$DC5E` = bank 0 sound engine channel state"** (README section on `$DC00`): wrong. `$DC00-$DC42` is the **GB Printer protocol driver**, `$DC43-$DC5E` the **link-cable protocol**. There is no sound code in bank 0 that touches `$DC00-$DC5E`.
-2. **"`$dc08,$dc09,$dc0a` copied into a 12-byte note event block at `$dc2d`, 4 fields (channel-type, param, palette-or-volume, duration)"**: wrong. They are the sheets/margin/palette bytes of the **PRINT packet body** (`DC2D`, 12-byte packet buffer); `$dc08` is not "also a sound byte", it is only the sheet count (always 1). The README's other statement, that `3339`/`1BA4` build the print command block at `$dc2d`, is right.
-3. **"`$DD00-$DD7D` completely unidentified, bank `$1F` unidentified"**: it is the sound driver and `$DD00-$DD7F` is its complete state (section 3); the `DD03-DD06` nibbles are the jingle digits of SFX `$10`.
-4. **"`$16F4` splits F34-F35 into 4 nibbles for the text routine `$2A7C`"**: the nibble split is right, but `$2A7C` is the sound-request routine (channel-1 mailbox `DD60`), A=`$10` is the sound id of the 4-note jingle. Not text.
-5. **"`$DBCF`: value from table `07:$4186` keyed by `$dc50`"**: confirmed, and now explained: `$DC50` is the link abort reason; bank 7 State01 maps it through the 4-byte table `07:4186` = `09 09 0A 0B` into `$DBCF` (`07:416F-4185`). `$DBCF` itself is outside this range.
-6. The first-round link statement (`DC47` page count, `DC48:49` RX base, `DC4A:4B` TX base, `DC4C:4D` index, `DC56` command) is correct, with the added precision that the 16-bit values are big-endian.
+1. **No sound code touches `$DC00-$DC5E`.** `$DC00-$DC42` is the GB Printer protocol driver and `$DC43-$DC5E` the link-cable protocol.
+2. **`$DC08`, `$DC09`, `$DC0A`** are the sheets, margin and palette bytes of the PRINT packet body. `$DC2D` is the 12-byte packet buffer, built by `3339` / `1BA4`. `$DC08` is the sheet count (always 1).
+3. **`$DD00-$DD7F`** is the complete state of the sound driver in bank `$1F` (section 3). `DD03-DD06` are the digits of the jingle, SFX `$10`.
+4. **`00:16F4`** splits F34-F35 into 4 nibbles and calls `$2A7C`, the sound-request routine (channel-1 mailbox `DD60`), with A = `$10`, the id of the 4-note jingle.
+5. **`$DBCF`** gets the link abort reason: bank 7 State01 maps `$DC50` through the 4-byte table `07:4186` = `09 09 0A 0B` (`07:416F-4185`). `$DBCF` itself is outside this range.
+6. **Link variables:** `DC47` page count, `DC48:49` RX base, `DC4A:4B` TX base, `DC4C:4D` index, `DC56` command. The 16-bit values are big-endian.
 
 ### Still inconclusive
 

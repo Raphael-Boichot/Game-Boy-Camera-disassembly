@@ -20,9 +20,8 @@ Font8x16Thin_Bank12::
 
 ; ================================================================================================================
 ; Gfx_12_5FE0_Mode0B_NameCardEdit_State08
-; Hello Kitty Pocket Camera: The name entry's kana glyphs: from + $20, pages of 10 glyphs ($A0 bytes apart, $140
-; bytes read), copied to $8000 by `NameCardEdit_LoadKanaPage` for the page in
-; `wNameCardEdit_PhotoCursorUpdate_D982`.
+; The name entry's kana glyphs: from + $20, pages of 10 glyphs ($A0 bytes apart, $140 bytes read), copied to $8000
+; by `NameCardEdit_LoadKanaPage` for the page in `wNameCardEdit_PhotoCursorUpdate_D982`.
 ; -- cross-references, generated from the code --
 ; Address taken by: Jump_007_65d7, Mode14_State01, NameCardEdit_LoadKanaPage
 ; ================================================================================================================

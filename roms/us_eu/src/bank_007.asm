@@ -259,10 +259,10 @@ jr_007_416f:
 
 ; ================================================================================================================
 ; Mode0E_AbortReasonMsgTbl
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: 4 bytes: wLnkAbortReason 1-4 ->
-; message id wResultMsgId of the result / error screen = $09, $09, $0A, $0B (album full; peer album full; peer has
-; no photo; own album empty), then state $12; Mode0E_State01_Handshake (07:4178), README 14 (read); C: the
-; Japanese bytes with relocated pointers only (every differing byte is in a word that maps through the byte map).
+; 4 bytes: wLnkAbortReason 1-4 -> message id wResultMsgId of the result / error screen = $09, $09, $0A, $0B (album
+; full; peer album full; peer has no photo; own album empty), then state $12; Mode0E_State01_Handshake (07:4178),
+; README 14 (read); C: the Japanese bytes with relocated pointers only (every differing byte is in a word that
+; maps through the byte map).
 ; -- cross-references, generated from the code --
 ; Calls: Link_AnimateLamps, Link_AnimateStep3, Link_DrawAnimators, Oam_HideUnused
 ; Reads: wLnkInitiator, wLnkRoleRx
@@ -316,8 +316,7 @@ jr_007_41c2:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: state := $12; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_Mode0E_GotoState12 (07:41C8) is I; that something is never used rests on the absence of evidence (the
-; Japanese convention)
+; Unused_Mode0E_GotoState12 (07:41C8) is I; non-use cannot be proven
 Unused_Mode0E_GotoState12::
     set_state STATE_0E_RESULT_PREPARE             ; $41C8
     ret                                           ; $41CD
@@ -1654,8 +1653,7 @@ jr_007_49fe:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_Link_DrawPhotoNumber (07:4A4D) is I; that something is never used rests on the absence of evidence (the
-; Japanese convention)
+; Unused_Link_DrawPhotoNumber (07:4A4D) is I; non-use cannot be proven
 Unused_Link_DrawPhotoNumber::
     ld c, $00                                     ; $4A0A
     ld a, [wPhotoIndex]                           ; $4A0C
@@ -1883,7 +1881,7 @@ jr_007_4b73:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Link_LoadTiles
-; (07:4BC3) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (07:4BC3) is I; non-use cannot be proven
 Unused_Link_LoadTiles::
     farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $8ef0, $0100 ; $4B80
     ld hl, $9a30                                  ; $4B8E
@@ -1900,8 +1898,7 @@ Unused_Link_LoadTiles::
 ; Calls: Unused_Link_WriteHexNibble
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 same: the readers here (Unused_Link_LoadTiles) are the readers of the same name in the Japanese
-; listing; evidence I: the Japanese label Unused_Link_WriteHexByte (07:4BDD) is I; that something is never used rests
-; on the absence of evidence (the Japanese convention)
+; listing; evidence I: the Japanese label Unused_Link_WriteHexByte (07:4BDD) is I; non-use cannot be proven
 Unused_Link_WriteHexByte::
     push af                                       ; $4B9A
     swap a                                        ; $4B9B
@@ -1916,8 +1913,7 @@ Unused_Link_WriteHexByte::
 ; Called by: Unused_Link_WriteHexByte
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 same: the readers here (Unused_Link_WriteHexByte) are the readers of the same name in the
-; Japanese listing; evidence I: the Japanese label Unused_Link_WriteHexNibble (07:4BE4) is I; that something is never
-; used rests on the absence of evidence (the Japanese convention)
+; Japanese listing; evidence I: the Japanese label Unused_Link_WriteHexNibble (07:4BE4) is I; non-use cannot be proven
 Unused_Link_WriteHexNibble::
     and $0f                                       ; $4BA1
     add $ef                                       ; $4BA3
@@ -1936,8 +1932,7 @@ Unused_Link_WriteHexNibble::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: 8-bit sum and XOR of the $1000-byte buffer; L3 unref: no routine of this build names it; evidence
-; I: the Japanese label Unused_Link_SumSlotBuffer (07:4BEA) is I; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; I: the Japanese label Unused_Link_SumSlotBuffer (07:4BEA) is I; non-use cannot be proven
 Unused_Link_SumSlotBuffer::
     ld hl, wPhotoImage                            ; $4BA7
     ld bc, $1000                                  ; $4BAA
@@ -2767,8 +2762,7 @@ LinkPick_PageTilesRight::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: entry of arbitrary address (README 16.14); L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Unused_LinkPick_LoadPhotoIndexB (07:503D) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; label Unused_LinkPick_LoadPhotoIndexB (07:503D) is I; non-use cannot be proven
 Unused_LinkPick_LoadPhotoIndexB::
     ld a, [wPhotoIndex]                           ; $4FFA
 
@@ -11219,8 +11213,8 @@ MainMenu_SlideA_Tbl2::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 4 x {lo,hi,bank}, frames 8, 7, 6, 5 of the camera ball head animation backward; no caller in this build (see
-; MainMenu_SlideA_Tbl2); evidence I: the Japanese label MainMenu_SlideA_Tbl3 (07:7C3F) is I; that something is never
-; used rests on the absence of evidence (the Japanese convention)
+; MainMenu_SlideA_Tbl2); evidence I: the Japanese label MainMenu_SlideA_Tbl3 (07:7C3F) is I; non-use cannot be proven,
+; so the tag stays I
 MainMenu_SlideA_Tbl3::
     dwb Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref
     dwb Gfx_16_7780_MainMenu_BallHeadAnim_F7_Unref

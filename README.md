@@ -58,7 +58,11 @@ Pocket Camera Prototype (Japan) ("DEBAGAME"), the header-patched copy for BGB:
 
 This project so proposes a disassembly of the Game Boy Camera / Pocket Camera ROMs. The Japanese Rev A ROM is disassembled first; the international, Gold, Hello Kitty and prototype ROMs follow with the same tools. Work in progress, stay tuned.
 
-The work is produced by AI (Claude), from reading the code and running it in emulators (BGB and the project's own core), checked on real hardware; an address written `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen (`0x4000-0x7FFF` for banks 1 and up, `0x0000-0x3FFF` for bank 0; file offset `BB × 0x4000 + AAAA − 0x4000`, bank 0: `AAAA`); findings tagged **C** were confirmed in code, in BGB or on real hardware, **I** are inferred, **?** are open; a C names its source (code, core, BGB or hardware, and "forced" when a run was forced), and the rules for contributors are in [CONTRIBUTING.md](CONTRIBUTING.md).
+The work is produced by AI (Claude). It comes from reading the code and running it in emulators (BGB and the project's own core), and it is checked on real hardware.
+
+* **Addresses.** `BB:AAAA` (as `07:4A8B`) is the ROM bank `BB` and the CPU address `AAAA` at which that bank is seen: `0x4000-0x7FFF` for banks 1 and up, `0x0000-0x3FFF` for bank 0. The file offset is `BB × 0x4000 + AAAA − 0x4000` (bank 0: `AAAA`).
+* **Evidence tags.** **C** = confirmed in code, in BGB or on real hardware; a C names its source (code, core, BGB or hardware, and "forced" when a run was forced). **I** = inferred. **?** = open.
+* **Contributing.** The rules are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
 ## Contents
@@ -151,7 +155,7 @@ Every public source the project used since the start, in one place, grouped by a
 
 ## Acknowledgements
 
-- All people from the Game Boy community that rendered this project possible: every author of the Sources above (listed there once, with what the project owes them) and, to name a few more: Jeff Frohwein (the starting point), Rabidrodent (comprehensive assets for validation). List to be continued.
+- Everyone in the Game Boy community who made this project possible: every author of the Sources above (listed there once, with what the project owes them) and, among others, Jeff Frohwein (the starting point) and Rabidrodent (a full set of the assets, used for validation). List to be continued.
 
 ![](/Datalogging_sensor_protocol.jpg)
 

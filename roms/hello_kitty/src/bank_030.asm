@@ -7,9 +7,9 @@ SECTION "ROM Bank $030", ROMX[$4000], BANK[$30]
 
 ; ================================================================================================================
 ; Frame_30_4000_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as
-; the piece table by `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
+; Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a picture, 7 rows of 8
+; tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as the piece table by
+; `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
 ; `Copy_PictureHalfRows`. This label holds the five pieces $30:4000, $4380, $4700, $4A80 and $4E00.
 ; -- cross-references, generated from the code --
 ; Listed in: FrameCorner_Draw_Tbl41CE

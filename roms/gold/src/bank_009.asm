@@ -2867,8 +2867,8 @@ jr_009_4e1f:
 
 ; ================================================================================================================
 ; Credits_PageA_FadeOut
-; Game Boy Camera Gold, code not carried from the Japanese layer: BGP DMGPAL_1233_DARKER1, 2 frames,
-; DMGPAL_2333_DARKER2, 2 frames, DMGPAL_3333_BLACK: fade to black between credit pages; new in this build.
+; BGP DMGPAL_1233_DARKER1, 2 frames, DMGPAL_2333_DARKER2, 2 frames, DMGPAL_3333_BLACK: fade to black between
+; credit pages; new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State13_CreditsPageA
 ; Calls: Wait_Frames
@@ -2893,8 +2893,7 @@ Credits_PageA_FadeOut::
 
 ; ================================================================================================================
 ; Credits_PageA_FadeIn
-; Game Boy Camera Gold, code not carried from the Japanese layer: BGP DARKER2, 2 frames, DARKER1, 2 frames,
-; NORMAL: fade in from black; new in this build.
+; BGP DARKER2, 2 frames, DARKER1, 2 frames, NORMAL: fade in from black; new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State13_CreditsPageA
 ; Calls: Wait_Frames
@@ -2918,10 +2917,10 @@ Credits_PageA_FadeIn::
 
 ; ================================================================================================================
 ; Mode08_State14_CreditsSheriffHelp
-; Game Boy Camera Gold, code not carried from the Japanese layer: Credits state $14, new in this build (the
-; Japanese table has 25 states, this one 26): the first scene of Nintendo's arcade game Sheriff, "HELP!" (the
-; cowboy on his horse, the captive and the bandit), maps 27:5370-5730; BGB. TCRF Regional Differences: the credits
-; intro was changed to scenes from Sheriff; Gold: bytes equal to the international block 09:4E9F (L3).
+; Credits state $14, new in this build (the Japanese table has 25 states, this one 26): the first scene of
+; Nintendo's arcade game Sheriff, "HELP!" (the cowboy on his horse, the captive and the bandit), maps
+; 27:5370-5730; BGB. TCRF Regional Differences: the credits intro was changed to scenes from Sheriff; Gold: bytes
+; equal to the international block 09:4E9F (L3).
 ; -- cross-references, generated from the code --
 ; Calls: Credits_PageB_FadeIn, Credits_PageB_FadeOut, Vram_CopyFromBank
 ; Reads: hFrameCounter, hKeysNew, wCredSubDivider
@@ -3012,8 +3011,7 @@ jr_009_4f03:
 
 ; ================================================================================================================
 ; Credits_PageB_FadeOut
-; Game Boy Camera Gold, code not carried from the Japanese layer: Same fade to black as Credits_PageA_FadeOut (a
-; second copy, used by page B); new in this build.
+; Same fade to black as Credits_PageA_FadeOut (a second copy, used by page B); new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State14_CreditsSheriffHelp
 ; Calls: Wait_Frames
@@ -3037,8 +3035,7 @@ Credits_PageB_FadeOut::
 
 ; ================================================================================================================
 ; Credits_PageB_FadeIn
-; Game Boy Camera Gold, code not carried from the Japanese layer: Same fade in as Credits_PageA_FadeIn (a second
-; copy, used by page B); new in this build.
+; Same fade in as Credits_PageA_FadeIn (a second copy, used by page B); new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State14_CreditsSheriffHelp
 ; Calls: Wait_Frames
@@ -3181,10 +3178,9 @@ jr_009_5014:
 
 ; ================================================================================================================
 ; Credits_PageB_RowValue
-; Game Boy Camera Gold, code not carried from the Japanese layer: Row r = 9 - B / 8 (B from the caller): copies
-; row r + 1 of the map at 27:55D0 (`Map_27_55D0_Credits_PageB_RowValue`) to the screen's row r + 2 ($9840 + 32 r),
-; so each 8 more in B draws the row above; called by Mode08_State15_CreditsSheriffBonus (the Japanese state $14
-; routine at its new place).
+; Row r = 9 - B / 8 (B from the caller): copies row r + 1 of the map at 27:55D0
+; (`Map_27_55D0_Credits_PageB_RowValue`) to the screen's row r + 2 ($9840 + 32 r), so each 8 more in B draws the
+; row above; called by Mode08_State15_CreditsSheriffBonus (the Japanese state $14 routine at its new place).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State15_CreditsSheriffBonus
 ; Calls: Vram_CopyFromBank
@@ -5190,9 +5186,8 @@ Kb_DrawCursor_Tbl5912::
 
 ; ================================================================================================================
 ; Kb_DrawPageTabSprite
-; Game Boy Camera Gold, code not carried from the Japanese layer: Draws the animated page-tab sprite of the
-; keyboard (Kb_TabAnimFrame, Oam_AddMeta_B02_52BD at $6884, another frame base when wKbPage != 0); new in this
-; build.
+; Draws the animated page-tab sprite of the keyboard (Kb_TabAnimFrame, Oam_AddMeta_B02_52BD at $6884, another
+; frame base when wKbPage != 0); new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Draw
 ; Calls: Kb_TabAnimFrame, Oam_AddMeta_B02_52D4
@@ -5883,8 +5878,7 @@ Kb_Page0_Press_GlyphSetB::
 
 ; ================================================================================================================
 ; Kb_Page0_Press_GlyphSetSelect
-; Game Boy Camera Gold, code not carried from the Japanese layer: `wKbPage` = 0 -> Kb_Page0_Press_GlyphSetB, else
-; Kb_Page0_Press_GlyphSetA; new in this build.
+; `wKbPage` = 0 -> Kb_Page0_Press_GlyphSetB, else Kb_Page0_Press_GlyphSetA; new in this build.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page0_Press
 ; Reads: wKbPage
@@ -6344,10 +6338,9 @@ jr_009_5ee4:
 
 ; ================================================================================================================
 ; Kb_Page2_PressBirthDate_ToSave
-; Game Boy Camera Gold, code not carried from the Japanese layer: Keys $10 and up on the birth-date page (`cp $10
-; / jp nc` at 09:5E5F): SFX1_OPTION_CHANGE, waits 10 frames, then state $0B (STATE_08_SAVE_OWNER): in this build
-; the birth date is followed by saving the owner card, where the Japanese build loads the blood-type page
-; (Kb_Page2_PressBirthDate_ToPage3).
+; Keys $10 and up on the birth-date page (`cp $10 / jp nc` at 09:5E5F): SFX1_OPTION_CHANGE, waits 10 frames, then
+; state $0B (STATE_08_SAVE_OWNER): in this build the birth date is followed by saving the owner card, where the
+; Japanese build loads the blood-type page (Kb_Page2_PressBirthDate_ToPage3).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_Page2_PressBirthDate
 ; Calls: Wait_Frames
@@ -6778,9 +6771,8 @@ jr_009_6149:
 
 ; ================================================================================================================
 ; PickCharacter_BlinkRows
-; Game Boy Camera Gold, code not carried from the Japanese layer: Every 32 frames copies one of two 2-row strips
-; of bank $27 (27:5130 / 27:52B0) to $98C0: the blinking line of the RUN! RUN! RUN! character picker (mode $21);
-; new in this build.
+; Every 32 frames copies one of two 2-row strips of bank $27 (27:5130 / 27:52B0) to $98C0: the blinking line of
+; the RUN! RUN! RUN! character picker (mode $21); new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State01_PickCharacter
 ; Calls: Vram_CopyFromBank
@@ -9208,8 +9200,8 @@ jr_009_6d7e:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED: 16-bit subtraction helper; evidence I: the name says it is unused / never loaded; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; I: UNREFERENCED: 16-bit subtraction helper; evidence I: the name says it is unused / never loaded; non-use cannot be
+; proven
 Unused_Run_Sub16::
     ld a, [de]                                    ; $6D83
     sub [hl]                                      ; $6D84
@@ -9894,9 +9886,8 @@ Run_DrawConfettiSprite_AnimTbl70CC::
 
 ; ================================================================================================================
 ; Run_DrawPickedCharacter
-; Game Boy Camera Gold, code not carried from the Japanese layer: `wPickCharacter21` x 2 indexes the word table
-; 09:710B (position), then Run_DrawMeta with `Run_DrawPickedCharacter_Tbl7111` and wRunPickPose; new in this
-; build.
+; `wPickCharacter21` x 2 indexes the word table 09:710B (position), then Run_DrawMeta with
+; `Run_DrawPickedCharacter_Tbl7111` and wRunPickPose; new in this build.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State01_PickCharacter
 ; Calls: Run_DrawMeta
@@ -10333,8 +10324,7 @@ Run_LoadCharacterGraphicsC::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: twin of 09:7206; L3 unref: no routine of this build names it; bytes equal to us_eu 09:7288;
-; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; evidence I: the name says it is unused / never loaded; non-use cannot be proven
 Unused_Run_LoadCharacterGraphicsD::
     call Run_CharacterToGfxIndex                  ; $7288
     ldh [hFarcallAArg], a                         ; $728B
@@ -10698,8 +10688,7 @@ ResultScreen_LoadMessage::
 
 ; ================================================================================================================
 ; ResultScreen_MessageTbl
-; Game Boy Camera Gold, code not carried from the Japanese layer: C: the 45 bytes of the Japanese type row are
-; equal here (the change is after the block).
+; C: the 45 bytes of the Japanese type row are equal here (the change is after the block).
 ; -- cross-references, generated from the code --
 ; Address taken by: ResultScreen_LoadMessage
 ; ================================================================================================================

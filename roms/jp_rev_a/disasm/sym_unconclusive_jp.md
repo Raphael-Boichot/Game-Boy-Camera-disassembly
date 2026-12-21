@@ -22,7 +22,7 @@ Bank pictures of the unresolved data: `sym_unconclusive_banks/bank_BB.png` (ever
 | keyboard / glyph | 0 | 0 | which glyph page each loader fills |
 | main-menu slide | 0 | 0 | which transition each slide is |
 | arrow drawing | 0 | 0 | which cursor / arrow each routine draws |
-| dead code | 0 | 0 | whether the code or data is truly unused, or for a TCRF graphic the check of the match |
+| dead code | 0 | 0 | whether the code or data is unused, or for a TCRF graphic the check of the match |
 
 Not counted above: 95 rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C for the four ball-head frames) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.
 

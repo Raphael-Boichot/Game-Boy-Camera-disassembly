@@ -19,11 +19,10 @@ Frame_3A_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Gfx_3A_5C00_StrawberryCh_Pieces
-; Hello Kitty Pocket Camera: Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables
-; (`StrawberryCh_PieceRecords`; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by
-; `FrameCorner_Draw` through `Copy_PictureHalfRows`. The records name $3A:5C00, $5F80, $6300, $6680 and on to
-; $7480.
+; Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a picture, 7 rows of 8 tiles),
+; each named by a 3-byte record {address, bank} of the channels' piece tables (`StrawberryCh_PieceRecords`;
+; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by `FrameCorner_Draw` through
+; `Copy_PictureHalfRows`. The records name $3A:5C00, $5F80, $6300, $6680 and on to $7480.
 ; -- cross-references, generated from the code --
 ; Listed in: StrawberryCh_PieceRecords
 ; ================================================================================================================

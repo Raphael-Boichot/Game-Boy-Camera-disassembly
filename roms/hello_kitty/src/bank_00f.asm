@@ -311,7 +311,7 @@ Sfx4_StepTbl::
 
 ; ================================================================================================================
 ; Sfx1_Init_04
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $04 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $04 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -325,7 +325,7 @@ Sfx1_Init_04::
 
 ; ================================================================================================================
 ; Sfx1_Ret4341
-; Hello Kitty Pocket Camera: Ret (bytes after it are data).
+; Ret (bytes after it are data).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx1_Init_06_0D, Sfx1_Init_0C, Sfx1_Init_0E
 ; Address taken by: Sfx1_Init_3B
@@ -340,7 +340,7 @@ Sfx1_Ret4341::
 
 ; ================================================================================================================
 ; Sfx1_Init_3B
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $3B (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $3B (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -354,8 +354,8 @@ Sfx1_Init_3B::
 
 ; ================================================================================================================
 ; Sfx1_Step_3B
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $3B; same code as the Japanese
-; Sfx1_Step_3B_EraseAnim (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $3B; same code as the Japanese Sfx1_Step_3B_EraseAnim (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Writes: wSndSfx4
@@ -388,7 +388,7 @@ Snd_0F_435C_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Sfx1_Init_28
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $28 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $28 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -402,7 +402,7 @@ Sfx1_Init_28::
 
 ; ================================================================================================================
 ; Sfx1_Step_28
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $28 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $28 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -439,7 +439,7 @@ Snd_0F_4383_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Sfx1_Init_2A
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $2A (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $2A (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -453,7 +453,7 @@ Sfx1_Init_2A::
 
 ; ================================================================================================================
 ; Sfx1_Step_2A
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $2A (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $2A (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -481,7 +481,7 @@ Sfx1_Step_2A::
 
 ; ================================================================================================================
 ; Sfx1_Init_24
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $24 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $24 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -495,7 +495,7 @@ Sfx1_Init_24::
 
 ; ================================================================================================================
 ; Sfx1_Step_24
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $24 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $24 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -527,7 +527,7 @@ Snd_0F_43C2_Mode07_Exchange_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_1E_26
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $1E, $26 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $1E, $26 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -541,8 +541,8 @@ Sfx1_Init_1E_26::
 
 ; ================================================================================================================
 ; Sfx1_Step_26
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $26; same code as the Japanese
-; Sfx1_Step_26_SpaceFeverBossDeath (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $26; same code as the Japanese Sfx1_Step_26_SpaceFeverBossDeath (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Writes: wSndSfx4
@@ -578,7 +578,7 @@ jr_00f_43ec:
 
 ; ================================================================================================================
 ; Sfx1_Init_25
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $25 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $25 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -592,8 +592,8 @@ Sfx1_Init_25::
 
 ; ================================================================================================================
 ; Sfx1_Step_25
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $25; same code as the Japanese
-; Sfx1_Step_25_SpaceFeverStart (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $25; same code as the Japanese Sfx1_Step_25_SpaceFeverStart (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -626,7 +626,7 @@ jr_00f_4417:
 
 ; ================================================================================================================
 ; Sfx1_Init_27
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $27 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $27 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -652,8 +652,8 @@ Snd_0F_442A_Mode0A_NameCard_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_0E
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $0E; same code as the Japanese
-; Sfx1_Init_0E_ChooseD (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $0E; same code as the Japanese Sfx1_Init_0E_ChooseD (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx1_Ret4341
 ; Writes: wSndSfx1
@@ -675,8 +675,8 @@ Sfx1_Init_0E::
 
 ; ================================================================================================================
 ; Sfx1_Step_0E
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $0E; same code as the Japanese
-; Sfx1_Step_0E_ChooseD (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $0E; same code as the Japanese Sfx1_Step_0E_ChooseD (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx1
 ; Listed in: Sfx1_StepTbl
@@ -719,7 +719,7 @@ Snd_0F_445A_Mode07_Exchange_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_1A
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $1A (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $1A (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -733,7 +733,7 @@ Sfx1_Init_1A::
 
 ; ================================================================================================================
 ; Sfx1_Step_1A_1E
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $1A, $1E; same code as the Japanese
+; Sfx1 step handler of the Kitty sound ids $1A, $1E; same code as the Japanese
 ; Sfx1_Step_1A_1E_HotspotSound07_Choose (its game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
@@ -780,7 +780,7 @@ Snd_0F_448B_Mode00_BootAndTitle_State08::
 
 ; ================================================================================================================
 ; Sfx1_Init_03
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $03 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $03 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -794,8 +794,8 @@ Sfx1_Init_03::
 
 ; ================================================================================================================
 ; Sfx1_Step_03
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $03; same code as the Japanese
-; Sfx1_Step_03_KeyA (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $03; same code as the Japanese Sfx1_Step_03_KeyA (its game role belongs
+; to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -839,7 +839,7 @@ Snd_0F_44B9_Mode02_TakePhotos_State09::
 
 ; ================================================================================================================
 ; Sfx1_Init_0B
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $0B (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $0B (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Address taken by: Sfx1_Init_1C
@@ -858,7 +858,7 @@ Sfx1_Init_0B::
 
 ; ================================================================================================================
 ; Sfx1_Init_1C
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $1C (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $1C (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx1_Init_1B, Sfx1_Step_1B
 ; Listed in: Sfx1_InitTbl
@@ -875,8 +875,8 @@ Sfx1_Init_1C::
 
 ; ================================================================================================================
 ; Sfx1_Init_1B
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $1B; same code as the Japanese
-; Sfx1_Init_1B_SpaceFeverMenuPickGame (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $1B; same code as the Japanese Sfx1_Init_1B_SpaceFeverMenuPickGame (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -894,7 +894,7 @@ Sfx1_Init_1B::
 
 ; ================================================================================================================
 ; Sfx1_Step_1B
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $1B (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $1B (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -924,8 +924,8 @@ Snd_0F_44F5_Mode01_MainMenu_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_16
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $16; same code as the Japanese
-; Sfx1_Init_16_OptionChange (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $16; same code as the Japanese Sfx1_Init_16_OptionChange (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -943,7 +943,7 @@ Sfx1_Init_16::
 
 ; ================================================================================================================
 ; Sfx1_Step_16
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $16 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $16 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -973,7 +973,7 @@ Snd_0F_4514_Mode03_ViewAlbum_State02::
 
 ; ================================================================================================================
 ; Sfx1_Init_3C_3D_3E
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $3C, $3D, $3E; same code as the Japanese
+; Sfx1 init handler of the Kitty sound ids $3C, $3D, $3E; same code as the Japanese
 ; Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle (its game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1, wSndSfx4
@@ -994,7 +994,7 @@ Sfx1_Init_3C_3D_3E::
 
 ; ================================================================================================================
 ; Sfx1_Step_3C_3D_3E
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $3C, $3D, $3E; same code as the Japanese
+; Sfx1 step handler of the Kitty sound ids $3C, $3D, $3E; same code as the Japanese
 ; Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle (its game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
@@ -1098,7 +1098,7 @@ Snd_0F_457F_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Sfx1_Init_29
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $29 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $29 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1112,8 +1112,8 @@ Sfx1_Init_29::
 
 ; ================================================================================================================
 ; Sfx1_Step_29
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $29; same code as the Japanese
-; Sfx1_Step_29_ChooseB (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $29; same code as the Japanese Sfx1_Step_29_ChooseB (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -1159,7 +1159,7 @@ Snd_0F_45B0_Mode02_TakePhotos_State00::
 
 ; ================================================================================================================
 ; Sfx1_Init_05
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $05 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $05 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1173,8 +1173,8 @@ Sfx1_Init_05::
 
 ; ================================================================================================================
 ; Sfx1_Step_05
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $05; same code as the Japanese
-; Sfx1_Step_05_KeyStart (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $05; same code as the Japanese Sfx1_Step_05_KeyStart (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -1219,7 +1219,7 @@ jr_00f_45ec:
 
 ; ================================================================================================================
 ; Sfx1_Init_0A
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $0A (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $0A (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1233,8 +1233,8 @@ Sfx1_Init_0A::
 
 ; ================================================================================================================
 ; Sfx1_Step_0A
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $0A; same code as the Japanese
-; Sfx1_Step_0A_MainMenuPageTurn (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $0A; same code as the Japanese Sfx1_Step_0A_MainMenuPageTurn (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -1290,7 +1290,7 @@ Snd_0F_4638_Mode0B_NameCardEdit_State08::
 
 ; ================================================================================================================
 ; Sfx1_Init_02
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $02 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $02 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1304,7 +1304,7 @@ Sfx1_Init_02::
 
 ; ================================================================================================================
 ; Sfx1_Step_02
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $02 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $02 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -1341,7 +1341,7 @@ Snd_0F_465F_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Sfx1_Init_20
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $20 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $20 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx1_Init_21
 ; Listed in: Sfx1_InitTbl
@@ -1358,7 +1358,7 @@ Sfx1_Init_20::
 
 ; ================================================================================================================
 ; Sfx1_Init_21
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $21 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $21 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx1_Init_22
 ; Listed in: Sfx1_InitTbl
@@ -1375,7 +1375,7 @@ Sfx1_Init_21::
 
 ; ================================================================================================================
 ; Sfx1_Init_22
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $22 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $22 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1401,7 +1401,7 @@ Snd_0F_4686_Mode03_ViewAlbum_State03::
 
 ; ================================================================================================================
 ; Sfx1_Init_23_2B
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $23, $2B (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $23, $2B (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1427,7 +1427,7 @@ Snd_0F_4693_Mode04_PlayMenu_State00::
 
 ; ================================================================================================================
 ; Sfx1_Init_01
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $01 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $01 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1497,7 +1497,7 @@ Sfx1_10_DigitIdx::
 
 ; ================================================================================================================
 ; Sfx1_Init_10
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $10 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $10 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx1_Part4731
 ; Listed in: Sfx1_InitTbl
@@ -1512,8 +1512,8 @@ Sfx1_Init_10::
 
 ; ================================================================================================================
 ; Sfx1_Step_10
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $10; same code as the Japanese
-; Sfx1_Step_10_TagDigitsJingle (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $10; same code as the Japanese Sfx1_Step_10_TagDigitsJingle (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx1_10_DigitPtr, Snd_Sfx_TickCounter
 ; Takes the address of: wSndDurTabHi, wSndSfx1
@@ -1543,8 +1543,7 @@ Sfx1_Step_10::
 
 ; ================================================================================================================
 ; Sfx1_Part4731
-; Hello Kitty Pocket Camera: Entry inside a channel-1 handler: ld hl,$D003 ...; runs from the first frame (the
-; sound driver).
+; Entry inside a channel-1 handler: ld hl,$D003 ...; runs from the first frame (the sound driver).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx1_Init_10
 ; Takes the address of: wSndDurTabHi
@@ -1601,8 +1600,8 @@ Sfx1_Init_1F::
 
 ; ================================================================================================================
 ; Sfx1_Step_Shared
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $01, $04, $07, $0B, $0C, $12, $18, $1C, $1D, $1F,
-; $20, $21, $22, $23, $27, $2B, $2C, $2D, $2E, $34 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $01, $04, $07, $0B, $0C, $12, $18, $1C, $1D, $1F, $20, $21, $22, $23, $27,
+; $2B, $2C, $2D, $2E, $34 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -1653,7 +1652,7 @@ Snd_0F_4772_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Sfx1_Init_06_0D
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $06, $0D; same code as the Japanese
+; Sfx1 init handler of the Kitty sound ids $06, $0D; same code as the Japanese
 ; Sfx1_Init_06_0D_KeySelect_SpaceFeverBigEnemyKill (its game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx1_Ret4341
@@ -1673,7 +1672,7 @@ Sfx1_Init_06_0D::
 
 ; ================================================================================================================
 ; Sfx1_Step_06_0D
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $06, $0D; same code as the Japanese
+; Sfx1 step handler of the Kitty sound ids $06, $0D; same code as the Japanese
 ; Sfx1_Step_06_0D_KeySelect_SpaceFeverBigEnemyKill (its game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
@@ -1721,7 +1720,7 @@ Sfx1_Data_47A1::
 
 ; ================================================================================================================
 ; Sfx1_Init_09
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $09 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $09 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1735,8 +1734,8 @@ Sfx1_Init_09::
 
 ; ================================================================================================================
 ; Sfx1_Step_09
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $09; same code as the Japanese
-; Sfx1_Step_09_MainMenuPageUp (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $09; same code as the Japanese Sfx1_Step_09_MainMenuPageUp (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -1785,7 +1784,7 @@ Jump_00f_47da:
 
 ; ================================================================================================================
 ; Sfx1_Init_14
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $14 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $14 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -1802,7 +1801,7 @@ Sfx1_Init_14::
 
 ; ================================================================================================================
 ; Sfx1_Step_14
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $14 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $14 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -1831,7 +1830,7 @@ Sfx1_Step_14::
 
 ; ================================================================================================================
 ; Sfx1_Init_15
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $15 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $15 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -1848,7 +1847,7 @@ Sfx1_Init_15::
 
 ; ================================================================================================================
 ; Sfx1_Step_15
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $15 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $15 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -1877,7 +1876,7 @@ Sfx1_Step_15::
 
 ; ================================================================================================================
 ; Sfx1_Init_18
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $18 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $18 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1891,7 +1890,7 @@ Sfx1_Init_18::
 
 ; ================================================================================================================
 ; Sfx1_Init_12
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $12 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $12 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1907,7 +1906,7 @@ Sfx1_Init_12::
 
 ; ================================================================================================================
 ; Sfx1_Init_1D
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $1D (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $1D (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -1935,8 +1934,8 @@ Snd_0F_4853_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Sfx1_Init_0C
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $0C; same code as the Japanese
-; Sfx1_Init_0C_SpaceFeverEnemyKill (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $0C; same code as the Japanese Sfx1_Init_0C_SpaceFeverEnemyKill (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx1_Ret4341
 ; Listed in: Sfx1_InitTbl
@@ -1967,8 +1966,8 @@ Snd_0F_4864_Mode01_MainMenu_State05::
 
 ; ================================================================================================================
 ; Sfx1_Init_07
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $07; same code as the Japanese
-; Sfx1_Init_07_MainMenuMove (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $07; same code as the Japanese Sfx1_Init_07_MainMenuMove (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx1_InitTbl
@@ -2185,7 +2184,7 @@ Snd_0F_4929_Mode10_ScratchCard_State04::
 
 ; ================================================================================================================
 ; Sfx1_Init_2E
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $2E (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $2E (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx1_Init_32
 ; Listed in: Sfx1_InitTbl
@@ -2202,7 +2201,7 @@ Sfx1_Init_2E::
 
 ; ================================================================================================================
 ; Sfx1_Init_32
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $32 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $32 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx1_InitTbl
@@ -2320,8 +2319,8 @@ jr_00f_49b8:
 
 ; ================================================================================================================
 ; Sfx1_34_SeqRegs
-; Hello Kitty Pocket Camera: The same 66 bytes as the Japanese Sfx1_34_SeqRegs (1F:4A02); read in the runs by
-; Snd_Sfx_Start, Sfx1_Init_34, Sfx1_Step_33; first read on the screen Mode12_SlideShow_State01.
+; The same 66 bytes as the Japanese Sfx1_34_SeqRegs (1F:4A02); read in the runs by Snd_Sfx_Start, Sfx1_Init_34,
+; Sfx1_Step_33; first read on the screen Mode12_SlideShow_State01.
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx1_Init_34
 ; ================================================================================================================
@@ -2340,8 +2339,8 @@ jr_00f_4a17:
 
 ; ================================================================================================================
 ; Sfx1_Init_34
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $34; same code as the Japanese
-; Sfx1_Init_34_SeqStep (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $34; same code as the Japanese Sfx1_Init_34_SeqStep (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSeqIdx
 ; Listed in: Sfx1_InitTbl
@@ -2385,8 +2384,8 @@ Snd_0F_4A3E_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; Sfx1_Init_30
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $30; same code as the Japanese
-; Sfx1_Init_30_RunCelebration (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $30; same code as the Japanese Sfx1_Init_30_RunCelebration (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Writes: wSndSfx1
@@ -2406,7 +2405,7 @@ Sfx1_Init_30::
 
 ; ================================================================================================================
 ; Sfx1_Step_30
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $30 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $30 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -2502,7 +2501,7 @@ Snd_0F_4A8D_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Sfx1_Init_38
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $38 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $38 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -2519,7 +2518,7 @@ Sfx1_Init_38::
 
 ; ================================================================================================================
 ; Sfx1_Step_38
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $38 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $38 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -2549,8 +2548,8 @@ Snd_0F_4AB4_Mode05_StampWindow_State03::
 
 ; ================================================================================================================
 ; Sfx1_Init_37
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $37; same code as the Japanese
-; Sfx1_Init_37_CopyBrowse (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $37; same code as the Japanese Sfx1_Init_37_CopyBrowse (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -2568,7 +2567,7 @@ Sfx1_Init_37::
 
 ; ================================================================================================================
 ; Sfx1_Step_37
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $37 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $37 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Address taken by: Sfx1_Init_39, Sfx1_Step_39
@@ -2589,7 +2588,7 @@ Sfx1_Step_37::
 
 ; ================================================================================================================
 ; Sfx1_Init_39
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $39 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $39 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -2606,7 +2605,7 @@ Sfx1_Init_39::
 
 ; ================================================================================================================
 ; Sfx1_Step_39
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $39 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $39 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -2635,7 +2634,7 @@ Snd_0F_4B03_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Sfx1_Init_36
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $36 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $36 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -2652,7 +2651,7 @@ Sfx1_Init_36::
 
 ; ================================================================================================================
 ; Sfx1_Step_36
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $36 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $36 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -2681,7 +2680,7 @@ Sfx1_Data_4B29::
 
 ; ================================================================================================================
 ; Sfx1_Init_35
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $35 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $35 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -2698,7 +2697,7 @@ Sfx1_Init_35::
 
 ; ================================================================================================================
 ; Sfx1_Step_35
-; Hello Kitty Pocket Camera: Sfx1 step handler of the sound ids $35 (entries of Sfx1_StepTbl).
+; Sfx1 step handler of the sound ids $35 (entries of Sfx1_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx1_StepTbl
@@ -2758,7 +2757,7 @@ Sfx1_Data_4B67::
 
 ; ================================================================================================================
 ; Sfx1_Init_0F
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $0F (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $0F (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -2772,8 +2771,8 @@ Sfx1_Init_0F::
 
 ; ================================================================================================================
 ; Sfx1_Step_0F
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $0F; same code as the Japanese
-; Sfx1_Step_0F_SpaceFeverTargetKill (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $0F; same code as the Japanese Sfx1_Step_0F_SpaceFeverTargetKill (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -2808,7 +2807,7 @@ Snd_0F_4B94_Mode02_TakePhotos_State05::
 
 ; ================================================================================================================
 ; Sfx1_Init_11
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $11 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $11 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -2822,8 +2821,8 @@ Sfx1_Init_11::
 
 ; ================================================================================================================
 ; Sfx1_Step_11
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $11; same code as the Japanese
-; Sfx1_Step_11_Confirm (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $11; same code as the Japanese Sfx1_Step_11_Confirm (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -2871,7 +2870,7 @@ jr_00f_4bc9:
 
 ; ================================================================================================================
 ; Sfx1_Init_13
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $13 (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $13 (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -2885,8 +2884,8 @@ Sfx1_Init_13::
 
 ; ================================================================================================================
 ; Sfx1_Step_13
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $13; same code as the Japanese
-; Sfx1_Step_13_PanelClose (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $13; same code as the Japanese Sfx1_Step_13_PanelClose (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx1
@@ -2928,7 +2927,7 @@ Sfx1_Data_4BFF::
 
 ; ================================================================================================================
 ; Sfx1_Init_19_3A
-; Hello Kitty Pocket Camera: Sfx1 init handler of the sound ids $19, $3A (entries of Sfx1_InitTbl).
+; Sfx1 init handler of the sound ids $19, $3A (entries of Sfx1_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
@@ -2942,7 +2941,7 @@ Sfx1_Init_19_3A::
 
 ; ================================================================================================================
 ; Sfx1_Step_19_3A
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $19, $3A; same code as the Japanese
+; Sfx1 step handler of the Kitty sound ids $19, $3A; same code as the Japanese
 ; Sfx1_Step_19_3A_ComposeLayoutKey_PickPhoto (its game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
@@ -2984,8 +2983,8 @@ Snd_0F_4C31_Mode01_MainMenu_State05::
 
 ; ================================================================================================================
 ; Sfx1_Init_08
-; Hello Kitty Pocket Camera: Sfx1 init handler of the Kitty sound ids $08; same code as the Japanese
-; Sfx1_Init_08_MainMenuPageDown (its game role belongs to the Japanese ROM).
+; Sfx1 init handler of the Kitty sound ids $08; same code as the Japanese Sfx1_Init_08_MainMenuPageDown (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -3003,8 +3002,8 @@ Sfx1_Init_08::
 
 ; ================================================================================================================
 ; Sfx1_Step_08
-; Hello Kitty Pocket Camera: Sfx1 step handler of the Kitty sound ids $08; same code as the Japanese
-; Sfx1_Step_08_MainMenuPageDown (its game role belongs to the Japanese ROM).
+; Sfx1 step handler of the Kitty sound ids $08; same code as the Japanese Sfx1_Step_08_MainMenuPageDown (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -3083,7 +3082,7 @@ Snd_0F_4C86_Mode01_MainMenu_State05::
 
 ; ================================================================================================================
 ; Sfx4_Init_09
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $09 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $09 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3136,8 +3135,8 @@ Sfx4_Step_09::
 
 ; ================================================================================================================
 ; Sfx4_Init_05
-; Hello Kitty Pocket Camera: Sfx4 init handler of the Kitty sound ids $05; same code as the Japanese
-; Sfx4_Init_05_EraseAnim (its game role belongs to the Japanese ROM).
+; Sfx4 init handler of the Kitty sound ids $05; same code as the Japanese Sfx4_Init_05_EraseAnim (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3161,7 +3160,7 @@ Sfx4_Init_05::
 
 ; ================================================================================================================
 ; Sfx4_Init_06
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $06 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $06 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3242,7 +3241,7 @@ Snd_0F_4D47_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Sfx4_Init_0B
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $0B (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $0B (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx4_Init_01
 ; Listed in: Sfx4_InitTbl
@@ -3259,7 +3258,7 @@ Sfx4_Init_0B::
 
 ; ================================================================================================================
 ; Sfx4_Init_01
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $01 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $01 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3273,8 +3272,8 @@ Sfx4_Init_01::
 
 ; ================================================================================================================
 ; Sfx4_Step_01
-; Hello Kitty Pocket Camera: Sfx4 step handler of the Kitty sound ids $01; same code as the Japanese
-; Sfx4_Step_01_StampCommit (its game role belongs to the Japanese ROM).
+; Sfx4 step handler of the Kitty sound ids $01; same code as the Japanese Sfx4_Step_01_StampCommit (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3310,7 +3309,7 @@ jr_00f_4d77:
 
 ; ================================================================================================================
 ; Sfx4_Init_0D
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $0D (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $0D (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx4_Init_0F
 ; Listed in: Sfx4_InitTbl
@@ -3327,7 +3326,7 @@ Sfx4_Init_0D::
 
 ; ================================================================================================================
 ; Sfx4_Init_0F
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $0F (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $0F (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx4_Init_0E, Sfx4_Step_0E
 ; Listed in: Sfx4_InitTbl
@@ -3347,7 +3346,7 @@ Sfx4_Init_0F::
 
 ; ================================================================================================================
 ; Sfx4_Init_0E
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $0E (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $0E (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3388,7 +3387,7 @@ Sfx4_Step_0E::
 
 ; ================================================================================================================
 ; Sfx4_Init_07
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $07 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $07 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3402,8 +3401,8 @@ Sfx4_Init_07::
 
 ; ================================================================================================================
 ; Sfx4_Step_07
-; Hello Kitty Pocket Camera: Sfx4 step handler of the Kitty sound ids $07; same code as the Japanese
-; Sfx4_Step_07_SpaceFeverFireShots (its game role belongs to the Japanese ROM).
+; Sfx4 step handler of the Kitty sound ids $07; same code as the Japanese Sfx4_Step_07_SpaceFeverFireShots (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3447,8 +3446,8 @@ Snd_0F_4E16_Mode03_ViewAlbum_State0D::
 
 ; ================================================================================================================
 ; Sfx4_Init_0A
-; Hello Kitty Pocket Camera: Sfx4 init handler of the Kitty sound ids $0A; same code as the Japanese
-; Sfx4_Init_0A_LinkChoose (its game role belongs to the Japanese ROM).
+; Sfx4 init handler of the Kitty sound ids $0A; same code as the Japanese Sfx4_Init_0A_LinkChoose (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3468,8 +3467,8 @@ jr_00f_4e26:
 
 ; ================================================================================================================
 ; Sfx4_Step_0A
-; Hello Kitty Pocket Camera: Sfx4 step handler of the Kitty sound ids $0A; same code as the Japanese
-; Sfx4_Step_0A_LinkChoose (its game role belongs to the Japanese ROM).
+; Sfx4 step handler of the Kitty sound ids $0A; same code as the Japanese Sfx4_Step_0A_LinkChoose (its game role
+; belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx4
 ; Listed in: Sfx4_StepTbl
@@ -3504,7 +3503,7 @@ Snd_0F_4E3B_Mode03_ViewAlbum_State0B::
 
 ; ================================================================================================================
 ; Sfx4_Init_12
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $12 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $12 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3518,7 +3517,7 @@ Sfx4_Init_12::
 
 ; ================================================================================================================
 ; Sfx4_Step_12
-; Hello Kitty Pocket Camera: Sfx4 step handler of the sound ids $12 (entries of Sfx4_StepTbl).
+; Sfx4 step handler of the sound ids $12 (entries of Sfx4_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3562,7 +3561,7 @@ Snd_0F_4E64_Mode0B_NameCardEdit_State08::
 
 ; ================================================================================================================
 ; Sfx4_Init_04
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $04 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $04 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3576,7 +3575,7 @@ Sfx4_Init_04::
 
 ; ================================================================================================================
 ; Sfx4_Step_04
-; Hello Kitty Pocket Camera: Sfx4 step handler of the sound ids $04 (entries of Sfx4_StepTbl).
+; Sfx4 step handler of the sound ids $04 (entries of Sfx4_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3611,7 +3610,7 @@ jr_00f_4e87:
 
 ; ================================================================================================================
 ; Sfx4_Init_11
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $11 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $11 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3625,8 +3624,8 @@ Sfx4_Init_11::
 
 ; ================================================================================================================
 ; Sfx4_Step_11
-; Hello Kitty Pocket Camera: Sfx4 step handler of the Kitty sound ids $11; same code as the Japanese
-; Sfx4_Step_11_RunFlagHeight (its game role belongs to the Japanese ROM).
+; Sfx4 step handler of the Kitty sound ids $11; same code as the Japanese Sfx4_Step_11_RunFlagHeight (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Takes the address of: wSndSfx4
@@ -3655,7 +3654,7 @@ Sfx4_Step_11::
 
 ; ================================================================================================================
 ; Sfx4_Init_08
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $08 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $08 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3681,7 +3680,7 @@ Snd_0F_4EBA_Mode03_ViewAlbum_State02::
 
 ; ================================================================================================================
 ; Sfx4_Init_02
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $02 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $02 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3707,7 +3706,7 @@ Snd_0F_4EC6_Mode03_ViewAlbum_State0B::
 
 ; ================================================================================================================
 ; Sfx4_Init_0C
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $0C (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $0C (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx4_Init_03, Sfx4_Init_10
 ; Listed in: Sfx4_InitTbl
@@ -3756,7 +3755,7 @@ jr_00f_4ef1:
 
 ; ================================================================================================================
 ; Sfx4_Init_10
-; Hello Kitty Pocket Camera: Sfx4 init handler of the sound ids $10 (entries of Sfx4_InitTbl).
+; Sfx4 init handler of the sound ids $10 (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
@@ -3800,8 +3799,7 @@ Sfx4_Step_10::
 
 ; ================================================================================================================
 ; Sfx4_Step_Shared
-; Hello Kitty Pocket Camera: Sfx4 step handler of the sound ids $02, $03, $05, $08, $0B, $0C, $0D, $0F (entries of
-; Sfx4_StepTbl).
+; Sfx4 step handler of the sound ids $02, $03, $05, $08, $0B, $0C, $0D, $0F (entries of Sfx4_StepTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Listed in: Sfx4_StepTbl
@@ -3939,8 +3937,8 @@ Snd_0F_4F94_Mode00_BootAndTitle_State08::
 
 ; ================================================================================================================
 ; Sfx3_Step_09
-; Hello Kitty Pocket Camera: Sfx3 step handler of the Kitty sound ids $09; same code as the Japanese
-; Sfx3_Step_09_DeleteDialogSecond (its game role belongs to the Japanese ROM).
+; Sfx3 step handler of the Kitty sound ids $09; same code as the Japanese Sfx3_Step_09_DeleteDialogSecond (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -3967,7 +3965,7 @@ Sfx3_Step_09::
 
 ; ================================================================================================================
 ; Sfx3_Init_09
-; Hello Kitty Pocket Camera: Sfx3 init handler of the sound ids $09 (entries of Sfx3_InitTbl).
+; Sfx3 init handler of the sound ids $09 (entries of Sfx3_InitTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51BA
 ; Listed in: Sfx3_InitTbl
@@ -3994,8 +3992,8 @@ Snd_0F_4FBC_Mode01_MainMenu_State06::
 
 ; ================================================================================================================
 ; Sfx3_Step_08
-; Hello Kitty Pocket Camera: Sfx3 step handler of the Kitty sound ids $08; same code as the Japanese
-; Sfx3_Step_08_DeleteDialogFirst (its game role belongs to the Japanese ROM).
+; Sfx3 step handler of the Kitty sound ids $08; same code as the Japanese Sfx3_Step_08_DeleteDialogFirst (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4037,7 +4035,7 @@ jr_00f_4fd9:
 
 ; ================================================================================================================
 ; Sfx3_Init_08
-; Hello Kitty Pocket Camera: Sfx3 init handler of the sound ids $08 (entries of Sfx3_InitTbl).
+; Sfx3 init handler of the sound ids $08 (entries of Sfx3_InitTbl).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51AA
 ; Listed in: Sfx3_InitTbl
@@ -4064,8 +4062,8 @@ Snd_0F_4FF7_Mode06_Printing_State1F::
 
 ; ================================================================================================================
 ; Sfx3_Step_03
-; Hello Kitty Pocket Camera: Sfx3 step handler of the Kitty sound ids $03; same code as the Japanese
-; Sfx3_Step_03_SpaceFeverBossHit (its game role belongs to the Japanese ROM).
+; Sfx3 step handler of the Kitty sound ids $03; same code as the Japanese Sfx3_Step_03_SpaceFeverBossHit (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4100,8 +4098,8 @@ jr_00f_5013:
 
 ; ================================================================================================================
 ; Sfx3_Init_03
-; Hello Kitty Pocket Camera: Sfx3 init handler of the Kitty sound ids $03; same code as the Japanese
-; Sfx3_Init_03_SpaceFeverBossHit (its game role belongs to the Japanese ROM).
+; Sfx3 init handler of the Kitty sound ids $03; same code as the Japanese Sfx3_Init_03_SpaceFeverBossHit (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave519A
 ; Writes: wSndSfx3
@@ -4122,8 +4120,8 @@ Sfx3_Init_03::
 
 ; ================================================================================================================
 ; Sfx3_Step_02
-; Hello Kitty Pocket Camera: Sfx3 step handler of the Kitty sound ids $02; same code as the Japanese
-; Sfx3_Step_02_MainMenuViewArcade (its game role belongs to the Japanese ROM).
+; Sfx3 step handler of the Kitty sound ids $02; same code as the Japanese Sfx3_Step_02_MainMenuViewArcade (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4166,8 +4164,8 @@ jr_00f_504a:
 
 ; ================================================================================================================
 ; Sfx3_Init_02
-; Hello Kitty Pocket Camera: Sfx3 init handler of the Kitty sound ids $02; same code as the Japanese
-; Sfx3_Init_02_MainMenuViewArcade (its game role belongs to the Japanese ROM).
+; Sfx3 init handler of the Kitty sound ids $02; same code as the Japanese Sfx3_Init_02_MainMenuViewArcade (its
+; game role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51CA
 ; Writes: wSndSfx3
@@ -4268,8 +4266,8 @@ Snd_0F_5089_Mode06_Printing_State05::
 
 ; ================================================================================================================
 ; Sfx3_Step_01
-; Hello Kitty Pocket Camera: Sfx3 step handler of the Kitty sound ids $01; same code as the Japanese
-; Sfx3_Step_01_MainMenuShoot (its game role belongs to the Japanese ROM).
+; Sfx3 step handler of the Kitty sound ids $01; same code as the Japanese Sfx3_Step_01_MainMenuShoot (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4300,8 +4298,8 @@ Sfx3_Step_01::
 
 ; ================================================================================================================
 ; Sfx3_Init_01
-; Hello Kitty Pocket Camera: Sfx3 init handler of the Kitty sound ids $01; same code as the Japanese
-; Sfx3_Init_01_MainMenuShoot (its game role belongs to the Japanese ROM).
+; Sfx3 init handler of the Kitty sound ids $01; same code as the Japanese Sfx3_Init_01_MainMenuShoot (its game
+; role belongs to the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51CA
 ; Writes: wSndSfx3
@@ -4480,8 +4478,7 @@ Sfx3_Stop::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51CA
-; Hello Kitty Pocket Camera: Sfx3_Begin, then the wave pattern at 0F:51CA (as the Japanese Sfx3_Begin_Wave* of
-; bank $1F).
+; Sfx3_Begin, then the wave pattern at 0F:51CA (as the Japanese Sfx3_Begin_Wave* of bank $1F).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_01, Sfx3_Init_02
 ; Calls: Sfx3_Begin
@@ -4495,8 +4492,7 @@ Sfx3_Begin_Wave51CA::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave518A
-; Hello Kitty Pocket Camera: Sfx3_Begin, then the wave pattern at 0F:518A (as the Japanese Sfx3_Begin_Wave* of
-; bank $1F).
+; Sfx3_Begin, then the wave pattern at 0F:518A (as the Japanese Sfx3_Begin_Wave* of bank $1F).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_06
 ; Calls: Sfx3_Begin
@@ -4510,8 +4506,7 @@ Sfx3_Begin_Wave518A::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave519A
-; Hello Kitty Pocket Camera: Sfx3_Begin, then the wave pattern at 0F:519A (as the Japanese Sfx3_Begin_Wave* of
-; bank $1F).
+; Sfx3_Begin, then the wave pattern at 0F:519A (as the Japanese Sfx3_Begin_Wave* of bank $1F).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_03
 ; Calls: Sfx3_Begin
@@ -4525,8 +4520,7 @@ Sfx3_Begin_Wave519A::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51AA
-; Hello Kitty Pocket Camera: Sfx3_Begin, then the wave pattern at 0F:51AA (as the Japanese Sfx3_Begin_Wave* of
-; bank $1F).
+; Sfx3_Begin, then the wave pattern at 0F:51AA (as the Japanese Sfx3_Begin_Wave* of bank $1F).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_04, Sfx3_Init_08
 ; Calls: Sfx3_Begin
@@ -4540,8 +4534,7 @@ Sfx3_Begin_Wave51AA::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51BA
-; Hello Kitty Pocket Camera: Sfx3_Begin, then the wave pattern at 0F:51BA (as the Japanese Sfx3_Begin_Wave* of
-; bank $1F).
+; Sfx3_Begin, then the wave pattern at 0F:51BA (as the Japanese Sfx3_Begin_Wave* of bank $1F).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_05_0A, Sfx3_Init_09
 ; Calls: Sfx3_Begin
@@ -4555,8 +4548,7 @@ Sfx3_Begin_Wave51BA::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave517A
-; Hello Kitty Pocket Camera: Sfx3_Begin, then the wave pattern at 0F:517A (as the Japanese Sfx3_Begin_Wave* of
-; bank $1F).
+; Sfx3_Begin, then the wave pattern at 0F:517A (as the Japanese Sfx3_Begin_Wave* of bank $1F).
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_07
 ; Calls: Sfx3_Begin
@@ -4743,8 +4735,7 @@ jr_00f_522e:
 
 ; ================================================================================================================
 ; Sfx3_Part5236
-; Hello Kitty Pocket Camera: Entry inside a channel-3 handler: inc e, [$D051] = A ...; runs from the first frame
-; (the sound driver).
+; Entry inside a channel-3 handler: inc e, [$D051] = A ...; runs from the first frame (the sound driver).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_RunSfx1, Snd_RunSfx3, Snd_RunSfx4
 ; Writes: wSndTmp
@@ -5982,8 +5973,8 @@ Snd_Vib_Lookup::
 
 ; ================================================================================================================
 ; Snd_Trk_UpdateChannel
-; Hello Kitty Pocket Camera: Reads the channel record at HL + 6 into $D051 and updates the hardware channel by
-; $D050; runs from the first frame (the sound driver).
+; Reads the channel record at HL + 6 into $D051 and updates the hardware channel by $D050; runs from the first
+; frame (the sound driver).
 ; -- cross-references, generated from the code --
 ; Called by: Snd_Trk_Sustain
 ; Calls: Snd_Vib_Lookup
@@ -6085,9 +6076,8 @@ jr_00f_56cc:
 
 ; ================================================================================================================
 ; Snd_0F_56D5_Mode00_BootAndTitle_State00
-; Hello Kitty Pocket Camera: The vibrato table: signed 4-bit frequency offsets, two per byte (an even step takes
-; the high nibble, an odd step the low one), read by `Snd_Vib_Lookup` at step / 2 and added to the channel's
-; frequency; $5A bytes.
+; The vibrato table: signed 4-bit frequency offsets, two per byte (an even step takes the high nibble, an odd step
+; the low one), read by `Snd_Vib_Lookup` at step / 2 and added to the channel's frequency; $5A bytes.
 ; -- cross-references, generated from the code --
 ; Address taken by: Snd_Trk_UpdateChannel
 ; ================================================================================================================
@@ -6185,9 +6175,8 @@ Leftover_0F_7BB1::
 
 ; ================================================================================================================
 ; Snd_0F_7D71_Mode12_SlideShow_State01
-; Hello Kitty Pocket Camera: Music data read by the sound driver (`Snd_Trk_LoadFirstPattern`, `Snd_Trk_FetchByte`,
-; `Snd_Copy2`): the patterns and track bytes of the music the runs first heard on the slide show (mode $12 state
-; $01); $28F bytes.
+; Music data read by the sound driver (`Snd_Trk_LoadFirstPattern`, `Snd_Trk_FetchByte`, `Snd_Copy2`): the patterns
+; and track bytes of the music the runs first heard on the slide show (mode $12 state $01); $28F bytes.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

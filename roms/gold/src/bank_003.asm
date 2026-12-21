@@ -4330,7 +4330,7 @@ jr_003_56ae:
 ; ================================================================================================================
 ; I: 3 words = AnimEd_Ctx0_Decor / AnimEd_Ctx1_Decor / AnimEd_Ctx2_Decor in this build (listing: dw of the three
 ; labels); same bytes at the same address in the international ROM; evidence I: the Japanese label
-; AnimEd_Decor_CtxEntryTbl (03:568B) is I; that something is never used rests on the absence of ...
+; AnimEd_Decor_CtxEntryTbl (03:568B) is I; non-use cannot be proven
 AnimEd_Decor_CtxEntryTbl::
     dw AnimEd_Ctx0_Decor
     dw AnimEd_Ctx1_Decor
@@ -4986,8 +4986,8 @@ jr_003_5a14:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 3 words = AnimEd_ExitCtx0 / 1 / 2 in this build (listing: dw of the three labels); same bytes at the same address
-; in the international ROM; evidence I: the Japanese label AnimEd_Exit_CtxEntryTbl (03:59F1) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; in the international ROM; evidence I: the Japanese label AnimEd_Exit_CtxEntryTbl (03:59F1) is I; non-use cannot be
+; proven
 AnimEd_Exit_CtxEntryTbl::
     dw AnimEd_ExitCtx0
     dw AnimEd_ExitCtx1
@@ -6357,13 +6357,12 @@ Mode13_State00_Init::
 
 ; ================================================================================================================
 ; Mode13_State01_MusicSelect
-; Game Boy Camera Gold, code not carried from the Japanese layer: Animation player state 1 (the music screen): Up
-; / Down (with repeat) choose the next or the previous music, 0-31 wrapping, shown and played from
-; `Mode13_State00_Init_Tbl61F0`; a sprite (list $77 of bank 2, X $76, Y $68) is drawn every frame. The Japanese
-; build changes the music with Select, forward only, and draws no sprite (both checked in BGB, docs §16.38). A or
-; B (kept in `wAbResult`, with their sounds) restores the key repeat to 11 / 4 frames: state 2. I: the jofamo
-; article calls the 4th entry, song $13, 'BGM 04'; only the international ROM requests song $13 outside this
-; screen and the hot-spot picker (RUN title, BGB, docs §16.27).
+; Animation player state 1 (the music screen): Up / Down (with repeat) choose the next or the previous music, 0-31
+; wrapping, shown and played from `Mode13_State00_Init_Tbl61F0`; a sprite (list $77 of bank 2, X $76, Y $68) is
+; drawn every frame. The Japanese build changes the music with Select, forward only, and draws no sprite (both
+; checked in BGB, docs §16.38). A or B (kept in `wAbResult`, with their sounds) restores the key repeat to 11 / 4
+; frames: state 2. I: the jofamo article calls the 4th entry, song $13, 'BGM 04'; only the international ROM
+; requests song $13 outside this screen and the hot-spot picker (RUN title, BGB, docs §16.27).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_AddMeta_B02_6F2D, Player_ShowMusicNumber, Snd_PlayFromList, Snd_Sfx1
 ; Reads: hKeysNew, hKeysNewRepeat, wPlayerMusic
@@ -8553,7 +8552,7 @@ jr_003_69cb:
 ; ================================================================================================================
 ; I: 8 zero bytes that nothing reads: HotSpotFx_PageFlipRamp loads HL with this address (03:69A7) and never uses HL
 ; again (its loop uses B, C, D, E only), and no other instruction of the ROM holds the address $69E7. Code read;
-; evidence I: the name says it is unused / never loaded; that something is ...
+; evidence I: the name says it is unused / never loaded; non-use cannot be ...
 Unused_HotSpotFx_PageFlipTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00
 
@@ -10656,9 +10655,8 @@ jr_003_745f:
 
 ; ================================================================================================================
 ; HotSpotEd_ShowSoundTile
-; Game Boy Camera Gold, code not carried from the Japanese layer: Draws the sound tile of the selected hot spot at
-; VRAM $8D30 (special case for sound $1F and the picker scroll phase); new code inside HotSpotEd_ShowSound in this
-; build.
+; Draws the sound tile of the selected hot spot at VRAM $8D30 (special case for sound $1F and the picker scroll
+; phase); new code inside HotSpotEd_ShowSound in this build.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotEd_PickerSlideIn
 ; Calls: HotSpotEd_ShowNumber

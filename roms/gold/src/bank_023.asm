@@ -69,12 +69,11 @@ Map_23_49E0_Mode13_State00_Init::
 
 ; ================================================================================================================
 ; Map_23_4B00_FillRows_Unref
-; Game Boy Camera Gold, code not carried from the Japanese layer: 448 bytes = 14 map rows of $BF and $00, right
-; after the map 23:48C0 that mode $13 copies to $9800; in this build no code copies 23:4B00 (the Japanese
-; Mode13_State02_Start did, to $9920); nothing in the code points to it (no instruction operand with its address
-; after a load of its bank, no table word, no copy whose range covers it); was Map_23_4B00_Mode13_State02_Start;
-; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of
-; evidence (the Japanese convention). (I)
+; 448 bytes = 14 map rows of $BF and $00, right after the map 23:48C0 that mode $13 copies to $9800; in this build
+; no code copies 23:4B00 (the Japanese Mode13_State02_Start did, to $9920); nothing in the code points to it (no
+; instruction operand with its address after a load of its bank, no table word, no copy whose range covers it);
+; was Map_23_4B00_Mode13_State02_Start; evidence I: the name says it is unused / never loaded; non-use cannot be
+; proven, so the tag stays I. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -118,8 +117,8 @@ Gfx_23_50C0_Mode16_State08_StartShoot::
 
 ; ================================================================================================================
 ; Gfx_23_5350_Mode16_State08_StartShoot
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles for SHUTTERBUG's start of a shot (mode $16
-; state 8): 320 bytes to $8600 (`Mode16_State08_StartShoot`); the same reader as the Japanese block of this name.
+; Tiles for SHUTTERBUG's start of a shot (mode $16 state 8): 320 bytes to $8600 (`Mode16_State08_StartShoot`); the
+; same reader as the Japanese block of this name.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -190,9 +189,8 @@ Map_23_5CC0_Mode0E_ExchangeAlt_Unref::
 
 ; ================================================================================================================
 ; Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the hot-spot editor's change-or-delete
-; dialog (mode $1A state 9): 1,024 bytes to $8B00 (`Mode1A_State09_ChangeOrDeleteDialog`); drawn from the bytes,
-; DELETE, YES and NO among them.
+; Tiles of the hot-spot editor's change-or-delete dialog (mode $1A state 9): 1,024 bytes to $8B00
+; (`Mode1A_State09_ChangeOrDeleteDialog`); drawn from the bytes, DELETE, YES and NO among them.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

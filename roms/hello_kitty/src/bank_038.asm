@@ -19,9 +19,9 @@ Gfx_38_4000_Mode11_StrawberryChannel_State04::
 
 ; ================================================================================================================
 ; Frame_38_4E00_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as
-; the piece table by `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
+; Picture pieces of the lenses and the 15 puzzle: blocks of $380 bytes (a quarter of a picture, 7 rows of 8
+; tiles), named by the 3-byte records {address, bank} of `FrameCorner_Draw_Tbl41CE` (set as the piece table by
+; `TakePhotos_ResetFrameState` and `Mode0F_State00`) and drawn by `FrameCorner_Draw` through
 ; `Copy_PictureHalfRows`. The pieces from $38:4E00 to $6680 and from $6A00 to $7480 ($38:4000-$4DFF are Strawberry
 ; Channel pieces, `StrawberryCh_PieceRecords`); the last $800 bytes are not named by these records.
 ; -- cross-references, generated from the code --

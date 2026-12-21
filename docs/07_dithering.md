@@ -14,8 +14,8 @@ Traced fully to source. `Cam_BuildDitherMatrix`
   one flat value through their own inline loops (`0a:4738`, `4783`, `47ba`, `47f1`, `4827`,
   `4885`, `48a2`, `4968` and the three in `Cam_ThresholdConverge`, §18.3). All 48 cells equal means a binarized capture: each pixel is only above or below that one level, and the code reads 12 pixels of it. The level is `0x80` for the gain probe and the 12 offset searches of the factory calibration (part 1), a value moved from `0x80` one step per capture in its 12 threshold scans (part 2: the midpoint where 8 / 9 of the 12 pixels flip is the stored vector byte), and the five register-set references of the vector in the five offset searches of every ordinary boot (§8, §18.4, §18.15). The fast calibration sanity check runs parts 1 and 2 the same way. The prototype's `GET_OFFSET` already did this (one flat value, `0x55` "1 V" or `0x80`, and a black-pixel test, §18.14).
 - **`0xd59c == 1`** → `Cam_Dither_RampA` (`0A:4427`): a computed **linear 16-level ramp** from `0xd583` in steps of
-  `swap($d584-$d583)`, written across the matrix in the interleaved group order I found last
-  session (not simple ascending order — matches the hardware's expected scan order for the 4×4
+  `swap($d584-$d583)`, written across the matrix in an interleaved group order
+  (not simple ascending order — matches the hardware's expected scan order for the 4×4
   comparator block).
 - **else (≥2, the normal-photo path)** → the fall-through ramp code: same idea as `0xd59c==1` but a
   visibly different write order/grouping (`0xa006→0xa024→0xa01e→0xa00c→0xa015→0xa033...` vs the other

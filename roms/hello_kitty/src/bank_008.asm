@@ -46,8 +46,8 @@ Sgb_PalSetPacket::
 
 ; ================================================================================================================
 ; Sgb_AttrTrnPacket
-; Hello Kitty Pocket Camera: The same 134 bytes as the Japanese Sgb_AttrTrnPacket (0B:4030) (a hand label : the
-; hand labels 08:4020 / 08:6226 would cover it).
+; The same 134 bytes as the Japanese Sgb_AttrTrnPacket (0B:4030) (a hand label : the hand labels 08:4020 / 08:6226
+; would cover it).
 ; -- cross-references, generated from the code --
 ; Listed in: Sgb_InitDataSnd
 ; ================================================================================================================
@@ -65,8 +65,8 @@ Sgb_AttrTrnPacket::
 
 ; ================================================================================================================
 ; Sgb_PalTrnData
-; Hello Kitty Pocket Camera: The same 241 bytes as the Japanese Sgb_PalTrnData (0B:40B6) (a hand label : the hand
-; labels 08:4020 / 08:6226 would cover it).
+; The same 241 bytes as the Japanese Sgb_PalTrnData (0B:40B6) (a hand label : the hand labels 08:4020 / 08:6226
+; would cover it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -98,8 +98,8 @@ Sgb_PalTrnData::
 
 ; ================================================================================================================
 ; Gfx_08_4247_Sgb_InitDataSnd
-; Hello Kitty Pocket Camera: Part of the SGB border data that Sgb_InitDataSnd sends with Sgb_VramTransferInline
-; (08:6BD2 / 6BDD: $1000 bytes from 08:41F6 and 08:5206, the border tiles); read in BGB by a read watchpoint.
+; Part of the SGB border data that Sgb_InitDataSnd sends with Sgb_VramTransferInline (08:6BD2 / 6BDD: $1000 bytes
+; from 08:41F6 and 08:5206, the border tiles); read in BGB by a read watchpoint.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -468,8 +468,8 @@ Gfx_08_4247_Sgb_InitDataSnd::
 
 ; ================================================================================================================
 ; Map_08_6226_Sgb_InitDataSnd
-; Hello Kitty Pocket Camera: The SGB border map: the transfer of Sgb_InitDataSnd from 08:6216 (08:6BE8, $1000
-; bytes), map then palettes (Pal_08_6A26); read in BGB by a read watchpoint.
+; The SGB border map: the transfer of Sgb_InitDataSnd from 08:6216 (08:6BE8, $1000 bytes), map then palettes
+; (Pal_08_6A26); read in BGB by a read watchpoint.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -687,7 +687,7 @@ jr_008_6a89:
 
 ; ================================================================================================================
 ; Sgb_SendPacketInline
-; Hello Kitty Pocket Camera: Inline {address, bank}: Sgb_SendPacket of that packet.
+; Inline {address, bank}: Sgb_SendPacket of that packet.
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_InitDataSnd
 ; ================================================================================================================
@@ -786,8 +786,8 @@ jr_008_6add:
 
 ; ================================================================================================================
 ; Sgb_VramTransferInline
-; Hello Kitty Pocket Camera: SGB VRAM transfer: inline {address, bank}, BGP = $E4, $1000 bytes into $8800, the map
-; $9800 numbered from $80, then the packet (runs only on a Super Game Boy, not in the core).
+; SGB VRAM transfer: inline {address, bank}, BGP = $E4, $1000 bytes into $8800, the map $9800 numbered from $80,
+; then the packet (runs only on a Super Game Boy, not in the core).
 ; -- cross-references, generated from the code --
 ; Called by: Sgb_InitDataSnd
 ; Calls: Delay_Frames_Busy, Mem_Copy, Sgb_SendPacket
@@ -869,8 +869,8 @@ jr_008_6b16:
 
 ; ================================================================================================================
 ; Sgb_InitDataSnd
-; Hello Kitty Pocket Camera: When $D8E3 (SGB found): the DATA_SND packets 08:4030, 08:4040, 08:4050 ... with
-; delays (the standard SGB start-up packets).
+; When $D8E3 (SGB found): the DATA_SND packets 08:4030, 08:4040, 08:4050 ... with delays (the standard SGB start-
+; up packets).
 ; -- cross-references, generated from the code --
 ; Calls: Delay_Inline, Far_Call, Sgb_SendPacketInline, Sgb_VramTransferInline
 ; Reads: wBoot_D8E3
@@ -1011,7 +1011,7 @@ Jump_008_6bee:
 
 ; ================================================================================================================
 ; Sgb_FreezeScreen
-; Hello Kitty Pocket Camera: When on an SGB and not frozen: MASK_EN 1 (08:40B0), $D8E4 = $FF.
+; When on an SGB and not frozen: MASK_EN 1 (08:40B0), $D8E4 = $FF.
 ; -- cross-references, generated from the code --
 ; Calls: Delay_Frames_Busy, Sgb_SendPacket
 ; Reads: wBoot_D8E3, wBoot_D8E4
@@ -1043,7 +1043,7 @@ jr_008_6c10:
 
 ; ================================================================================================================
 ; Sgb_UnfreezeScreen
-; Hello Kitty Pocket Camera: When frozen: MASK_EN 0 (08:40C0), $D8E4 = 0.
+; When frozen: MASK_EN 0 (08:40C0), $D8E4 = 0.
 ; -- cross-references, generated from the code --
 ; Calls: Delay_Frames_Busy, Sgb_SendPacket
 ; Reads: wBoot_D8E3, wBoot_D8E4
@@ -1077,7 +1077,7 @@ jr_008_6c37:
 
 ; ================================================================================================================
 ; Sgb_Detect
-; Hello Kitty Pocket Camera: MLT_REQ 2 players (08:4010), then reads P1: two joypad ids mean a Super Game Boy.
+; MLT_REQ 2 players (08:4010), then reads P1: two joypad ids mean a Super Game Boy.
 ; -- cross-references, generated from the code --
 ; Calls: Sgb_Delay, Sgb_SendPacket
 ; Address taken by: Boot

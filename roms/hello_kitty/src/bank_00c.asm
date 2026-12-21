@@ -20,8 +20,7 @@ Gfx_0C_4000_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Leftover_0C_7880
-; Hello Kitty Pocket Camera: Leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -41,10 +40,9 @@ Leftover_0C_7880::
 
 ; ================================================================================================================
 ; Gfx_0C_7920_Mode02_TakePhotos_State06
-; Hello Kitty Pocket Camera: Digit tiles. The first $20 bytes: the blank tall digit (2 tiles) that
-; `Bcd_DrawDigitTall` draws in place of a leading 0. From + $20 ($0C:7940): one tile per digit, indexed by the
-; digit x 16, the units of the photo number copied to $87D0 by `Photo_DrawNumber` (its tens come from $0C:7840 +
-; the digit x 16, to $87B0).
+; Digit tiles. The first $20 bytes: the blank tall digit (2 tiles) that `Bcd_DrawDigitTall` draws in place of a
+; leading 0. From + $20 ($0C:7940): one tile per digit, indexed by the digit x 16, the units of the photo number
+; copied to $87D0 by `Photo_DrawNumber` (its tens come from $0C:7840 + the digit x 16, to $87B0).
 ; -- cross-references, generated from the code --
 ; Address taken by: Bcd_DrawDigitTall, Photo_DrawNumber
 ; ================================================================================================================
@@ -139,8 +137,7 @@ Gfx_0C_7B40_Mode03_ViewAlbum_State0B::
 
 ; ================================================================================================================
 ; Leftover_0C_7B51
-; Hello Kitty Pocket Camera: Leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 239 bytes (0C:7B51-7C3F) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

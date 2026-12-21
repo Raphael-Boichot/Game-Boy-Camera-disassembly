@@ -1843,8 +1843,7 @@ Sfx1_Data_46D8::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: channel-1 init handler in the id 20-23 series that no table lists (dead); L3 unref: no routine of this build
-; names it; evidence I: the Japanese label Unused_Sfx1_Init_46DD (1F:46DD) is I; that something is never used rests on
-; the absence of evidence (the Japanese convention)
+; names it; evidence I: the Japanese label Unused_Sfx1_Init_46DD (1F:46DD) is I; non-use cannot be proven
 Unused_Sfx1_Init_46DD::
     ld a, $10                                     ; $46DD
     ld hl, Sfx1_Data_46D8                         ; $46DF
@@ -2810,7 +2809,7 @@ Sfx1_34_SeqRegs::
 
 ; ================================================================================================================
 ; Sfx1_34_SeqIdx
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Step memory $DD08 -> block.
+; Step memory $DD08 -> block.
 ; -- cross-references, generated from the code --
 ; Address taken by: Sfx1_Init_34_SeqStep
 ; ================================================================================================================
@@ -2862,8 +2861,7 @@ Sfx1_Init_34_SeqStep::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: step handler that no table lists (effect $34 uses the generic step; dead); L3 unref: no routine of this build
-; names it; evidence I: the name says it is unused / never loaded; that something is never used rests on the absence
-; of evidence (the Japanese convention)
+; names it; evidence I: the name says it is unused / never loaded; non-use cannot be proven
 Unused_Sfx1_Step_4A6E::
     call Snd_Sfx_TickCounter                      ; $4A6E
     and a                                         ; $4A71
@@ -4605,8 +4603,7 @@ jr_01f_4fc4:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: sets $DD0D (snd_freeze) = 1; no caller; L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Unused_Snd_SetFreeze (1F:4FBC) is I; that something is never used rests on the absence of evidence (the
-; Japanese convention)
+; label Unused_Snd_SetFreeze (1F:4FBC) is I; non-use cannot be proven
 Unused_Snd_SetFreeze::
     ld a, $01                                     ; $4FC9
     ld [wSndFreeze], a                            ; $4FCB
@@ -5491,7 +5488,7 @@ Snd_Sfx_LoadNR1x::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX); evidence I: the name says it is unused /
-; never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
+; never loaded; non-use cannot be proven
 Unused_Snd_Sfx_LoadNR2x::
     push bc                                       ; $5256
     ld c, $16                                     ; $5257
@@ -5999,8 +5996,8 @@ Snd_PanReset::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: loads a 6-byte record at $5856 + 6 * (song - 1) into $DD55..; no caller (UNREFERENCED; README 16.21); L3 unref:
-; no routine of this build names it; evidence I: the Japanese label Unused_Snd_SongPan_Load (1F:53B9) is I; that
-; something is never used rests on the absence of evidence (the Japanese ...
+; no routine of this build names it; evidence I: the Japanese label Unused_Snd_SongPan_Load (1F:53B9) is I; non-use
+; cannot be proven
 Unused_Snd_SongPan_Load::
     ld a, [wSndSong]                              ; $53C4
     ld hl, Song10_Hdr                             ; $53C7
@@ -6056,8 +6053,7 @@ jr_01f_53d5:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: steps a panning sequence (NR51) from the $DD55 record; no caller (UNREFERENCED); L3 unref: no routine of this
-; build names it; evidence I: the Japanese label Unused_Snd_Pan_Step (1F:53E7) is I; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; build names it; evidence I: the Japanese label Unused_Snd_Pan_Step (1F:53E7) is I; non-use cannot be proven
 Unused_Snd_Pan_Step::
     ld hl, wSndU55                                ; $53F2
     ld a, [hl+]                                   ; $53F5
@@ -7046,8 +7042,7 @@ jr_01f_573c:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: dead tail after an unconditional jr in Snd_Trk_Vibrato; the bytes of a removed branch; L3 unref: no routine of
-; this build names it; evidence I: the Japanese label Unused_Snd_Vib_Tail (1F:5743) is I; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; this build names it; evidence I: the Japanese label Unused_Snd_Vib_Tail (1F:5743) is I; non-use cannot be proven
 Unused_Snd_Vib_Tail::
     cp $03                                        ; $574E
     jr jr_01f_5752                                ; $5750
@@ -23066,8 +23061,8 @@ Snd_TickEntry::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: stub jp Snd_StopSong; no caller in the ROM; evidence I: the name says it is unused / never loaded; that something
-; is never used rests on the absence of evidence (the Japanese convention)
+; I: stub jp Snd_StopSong; no caller in the ROM; evidence I: the name says it is unused / never loaded; non-use cannot
+; be proven
 Unused_Snd_StopEntry::
     jp Snd_StopSong                               ; $7FF3
 

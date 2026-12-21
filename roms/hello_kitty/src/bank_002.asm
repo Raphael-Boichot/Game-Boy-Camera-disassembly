@@ -1160,7 +1160,7 @@ ObjScript_02_4A34_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; Obj_CopyD4ToD7
-; Hello Kitty Pocket Camera: HFFD7 = hFFD4 (script command).
+; HFFD7 = hFFD4 (script command).
 ; -- cross-references, generated from the code --
 ; Reads: hStamp_ObjSlideIn_FFD4
 ; Writes: hObjCmd_Loop_FFD7
@@ -1178,7 +1178,7 @@ Obj_CopyD4ToD7::
 
 ; ================================================================================================================
 ; Obj_AdvanceFrame30
-; Hello Kitty Pocket Camera: HFFCD-hFFCE + $30: the next animation frame of the object.
+; HFFCD-hFFCE + $30: the next animation frame of the object.
 ; -- cross-references, generated from the code --
 ; Called by: Exchange_ObjFollowD9FD, KeyPrompt_TickA, KeyPrompt_TickB, KeyPrompt_TickC, KeyPrompt_TickD,
 ;     KeyPrompt_TickE, KeyPrompt_TickF, KeyPrompt_TickG
@@ -1219,8 +1219,8 @@ jr_002_4a7e:
 
 ; ================================================================================================================
 ; KeyPrompt_Accept
-; Hello Kitty Pocket Camera: Stores the key, takes {sound id, channel} at HL ($D8E6 ...) and posts the sound on
-; channel 0-3, then waits 15 frames (02:4ABB).
+; Stores the key, takes {sound id, channel} at HL ($D8E6 ...) and posts the sound on channel 0-3, then waits 15
+; frames (02:4ABB).
 ; -- cross-references, generated from the code --
 ; Jumped to from: KeyPrompt_Keys4ADB, KeyPrompt_Keys4AF0, KeyPrompt_Keys4B06, KeyPrompt_Keys4B1C,
 ;     KeyPrompt_Keys4B3A
@@ -1255,7 +1255,7 @@ KeyPrompt_Accept_JumpTbl4A8A::
 
 ; ================================================================================================================
 ; KeyPrompt_SoundCh0
-; Hello Kitty Pocket Camera: Channel 0 of KeyPrompt_Accept: sound into $D060.
+; Channel 0 of KeyPrompt_Accept: sound into $D060.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: KeyPrompt_Accept_JumpTbl4A8A
@@ -1269,7 +1269,7 @@ KeyPrompt_SoundCh0::
 
 ; ================================================================================================================
 ; KeyPrompt_SoundCh1
-; Hello Kitty Pocket Camera: Channel 1 of KeyPrompt_Accept: sound into $D068.
+; Channel 1 of KeyPrompt_Accept: sound into $D068.
 ; -- cross-references, generated from the code --
 ; Writes: wSndMusicReq
 ; Listed in: KeyPrompt_Accept_JumpTbl4A8A
@@ -1283,7 +1283,7 @@ KeyPrompt_SoundCh1::
 
 ; ================================================================================================================
 ; KeyPrompt_SoundCh2
-; Hello Kitty Pocket Camera: Channel 2 of KeyPrompt_Accept: sound into $D070.
+; Channel 2 of KeyPrompt_Accept: sound into $D070.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx3
 ; Listed in: KeyPrompt_Accept_JumpTbl4A8A
@@ -1297,7 +1297,7 @@ KeyPrompt_SoundCh2::
 
 ; ================================================================================================================
 ; KeyPrompt_SoundCh3
-; Hello Kitty Pocket Camera: Channel 3 of KeyPrompt_Accept: sound into $D078.
+; Channel 3 of KeyPrompt_Accept: sound into $D078.
 ; -- cross-references, generated from the code --
 ; Writes: hCopyReqSrcDstCnt, hExchange_ObjFollowD9FD_FFD8, wSndSfx4
 ; Listed in: KeyPrompt_Accept_JumpTbl4A8A
@@ -1322,7 +1322,7 @@ jr_002_4aa8:
 
 ; ================================================================================================================
 ; KeyPrompt_Wait
-; Hello Kitty Pocket Camera: HFFD8 - 1; at 0 the key into $D8DF and the object ends (00:2212).
+; HFFD8 - 1; at 0 the key into $D8DF and the object ends (00:2212).
 ; -- cross-references, generated from the code --
 ; Calls: Obj_End
 ; Reads: hFrameCounter, hScratch_CursorUpdate_FFD9
@@ -1361,7 +1361,7 @@ jr_002_4ad3:
 
 ; ================================================================================================================
 ; KeyPrompt_Keys4ADB
-; Hello Kitty Pocket Camera: Key check of a button prompt: A accepts with the sound of $D8E6, B ends.
+; Key check of a button prompt: A accepts with the sound of $D8E6, B ends.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_TickA
 ; Reads: wKeysNew
@@ -1385,7 +1385,7 @@ KeyPrompt_Keys4ADB::
 
 ; ================================================================================================================
 ; KeyPrompt_Keys4AF0
-; Hello Kitty Pocket Camera: Key check of a button prompt: B accepts with the sound of $D8E8, A ends.
+; Key check of a button prompt: B accepts with the sound of $D8E8, A ends.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_TickB
 ; Reads: wKeysNew
@@ -1409,7 +1409,7 @@ KeyPrompt_Keys4AF0::
 
 ; ================================================================================================================
 ; KeyPrompt_Keys4B06
-; Hello Kitty Pocket Camera: Key check of a button prompt: A accepts ($D8E6), B or Start end.
+; Key check of a button prompt: A accepts ($D8E6), B or Start end.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_TickC
 ; Reads: wKeysNew
@@ -1433,7 +1433,7 @@ KeyPrompt_Keys4B06::
 
 ; ================================================================================================================
 ; KeyPrompt_Keys4B1C
-; Hello Kitty Pocket Camera: Key check of a button prompt: B accepts ($D8E8), A or Start end.
+; Key check of a button prompt: B accepts ($D8E8), A or Start end.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_TickD
 ; Reads: wKeysNew
@@ -1461,7 +1461,7 @@ KeyPrompt_Keys4B1C::
 
 ; ================================================================================================================
 ; KeyPrompt_Keys4B3A
-; Hello Kitty Pocket Camera: Key check of a button prompt: Start accepts ($D8EA), A or B end.
+; Key check of a button prompt: Start accepts ($D8EA), A or B end.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_TickE
 ; Reads: wKeysNew
@@ -1485,7 +1485,7 @@ KeyPrompt_Keys4B3A::
 
 ; ================================================================================================================
 ; KeyPrompt_Keys4B50
-; Hello Kitty Pocket Camera: Key check of a button prompt: A, B or Start end.
+; Key check of a button prompt: A, B or Start end.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_TickF
 ; Reads: wKeysNew
@@ -1502,7 +1502,7 @@ KeyPrompt_Keys4B50::
 
 ; ================================================================================================================
 ; KeyPrompt_Keys4B59
-; Hello Kitty Pocket Camera: Key check of a button prompt: A or B end.
+; Key check of a button prompt: A or B end.
 ; -- cross-references, generated from the code --
 ; Called by: KeyPrompt_TickG
 ; Reads: wKeysNew
@@ -1519,7 +1519,7 @@ KeyPrompt_Keys4B59::
 
 ; ================================================================================================================
 ; KeyPrompt_StartA
-; Hello Kitty Pocket Camera: Sets the object callback to 02:4B68 (00:2225).
+; Sets the object callback to 02:4B68 (00:2225).
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_4C4F_Mode02_TakePhotos_State06
 ; ================================================================================================================
@@ -1532,8 +1532,7 @@ KeyPrompt_StartA::
 
 ; ================================================================================================================
 ; KeyPrompt_TickA
-; Hello Kitty Pocket Camera: Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key
-; check.
+; Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check.
 ; -- cross-references, generated from the code --
 ; Calls: KeyPrompt_Keys4ADB, Obj_AdvanceFrame30
 ; Reads: wKeyPrompt_TickA_D8E1
@@ -1553,7 +1552,7 @@ KeyPrompt_TickA::
 
 ; ================================================================================================================
 ; KeyPrompt_StartB
-; Hello Kitty Pocket Camera: Sets the object callback to 02:4B7D (00:2225).
+; Sets the object callback to 02:4B7D (00:2225).
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_4C4F_Mode02_TakePhotos_State06
 ; ================================================================================================================
@@ -1566,8 +1565,7 @@ KeyPrompt_StartB::
 
 ; ================================================================================================================
 ; KeyPrompt_TickB
-; Hello Kitty Pocket Camera: Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key
-; check.
+; Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check.
 ; -- cross-references, generated from the code --
 ; Calls: KeyPrompt_Keys4AF0, Obj_AdvanceFrame30
 ; Reads: wKeyPrompt_TickA_D8E1
@@ -1587,7 +1585,7 @@ KeyPrompt_TickB::
 
 ; ================================================================================================================
 ; KeyPrompt_StartC
-; Hello Kitty Pocket Camera: Sets the object callback to 02:4B92 (00:2225).
+; Sets the object callback to 02:4B92 (00:2225).
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_4C4F_Mode02_TakePhotos_State06
 ; ================================================================================================================
@@ -1600,8 +1598,7 @@ KeyPrompt_StartC::
 
 ; ================================================================================================================
 ; KeyPrompt_TickC
-; Hello Kitty Pocket Camera: Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key
-; check.
+; Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check.
 ; -- cross-references, generated from the code --
 ; Calls: KeyPrompt_Keys4B06, Obj_AdvanceFrame30
 ; Reads: wKeyPrompt_TickA_D8E1
@@ -1621,7 +1618,7 @@ KeyPrompt_TickC::
 
 ; ================================================================================================================
 ; KeyPrompt_StartD
-; Hello Kitty Pocket Camera: Sets the object callback to 02:4BA7 (00:2225).
+; Sets the object callback to 02:4BA7 (00:2225).
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_4C4F_Mode02_TakePhotos_State06
 ; ================================================================================================================
@@ -1634,8 +1631,7 @@ KeyPrompt_StartD::
 
 ; ================================================================================================================
 ; KeyPrompt_TickD
-; Hello Kitty Pocket Camera: Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key
-; check.
+; Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check.
 ; -- cross-references, generated from the code --
 ; Calls: KeyPrompt_Keys4B1C, Obj_AdvanceFrame30
 ; Reads: wKeyPrompt_TickA_D8E1
@@ -1655,7 +1651,7 @@ KeyPrompt_TickD::
 
 ; ================================================================================================================
 ; KeyPrompt_StartE
-; Hello Kitty Pocket Camera: Sets the object callback to 02:4BBC (00:2225).
+; Sets the object callback to 02:4BBC (00:2225).
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_4C4F_Mode02_TakePhotos_State06
 ; ================================================================================================================
@@ -1668,8 +1664,7 @@ KeyPrompt_StartE::
 
 ; ================================================================================================================
 ; KeyPrompt_TickE
-; Hello Kitty Pocket Camera: Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key
-; check.
+; Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check.
 ; -- cross-references, generated from the code --
 ; Calls: KeyPrompt_Keys4B3A, Obj_AdvanceFrame30
 ; Reads: wKeyPrompt_TickA_D8E1
@@ -1689,7 +1684,7 @@ KeyPrompt_TickE::
 
 ; ================================================================================================================
 ; KeyPrompt_StartF
-; Hello Kitty Pocket Camera: Sets the object callback to 02:4BD1 (00:2225).
+; Sets the object callback to 02:4BD1 (00:2225).
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_4C4F_Mode02_TakePhotos_State06
 ; ================================================================================================================
@@ -1702,8 +1697,7 @@ KeyPrompt_StartF::
 
 ; ================================================================================================================
 ; KeyPrompt_TickF
-; Hello Kitty Pocket Camera: Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key
-; check.
+; Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check.
 ; -- cross-references, generated from the code --
 ; Calls: KeyPrompt_Keys4B50, Obj_AdvanceFrame30
 ; Reads: wKeyPrompt_TickA_D8E1
@@ -1723,7 +1717,7 @@ KeyPrompt_TickF::
 
 ; ================================================================================================================
 ; KeyPrompt_StartG
-; Hello Kitty Pocket Camera: Sets the object callback to 02:4BE6 (00:2225).
+; Sets the object callback to 02:4BE6 (00:2225).
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_4C4F_Mode02_TakePhotos_State06
 ; ================================================================================================================
@@ -1736,8 +1730,7 @@ KeyPrompt_StartG::
 
 ; ================================================================================================================
 ; KeyPrompt_TickG
-; Hello Kitty Pocket Camera: Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key
-; check.
+; Button prompt frame: ends when $D8E1 bit 0 is set, next animation frame, then its key check.
 ; -- cross-references, generated from the code --
 ; Calls: KeyPrompt_Keys4B59, Obj_AdvanceFrame30
 ; Reads: wKeyPrompt_TickA_D8E1
@@ -1757,7 +1750,7 @@ KeyPrompt_TickG::
 
 ; ================================================================================================================
 ; Obj_DrawPhotoCountPlus1
-; Hello Kitty Pocket Camera: Photo_DrawNumber with [$D932] + 1 (script callback).
+; Photo_DrawNumber with [$D932] + 1 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wAlbum_SlotOp6D18_D932
@@ -1779,7 +1772,7 @@ Obj_DrawPhotoCountPlus1::
 
 ; ================================================================================================================
 ; Obj_DrawPhotoCount
-; Hello Kitty Pocket Camera: Photo_DrawNumber with [$D932] (script callback).
+; Photo_DrawNumber with [$D932] (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wAlbum_SlotOp6D18_D932
@@ -1800,7 +1793,7 @@ Obj_DrawPhotoCount::
 
 ; ================================================================================================================
 ; Obj_DrawPhotoIndex
-; Hello Kitty Pocket Camera: Photo_DrawNumber with [$D933] (script callback).
+; Photo_DrawNumber with [$D933] (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wMode03_State02_D933
@@ -1958,8 +1951,8 @@ ObjScript_02_4C4F_Mode02_TakePhotos_State06::
 
 ; ================================================================================================================
 ; PlayMenu_CursorUpdate
-; Hello Kitty Pocket Camera: Menu cursor object of the Play menu: D-pad through the 8-byte item records (table
-; 02:5AB7), A copies the target mode and state into hFF95-hFF96 and sets $D8E0 = 1.
+; Menu cursor object of the Play menu: D-pad through the 8-byte item records (table 02:5AB7), A copies the target
+; mode and state into hFF95-hFF96 and sets $D8E0 = 1.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_CursorTick, MainMenu_CursorTickB
 ; Calls: Obj_ClearCallback, Obj_Sound
@@ -2100,7 +2093,7 @@ jr_002_4d83:
 
 ; ================================================================================================================
 ; Obj_ClearD8E0
-; Hello Kitty Pocket Camera: Object helper: clears $D8E0.
+; Object helper: clears $D8E0.
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_4DF2_Mode01_MainMenu_State00, ObjScript_02_4E39_Mode01_MainMenu_State03,
@@ -2146,7 +2139,7 @@ ObjScript_02_4DB7_Mode01_MainMenu_State02::
 
 ; ================================================================================================================
 ; MainMenu_CursorTick
-; Hello Kitty Pocket Camera: 02:5BED then PlayMenu_CursorUpdate (a menu cursor that Start ends).
+; 02:5BED then PlayMenu_CursorUpdate (a menu cursor that Start ends).
 ; -- cross-references, generated from the code --
 ; Calls: Menu_EndOnStart, PlayMenu_CursorUpdate
 ; Listed in: ObjScript_02_4DB7_Mode01_MainMenu_State02, ObjScript_02_4DF2_Mode01_MainMenu_State00
@@ -2198,7 +2191,7 @@ ObjScript_02_4DF2_Mode01_MainMenu_State00::
 
 ; ================================================================================================================
 ; MainMenu_CursorTickB
-; Hello Kitty Pocket Camera: 02:5BFE then PlayMenu_CursorUpdate (a menu cursor that B ends).
+; 02:5BFE then PlayMenu_CursorUpdate (a menu cursor that B ends).
 ; -- cross-references, generated from the code --
 ; Calls: Menu_EndOnB, PlayMenu_CursorUpdate
 ; Listed in: ObjScript_02_4DF2_Mode01_MainMenu_State00, ObjScript_02_4E39_Mode01_MainMenu_State03
@@ -2232,8 +2225,7 @@ ObjScript_02_4E39_Mode01_MainMenu_State03::
 
 ; ================================================================================================================
 ; Album_CursorUpdate
-; Hello Kitty Pocket Camera: Menu cursor like PlayMenu_CursorUpdate, ignored while Start is held; runs in the
-; album (mode $03 state $02).
+; Menu cursor like PlayMenu_CursorUpdate, ignored while Start is held; runs in the album (mode $03 state $02).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Obj_ClearCallback, Obj_Sound
 ; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysHeld, wKeysNew, wKeysNewRepeat,
@@ -2415,8 +2407,8 @@ ObjScript_02_4F15_Mode03_ViewAlbum_State02::
 
 ; ================================================================================================================
 ; Album_MenuItemGfx
-; Hello Kitty Pocket Camera: The 4-byte record [$D8F4] of 02:4F7A: $C0 bytes of tiles from bank $0D into VRAM (the
-; graphic of the selected item; script callback); runs in the album (mode $03).
+; The 4-byte record [$D8F4] of 02:4F7A: $C0 bytes of tiles from bank $0D into VRAM (the graphic of the selected
+; item; script callback); runs in the album (mode $03).
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyHBlankFar
 ; Reads: wMenu07_CursorUpdate_D8F4
@@ -2475,7 +2467,7 @@ Album_MenuItemGfx_Tbl4F7A::
 
 ; ================================================================================================================
 ; Obj_SetD8E0One
-; Hello Kitty Pocket Camera: $D8E0 = 1 (script callback).
+; $D8E0 = 1 (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_4F99_Album_CursorUpdate
@@ -2525,7 +2517,7 @@ ObjScript_02_4F99_Album_CursorUpdate::
 
 ; ================================================================================================================
 ; StrawberryCh_DotPosition
-; Hello Kitty Pocket Camera: HFFD2 = the x of channel [$D92A] (02:4FEB): the dot under the channel.
+; HFFD2 = the x of channel [$D92A] (02:4FEB): the dot under the channel.
 ; -- cross-references, generated from the code --
 ; Called by: StrawberryCh_DotTick
 ; Reads: wStrawberryCh_LockedNoticeCallback_D92A
@@ -2563,7 +2555,7 @@ StrawberryCh_DotPosition_Tbl4FEB::
 
 ; ================================================================================================================
 ; StrawberryCh_DotTick
-; Hello Kitty Pocket Camera: StrawberryCh_DotPosition; hidden ($C0) while $D92C is set.
+; StrawberryCh_DotPosition; hidden ($C0) while $D92C is set.
 ; -- cross-references, generated from the code --
 ; Calls: StrawberryCh_DotPosition
 ; Reads: wStrawberryCh_DotTick_D92C
@@ -2588,7 +2580,7 @@ StrawberryCh_DotTick::
 
 ; ================================================================================================================
 ; StrawberryCh_DotHidden
-; Hello Kitty Pocket Camera: Waits for $D92C = 0, then back to 02:4FF9.
+; Waits for $D92C = 0, then back to 02:4FF9.
 ; -- cross-references, generated from the code --
 ; Reads: wStrawberryCh_DotTick_D92C
 ; Address taken by: StrawberryCh_DotTick
@@ -2622,7 +2614,7 @@ ObjScript_02_5016_Mode11_StrawberryChannel_State00::
 
 ; ================================================================================================================
 ; StrawberryCh_HintTick
-; Hello Kitty Pocket Camera: HFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early.
+; HFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early.
 ; -- cross-references, generated from the code --
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
 ; Listed in: ObjScript_02_5032_Mode11_StrawberryChannel_State04
@@ -2700,9 +2692,9 @@ ObjScript_02_5032_Mode11_StrawberryChannel_State04::
 
 ; ================================================================================================================
 ; Puzzle15_ObjFrameByD97C
-; Hello Kitty Pocket Camera: Object command of the puzzle's bar marker: its x (`hMode07_StateTable_FFD2`) from the
-; 17-byte table after the routine, indexed by the units left in `wPuzzleTimeLeft` (0: $C0, off the screen; 1-16:
-; $18 to $90 in steps of 8), so the marker follows the end of the bar.
+; Object command of the puzzle's bar marker: its x (`hMode07_StateTable_FFD2`) from the 17-byte table after the
+; routine, indexed by the units left in `wPuzzleTimeLeft` (0: $C0, off the screen; 1-16: $18 to $90 in steps of
+; 8), so the marker follows the end of the bar.
 ; -- cross-references, generated from the code --
 ; Reads: wPuzzleTimeLeft
 ; Writes: hMode07_StateTable_FFD2
@@ -2744,7 +2736,7 @@ ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A::
 
 ; ================================================================================================================
 ; Puzzle15_ObjWaitMove
-; Hello Kitty Pocket Camera: Waits for $D975 bit 0, then 02:50AB.
+; Waits for $D975 bit 0, then 02:50AB.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_SetCallback
 ; Reads: wPuzzle15_ObjWaitMove_D975
@@ -2767,7 +2759,7 @@ Puzzle15_ObjWaitMove::
 
 ; ================================================================================================================
 ; Puzzle15_ObjMoving
-; Hello Kitty Pocket Camera: While $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099.
+; While $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_SetCallback
 ; Reads: wPuzzle15_ObjWaitMove_D975
@@ -2816,7 +2808,7 @@ ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A::
 
 ; ================================================================================================================
 ; Puzzle15_ObjTick
-; Hello Kitty Pocket Camera: Ends when $D8E0 bit 2 is set; animates on hFF9D bit 3.
+; Ends when $D8E0 bit 2 is set; animates on hFF9D bit 3.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Reads: hFrameCounter, wFadeRunning, wKeysNew, wObjResult
@@ -3020,7 +3012,7 @@ jr_002_51a9:
 
 ; ================================================================================================================
 ; Puzzle15_ObjArrived
-; Hello Kitty Pocket Camera: Compares the object position with Puzzle15_ScreenPosPrev (script callback).
+; Compares the object position with Puzzle15_ScreenPosPrev (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
@@ -3094,7 +3086,7 @@ ObjScript_02_51EC_Puzzle15_ObjArrived::
 
 ; ================================================================================================================
 ; Puzzle15_ObjToCell
-; Hello Kitty Pocket Camera: $D975 bit 0 cleared, Puzzle15_CursorToCell (script callback).
+; $D975 bit 0 cleared, Puzzle15_CursorToCell (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Takes the address of: wPuzzle15_ObjWaitMove_D975
@@ -3116,7 +3108,7 @@ Puzzle15_ObjToCell::
 
 ; ================================================================================================================
 ; Puzzle15_ObjDrawCell
-; Hello Kitty Pocket Camera: $D975 bit 0 set, Puzzle15_DrawCell (script callback).
+; $D975 bit 0 set, Puzzle15_DrawCell (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Takes the address of: wPuzzle15_ObjWaitMove_D975
@@ -3161,7 +3153,7 @@ ObjScript_02_521E_Puzzle15_ObjTick::
 
 ; ================================================================================================================
 ; Puzzle15_ObjSetCC_D978
-; Hello Kitty Pocket Camera: HFFCC = $D978 (script callback).
+; HFFCC = $D978 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wPuzzle15_ObjSetCC_D978
 ; Writes: hCopyReqSrcDstCnt
@@ -3200,7 +3192,7 @@ ObjScript_02_5239_Puzzle15_ObjTick::
 
 ; ================================================================================================================
 ; Puzzle15_ObjSetCC_D977
-; Hello Kitty Pocket Camera: HFFCC = $D977 (script callback).
+; HFFCC = $D977 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wPuzzle15_ObjSetCC_D977
 ; Writes: hCopyReqSrcDstCnt
@@ -3239,7 +3231,7 @@ ObjScript_02_5254_Puzzle15_ObjTick::
 
 ; ================================================================================================================
 ; Puzzle15_ObjSetCE_D978
-; Hello Kitty Pocket Camera: HFFCE = $D978 (script callback).
+; HFFCE = $D978 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wPuzzle15_ObjSetCC_D978
 ; Writes: hCopyReqSrcDstCnt
@@ -3278,7 +3270,7 @@ ObjScript_02_526F_Puzzle15_ObjTick::
 
 ; ================================================================================================================
 ; Puzzle15_ObjSetCE_D977
-; Hello Kitty Pocket Camera: HFFCE = $D977 (script callback).
+; HFFCE = $D977 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wPuzzle15_ObjSetCC_D977
 ; Writes: hCopyReqSrcDstCnt
@@ -3295,7 +3287,7 @@ Puzzle15_ObjSetCE_D977::
 
 ; ================================================================================================================
 ; Puzzle15_ObjRet528A
-; Hello Kitty Pocket Camera: Puzzle 15: an object callback that only returns.
+; Puzzle 15: an object callback that only returns.
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_528B_Mode0F_FifteenPuzzle_State05
 ; ================================================================================================================
@@ -3322,7 +3314,7 @@ ObjScript_02_528B_Mode0F_FifteenPuzzle_State05::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleTick
-; Hello Kitty Pocket Camera: Every 8 frames sound $02 on channel 0 and the next shuffle move.
+; Every 8 frames sound $02 on channel 0 and the next shuffle move.
 ; -- cross-references, generated from the code --
 ; Reads: hFrameCounter
 ; Writes: wSndSfx1
@@ -3405,7 +3397,7 @@ ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleStartScript
-; Hello Kitty Pocket Camera: ScriptSlots_Add with the script 02:5074 (script callback).
+; ScriptSlots_Add with the script 02:5074 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05
@@ -3425,7 +3417,7 @@ Puzzle15_ShuffleStartScript::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleScriptedKey
-; Hello Kitty Pocket Camera: Puzzle15_ScriptedKey with hFFD8 (script callback).
+; Puzzle15_ScriptedKey with hFFD8 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: hExchange_ObjFollowD9FD_FFD8
@@ -3446,7 +3438,7 @@ Puzzle15_ShuffleScriptedKey::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleRandomDir
-; Hello Kitty Pocket Camera: A random direction (Rng_Next & 3) other than the last one ($D976) into $D8D9.
+; A random direction (Rng_Next & 3) other than the last one ($D976) into $D8D9.
 ; -- cross-references, generated from the code --
 ; Calls: JumpTable_Inline, Rng_Next
 ; Listed in: ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05
@@ -3478,7 +3470,7 @@ Puzzle15_ShuffleRandomDir_JumpTbl530D::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleDirUp
-; Hello Kitty Pocket Camera: Direction $40 of 02:5304.
+; Direction $40 of 02:5304.
 ; -- cross-references, generated from the code --
 ; Listed in: Puzzle15_ShuffleRandomDir_JumpTbl530D
 ; ================================================================================================================
@@ -3490,7 +3482,7 @@ Puzzle15_ShuffleDirUp::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleDirDown
-; Hello Kitty Pocket Camera: Direction $80 of 02:5304.
+; Direction $80 of 02:5304.
 ; -- cross-references, generated from the code --
 ; Listed in: Puzzle15_ShuffleRandomDir_JumpTbl530D
 ; ================================================================================================================
@@ -3502,7 +3494,7 @@ Puzzle15_ShuffleDirDown::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleDirLeft
-; Hello Kitty Pocket Camera: Direction $20 of 02:5304.
+; Direction $20 of 02:5304.
 ; -- cross-references, generated from the code --
 ; Listed in: Puzzle15_ShuffleRandomDir_JumpTbl530D
 ; ================================================================================================================
@@ -3514,7 +3506,7 @@ Puzzle15_ShuffleDirLeft::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleDirRight
-; Hello Kitty Pocket Camera: Direction $10 of 02:5304.
+; Direction $10 of 02:5304.
 ; -- cross-references, generated from the code --
 ; Calls: Puzzle15_ShuffleCheckDir
 ; Writes: wKeysNew
@@ -3542,7 +3534,7 @@ jr_002_5323:
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleCheckDir
-; Hello Kitty Pocket Camera: Tests whether the direction in A can move the empty cell.
+; Tests whether the direction in A can move the empty cell.
 ; -- cross-references, generated from the code --
 ; Called by: Puzzle15_ShuffleDirRight
 ; Reads: wPuzzleEmptyX, wPuzzleEmptyY
@@ -3610,7 +3602,7 @@ jr_002_5369:
 
 ; ================================================================================================================
 ; Obj_SetD8E0Four
-; Hello Kitty Pocket Camera: $D8E0 = 4 (script callback).
+; $D8E0 = 4 (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05
@@ -3626,7 +3618,7 @@ Obj_SetD8E0Four::
 
 ; ================================================================================================================
 ; Puzzle15_ShuffleInit
-; Hello Kitty Pocket Camera: HFFD8 = Rng_Next & 3, $D979 = 0.
+; HFFD8 = Rng_Next & 3, $D979 = 0.
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Writes: hExchange_ObjFollowD9FD_FFD8, wPuzzle15_ScriptedKey_D979
@@ -3660,7 +3652,7 @@ ObjScript_02_5387_Mode0F_FifteenPuzzle_State05::
 
 ; ================================================================================================================
 ; Puzzle15_ObjEndAtCA
-; Hello Kitty Pocket Camera: When hFFD2 reaches $CA: $D8E0 = 1 and the object stops.
+; When hFFD2 reaches $CA: $D8E0 = 1 and the object stops.
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
 ; Writes: hCopyReqSrcDstCnt, wObjResult
@@ -3724,8 +3716,7 @@ ObjScript_02_539F_Mode0F_FifteenPuzzle_State07::
 
 ; ================================================================================================================
 ; Scratch_CursorUpdate
-; Hello Kitty Pocket Camera: Menu cursor like PlayMenu_CursorUpdate (another menu); runs on the scratch card (mode
-; $10 state $02).
+; Menu cursor like PlayMenu_CursorUpdate (another menu); runs on the scratch card (mode $10 state $02).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Obj_Sound
 ; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
@@ -4094,7 +4085,7 @@ ObjScript_02_54E3_Scratch_CursorUpdate::
 
 ; ================================================================================================================
 ; Obj_SetD8E0Four_B
-; Hello Kitty Pocket Camera: $D8E0 = 4 (script callback).
+; $D8E0 = 4 (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_54E3_Scratch_CursorUpdate
@@ -4110,7 +4101,7 @@ Obj_SetD8E0Four_B::
 
 ; ================================================================================================================
 ; Scratch_ObjPlace
-; Hello Kitty Pocket Camera: Position from the record at [$DC5E] - 8.
+; Position from the record at [$DC5E] - 8.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Scratch_ObjTick
 ; Reads: wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F
@@ -4151,7 +4142,7 @@ ObjScript_02_565E_Scratch_ObjTick::
 
 ; ================================================================================================================
 ; Scratch_ObjTick
-; Hello Kitty Pocket Camera: Waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C).
+; Waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C).
 ; -- cross-references, generated from the code --
 ; Calls: Obj_SetCallback
 ; Reads: wObjResult
@@ -4181,7 +4172,7 @@ jr_002_566c:
 
 ; ================================================================================================================
 ; Scratch_ObjCountdown
-; Hello Kitty Pocket Camera: HFFD8 - 1; at 0 $D8E0 = 0 and back to 02:5662.
+; HFFD8 - 1; at 0 $D8E0 = 0 and back to 02:5662.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_SetCallback
 ; Writes: wObjResult
@@ -4227,7 +4218,7 @@ ObjScript_02_5691_Mode10_ScratchCard_State03::
 
 ; ================================================================================================================
 ; Scratch_ObjEndCountdown
-; Hello Kitty Pocket Camera: HFFD8 - 1; at 0 $D8E0 = 8.
+; HFFD8 - 1; at 0 $D8E0 = 8.
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
@@ -4247,13 +4238,13 @@ Scratch_ObjEndCountdown::
 
 ; ================================================================================================================
 ; ObjScript_02_56A9_Mode10_ScratchCard_State02
-; Hello Kitty Pocket Camera: Scratch card objects. Records: + 0 {script $5697 (`ObjCmd_SetD8` $78, `ObjCmd_Jump`
-; $4150), callback `Scratch_ObjEndCountdown`} and + $D {script $56AF, the same callback}, used by
-; `Mode10_State03`'s code (07:61E4-6220); + $2D {script $56BC, `Obj_NullCallback`}, the extra object when the card
-; holds prize 3 (`Mode10_State00`, `Mode10_State01`). Scripts: from $56AD `Obj_ClearD8E0` (clears `wObjResult`),
-; `ObjCmd_SetD8` $78, `ObjCmd_Jump` $415C; from $56BC a loop of two `ObjCmd_CopyAtLine20` ($34 bytes of $13:7C00,
-; then of $13:7D40, to $9900, 8 frames each: a blinking strip of the map); from $56DC a loop of three copies of
-; $1E0 bytes from WRAM ($C230, $C460, $C690) to $95D0, 8 frames each. (An object script is a list of words run by
+; Scratch card objects. Records: + 0 {script $5697 (`ObjCmd_SetD8` $78, `ObjCmd_Jump` $4150), callback
+; `Scratch_ObjEndCountdown`} and + $D {script $56AF, the same callback}, used by `Mode10_State03`'s code
+; (07:61E4-6220); + $2D {script $56BC, `Obj_NullCallback`}, the extra object when the card holds prize 3
+; (`Mode10_State00`, `Mode10_State01`). Scripts: from $56AD `Obj_ClearD8E0` (clears `wObjResult`), `ObjCmd_SetD8`
+; $78, `ObjCmd_Jump` $415C; from $56BC a loop of two `ObjCmd_CopyAtLine20` ($34 bytes of $13:7C00, then of
+; $13:7D40, to $9900, 8 frames each: a blinking strip of the map); from $56DC a loop of three copies of $1E0 bytes
+; from WRAM ($C230, $C460, $C690) to $95D0, 8 frames each. (An object script is a list of words run by
 ; `Object_RunAll`: a word with bit 7 clear calls that command, bank 2 mapped, with its arguments after it; a word
 ; with bit 7 set waits that many frames showing the sprite layout of bank $03 in the next word. An object record
 ; is the script and the per-frame callback, 4 bytes, copied by `Object_CreateWithParam`.)
@@ -4325,7 +4316,7 @@ ObjScript_02_5702_Mode10_ScratchCard_State02::
 
 ; ================================================================================================================
 ; KittHost_ObjBlink
-; Hello Kitty Pocket Camera: Blinks on hFF9D bit 3 ($C0 = hidden).
+; Blinks on hFF9D bit 3 ($C0 = hidden).
 ; -- cross-references, generated from the code --
 ; Reads: hExchange_ObjFollowD9FD_FFD8, hFrameCounter, wKeysNew
 ; Writes: hMode07_StateTable_FFD2
@@ -4374,7 +4365,7 @@ ObjScript_02_5726_Mode0E_KittGamesHost_State05::
 
 ; ================================================================================================================
 ; KittHost_ObjSaveD2
-; Hello Kitty Pocket Camera: HFFD8 = hFFD2 (script callback).
+; HFFD8 = hFFD2 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
 ; Writes: hExchange_ObjFollowD9FD_FFD8
@@ -4406,7 +4397,7 @@ ObjScript_02_5736_Mode0E_KittGamesHost_State15::
 
 ; ================================================================================================================
 ; KittHost_ObjCountdown
-; Hello Kitty Pocket Camera: HFFD8 - 1; at 0 $D8E0 = 1 and the object ends.
+; HFFD8 - 1; at 0 $D8E0 = 1 and the object ends.
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
@@ -4426,7 +4417,7 @@ KittHost_ObjCountdown::
 
 ; ================================================================================================================
 ; KittHost_YesNoCursor
-; Hello Kitty Pocket Camera: Menu cursor like PlayMenu_CursorUpdate (the yes / no choice of the Kitt games).
+; Menu cursor like PlayMenu_CursorUpdate (the yes / no choice of the Kitt games).
 ; -- cross-references, generated from the code --
 ; Calls: Obj_Sound
 ; Reads: hFrameCounter, hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
@@ -4615,7 +4606,7 @@ jr_002_57f8:
 
 ; ================================================================================================================
 ; KittHost_ItemRecord
-; Hello Kitty Pocket Camera: The item record [$D8F4] of the table at hFFD1-hFFD3.
+; The item record [$D8F4] of the table at hFFD1-hFFD3.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_002_57f2
 ; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
@@ -4740,7 +4731,7 @@ ObjScript_02_584A_KittHost_YesNoCursor::
 
 ; ================================================================================================================
 ; KittHost_ObjEndOnD8E0Bit2
-; Hello Kitty Pocket Camera: Ends when $D8E0 bit 2 is set.
+; Ends when $D8E0 bit 2 is set.
 ; -- cross-references, generated from the code --
 ; Reads: wObjResult
 ; Listed in: ObjScript_02_594D_Mode0E_KittGamesHost_State13
@@ -4786,7 +4777,7 @@ ObjScript_02_594D_Mode0E_KittGamesHost_State13::
 
 ; ================================================================================================================
 ; KittHost_ObjShowKitts
-; Hello Kitty Pocket Camera: Sound $05, then Kitts_DrawAt9420Vram (script callback).
+; Sound $05, then Kitts_DrawAt9420Vram (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Writes: wSndSfx1
@@ -4811,7 +4802,7 @@ KittHost_ObjShowKitts::
 
 ; ================================================================================================================
 ; Obj_SetD8E0One_B
-; Hello Kitty Pocket Camera: $D8E0 = 1 (script callback).
+; $D8E0 = 1 (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_598B_Mode0E_KittGamesHost_State08
@@ -4924,8 +4915,7 @@ ObjScript_02_598B_Mode0E_KittGamesHost_State08::
 
 ; ================================================================================================================
 ; PlayMenu_ObjFollowItem
-; Hello Kitty Pocket Camera: Restarts the object script 02:5AFF when $D8F4 changes; runs in the Play menu (mode
-; $04).
+; Restarts the object script 02:5AFF when $D8F4 changes; runs in the Play menu (mode $04).
 ; -- cross-references, generated from the code --
 ; Reads: wMenu07_CursorUpdate_D8F4
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
@@ -4966,8 +4956,8 @@ ObjScript_02_5AFF_PlayMenu_ObjFollowItem::
 
 ; ================================================================================================================
 ; PlayMenu_ObjItemRecord
-; Hello Kitty Pocket Camera: HFFD8 = $D8F4, the position from the 4-byte record of that item (02:5B35) and its
-; $240-byte BG map from bank $1A into $9800 (the Play menu picture of the item); runs in the Play menu (mode $04).
+; HFFD8 = $D8F4, the position from the 4-byte record of that item (02:5B35) and its $240-byte BG map from bank $1A
+; into $9800 (the Play menu picture of the item); runs in the Play menu (mode $04).
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyHBlankFar
 ; Reads: wMenu07_CursorUpdate_D8F4
@@ -5029,7 +5019,7 @@ ObjScript_02_5B35_PlayMenu_ObjItemRecord::
 
 ; ================================================================================================================
 ; Title_ObjKeys
-; Hello Kitty Pocket Camera: A or Start ($D8D9 & 9): sound $03 and the next step of the title.
+; A or Start ($D8D9 & 9): sound $03 and the next step of the title.
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNew
 ; Writes: wSndSfx1
@@ -5084,7 +5074,7 @@ ObjScript_02_5B67_Title_ObjKeys::
 
 ; ================================================================================================================
 ; Obj_SetD8E0Four_C
-; Hello Kitty Pocket Camera: $D8E0 = 4 (script callback).
+; $D8E0 = 4 (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_5B67_Title_ObjKeys
@@ -5100,7 +5090,7 @@ Obj_SetD8E0Four_C::
 
 ; ================================================================================================================
 ; Obj_ClearD8E0_B
-; Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a second copy).
+; Object helper: clears $D8E0 (a second copy).
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_5B83_Mode00_BootAndTitle_State00
@@ -5171,7 +5161,7 @@ ObjScript_02_5B83_Mode00_BootAndTitle_State00::
 
 ; ================================================================================================================
 ; Menu_ObjSkipIfSameItem
-; Hello Kitty Pocket Camera: Skips two script bytes when $D8F4 equals hFFD8; runs on the title and the main menu.
+; Skips two script bytes when $D8F4 equals hFFD8; runs on the title and the main menu.
 ; -- cross-references, generated from the code --
 ; Reads: hExchange_ObjFollowD9FD_FFD8, wMenu07_CursorUpdate_D8F4
 ; Listed in: ObjScript_02_5C2A_MainMenu_ObjTick
@@ -5203,7 +5193,7 @@ jr_002_5be6:
 
 ; ================================================================================================================
 ; Menu_EndOnStart
-; Hello Kitty Pocket Camera: Ends the object on Start ($D8D9 bit 3) unless $D8D4 is set.
+; Ends the object on Start ($D8D9 bit 3) unless $D8D4 is set.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_CursorTick, MainMenu_ObjTick, MainMenu_ObjTickB
 ; Reads: wFadeRunning, wKeysNew
@@ -5229,7 +5219,7 @@ jr_002_5bfd:
 
 ; ================================================================================================================
 ; Menu_EndOnB
-; Hello Kitty Pocket Camera: Ends the object on B ($D8D9 bit 1) unless $D8D4 is set.
+; Ends the object on B ($D8D9 bit 1) unless $D8D4 is set.
 ; -- cross-references, generated from the code --
 ; Called by: MainMenu_CursorTickB
 ; Reads: wFadeRunning, wKeysNew
@@ -5254,7 +5244,7 @@ jr_002_5c0e:
 
 ; ================================================================================================================
 ; MainMenu_ObjTick
-; Hello Kitty Pocket Camera: Menu_EndOnStart, then follows the selected item.
+; Menu_EndOnStart, then follows the selected item.
 ; -- cross-references, generated from the code --
 ; Calls: Menu_EndOnStart
 ; Reads: hExchange_ObjFollowD9FD_FFD8, wMenu07_CursorUpdate_D8F4
@@ -5370,7 +5360,7 @@ ObjScript_02_5C2A_MainMenu_ObjTick::
 
 ; ================================================================================================================
 ; MainMenu_ObjTickB
-; Hello Kitty Pocket Camera: Menu_EndOnStart, then follows the selected item.
+; Menu_EndOnStart, then follows the selected item.
 ; -- cross-references, generated from the code --
 ; Calls: Menu_EndOnStart
 ; Reads: hExchange_ObjFollowD9FD_FFD8, wMenu07_CursorUpdate_D8F4
@@ -5458,7 +5448,7 @@ ObjScript_02_5CCE_MainMenu_ObjTickB::
 
 ; ================================================================================================================
 ; Obj_BlockKeys
-; Hello Kitty Pocket Camera: $D8D4 = 1, $D8E0 = 0.
+; $D8D4 = 1, $D8E0 = 0.
 ; -- cross-references, generated from the code --
 ; Writes: wFadeRunning, wObjResult
 ; Listed in: ObjScript_02_5D96_Mode01_MainMenu_State05
@@ -5475,7 +5465,7 @@ Obj_BlockKeys::
 
 ; ================================================================================================================
 ; MainMenu_PickMode01
-; Hello Kitty Pocket Camera: HFF95-hFF96 = mode $01 state $01, $D8E0 = 1.
+; HFF95-hFF96 = mode $01 state $01, $D8E0 = 1.
 ; -- cross-references, generated from the code --
 ; Writes: hMenuMode, hMenuState, wFadeRunning, wObjResult
 ; Listed in: ObjScript_02_5D96_Mode01_MainMenu_State05
@@ -5497,7 +5487,7 @@ MainMenu_PickMode01::
 
 ; ================================================================================================================
 ; Obj_UnblockKeys
-; Hello Kitty Pocket Camera: $D8D4 = 0 (script callback).
+; $D8D4 = 0 (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wFadeRunning
 ; Listed in: ObjScript_02_5D96_Mode01_MainMenu_State05
@@ -5565,7 +5555,7 @@ ObjScript_02_5D96_Mode01_MainMenu_State05::
 
 ; ================================================================================================================
 ; TakePhotos_ObjCursor
-; Hello Kitty Pocket Camera: An object of the camera view that moves to y $48 and reads the keys.
+; An object of the camera view that moves to y $48 and reads the keys.
 ; -- cross-references, generated from the code --
 ; Reads: hStamp_ObjSlideIn_FFD4, wKeysNew, wKeysNewRepeat
 ; Writes: hCopyReqSrcDstCnt
@@ -5632,7 +5622,7 @@ ObjScript_02_5E6B_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; TakePhotos_ObjPosDelta
-; Hello Kitty Pocket Camera: Ends unless Start is held; the distance to the target position.
+; Ends unless Start is held; the distance to the target position.
 ; -- cross-references, generated from the code --
 ; Called by: TakePhotos_ObjMoveA, TakePhotos_ObjMoveB
 ; Calls: Mul_8x16
@@ -5678,7 +5668,7 @@ TakePhotos_ObjPosDelta::
 
 ; ================================================================================================================
 ; TakePhotos_ObjMoveA
-; Hello Kitty Pocket Camera: Moves while the distance is not 0 (script 02:5F08).
+; Moves while the distance is not 0 (script 02:5F08).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, TakePhotos_ObjPosDelta
 ; Listed in: ObjScript_02_5EFE_Mode02_TakePhotos_State01
@@ -5701,7 +5691,7 @@ jr_002_5ed8:
 
 ; ================================================================================================================
 ; TakePhotos_ObjMoveB
-; Hello Kitty Pocket Camera: Moves once the distance is 0 (script 02:5F00).
+; Moves once the distance is 0 (script 02:5F00).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, TakePhotos_ObjPosDelta
 ; Listed in: ObjScript_02_5EFE_Mode02_TakePhotos_State01
@@ -5724,7 +5714,7 @@ jr_002_5ee6:
 
 ; ================================================================================================================
 ; TakePhotos_ObjPosFromDA1E
-; Hello Kitty Pocket Camera: Position from [$DA1E] - 1 (00:0C25).
+; Position from [$DA1E] - 1 (00:0C25).
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x16
 ; Reads: wTakePhotos_FrameCallback2_DA1E
@@ -5776,7 +5766,7 @@ ObjScript_02_5EFE_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; TakePhotos_ObjPosFromDA1F
-; Hello Kitty Pocket Camera: Ends unless Start is held; position from [$DA1F] - 1 x $666.
+; Ends unless Start is held; position from [$DA1F] - 1 x $666.
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x16
 ; Reads: wKeysHeld, wTakePhotos_FrameCallback2_DA1F
@@ -5822,7 +5812,7 @@ ObjScript_02_5F2E_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; TakePhotos_FrameCursorTick
-; Hello Kitty Pocket Camera: Ends at frame $08 ($D8FD); follows $D8FE / $D8FC.
+; Ends at frame $08 ($D8FD); follows $D8FE / $D8FC.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_HideSprite
 ; Reads: wKeysHeld, wKeysNew, wLensSel, wMode02_State01_D8FC, wTakePhotos_FrameCallback3_D8FE
@@ -5890,7 +5880,7 @@ ObjScript_02_5F6B_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; FramePick_UnhideWindow
-; Hello Kitty Pocket Camera: $D8D3 bit 7 cleared.
+; $D8D3 bit 7 cleared.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wMode06_State0E_D8D3
 ; Listed in: ObjScript_02_5FF8_Mode02_TakePhotos_State08
@@ -5905,7 +5895,7 @@ FramePick_UnhideWindow::
 
 ; ================================================================================================================
 ; FramePick_Prev
-; Hello Kitty Pocket Camera: $D931 - 1, wrapping to $18: 25 frames (script callback).
+; $D931 - 1, wrapping to $18: 25 frames (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wMode06_State00_D931
 ; Writes: wMode06_State00_D931
@@ -5929,7 +5919,7 @@ jr_002_5f8f:
 
 ; ================================================================================================================
 ; FramePick_Next
-; Hello Kitty Pocket Camera: $D931 + 1, wrapping to 0 (script callback).
+; $D931 + 1, wrapping to 0 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wMode06_State00_D931
 ; Writes: wMode06_State00_D931
@@ -5953,7 +5943,7 @@ jr_002_5f9e:
 
 ; ================================================================================================================
 ; FramePick_DrawLeftBg
-; Hello Kitty Pocket Camera: TakePhotos_DrawRowsLeftBg with $D931 (script callback).
+; TakePhotos_DrawRowsLeftBg with $D931 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wMode06_State00_D931
@@ -5974,7 +5964,7 @@ FramePick_DrawLeftBg::
 
 ; ================================================================================================================
 ; FramePick_Load
-; Hello Kitty Pocket Camera: 00:077D with $D931 (script callback).
+; 00:077D with $D931 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: FrameRec_LoadTiles
 ; Reads: wMode06_State00_D931
@@ -5994,7 +5984,7 @@ FramePick_Load::
 
 ; ================================================================================================================
 ; FramePick_DrawRightBg
-; Hello Kitty Pocket Camera: TakePhotos_DrawRowsRightBg with $D931 (script callback).
+; TakePhotos_DrawRowsRightBg with $D931 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wMode06_State00_D931
@@ -6015,7 +6005,7 @@ FramePick_DrawRightBg::
 
 ; ================================================================================================================
 ; FramePick_DrawLeftWin
-; Hello Kitty Pocket Camera: TakePhotos_DrawRowsLeftWin with $D931 (script callback).
+; TakePhotos_DrawRowsLeftWin with $D931 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wMode06_State00_D931
@@ -6036,7 +6026,7 @@ FramePick_DrawLeftWin::
 
 ; ================================================================================================================
 ; FramePick_DrawRightWin
-; Hello Kitty Pocket Camera: TakePhotos_DrawRowsRightWin with $D931 (script callback).
+; TakePhotos_DrawRowsRightWin with $D931 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wMode06_State00_D931
@@ -6057,7 +6047,7 @@ FramePick_DrawRightWin::
 
 ; ================================================================================================================
 ; FramePick_LoadAndHide
-; Hello Kitty Pocket Camera: 00:07CE with $D931, $D8D3 bit 7 set (script callback).
+; 00:07CE with $D931, $D8D3 bit 7 set (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: FrameRec_LoadMap
 ; Reads: wMode06_State00_D931
@@ -6155,7 +6145,7 @@ ObjScript_02_5FF8_Mode02_TakePhotos_State08::
 
 ; ================================================================================================================
 ; Obj_Timeout78
-; Hello Kitty Pocket Camera: HFFD8 + 1; ends at $78 frames or on a key; runs in the camera view.
+; HFFD8 + 1; ends at $78 frames or on a key; runs in the camera view.
 ; -- cross-references, generated from the code --
 ; Reads: hExchange_ObjFollowD9FD_FFD8, wKeysHeld
 ; Writes: hExchange_ObjFollowD9FD_FFD8
@@ -6247,7 +6237,7 @@ ObjScript_02_60DA_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Album_Arrow614A
-; Hello Kitty Pocket Camera: Album arrow object: restarts its script when $D933 is not 0.
+; Album arrow object: restarts its script when $D933 is not 0.
 ; -- cross-references, generated from the code --
 ; Reads: wMode03_State02_D933
 ; Listed in: ObjScript_02_6155_Album_Arrow615F
@@ -6283,7 +6273,7 @@ ObjScript_02_6155_Album_Arrow615F::
 
 ; ================================================================================================================
 ; Album_Arrow615F
-; Hello Kitty Pocket Camera: Album arrow object: restarts its script when $D933 is 0.
+; Album arrow object: restarts its script when $D933 is 0.
 ; -- cross-references, generated from the code --
 ; Reads: wMode03_State02_D933
 ; Listed in: ObjScript_02_616A_Album_Arrow614A
@@ -6324,7 +6314,7 @@ ObjScript_02_616A_Album_Arrow614A::
 
 ; ================================================================================================================
 ; Album_Arrow617C
-; Hello Kitty Pocket Camera: Album arrow object: restarts its script when $D933 differs from $D932.
+; Album arrow object: restarts its script when $D933 differs from $D932.
 ; -- cross-references, generated from the code --
 ; Reads: wMode03_State02_D933
 ; Takes the address of: wAlbum_SlotOp6D18_D932
@@ -6362,7 +6352,7 @@ ObjScript_02_618A_Album_Arrow6194::
 
 ; ================================================================================================================
 ; Album_Arrow6194
-; Hello Kitty Pocket Camera: Album arrow object: restarts its script when $D933 equals $D932.
+; Album arrow object: restarts its script when $D933 equals $D932.
 ; -- cross-references, generated from the code --
 ; Reads: wMode03_State02_D933
 ; Takes the address of: wAlbum_SlotOp6D18_D932
@@ -6405,7 +6395,7 @@ ObjScript_02_61A2_Album_Arrow617C::
 
 ; ================================================================================================================
 ; Album_ObjOnLeftRight
-; Hello Kitty Pocket Camera: Restarts the script 02:61CF on Left / Right ($D8DA & $30).
+; Restarts the script 02:61CF on Left / Right ($D8DA & $30).
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNewRepeat
 ; Listed in: ObjScript_02_61CF_Album_ObjOnLeftRight
@@ -6423,7 +6413,7 @@ Album_ObjOnLeftRight::
 
 ; ================================================================================================================
 ; Album_ObjDrawIndex
-; Hello Kitty Pocket Camera: Photo_DrawNumber with [$D933] (script callback).
+; Photo_DrawNumber with [$D933] (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wMode03_State02_D933
@@ -6470,7 +6460,7 @@ ObjScript_02_61CF_Album_ObjOnLeftRight::
 
 ; ================================================================================================================
 ; Album_ObjEndOnKey
-; Hello Kitty Pocket Camera: Ends on any held key ($D8DA).
+; Ends on any held key ($D8DA).
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNewRepeat
 ; Listed in: ObjScript_02_61F2_Mode05_StampWindow_State06
@@ -6505,7 +6495,7 @@ ObjScript_02_61F2_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Album_Arrow61FE
-; Hello Kitty Pocket Camera: Album arrow object: restarts its script when $D933 is not 0 (second arrow).
+; Album arrow object: restarts its script when $D933 is not 0 (second arrow).
 ; -- cross-references, generated from the code --
 ; Reads: wMode03_State02_D933
 ; Listed in: ObjScript_02_6209_Album_Arrow6213
@@ -6541,7 +6531,7 @@ ObjScript_02_6209_Album_Arrow6213::
 
 ; ================================================================================================================
 ; Album_Arrow6213
-; Hello Kitty Pocket Camera: Album arrow object: restarts its script when $D933 is 0 (second arrow).
+; Album arrow object: restarts its script when $D933 is 0 (second arrow).
 ; -- cross-references, generated from the code --
 ; Reads: wMode03_State02_D933
 ; Listed in: ObjScript_02_621E_Album_Arrow61FE
@@ -6581,7 +6571,7 @@ ObjScript_02_621E_Album_Arrow61FE::
 
 ; ================================================================================================================
 ; Obj_BlockKeysHideWindow
-; Hello Kitty Pocket Camera: $D8D4 = 1, $D8D3 bit 7 cleared.
+; $D8D4 = 1, $D8D3 bit 7 cleared.
 ; -- cross-references, generated from the code --
 ; Writes: wFadeRunning
 ; Takes the address of: wMode06_State0E_D8D3
@@ -6600,7 +6590,7 @@ Obj_BlockKeysHideWindow::
 
 ; ================================================================================================================
 ; Obj_UnblockKeysShowWindow
-; Hello Kitty Pocket Camera: $D8D4 = 0, $D8D3 bit 7 set (script callback).
+; $D8D4 = 0, $D8D3 bit 7 set (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wFadeRunning
 ; Takes the address of: wMode06_State0E_D8D3
@@ -6722,7 +6712,7 @@ ObjScript_02_630C_Mode03_ViewAlbum_State03::
 
 ; ================================================================================================================
 ; Album_ObjDrawIndexB
-; Hello Kitty Pocket Camera: Photo_DrawNumber with [$D933] (script callback).
+; Photo_DrawNumber with [$D933] (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wMode03_State02_D933
@@ -6744,7 +6734,7 @@ Album_ObjDrawIndexB::
 
 ; ================================================================================================================
 ; Album_ObjLoadSlot
-; Hello Kitty Pocket Camera: Photo_FindSlotA with [$D933], then a photo load (script callback).
+; Photo_FindSlotA with [$D933], then a photo load (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call, Far_CallKeepA, Photo_LoadEmptyThumb
 ; Reads: wMode03_State02_D933, wSlotTagBorder
@@ -6848,7 +6838,7 @@ ObjScript_02_63B6_Mode03_ViewAlbum_State03::
 
 ; ================================================================================================================
 ; Album_ObjEndOnLeftRight
-; Hello Kitty Pocket Camera: Ends on Left / Right.
+; Ends on Left / Right.
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNewRepeat
 ; Listed in: ObjScript_02_648E_Mode03_ViewAlbum_State05
@@ -6865,7 +6855,7 @@ Album_ObjEndOnLeftRight::
 
 ; ================================================================================================================
 ; Album_ObjFollowDAA6
-; Hello Kitty Pocket Camera: Follows $DAA6 into $D936 and redraws (00:0924).
+; Follows $DAA6 into $D936 and redraws (00:0924).
 ; -- cross-references, generated from the code --
 ; Calls: FrameRec_LoadDefault
 ; Reads: wSlotTagBorder
@@ -6911,8 +6901,8 @@ ObjScript_02_648E_Mode03_ViewAlbum_State05::
 
 ; ================================================================================================================
 ; Printing_ObjWaitAorStart
-; Hello Kitty Pocket Camera: Unless the keys are blocked ($D8D4), A or Start ($D8D9 & 9) ends the wait (hFFC9 = 1,
-; callback cleared); in an object script of the printing screens (02:6576), runs in mode $06 state $04.
+; Unless the keys are blocked ($D8D4), A or Start ($D8D9 & 9) ends the wait (hFFC9 = 1, callback cleared); in an
+; object script of the printing screens (02:6576), runs in mode $06 state $04.
 ; -- cross-references, generated from the code --
 ; Reads: wFadeRunning, wKeysNew, wKeysNewRepeat
 ; Writes: hObject_RunAll_FFC9, hObject_RunAll_FFCA
@@ -6961,7 +6951,7 @@ Printing_ObjWaitAorStart_64BD:
 
 ; ================================================================================================================
 ; Obj_ShowBgClearD8E0
-; Hello Kitty Pocket Camera: $D8D3 bit 6 cleared, $D8E0 = 0.
+; $D8D3 bit 6 cleared, $D8E0 = 0.
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Takes the address of: wMode06_State0E_D8D3
@@ -6979,7 +6969,7 @@ Obj_ShowBgClearD8E0::
 
 ; ================================================================================================================
 ; Printing_ObjToState05
-; Hello Kitty Pocket Camera: State 5, $D8E0 = 2 (script callback).
+; State 5, $D8E0 = 2 (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: hState, wObjResult
 ; Listed in: ObjScript_02_6518_Mode06_Printing_State05
@@ -6997,7 +6987,7 @@ Printing_ObjToState05::
 
 ; ================================================================================================================
 ; Printing_ObjCall1918
-; Hello Kitty Pocket Camera: 00:1918 (script callback).
+; 00:1918 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Stat_SetTileToggleAt4F
 ; Listed in: ObjScript_02_6518_Mode06_Printing_State05
@@ -7014,7 +7004,7 @@ Printing_ObjCall1918::
 
 ; ================================================================================================================
 ; Printing_ObjPhotoToVram
-; Hello Kitty Pocket Camera: $C000 into tiles $9000 ($800) and $C800 into $8000 (script callback).
+; $C000 into tiles $9000 ($800) and $C800 into $8000 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Vram_CopyHBlank, Vram_CopyHBlankFar
 ; Listed in: ObjScript_02_6518_Mode06_Printing_State05
@@ -7043,7 +7033,7 @@ Printing_ObjPhotoToVram::
 
 ; ================================================================================================================
 ; Obj_SetD8D3Bit6
-; Hello Kitty Pocket Camera: $D8D3 bit 6 set (script callback).
+; $D8D3 bit 6 set (script callback).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wMode06_State0E_D8D3
 ; Listed in: ObjScript_02_6518_Mode06_Printing_State05
@@ -7100,7 +7090,7 @@ ObjScript_02_6518_Mode06_Printing_State05::
 
 ; ================================================================================================================
 ; Obj_Ret657A
-; Hello Kitty Pocket Camera: An object callback that only returns.
+; An object callback that only returns.
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_659A_Mode06_Printing_State08
 ; ================================================================================================================
@@ -7112,7 +7102,7 @@ Obj_Ret657A::
 
 ; ================================================================================================================
 ; Printing_ObjCall1A80
-; Hello Kitty Pocket Camera: 00:1A80 (script callback).
+; 00:1A80 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Stat_SetTileToggleAt27
 ; Listed in: ObjScript_02_659A_Mode06_Printing_State08
@@ -7130,7 +7120,7 @@ Printing_ObjCall1A80::
 
 ; ================================================================================================================
 ; Printing_ObjFrameTiles
-; Hello Kitty Pocket Camera: PrintFrame_LoadTiles with [$D935] (script callback).
+; PrintFrame_LoadTiles with [$D935] (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wPrintFrame_Next_D935
@@ -7151,7 +7141,7 @@ Printing_ObjFrameTiles::
 
 ; ================================================================================================================
 ; Obj_ClearD8D3Bit6
-; Hello Kitty Pocket Camera: $D8D3 bit 6 cleared (script callback).
+; $D8D3 bit 6 cleared (script callback).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wMode06_State0E_D8D3
 ; Listed in: ObjScript_02_659A_Mode06_Printing_State08
@@ -7208,7 +7198,7 @@ ObjScript_02_659A_Mode06_Printing_State08::
 
 ; ================================================================================================================
 ; Obj_CallClearD882Bit4
-; Hello Kitty Pocket Camera: Calls the word at HL, then $D882 bit 4 cleared (script callback).
+; Calls the word at HL, then $D882 bit 4 cleared (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Call_HL
 ; Takes the address of: wLcdcShadow
@@ -7233,7 +7223,7 @@ Obj_CallClearD882Bit4::
 
 ; ================================================================================================================
 ; Obj_CallSetD882Bit4
-; Hello Kitty Pocket Camera: Calls the word at HL, then $D882 bit 4 set (script callback).
+; Calls the word at HL, then $D882 bit 4 set (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Call_HL
 ; Takes the address of: wLcdcShadow
@@ -7258,7 +7248,7 @@ Obj_CallSetD882Bit4::
 
 ; ================================================================================================================
 ; PrintFrame_Next
-; Hello Kitty Pocket Camera: $D935 + 1, wrapping at 6 (script callback).
+; $D935 + 1, wrapping at 6 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wPrintFrame_Next_D935
@@ -7289,7 +7279,7 @@ jr_002_662d:
 
 ; ================================================================================================================
 ; PrintFrame_Prev
-; Hello Kitty Pocket Camera: $D935 - 1, wrapping to 5 (script callback).
+; $D935 - 1, wrapping to 5 (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA
 ; Reads: wPrintFrame_Next_D935
@@ -7320,7 +7310,7 @@ jr_002_6649:
 
 ; ================================================================================================================
 ; Obj_SetD8D3Bit7
-; Hello Kitty Pocket Camera: $D8D3 bit 7 set (script callback).
+; $D8D3 bit 7 set (script callback).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wMode06_State0E_D8D3
 ; Listed in: ObjScript_02_6663_Mode06_Printing_State07
@@ -7561,7 +7551,7 @@ ObjScript_02_6663_Mode06_Printing_State07::
 
 ; ================================================================================================================
 ; PrintFrame_Show
-; Hello Kitty Pocket Camera: $D8D3 bit 7 cleared, 00:1A80, PrintFrame_LoadTiles with [$D935].
+; $D8D3 bit 7 cleared, 00:1A80, PrintFrame_LoadTiles with [$D935].
 ; -- cross-references, generated from the code --
 ; Calls: Far_CallKeepA, Stat_SetTileToggleAt27
 ; Reads: wPrintFrame_Next_D935
@@ -7603,7 +7593,7 @@ ObjScript_02_6A59_Mode06_Printing_State08::
 
 ; ================================================================================================================
 ; Stamp_ObjLoadSelected
-; Hello Kitty Pocket Camera: Stamp_LoadSelected, $D993 bit 1 cleared (script callback).
+; Stamp_LoadSelected, $D993 bit 1 cleared (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Takes the address of: wStamp_ObjPlaceOnStart_D993
@@ -7625,7 +7615,7 @@ Stamp_ObjLoadSelected::
 
 ; ================================================================================================================
 ; Stamp_ObjSelectCategory
-; Hello Kitty Pocket Camera: Stamp_SelectCategory and Stamp_LoadWindowMapDefault (script callback).
+; Stamp_SelectCategory and Stamp_LoadWindowMapDefault (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_6C3E_Mode05_StampWindow_State06
@@ -7653,7 +7643,7 @@ Stamp_ObjSelectCategory::
 
 ; ================================================================================================================
 ; Stamp_ObjCursorCallback
-; Hello Kitty Pocket Camera: Stamp_CursorCallback.
+; Stamp_CursorCallback.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_6AD4_Mode05_StampWindow_State06
@@ -7673,7 +7663,7 @@ Stamp_ObjCursorCallback::
 
 ; ================================================================================================================
 ; Stamp_ObjSelectCategoryB
-; Hello Kitty Pocket Camera: Stamp_SelectCategory.
+; Stamp_SelectCategory.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_6AD4_Mode05_StampWindow_State06
@@ -7704,7 +7694,7 @@ ObjScript_02_6AD4_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Stamp_ObjPlaceOnStart
-; Hello Kitty Pocket Camera: Start ($D8D9 bit 3): copies the stamp choice $D996-$D997 into $D9AF.
+; Start ($D8D9 bit 3): copies the stamp choice $D996-$D997 into $D9AF.
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNew
 ; Address taken by: Stamp_ObjWaitState06
@@ -7904,7 +7894,7 @@ jr_002_6bee:
 
 ; ================================================================================================================
 ; Stamp_ObjWaitState06
-; Hello Kitty Pocket Camera: Moves on to 02:6ADA once the state hFF8E is 6.
+; Moves on to 02:6ADA once the state hFF8E is 6.
 ; -- cross-references, generated from the code --
 ; Reads: hState
 ; Address taken by: Jump_002_6ae1
@@ -7926,7 +7916,7 @@ jr_002_6bfb:
 
 ; ================================================================================================================
 ; Stamp_ObjStep0
-; Hello Kitty Pocket Camera: Restarts the script 02:6C4A when $D994 is 0.
+; Restarts the script 02:6C4A when $D994 is 0.
 ; -- cross-references, generated from the code --
 ; Reads: wStamp_ObjSlideIn_D994
 ; Listed in: ObjScript_02_6C3E_Mode05_StampWindow_State06
@@ -7948,7 +7938,7 @@ jr_002_6c09:
 
 ; ================================================================================================================
 ; Stamp_ObjClampX
-; Hello Kitty Pocket Camera: Keeps the stamp x inside the photo ($D9AD).
+; Keeps the stamp x inside the photo ($D9AD).
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wStamp_ObjPlaceOnStart_D9AD, wStamp_ObjPlaceOnStart_D9AE
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
@@ -8054,7 +8044,7 @@ ObjScript_02_6C3E_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Stamp_ObjStepNot0
-; Hello Kitty Pocket Camera: Restarts the script 02:6D05 when $D994 is not 0.
+; Restarts the script 02:6D05 when $D994 is not 0.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205
 ; Reads: hState, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F,
@@ -8106,7 +8096,7 @@ jr_002_6ca2:
 
 ; ================================================================================================================
 ; Stamp_ObjAtState06
-; Hello Kitty Pocket Camera: Restarts the script 02:6CF3 when the state is 6.
+; Restarts the script 02:6CF3 when the state is 6.
 ; -- cross-references, generated from the code --
 ; Reads: hState
 ; Listed in: ObjScript_02_6CDB_Mode05_StampWindow_State06
@@ -8128,7 +8118,7 @@ jr_002_6ccc:
 
 ; ================================================================================================================
 ; Stamp_ObjStep0B
-; Hello Kitty Pocket Camera: Restarts the script 02:6CE3 when $D994 is 0.
+; Restarts the script 02:6CE3 when $D994 is 0.
 ; -- cross-references, generated from the code --
 ; Reads: wStamp_ObjSlideIn_D994
 ; Listed in: ObjScript_02_6CDB_Mode05_StampWindow_State06
@@ -8190,7 +8180,7 @@ ObjScript_02_6CDB_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Stamp_ObjSlideIn
-; Hello Kitty Pocket Camera: $D882 bit 2 cleared, $D994 = 1, slides in until y $F0.
+; $D882 bit 2 cleared, $D994 = 1, slides in until y $F0.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_ClearCallback
 ; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4, wLcdcShadow
@@ -8269,7 +8259,7 @@ jr_002_6d5c:
 
 ; ================================================================================================================
 ; Stamp_ObjSlideOut
-; Hello Kitty Pocket Camera: $D994 = 3, slides until y $38.
+; $D994 = 3, slides until y $38.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_ClearCallback
 ; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4, wLcdcShadow
@@ -8388,7 +8378,7 @@ ObjScript_02_6DD0_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Printing_ObjPosDelta
-; Hello Kitty Pocket Camera: The distance between the object position and its target.
+; The distance between the object position and its target.
 ; -- cross-references, generated from the code --
 ; Called by: Printing_ObjMoveA, Printing_ObjMoveB
 ; Calls: Mul_8x16
@@ -8449,7 +8439,7 @@ jr_002_6e46:
 
 ; ================================================================================================================
 ; Printing_ObjMoveA
-; Hello Kitty Pocket Camera: Moves while the distance is not 0 (script 02:6E7F).
+; Moves while the distance is not 0 (script 02:6E7F).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Printing_ObjPosDelta
 ; Listed in: ObjScript_02_6E79_Mode06_Printing_State0D
@@ -8472,7 +8462,7 @@ jr_002_6e54:
 
 ; ================================================================================================================
 ; Printing_ObjMoveB
-; Hello Kitty Pocket Camera: Moves once the distance is 0 (script 02:6E87).
+; Moves once the distance is 0 (script 02:6E87).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Printing_ObjPosDelta
 ; Listed in: ObjScript_02_6E79_Mode06_Printing_State0D
@@ -8495,7 +8485,7 @@ jr_002_6e62:
 
 ; ================================================================================================================
 ; Printing_ObjPosFromDAD6
-; Hello Kitty Pocket Camera: Y = [$DAD6] x $CC + $18.
+; Y = [$DAD6] x $CC + $18.
 ; -- cross-references, generated from the code --
 ; Calls: Mul_8x16
 ; Reads: wPrintIntensity
@@ -8583,7 +8573,7 @@ ObjScript_02_6EFF_Mode06_Printing_State1F::
 
 ; ================================================================================================================
 ; Obj_Ret6F19
-; Hello Kitty Pocket Camera: An object callback that only returns.
+; An object callback that only returns.
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_6F1A_Mode06_Printing_State1F
 ; ================================================================================================================
@@ -8610,7 +8600,7 @@ ObjScript_02_6F1A_Mode06_Printing_State1F::
 
 ; ================================================================================================================
 ; Printing_ObjSpeedFromD939
-; Hello Kitty Pocket Camera: HFFCB-hFFCC = $D939-$D93A (script callback).
+; HFFCB-hFFCC = $D939-$D93A (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wMode06_State1A_D939, wMode06_State1A_D93A
 ; Writes: hCopyReqSrcDstCnt
@@ -8649,8 +8639,7 @@ ObjScript_02_6F2E_Mode06_Printing_State1F::
 
 ; ================================================================================================================
 ; AppleGame_ObjKeys
-; Hello Kitty Pocket Camera: B ($D8D9 bit 1) stops the object (speed 0), ... (the falling-fruit game while
-; printing).
+; B ($D8D9 bit 1) stops the object (speed 0), ... (the falling-fruit game while printing).
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNew
 ; Writes: hCopyReqSrcDstCnt, hObject_RunAll_FFC9, hObject_RunAll_FFCA
@@ -8747,7 +8736,7 @@ ObjScript_02_6F60_Mode06_Printing_State1F::
 
 ; ================================================================================================================
 ; AppleGame_ObjSetD886
-; Hello Kitty Pocket Camera: $D886 = $49 - hFFD2.
+; $D886 = $49 - hFFD2.
 ; -- cross-references, generated from the code --
 ; Called by: AppleGame_ObjCatch_6FDC, PrintGame_ObjCheckLanded
 ; Reads: hMode07_StateTable_FFD2
@@ -8765,7 +8754,7 @@ AppleGame_ObjSetD886::
 
 ; ================================================================================================================
 ; AppleGame_ObjFruitKind
-; Hello Kitty Pocket Camera: By the frame hFFD2 ($C0, $C1, $C2 ...).
+; By the frame hFFD2 ($C0, $C1, $C2 ...).
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2
 ; Writes: hCopyReqSrcDstCnt, wObjResult
@@ -8803,7 +8792,7 @@ jr_002_6fc7:
 
 ; ================================================================================================================
 ; AppleGame_ObjCatch
-; Hello Kitty Pocket Camera: A ($D8D9 bit 0): sound $03 on channel 2.
+; A ($D8D9 bit 0): sound $03 on channel 2.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205
 ; Reads: wKeysNew
@@ -8888,7 +8877,7 @@ jr_002_701d:
 
 ; ================================================================================================================
 ; Obj_ClearD8E0_C
-; Hello Kitty Pocket Camera: Object helper: clears $D8E0 (a third copy).
+; Object helper: clears $D8E0 (a third copy).
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Listed in: ObjScript_02_7023_Mode06_Printing_State1F, ObjScript_02_7044_Mode06_Printing_State1F
@@ -8918,8 +8907,8 @@ ObjScript_02_7023_Mode06_Printing_State1F::
 
 ; ================================================================================================================
 ; PrintGame_ObjCheckLanded
-; Hello Kitty Pocket Camera: The falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback
-; cleared; first run in the core replays of tools/kitty_core_paths.py.
+; The falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core
+; replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Calls: AppleGame_ObjSetD886
 ; Reads: hMode07_StateTable_FFD2
@@ -9072,8 +9061,8 @@ ObjScript_02_70A8_Mode06_Printing_State24::
 
 ; ================================================================================================================
 ; PrintGame_ObjCheckCatch
-; Hello Kitty Pocket Camera: Is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays
-; of tools/kitty_core_paths.py.
+; Is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of
+; tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjFall
 ; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wPrintGame_ObjCheckCatch_D94D,
@@ -9117,8 +9106,7 @@ jr_002_7102:
 
 ; ================================================================================================================
 ; PrintGame_AddGravity
-; Hello Kitty Pocket Camera: BC + $20 (the fall speed grows); first run in the core replays of
-; tools/kitty_core_paths.py.
+; BC + $20 (the fall speed grows); first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjFall
 ; ================================================================================================================
@@ -9135,8 +9123,7 @@ PrintGame_AddGravity::
 
 ; ================================================================================================================
 ; PrintGame_ClampSpeed
-; Hello Kitty Pocket Camera: BC kept between -$180 and +$180; first run in the core replays of
-; tools/kitty_core_paths.py.
+; BC kept between -$180 and +$180; first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjFall
 ; ================================================================================================================
@@ -9166,8 +9153,8 @@ jr_002_7118:
 
 ; ================================================================================================================
 ; PrintGame_ObjFall
-; Hello Kitty Pocket Camera: Per-frame fall: speed + gravity, clamped; at y $78 the fruit bounces (hFFD8 counts
-; the bounces up to 3); first run in the core replays of tools/kitty_core_paths.py.
+; Per-frame fall: speed + gravity, clamped; at y $78 the fruit bounces (hFFD8 counts the bounces up to 3); first
+; run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Obj_End, Obj_GetSpriteBC, Obj_SetSpriteBC, Object_CreateWithParam, PrintGame_AddGravity,
 ;     PrintGame_ClampSpeed, PrintGame_ObjCheckCatch
@@ -9242,8 +9229,8 @@ jr_002_7174:
 
 ; ================================================================================================================
 ; PrintGame_ObjRandomStart
-; Hello Kitty Pocket Camera: A random start: x = [$D94C] + rnd(0-$7F) + $10, y = $28 + rnd(0-$0F); first run in
-; the core replays of tools/kitty_core_paths.py.
+; A random start: x = [$D94C] + rnd(0-$7F) + $10, y = $28 + rnd(0-$0F); first run in the core replays of
+; tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Calls: Rng_Next
 ; Reads: wPrintGame_SaveKittyPos_D94C
@@ -9333,8 +9320,7 @@ ObjScript_02_7190_Mode06_Printing_State24::
 
 ; ================================================================================================================
 ; PrintGame_ObjEndIfNoneLeft
-; Hello Kitty Pocket Camera: Obj_End when no fruit is left ([$D950] = 0); first run in the core replays of
-; tools/kitty_core_paths.py.
+; Obj_End when no fruit is left ([$D950] = 0); first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Reads: wMode06_State10_D950
 ; Listed in: ObjScript_02_71F2_Mode06_Printing_State24
@@ -9500,8 +9486,8 @@ ObjScript_02_7345_Mode06_Printing_State24::
 
 ; ================================================================================================================
 ; Obj_ScriptNop
-; Hello Kitty Pocket Camera: Push hl / pop hl, carry set: a script command that does nothing; first run in the
-; core replays of tools/kitty_core_paths.py.
+; Push hl / pop hl, carry set: a script command that does nothing; first run in the core replays of
+; tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_734F_Mode06_Printing_State2A
 ; ================================================================================================================
@@ -9541,7 +9527,7 @@ ObjScript_02_734F_Mode06_Printing_State2A::
 
 ; ================================================================================================================
 ; Obj_GetSpeed
-; Hello Kitty Pocket Camera: BC = hFFCB-hFFCC; first run in the core replays of tools/kitty_core_paths.py.
+; BC = hFFCB-hFFCC; first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjKitty, PrintGame_ObjKitty_74E6, PrintGame_ObjKitty_752B, PrintGame_ObjKitty_7577,
 ;     PrintGame_ObjKittyJumpStep, PrintGame_SaveKittyPos_7470
@@ -9560,8 +9546,8 @@ Obj_GetSpeed::
 
 ; ================================================================================================================
 ; PrintGame_ClampX
-; Hello Kitty Pocket Camera: Kitty kept between x $08 and $98 (the fraction cleared at the edges); first run in
-; the core replays of tools/kitty_core_paths.py.
+; Kitty kept between x $08 and $98 (the fraction cleared at the edges); first run in the core replays of
+; tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjKitty, PrintGame_ObjKitty_74E6, PrintGame_ObjKitty_752B, PrintGame_ObjKitty_7577,
 ;     PrintGame_ObjKittyJumpStep, PrintGame_SaveKittyPos_7470
@@ -9603,7 +9589,7 @@ jr_002_739b:
 
 ; ================================================================================================================
 ; Obj_GetSpriteBC
-; Hello Kitty Pocket Camera: BC = hFFCD-hFFCE; first run in the core replays of tools/kitty_core_paths.py.
+; BC = hFFCD-hFFCE; first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: ObjScript_02_7044_Mode06_Printing_State1F_706D, PrintGame_ObjFall, PrintGame_ObjKitty_7577,
 ;     PrintGame_ObjKitty_75AE
@@ -9622,7 +9608,7 @@ Obj_GetSpriteBC::
 
 ; ================================================================================================================
 ; Obj_SetSpriteBC
-; Hello Kitty Pocket Camera: HFFCD-hFFCE = BC; first run in the core replays of tools/kitty_core_paths.py.
+; HFFCD-hFFCE = BC; first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: ObjScript_02_7044_Mode06_Printing_State1F_706D, PrintGame_ObjFall, PrintGame_ObjKitty_7577,
 ;     PrintGame_ObjKittyJump
@@ -9668,8 +9654,8 @@ jr_002_73bd:
 
 ; ================================================================================================================
 ; PrintGame_SpeedFromKeys
-; Hello Kitty Pocket Camera: Left / Right held ($D8D8 bits 5 / 4): the speed BC - 8 / + 8, kept in range; first
-; run in the core replays of tools/kitty_core_paths.py.
+; Left / Right held ($D8D8 bits 5 / 4): the speed BC - 8 / + 8, kept in range; first run in the core replays of
+; tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjKitty, PrintGame_ObjKitty_74E6, PrintGame_ObjKitty_752B, PrintGame_SaveKittyPos_7470
 ; Reads: wKeysHeld
@@ -9784,8 +9770,8 @@ jr_002_744c:
 
 ; ================================================================================================================
 ; PrintGame_SaveKittyPos
-; Hello Kitty Pocket Camera: Kitty position into $D94D / $D94E, and [$D94C] = x - $50 kept in 0-$5F (where the
-; next fruit falls); first run in the core replays of tools/kitty_core_paths.py.
+; Kitty position into $D94D / $D94E, and [$D94C] = x - $50 kept in 0-$5F (where the next fruit falls); first run
+; in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Called by: PrintGame_ObjKitty, PrintGame_ObjKitty_74E6, PrintGame_ObjKitty_752B, PrintGame_ObjKitty_7577,
 ;     PrintGame_ObjKittyJumpStep, PrintGame_SaveKittyPos_7470
@@ -9883,8 +9869,8 @@ jr_002_74aa:
 
 ; ================================================================================================================
 ; PrintGame_ObjKitty
-; Hello Kitty Pocket Camera: Kitty: speed from the keys, x clamped, position saved; A ($D8D9 bit 0) jumps (sound
-; $3A on channel 1, script 02:7686); first run in the core replays of tools/kitty_core_paths.py.
+; Kitty: speed from the keys, x clamped, position saved; A ($D8D9 bit 0) jumps (sound $3A on channel 1, script
+; 02:7686); first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Obj_GetSpeed, PrintGame_ClampX, PrintGame_SaveKittyPos, PrintGame_SpeedFromKeys
 ; Reads: wKeysNew
@@ -10144,9 +10130,9 @@ jr_002_75c2:
 
 ; ================================================================================================================
 ; PrintGame_ObjKittyJump
-; Hello Kitty Pocket Camera: Object callback of Kitty's jump in the fruit game (script 02:7686, started by A in
-; PrintGame_ObjKitty): Obj_SetSpriteBC, then the rest of PrintGame_ObjKittyJumpStep; first run in the core path
-; album_print_fruit_A (tools/kitty_core_paths.py).
+; Object callback of Kitty's jump in the fruit game (script 02:7686, started by A in PrintGame_ObjKitty):
+; Obj_SetSpriteBC, then the rest of PrintGame_ObjKittyJumpStep; first run in the core path album_print_fruit_A
+; (tools/kitty_core_paths.py).
 ; -- cross-references, generated from the code --
 ; Jumped to from: PrintGame_ObjKitty_75AE
 ; Calls: Obj_SetSpriteBC
@@ -10160,8 +10146,8 @@ PrintGame_ObjKittyJump::
 
 ; ================================================================================================================
 ; PrintGame_ObjKittyJumpStep
-; Hello Kitty Pocket Camera: The jump step: Obj_GetSpeed, 02:7430, PrintGame_ClampX, PrintGame_SaveKittyPos (the
-; moves of PrintGame_ObjKitty without the keys), ret; first run in the core path album_print_fruit_A.
+; The jump step: Obj_GetSpeed, 02:7430, PrintGame_ClampX, PrintGame_SaveKittyPos (the moves of PrintGame_ObjKitty
+; without the keys), ret; first run in the core path album_print_fruit_A.
 ; -- cross-references, generated from the code --
 ; Calls: Call_002_7430, Obj_GetSpeed, PrintGame_ClampX, PrintGame_SaveKittyPos
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -10179,7 +10165,7 @@ PrintGame_ObjKittyJumpStep::
 
 ; ================================================================================================================
 ; Obj_SetD94D
-; Hello Kitty Pocket Camera: $D94D = $80, $D94E = $78 (not run in the core).
+; $D94D = $80, $D94E = $78 (not run in the core).
 ; -- cross-references, generated from the code --
 ; Writes: wPrintGame_ObjCheckCatch_D94D, wPrintGame_ObjCheckCatch_D94E
 ; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
@@ -10386,9 +10372,8 @@ ObjScript_02_7725_PrintGame_ShowResult::
 
 ; ================================================================================================================
 ; PrintGame_ShowResult
-; Hello Kitty Pocket Camera: The apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new
-; record, 50 or more, 30 or more, or less pick the message (02:7777 ...); first run in the core replays of
-; tools/kitty_core_paths.py.
+; The apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new record, 50 or more, 30 or
+; more, or less pick the message (02:7777 ...); first run in the core replays of tools/kitty_core_paths.py.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Reads: wMode06_State23_D94F
@@ -10472,8 +10457,8 @@ ObjScript_02_77DE_Mode06_Printing_State2A::
 
 ; ================================================================================================================
 ; AlbumText_ObjCursor
-; Hello Kitty Pocket Camera: In step 2 ($D994) follows the text cursor $D98C, else hidden at y $A0; runs in the
-; album text window (mode $03 state $0B).
+; In step 2 ($D994) follows the text cursor $D98C, else hidden at y $A0; runs in the album text window (mode $03
+; state $0B).
 ; -- cross-references, generated from the code --
 ; Reads: wAlbumText_CursorUpdate_D98C, wStamp_ObjSlideIn_D994
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
@@ -10536,7 +10521,7 @@ AlbumText_ObjCursor_Tbl781D::
 
 ; ================================================================================================================
 ; Obj_Ret7853
-; Hello Kitty Pocket Camera: An object callback that only returns.
+; An object callback that only returns.
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_7854_Mode03_ViewAlbum_State0B
 ; ================================================================================================================
@@ -10563,7 +10548,7 @@ ObjScript_02_7854_Mode03_ViewAlbum_State0B::
 
 ; ================================================================================================================
 ; AlbumText_ObjSlideIn
-; Hello Kitty Pocket Camera: $D994 = 1, slides in until y $F0.
+; $D994 = 1, slides in until y $F0.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_ClearCallback
 ; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
@@ -10638,7 +10623,7 @@ jr_002_7895:
 
 ; ================================================================================================================
 ; AlbumText_ObjSlideOut
-; Hello Kitty Pocket Camera: $D994 = 3, slides until y $38.
+; $D994 = 3, slides until y $38.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_ClearCallback
 ; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
@@ -10754,7 +10739,7 @@ ObjScript_02_7901_Mode03_ViewAlbum_State0B::
 
 ; ================================================================================================================
 ; AlbumText_ObjCursorCallback
-; Hello Kitty Pocket Camera: Cursor_Callback61FF.
+; Cursor_Callback61FF.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_7962_Mode0A_NameCard_State01
@@ -10770,7 +10755,7 @@ AlbumText_ObjCursorCallback::
 
 ; ================================================================================================================
 ; AlbumText_ObjPosFromD990
-; Hello Kitty Pocket Camera: HFFD2 / hFFD4 = $D990 / $D991, HL = 02:4858 (script callback).
+; HFFD2 / hFFD4 = $D990 / $D991, HL = 02:4858 (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: wAlbumText_CursorUpdate_D991, wAlbumText_ObjPosFromD990
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
@@ -10804,7 +10789,7 @@ ObjScript_02_7953_Mode03_ViewAlbum_State0B::
 
 ; ================================================================================================================
 ; AlbumText_ObjLoadGlyphPage
-; Hello Kitty Pocket Camera: Text_LoadBigGlyphPage.
+; Text_LoadBigGlyphPage.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_7962_Mode0A_NameCard_State01
@@ -10850,7 +10835,7 @@ ObjScript_02_7962_Mode0A_NameCard_State01::
 
 ; ================================================================================================================
 ; Obj_SetD98B
-; Hello Kitty Pocket Camera: $D98B = the next byte, skip one (script callback).
+; $D98B = the next byte, skip one (script callback).
 ; -- cross-references, generated from the code --
 ; Writes: wPrint_LoadItemPicture_D98B
 ; Listed in: ObjScript_02_7962_Mode0A_NameCard_State01
@@ -10873,7 +10858,7 @@ jr_002_799f:
 
 ; ================================================================================================================
 ; Obj_EndOnA
-; Hello Kitty Pocket Camera: Ends on A ($D8D9 bit 0).
+; Ends on A ($D8D9 bit 0).
 ; -- cross-references, generated from the code --
 ; Reads: wKeysNew
 ; Listed in: ObjScript_02_79B4_Mode0A_NameCard_State01
@@ -10894,7 +10879,7 @@ jr_002_79ae:
 
 ; ================================================================================================================
 ; Obj_ClearD98B
-; Hello Kitty Pocket Camera: Object helper: clears $D98B.
+; Object helper: clears $D98B.
 ; -- cross-references, generated from the code --
 ; Writes: wPrint_LoadItemPicture_D98B
 ; Listed in: ObjScript_02_79B4_Mode0A_NameCard_State01
@@ -10924,7 +10909,7 @@ ObjScript_02_79B4_Mode0A_NameCard_State01::
 
 ; ================================================================================================================
 ; NameCard_ObjCursorCallback
-; Hello Kitty Pocket Camera: Menu06_CursorCallback.
+; Menu06_CursorCallback.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_79CD_Mode0B_NameCardEdit_State10
@@ -10940,7 +10925,7 @@ NameCard_ObjCursorCallback::
 
 ; ================================================================================================================
 ; NameCard_ObjCursorPlace
-; Hello Kitty Pocket Camera: NameCardEdit_CursorPlace (script callback).
+; NameCardEdit_CursorPlace (script callback).
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_79CD_Mode0B_NameCardEdit_State10
@@ -10978,7 +10963,7 @@ ObjScript_02_79CD_Mode0B_NameCardEdit_State10::
 
 ; ================================================================================================================
 ; NameCardEdit_ObjFieldPos
-; Hello Kitty Pocket Camera: The position of field [$D97E] from 02:7A6B.
+; The position of field [$D97E] from 02:7A6B.
 ; -- cross-references, generated from the code --
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D97E
 ; Listed in: ObjScript_02_79EE_Mode0B_NameCardEdit_State04
@@ -11015,7 +11000,7 @@ ObjScript_02_79EE_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; NameCardEdit_ObjFieldTick
-; Hello Kitty Pocket Camera: Ends at step 0 ($D994); else follows field [$D97E].
+; Ends at step 0 ($D994); else follows field [$D97E].
 ; -- cross-references, generated from the code --
 ; Reads: wNameCardEdit_PhotoCursorUpdate_D97E, wNameCardEdit_PhotoCursorUpdate_D97F, wStamp_ObjSlideIn_D994
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
@@ -11100,7 +11085,7 @@ ObjScript_02_7A35_NameCardEdit_ObjFieldTick::
 
 ; ================================================================================================================
 ; NameCardEdit_ObjSlideIn
-; Hello Kitty Pocket Camera: $D994 = 1, slides in until y $F0.
+; $D994 = 1, slides in until y $F0.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_ClearCallback
 ; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
@@ -11175,7 +11160,7 @@ jr_002_7ab6:
 
 ; ================================================================================================================
 ; NameCardEdit_ObjSlideOut
-; Hello Kitty Pocket Camera: $D994 = 3, slides until y $38.
+; $D994 = 3, slides until y $38.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_End
 ; Reads: hCopyReqSrcDstCnt, hStamp_ObjSlideIn_FFD4
@@ -11288,7 +11273,7 @@ ObjScript_02_7B22_Mode0B_NameCardEdit_State04::
 
 ; ================================================================================================================
 ; NameCardEdit_ObjPhotoCursor
-; Hello Kitty Pocket Camera: NameCardEdit_PhotoCursorCallback.
+; NameCardEdit_PhotoCursorCallback.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_7B7B_Mode0B_NameCardEdit_State10
@@ -11307,7 +11292,7 @@ NameCardEdit_ObjPhotoCursor::
 
 ; ================================================================================================================
 ; NameCardEdit_ObjLoadField
-; Hello Kitty Pocket Camera: $D8E0 = 0, NameCardEdit_LoadFieldGlyphs.
+; $D8E0 = 0, NameCardEdit_LoadFieldGlyphs.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Writes: wObjResult
@@ -11354,7 +11339,7 @@ ObjScript_02_7B7B_Mode0B_NameCardEdit_State10::
 
 ; ================================================================================================================
 ; Obj_EndOnD8E0Bit0
-; Hello Kitty Pocket Camera: When $D8E0 bit 0 is set: hidden and the script 02:7FC0.
+; When $D8E0 bit 0 is set: hidden and the script 02:7FC0.
 ; -- cross-references, generated from the code --
 ; Calls: Obj_ClearCallback
 ; Reads: wObjResult
@@ -11393,7 +11378,7 @@ ObjScript_02_7BC2_Mode0B_NameCardEdit_State10::
 
 ; ================================================================================================================
 ; Obj_KeyMaskStepCallback
-; Hello Kitty Pocket Camera: Obj_KeyMaskStep.
+; Obj_KeyMaskStep.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_7BD4_Mode0B_NameCardEdit_State10
@@ -11422,7 +11407,7 @@ ObjScript_02_7BD1_Mode0B_NameCardEdit_State10::
 
 ; ================================================================================================================
 ; Obj_Ret7BD3
-; Hello Kitty Pocket Camera: An object callback that only returns.
+; An object callback that only returns.
 ; -- cross-references, generated from the code --
 ; Listed in: ObjScript_02_7BD4_Mode0B_NameCardEdit_State10
 ; ================================================================================================================
@@ -11449,7 +11434,7 @@ ObjScript_02_7BD4_Mode0B_NameCardEdit_State10::
 
 ; ================================================================================================================
 ; Exchange_ObjFollowD9FD
-; Hello Kitty Pocket Camera: Next frame; follows $D9FD (the exchange direction).
+; Next frame; follows $D9FD (the exchange direction).
 ; -- cross-references, generated from the code --
 ; Calls: Call_000_2205, Obj_AdvanceFrame30, Obj_SetCallback
 ; Reads: hObjCmd_End_FFC3, hObjCmd_End_FFC4, hScratch_CursorUpdate_FFD9, hState, wMode07_State02_D9FD
@@ -11557,7 +11542,7 @@ ObjScript_02_7C2A_Mode07_Exchange_State02::
 
 ; ================================================================================================================
 ; Obj_ClearD882Bit3
-; Hello Kitty Pocket Camera: $D882 bit 3 cleared (script callback).
+; $D882 bit 3 cleared (script callback).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wLcdcShadow
 ; Listed in: ObjScript_02_7C2A_Mode07_Exchange_State02
@@ -11603,7 +11588,7 @@ ObjScript_02_7C3F_Mode07_Exchange_State02::
 
 ; ================================================================================================================
 ; Obj_SetD882Bit3
-; Hello Kitty Pocket Camera: $D882 bit 3 set (script callback).
+; $D882 bit 3 set (script callback).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wLcdcShadow
 ; Listed in: ObjScript_02_7C3F_Mode07_Exchange_State02
@@ -11621,14 +11606,14 @@ Obj_SetD882Bit3::
 
 ; ================================================================================================================
 ; ObjScript_02_7C68_Mode07_Exchange_State02
-; Hello Kitty Pocket Camera: The exchange screen's objects. Scripts: + 0 and + $A (`ObjCmd_SetPos` $7C, $20 or
-; $90, $20; `Obj_CopyD4ToD7`; `ObjCmd_Jump` $46D4 / $46DC), and three that jump by the direction byte `$D9FD`
-; (`ObjCmd_JumpByByte`: + $14 to $7C2A / $7C53, + $22 to $7C3F / $7C68, + $30 to $7C49 / $7C72). Records, named by
-; `Mode07_State00` (06:6211-6226): + $1C, + $2A and + $38 {one of those scripts, callback
-; `Exchange_ObjFollowD9FD`}, + $3E {script $46E4, `Obj_NullCallback`}. (An object script is a list of words run by
-; `Object_RunAll`: a word with bit 7 clear calls that command, bank 2 mapped, with its arguments after it; a word
-; with bit 7 set waits that many frames showing the sprite layout of bank $03 in the next word. An object record
-; is the script and the per-frame callback, 4 bytes, copied by `Object_CreateWithParam`.)
+; The exchange screen's objects. Scripts: + 0 and + $A (`ObjCmd_SetPos` $7C, $20 or $90, $20; `Obj_CopyD4ToD7`;
+; `ObjCmd_Jump` $46D4 / $46DC), and three that jump by the direction byte `$D9FD` (`ObjCmd_JumpByByte`: + $14 to
+; $7C2A / $7C53, + $22 to $7C3F / $7C68, + $30 to $7C49 / $7C72). Records, named by `Mode07_State00`
+; (06:6211-6226): + $1C, + $2A and + $38 {one of those scripts, callback `Exchange_ObjFollowD9FD`}, + $3E {script
+; $46E4, `Obj_NullCallback`}. (An object script is a list of words run by `Object_RunAll`: a word with bit 7 clear
+; calls that command, bank 2 mapped, with its arguments after it; a word with bit 7 set waits that many frames
+; showing the sprite layout of bank $03 in the next word. An object record is the script and the per-frame
+; callback, 4 bytes, copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Address taken by: Mode07_State00
@@ -11709,13 +11694,13 @@ Leftover_02_7CB5::
 
 ; ================================================================================================================
 ; ObjScript_02_7DC7_Mode08_ExchangePhotoTrain_State02
-; Hello Kitty Pocket Camera: An object script of the photo train (named by the record table at $02:7E32):
-; `ObjCmd_SetFrac` $2D, $63, the command at $7DD5 (code here: an object of bank 6 drawn through $015B),
-; `ObjCmd_SetCallback` $7CAC, `ObjCmd_Jump` `ObjScript_02_47B8_Mode08_ExchangePhotoTrain_State02`. The bytes after
-; it ($7DD5-$7DEF) are that command and the callback at $7DE1. (An object script is a list of words run by
-; `Object_RunAll`: a word with bit 7 clear calls that command, bank 2 mapped, with its arguments after it; a word
-; with bit 7 set waits that many frames showing the sprite layout of bank $03 in the next word. An object record
-; is the script and the per-frame callback, 4 bytes, copied by `Object_CreateWithParam`.)
+; An object script of the photo train (named by the record table at $02:7E32): `ObjCmd_SetFrac` $2D, $63, the
+; command at $7DD5 (code here: an object of bank 6 drawn through $015B), `ObjCmd_SetCallback` $7CAC, `ObjCmd_Jump`
+; `ObjScript_02_47B8_Mode08_ExchangePhotoTrain_State02`. The bytes after it ($7DD5-$7DEF) are that command and the
+; callback at $7DE1. (An object script is a list of words run by `Object_RunAll`: a word with bit 7 clear calls
+; that command, bank 2 mapped, with its arguments after it; a word with bit 7 set waits that many frames showing
+; the sprite layout of bank $03 in the next word. An object record is the script and the per-frame callback, 4
+; bytes, copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
 ; Listed in: ObjScript_02_7E32_Mode0C_RecordBook_State01
@@ -11760,15 +11745,15 @@ jr_002_7def:
 
 ; ================================================================================================================
 ; ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05
-; Hello Kitty Pocket Camera: Three object scripts of the photo train. + 0 and + $C: `ObjCmd_SetCallback` $7DE1,
-; `ObjCmd_SetSpeed` $FE00 (left) or $0200 (right), `ObjCmd_Jump` $4790 / $47A4; bank 6 (06:651E / 06:6526) gives
-; one of them by the object's x ($50 or more: + $C). The callback at $7DE1 switches to the third, + $18, once x
-; reaches the target in `hExchange_ObjFollowD9FD_FFD8`: `Obj_NullCallback`, speed 0, three sprite layouts of bank
-; $03 (16, 12 and 32 frames) with `ObjCmd_CopyAtLine20` between them ($800 bytes of $C000 to $9000), the command
-; at $7E2B, `ObjCmd_End`. (An object script is a list of words run by `Object_RunAll`: a word with bit 7 clear
-; calls that command, bank 2 mapped, with its arguments after it; a word with bit 7 set waits that many frames
-; showing the sprite layout of bank $03 in the next word. An object record is the script and the per-frame
-; callback, 4 bytes, copied by `Object_CreateWithParam`.)
+; Three object scripts of the photo train. + 0 and + $C: `ObjCmd_SetCallback` $7DE1, `ObjCmd_SetSpeed` $FE00
+; (left) or $0200 (right), `ObjCmd_Jump` $4790 / $47A4; bank 6 (06:651E / 06:6526) gives one of them by the
+; object's x ($50 or more: + $C). The callback at $7DE1 switches to the third, + $18, once x reaches the target in
+; `hExchange_ObjFollowD9FD_FFD8`: `Obj_NullCallback`, speed 0, three sprite layouts of bank $03 (16, 12 and 32
+; frames) with `ObjCmd_CopyAtLine20` between them ($800 bytes of $C000 to $9000), the command at $7E2B,
+; `ObjCmd_End`. (An object script is a list of words run by `Object_RunAll`: a word with bit 7 clear calls that
+; command, bank 2 mapped, with its arguments after it; a word with bit 7 set waits that many frames showing the
+; sprite layout of bank $03 in the next word. An object record is the script and the per-frame callback, 4 bytes,
+; copied by `Object_CreateWithParam`.)
 ; -- cross-references, generated from the code --
 ; Writes: wObjResult
 ; Address taken by: Call_006_6443, ObjScript_02_7DC7_Mode08_ExchangePhotoTrain_State02_7DE1
@@ -11833,8 +11818,8 @@ ObjScript_02_7E32_Mode0C_RecordBook_State01::
 
 ; ================================================================================================================
 ; Fade_StepIn
-; Hello Kitty Pocket Camera: Adds one step of the three palettes $D88C-$D88E (each pair of bits) to the
-; accumulators $D88F-$D894 and writes the result into $D883-$D885 (fade in).
+; Adds one step of the three palettes $D88C-$D88E (each pair of bits) to the accumulators $D88F-$D894 and writes
+; the result into $D883-$D885 (fade in).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wBgpShadow, wFadeLevel, wPaletteTarget
 ; Listed in: ObjScript_02_7EB2_Mode00_BootAndTitle_State00
@@ -11883,8 +11868,7 @@ jr_002_7e64:
 
 ; ================================================================================================================
 ; Fade_StartIn
-; Hello Kitty Pocket Camera: Keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 cleared (the start of a fade
-; in from white).
+; Keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 cleared (the start of a fade in from white).
 ; -- cross-references, generated from the code --
 ; Writes: wFadeLevel, wFadeRunning
 ; Listed in: ObjScript_02_7EB2_Mode00_BootAndTitle_State00
@@ -11906,8 +11890,8 @@ Fade_StartIn::
 
 ; ================================================================================================================
 ; Fade_SetModeFromObject
-; Hello Kitty Pocket Camera: The fade object at its end: mode hFF8D = hFFD4 and state hFF8E = hFFD2 (its
-; parameters from $0B16 / $0B22); the only way a fade changes the mode.
+; The fade object at its end: mode hFF8D = hFFD4 and state hFF8E = hFFD2 (its parameters from $0B16 / $0B22); the
+; only way a fade changes the mode.
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
 ; Writes: hMode, hState, wFadeRunning
@@ -11975,7 +11959,7 @@ ObjScript_02_7EB2_Mode00_BootAndTitle_State00::
 
 ; ================================================================================================================
 ; Fade_StepOut
-; Hello Kitty Pocket Camera: The same step subtracted (fade out).
+; The same step subtracted (fade out).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wBgpShadow, wFadeLevel, wPaletteTarget
 ; Listed in: Leftover_02_7F97, ObjScript_02_7F75_Mode00_BootAndTitle_State00
@@ -12027,8 +12011,8 @@ jr_002_7efa:
 
 ; ================================================================================================================
 ; Fade_StartOut
-; Hello Kitty Pocket Camera: Keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 loaded from the palettes
-; $D883-$D885 (the start of a fade out).
+; Keys blocked ($D8D4 = 1), the accumulators $D88F-$D894 loaded from the palettes $D883-$D885 (the start of a fade
+; out).
 ; -- cross-references, generated from the code --
 ; Reads: wBgpShadow, wObp0Shadow, wObp1Shadow
 ; Writes: wFadeLevel, wFadeRunning
@@ -12069,8 +12053,7 @@ Fade_StartOut::
 
 ; ================================================================================================================
 ; Fade_End
-; Hello Kitty Pocket Camera: $D8D4 = 0, mode hFF8D = hFFD4 and state hFF8E = hFFD2 of the fade object (script
-; callback).
+; $D8D4 = 0, mode hFF8D = hFFD4 and state hFF8E = hFFD2 of the fade object (script callback).
 ; -- cross-references, generated from the code --
 ; Reads: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
 ; Writes: hMode, hState, wFadeRunning
@@ -12152,7 +12135,7 @@ Leftover_02_7F97::
 
 ; ================================================================================================================
 ; Obj_NullCallback
-; Hello Kitty Pocket Camera: Ret: the callback of objects that do nothing each frame.
+; Ret: the callback of objects that do nothing each frame.
 ; -- cross-references, generated from the code --
 ; Address taken by: Obj_ClearCallback
 ; Listed in: Leftover_02_62AA, Leftover_02_6E95, Leftover_02_7CB5, Leftover_02_7F97,
@@ -12188,8 +12171,7 @@ ObjScript_02_7FBA_Puzzle15_ObjWaitMove::
 
 ; ================================================================================================================
 ; Objects_ClearAll
-; Hello Kitty Pocket Camera: 00:20D4, then the 16 object slots at $DAEE cleared (23 bytes each); called by every
-; screen set-up.
+; 00:20D4, then the 16 object slots at $DAEE cleared (23 bytes each); called by every screen set-up.
 ; -- cross-references, generated from the code --
 ; Calls: Objects_Freeze, Objects_Unfreeze
 ; Takes the address of: wObject_CreateWithParam_DAEE

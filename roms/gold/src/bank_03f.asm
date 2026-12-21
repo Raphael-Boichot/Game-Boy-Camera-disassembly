@@ -71,8 +71,8 @@ Gfx_3F_7100_Mode19_State01_TitleFirst::
 
 ; ================================================================================================================
 ; Map_3F_7280_Mode19_State00_CopyrightScreens
-; Game Boy Camera Gold, code not carried from the Japanese layer: The map that mode $19 copies to $9800 in states
-; 0, 1 and 2 (1,024 bytes; the title screen: Game Boy camera, Mario, Nintendo).
+; The map that mode $19 copies to $9800 in states 0, 1 and 2 (1,024 bytes; the title screen: Game Boy camera,
+; Mario, Nintendo).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -119,9 +119,8 @@ Map_3F_7280_Mode19_State00_CopyrightScreens::
 
 ; ================================================================================================================
 ; Gfx_3F_7700_Mode0C_State02_Setup
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of VIEW's hot-spot photo picker (mode $0C
-; state 2, 'view which photo?'): 496 bytes to $8E00 (`Mode0C_State02_Setup`); drawn from the bytes, HOT-SPOT among
-; them.
+; Tiles of VIEW's hot-spot photo picker (mode $0C state 2, 'view which photo?'): 496 bytes to $8E00
+; (`Mode0C_State02_Setup`); drawn from the bytes, HOT-SPOT among them.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -167,8 +166,7 @@ Gfx_3F_7700_Mode0C_State02_Setup::
 
 ; ================================================================================================================
 ; Map_3F_7D00_Mode0C_State02_Setup
-; Game Boy Camera Gold, code not carried from the Japanese layer: The map of the same screen: 576 bytes (18 rows)
-; to $9800 (`Mode0C_State02_Setup`).
+; The map of the same screen: 576 bytes (18 rows) to $9800 (`Mode0C_State02_Setup`).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

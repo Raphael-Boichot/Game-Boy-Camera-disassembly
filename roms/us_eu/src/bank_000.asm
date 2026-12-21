@@ -23,7 +23,7 @@ RST_00::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 4 zero bytes after the jp Boot of RST $00, before RST $08: never executed nor read; evidence I: the name says it
-; is unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
+; is unused / never loaded; non-use cannot be proven, so the tag stays I
 Unused_Rst00_Tail::
     db $00
     db $00
@@ -822,7 +822,7 @@ Irq_Stat_HandlerTable::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced reti; L3 unref: no routine of this build names it; evidence I: the Japanese label Reti_Unused
-; (00:0367) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (00:0367) is I; non-use cannot be proven
 Reti_Unused::
     reti                                          ; $0367
 
@@ -1019,8 +1019,8 @@ Lcd_On::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
-; routine of this build names it; evidence I: the Japanese label Unused_Irq_DisableVBlank (00:03D4) is I; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; routine of this build names it; evidence I: the Japanese label Unused_Irq_DisableVBlank (00:03D4) is I; non-use
+; cannot be proven, so the tag stays I
 Unused_Irq_DisableVBlank::
     ldh a, [rIE]                                  ; $03D4
     res 0, a                                      ; $03D6
@@ -1036,8 +1036,8 @@ Unused_Irq_DisableVBlank::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
-; routine of this build names it; evidence I: the Japanese label Unused_Irq_EnableVBlank (00:03DB) is I; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; routine of this build names it; evidence I: the Japanese label Unused_Irq_EnableVBlank (00:03DB) is I; non-use
+; cannot be proven, so the tag stays I
 Unused_Irq_EnableVBlank::
     ldh a, [rIE]                                  ; $03DB
     set 0, a                                      ; $03DD
@@ -1164,9 +1164,8 @@ jr_000_0428:
 
 ; ================================================================================================================
 ; Vram_WaitHBlankInBand
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Waits until LY is in $10-$8D
-; (else for the next frame's band), then for mode 0, then a $15-loop delay: an HBlank inside the middle of the
-; screen; new in this build (no JP counterpart), called by Vram_CopyFromBank4_Padded.
+; Waits until LY is in $10-$8D (else for the next frame's band), then for mode 0, then a $15-loop delay: an HBlank
+; inside the middle of the screen; new in this build (no JP counterpart), called by Vram_CopyFromBank4_Padded.
 ; -- cross-references, generated from the code --
 ; Called by: Vram_CopyFromBank4_Padded
 ; ================================================================================================================
@@ -1649,8 +1648,8 @@ jr_000_0593:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
-; routine of this build names it; evidence I: the Japanese label Unused_Delay_Short (00:057F) is I; that something is
-; never used rests on the absence of evidence (the Japanese convention)
+; routine of this build names it; evidence I: the Japanese label Unused_Delay_Short (00:057F) is I; non-use cannot be
+; proven, so the tag stays I
 Unused_Delay_Short::
     ld a, $02                                     ; $05A2
 
@@ -1665,12 +1664,11 @@ jr_000_05a4:
 
 ; ================================================================================================================
 ; Vram_CopyFromBank4_Padded
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Banked copy to VRAM, 4 bytes per
-; HBlank, BC bytes: HL < $8000 maps the ROM bank A (restored at the end), HL >= $8000 writes A to the SRAM bank
-; register $4000; waits with Vram_WaitHBlankInBand and pads every 4-byte burst with NOPs; a 2-byte tail. New in
-; this build (no JP counterpart); called by the animation editor in bank 03 (wPhotoImage, 16 bytes). Only a length
-; that is a multiple of 4, or one with a remainder of exactly 2, is copied whole: a remainder of 1 or 3 bytes is
-; left out.
+; Banked copy to VRAM, 4 bytes per HBlank, BC bytes: HL < $8000 maps the ROM bank A (restored at the end), HL >=
+; $8000 writes A to the SRAM bank register $4000; waits with Vram_WaitHBlankInBand and pads every 4-byte burst
+; with NOPs; a 2-byte tail. New in this build (no JP counterpart); called by the animation editor in bank 03
+; (wPhotoImage, 16 bytes). Only a length that is a multiple of 4, or one with a remainder of exactly 2, is copied
+; whole: a remainder of 1 or 3 bytes is left out.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_CopyTile, HotSpot_CopyTileFrom, HotSpot_MoveTileInVram, HotSpotFx_02_FadeThroughBlack,
 ;     HotSpotFx_03_Negative, HotSpotFx_04_WhiteFlash, HotSpotFx_07_Wave, HotSpotFx_08_to_0F_PageFlip (+ 1 more)
@@ -2106,7 +2104,7 @@ jr_000_071b:
 ; ================================================================================================================
 ; I: unreferenced; 8 bytes per window with page-wrapping source. Dead-code root: nothing calls it; assembled as code
 ; tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_Vram_CopyFromBank_8 (00:069F) is I; that something is never used rests on ...
+; Unused_Vram_CopyFromBank_8 (00:069F) is I; non-use cannot be proven, so the tag ...
 Unused_Vram_CopyFromBank_8::
     bit 7, h                                      ; $0734
     jr nz, jr_000_0747                            ; $0736
@@ -2313,8 +2311,8 @@ jr_000_07dd:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
-; routine of this build names it; evidence I: the Japanese label Unused_Vram_OrByteSafe (00:0751) is I; that something
-; is never used rests on the absence of evidence (the Japanese convention)
+; routine of this build names it; evidence I: the Japanese label Unused_Vram_OrByteSafe (00:0751) is I; non-use cannot
+; be proven, so the tag stays I
 Unused_Vram_OrByteSafe::
     push af                                       ; $07E6
     call Vram_WaitHBlank                          ; $07E7
@@ -2340,8 +2338,8 @@ jr_000_07ed:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
-; routine of this build names it; evidence I: the Japanese label Unused_Vram_AndByteSafe (00:0762) is I; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; routine of this build names it; evidence I: the Japanese label Unused_Vram_AndByteSafe (00:0762) is I; non-use
+; cannot be proven, so the tag stays I
 Unused_Vram_AndByteSafe::
     push af                                       ; $07F7
     call Vram_WaitHBlank                          ; $07F8
@@ -2367,8 +2365,8 @@ jr_000_07fe:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; L3 unref: no
-; routine of this build names it; evidence I: the Japanese label Unused_Vram_ReadByteSafe (00:0773) is I; that
-; something is never used rests on the absence of evidence (the Japanese convention)
+; routine of this build names it; evidence I: the Japanese label Unused_Vram_ReadByteSafe (00:0773) is I; non-use
+; cannot be proven, so the tag stays I
 Unused_Vram_ReadByteSafe::
     call Vram_WaitHBlank                          ; $0808
     call Vram_WaitHBlankLine                      ; $080B
@@ -2396,7 +2394,7 @@ jr_000_080e:
 ; ================================================================================================================
 ; I: unreferenced; posts the word-copy request in chunks and waits for each. Dead-code root: nothing calls it;
 ; assembled as code tagged unused (README 13.6).; L3 unref: no routine of this build names it; evidence I: the
-; Japanese label Unused_Vram_CopyViaVBlank (00:0781) is I; that something is never ...
+; Japanese label Unused_Vram_CopyViaVBlank (00:0781) is I; non-use cannot be proven, ...
 Unused_Vram_CopyViaVBlank::
     bit 7, h                                      ; $0816
     jr nz, jr_000_0829                            ; $0818
@@ -4793,9 +4791,8 @@ jr_000_1138:
 
 ; ================================================================================================================
 ; DjSnd_AdvancePlaySteps
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Adds wPerfStepIncrement to the
-; play steps of sound 1, sound 2 and noise, wrapping each at its loop length (wLoopLengths, wNoiseGateLoop); new
-; in this build, called from DjSnd_Tick.
+; Adds wPerfStepIncrement to the play steps of sound 1, sound 2 and noise, wrapping each at its loop length
+; (wLoopLengths, wNoiseGateLoop); new in this build, called from DjSnd_Tick.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_Tick
 ; Reads: wLoopLengths, wNoiseGateLoop, wNoisePlayStep, wSound1PlayStep, wSound2PlayStep
@@ -4886,8 +4883,7 @@ jr_000_11ad:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; loads NR10-NR14 from Snd_UiEffect_Table; L3 unref: no routine of this build names it; evidence I:
-; the Japanese label Snd_UiEffect_Dead (00:10AC) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; the Japanese label Snd_UiEffect_Dead (00:10AC) is I; non-use cannot be proven
 Snd_UiEffect_Dead::
     ld a, [wUiSfxRequest]                         ; $11AE
     and a                                         ; $11B1
@@ -4928,8 +4924,7 @@ Snd_UiEffect_Dead::
 ; Address taken by: Snd_UiEffect_Dead
 ; ================================================================================================================
 ; I: L3 same: the readers here (Snd_UiEffect_Dead) are the readers of the same name in the Japanese listing; evidence
-; I: the Japanese label Snd_UiEffect_Table (00:10D0) is I; that something is never used rests on the absence of
-; evidence (the Japanese convention)
+; I: the Japanese label Snd_UiEffect_Table (00:10D0) is I; non-use cannot be proven
 Snd_UiEffect_Table::
     db $08, $0c, $10, $14, $18, $1c, $20, $24, $17, $78, $f1, $00, $c7, $17, $7d, $f1
     db $40, $c7, $1f, $7d, $f1, $40, $c7, $77, $60, $f3, $80, $c7, $7f, $60, $8b, $80
@@ -6778,7 +6773,7 @@ Prn_ReceiveStatus_Ret::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_StopSerial_Dead
-; (00:190B) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (00:190B) is I; non-use cannot be proven
 Prn_StopSerial_Dead::
     xor a                                         ; $1A0D
     ldh [rSC], a                                  ; $1A0E
@@ -6804,7 +6799,7 @@ Prn_SerialStep_Exit::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_StopSerial2_Dead
-; (00:190F) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (00:190F) is I; non-use cannot be proven
 Prn_StopSerial2_Dead::
     xor a                                         ; $1A11
     ldh [rSC], a                                  ; $1A12
@@ -6974,7 +6969,7 @@ jr_000_1aa2:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_Unused19A2
-; (00:19A2) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (00:19A2) is I; non-use cannot be proven
 Prn_Unused1AA4::
     xor a                                         ; $1AA4
     ld [wPrnLastType], a                          ; $1AA5
@@ -7323,7 +7318,7 @@ jr_000_1bde:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_SendBreak_Dead
-; (00:1AEB) is I; that something is never used rests on the absence of evidence (the Japanese convention)
+; (00:1AEB) is I; non-use cannot be proven
 Prn_SendBreak_Dead::
     ld a, [wPrnState]                             ; $1BED
     cp $01                                        ; $1BF0
@@ -7655,7 +7650,7 @@ Prn_QueueData::
 ; Called by: Prn_SendBreak_Dead
 ; ================================================================================================================
 ; I: Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is
-; unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
+; unused / never loaded; non-use cannot be proven, so the tag stays I
 Unused_Prn_QueueBreak::
     ld a, $04                                     ; $1D31
     ld d, $00                                     ; $1D33
@@ -7708,7 +7703,7 @@ Prn_QueueDataEnd::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I: the name says it is
-; unused / never loaded; that something is never used rests on the absence of evidence (the Japanese convention)
+; unused / never loaded; non-use cannot be proven, so the tag stays I
 Unused_Prn_Ret::
     ret                                           ; $1D58
 
@@ -8257,8 +8252,7 @@ jr_000_1fd8:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: 16 bytes identical to 1FA2; no reader found; L3 unref: no routine of this build names it; evidence I: the
-; Japanese label Blit_MaskTbl_Copy_Dead (00:1EDE) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; Japanese label Blit_MaskTbl_Copy_Dead (00:1EDE) is I; non-use cannot be proven
 Blit_MaskTbl_Copy_Dead::
     db $ff, $7f, $3f, $1f, $0f, $07, $03, $01, $ff, $80, $c0, $e0, $f0, $f8, $fc, $fe
 
@@ -9158,8 +9152,7 @@ jr_000_25e6:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant of the adder that also adds D to the tile number; unreferenced; L3 unref: no routine of this build names
-; it; evidence I: the Japanese label Oam_AddMetaTile_B02_6E4B_Dead (00:24F1) is I; that something is never used rests
-; on the absence of evidence (the Japanese convention)
+; it; evidence I: the Japanese label Oam_AddMetaTile_B02_6E4B_Dead (00:24F1) is I; non-use cannot be proven
 Oam_AddMetaTile_B02_6F16_Dead::
     push bc                                       ; $25F3
     push de                                       ; $25F4
@@ -9213,8 +9206,7 @@ Oam_AddMetaTile_B02_52BD::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant with tile offset; unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; non-use cannot be proven
 Oam_AddMetaTile_B01_5D2B_Dead::
     push bc                                       ; $2625
     push de                                       ; $2626
@@ -9242,8 +9234,7 @@ Oam_AddMetaTile_B01_5D2B_Dead::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant with tile offset; unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Oam_AddMetaTile_B01_4000_Dead (00:253C) is I; that something is never used rests on the absence of evidence
-; (the Japanese convention)
+; label Oam_AddMetaTile_B01_4000_Dead (00:253C) is I; non-use cannot be proven
 Oam_AddMetaTile_B01_4000_Dead::
     push bc                                       ; $263E
     push de                                       ; $263F
@@ -11504,8 +11495,7 @@ jr_000_2f76:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).; evidence I:
-; the name says it is unused / never loaded; that something is never used rests on the absence of evidence (the
-; Japanese convention)
+; the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I
 Unused_Delay_BC::
     dec bc                                        ; $2F84
     ld a, b                                       ; $2F85
@@ -11523,8 +11513,8 @@ Unused_Delay_BC::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: ASCII 'MAIN PASS',0 right after Delay_BC; no immediate load of its address in the trace; L3 unref: no routine of
-; this build names it; evidence I: the Japanese label Unused_Str_MainPass (00:2E88) is I; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; this build names it; evidence I: the Japanese label Unused_Str_MainPass (00:2E88) is I; non-use cannot be proven, so
+; the tag stays I
 Unused_Str_MainPass::
     db "MAIN PASS", $00
 

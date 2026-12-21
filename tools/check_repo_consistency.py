@@ -751,7 +751,7 @@ n += quoted('L3 lessons', r'L3 pass: 169 `\?` -> (\d+), 610 doubtful rows -> (\d
 if BYTES:
     PAD_BEFORE_L3 = 71681        # padding bytes before the L3 pass (README history, commit a7d7e56)
     n += quoted('padding', r'padding ([\d,]+) \(([\d,]+) B less than before the L3 pass', lambda m: ((BYTES['padding'], PAD_BEFORE_L3 - BYTES['padding']), (num(m.group(1)), num(m.group(2)))), docs=('README.md',), need=('README.md',))
-    n += quoted('data bytes', r', data ([\d,]+) \(with a row width', lambda m: ((BYTES['data'],), (num(m.group(1)),)), docs=('README.md',), need=('README.md',))
+    n += quoted('data bytes', r'\bdata ([\d,]+),? \(?with a row width', lambda m: ((BYTES['data'],), (num(m.group(1)),)), docs=('README.md',), need=('README.md',))
 # the open-assets sheet (a frozen candidate list read by display_report.py): its csv and the sentences about it
 OA = list(csv.DictReader(open(P('roms/jp_rev_a/experiments/unidentified/open_assets.csv'), encoding='utf-8')))
 OA_ROWS = len(OA); OA_BYTES = sum(int(r['bytes']) for r in OA); OA_K = collections.Counter(r['name'].split('_')[0] for r in OA)
@@ -808,9 +808,9 @@ if A.rom:
     else:
         m = re.search(r'unused (\d+) (\d+) ', r.stdout); YB, YS = int(m.group(1)), int(m.group(2))
         m2 = re.search(r'yellow takes from: orange (\d+) blue (\d+) light blue (\d+)', r.stdout)
-        n += quoted('yellow', r'really unused assets\*\* \(([\d,]+) B, [\d.]+ %, (\d+) spans', lambda m: ((YB, YS), (num(m.group(1)), int(m.group(2)))), docs=('README.md',), need=('README.md',))
+        n += quoted('yellow', r'really unused assets(?:\*\*)? \(([\d,]+) B, [\d.]+ %, (\d+) spans', lambda m: ((YB, YS), (num(m.group(1)), int(m.group(2)))), docs=('README.md',), need=('README.md',))
         n += quoted('yellow', r'(?:The yellow layer is|\d,\d{3} B of them are yellow|yellow bytes of the map at the top of this README:) ?([\d,]+) B', lambda m: ((YB,), (num(m.group(1)),)), docs=('README.md',))
-        n += quoted('yellow', r'yellow takes ([\d,]+) B from orange, ([\d,]+) B from blue and ([\d,]+) B from light blue', lambda m: (tuple(int(m2.group(i)) for i in (1, 2, 3)), tuple(num(m.group(i)) for i in (1, 2, 3))), docs=('README.md',), need=('README.md',))
+        n += quoted('yellow', r'[Yy]ellow takes ([\d,]+) B from orange, ([\d,]+) B from blue and ([\d,]+) B from light blue', lambda m: (tuple(int(m2.group(i)) for i in (1, 2, 3)), tuple(num(m.group(i)) for i in (1, 2, 3))), docs=('README.md',), need=('README.md',))
         if cmp_png := os.path.join(ROOT, 'roms', 'jp_rev_a', 'jp_rom_reachability_map.png'):
             if not same_png(cmp_png, os.path.join(tmp, 'x.png')): bad('yellow', 'jp_rom_reachability_map.png is stale: run tools/rom_reach_map.py (and rom_layout_map.py)')
             else: ok('yellow', 'roms/jp_rev_a/jp_rom_reachability_map.png fresh')
@@ -830,14 +830,14 @@ if A.rom:
         mk = re.search(r'marks \[(\d+), (\d+), (\d+), (\d+)\]', r.stdout); pt = re.search(r'pure padding tiles (\d+) (\d+) B', r.stdout)
         ov = re.search(r"layout overrides (\d+) rows \{(.*?)\} bytes (\d+)", r.stdout); OV = eval('{' + ov.group(2) + '}'); OVN, OVB = int(ov.group(1)), int(ov.group(3))
         n += quoted('layout legend', r'\*\*Code\*\* \(([\d,]+) B, ', lambda m: ((K['SYS'] + K['CAM'] + K['ALBUM'] + K['EDIT'] + K['LINK'] + K['PRINT'] + K['GAME'] + K['DJ'] + K['UI'] + K['SND'] + K['OTHER'],), (num(m.group(1)),)), docs=('README.md',), need=('README.md',))
-        n += quoted('layout legend', r'tile sets ([\d,]+) B \(\d+\.\d %: ([\d,]+) B screens, menus, fonts, sprites and the SGB border; ([\d,]+) B stamps; ([\d,]+) B print frames and photo borders; ([\d,]+) B the 30 stock photos',
+        n += quoted('layout legend', r'tile sets ([\d,]+) B \(\d+\.\d %\): ([\d,]+) B of screens, menus, fonts, sprites and the SGB border; ([\d,]+) B of stamps; ([\d,]+) B of print frames and photo borders; ([\d,]+) B for the 30 stock photos',
                     lambda m: ((tiles, K['T_UI'], K['T_STP'], K['T_FRM'], K['T_PHO']), tuple(num(m.group(i)) for i in range(1, 6))), docs=('README.md',), need=('README.md',))
-        n += quoted('layout legend', r'tile maps ([\d,]+) B \(\d+\.\d %\), sprite layouts ([\d,]+) B, sound data ([\d,]+) B, palettes ([\d,]+) B \(.*?\), other tables and text ([\d,]+) B \(.*?\), \*\*uncertain ([\d,]+) B\*\*, `0xFF` fill ([\d,]+) B \(\d+\.\d %\), and padding ([\d,]+) B \(',
+        n += quoted('layout legend', r'tile maps ([\d,]+) B \(\d+\.\d %\); sprite layouts ([\d,]+) B; sound data ([\d,]+) B; palettes ([\d,]+) B \(.*?\);\n\s*\* other tables and text ([\d,]+) B \(.*?\);\n\s*\* \*\*uncertain ([\d,]+) B\*\*, `0xFF` fill ([\d,]+) B \(\d+\.\d %\), and padding ([\d,]+) B \(',
                     lambda m: ((K['MAP'], K['OAM'], K['SOUND'], K['PALT'], K['TBL'], K['UNC'], K['FILL'], K['PAD']), tuple(num(m.group(i)) for i in range(1, 9))), docs=('README.md',), need=('README.md',))
         n += quoted('layout legend', r'\(([\d,]+) tiles, ([\d,]+) B of the padding;', lambda m: ((int(pt.group(1)), int(pt.group(2))), (num(m.group(1)), num(m.group(2)))), docs=('README.md',), need=('README.md',))
         n += quoted('layout legend', r'unused code \(black, ([\d,]+) B\), unused assets documented by TCRF \(orange, ([\d,]+) B\), unused assets not documented by TCRF \(cyan, ([\d,]+) B\)',
                     lambda m: (tuple(int(x) for x in mk.groups()[:3]), tuple(num(m.group(i)) for i in range(1, 4))), docs=('README.md',), need=('README.md',))
-        n += quoted('layout overrides', r'the (\d+) `Src_\*` / `Data_\*` blocks \(([\d,]+) B in banks[^)]*\) are ([\d,]+) B of tile maps .*? and ([\d,]+) B of tile sets',
+        n += quoted('layout overrides', r'[Tt]he (\d+) `Src_\*` / `Data_\*` blocks \(([\d,]+) B in banks[^)]*\) are ([\d,]+) B of tile maps.*? and ([\d,]+) B of tile sets',
                     lambda m: ((OVN, OVB, OV['MAP'], OV['T_UI']), tuple(num(m.group(i)) for i in range(1, 5))), docs=('README.md',), need=('README.md',))
         # the graphic spans tagged `?` (a `?` label on a Gfx type row; its extent is the type row) and the total of the formerly uncertain bytes
         qsp = []
@@ -845,7 +845,7 @@ if A.rom:
             tt = WIN.get((int(r2['bank'], 16), int(r2['addr'], 16)))
             if r2['conf'] == '?' and tt and tt[5] == 'Gfx': qsp.append(('%s:%s' % (r2['bank'].upper(), r2['addr'].upper()), tt[2] - int(r2['addr'], 16)))
         QB = sum(x[1] for x in qsp)
-        n += quoted('? graphic spans', r'(?:the (\d+) graphic spans tagged `\?` \(([\d,]+) B: ([^)]*)\)|no graphic span is tagged `\?`)',
+        n += quoted('? graphic spans', r'(?:[Tt]he (\d+) graphic spans tagged `\?` \(([\d,]+) B: ([^)]*)\)|[Nn]o graphic span is tagged `\?`)',
                     lambda m: ((len(qsp), QB, tuple(sorted(x[0] for x in qsp))), (int(m.group(1) or 0), num(m.group(2) or '0'), tuple(sorted(re.findall(r'`([0-9A-F]{2}:[0-9A-F]{4})`', m.group(3) or ''))))), docs=('README.md',), need=('README.md',))
         n += quoted('? graphic spans', r'classified by evidence \(([\d,]+) B\)', lambda m: ((QB + OVB,), (num(m.group(1)),)), docs=('README.md',), need=('README.md',))
         ok('layout', 'picture and csv fresh; %d override rows reclassify %s B; `?` graphic spans %s (%s B)' % (OVN, fmt(OVB), [x[0] for x in qsp], fmt(QB)))
@@ -861,8 +861,8 @@ sys.path.insert(0, os.path.join(ROOT, 'tools')); import hex_prose as _hp0       
 miss = [l.split('|')[1].strip() for l in rows_md if _hp0.convert_text(l) not in rd_lines]
 for s in miss: bad('sheet', 'README copy of the really_unused.md row %s is missing or differs: copy the row from roms/jp_rev_a/experiments/unidentified/really_unused.md' % s)
 if not miss: ok('sheet', '%d rows of really_unused.md are in the README verbatim' % len(rows_md))
-HAND_TAIL = [l for l in md if l.startswith('*Withdrawn after the L3 pass')]
-if not HAND_TAIL: bad('sheet', 'really_unused.md lost its hand-kept tail ("*Withdrawn after the L3 pass...*"): display_report.py overwrites it, restore it from git')
+HAND_TAIL = [l for l in md if l.startswith('*Spans that look unused but are used (not in the table).*')]
+if not HAND_TAIL: bad('sheet', 'really_unused.md lost its hand-kept tail ("*Spans that look unused but are used...*"): display_report.py overwrites it, restore it from git')
 
 # ------------------------------------------------------------------ reachability maps of the ported builds (tools/reach_map.py, the legend of the Japanese map)
 for _t, _f, _r in (('us', 'us_eu', A.rom_us), ('gold', 'gold', A.rom_gold)):
@@ -1137,7 +1137,7 @@ if SO:
     def sv(k, col): return float(so[k][col])
     try:
         pd_ = ('picture', '24-DA', 'desc', '2'); wd_ = ('whole', '00-F5', 'desc', '2'); wa_ = ('whole', '00-F5', 'asc', '2'); wr_ = ('whole', '00-F5', 'rot', '2')
-        quoted('seam offsets', r'the best ratio of the best score to the median of the controls is ([\d.]+) \(picture `24-DA` descending, `2F:7FD2`: ([\d.]+) against ([\d.]+);',
+        quoted('seam offsets', r'the best ratio of the best score to the median of the controls is ([\d.]+) \(picture `24-DA` descending, `2F:7FD2`: ([\d.]+) against ([\d.]+)\)?[;.]',
                lambda m: ((round(min(rat), 2), sv(pd_, 'best_cost'), sv(pd_, 'control_median')), tuple(float(m.group(i)) for i in (1, 2, 3))), docs=('README.md',), need=('README.md',))
         quoted('seam offsets', r'the whole map reaches ([\d.]+) descending \(`30:40A2`, controls ([\d.]+)-([\d.]+)\) and ([\d.]+) ascending \(`30:41D1`\), the `0x8800` order ([\d.]+) \(controls ([\d.]+)-([\d.]+)\)',
                lambda m: ((sv(wd_, 'best_cost'), round(sv(wd_, 'control_min'), 2), round(sv(wd_, 'control_max'), 2), sv(wa_, 'best_cost'), sv(wr_, 'best_cost'), round(sv(wr_, 'control_min'), 2), round(sv(wr_, 'control_max'), 2)),
@@ -1514,7 +1514,7 @@ if A.roundtrip:
                 sf = subprocess.run([sys.executable, 'tools/sym_fix.py', d, '--tables', '--const' if variant == 'const' else '--ram', '--rom', A.rom, '--sym', 'roms/jp_rev_a/pocketcamera_jp.sym', '--trace', 'roms/jp_rev_a/trace/trace_jp.json'], capture_output=True, text=True)
                 st = {k: int(v) for k, v in re.findall(r'(\w+)=(\d+)', sf.stdout.split('sym_fix:')[-1])}
                 if variant == 'const':
-                    quoted('sym_fix stats', r'\((\d+) MBC writes, (\d+) byte counts and (\d+) sprite positions in `bc`, (\d+) far-pointer loads, ([\d,]+) \+ ([\d,]+) word-table rows as `dw`, (\d+) `\{lo,hi,bank\}` rows',
+                    quoted('sym_fix stats', r'(?:\(|: )(\d+) MBC writes, (\d+) byte counts and (\d+) sprite positions in `bc`, (\d+) far-pointer loads, ([\d,]+) \+ ([\d,]+) word-table rows as `dw`, (\d+) `\{lo,hi,bank\}` rows',
                            lambda m: (tuple(st.get(k, 0) for k in ('mbc_write', 'bc_count', 'bc_coords', 'far_ptr', 'dw_label', 'dw_numeric', 'far_ptr_row')), tuple(num(g) for g in m.groups())), docs=('README.md',), need=('README.md',))
                 named = {k: sum(v for kk, v in st.items() if kk in ks) for k, ks in (('abs', ('ram_mem', 'ram_mem_off')), ('ldh', ('ram_ldh', 'ram_ldh_off')), ('ptr', ('ram_ptr', 'ram_ptr_off')), ('ie', ('ram_ie',)))}
                 tot = sum(named.values())

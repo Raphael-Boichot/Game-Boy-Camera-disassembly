@@ -2,10 +2,10 @@
 
 **Coverage.** All 129 addresses of `$FE00-$FFFF` that appear in `wram_summary_jp.csv` lie inside a row below (HRAM is listed contiguously `$FF80-$FFFE`; never-referenced gaps are explicit `U` rows; `$FFFF` = IE is added from a scan since the summary has no row for it). Status of the 129 summary addresses: **C 116**, **I 3**, **U 10**, **? 0**. The access table cannot see `ldh [c],a`, `ld hl,$FFxx ; (hl)` and `inc [hl]` accesses; those were found by reading the code (IE bit changes via `ld hl,$ffff`, FFAC bit 6, `ld [hl+],a` shadow loads, wave RAM, FF46) and are marked as such. False-positive P rows (`ld de,$ffd0 ; add hl,de` style 16-bit negative constants): FF80@07:696C, FF1F@05:6AC0, FFCF/FFD0@0A:40EE/40A2, FFDF/FFE0/FFE1@00:0EB5/0EEC/0ED3, FFF0@0A:40AB, FFF3@1F:4FA4. Evidence: only instructions in the proven set of `trace_jp_v1.json`; where I used ROM bytes the tracer does not reach (the HRAM DMA routine, the far-call helpers `$08BB/$08C1/$08D0`, the dead copy setter `$0781`) it is said explicitly.
 
-## Key findings
+## Summary
 
 1. HRAM `$FF80-$FF89` is the 10-byte OAM-DMA routine (`ld a,$D4 ; ldh [$46],a ; ld a,$28 ; dec a ; jr nz ; ret`) copied from ROM `$03F0` by `00:03E2`, called once per VBlank (`00:02A7`). OAM shadow = `$D400-$D49F`, cursor `FF9A` (byte offset, step 4).
-2. `FFAB-FFB4` are shadows of LCDC, STAT, SCY, SCX, LYC, BGP, OBP0, OBP1, WY, WX copied to `FF40-FF4B` at VBlank (`00:02B4-02D7`); `FFB5-FFBF` are the split-screen parameters/latches used by the 8 STAT handlers (`$0357` table, index `FFC5`). The previous README called `FFAB/FFAD/FFAE` "palette setup": wrong.
+2. `FFAB-FFB4` are shadows of LCDC, STAT, SCY, SCX, LYC, BGP, OBP0, OBP1, WY, WX copied to `FF40-FF4B` at VBlank (`00:02B4-02D7`); `FFB5-FFBF` are the split-screen parameters/latches used by the 8 STAT handlers (`$0357` table, index `FFC5`).
 3. `FF9E` is not a bank shadow but the A-register argument of `call $08C1`; `FF9D` is a one-instruction bank temp; only `FF9B` mirrors the MBC bank.
 4. Joypad: `FFA1` held, `FFA2` new, `FFA3` new+auto-repeat, `FFA4` released, `FFA5` previous, `FFA6` repeat counter (confirmed), with repeat timing in `FF9F` (delay $0B) / `FFA0` (period 4), and sticky once-per-loop accumulators `FFA7-FFA9`.
 5. Serial/timer/IE: STAT (IE bit 1) is switched on and off per screen by `ld hl,$ffff ; set/res 1,[hl]` (about 95 sites); the timer interrupt is only a 275 microsecond inter-byte delay of the camera link; the `$60` joypad vector is a bare `reti`. The `FFCB-FFD0` word-copy request is dead code.
@@ -183,18 +183,17 @@ STAT handlers (`FFC5` -> routine at `$0357` table), all guard with LY compare ag
 
 The next VBlank rewrites LCDC/SCX/SCY/LYC from the shadows, so every split lasts one frame. The camera sensor registers are in cart RAM bank `$10` (`$A000-$A07F`) and are not part of this region.
 
-## Corrections to the previous README
+## Notes on the table
 
-| README claim (HRAM table) | Finding |
+| Bytes | Role |
 |---|---|
-| `$ff8a` "scratch flag inside the popcount loop (toggled 0/nonzero)" | Imprecise: `FF8A` is a general function-local counter/temp used by 10 banks. In `Cam_PopcountSampleLoop` (0A:4FBD) it is an outer counter ($0A then $06 via `dec`), not a toggled flag. As a flag it only appears in `0A:460F`/`4645` (1 = primary vector copy valid). |
-| `$ff8b,$ff8c` "primary calibration checksum bytes (sum+13, xor+35)" | Correct only inside `0A:460F-46F6` (`Cam_Calib_EchoCompare` area): they hold `$AFFE` (sum+$0D) and `$AFFF` (xor+$23) of the bank-2 copy. They are plain scratch elsewhere (e.g. FF8B byte temp in `Cam_CommitVectorToSRAM` 0A:4F73, 12-byte loop counter FF8A). The checksum itself is computed in B and C. |
-| `$ff8d,$ff8e` "echo calibration checksum bytes" | Correct only in `0A:4645` (bank-8 copy `$BFFE/$BFFF`). `0A:455A` reuses them as a sign glyph ($24/$25) and `abs(difference)`. |
-| `$ff8f-$ff91` "further diagnostic bytes ... FF91==0 pass flag" | Refined: `FF8E/FF90` = absolute differences of the two calibration bytes (`$AFFC/$AFFD` vs `$D5BF/$D5C0`), `FF8D/FF8F` = sign glyph codes, `FF91` = $00 pass / $FF fail (0A:45AD-45C8). Pass flag claim confirmed. |
-| `$ffa1-$ffa6` joypad bytes | Confirmed byte by byte (`00:0A0E-0A70`). Bit layout, repeat parameters `FF9F/FFA0` and the sticky bytes `FFA7-FFA9` added. |
-| `$ffab,$ffad,$ffae` "generic screen-palette-setup values" | Wrong: `FFAB` = LCDC shadow, `FFAD` = SCY shadow, `FFAE` = SCX shadow; the palette shadows are `FFB0-FFB2`. |
-| `$ff9b,$ff9d,$ff9e` "ROM-bank shadow registers used by the far-call helpers" | Only `FF9B` is a bank shadow. `FF9D` = one-instruction bank temp; `FF9E` = A argument handed to the far callee (loaded at `00:08CC`), not a bank. |
-| (missing) | OAM-DMA routine, OAM cursor, STAT split parameters `FFAF/FFB5-FFBF`, `FFC3-FFC9`, request blocks `FFCB-FFD4`, blitter area `FFD5-FFE9` were not in the table. |
+| `$ff8a` | A function-local counter or temp used by 10 banks. In `Cam_PopcountSampleLoop` (0A:4FBD) it is an outer counter (`$0A`, then `$06` via `dec`). It is a flag only in `0A:460F`/`4645` (1 = primary vector copy valid). |
+| `$ff8b,$ff8c` | Inside `0A:460F-46F6` (`Cam_Calib_EchoCompare` area) only: `$AFFE` (sum + `$0D`) and `$AFFF` (xor + `$23`) of the bank-2 copy. Plain scratch elsewhere (for example the byte temp of `Cam_CommitVectorToSRAM` 0A:4F73). The checksum itself is computed in B and C. |
+| `$ff8d,$ff8e` | Checksum bytes of the bank-8 copy (`$BFFE/$BFFF`) in `0A:4645` only. `0A:455A` reuses them as a sign glyph (`$24/$25`) and `abs(difference)`. |
+| `$ff8d-$ff91` | `FF8E/FF90` = absolute differences of the two calibration bytes (`$AFFC/$AFFD` vs `$D5BF/$D5C0`), `FF8D/FF8F` = sign glyph codes, `FF91` = `$00` pass / `$FF` fail (0A:45AD-45C8). |
+| `$ffa1-$ffa6` | Joypad bytes, checked byte by byte (`00:0A0E-0A70`), with the repeat parameters `FF9F/FFA0` and the sticky bytes `FFA7-FFA9`. |
+| `$ffab,$ffad,$ffae` | LCDC, SCY and SCX shadows. The palette shadows are `FFB0-FFB2`. |
+| `$ff9b,$ff9d,$ff9e` | Only `FF9B` is a bank shadow. `FF9D` is a one-instruction bank temp. `FF9E` is the A argument handed to the far callee (loaded at `00:08CC`). |
 
 ## Still inconclusive
 

@@ -7,9 +7,9 @@ SECTION "ROM Bank $00d", ROMX[$4000], BANK[$d]
 
 ; ================================================================================================================
 ; Gfx_0D_4000_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 2, all four variants: two blocks
-; of $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`)
-; and copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 2, all four variants: two blocks of $60 bytes (6 tiles each),
+; + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by
+; `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -35,9 +35,9 @@ Gfx_0D_4000_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4100_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 1, all four variants: two blocks
-; of $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`)
-; and copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 1, all four variants: two blocks of $60 bytes (6 tiles each),
+; + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by
+; `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -63,9 +63,9 @@ Gfx_0D_4100_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4200_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 0, all four variants: two blocks
-; of $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`)
-; and copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 0, all four variants: two blocks of $60 bytes (6 tiles each),
+; + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by
+; `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -91,9 +91,9 @@ Gfx_0D_4200_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4300_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 0: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 3, variant 0: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -119,9 +119,9 @@ Gfx_0D_4300_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4400_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 4, variant 0: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 4, variant 0: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -147,9 +147,9 @@ Gfx_0D_4400_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4500_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 0: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 5, variant 0: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -175,10 +175,9 @@ Gfx_0D_4500_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4600_Mode03_ViewAlbum_State02
-; Hello Kitty Pocket Camera: Tiles of the first album menu item: $C0 bytes (12 tiles) copied to $9380 by
-; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
-; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
-; read.
+; Tiles of the first album menu item: $C0 bytes (12 tiles) copied to $9380 by `Album_LoadTilesBank0D` when the
+; album opens, and again by `Album_MenuItemGfx` (through `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for
+; the selected item; the rest of the $100 block is not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -205,10 +204,9 @@ Gfx_0D_4600_Mode03_ViewAlbum_State02::
 
 ; ================================================================================================================
 ; Gfx_0D_4700_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Tiles of the second album menu item: $C0 bytes (12 tiles) copied to $9440 by
-; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
-; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
-; read.
+; Tiles of the second album menu item: $C0 bytes (12 tiles) copied to $9440 by `Album_LoadTilesBank0D` when the
+; album opens, and again by `Album_MenuItemGfx` (through `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for
+; the selected item; the rest of the $100 block is not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -236,10 +234,9 @@ Gfx_0D_4700_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4800_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Tiles of the third album menu item: $C0 bytes (12 tiles) copied to $9500 by
-; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
-; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
-; read.
+; Tiles of the third album menu item: $C0 bytes (12 tiles) copied to $9500 by `Album_LoadTilesBank0D` when the
+; album opens, and again by `Album_MenuItemGfx` (through `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for
+; the selected item; the rest of the $100 block is not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -267,10 +264,9 @@ Gfx_0D_4800_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4900_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Tiles of the fourth album menu item: $C0 bytes (12 tiles) copied to $84C0 by
-; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
-; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
-; read.
+; Tiles of the fourth album menu item: $C0 bytes (12 tiles) copied to $84C0 by `Album_LoadTilesBank0D` when the
+; album opens, and again by `Album_MenuItemGfx` (through `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for
+; the selected item; the rest of the $100 block is not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -298,10 +294,9 @@ Gfx_0D_4900_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4A00_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Tiles of the fifth album menu item: $C0 bytes (12 tiles) copied to $8580 by
-; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
-; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
-; read.
+; Tiles of the fifth album menu item: $C0 bytes (12 tiles) copied to $8580 by `Album_LoadTilesBank0D` when the
+; album opens, and again by `Album_MenuItemGfx` (through `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for
+; the selected item; the rest of the $100 block is not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -329,10 +324,9 @@ Gfx_0D_4A00_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4B00_Album_LoadTilesBank0D
-; Hello Kitty Pocket Camera: Tiles of the sixth album menu item: $C0 bytes (12 tiles) copied to $8640 by
-; `Album_LoadTilesBank0D` when the album opens, and again by `Album_MenuItemGfx` (through
-; `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for the selected item; the rest of the $100 block is not
-; read.
+; Tiles of the sixth album menu item: $C0 bytes (12 tiles) copied to $8640 by `Album_LoadTilesBank0D` when the
+; album opens, and again by `Album_MenuItemGfx` (through `Album_MenuItemGfx_Tbl4F7A`: source, VRAM address) for
+; the selected item; the rest of the $100 block is not read.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadTilesBank0D
 ; Listed in: Album_MenuItemGfx_Tbl4F7A
@@ -360,9 +354,9 @@ Gfx_0D_4B00_Album_LoadTilesBank0D::
 
 ; ================================================================================================================
 ; Gfx_0D_4C00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 0: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 6, variant 0: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -388,9 +382,9 @@ Gfx_0D_4C00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4D00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 7, variants 0 and 2: two blocks of
-; $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 7, variants 0 and 2: two blocks of $60 bytes (6 tiles each),
+; + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by
+; `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -416,9 +410,9 @@ Gfx_0D_4D00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4E00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 2: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 3, variant 2: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -444,9 +438,9 @@ Gfx_0D_4E00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_4F00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 4, variant 2: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 4, variant 2: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -472,9 +466,9 @@ Gfx_0D_4F00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5000_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 2: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 5, variant 2: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -500,9 +494,9 @@ Gfx_0D_5000_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5100_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 2: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 6, variant 2: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -528,9 +522,9 @@ Gfx_0D_5100_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5200_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 7, variants 1 and 3: two blocks of
-; $60 bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 7, variants 1 and 3: two blocks of $60 bytes (6 tiles each),
+; + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by
+; `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -556,9 +550,9 @@ Gfx_0D_5200_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5300_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 1: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 3, variant 1: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -595,8 +589,7 @@ Gfx_0D_5400_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Leftover_0D_54FF
-; Hello Kitty Pocket Camera: Leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 2049 bytes (0D:54FF-5CFF) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -743,9 +736,9 @@ Leftover_0D_54FF::
 
 ; ================================================================================================================
 ; Gfx_0D_5D00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 1: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 5, variant 1: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -771,9 +764,9 @@ Gfx_0D_5D00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5E00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 1: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 6, variant 1: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -799,9 +792,9 @@ Gfx_0D_5E00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_5F00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 3, variant 3: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 3, variant 3: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -840,9 +833,8 @@ Gfx_0D_6000_Mode03_ViewAlbum_State0A::
 
 ; ================================================================================================================
 ; Gfx_0D_6400_Mode03_ViewAlbum_State0A
-; Hello Kitty Pocket Camera: The text editor's keyboard data for the odd-numbered photos: $460 bytes copied to
-; $C000 by `Print_LoadFrameGfx` (the even-numbered photos use $0D:6000, $400 bytes) when the album's text editor
-; opens (mode $03 state $0A).
+; The text editor's keyboard data for the odd-numbered photos: $460 bytes copied to $C000 by `Print_LoadFrameGfx`
+; (the even-numbered photos use $0D:6000, $400 bytes) when the album's text editor opens (mode $03 state $0A).
 ; -- cross-references, generated from the code --
 ; Listed in: Mode03_State0A, Print_LoadFrameGfx
 ; ================================================================================================================
@@ -927,9 +919,9 @@ Gfx_0D_6400_Mode03_ViewAlbum_State0A::
 
 ; ================================================================================================================
 ; Gfx_0D_6900_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 4, variant 3: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 4, variant 3: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -955,9 +947,9 @@ Gfx_0D_6900_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_6A00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 5, variant 3: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 5, variant 3: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -983,9 +975,9 @@ Gfx_0D_6A00_Mode05_StampWindow_State06::
 
 ; ================================================================================================================
 ; Gfx_0D_6B00_Mode05_StampWindow_State06
-; Hello Kitty Pocket Camera: The stamp window's sprite tiles for stamp category 6, variant 3: two blocks of $60
-; bytes (6 tiles each), + 0 to $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and
-; copied by `Stamp_LoadSmallTiles` when the category or variant is chosen; the last $40 bytes are not read.
+; The stamp window's sprite tiles for stamp category 6, variant 3: two blocks of $60 bytes (6 tiles each), + 0 to
+; $8600 and + $60 to $8660, named by the variant record (`Stamp_VariantTbls`) and copied by `Stamp_LoadSmallTiles`
+; when the category or variant is chosen; the last $40 bytes are not read.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

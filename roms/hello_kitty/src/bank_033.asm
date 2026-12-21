@@ -19,9 +19,9 @@ Frame_33_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Gfx_33_5C00_ScratchCard_Art
-; Hello Kitty Pocket Camera: The scratch card's six pictures, $230 bytes each (35 tiles): two choices for each of
-; the three places, at $33:5C00 / $5E30 (to $8F40), $6060 / $6290 (to $9170) and $64C0 / $66F0 (to $93A0), named
-; by `Scratch_PrizeTable_Tbl5F21` + $40, + $44 and + $48 and copied by `Scratch_PickCardArt`. The last $E0 bytes
+; The scratch card's six pictures, $230 bytes each (35 tiles): two choices for each of the three places, at
+; $33:5C00 / $5E30 (to $8F40), $6060 / $6290 (to $9170) and $64C0 / $66F0 (to $93A0), named by
+; `Scratch_PrizeTable_Tbl5F21` + $40, + $44 and + $48 and copied by `Scratch_PickCardArt`. The last $E0 bytes
 ; ($33:6920-$69FF) are not named by that table.
 ; -- cross-references, generated from the code --
 ; Listed in: Scratch_PrizeTable_Tbl5F21
@@ -294,11 +294,10 @@ Map_33_7030_Mode11_StrawberryChannel_State02::
 
 ; ================================================================================================================
 ; Gfx_33_7210_Mode02_TakePhotos_State01
-; Hello Kitty Pocket Camera: Frame data named by the frame table (`Src_05_68D7_Mode02_TakePhotos_State01` + $110,
-; 6 bytes a frame: tiles, then map): $33:7210 is frame 4's tile source ($5E0 bytes copied to $8A00 by
-; `FrameRec_LoadTiles`, so the copy runs on into the maps that follow), and from $33:73B0 the maps of frames 0-7,
-; 9, $17-$20, $29-$2B, $2D, $2E, $30-$37, $3E and $3F (`FrameRec_LoadMap`; most of $17-$2E share the map at
-; $33:7CB8).
+; Frame data named by the frame table (`Src_05_68D7_Mode02_TakePhotos_State01` + $110, 6 bytes a frame: tiles,
+; then map): $33:7210 is frame 4's tile source ($5E0 bytes copied to $8A00 by `FrameRec_LoadTiles`, so the copy
+; runs on into the maps that follow), and from $33:73B0 the maps of frames 0-7, 9, $17-$20, $29-$2B, $2D, $2E,
+; $30-$37, $3E and $3F (`FrameRec_LoadMap`; most of $17-$2E share the map at $33:7CB8).
 ; -- cross-references, generated from the code --
 ; Listed in: FrameRec_LoadMap_Tbl6AC5, Leftover_05_6A7D, Src_05_68D7_Mode02_TakePhotos_State01
 ; ================================================================================================================

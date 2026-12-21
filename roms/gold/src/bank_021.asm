@@ -179,9 +179,8 @@ Gfx_21_5790_CommentCard_DrawCopyBadge_Far::
 
 ; ================================================================================================================
 ; Gfx_21_5870_CommentCard_DrawCopyBadge_Far
-; Game Boy Camera Gold, code not carried from the Japanese layer: 224 bytes to $92B0
-; (`CommentCard_DrawCopyBadge_Far`, 09:4755: the copy badge of the comment card); `Parlor_PageTbl` points into it
-; too (+ $190).
+; 224 bytes to $92B0 (`CommentCard_DrawCopyBadge_Far`, 09:4755: the copy badge of the comment card);
+; `Parlor_PageTbl` points into it too (+ $190).
 ; -- cross-references, generated from the code --
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
@@ -271,9 +270,9 @@ Gfx_21_6566_Parlor_Page2::
 
 ; ================================================================================================================
 ; Gfx_21_65C0_SaveDialog_Substate0_Init
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the SAVE? dialog: 1,264 bytes to $8B00
-; (`SaveDialog_Substate0_Init`); drawn from the bytes, SAVE? with circled-A YES and circled-B NO. Also inside
-; record 2 of page 2 of `Parlor_PageTbl` (21:6200 + $0800 -> $8800). The bytes differ from the Japanese ones.
+; Tiles of the SAVE? dialog: 1,264 bytes to $8B00 (`SaveDialog_Substate0_Init`); drawn from the bytes, SAVE? with
+; circled-A YES and circled-B NO. Also inside record 2 of page 2 of `Parlor_PageTbl` (21:6200 + $0800 -> $8800).
+; The bytes differ from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -365,15 +364,14 @@ Gfx_21_65C0_SaveDialog_Substate0_Init::
 
 ; ================================================================================================================
 ; Gfx_21_6AC7_Unref
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tile data that no code points to directly.
-; Evidence I: the name says it is unused / never loaded; that something is never used rests on the absence of
-; evidence (the Japanese convention). (I)
+; Tile data that no code points to directly. Evidence I: the name says it is unused / never loaded; non-use cannot
+; be proven, so the tag stays I. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive.
-; Review page: graphic, by eye.; evidence I: the name says it is unused / never loaded; that something is never used
-; rests on the absence of evidence (the Japanese convention)
+; Review page: graphic, by eye.; evidence I: the name says it is unused / never loaded; non-use cannot be proven, so
+; the tag stays I
 Gfx_21_6AC7_Unref::
     db $01, $00, $02, $00, $02, $00, $04, $00, $04, $00, $1f, $00, $60, $04, $8e, $1f
     db $0e, $0a, $1b, $3b, $11, $11, $31, $60, $3f, $00, $00, $00, $c0, $00, $20, $00
@@ -459,10 +457,10 @@ Src_21_7BB0_BorderPicker_AnimateIcon::
 
 ; ================================================================================================================
 ; Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4
-; Game Boy Camera Gold, code not carried from the Japanese layer: Frames 1-4 of the 5-frame icon animation (1 tile
-; = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4EBB) and WildFramePicker_AnimateIcon
-; (08:5262) copy 16 bytes with Mem_CopyFromBank (copy site 08:4ECF) to a Vq_Push packet for VRAM $8FE0 and wrap
-; the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0.
+; Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame):
+; BorderPicker_AnimateIcon (08:4EBB) and WildFramePicker_AnimateIcon (08:5262) copy 16 bytes with Mem_CopyFromBank
+; (copy site 08:4ECF) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is
+; Src_21_7BB0.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

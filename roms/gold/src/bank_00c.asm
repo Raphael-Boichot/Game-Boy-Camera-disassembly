@@ -173,7 +173,7 @@ Gfx_0C_5770_AnimEd_ShowLoopFlag::
 ; ================================================================================================================
 ; I: animation-editor label tiles: read by Mode12_State00_Init (229 bytes; mode $12 is the animation editor),
 ; AnimEd_LoadEntryThumb, AnimEd_CopyDigitTile; evidence I: the Japanese label Gfx_0C_5800_AnimEdMenuLabelsAlt
-; (0C:5800) is I; that something is never used rests on the absence of evidence (the ...
+; (0C:5800) is I; non-use cannot be proven, so the tag stays I
 Gfx_0C_5800_AnimEdMenuLabelsAlt::
     INCBIN "data/bank_0c/Gfx_0C_5800_AnimEdMenuLabelsAlt.2bpp" ; $5800, 576 bytes
 
@@ -404,8 +404,8 @@ Gfx_0C_6730_Mode12_State17_ExitDialogOpen::
 
 ; ================================================================================================================
 ; Gfx_0C_68D0_AnimEdLabelStrips
-; Game Boy Camera Gold, code not carried from the Japanese layer: Animation-editor label strips: read by
-; Mode12_State17_ExitDialogOpen (960 bytes; mode $12 is the animation editor) and AnimEd_LoadMenuTiles (198).
+; Animation-editor label strips: read by Mode12_State17_ExitDialogOpen (960 bytes; mode $12 is the animation
+; editor) and AnimEd_LoadMenuTiles (198).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -474,9 +474,9 @@ Gfx_0C_6C30_Mode12_State1D_SortDialogOpen::
 
 ; ================================================================================================================
 ; Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen
-; Game Boy Camera Gold, code not carried from the Japanese layer: Tiles of the animation editor's SORT popup (mode
-; $12 state $1D): 656 bytes to $8570 (`Mode12_State1D_SortDialogOpen`); drawn from the bytes, the words CANCEL,
-; Normal and Shuffle. The bytes differ from the Japanese ones.
+; Tiles of the animation editor's SORT popup (mode $12 state $1D): 656 bytes to $8570
+; (`Mode12_State1D_SortDialogOpen`); drawn from the bytes, the words CANCEL, Normal and Shuffle. The bytes differ
+; from the Japanese ones.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -607,10 +607,9 @@ Gfx_0C_7C00_Album_LoadSliderScreen::
 
 ; ================================================================================================================
 ; Gfx_0C_7E00_Album_LoadNumeralTile
-; Game Boy Camera Gold, code not carried from the Japanese layer: Numeral table: Album_LoadNumeralTile (04:6F80)
-; copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits
-; (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained; the second half was
-; Gfx_0C_7E20_Album_LoadNumeralTile_Aux.
+; Numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32
+; (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries
+; 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTile
 ; ================================================================================================================

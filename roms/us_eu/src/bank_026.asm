@@ -25,7 +25,7 @@ Gfx_26_4000_CreditsGirlFrame06::
 ; ================================================================================================================
 ; I: 18-row map: 16x14 photo-area ramp (00-8F, 00-4F) with icon columns and icon blocks in rows 14-17, then $FF fill;
 ; no copy site and no table entry reaches it (README 16.25); L3 unref: no routine of this build names it; evidence I:
-; the Japanese label Map_26_4500_Unused_IconFrame (26:4500) is I; that ...
+; the Japanese label Map_26_4500_Unused_IconFrame (26:4500) is I; ...
 Map_26_4500_Unused_IconFrame::
     INCBIN "data/bank_26/Map_26_4500_Unused_IconFrame.tilemap" ; $4500, 896 bytes
 
@@ -351,10 +351,9 @@ Map_26_7980_Mode04_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_26_7BC0_Album_LoadNumeralTileB
-; Game Boy Camera (international ROM), code not carried from the Japanese layer: Numeral table:
-; Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same
-; layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here is paired by
-; the port with a Japanese operand pointing to the Japanese block.
+; Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
+; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here
+; is paired by the port with a Japanese operand pointing to the Japanese block.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTileB
 ; ================================================================================================================

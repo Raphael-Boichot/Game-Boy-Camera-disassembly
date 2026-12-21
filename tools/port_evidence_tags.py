@@ -41,7 +41,7 @@ for (b, ad), r in sorted(names.items()):
     elif KW.search(n) and not PAD.match(n): why = 'the name says it is unused / never loaded'
     if why and r['conf'] != 'I':
         cnt[why.split(' (')[0][:40]] = cnt.get(why.split(' (')[0][:40], 0) + 1
-        out.append(['%02x' % b, '%04x' % ad, n, 'I', (r['note'] + '; ' if r['note'] else '') + 'evidence I: ' + why + '; that something is never used rests on the absence of evidence (the Japanese convention)', TAG])
+        out.append(['%02x' % b, '%04x' % ad, n, 'I', (r['note'] + '; ' if r['note'] else '') + 'evidence I: ' + why + '; non-use cannot be proven, so the tag stays I', TAG])
 print('%s: %d names to I' % (T, len(out)), {k[:24]: v for k, v in cnt.items() if v > 1})
 if dry:
     for x in out[:40]: print('  ', x[0] + ':' + x[1], x[2])

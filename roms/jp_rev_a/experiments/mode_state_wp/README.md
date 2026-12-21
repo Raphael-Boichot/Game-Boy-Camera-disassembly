@@ -36,8 +36,8 @@ Every run's control watchpoint fired (13 to 100 writes of `0xD5CF` per run), so 
   real speed with `-headless`, between two Japanese ROMs and across the two ROMs; the project's core sends it in about 130 frames.
 * **Forced run** (`linkrx_forced_*`, `forced: true` in `runs.jsonl`): the same exchange on a copy of the Japanese ROM whose `Link_TimeoutTick` never counts down
   (`07:4ACE` `dec [hl]` -> `nop`, file offset `0x1CACE`; md5 of the copy `190b1cae5209e00d7e0a001abf07fb90`). The exchange completes (initiator `03 04 07 08 09`, responder
-  `0A 0B 0C 0B 0D 0E 0F 10 11`) and `Mode0E_State07_ExchangeBarsA`, `State0D_PickSecond`, `State0E_AbortWait2` (now `State0E_ResponderConfirmSend`: the sender's confirmation dialog,
-  A sends and B refuses with `0xEF`) and `State0F_Ready` run, each in its own state. The csv keeps the names the runs logged. `Mode0E_State05_AbortWait` was renamed for the same reason (`Mode0E_State05_InitiatorConfirmSend`, the initiator-sender's dialog: in `link_*_sender` the A pressed in it led 05 -> 06 -> 08 -> 09).
+  `0A 0B 0C 0B 0D 0E 0F 10 11`) and `Mode0E_State07_ExchangeBarsA`, `State0D_PickSecond`, `State0E_AbortWait2` (named `State0E_ResponderConfirmSend` in the listing: the sender's confirmation dialog,
+  A sends and B refuses with `0xEF`) and `State0F_Ready` run, each in its own state. The csv keeps the names the runs logged. `Mode0E_State05_AbortWait` is named `Mode0E_State05_InitiatorConfirmSend` in the listing for the same reason (the initiator-sender's dialog: in `link_*_sender` the A pressed in it led 05 -> 06 -> 08 -> 09).
 * `Mode1D_InterleaveTileRows` (`00:3249`) runs only for descriptors whose flag byte has bit 4 (`00:31B4`); only `Print_Layout3_FourPhotosRotated` (`08:656E`, 252 such
   descriptors) has them, the panorama print of the row pick (`wOpt3ToggleB` = 0). `print_pano1b` (corpus `01_fuzz_b` 1619, ends in `18:01`, then A presses with the printer
   helper) printed 4 pages and ran it 1,792 times in `1D:03`. A first attempt hung on the printer link (the helper never answered after BGB's first two packets) and is not kept.

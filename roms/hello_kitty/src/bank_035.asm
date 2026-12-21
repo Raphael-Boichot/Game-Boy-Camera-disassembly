@@ -19,10 +19,10 @@ Frame_35_4000_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Gfx_35_6A00_Mode11_StrawberryChannel_State07
-; Hello Kitty Pocket Camera: Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a
-; picture, 7 rows of 8 tiles), each named by a 3-byte record {address, bank} of the channels' piece tables
-; (`StrawberryCh_PieceRecords`; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by
-; `FrameCorner_Draw` through `Copy_PictureHalfRows`.
+; Pieces of the Strawberry Channel pictures: blocks of $380 bytes (a quarter of a picture, 7 rows of 8 tiles),
+; each named by a 3-byte record {address, bank} of the channels' piece tables (`StrawberryCh_PieceRecords`;
+; `StrawberryCh_ChannelPieceTbl` gives each channel's start) and drawn by `FrameCorner_Draw` through
+; `Copy_PictureHalfRows`.
 ; -- cross-references, generated from the code --
 ; Listed in: FrameRec_LoadMap_Tbl6AC5, FrameRec_LoadTiles_Tbl6AAD, Src_05_68D7_Mode02_TakePhotos_State01,
 ;     StrawberryCh_PieceRecords
@@ -341,8 +341,7 @@ Src_35_7BB8_Mode06_Printing_State0D::
 
 ; ================================================================================================================
 ; Leftover_35_7DDD
-; Hello Kitty Pocket Camera: Leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 131 bytes (35:7DDD-7E5F) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -371,8 +370,7 @@ Gfx_35_7E60_Mode02_TakePhotos_State01::
 
 ; ================================================================================================================
 ; Leftover_35_7EED
-; Hello Kitty Pocket Camera: Leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code
-; names. (I)
+; Leftover: 131 bytes (35:7EED-7F6F) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
