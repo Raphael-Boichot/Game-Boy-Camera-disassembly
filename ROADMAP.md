@@ -1,6 +1,6 @@
 # Roadmap: what is left, every ROM
 
-**Where it stands.** Every ROM is at L5 done; L6 is partial everywhere: it is declared done when every open item of this file is closed (the commenting pass outside the sensor code, item 16, and the checks of items 25-28); the names still tagged I were reviewed group by group and keep I where the proof is an absence of evidence (keys `names_g*` of each build's `disasm/owner_answers_<tag>.csv`); the decoded texts were checked against each ROM's own character table (docs §16.27, `tools/text_check.py`). Every open point of the documents is settled (`roms/jp_rev_a/disasm/owner_answers_jp.csv`), the real-hardware captures were checked against the findings (docs §14.10, §17.11, §18.16), and what the ROMs cannot tell is listed at the end. The levels and the status words are those of `HOWTO_NEW_ROM.md` section 0: `done` only when the level's test holds in full for that ROM, `partial` with what is left, `not started`. The **Status** column of each table must equal the Levels table of the ROM's README; `tools/check_repo_consistency.py` compares them, and the summary at the top of `README.md` too.
+**Where it stands.** Every ROM is at L5 done; L6 is partial everywhere: it is declared done when every open item of this file is closed (the commenting pass outside the sensor code, item 16, and the checks of items 25-28; item 29 is a hardware study outside the levels); the names still tagged I were reviewed group by group and keep I where the proof is an absence of evidence (keys `names_g*` of each build's `disasm/owner_answers_<tag>.csv`); the decoded texts were checked against each ROM's own character table (docs §16.27, `tools/text_check.py`). Every open point of the documents is settled (`roms/jp_rev_a/disasm/owner_answers_jp.csv`), the real-hardware captures were checked against the findings (docs §14.10, §17.11, §18.16), and what the ROMs cannot tell is listed at the end. The levels and the status words are those of `HOWTO_NEW_ROM.md` section 0: `done` only when the level's test holds in full for that ROM, `partial` with what is left, `not started`. The **Status** column of each table must equal the Levels table of the ROM's README; `tools/check_repo_consistency.py` compares them, and the summary at the top of `README.md` too.
 
 
 ## Pocket Camera (Japan) (Rev A): the reference
@@ -93,6 +93,12 @@
 
 * *Tool:* `tools/prose_lint.py`, checker line `prose`. It scans every tracked Markdown file except `source/` and `CLAUDE.md`. It flags history words ("Not done", "Not checked", "so far", "at the time", "(was N)", "withdrawn", "previous README", "was renamed", "turned out", "I found"), sentences over 80 words and paragraphs over 250 words.
 * *Rule:* every hit is fixed, or listed in `docs/prose_allow.csv` with a reason. A real limit is allowed only if it points to an item of this file or to a line of the list below. The checker fails on any other hit.
+
+**29. The calibration vector against temperature** (open; a hardware study, outside the levels).
+
+* *Question:* how do the 12 vector bytes of the factory calibration (docs §19.5, §19.6) move with the temperature of the sensor, and does the boot re-calibration (§19.7) absorb the difference in the live view?
+* *Data:* four saves calibrated at −11.5, +7.0, +16.9 and +37.2 °C, in `sensor/calibration_saves/` (its README gives the vectors).
+* *Method:* tabulate the vectors and the boot references per band with `tools/jp/calib_vector_bands.py`; compare the temperature effect with the light effect of the three `CE10245109` saves (§18.13); boot each save in the core with its sensor model at several dark-current levels, and say which bytes would change the live view.
 
 ## What the ROMs cannot tell (kept as unknowns, not open work)
 

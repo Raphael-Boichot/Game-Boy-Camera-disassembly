@@ -1,4 +1,4 @@
-# Calibration example saves (camera `CE10245109`)
+# Calibration example saves
 
 128 KB SRAM images of one camera (international ROM), each made by a **factory calibration** started from a save filled with `0xAA` (docs §8), then a power cycle (the camera formatted every slot). They hold **no photo**: the 30 slots are empty and RAM bank 0 holds only the last raw capture of the calibration (a binarized frame of sensor noise). Kept as examples; every other camera save stays out of git.
 
@@ -10,3 +10,16 @@
 | `blank_AA_128KB.sav` | none: 131,072 × `0xAA`, the starting save (rebuilt: the uploaded copy had been converted to text, every byte replaced by `EF BF BD`) | twelve `0xAA` → factory calibration at the next boot | `AA AA` | `be68df46e3cf60b559376a35f9fbb05d` |
 
 In all three calibrated saves the echo at `0x11FF2` equals the primary, both checksums are valid, and the tolerance bytes `0x04FF0-0x04FFF` stay `AA AA` (the calibration does not write them; retail saves hold `1B 13`). Analysis: docs §18.13 (vectors, band references, jitter), §8 (what the fast calibration sanity check would say), §18.15; derived table `../calib_vectors_light_CE10245109.csv` made by `tools/jp/calib_vector_bands.py`.
+
+## Calibrations at four temperatures
+
+Four more saves, each made by a factory calibration at a known temperature (hardware). They have the same layout as the three above: every slot formatted, RAM bank 0 holding the last raw capture of the calibration (a frame of sensor noise), no photo. The camera serial and the ROM are not recorded in the files. The study of the vector against temperature is `ROADMAP.md` item 29.
+
+| file | temperature | vector `0x04FF2-0x04FFD` | checksum | md5 |
+|---|---|---|---|---|
+| `calibration_temp_minus11.5C.sav` | −11.5 °C | `7D 7D 7D 7C 7A 78 76 75 74 71 67 6D` | `96 32` | `f8cf18ddafada9f4abd3bcae0f5e7661` |
+| `calibration_temp_plus07.0C.sav` | +7.0 °C | `7C 7E 7E 7E 79 78 77 76 72 70 67 6C` | `96 2E` | `aff5621199e3ec9c557c5a539cccddca` |
+| `calibration_temp_plus16.9C.sav` | +16.9 °C | `7C 7E 7E 7D 79 78 76 76 74 73 68 6B` | `99 27` | `c0bd7a041feecc150b89b9a2152470b9` |
+| `calibration_temp_plus37.2C.sav` | +37.2 °C | `7D 7D 7D 7C 7A 79 78 75 74 72 68 68` | `96 2C` | `269dc35ac03abb2a3a3c1ff70aa5b2d1` |
+
+In all four the echo at `0x11FF2` equals the primary, both checksums are valid, and the tolerance bytes are `AA AA` (C, `tools/jp/calib_vector_bands.py`).
