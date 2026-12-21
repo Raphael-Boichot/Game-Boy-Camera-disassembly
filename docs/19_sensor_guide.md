@@ -689,6 +689,7 @@ The model uses all the information available on the sensor, with the M64283FP da
 | input referral | the curve divided by 10 (it is plotted at G = 4) | datasheet (its gain condition) | 19.12 |
 | exposure | C x 16 / 1,048,576 s (15.26 µs a step) | measured (bus timing, real captures) and Pan Docs; datasheet 16 µs | §18.2, §18.16, §21.4 |
 | capture time | 32,441 + 16 C machine cycles, + 512 when N = 0 | measured (logic-analyser captures) | §18.16; `sensor/real_datalogs_check.txt` |
+| live-view frame rate | 8.53 to 0.93 captures per second: one capture every 7 LCD frames (117.2 ms) from C = 0x0010 to about 0x0E60 (56 ms), then whole frames more, about ceil((64,200 + 16 C) / 17,556), up to 64 frames (1.072 s) at C = 0xFFFF | measured (the start times of 1,999 consecutive live-view captures of two real cameras); the formula fitted on them (382 of the 387 periods above 7 frames) | §18.16; `sensor/real_datalogs_captures.csv` |
 | gain | 14.0-51.5 dB by gain index, + 6 dB with G4 | datasheet (M64282FP) | §18.2 |
 | edge modes and ratio α | H, V, 2-D kernels (P + α(2P − W − E) ...), α = 50-500 % | datasheet (M64282FP) | §18.2 |
 | offset O | sign + 5 bits, 32 mV a step | datasheet (M64282FP), consistent with the recorded searches | §18.2, §18.3 |
