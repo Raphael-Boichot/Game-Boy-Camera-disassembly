@@ -161,6 +161,22 @@ To hear one in the game, make the main menu play it: change its entry in the son
 | [`0F:7C21`](../roms/hello_kitty/assets/unlisted_songs/unlisted_song_0F_7C21.mp3) | 2 | 16.1 s | `0x21 0x7C` | `217-33A-F73` + `7C7-34A-80F` |
 | [`0F:7D01`](../roms/hello_kitty/assets/unlisted_songs/unlisted_song_0F_7D01.mp3) | 2 | 9.6 s | `0x01 0x7D` | `017-33A-F73` + `7D7-34A-80F` |
 
+*A patch for the dither tables* (code, core and BGB, C; not tried on hardware). The camera screens of this ROM take the "Low Light" dither table at every light (on every recorded camera), because the gain code that selects the table is lost in a far call ([§19.9](19_sensor_guide.md)). The two tables themselves are intact and equal to the Japanese ones. The patch gives the gain code back, and the ROM then chooses its table as the Japanese ROM does.
+
+Apply the IPS file [`hello_kitty_dither_fix.ips`](../roms/hello_kitty/patches/hello_kitty_dither_fix.ips) to a copy of the dump (md5 `0a323bddc4f0159cea76cf44ed0c1a3c`), or write the same bytes with a hex editor:
+
+| File offset | Old bytes | New bytes | What it does |
+|---|---|---|---|
+| `0x109F3` | `0xF8 0x4C` | `0xF0 0x7F` | the call of `Cam_BuildDitherMatrix_Far` (`04:49F2`) goes to `04:7FF0` |
+| `0x13FF0` | `0x00 0x00 0x00 0x00` | `0x47 0xC3 0xF8 0x4C` | in the free end of the bank: copy the gain code from A to B, then jump to `Cam_BuildDitherMatrix` |
+| `0x0014E` | `0x00 0x29` | `0x02 0xA2` | the global checksum (optional: the console does not check it) |
+
+The patched ROM has the md5 `7674ddb4f2bd0aefbe9184fc34e66636`. Photos already saved do not change.
+
+![The same scene at five lights: Japanese ROM, Hello Kitty, Hello Kitty with the patch](../roms/hello_kitty/patches/dither_fix_comparison.png)
+
+*Figure (C for the tables chosen, core; I for the look of the pictures, the sensor model).* One drawn scene at five lights, each ROM with its own auto-exposure. The patched ROM takes the table of the Japanese ROM at each light, and at most 1 % of the pixels differ from its picture; without the patch it is up to 30 %. In BGB the camera screen runs as before, and the table follows the gain code.
+
 ### Pocket Camera Prototype (Japan) ("DEBAGAME")
 
 **Unused assets** (`tools/proto_unused_sheet.py`; every unused block in [`assets/unused_proto.csv`](../roms/prototype_debagame/assets/unused_proto.csv); every text in clear, source, listings and PC memory strings, in [`assets/text_sections_proto.csv`](../roms/prototype_debagame/assets/text_sections_proto.csv)): the graphics documented by [TCRF](https://tcrf.net/Proto:Game_Boy_Camera) (fourteen pictures, the NEO logo, the editor UI, the arrow cursor), located byte-exact and named `Unused_TCRF_*`, and what this project found besides them.

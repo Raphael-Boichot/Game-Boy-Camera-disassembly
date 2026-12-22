@@ -647,6 +647,8 @@ Its camera screens (taking photos, mode `0x02`; the name card's photo field, `0x
 
 Probable source of the error (I): the call sites kept the Japanese `ld b, a`, written for a far call that takes the bank in A, while Hello Kitty's far call takes it in B.
 
+A tested patch of six bytes that restores the choice of the table is in [Unused content and trivia](unused_and_trivia.md), Hello Kitty (C, core and BGB).
+
 In BGB the taking-photos screen calls `Cam_BuildDitherMatrix` every frame with B = 4 (98 of its 102 calls in a 300-frame live view). The Japanese ROM builds the matrix only at the start and at the register-set switches, with the gain code. In the core with the sensor model (G = 0, G2 = 4) the first threshold is table B's `0x8C` in register sets 0 to 4, where the Japanese ROM has table A's `0x89` in register sets 0, 1, 3 and 4 (C, BGB and core; BGB's picture makes the gain probe end on G = 3, G2 = 5, so its matrix there is table A).
 
 Table B spreads the thresholds wider (row 8: `0x8C 0x98 0xAC 0xEB` against `0x89 0x92 0xA2 0xD2`), which gives a flatter picture outside register set 2; the Hello Kitty pictures show a lower contrast than the retail ROM's on the same real camera (hardware).

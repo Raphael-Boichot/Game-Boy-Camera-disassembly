@@ -25,6 +25,7 @@ MD5 `0a323bddc4f0159cea76cf44ed0c1a3c`, 1 MiB, cartridge type `0xFC` (Pocket Cam
 | `wram/`, `sram/` | the WRAM / HRAM access table and `INDEX.md`; the SRAM access table, the hand map `sram_map_kitty.csv` and its check on saves `sram_saves_kitty.csv` |
 | `assets/` | copy sites, per-bank layout, layout kind evidence, the unused-asset tables and pictures |
 | `screens/` | BGB captures (screen tree, print frames, errors, lenses, stamps, channels, puzzles, SGB border) |
+| `patches/` | an IPS patch that restores the choice of the dither table ([hex edits](../../docs/unused_and_trivia.md)) |
 | `intake/` | L0: header, per-bank comparison with the four other ROMs, no-symbol round trip |
 
 The pipelines and commands are in [`SETUP.md`](../../SETUP.md) (the Hello Kitty items); `tools/regen.py --kitty` reruns all of them in order. Engine conventions for reading the listing: the docstring of `tools/kitty_trace.py`.
