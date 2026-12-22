@@ -77,7 +77,7 @@ A hit is fixed, or listed in `docs/prose_allow.csv` with its reason. A real limi
 ## What stays out of the repository
 
 * ROM images (above), and the source material in `source/` stays as it is.
-* Save files: they hold photos (the exceptions, which hold no photo: `sensor/calibration_saves/`, `sensor/recordings/camera1_2024/`, `research/Glitch_festival/ACE_SRAM_POC/`). Save files lent for one analysis are described in words, never stored.
+* Save files: they hold photos (the exceptions, which hold no photo: `sensor/calibration_saves/`, `sensor/recordings/camera1_2024/`, `research/Glitch_festival/ACE_SRAM_POC/`, `research/Glitch_festival/ACE_SRAM_DEMO/`). Save files lent for one analysis are described in words, never stored.
 * Photos of people taken with real cameras, and anything derived from them that shows them (numbers derived from them are fine).
 * TCRF content: the repository links to the TCRF pages, it does not copy them (`tcrf_check/TCRF_SOURCES.md`).
 

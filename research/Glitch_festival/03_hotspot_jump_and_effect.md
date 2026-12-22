@@ -86,8 +86,9 @@ save bytes being read some other way.
 
 So entry 03 is not only a crash: a crafted but fully valid save, reached by normal play, gives **controlled code execution from SRAM**
 — the first ACE of the festival. What stays unproven: a run on real hardware (only BGB and the core's mapper model were used; the
-core's `rd()` returns SRAM without testing `ramen`, its `wr()` gates writes on `ramen == $0A`, `coverage/src/gbcov.c`), and a useful
-unrestricted payload — this is a minimal diagnostic primitive, not a finished exploit.
+core's `rd()` returns SRAM without testing `ramen`, its `wr()` gates writes on `ramen == $0A`, `coverage/src/gbcov.c`).
+The probe is a minimal diagnostic; [`ACE_SRAM_DEMO/`](ACE_SRAM_DEMO/README.md) runs a larger program, a graphic demo of about 6 KB, by the
+same jump on the Japanese, international and Gold ROMs.
 
 ## Outside this study
 

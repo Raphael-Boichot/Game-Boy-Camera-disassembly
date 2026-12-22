@@ -4,7 +4,7 @@ The goal: find conditions to make the Game Boy Camera crash from inputs or parti
 
 Result: crashes of every kind from a crafted save (entry 03), and — confirmed in BGB — **arbitrary code execution from SRAM**:
 the out-of-range hot-spot EFFECT dispatch can be made to jump into the camera's own battery SRAM and run chosen instructions
-(entry 03, `ACE_SRAM_POC/`). Every glitch is reached by a fully valid save and normal play.
+(entry 03, `ACE_SRAM_POC/`). [`ACE_SRAM_DEMO/`](ACE_SRAM_DEMO/README.md) uses it to run a small graphic demo from a save. Every glitch is reached by a fully valid save and normal play.
 
 ## Threat model
 
@@ -20,7 +20,7 @@ that the ROM writes or accepts in SRAM but that it never range-checks when it re
 
 Rules: a glitch save must pass the ROM's own checks (`Magic` + checksums), otherwise the boot reformats the block and nothing happens;
 every save is built from a synthetic camera (no real photo, no real picture); BGB is the judge for screens, the core is used only where
-BGB cannot run (said in the entry). The saves of the runs, BMPs and per-run files stay out of git (the three photo-free saves of `ACE_SRAM_POC/` are kept): every result is rebuilt by the commands below.
+BGB cannot run (said in the entry). The saves of the runs, BMPs and per-run files stay out of git (the photo-free saves of `ACE_SRAM_POC/` and `ACE_SRAM_DEMO/` are kept): every result is rebuilt by the commands below.
 
 **Start here: [`HOW_TO_TRIGGER.md`](HOW_TO_TRIGGER.md)** — every glitch with the bytes to change, the buttons to press and what you see,
 plus `tools/make_glitch_saves.py`, which builds one ready-to-play save per glitch from any save.
