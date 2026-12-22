@@ -384,21 +384,12 @@ What the camera does (C, hardware): with the dark calibration the camera behaves
 
 * **Only byte 11 follows the temperature clearly (C).** It is the positive image at G = 10, whose offset is found with the longest exposure of the factory calibration (500 ms). It falls at every step, by 5 units over 48.7 °C, about 1 unit per 10 °C.
 * The eleven other bytes move by 3 units at most, without a clear trend.
-* **The dark current explains byte 11 (I).** In the core's sensor model, a factory calibration in the dark with more dark current lowers byte 11 first: `6D` at 0.010 V/s, `6A` at 0.011, `67` at 0.013. Bytes 0-7 stay within 1 unit in the same range (same CSV, rows `factory`).
-* The implied change of dark current is about 25 % over the whole range. That is small for a silicon sensor, and these calibrations cannot say why: the temperature of the chip itself was not recorded.
-
-**What a vector made at another temperature costs (core, sensor model).** Each vector was booted with the lens covered (same CSV, rows `boot`):
-
-| vector made at | offsets of register sets 0-4 after the boot |
-|---|---|
-| −11.5 °C | `22 21 21 21 25` |
-| +7.0 °C | `21 20 20 21 25` |
-| +16.9 °C | `21 20 21 22 24` |
-| +37.2 °C | `22 21 21 22 23` |
-
-* Register sets 0-3 move by one offset step at most. Register set 4, used in the darkest scenes, moves by two steps (64 mV) between the extremes.
-* The light effect above is far larger: 61 to 89 units between neighbouring register sets, against 5 units here. A calibration at any of these temperatures gives a usable vector; a calibration in light does not.
-* **The boot does not measure the dark current.** Its searches use a 0.244 ms exposure, and the five offsets stay the same in the model for a dark current from 0 to 0.044 V/s. The dark current adds to the picture only at the long exposures, and the factory vector holds the only correction for it, made at the temperature of the factory calibration (I).
+* **The calibration is not sensitive to temperature in practice (C for the numbers, I for the verdict).** Three comparisons, all with hardware or ROM values:
+  * *The camera's own limits.* The fast calibration sanity check accepts a difference of 27 units on byte 10 and 19 on byte 11 (§8, the tolerance bytes `1B 13`). The largest differences here are 1 and 5.
+  * *Light.* The calibrations in light above separate neighbouring register sets by 61 to 89 units, and byte 0 falls from `7E` to `27`.
+  * *Another camera.* The dark vectors of camera 1 and `CE10245109` differ by 18 units on byte 10 (`79` against `67`).
+* **What it means for a recalibration (I).** A temperature change alone is no reason to recalibrate, and the room temperature on the day does not matter. Darkness does. By the zeroed-vector session above (4 units moved the offset by 2 steps), the 5 units of byte 11 are worth 2 to 3 offset steps, on register set 4 only, the one of the darkest scenes.
+* *Limit.* There is one calibration per temperature, so the spread between two calibrations at the same temperature is unknown. The temperatures are those of the place.
 
 **The vector of camera 1 (C).** `Calibration_procedure.sav` (vector and checksums all `0xAA`) and `Calibrated_Camera.sav` are the same camera before and after: `7E 7D 7D 80 7D 7C 7D 7B 7C 7B 79 6A`, checksums `0xD0 0x10` (Σ + `0x0D`, XOR + `0x23`), both copies equal; the two tolerance bytes `0xAFF0-0xAFF1` stay `0xAA` (the calibration does not write them; retail saves hold `0x1B 0x13`). 11 of 12 bytes are within ±1 of the prediction made from the scan lengths (18.5); byte 3 is off by 2.
 

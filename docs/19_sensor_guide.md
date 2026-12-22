@@ -334,19 +334,19 @@ static uint8_t record_ok(volatile const uint8_t *p) {
 
 Camera 1's vector: `7E 7D 7D 80 | 7D 7C 7D 7B 7C 7B 79 | 6A` (C, hardware; §18.13). The bytes differ by register set because each register set has its own dark level; bytes 10 and 11 (the two highest gains, labelled GAIN8 and GAINA on the sanity-check screen) are the ones the sanity check compares.
 
-**Examples: one real camera calibrated at four temperatures (C, hardware; §18.13).** The same camera ran its factory calibration in a freezer, outdoors, in a room and on a radiator, each time from a save filled with `0xAA`. The 12 bytes are what the camera stored. The saves are in `sensor/calibration_saves/`. Only the last column is not a camera measurement: it is what the boot re-calibration (§19.7) finds with that vector in the core's sensor model, lens covered.
+**Examples: one real camera calibrated at four temperatures (C, hardware; §18.13).** The same camera ran its factory calibration in a freezer, outdoors, in a room and on a radiator, each time from a save filled with `0xAA`. The 12 bytes are what the camera stored. The saves are in `sensor/calibration_saves/`.
 
-| temperature | bytes 0-3 (H-edge, E = 0) | bytes 4-10 (H-edge, E = 2) | byte 11 (positive, G = 10) | boot offsets O, register sets 0-4 |
-|---|---|---|---|---|
-| −11.5 °C, in a freezer | `7D 7D 7D 7C` | `7A 78 76 75 74 71 67` | **`6D`** | `22 21 21 21 25` |
-| +7.0 °C, outdoors | `7C 7E 7E 7E` | `79 78 77 76 72 70 67` | **`6C`** | `21 20 20 21 25` |
-| +16.9 °C, in a room | `7C 7E 7E 7D` | `79 78 76 76 74 73 68` | **`6B`** | `21 20 21 22 24` |
-| +37.2 °C, on a radiator | `7D 7D 7D 7C` | `7A 79 78 75 74 72 68` | **`68`** | `22 21 21 22 23` |
+| temperature | bytes 0-3 (H-edge, E = 0) | bytes 4-10 (H-edge, E = 2) | byte 11 (positive, G = 10) |
+|---|---|---|---|
+| −11.5 °C, in a freezer | `7D 7D 7D 7C` | `7A 78 76 75 74 71 67` | **`6D`** |
+| +7.0 °C, outdoors | `7C 7E 7E 7E` | `79 78 77 76 72 70 67` | **`6C`** |
+| +16.9 °C, in a room | `7C 7E 7E 7D` | `79 78 76 76 74 73 68` | **`6B`** |
+| +37.2 °C, on a radiator | `7D 7D 7D 7C` | `7A 79 78 75 74 72 68` | **`68`** |
 
 * Only byte 11 clearly follows the temperature: about one unit less per 10 °C. The other bytes move by 3 units at most, without a clear trend.
-* Its offset is found with the longest exposure of the factory calibration (500 ms), where the dark current counts most (I).
-* The cost is small: the offset of register set 4 moves by two steps (64 mV) between the extremes, the others by one step at most.
-* Light during the calibration does far more harm: it separates neighbouring register sets by 61 to 89 units (§18.13).
+* **The factory calibration is barely sensitive to temperature (C).** The sanity check of the camera (§19.6) accepts a difference of 19 units on byte 11 and 27 on byte 10. Over 48.7 °C they move by 5 and 1.
+* **So recalibrating a camera is not critical as far as temperature goes (I).** The vector it left the factory with stays good from a freezer to a radiator, and a new calibration can be made at any of these temperatures.
+* **Darkness is what matters (C, hardware).** A calibration in light separates neighbouring register sets by 61 to 89 units, and the live view then jitters (§18.13).
 
 **So the reference thresholds change slowly, the offsets at every power-on (I):** the 12 bytes are written once, at the factory; the offsets are found again at each start against them.
 
@@ -488,9 +488,7 @@ void boot_recalibration(const uint8_t vec[12]) {
 
 **What the recordings show (C, hardware; §18.13).** Both real cameras run each register set at its own offset, found by its boot search: camera 1 `0xA2 0xA3 0xA5 0xA9 0xA5`, camera 2 `0xA9 0xA9 0xAB 0xAF 0xA7`. The values differ per unit, the pattern does not: higher gain, higher offset; the positive mode lower. A changed reference moves its register set's offset: with camera 1's vector zeroed, the camera falls back to the default vector, whose byte 10 is `0x7D` instead of `0x79`, and register set 3 then ran at `0xAB` instead of `0xA9`, the other four unchanged.
 
-**Why every power-on (I).** The references are fixed; the output of the sensor can drift (supply, ageing, the electronics with temperature). Re-finding the offsets against the reference thresholds keeps black where the matrix expects it, on both sides of every register-set switch. That is the point of the whole mechanism: one offset per register set, so that the picture passes from one register set to the next without a visible jump (consistent with every C fact here).
-
-**What it cannot correct (I, the sensor model; §18.13).** The searches use a 0.244 ms exposure, too short for the dark current to count. The extra dark signal of a warm sensor at long exposures stays in the picture.
+**Why every power-on (I).** The references are fixed; the output of the sensor can drift (supply, ageing, temperature). Re-finding the offsets against the reference thresholds keeps black where the matrix expects it, on both sides of every register-set switch. That is the point of the whole mechanism: one offset per register set, so that the picture passes from one register set to the next without a visible jump (consistent with every C fact here).
 
 **Light during the boot (I, the sensor model; §19.12).** The boot runs in the player's light (players have no other choice), and its 12 test pixels see the scene. In the model, with the lens and an 18 % grey scene, the five offsets are unchanged in a room at 300 lx (3 to 22 lx at the sensor face, LED or incandescent), one moves by one step by a window in daylight (26 lx), all move outdoors under an overcast sky (260 lx), and in direct sun three searches have to lower V. A camera started in strong light gets wrong offsets until its next power-on.
 
