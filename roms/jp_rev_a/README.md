@@ -12,7 +12,7 @@ MD5 `fdcfe686cf4df461e870b6e53b2b5a8b`, 1 MiB, MBC: MAC-GBD (camera cartridge). 
 | L3 | done | `disasm/sym_names_jp.csv`: <!--f:jp.names-->5,351 names, C <!--f:jp.names.C-->5,264 / I <!--f:jp.names.I-->87 (the I names all settled as unused, evidence I: `disasm/sym_settled_unused_jp.csv`), 0 doubts (`disasm/sym_unconclusive_jp.csv`) |
 | L4 | done | `disasm/ram_names_jp.csv`, the constant tables; `wram/` |
 | L5 | done | `src/`, `make check` |
-| L6 | done | the name / comment character set (`disasm/charset_jp.csv`); docs §1.3; its decoded texts checked against its own table (`tools/text_check.py`, docs §16.27); every routine of the source tree has its comment (<!--f:jp.comments.header-->2509 headers), and the steps of the longer routines (at least 13 instructions) are commented (<!--f:jp.comments.step-->4506 step comments; docs §1.4) |
+| L6 | partial: 2 open items (`ROADMAP.md`, items 34 and 35) | the name / comment character set (`disasm/charset_jp.csv`); docs §1.3; its decoded texts checked against its own table (`tools/text_check.py`, docs §16.27); every routine of the source tree has its comment (<!--f:jp.comments.header-->2509 headers), and the steps of the longer routines (at least 13 instructions) are commented (<!--f:jp.comments.step-->4506 step comments; docs §1.4) |
 
 | Path | What it is |
 |---|---|

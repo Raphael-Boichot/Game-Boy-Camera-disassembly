@@ -22,10 +22,10 @@ So, here is the project. Like all my previous work, it will be improved step by 
 
 | ROM | Folder | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|---|---|
-| Pocket Camera (Japan) (Rev A) (SGB Enhanced) | [`roms/jp_rev_a/`](roms/jp_rev_a/) | done | done | done | done | done | done | done |
+| Pocket Camera (Japan) (Rev A) (SGB Enhanced) | [`roms/jp_rev_a/`](roms/jp_rev_a/) | done | done | done | done | done | done | partial |
 | Game Boy Camera (USA, Europe) (SGB Enhanced) | [`roms/us_eu/`](roms/us_eu/) | done | done | done | done | done | done | done |
 | Game Boy Camera Gold (USA) (SGB Enhanced) | [`roms/gold/`](roms/gold/) | done | done | done | done | done | done | done |
-| Pocket Camera (Hello Kitty) (prototype) | [`roms/hello_kitty/`](roms/hello_kitty/) | done | done | done | done | done | done | done |
+| Pocket Camera (Hello Kitty) (prototype) | [`roms/hello_kitty/`](roms/hello_kitty/) | done | done | done | done | done | done | partial |
 | Pocket Camera Prototype (Japan) ("DEBAGAME") | [`roms/prototype_debagame/`](roms/prototype_debagame/) | done | done | done | done | done | done | done |
 
 **The ROMs' hashes** (the files the trees rebuild byte-exact):

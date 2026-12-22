@@ -1312,7 +1312,7 @@ The first list gives facts that cross several of the tables above. The second gi
 * **Sound editor leftovers**: the last inferred roles of section 3 (the performer bounce counter `0xD896`, the animator finished flags `0xD8AF`, `0xD8BA-0xD8BE`, `0xD8C1-0xD8C3`, `0xD905`, `0xD91B-0xD91D`, `0xD9D4`) are C from their code (§2.13; BGB never touched `0xD8BA` and `0xD8C3`, the others ran); the performer sprite sheet is shared with mode `0x20` (`5:7ABC` and `5:4F15` both add `00/48/90` to `0xFFBA`).
 * `0xDA5B-0xDA5E` (tag owner ID): no proven reader (BGB: 12 writes in modes `0x09`, `0x0A`, `0x1C`, no read).
 
-**Unknown (not open work)**
+**Unknown (`ROADMAP.md`, item 34)**
 
 * **Stack depth (?).** The stack starts at `0xDFFE`; `0xDE00` is the bottom of the area reserved here, not a measured limit.
 * **Extent of three buffers (?).** The bank 9 scroll buffer `0xC018` (`0x3C0` bytes reserved), the motion paths `0xCE00` of bank 7 (steps per path) and the patch list `0xC800` of bank 0 (records of 5 bytes): the formats are traced, the largest size used is not.
