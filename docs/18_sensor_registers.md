@@ -373,14 +373,14 @@ What the bytes show (C): all three records have valid checksums and an equal ech
 
 What the camera does (C, hardware): with the dark calibration the camera behaves normally; with the intense-light or the varying-light calibration, photos in changing light show **violent jittering**. This is the spoiled-vector case described below, now with known bytes. Mechanism (I, from §18.4 and §18.6): each boot finds for each register set the offset that puts the black level at that register set's reference, so the black points of neighbouring register sets differ by about half an offset step per reference unit (the zeroed-vector session: +4 → +2 steps). The dark record steps by 1-12 units between register sets, the light records by 61-89 units, about 30-45 offset steps (1-1.4 V at 32 mV, more than the 5-bit range of O can follow): the picture jumps far beyond the hysteresis of the register-set switch at those boundaries, so the next metering crosses back and the loop flips between the two register sets. The probe gain chosen at boot (light dependent, §18.4) selects other slots but keeps steps of 30-90 units for the light records. Like every vector, these stay until the next calibration: a camera calibrated in the light keeps jittering until it is calibrated again from a blank record in the dark.
 
-**Four calibrations at four temperatures (C, hardware).** A camera was calibrated at −11.5, +7.0, +16.9 and +37.2 °C, each time from a save filled with `0xAA` (`sensor/calibration_saves/`, `calibration_temp_*.sav`). All four records are valid. The table is part of `sensor/calib_vectors_temperature.csv`, written by `tools/jp/calib_temperature.py`.
+**Four calibrations at four temperatures (C, hardware).** The same real camera was calibrated in a freezer, outdoors, in a room and on a radiator, each time from a save filled with `0xAA` (`sensor/calibration_saves/`, `calibration_temp_*.sav`). All four records are valid. The table is part of `sensor/calib_vectors_temperature.csv`, written by `tools/jp/calib_temperature.py`.
 
 | temperature | slots 0-3 (H-edge, E = 0) | slots 4-10 (H-edge, E = 2) | slot 11 (positive) | register-set references 0-4 (probe gain 0) |
 |---|---|---|---|---|
-| −11.5 °C | `7D 7D 7D 7C` | `7A 78 76 75 74 71 67` | `6D` | `7D 7A 74 67 6D` |
-| +7.0 °C | `7C 7E 7E 7E` | `79 78 77 76 72 70 67` | `6C` | `7C 79 72 67 6C` |
-| +16.9 °C | `7C 7E 7E 7D` | `79 78 76 76 74 73 68` | `6B` | `7C 79 74 68 6B` |
-| +37.2 °C | `7D 7D 7D 7C` | `7A 79 78 75 74 72 68` | `68` | `7D 7A 74 68 68` |
+| −11.5 °C, in a freezer | `7D 7D 7D 7C` | `7A 78 76 75 74 71 67` | `6D` | `7D 7A 74 67 6D` |
+| +7.0 °C, outdoors | `7C 7E 7E 7E` | `79 78 77 76 72 70 67` | `6C` | `7C 79 72 67 6C` |
+| +16.9 °C, in a room | `7C 7E 7E 7D` | `79 78 76 76 74 73 68` | `6B` | `7C 79 74 68 6B` |
+| +37.2 °C, on a radiator | `7D 7D 7D 7C` | `7A 79 78 75 74 72 68` | `68` | `7D 7A 74 68 68` |
 
 * **Only byte 11 follows the temperature clearly (C).** It is the positive image at G = 10, whose offset is found with the longest exposure of the factory calibration (500 ms). It falls at every step, by 5 units over 48.7 °C, about 1 unit per 10 °C.
 * The eleven other bytes move by 3 units at most, without a clear trend.

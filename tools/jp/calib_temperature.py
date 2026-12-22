@@ -3,7 +3,8 @@
 
   tools/jp/calib_temperature.py JP.gb [--out sensor/calib_vectors_temperature.csv]
 
-Input: the four saves sensor/calibration_saves/calibration_temp_*.sav (factory calibrations of a real camera at known temperatures).
+Input: the four saves sensor/calibration_saves/calibration_temp_*.sav (factory calibrations of one real camera in a freezer, outdoors, in a
+room and on a radiator).
 1. Vector: the twelve bytes of each save, their slope against the temperature (least squares, units per 10 degrees C) and the largest
    residual from that line.
 2. Boot: each vector booted in the core with its sensor model, lens covered, for several dark currents (volts per second: 0.011 is the
