@@ -9,7 +9,7 @@
 | `CE10245109_calibration_in_varying_light.sav` | in light that changed during the run (jittering) | `27 2B 4D 7D 77 74 5D 6D 66 49 BC B3` | `FC 52` | `39ce49baeda7c4249b83f499c1cb3f11` |
 | `blank_AA_128KB.sav` | none: 131,072 × `0xAA`, the starting save (rebuilt: the uploaded copy had been converted to text, every byte replaced by `EF BF BD`) | twelve `0xAA` → factory calibration at the next boot | `AA AA` | `be68df46e3cf60b559376a35f9fbb05d` |
 
-In all three calibrated saves the echo at `0x11FF2` equals the primary, both checksums are valid, and the tolerance bytes `0x04FF0-0x04FFF` stay `AA AA` (the calibration does not write them; retail saves hold `1B 13`). Analysis: docs §18.13 (vectors, band references, jitter), §8 (what the fast calibration sanity check would say), §18.15; derived table `../calib_vectors_light_CE10245109.csv` made by `tools/jp/calib_vector_bands.py`.
+In all three calibrated saves the echo at `0x11FF2` equals the primary, both checksums are valid, and the tolerance bytes `0x04FF0-0x04FF1` stay `AA AA` (the calibration does not write them; retail saves hold `1B 13`). Analysis: docs §18.13 (vectors, band references, jitter), §8 (what the fast calibration sanity check would say), §18.15; derived table `../calib_vectors_light_CE10245109.csv` made by `tools/jp/calib_vector_bands.py`.
 
 ## Calibrations at four temperatures
 

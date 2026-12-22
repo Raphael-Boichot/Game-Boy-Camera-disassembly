@@ -12,7 +12,7 @@ SECTION "ROM Bank $022", ROMX[$4000], BANK[$22]
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 3 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 3 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_22_4000_CreditsGirlFrame03::
     INCBIN "data/bank_22/Gfx_22_4000_CreditsGirlFrame03.2bpp" ; $4000, 1280 bytes
@@ -26,7 +26,7 @@ Gfx_22_4000_CreditsGirlFrame03::
 ; Listed in: Credits_NishimuraDanceFrameTbl
 ; ================================================================================================================
 ; C: frame 0 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
-; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5145 (4 records, 8
+; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5238 (4 records, 8
 ; frames each), 0x470 bytes copied to $9000 by Mode08_State17_CreditsDancingMan
 Gfx_22_4500_CreditsNishimuraDanceFrame00::
     INCBIN "data/bank_22/Gfx_22_4500_CreditsNishimuraDanceFrame00.2bpp" ; $4500, 1136 bytes
@@ -39,7 +39,7 @@ Gfx_22_4500_CreditsNishimuraDanceFrame00::
 ; Listed in: Credits_NishimuraDanceFrameTbl
 ; ================================================================================================================
 ; C: frame 1 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
-; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5145 (4 records, 8
+; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5238 (4 records, 8
 ; frames each), 0x470 bytes copied to $9000 by Mode08_State17_CreditsDancingMan
 Gfx_22_4970_CreditsNishimuraDanceFrame01::
     INCBIN "data/bank_22/Gfx_22_4970_CreditsNishimuraDanceFrame01.2bpp" ; $4970, 1136 bytes
@@ -51,7 +51,7 @@ Gfx_22_4970_CreditsNishimuraDanceFrame01::
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 10 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 10 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_22_4DE0_CreditsGirlFrame10::
     INCBIN "data/bank_22/Gfx_22_4DE0_CreditsGirlFrame10.2bpp" ; $4DE0, 1280 bytes
@@ -63,7 +63,7 @@ Gfx_22_4DE0_CreditsGirlFrame10::
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 2 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 2 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_22_5240_CreditsGirlFrame02_Part52E0::
     INCBIN "data/bank_22/Gfx_22_5240_CreditsGirlFrame02_Part52E0.2bpp" ; $52E0, 1120 bytes
@@ -75,7 +75,7 @@ Gfx_22_5240_CreditsGirlFrame02_Part52E0::
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 7 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 7 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_22_56A0_CreditsGirlFrame07_Part5740::
     INCBIN "data/bank_22/Gfx_22_56A0_CreditsGirlFrame07_Part5740.2bpp" ; $5740, 1120 bytes
@@ -86,7 +86,7 @@ Gfx_22_56A0_CreditsGirlFrame07_Part5740::
 ; Data: 2bpp tiles, 58 tiles (928 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: frame 11 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 11 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_22_5B00_CreditsGirlFrame11_Part5BA0::
     INCBIN "data/bank_22/Gfx_22_5B00_CreditsGirlFrame11_Part5BA0.2bpp" ; $5BA0, 928 bytes
@@ -228,7 +228,7 @@ Map_22_6DE0_Mode12_State06_ToolsOpen::
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 8 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 8 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_22_6F40_CreditsGirlFrame08::
     INCBIN "data/bank_22/Gfx_22_6F40_CreditsGirlFrame08.2bpp" ; $6F40, 1024 bytes
@@ -244,7 +244,7 @@ Gfx_22_6F40_CreditsGirlFrame08::
 ; ================================================================================================================
 ; C: far pointer loaded by Mode21_State02_RaceSceneInit, Mode21_State0B_ResultSetup (ld a,BANK; ld hl,ADDR; call
 ; banked copy/far call). L3 pass: read in BGB in 1 replay(s), modes 08 (states 08:15), not only by the consumer the
-; name gives: a shared asset or table; first organic loader in the core: 09:619F
+; name gives: a shared asset or table; first organic loader in the core: 09:6222
 Map_22_7340_Mode21_State02_RaceSceneInit::
     INCBIN "data/bank_22/Map_22_7340_Mode21_State02_RaceSceneInit.tilemap" ; $7340, 256 bytes
 
@@ -293,7 +293,7 @@ Map_22_7B40_Mode1F_State04_PerformanceSetup::
 ; Address taken by: SpaceFever_LoadHudTiles
 ; ================================================================================================================
 ; C: 6 rows x 10 tile ids taken with a row stride of 32 (192 bytes to the end of the bank): SpaceFever_LoadHudTiles
-; (07:67E3) does ld a,$22 / ld hl,$7F40 / ld de,$98C9 / ld b,6 / call SpaceFever_CopyTextRows (10 tiles per row, both
+; (07:67A5) does ld a,$22 / ld hl,$7F40 / ld de,$98C9 / ld b,6 / call SpaceFever_CopyTextRows (10 tiles per row, both
 ; pointers advance by $20); the coverage run read exactly the first 10 ...
 Map_22_7F40_SpaceFever_LoadHudTiles::
     INCBIN "data/bank_22/Map_22_7F40_SpaceFever_LoadHudTiles.tilemap" ; $7F40, 192 bytes

@@ -191,8 +191,8 @@ The effect byte picks a transition routine from a table of 17 (`$FF`, `$00-$0F`)
 | `$1C $1D $1E $38 $39 $3A $4C $4D $4E` | hard crash in the echo-RAM / OAM area (`$F405`, `$F539`) |
 | `$2B $30 $52 $57 $60` | hard crash in video RAM |
 | `03_effect_13_hang.sav` (`$13`, also `$1B $29 $37 $4B $62 $77 $7A`) | the transition **never ends**: the photo stays, the game is stuck |
-| `03_effect_20_mode3D.sav` (`$20`) | the game's **mode byte becomes `$3D`** (the game has 30 modes, `$00-$1D`) |
-| `03_effect_2C_mode20.sav` (`$2C`, `$53`) | mode **`$20`** (no such mode), garbled screen |
+| `03_effect_20_mode3D.sav` (`$20`) | the game's **mode byte becomes `$3D`** (the mode table has 34 entries, `$00-$21`) |
+| `03_effect_2C_mode20.sav` (`$2C`, `$53`) | mode **`$20`** (a real mode, entered in a state it does not have), garbled screen |
 | `$16 $33 $46` | garbled screen, the viewer still runs |
 | `$17 $47` | back to the PICTRIP photo grid |
 | `$1F $22 $27 …` (27 values) | nothing: the stray routine returns, no transition |

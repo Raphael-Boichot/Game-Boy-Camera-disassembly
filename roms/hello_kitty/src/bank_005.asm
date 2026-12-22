@@ -2363,7 +2363,7 @@ TakePhotos_LoadFrameTiles_Tbl4D21::
 ; ================================================================================================================
 ; C: the tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by
 ; A; first run in mode $02 state $01 (camera view); runs on its screen (02:01) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_LoadFrameTiles::
     push af                                       ; $4DC1
     ld a, [wLensSel]                              ; $4DC2
@@ -2454,7 +2454,7 @@ TakePhotos_PlaceFrameObjects_Tbl4E10::
 ; Reads: wLensSel
 ; ================================================================================================================
 ; C: up to four objects (05:5F6B, 5F72, 5F79) at the positions of record 05:4E10 + 8 x [$D8FD] ($FF = none): the
-; decorations of the frame; runs on its screen (02:01 02:05) in the core replays (port/entry_modes_kitty.csv); code
+; decorations of the frame; runs on its screen (02:01 02:05) in the core replays (trace/entry_modes_kitty.csv); code
 ; read
 TakePhotos_PlaceFrameObjects::
     ld a, [wLensSel]                              ; $4EB0
@@ -2535,7 +2535,7 @@ jr_005_4f06:
 ;     wFrameAnim_StepC_D901, wFrameAnim_StepC_D905, wFrameAnim_StepD_D902, wFrameAnim_StepD_D906 (+ 2 more)
 ; ================================================================================================================
 ; C: $D8FF-$D902 = $FF, $D903-$D906 = 1, $D92D-$D92E = $41CE (a pointer); runs on its screen (02:01) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 TakePhotos_ResetFrameState::
     ; The four channels before their first image.
     ld a, $ff                                     ; $4F07
@@ -2766,7 +2766,7 @@ Mode02_State0B::
 ; Listed in: Mode02_State09
 ; ================================================================================================================
 ; C: another frame callback of the camera view: Bank05_FrameUpdate, then the keys ($D8D8 bit 3) and 00:1680; runs on
-; its screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read
+; its screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read
 TakePhotos_FrameCallback2::
     ld b, BANK(Bank05_FrameUpdate)                ; $5018
     ld hl, Bank05_FrameUpdate                     ; $501A
@@ -2899,7 +2899,7 @@ jr_005_50b4:
 ;     Unused_Mode02_State0C
 ; ================================================================================================================
 ; C: a frame callback that stops while $D8D4 is set, then the keys and the frame index $D8FD ($08 = last); runs on its
-; screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read
+; screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read
 TakePhotos_FrameCallback3::
     ld b, BANK(Bank05_FrameUpdate)                ; $50B7
     ld hl, Bank05_FrameUpdate                     ; $50B9
@@ -3382,7 +3382,7 @@ Stamp_CategoryRecords::
 ;     Stamp_ObjSelectCategoryB
 ; ================================================================================================================
 ; C: copies the 8-byte record 05:5425 + 8 x [$D996] into $D9C6 and the 16 bytes at [$D9CA] into $D9CE; runs on its
-; screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
+; screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read
 Stamp_SelectCategory::
     ; The category's 8-byte record into $D9C6.
     ld a, [wStamp_CursorUpdate_D996]              ; $5465
@@ -3511,7 +3511,7 @@ Stamp_LoadWindowMapDefault::
 ; Address taken by: Jump_005_596a
 ; ================================================================================================================
 ; C: tiles of stamp [$D998 + $D996] (00:0C25 multiply) from bank [$D9C8] into $8A00, length [$D9D2]; runs on its
-; screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
+; screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read
 Stamp_LoadPageTiles::
     ; The number of the stamp times the size of a page.
     ld a, [wStamp_LoadPageTiles_D9D4]             ; $54F8
@@ -3555,7 +3555,7 @@ Stamp_LoadPageTiles::
 ; Address taken by: Jump_005_5996, Stamp_CursorUpdate, Stamp_ObjSelectCategory
 ; ================================================================================================================
 ; C: two blocks of $60 bytes from [$D9E2] and [$D9E4] (bank $0D) into $8600 and $8660; runs on its screen (05:06) in
-; the core replays (port/entry_modes_kitty.csv); code read
+; the core replays (trace/entry_modes_kitty.csv); code read
 Stamp_LoadSmallTiles::
     ; The first six tiles.
     ld a, [wStamp_LoadSmallTiles_D9E2]            ; $552D
@@ -3700,7 +3700,7 @@ Stamp_LoadGfx::
 ; Takes the address of: wStamp_CursorUpdate_D998
 ; ================================================================================================================
 ; C: the mask of the same stamp into $C5A0 when $D9E0 is neither 0 nor $FF (read in part); runs on its screen (05:06)
-; in the core replays (port/entry_modes_kitty.csv); code read
+; in the core replays (trace/entry_modes_kitty.csv); code read
 Stamp_LoadMask::
     ; No mask bank (0 or $FF): the buffer filled instead.
     ld a, [wStamp_LoadMask_D9E0]                  ; $55E2
@@ -4091,8 +4091,8 @@ jr_005_5762:
 ; Writes: hScratchA
 ; ================================================================================================================
 ; C: mirror of $C3C0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on
-; its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the same
-; code); was Stamp_MirrorSrcGfx
+; its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the
+; same code); was Stamp_MirrorSrcGfx
 Stamp_MirrorGfxBuffer::
     ; w; DE = the row's last tile; the row length w x 16; (w + 1) / 2 swaps.
     push hl                                       ; $5768
@@ -4198,8 +4198,8 @@ jr_005_57cb:
 ; Writes: hScratchA
 ; ================================================================================================================
 ; C: mirror of $C5A0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on
-; its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the same
-; code); was Stamp_MirrorSrcMask
+; its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the
+; same code); was Stamp_MirrorSrcMask
 Stamp_MirrorMaskBuffer::
     ; w; DE = the row's last tile; the row length w x 8; (w + 1) / 2 swaps.
     push hl                                       ; $57D1
@@ -4326,7 +4326,7 @@ Stamp_CursorCallback::
 ;     hObject_RunAll_FFCA, hStamp_ObjSlideIn_FFD4, wSndSfx1, wStamp_CursorUpdate_D996 (+ 4 more)
 ; ================================================================================================================
 ; C: object callback: position from $D9A9-$D9AA; in step $D994 = 0 shows it (00:222C), = 2 reads the D-pad ($D8DA) to
-; move it; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
+; move it; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read
 Stamp_CursorUpdate::
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E] ; $5844
     ld l, a                                       ; $5847
@@ -4700,7 +4700,7 @@ Stamp_CursorUpdate_Tbl5A14::
 ; Address taken by: Jump_002_6ae1
 ; ================================================================================================================
 ; C: $D9F1-$D9F5 from the stamp position and size ($D9AB-$D9AE) and the buffer $C3C0, before Stamp_BlitOnPhoto; runs
-; on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read
+; on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read
 Stamp_SetBlitArea::
     ; Twice the half width; the left edge.
     ldh a, [hRomBankShadow]                       ; $5E5A
@@ -6642,7 +6642,7 @@ jr_005_66f6:
 ; Address taken by: FramePick_DrawLeftBg
 ; ================================================================================================================
 ; C: four 13-tile rows from the records at [$D386] into the BG map at $9842, $9862, $9A42, $9A62 (00:0ABA), and 2
-; tiles at $9887; mode $02 state $08; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv);
+; tiles at $9887; mode $02 state $08; runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv);
 ; code read
 TakePhotos_DrawRowsLeftBg::
     ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
@@ -6706,7 +6706,7 @@ TakePhotos_DrawRowsLeftBg::
 ; Address taken by: FramePick_DrawRightBg
 ; ================================================================================================================
 ; C: the same at $984F, $986F, $9A4F, $9A6F and $988F; runs on its screen (02:08) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_DrawRowsRightBg::
     ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
     call FrameRec_SetRecords                      ; $679F
@@ -6769,7 +6769,7 @@ TakePhotos_DrawRowsRightBg::
 ; Address taken by: FramePick_DrawLeftWin
 ; ================================================================================================================
 ; C: four 7-tile rows into the window map at $9C42, $9C62, $9E42, $9E62 (00:0ABE), and 2 tiles at $9C8D; runs on its
-; screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read
+; screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read
 TakePhotos_DrawRowsLeftWin::
     ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
     call FrameRec_SetRecords                      ; $6837
@@ -6831,7 +6831,7 @@ TakePhotos_DrawRowsLeftWin::
 ; Reads: wPrintSrcTable
 ; Address taken by: FramePick_DrawRightWin
 ; ================================================================================================================
-; C: the same from $9C49; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read
+; C: the same from $9C49; runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read
 TakePhotos_DrawRowsRightWin::
     ; The frame's map records; four rows of 7 tiles, 13 apart in the records.
     call FrameRec_SetRecords                      ; $688B
@@ -7477,7 +7477,7 @@ jr_005_6ccc:
 ; ================================================================================================================
 ; C: Sram_ComputeImageChecksums, 00:2A8F, a free slot by 01:4D81 with A = $FF, then 01:4D9F, 01:4DE4, 01:4C2B; first
 ; run in mode $02 state $06 (photo taken); runs on its screen (02:06) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_StorePhoto::
     ; Checksum and thumbnail.
     ld b, BANK(Sram_ComputeImageChecksums)        ; $6CCD
@@ -7548,7 +7548,7 @@ jr_005_6d15:
 ; Takes the address of: wAlbum_SlotOp6D18_D932, wMode03_State02_D933
 ; ================================================================================================================
 ; C: $D933 - 1 when equal to $D932, then 01:4D81, 01:4DCC, 01:4DE4, 01:49BD; mode $03 state $0D; runs on its screen
-; (03:0D) in the core replays (port/entry_modes_kitty.csv); code read
+; (03:0D) in the core replays (trace/entry_modes_kitty.csv); code read
 Album_SlotOp6D18::
     ; The last photo: the cursor moves one back.
     ld a, [wMode03_State02_D933]                  ; $6D18
@@ -7611,7 +7611,7 @@ jr_005_6d5b:
 ; Calls: Far_Call, Far_CallKeepA, Photo_MakeThumbnail
 ; ================================================================================================================
 ; C: 00:2A8F, a free slot by 01:4D81 with A = $FF, 01:4D9F, 01:4DE4, 01:4C2B (05:6CCD without the checksums); mode $03
-; state $11; runs on its screen (03:11) in the core replays (port/entry_modes_kitty.csv); code read
+; state $11; runs on its screen (03:11) in the core replays (trace/entry_modes_kitty.csv); code read
 Album_StorePhoto6D60::
     ; The thumbnail, then a free slot.
     call Photo_MakeThumbnail                      ; $6D60
@@ -7729,7 +7729,7 @@ NameCard_DigitGlyphAddr::
 ; Address taken by: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: the 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into $8B60 (0 drawn as glyph $0A); the birthday of the ID
-; card (I); runs on its screen (03:00) in the core replays (port/entry_modes_kitty.csv); code read
+; card (I); runs on its screen (03:00) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCard_DrawBirthday::
     ; 4 bytes, two digits each, 2 tiles per digit.
     ld hl, wIdCard + $e                           ; $6DC5
@@ -7799,7 +7799,7 @@ jr_005_6df5:
 ; Address taken by: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: glyph ($DAE8 & 3) of 30:7FA0 into $8B20 (0 drawn as glyph 2); the blood type of the ID card (I); runs on its
-; screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read
+; screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCard_DrawBloodType::
     ; The field; 0 is drawn as glyph 2.
     ld a, [wIdCard + $d]                          ; $6E0E
@@ -7835,7 +7835,7 @@ jr_005_6e1a:
 ; Address taken by: Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: glyph (($DAE8 >> 2) & 7) of 1D:7F40 into $8B40 (0 drawn as glyph 4); the boy / girl field of the ID card (I);
-; runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read
+; runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCard_DrawSex::
     ; The field; 0 is drawn as glyph 4.
     ld a, [wIdCard + $d]                          ; $6E33
@@ -7977,7 +7977,7 @@ jr_005_6eaf:
 ; Address taken by: Jump_005_7269, Mode03_State00, Mode03_State01
 ; ================================================================================================================
 ; C: five blocks of $C0 bytes from bank $0D ($4600-$4A00) into $9380 and $84C0; mode $03 state $00; runs on its screen
-; (03:00) in the core replays (port/entry_modes_kitty.csv); code read
+; (03:00) in the core replays (trace/entry_modes_kitty.csv); code read
 Album_LoadTilesBank0D::
     ; Three blocks one after the other, from $9380.
     ld de, Gfx_0D_4600_Mode03_ViewAlbum_State02   ; $6EE4
@@ -8020,7 +8020,7 @@ Album_LoadTilesBank0D::
 ; Address taken by: Jump_005_7269
 ; ================================================================================================================
 ; C: five blocks of $C0 bytes from bank $15 ($5380-$5500, $44C0-$4580) into $9380 and $84C0; mode $03 state $03; runs
-; on its screen (03:03) in the core replays (port/entry_modes_kitty.csv); code read
+; on its screen (03:03) in the core replays (trace/entry_modes_kitty.csv); code read
 Album_LoadTilesBank15::
     ; Three blocks one after the other, from $9380.
     ld de, Gfx_15_5380_Mode03_ViewAlbum_State02   ; $6F2F

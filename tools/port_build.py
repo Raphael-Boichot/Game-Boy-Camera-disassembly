@@ -19,11 +19,12 @@ Steps (each writes into --dir; see each script's docstring):
   7a. tools/port_diff_bytes.py, tools/port_layout_kinds.py, tools/rom_layout_map.py: the picture <dir>/<s>_rom_layout_map.png
       (kind of every byte, no outline: the differences go to a text summary) and layout_by_bank_<s>.csv
   7. tools/port_queue.py         hand-work queue (port/hand_queue_<s>.csv); tools/port_cov.py: the Japanese coverage through the maps (port/cov_jp_in_<s>.npz)
-  7b. tools/wram_db.py + tools/port_l4.py (L4 tables: RAM names, access sites, constants) and tools/state_names.py (the state constants
+  7b. tools/wram_db.py + tools/port_l4.py (L4 tables: RAM names, access sites, constants), tools/port_addr.py (the ROM addresses their notes
+      cite), tools/port_sounds.py (the sound-request sites of this ROM) and tools/state_names.py (the state constants
       of this build's own state tables and handler labels)
   8. with --mgbdis: mgbdis + rgbasm round trip, plain, after `sym_fix.py --tables`, and after `--tables --const` with this build's L4 tables;
      prints the md5 and the raw RAM operands left (rgbds in PATH or RGBDS=)
-Hand corrections of names go into disasm/layers/sym_names_<s>_hand.csv (the last layer; also read by state_names.py), type rows into
+Hand corrections of names go into disasm/layers/sym_names_<s>_hand.csv (the last layer), type rows into
 disasm/layers/sym_types_<s>_hand.csv; never edit disasm/sym_names_<s>.csv / sym_types_<s>.csv or the port layer (regenerated).
 """
 import argparse, subprocess, sys, os, shutil, hashlib, csv, tempfile
@@ -68,7 +69,10 @@ run(py, 'tools/sym_build.py', a.other, '--names', finaln, '--types', finalt, '--
 run(py, 'tools/wram_db.py', a.other, trace, labels, os.path.join(P, 'wram_fresh_%s' % S))
 run(py, 'tools/port_l4.py', a.jp, a.other, npy, cmap, D, '--suffix', S, '--fresh-access', os.path.join(P, 'wram_fresh_%s_access.csv' % S))
 for f in ('wram_fresh_%s_access.csv' % S, 'wram_fresh_%s_summary.csv' % S): os.remove(os.path.join(P, f))
-run(py, 'tools/state_names.py', '--rom', a.other, '--names', portn, *extra, '--sym', sym,
+run(py, 'tools/port_addr.py', S)                                             # the ROM addresses cited by the carried notes, at their place in this build (needs the final .sym)
+run(py, 'tools/merge_name_layers.py', '--tag', S, '--dir', D)                # the port layer's notes have just changed
+run(py, 'tools/port_sounds.py', S, '--rom', a.other)                           # the sound ids: request sites and lists of this ROM
+run(py, 'tools/state_names.py', '--rom', a.other, '--names', finaln, '--sym', sym,
     '--shared', os.path.join(D, 'disasm', 'state_shared_%s.csv' % S), '--out', os.path.join(D, 'disasm', 'state_names_%s.csv' % S))
 run(py, 'tools/port_cov.py', npy, cmap, os.path.join(P, 'cov_jp_in_%s.npz' % S))        # the Japanese runs through the maps, for rom_operands.py (L5)
 run(py, 'tools/port_diff_bytes.py', a.jp, a.other, npy, cmap, trace, os.path.join(P, 'diff_%s.npz' % S), '--rommap', os.path.join(TP, 'rom_map_%s.csv' % S))

@@ -12,7 +12,7 @@ SECTION "ROM Bank $025", ROMX[$4000], BANK[$25]
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 5 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 5 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_25_4000_CreditsGirlFrame05::
     INCBIN "data/bank_25/Gfx_25_4000_CreditsGirlFrame05.2bpp" ; $4000, 1152 bytes
@@ -36,7 +36,7 @@ Gfx_25_4480_Mode08_State14_CreditsPageB::
 ; Data: 2bpp tiles, 44 tiles (704 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: frame 0 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 0 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_25_4480_CreditsGirlFrame00_Part4500::
     INCBIN "data/bank_25/Gfx_25_4480_CreditsGirlFrame00_Part4500.2bpp" ; $4500, 704 bytes
@@ -215,7 +215,7 @@ Map_25_5680_SpaceFever_Boss_EndB::
 ; ================================================================================================================
 ; C: far pointer loaded by SpaceFever_Boss_EndA, SpaceFever_Boss_EndB (ld a,BANK; ld hl,ADDR; call banked copy/far
 ; call); length 20 from the nearby ld bc. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic
-; runs); C from the code: map loaded by SpaceFever_Boss_EndB (07:6305 / ...
+; runs); C from the code: map loaded by SpaceFever_Boss_EndB (07:62C7 / ...
 Map_25_5820_SpaceFever_Boss_EndB::
     INCBIN "data/bank_25/Map_25_5820_SpaceFever_Boss_EndB.tilemap" ; $5820, 32 bytes
 
@@ -338,7 +338,7 @@ Map_25_63E0_Mode15_State01_TimerInit::
 ; Shown on: mode $08 state $18 (USER - credits dancing man)
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
-; C: map 1 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
+; C: map 1 of the dancing man (Kentaro Nishimura) (table 09:5270, 0x240 bytes to $9800), cycled by
 ; Credits_NextDancingFrame
 Map_25_6620_CreditsNishimuraDanceMap1::
     INCBIN "data/bank_25/Map_25_6620_CreditsNishimuraDanceMap1.tilemap" ; $6620, 576 bytes
@@ -387,7 +387,7 @@ Map_25_6CE0_Mode05_State00_Init::
 ; Shown on: mode $16 state $01 (SHUTTERBUG menu - redraw), mode $16 state $02 (SHUTTERBUG menu - main menu)
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
-; I: rows 0-1 (ramp 00-27) of option page 0 (rows 2-17 = 25:71A0); never loaded, as for every page; L3 module: read
+; I: rows 0-1 (ramp 00-27) of option page 0 (rows 2-17 = 25:6F60); never loaded, as for every page; L3 module: read
 ; here by Mode16_BuildOptionList (73), Mode16_State00_Init (8), Mode07_State00_Init (3), Mode11_State02_Setup (2), of
 ; the module its name gives (read sites, bytes per routine); evidence I: ...
 Map_25_6F20_Mode16_OptionPage0_HeadRows::
@@ -399,7 +399,7 @@ Map_25_6F20_Mode16_OptionPage0_HeadRows::
 ; Data: tile map, 16 rows of 32 (512 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: option page 0 of mode $16: 16 rows of 32 copied to $9840 by Mode16_BuildOptionList (table 06:4B67 entry 0); its
+; C: option page 0 of mode $16: 16 rows of 32 copied to $9840 by Mode16_BuildOptionList (table 06:4B56 entry 0); its
 ; builder Mode16_BuildList0 is a bare ret; L3 module: read here by Mode16_BuildOptionList (1024), of the module its
 ; name gives (read sites, bytes per routine)
 Map_25_6F60_Mode16_OptionPage0::
@@ -489,7 +489,7 @@ Map_25_7A60_Mode1B_State00_Init::
 ; Copied by: Mode08_State16_CreditsScroll (to $9800, $0240 bytes)
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; ================================================================================================================
-; C: BG map: Mode08_State16_CreditsScroll copies it to $9800 (farcopy); also target 40 of the stamp table 04:539D. Was
+; C: BG map: Mode08_State16_CreditsScroll copies it to $9800 (farcopy); also target 40 of the stamp table 04:5391. Was
 ; Src_25_7CA0_Mode08_State16_CreditsScroll
 Map_25_7CA0_Mode08_State16_CreditsScroll::
     INCBIN "data/bank_25/Map_25_7CA0_Mode08_State16_CreditsScroll.tilemap" ; $7CA0, 288 bytes

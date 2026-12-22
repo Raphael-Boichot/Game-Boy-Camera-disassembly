@@ -46,7 +46,7 @@ DEF MODE_PRINT_OPTION          EQU $1e ; C mode: Multi-photo print (margin; sele
 DEF MODE_DJ_EDITOR             EQU $1f ; C mode: D.J. (TRIPY-H) music editor
 DEF MODE_BALL                  EQU $20 ; C mode: BALL
 DEF MODE_RUN_RUN_RUN           EQU $21 ; C mode: RUN! RUN! RUN! (three runners; 12 hurdles)
-DEF MODE_COUNT                 EQU $22 ; I mode: number of modes: the mode table `00:2F3F` has 34 entries; `cp $22 / jr c` accepts a table 
+DEF MODE_COUNT                 EQU $22 ; I mode: number of modes: the mode table `00:3041` has 34 entries; `cp $22 / jr c` accepts a table 
 DEF MODE_NONE                  EQU $ff ; C mode: no target: the *_TargetModeTbl tables hold $FF for an item that leads nowhere (the caller 
 DEF MUSIC_TITLE                EQU $01 ; C music: title scene, first run and return from the menu (Mode19 states 01 and 02)
 DEF MUSIC_CREDITS_PAGE_B       EQU $02 ; C music: USER section, credits page B (Mode08 state 14)
@@ -62,11 +62,11 @@ DEF MUSIC_EDIT_MENU            EQU $0b ; C music: Edit menu: ALBUM / ANIMATION (
 DEF MUSIC_LINK_MENU            EQU $0c ; C music: LINK menu: PRINT / TRANSFER (Mode06 init); also hot-spot sound list (#49: song 17 of the h
 DEF MUSIC_TIMER_PRINT_OPTIONS  EQU $0d ; C music: waiting loop of the self-timer and interval setup (Mode15) and of the several-photo print 
 DEF MUSIC_SHOOT_INTRO_C        EQU $0e ; C music: SHOOT parlor, intro page C (Mode01 state 06)
-DEF MUSIC_PHOTO_PICKER         EQU $0f ; C music: photo picker: delete / copy browse, album confirm, link photo pick (Mode0F, 07:4C7F)
+DEF MUSIC_PHOTO_PICKER         EQU $0f ; C music: photo picker: delete / copy browse, album confirm, link photo pick (Mode0F, 07:4C3C)
 DEF MUSIC_SLIDESHOW_TUNE_31    EQU $10 ; C music: in no code path: only the slide-show player list (#31) and the hot-spot sound list (#33)
 DEF MUSIC_JINGLE               EQU $11 ; C music: short jingle: credits entry, the fast calibration sanity check and the factory calibration
 DEF MUSIC_SLIDESHOW_TUNE_03    EQU $12 ; C music: in no code path: only the slide-show player list (#3); also hot-spot sound list (#35: song
-DEF MUSIC_SLIDESHOW_TUNE_04    EQU $13 ; C music: in no code path: only the slide-show player list (#4); also hot-spot sound list (#36: song
+DEF MUSIC_SLIDESHOW_TUNE_04    EQU $13 ; C music: RUN! RUN! RUN!: pick a character (Mode21_State00_Init; the Japanese ROM plays song 3C ther
 DEF MUSIC_SLIDESHOW_TUNE_05    EQU $14 ; C music: in no code path: only the slide-show player list (#5); also hot-spot sound list (#37: song
 DEF MUSIC_SLIDESHOW_PLAY_ALIAS_15 EQU $15 ; C music: same data as song 21; only the slide-show player list (#6); also hot-spot sound list (#38:
 DEF MUSIC_CALIB_SANITY_OK      EQU $16 ; C music: fast calibration sanity check: the OK verdict (all buttons except B; Cam_CalibSanityCheck)
@@ -77,7 +77,7 @@ DEF MUSIC_TIMER_PRINT_OPTIONS_ALIAS_1A EQU $1a ; C music: same data as song 0D; 
 DEF MUSIC_SLIDESHOW_TUNE_12    EQU $1b ; C music: in no code path: only the slide-show player list (#12); also hot-spot sound list (#44: son
 DEF MUSIC_BEETHOVEN_5TH_INTRO  EQU $1c ; C music: same data as song 47; only the slide-show player list (#13); by ear, on 47: Beethoven 5th 
 DEF MUSIC_SLIDESHOW_TUNE_14    EQU $1d ; C music: in no code path: only the slide-show player list (#14); also hot-spot sound list (#46: son
-DEF MUSIC_TITLE_ALIAS_1E       EQU $1e ; C music: same data as song 01; only the slide-show player list (#15); also hot-spot sound list (#47
+DEF MUSIC_TITLE_ALIAS_1E       EQU $1e ; C music: same data as song 01; only the slide-show player list (#15); entry #47 of the hot-spot sou
 DEF MUSIC_HOTSPOT_SONG_16      EQU $1f ; C music: only the hot-spot sound list (#48): song 16 of the hot-spot sound picker, which shows entr
 DEF MUSIC_SLIDESHOW_INIT       EQU $20 ; C music: slide-show hub (Mode0D init); also slide-show player list (#18); also hot-spot sound list 
 DEF MUSIC_SLIDESHOW_PLAY       EQU $21 ; C music: slide-show playback (Mode0D state 06)
@@ -92,8 +92,8 @@ DEF MUSIC_TOTAKA_TUNE          EQU $29 ; C music: shared result / error screen, 
 DEF MUSIC_JAMBO_NINTENDO       EQU $2a ; C music: shared result / error screen, tune 4 of 4; by ear: "Jambo Nintendo !" (sure)
 DEF MUSIC_BALL_GAME_OVER       EQU $2b ; C music: BALL game over (Mode20 state 06); also hot-spot sound list (#64: song 32 of the hot-spot s
 DEF MUSIC_BALL_MENU            EQU $2c ; C music: BALL menu (Mode20 state 00)
-DEF MUSIC_BALL_BGM_2           EQU $2d ; C music: BALL in-game music, second pick of the list at 05:781B; by ear: "Ball BGM" (sure)
-DEF MUSIC_BALL_BGM_1           EQU $2e ; C music: BALL in-game music, first pick of the list at 05:781B; also slide-show player list (#21); 
+DEF MUSIC_BALL_BGM_2           EQU $2d ; C music: BALL in-game music, second pick of the list at 05:77F2; also hot-spot sound list (#47: son
+DEF MUSIC_BALL_BGM_1           EQU $2e ; C music: BALL in-game music, first pick of the list at 05:77F2; also slide-show player list (#21); 
 DEF MUSIC_DJ_TITLE             EQU $2f ; C music: D.J. title (Mode1F state 00)
 DEF MUSIC_WHO_ARE_YOU_RUNNING_FROM_2 EQU $30 ; C music: shared result / error screen, tune 3 of 4; by ear: "Who are you running from 2" (sure)
 DEF MUSIC_SPACE_FEVER_START    EQU $31 ; C music: Space Fever II start (Mode07 state 01)
@@ -107,7 +107,7 @@ DEF MUSIC_COMMENT_EDITOR       EQU $38 ; C music: comment editor (CommentEditor_
 DEF MUSIC_VIEW_MENU            EQU $39 ; C music: VIEW menu (Mode02 init)
 DEF MUSIC_ALBUM_VIEWER         EQU $3a ; C music: album viewer and print screen (Modes 09, 0A, 0F confirm, 1C); also slide-show player list 
 DEF MUSIC_OWNER_CARD           EQU $3b ; C music: owner card and its editor (Mode08 states 03 and 06); also slide-show player list (#27); al
-DEF MUSIC_RUN_PICK_CHARACTER   EQU $3c ; C music: RUN! RUN! RUN!: pick a character (Mode21_PickCharacterTbl); also slide-show player list (#
+DEF MUSIC_RUN_PICK_CHARACTER   EQU $3c ; C music: in no code path: only the slide-show player list (#28); also hot-spot sound list (#60: son
 DEF MUSIC_RUN_COUNTDOWN        EQU $3d ; C music: RUN! RUN! RUN!: countdown (Mode21 state 04)
 DEF MUSIC_RUN_READY_STEADY_GO  EQU $3e ; C music: RUN! RUN! RUN!: ready, steady, go (Mode21 state 05)
 DEF MUSIC_RUN_RACE             EQU $3f ; C music: RUN! RUN! RUN!: the race (Mode21 state 06); also the end of the factory calibration (STORE
@@ -161,14 +161,14 @@ DEF SFX1_UNREQUESTED_24_FALLING_TONE EQU $24 ; I sfx1: no caller and no list: na
 DEF SFX1_SPACE_FEVER_START     EQU $25 ; C sfx1: Space Fever II: the game starts (SpaceFever_Wave0_Init)
 DEF SFX1_SPACE_FEVER_BOSS_DEATH EQU $26 ; C sfx1: Space Fever II: the boss is destroyed (SpaceFever_BossHit); by ear: boss death; same data 
 DEF SFX1_SPACE_FEVER_WAVE0_END EQU $27 ; C sfx1: Space Fever II: the opening wave is over, wave state 2 follows (SpaceFever_Wave0_Play)
-DEF SFX1_SHUTTER_SOUND_1       EQU $28 ; C sfx1: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter sou
+DEF SFX1_SHUTTER_SOUND_1       EQU $28 ; C sfx1: first of the four shutter sounds (wShutterSound = 0, list at 06:7849); by ear: shutter sou
 DEF SFX1_CHOOSE_B              EQU $29 ; C sfx1: A in the LINK menu and in the Edit menu
 DEF SFX1_CHOOSE_C              EQU $2a ; C sfx1: A in the VIEW menu; B in the animation range browse
 DEF SFX1_BALL_POINT_ALIAS_2B   EQU $2b ; C sfx1: same data as 23, requested by nothing
-DEF SFX1_DJ_PERFORM_SE_1       EQU $2c ; C sfx1: D.J. performance screen, sound effect 1 of 9 (list at 05:554D)
+DEF SFX1_DJ_PERFORM_SE_1       EQU $2c ; C sfx1: D.J. performance screen, sound effect 1 of 9 (list at 05:54F7)
 DEF SFX1_DJ_PERFORM_SE_2       EQU $2d ; C sfx1: D.J. performance screen, sound effect 2 of 9
 DEF SFX1_DJ_PERFORM_SE_3       EQU $2e ; C sfx1: D.J. performance screen, sound effect 3 of 9; also hot-spot sound list (#15)
-DEF SFX1_DJ_PERFORM_SE_4       EQU $2f ; C sfx1: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure
+DEF SFX1_DJ_PERFORM_SE_4       EQU $2f ; C sfx1: D.J. performance screen, sound effect 4 of 9 (list at 05:54F7); by ear: unsure
 DEF SFX1_RUN_CELEBRATION       EQU $30 ; C sfx1: RUN! RUN! RUN!: celebration (Run_Celebration); also D.J. performance sound effect 5 of 9
 DEF SFX1_DJ_PERFORM_SE_6       EQU $31 ; C sfx1: D.J. performance screen, sound effect 6 of 9
 DEF SFX1_DJ_PERFORM_SE_7       EQU $32 ; C sfx1: D.J. performance screen, sound effect 7 of 9
@@ -181,22 +181,22 @@ DEF SFX1_CURSOR_MOVE           EQU $38 ; C sfx1: cursor moves in menus and picke
 DEF SFX1_MENU_CHOOSE           EQU $39 ; C sfx1: A on an entry of the SHOOT parlor, the BALL menu, photo delete, layout choose, print selec
 DEF SFX1_PICK_PHOTO            EQU $3a ; C sfx1: photo picker choose, delete browse, link photo pick; same data as 19
 DEF SFX1_ERASE_ANIM            EQU $3b ; C sfx1: photo erase animation (EraseAnim_Run); the engine adds sfx4 06 when it ends
-DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE EQU $3c ; C sfx1: Space Fever II: B during play makes the ship explode (07:5623); stops the song and posts s
+DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE EQU $3c ; C sfx1: Space Fever II: B during play makes the ship explode (07:55E5); stops the song and posts s
 DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3D EQU $3d ; C sfx1: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II
 DEF SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3E EQU $3e ; C sfx1: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II
 DEF SFX3_MAIN_MENU_SHOOT       EQU $01 ; C sfx3: main menu: the cursor goes to SHOOT (Mode00_State01_Item0_Shoot); also hot-spot sound list
 DEF SFX3_MAIN_MENU_VIEW_ARCADE EQU $02 ; C sfx3: main menu: Mode00 items VIEW and Arcade, return to the upper page; link exchange bars half
 DEF SFX3_SPACE_FEVER_BOSS_HIT  EQU $03 ; C sfx3: Space Fever II: the boss is hit (SpaceFever_BossHit)
 DEF SFX3_UNREQUESTED_04        EQU $04 ; I sfx3: no caller and no list: named by its channel and id only (no ear review); by ear: unsure; n
-DEF SFX3_SHUTTER_SOUND_3       EQU $05 ; C sfx3: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound l
-DEF SFX3_SHUTTER_SOUND_2       EQU $06 ; C sfx3: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24)
+DEF SFX3_SHUTTER_SOUND_3       EQU $05 ; C sfx3: third of the four shutter sounds (list at 06:7849); same data as 0A; also hot-spot sound l
+DEF SFX3_SHUTTER_SOUND_2       EQU $06 ; C sfx3: second of the four shutter sounds (list at 06:7849); also hot-spot sound list (#24)
 DEF SFX3_UNREQUESTED_07        EQU $07 ; I sfx3: no caller and no list: named by its channel and id only (no ear review); no answer; final:
-DEF SFX3_DELETE_DIALOG_FIRST   EQU $08 ; C sfx3: hot-spot editor delete dialog: A on the first choice (Mode1A_State0A_DeleteDialog)
-DEF SFX3_DELETE_DIALOG_SECOND  EQU $09 ; C sfx3: hot-spot editor delete dialog: A on the second choice
+DEF SFX3_DELETE_DIALOG_FIRST   EQU $08 ; C sfx3: A in the dialogs: hot-spot editor delete dialog, A on the first choice (Mode1A_State0A_Del
+DEF SFX3_DELETE_DIALOG_SECOND  EQU $09 ; C sfx3: B in the dialogs: hot-spot editor delete dialog, A on the second choice, and, in this buil
 DEF SFX3_SHUTTER_SOUND_3_ALIAS_0A EQU $0a ; C sfx3: same data as 05, requested by nothing
 DEF SFX4_STAMP_COMMIT          EQU $01 ; C sfx4: STAMP: a stamp is put on the photo (Stamp_Commit)
 DEF SFX4_DEATH_NOISE           EQU $02 ; C sfx4: posted by the engine right after the song stop of sfx1 3C, 3D and 3E
-DEF SFX4_SHUTTER_SOUND_4       EQU $03 ; C sfx4: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26
+DEF SFX4_SHUTTER_SOUND_4       EQU $03 ; C sfx4: fourth of the four shutter sounds (list at 06:7849); the engine also posts it when sfx1 26
 DEF SFX4_RUN_HURDLE_HIT        EQU $04 ; C sfx4: RUN! RUN! RUN!: the runner hits a hurdle (Run_HurdleCollision); the engine also posts it f
 DEF SFX4_ERASE_ANIM            EQU $05 ; C sfx4: photo erase animation (EraseAnim_Run, with sfx1 3B); the function is confirmed: the photo 
 DEF SFX4_ERASE_ANIM_TAIL       EQU $06 ; C sfx4: posted by the engine when sfx1 3B (photo erase animation) ends
@@ -211,15 +211,15 @@ DEF SFX4_HOTSPOT_SOUND_30      EQU $0e ; C sfx4: only the hot-spot sound list (#
 DEF SFX4_HOTSPOT_SOUND_31      EQU $0f ; C sfx4: only the hot-spot sound list (#31)
 DEF SFX4_HOTSPOT_SOUND_32      EQU $10 ; C sfx4: only the hot-spot sound list (#32)
 DEF SFX4_RUN_FLAG_HEIGHT       EQU $11 ; C sfx4: RUN! RUN! RUN!: the flag is raised to the height of the race (Run_FlagHeight)
-DEF SFX4_MUSIC_SELECT          EQU $12 ; C sfx4: slide-show player: Select changes the tune (Mode13_State01_MusicSelect)
+DEF SFX4_MUSIC_SELECT          EQU $12 ; C sfx4: slide-show player: Up and Down change the tune (Mode13_State01_MusicSelect)
 DEF SNDCH_SFX1                 EQU $01 ; C sndch: channel byte 1 of a sound list: the id goes to the request mailbox of effect 1 (Snd_PlayFr
 DEF SNDCH_MUSIC                EQU $02 ; C sndch: channel byte 2: the id goes to the song mailbox
 DEF SNDCH_SFX3                 EQU $03 ; C sndch: channel byte 3: the id goes to the request mailbox of effect 3
 DEF SNDCH_SFX4                 EQU $04 ; C sndch: channel byte 4: the id goes to the request mailbox of effect 4
 DEF STATE_00_INIT              EQU $00 ; C state_00: Mode00_State00_Init (07:71C0)
-DEF STATE_00_ITEM0_SHOOT       EQU $01 ; I state_00: Mode00_State01_Item0_Shoot (07:7277)
-DEF STATE_00_ITEM1_VIEW        EQU $02 ; I state_00: Mode00_State02_Item1_View (07:7301)
-DEF STATE_00_ITEM2_ARCADE      EQU $03 ; I state_00: Mode00_State03_Item2_Arcade (07:7372)
+DEF STATE_00_ITEM0_SHOOT       EQU $01 ; C state_00: Mode00_State01_Item0_Shoot (07:7277)
+DEF STATE_00_ITEM1_VIEW        EQU $02 ; C state_00: Mode00_State02_Item1_View (07:7301)
+DEF STATE_00_ITEM2_ARCADE      EQU $03 ; C state_00: Mode00_State03_Item2_Arcade (07:7372)
 DEF STATE_00_ITEM3_DOODLE      EQU $04 ; C state_00: Mode00_State04_Item3_Doodle (07:74C0)
 DEF STATE_00_ITEM4_LINK        EQU $05 ; C state_00: Mode00_State05_Item4_Link (07:7568)
 DEF STATE_00_ITEM5_SPECIAL     EQU $06 ; C state_00: Mode00_State06_Item5_Special (07:7611)
@@ -243,7 +243,7 @@ DEF STATE_02_LEAVE             EQU $02 ; C state_02: Mode02_State02_Leave (07:52
 DEF STATE_03_INIT              EQU $00 ; C state_03: Mode03_State00_Init (07:538A)
 DEF STATE_03_CHOOSE            EQU $01 ; C state_03: Mode03_State01_Choose (07:53E5)
 DEF STATE_03_LEAVE             EQU $02 ; C state_03: Mode03_State02_Leave (07:540E)
-DEF STATE_04_INIT              EQU $00 ; I state_04: Mode04_State00_Init (03:7AEE)
+DEF STATE_04_INIT              EQU $00 ; C state_04: Mode04_State00_Init (03:7AEE)
 DEF STATE_04_CHOOSE            EQU $01 ; C state_04: Mode04_State01_Choose (03:7B58)
 DEF STATE_04_DISPATCH          EQU $02 ; C state_04: Mode04_State02_Dispatch (03:7B6E)
 DEF STATE_05_INIT              EQU $00 ; C state_05: Mode05_State00_Init (03:7C43)
@@ -264,10 +264,10 @@ DEF STATE_07_LEAVE             EQU $08 ; C state_07: Mode07_State08_Leave (07:58
 DEF STATE_08_INIT              EQU $00 ; C state_08: Mode08_State00_Init (09:48BF)
 DEF STATE_08_PLANET_MAP        EQU $01 ; C state_08: Mode08_State01_PlanetMap (09:4953)
 DEF STATE_08_PLANET_OPEN       EQU $02 ; C state_08: Mode08_State02_PlanetOpen (09:4978)
-DEF STATE_08_CARD_INIT         EQU $03 ; I state_08: Mode08_State03_CardInit (09:49D5)
+DEF STATE_08_CARD_INIT         EQU $03 ; C state_08: Mode08_State03_CardInit (09:49D5)
 DEF STATE_08_CARD_SHOW         EQU $04 ; C state_08: Mode08_State04_CardShow (09:4A70)
 DEF STATE_08_CARD_LEAVE        EQU $05 ; C state_08: Mode08_State05_CardLeave (09:4ACB)
-DEF STATE_08_EDITOR_INIT       EQU $06 ; I state_08: Mode08_State06_EditorInit (09:4AFD)
+DEF STATE_08_EDITOR_INIT       EQU $06 ; C state_08: Mode08_State06_EditorInit (09:4AFD)
 DEF STATE_08_EDIT_NAME         EQU $07 ; C state_08: Mode08_State07_EditName (09:4B8E)
 DEF STATE_08_EDIT_SEX          EQU $08 ; C state_08: Mode08_State08_EditSex (09:4B9E)
 DEF STATE_08_EDIT_BIRTH_DATE   EQU $09 ; C state_08: Mode08_State09_EditBirthDate (09:4BAB)
@@ -279,8 +279,8 @@ DEF STATE_08_RECORD_LEAVE      EQU $0e ; C state_08: Mode08_State0E_RecordLeave 
 DEF STATE_08_HI_SCORE_INIT     EQU $0f ; C state_08: Mode08_State0F_HiScoreInit (09:4C64)
 DEF STATE_08_HI_SCORE_WAIT     EQU $10 ; C state_08: Mode08_State10_HiScoreWait (09:4CD4)
 DEF STATE_08_HI_SCORE_LEAVE    EQU $11 ; C state_08: Mode08_State11_HiScoreLeave (09:4CDE)
-DEF STATE_08_CREDITS_ENTRY     EQU $12 ; I state_08: Mode08_State12_CreditsEntry (09:4CF2)
-DEF STATE_08_CREDITS_PAGE_A    EQU $13 ; I state_08: Mode08_State13_CreditsPageA (09:4DE2)
+DEF STATE_08_CREDITS_ENTRY     EQU $12 ; C state_08: Mode08_State12_CreditsEntry (09:4CF2)
+DEF STATE_08_CREDITS_PAGE_A    EQU $13 ; C state_08: Mode08_State13_CreditsPageA (09:4DE2)
 DEF STATE_08_CREDITS_SHERIFF_HELP EQU $14 ; C state_08: Mode08_State14_CreditsSheriffHelp (09:4E9F)
 DEF STATE_08_CREDITS_SHERIFF_BONUS EQU $15 ; C state_08: Mode08_State15_CreditsSheriffBonus (09:4FBE)
 DEF STATE_08_CREDITS_SCROLL    EQU $16 ; C state_08: Mode08_State16_CreditsScroll (09:50C8)
@@ -304,7 +304,7 @@ DEF STATE_09_COMMENT_SAVE      EQU $0d ; C state_09: Mode09_State0D_CommentSave 
 DEF STATE_0A_INIT              EQU $00 ; C state_0a: Mode0A_State00_Init (04:7458)
 DEF STATE_0A_PICK_PHOTO        EQU $01 ; C state_0a: Mode0A_State01_PickPhoto (04:7470)
 DEF STATE_0A_SETUP             EQU $02 ; C state_0a: Mode0A_State02_Setup (04:747B)
-DEF STATE_0A_SLIDER_BROWSE     EQU $03 ; I state_0a: Mode0A_State03_SliderBrowse (04:753F)
+DEF STATE_0A_SLIDER_BROWSE     EQU $03 ; C state_0a: Mode0A_State03_SliderBrowse (04:753F)
 DEF STATE_0A_PHOTO_ARROWS      EQU $04 ; C state_0a: Mode0A_State04_PhotoArrows (04:75C3)
 DEF STATE_0A_PAGE_LEFT         EQU $05 ; C state_0a: Mode0A_State05_PageLeft (04:7711)
 DEF STATE_0A_PAGE_RIGHT        EQU $06 ; C state_0a: Mode0A_State06_PageRight (04:7825)
@@ -341,19 +341,19 @@ DEF STATE_0E_INIT              EQU $00 ; C state_0e: Mode0E_State00_Init (07:402
 DEF STATE_0E_HANDSHAKE         EQU $01 ; C state_0e: Mode0E_State01_Handshake (07:4108)
 DEF STATE_0E_MESSAGE_STRIP     EQU $02 ; C state_0e: Mode0E_State02_MessageStrip (07:439C)
 DEF STATE_0E_PICK_PHOTO        EQU $03 ; C state_0e: Mode0E_State03_PickPhoto (07:43CB)
-DEF STATE_0E_PICK_DONE         EQU $04 ; I state_0e: Mode0E_State04_PickDone (07:43D6)
+DEF STATE_0E_PICK_DONE         EQU $04 ; C state_0e: Mode0E_State04_PickDone (07:43D6)
 DEF STATE_0E_INITIATOR_CONFIRM_SEND EQU $05 ; C state_0e: Mode0E_State05_InitiatorConfirmSend (07:44BD)
-DEF STATE_0E_EXCHANGE_SETUP    EQU $06 ; I state_0e: Mode0E_State06_ExchangeSetup (07:44F4)
-DEF STATE_0E_EXCHANGE_BARS_A   EQU $07 ; I state_0e: Mode0E_State07_ExchangeBarsA (07:4583)
-DEF STATE_0E_EXCHANGE_WAIT_A   EQU $08 ; I state_0e: Mode0E_State08_ExchangeWaitA (07:45B9)
+DEF STATE_0E_EXCHANGE_SETUP    EQU $06 ; C state_0e: Mode0E_State06_ExchangeSetup (07:44F4)
+DEF STATE_0E_EXCHANGE_BARS_A   EQU $07 ; C state_0e: Mode0E_State07_ExchangeBarsA (07:4583)
+DEF STATE_0E_EXCHANGE_WAIT_A   EQU $08 ; C state_0e: Mode0E_State08_ExchangeWaitA (07:45B9)
 DEF STATE_0E_EXCHANGE_DONE_A   EQU $09 ; C state_0e: Mode0E_State09_ExchangeDoneA (07:45E1)
-DEF STATE_0E_EXCHANGE_SETUP_B  EQU $0a ; I state_0e: Mode0E_State0A_ExchangeSetupB (07:4629)
-DEF STATE_0E_EXCHANGE_BARS_B   EQU $0b ; I state_0e: Mode0E_State0B_ExchangeBarsB (07:468A)
-DEF STATE_0E_EXCHANGE_WAIT_B   EQU $0c ; I state_0e: Mode0E_State0C_ExchangeWaitB (07:46F9)
-DEF STATE_0E_PICK_SECOND       EQU $0d ; I state_0e: Mode0E_State0D_PickSecond (07:4721)
+DEF STATE_0E_EXCHANGE_SETUP_B  EQU $0a ; C state_0e: Mode0E_State0A_ExchangeSetupB (07:4629)
+DEF STATE_0E_EXCHANGE_BARS_B   EQU $0b ; C state_0e: Mode0E_State0B_ExchangeBarsB (07:468A)
+DEF STATE_0E_EXCHANGE_WAIT_B   EQU $0c ; C state_0e: Mode0E_State0C_ExchangeWaitB (07:46F9)
+DEF STATE_0E_PICK_SECOND       EQU $0d ; C state_0e: Mode0E_State0D_PickSecond (07:4721)
 DEF STATE_0E_RESPONDER_CONFIRM_SEND EQU $0e ; C state_0e: Mode0E_State0E_ResponderConfirmSend (07:47F9)
 DEF STATE_0E_READY             EQU $0f ; C state_0e: Mode0E_State0F_Ready (07:4835)
-DEF STATE_0E_EXCHANGE_WAIT_C   EQU $10 ; I state_0e: Mode0E_State10_ExchangeWaitC (07:483E)
+DEF STATE_0E_EXCHANGE_WAIT_C   EQU $10 ; C state_0e: Mode0E_State10_ExchangeWaitC (07:483E)
 DEF STATE_0E_EXCHANGE_DONE_B   EQU $11 ; C state_0e: Mode0E_State11_ExchangeDoneB (07:4866)
 DEF STATE_0E_RESULT_PREPARE    EQU $12 ; C state_0e: Mode0E_State12_ResultPrepare (07:48AE)
 DEF STATE_0E_RESULT_SCREEN     EQU $13 ; C state_0e: Mode0E_State13_ResultScreen (07:48BD)
@@ -385,8 +385,8 @@ DEF STATE_10_SAVE_RESULT       EQU $0a ; C state_10: Mode10_State0A_SaveResult (
 DEF STATE_11_INIT              EQU $00 ; C state_11: Mode11_State00_Init (04:56B9)
 DEF STATE_11_PICK_PHOTO        EQU $01 ; C state_11: Mode11_State01_PickPhoto (04:56D2)
 DEF STATE_11_SETUP             EQU $02 ; C state_11: Mode11_State02_Setup (04:56DD)
-DEF STATE_11_PALETTE           EQU $03 ; I state_11: Mode11_State03_Palette (04:5917)
-DEF STATE_11_PLACE             EQU $04 ; I state_11: Mode11_State04_Place (04:5BE8)
+DEF STATE_11_PALETTE           EQU $03 ; C state_11: Mode11_State03_Palette (04:5917)
+DEF STATE_11_PLACE             EQU $04 ; C state_11: Mode11_State04_Place (04:5BE8)
 DEF STATE_11_LEAVE             EQU $05 ; C state_11: Mode11_State05_Leave (04:5C69)
 DEF STATE_11_SAVE_INIT         EQU $06 ; C state_11: Mode11_State06_SaveInit (04:5CCB)
 DEF STATE_11_SAVE_DIALOG       EQU $07 ; C state_11: Mode11_State07_SaveDialog (04:5CDF)
@@ -395,7 +395,7 @@ DEF STATE_12_INIT              EQU $00 ; C state_12: Mode12_State00_Init (03:404
 DEF STATE_12_BROWSE            EQU $01 ; C state_12: Mode12_State01_Browse (03:40C4)
 DEF STATE_12_EDIT_ENTRY        EQU $02 ; C state_12: Mode12_State02_EditEntry (03:415C)
 DEF STATE_12_EDIT_SPEED        EQU $03 ; C state_12: Mode12_State03_EditSpeed (03:41B5)
-DEF STATE_12_TOGGLE_LOOP       EQU $04 ; I state_12: Mode12_State04_ToggleLoop (03:42A5)
+DEF STATE_12_TOGGLE_LOOP       EQU $04 ; C state_12: Mode12_State04_ToggleLoop (03:42A5)
 DEF STATE_12_EXIT              EQU $05 ; C state_12: Mode12_State05_Exit (03:43A3)
 DEF STATE_12_TOOLS_OPEN        EQU $06 ; C state_12: Mode12_State06_ToolsOpen (03:43C6)
 DEF STATE_12_TOOLS_SLIDE_IN    EQU $07 ; C state_12: Mode12_State07_ToolsSlideIn (03:43E0)
@@ -412,10 +412,10 @@ DEF STATE_12_TEST_START        EQU $11 ; C state_12: Mode12_State11_TestStart (0
 DEF STATE_12_TEST_RUN          EQU $12 ; C state_12: Mode12_State12_TestRun (03:4DE6)
 DEF STATE_12_TEST_END          EQU $13 ; C state_12: Mode12_State13_TestEnd (03:4E74)
 DEF STATE_12_SAVE_DIALOG_OPEN  EQU $14 ; C state_12: Mode12_State14_SaveDialogOpen (03:4EEA)
-DEF STATE_12_SAVE_DIALOG_WAIT  EQU $15 ; I state_12: Mode12_State15_SaveDialogWait (03:4F1B)
+DEF STATE_12_SAVE_DIALOG_WAIT  EQU $15 ; C state_12: Mode12_State15_SaveDialogWait (03:4F1B)
 DEF STATE_12_SAVE_DIALOG_CLOSE EQU $16 ; C state_12: Mode12_State16_SaveDialogClose (03:4F3A)
 DEF STATE_12_EXIT_DIALOG_OPEN  EQU $17 ; C state_12: Mode12_State17_ExitDialogOpen (03:4F72)
-DEF STATE_12_EXIT_DIALOG_WAIT  EQU $18 ; I state_12: Mode12_State18_ExitDialogWait (03:4FA3)
+DEF STATE_12_EXIT_DIALOG_WAIT  EQU $18 ; C state_12: Mode12_State18_ExitDialogWait (03:4FA3)
 DEF STATE_12_EXIT_DIALOG_CLOSE EQU $19 ; C state_12: Mode12_State19_ExitDialogClose (03:4FC2)
 DEF STATE_12_CLEAR_DIALOG_OPEN EQU $1a ; C state_12: Mode12_State1A_ClearDialogOpen (03:4FF7)
 DEF STATE_12_CLEAR_DIALOG_WAIT EQU $1b ; C state_12: Mode12_State1B_ClearDialogWait (03:5028)
@@ -426,9 +426,9 @@ DEF STATE_12_SORT_DIALOG_CLOSE EQU $1f ; C state_12: Mode12_State1F_SortDialogCl
 DEF STATE_12_BORDER_ROW        EQU $20 ; C state_12: Mode12_State20_BorderRow (03:5207)
 DEF STATE_12_FAR_BORDER_PICKER EQU $21 ; C state_12: Mode12_State21_FarBorderPicker (03:52B2)
 DEF STATE_12_BORDER_PICKER_RETURN EQU $22 ; C state_12: Mode12_State22_BorderPickerReturn (03:52BD)
-DEF STATE_13_INIT              EQU $00 ; I state_13: Mode13_State00_Init (03:5FE6)
+DEF STATE_13_INIT              EQU $00 ; C state_13: Mode13_State00_Init (03:5FE6)
 DEF STATE_13_MUSIC_SELECT      EQU $01 ; C state_13: Mode13_State01_MusicSelect (03:605B)
-DEF STATE_13_START             EQU $02 ; I state_13: Mode13_State02_Start (03:60E3)
+DEF STATE_13_START             EQU $02 ; C state_13: Mode13_State02_Start (03:60E3)
 DEF STATE_13_PLAY_PREPARE      EQU $03 ; C state_13: Mode13_State03_PlayPrepare (03:610D)
 DEF STATE_13_PLAY_RUN          EQU $04 ; C state_13: Mode13_State04_PlayRun (03:6230)
 DEF STATE_13_EXIT              EQU $05 ; C state_13: Mode13_State05_Exit (03:62D1)
@@ -458,13 +458,13 @@ DEF STATE_15_INTERVAL_CHOOSE   EQU $06 ; C state_15: Mode15_State06_IntervalChoo
 DEF STATE_15_SHOTS_CHOOSE      EQU $07 ; C state_15: Mode15_State07_ShotsChoose (06:42A7)
 DEF STATE_15_INTERVAL_CONFIRM  EQU $08 ; C state_15: Mode15_State08_IntervalConfirm (06:4308)
 DEF STATE_15_INTERVAL_APPLY    EQU $09 ; C state_15: Mode15_State09_IntervalApply (06:434F)
-DEF STATE_16_INIT              EQU $00 ; I state_16: Mode16_State00_Init (06:44F1)
-DEF STATE_16_REDRAW            EQU $01 ; I state_16: Mode16_State01_Redraw (06:4571)
-DEF STATE_16_MAIN_MENU         EQU $02 ; I state_16: Mode16_State02_MainMenu (06:4601)
+DEF STATE_16_INIT              EQU $00 ; C state_16: Mode16_State00_Init (06:44F1)
+DEF STATE_16_REDRAW            EQU $01 ; C state_16: Mode16_State01_Redraw (06:4571)
+DEF STATE_16_MAIN_MENU         EQU $02 ; C state_16: Mode16_State02_MainMenu (06:4601)
 DEF STATE_16_TRICK_LENSES_MENU EQU $03 ; C state_16: Mode16_State03_TrickLensesMenu (06:465C)
 DEF STATE_16_MONTAGE_MENU      EQU $04 ; C state_16: Mode16_State04_MontageMenu (06:4701)
 DEF STATE_16_PANORAMA_MENU     EQU $05 ; C state_16: Mode16_State05_PanoramaMenu (06:479B)
-DEF STATE_16_GAME_FACE_MENU    EQU $06 ; I state_16: Mode16_State06_GameFaceMenu (06:4871)
+DEF STATE_16_GAME_FACE_MENU    EQU $06 ; C state_16: Mode16_State06_GameFaceMenu (06:4871)
 DEF STATE_16_LEAVE_TO_MODE01   EQU $07 ; C state_16: Mode16_State07_LeaveToMode01 (06:4913)
 DEF STATE_16_START_SHOOT       EQU $08 ; C state_16: Mode16_State08_StartShoot (06:4924)
 DEF STATE_16_TO_PANORAMA_PRINT EQU $09 ; C state_16: Mode16_State09_ToPanoramaPrint (06:4A4E)
@@ -476,13 +476,13 @@ DEF STATE_17_SPLIT_PICK2       EQU $04 ; C state_17: Mode17_State04_Split_Pick2 
 DEF STATE_17_SPLIT_PICK3       EQU $05 ; C state_17: Mode17_State05_Split_Pick3 (06:4FB8)
 DEF STATE_17_SPLIT_PICK4       EQU $06 ; C state_17: Mode17_State06_Split_Pick4 (06:4FF3)
 DEF STATE_17_SPLIT_CONFIRM     EQU $07 ; C state_17: Mode17_State07_Split_Confirm (06:502E)
-DEF STATE_17_SPLIT_BUILD       EQU $08 ; I state_17: Mode17_State08_Split_Build (06:5083)
+DEF STATE_17_SPLIT_BUILD       EQU $08 ; C state_17: Mode17_State08_Split_Build (06:5083)
 DEF STATE_17_SPLIT_RESULT      EQU $09 ; C state_17: Mode17_State09_Split_Result (06:50FB)
 DEF STATE_17_FUSION_CURSOR     EQU $0a ; C state_17: Mode17_State0A_Fusion_Cursor (06:5161)
 DEF STATE_17_FUSION_PICK1      EQU $0b ; C state_17: Mode17_State0B_Fusion_Pick1 (06:521A)
 DEF STATE_17_FUSION_PICK2      EQU $0c ; C state_17: Mode17_State0C_Fusion_Pick2 (06:5255)
 DEF STATE_17_FUSION_CONFIRM    EQU $0d ; C state_17: Mode17_State0D_Fusion_Confirm (06:5290)
-DEF STATE_17_FUSION_BUILD      EQU $0e ; I state_17: Mode17_State0E_Fusion_Build (06:52E5)
+DEF STATE_17_FUSION_BUILD      EQU $0e ; C state_17: Mode17_State0E_Fusion_Build (06:52E5)
 DEF STATE_17_FUSION_RESULT     EQU $0f ; C state_17: Mode17_State0F_Fusion_Result (06:535D)
 DEF STATE_17_LEAVE             EQU $10 ; C state_17: Mode17_State10_Leave (06:53C3)
 DEF STATE_17_RESULT_PREPARE    EQU $11 ; C state_17: Mode17_State11_ResultPrepare (06:53D4)
@@ -492,14 +492,14 @@ DEF STATE_18_INIT              EQU $00 ; C state_18: Mode18_State00_Init (06:598
 DEF STATE_18_HORIZONTAL        EQU $01 ; C state_18: Mode18_State01_Horizontal (06:5A16)
 DEF STATE_18_VERTICAL          EQU $02 ; C state_18: Mode18_State02_Vertical (06:5A3F)
 DEF STATE_18_PRINT_OR_CANCEL   EQU $03 ; C state_18: Mode18_State03_PrintOrCancel (06:5A67)
-DEF STATE_19_COPYRIGHT_SCREENS EQU $00 ; I state_19: Mode19_State00_CopyrightScreens (08:7299)
+DEF STATE_19_COPYRIGHT_SCREENS EQU $00 ; C state_19: Mode19_State00_CopyrightScreens (08:7299)
 DEF STATE_19_TITLE_FIRST       EQU $01 ; C state_19: Mode19_State01_TitleFirst (08:7388)
 DEF STATE_19_TITLE_FROM_MENU   EQU $02 ; C state_19: Mode19_State02_TitleFromMenu (08:73FB)
 DEF STATE_19_TITLE_WAIT        EQU $03 ; C state_19: Mode19_State03_TitleWait (08:7473)
 DEF STATE_19_LEAVE             EQU $04 ; C state_19: Mode19_State04_Leave (08:7496)
 DEF STATE_1A_INIT              EQU $00 ; C state_1a: Mode1A_State00_Init (03:6A0E)
 DEF STATE_1A_FAR_PHOTO_PICKER  EQU $01 ; C state_1a: Mode1A_State01_FarPhotoPicker (03:6A24)
-DEF STATE_1A_SETUP             EQU $02 ; I state_1a: Mode1A_State02_Setup (03:6A2F)
+DEF STATE_1A_SETUP             EQU $02 ; C state_1a: Mode1A_State02_Setup (03:6A2F)
 DEF STATE_1A_BROWSE            EQU $03 ; C state_1a: Mode1A_State03_Browse (03:6B18)
 DEF STATE_1A_PLACE_OR_DELETE   EQU $04 ; C state_1a: Mode1A_State04_PlaceOrDelete (03:6C29)
 DEF STATE_1A_PICK_SOUND        EQU $05 ; C state_1a: Mode1A_State05_PickSound (03:6C92)
@@ -532,7 +532,7 @@ DEF STATE_1C_FADE_TO_WILD_PICKER EQU $0c ; C state_1c: Mode1C_State0C_FadeToWild
 DEF STATE_1C_WILD_FRAME_PICKER EQU $0d ; C state_1c: Mode1C_State0D_WildFramePicker (08:47D5)
 DEF STATE_1C_AFTER_WILD_FRAME  EQU $0e ; C state_1c: Mode1C_State0E_AfterWildFrame (08:47E0)
 DEF STATE_1D_INIT              EQU $00 ; C state_1d: Mode1D_State00_Init (00:3133)
-DEF STATE_1D_LOAD_SCREEN       EQU $01 ; I state_1d: Mode1D_State01_LoadScreen (00:315B)
+DEF STATE_1D_LOAD_SCREEN       EQU $01 ; C state_1d: Mode1D_State01_LoadScreen (00:315B)
 DEF STATE_1D_SEND_INIT         EQU $02 ; C state_1d: Mode1D_State02_SendInit (00:31AD)
 DEF STATE_1D_BUILD_BAND        EQU $03 ; C state_1d: Mode1D_State03_BuildBand (00:321A)
 DEF STATE_1D_SEND_BAND         EQU $04 ; C state_1d: Mode1D_State04_SendBand (00:33F4)
@@ -553,10 +553,10 @@ DEF STATE_1F_TITLE_INIT        EQU $00 ; C state_1f: Mode1F_State00_TitleInit (0
 DEF STATE_1F_MENU_SOURCE       EQU $01 ; C state_1f: Mode1F_State01_MenuSource (05:4092)
 DEF STATE_1F_MENU_SONG         EQU $02 ; C state_1f: Mode1F_State02_MenuSong (05:416E)
 DEF STATE_1F_MENU_PERFORMER    EQU $03 ; C state_1f: Mode1F_State03_MenuPerformer (05:4250)
-DEF STATE_1F_PERFORMANCE_SETUP EQU $04 ; I state_1f: Mode1F_State04_PerformanceSetup (05:4365)
+DEF STATE_1F_PERFORMANCE_SETUP EQU $04 ; C state_1f: Mode1F_State04_PerformanceSetup (05:4365)
 DEF STATE_1F_PERFORMANCE       EQU $05 ; C state_1f: Mode1F_State05_Performance (05:4419)
-DEF STATE_1F_SAVE_PANEL        EQU $06 ; I state_1f: Mode1F_State06_SavePanel (05:44A8)
-DEF STATE_1F_QUIT_PANEL        EQU $07 ; I state_1f: Mode1F_State07_QuitPanel (05:44FA)
+DEF STATE_1F_SAVE_PANEL        EQU $06 ; C state_1f: Mode1F_State06_SavePanel (05:44A8)
+DEF STATE_1F_QUIT_PANEL        EQU $07 ; C state_1f: Mode1F_State07_QuitPanel (05:44FA)
 DEF STATE_1F_EDIT_PAGES_SETUP  EQU $08 ; C state_1f: Mode1F_State08_EditPagesSetup (05:4561)
 DEF STATE_1F_PAGE_SOUND1       EQU $09 ; C state_1f: Mode1F_State09_PageSound1 (05:46CE)
 DEF STATE_1F_PAGE_SOUND2       EQU $0a ; C state_1f: Mode1F_State0A_PageSound2 (05:4787)
@@ -574,8 +574,8 @@ DEF STATE_20_LEAVE             EQU $08 ; C state_20: Mode20_State08_Leave (05:79
 DEF STATE_20_RESULT_INIT       EQU $09 ; C state_20: Mode20_State09_ResultInit (05:794B)
 DEF STATE_20_RESULT_KEYS       EQU $0a ; C state_20: Mode20_State0A_ResultKeys (05:798E)
 DEF STATE_20_RESULT_LEAVE      EQU $0b ; C state_20: Mode20_State0B_ResultLeave (05:79B2)
-DEF STATE_21_INIT              EQU $00 ; I state_21: Mode21_State00_Init (09:608F)
-DEF STATE_21_PICK_CHARACTER    EQU $01 ; I state_21: Mode21_State01_PickCharacter (09:6124)
+DEF STATE_21_INIT              EQU $00 ; C state_21: Mode21_State00_Init (09:608F)
+DEF STATE_21_PICK_CHARACTER    EQU $01 ; C state_21: Mode21_State01_PickCharacter (09:6124)
 DEF STATE_21_RACE_SCENE_INIT   EQU $02 ; C state_21: Mode21_State02_RaceSceneInit (09:61CD)
 DEF STATE_21_RACE_SETUP        EQU $03 ; C state_21: Mode21_State03_RaceSetup (09:6272)
 DEF STATE_21_LINE_UP           EQU $04 ; C state_21: Mode21_State04_LineUp (09:6287)

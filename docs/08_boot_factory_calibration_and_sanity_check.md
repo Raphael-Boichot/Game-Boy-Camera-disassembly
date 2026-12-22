@@ -19,7 +19,7 @@ It:
 
 ### The factory calibration (every button, or a blank record)
 
-`Cam_FactoryCalibration` (`0A:6B73`) loads the font of bank `0x24` (`0x57E0`) and the tile map `Map_25_5AC0_Cam_FactoryCalibration` (STORE / PLEASE WAIT), plays `MUSIC_JINGLE`, and calls `Cam_FullCalibration` (`0A:4947`, via the stub `0A:7D0A`): 12 offset searches (`Cam_FactoryMeasure1`), 12 threshold scans (`Cam_FactoryMeasure2`), then `Cam_CommitVectorToSRAM` writes the 12-byte vector and its checksum to both copies (`0x04FF2` and `0x11FF2`, §6, §18.5). It then writes the row `Map_25_5D00_Cam_FactoryCalibration` (END) over PLEASE WAIT, plays song `0x3F` (`MUSIC_RUN_RACE`, the music of the RUN! RUN! RUN! race), and stops on a `jr` loop (`Cam_FactoryCalibration_EndLoop`, `0A:6BDB`) until the power is cycled. It does **not** write the two tolerance bytes `0x04FF0-0x04FFF` (`0xAFF0-0xAFF1`): after a calibration from a blank save they stay `0xAA`, while retail saves hold `1B 13` (§18.13). The light during the calibration matters: in the dark the vector is normal; under a strong or changing light the stored references are far apart and the auto-exposure jitters at its register-set switches afterwards (§18.13).
+`Cam_FactoryCalibration` (`0A:6B73`) loads the font of bank `0x24` (`0x57E0`) and the tile map `Map_25_5AC0_Cam_FactoryCalibration` (STORE / PLEASE WAIT), plays `MUSIC_JINGLE`, and calls `Cam_FullCalibration` (`0A:4947`, via the stub `0A:7D0A`): 12 offset searches (`Cam_FactoryMeasure1`), 12 threshold scans (`Cam_FactoryMeasure2`), then `Cam_CommitVectorToSRAM` writes the 12-byte vector and its checksum to both copies (`0x04FF2` and `0x11FF2`, §6, §18.5). It then writes the row `Map_25_5D00_Cam_FactoryCalibration` (END) over PLEASE WAIT, plays song `0x3F` (`MUSIC_RUN_RACE`, the music of the RUN! RUN! RUN! race), and stops on a `jr` loop (`Cam_FactoryCalibration_EndLoop`, `0A:6BDB`) until the power is cycled. It does **not** write the two tolerance bytes `0x04FF0-0x04FF1` (`0xAFF0-0xAFF1`): after a calibration from a blank save they stay `0xAA`, while retail saves hold `1B 13` (§18.13). The light during the calibration matters: in the dark the vector is normal; under a strong or changing light the stored references are far apart and the auto-exposure jitters at its register-set switches afterwards (§18.13).
 
 **What the sensor sees (C, code).** None of these captures is dithered: the boot and calibration loops fill the whole matrix `0xA006-0xA035` with one flat value (§7), so each capture is a binarized image, and only 12 pixels of it are read (`Cam_PixelTestHelper`, in the hidden lines above the photo, §18.3). The flat value is `0x80` for the gain probe and for the 12 offset searches of part 1; in the 12 threshold scans of part 2 it starts at `0x80` and moves by one per capture until 8 / 9 of the 12 pixels flip, and that midpoint is the stored vector byte; the five offset searches of every ordinary boot use the five register-set references of the vector (§18.4, §18.15). The prototype's source shows the same idea in an earlier form (§18.14, §19.9): `GET_OFFSET` fills the matrix with one value ("threshold `0x55` (1 V)", `0x80` in the version it runs) and lowers the offset until `CHECK_BLACK` finds every pixel of a probe tile in the middle of the picture black ("dots" in those comments are black pixels); the retail code keeps the flat threshold and the black-pixel test but probes 12 hidden pixels (9 of 12), searches in 8 captures and stores one reference per register set.
 
@@ -28,8 +28,8 @@ It:
 Hold **A+Select+Start+Right+Left+Up+Down** (everything except B) while powering on. `Cam_CalibSanityCheck` (`0A:6A7B`):
 
 1. Loads the same font and the tile map `Map_25_5840_Cam_CalibSanityCheck`: a frame with CHECK at the top, PLEASE WAIT, and two rows labelled **GAIN8** and **GAINA** (gain index 8 and gain index `0xA` = 10: slot 10 and slot 11 of the vector, the two highest-gain references).
-2. Prints four stored bytes of RAM bank 2 in hex (`Cam_CalibSanityCheck_HexDigitWrite`): the **tolerance bytes** `0xAFF0` and `0xAFF1` (flat `0x04FF0-0x04FFF`) at the top right, one above the other; the **stored** slot 10 `0xAFFC` after GAIN8 and the stored slot 11 `0xAFFD` after GAINA.
-3. Plays `MUSIC_JINGLE` and runs `Cam_CalibSanityCheck_Measure` (`0A:455A`, via `Cam_FarStub_CalibSanityCheck` `0A:7CE0`): the same `Cam_FactoryMeasure1` and `Cam_FactoryMeasure2` as the factory calibration (the same 172-row bus pattern, 537 captures in BGB), so a new 12-byte vector in WRAM, but **no `Cam_CommitVectorToSRAM`: the save is not changed**. It compares only the new slot 10 (`0xD5BF`) with `0xAFFC` and the new slot 11 (`0xD5C0`) with `0xAFFD`: for each, the absolute difference goes to `0xFF8E` / `0xFF90` and a sign tile to `0xFF8D` / `0xFF8F` (`0x24` = "+" when the stored value is the larger, `0x25` otherwise). The test passes when difference 10 ≤ `0xAFF0` **and** difference 11 ≤ `0xAFF1` (`hCalibSanityPassFlag` `0xFF91` = 0).
+2. Prints four stored bytes of RAM bank 2 in hex (`Cam_CalibSanityCheck_HexDigitWrite`): the **tolerance bytes** `0xAFF0` and `0xAFF1` (flat `0x04FF0-0x04FF1`) at the top right, one above the other; the **stored** slot 10 `0xAFFC` after GAIN8 and the stored slot 11 `0xAFFD` after GAINA.
+3. Plays `MUSIC_JINGLE` and runs `Cam_CalibSanityCheck_Measure` (`0A:455A`, via `Cam_FarStub_CalibSanityCheck` `0A:7CE0`): the same `Cam_FactoryMeasure1` and `Cam_FactoryMeasure2` as the factory calibration (the same 172-row bus pattern, 537 captures in BGB), so a new 12-byte vector in WRAM, but **no `Cam_CommitVectorToSRAM`: the save is not changed**. It compares only the new slot 10 (`0xD5BF`) with `0xAFFC` and the new slot 11 (`0xD5C0`) with `0xAFFD`: for each, the absolute difference goes to `0xFF8E` / `0xFF90` and a sign tile to `0xFF8D` / `0xFF8F` (`0x24` = "+" when the stored value is larger or equal, `0x25` otherwise). The test passes when difference 10 ≤ `0xAFF0` **and** difference 11 ≤ `0xAFF1` (`hCalibSanityPassFlag` `0xFF91` = 0).
 4. Prints, on each GAIN row, the new value, the sign and the difference (`Cam_CalibSanityCheck_ByteToTiles`), then replaces PLEASE WAIT with **OK** (`Map_25_5A80_Cam_CalibSanityCheck_OkRow`, song `0x16` `MUSIC_CALIB_SANITY_OK`) or **NG** (`Map_25_5AA0_Cam_CalibSanityCheck_NgRow`, song `0x29` `MUSIC_TOTAKA_TUNE`, the tune that the "no blank frames" screen asks for one time in three: §16.20), and **spins forever** (`jr` at `0A:6B54`): only a power cycle leaves it.
 
 So it is a **sanity check of the stored calibration**: the sensor measured now, in the current light, must give the two highest-gain references within the tolerances written in the save. Made in the dark, the lens covered, like the factory calibration (C, the experiments of §18.13); the boot's offset search, by contrast, runs in the player's light (§19.12). **I:** a production-line check: slots 10 and 11 react most to light and to a faulty sensor. It sees only 2 of the 12 references, so a vector spoiled only in slots 0-9 would pass, and it is not faster to run than the factory calibration (it makes the same measurement); what it saves is the write.
@@ -72,20 +72,20 @@ is visited, and the screen is the *erase* picker, not the view picker.
 
 **How the game is organised (new, needed to read the above).** `0xd5ce` is the *mode*, `0xd5cf` the
 *state inside the mode*. Modes are dispatched from a table of 3-byte entries (entry lo, entry hi,
-ROM bank) at `0x2F3F` (used by `Call_000_2f39`). Bank 0x004 hosts modes `0x01`, `0x09`, `0x0A`, `0x0F`,
+ROM bank) at `0x2F3F` (used by `Mode_Dispatch`, `00:2F39`). Bank 0x004 hosts modes `0x01`, `0x09`, `0x0A`, `0x0F`,
 `0x10`, `0x11`, so "bank 0x004" is not one screen. The relevant ones:
 
 | mode | bank:entry | what it is |
 |---|---|---|
 | `0x0A` | 4:`0x7488` | "どの写真を見ますか？" — view picker (message index `0xd5d6=1`, icon `0xd5d7=2` = みる) |
 | `0x09` | 4:`0x683f` | sibling picker, same family |
-| **`0x0F`** | 4:`0x4649` (= `Bank004_State*` table) | **"どの写真を消しますか？" erase picker** (`0xd5d6=2`, `0xd5d7=0` = けす) and its photo viewer/animation states |
+| **`0x0F`** | 4:`0x4649` (states `Mode0F_State00` to `0E`) | **"どの写真を消しますか？" erase picker** (`0xd5d6=2`, `0xd5d7=0` = けす) and its photo viewer/animation states |
 
 (The full 34-entry mode table is in §2.3.)
 
-**Code path.** In mode `0x0F` the browse loop is local state 3 (state 13 is its twin, state 2 is the
-variant after a page change). Both contain the same test (`Bank004_State02` ~`0x4859`,
-`Bank004_State13` ~`0x490e`):
+**Code path.** In mode `0x0F` the browse loop is local state 2, and state 3
+takes over when the hand is on the tabs. Both contain the same test (`Mode0F_State02_Browse` ~`0x4859`,
+`Mode0F_State03_OnTab` ~`0x490e`):
 
 ```
     ldh a,[$ffa1]       ; buttons HELD this frame
@@ -97,22 +97,22 @@ variant after a page change). Both contain the same test (`Bank004_State02` ~`0x
     ld  a,[$d561]       ; photo count
     and a
     ret z               ; no photos -> nothing to erase -> ignore
-    ld  a,$03 : call Call_000_2a7c    ; sound $03
-    ld  a,$0a : ld [$d5cf],a          ; local state 10 = Bank004_State10 ($4d1b)
+    ld  a,$03 : call Snd_Sfx1         ; sound $03
+    ld  a,$0a : ld [$d5cf],a          ; local state 10 = Mode0F_State0A_EraseAll ($4d1b)
 ```
 
 It is evaluated only after A, B and the D-pad handlers have declined the frame, so pressing A/B or any
-other direction at the same time prevents it. `Bank004_State10` (0x4d1b) then:
+other direction at the same time prevents it. `Mode0F_State0A_EraseAll` (0x4d1b) then:
 
-1. redraws the thumbnails of the current page (`Call_004_440b`, 8 per page, from SRAM slot+`0x0E00`);
+1. redraws the thumbnails of the current page (`PhotoPicker_LoadPageThumbs`, 8 per page, from SRAM slot+`0x0E00`);
 2. loads bank `0x19:0x7560` (0x280 bytes, 40 tiles) to `0x8800` — **the Japanese message strip
    「すべての写真を消しますか？」** (render: `roms/jp_rev_a/captures/erase_all_confirm_reconstructed_bg.png`) — and
    bank `0x19:0x77e0` (0x600 bytes) to `0x8080`, the big **A はい / B いいえ** sprite lettering
-   (`Call_004_4df9` jitters these two sprites, OAM templates `0xB4/0xB5`, by ±1 px every other frame);
+   (`Mode0F_DrawEraseAllJitter` jitters these two sprites, OAM templates `0xB4/0xB5`, by ±1 px every other frame);
 3. waits: **B** → sound `0x04`, restore the normal strip (`0x0E:0x4500`) and tiles (`0x13:0x5880`), back to
-   state 2; **A** → `0xdbcd=1`, `Call_004_5104` plays a sound (`0x05`) and an 8-step effect over the 8
+   state 2; **A** → `0xdbcd=1`, `Mode0F_EraseOneAnimated` plays a sound (`0x05`) and an 8-step effect over the 8
    thumbnails, then loops
-   `while [$d561] != 0 { far-call bank2:$44FB(photo 0) ; Call_004_50e5 }`.
+   `while [$d561] != 0 { far-call bank2:$44FB(photo 0) ; Counters_IncErased }`.
    `bank2:0x44FB` marks one entry of the state vector `0xFF`, rewrites it to SRAM and re-compacts
    (`0x4466`, which also recounts `0xd561`), so the loop terminates when the album is empty.
 

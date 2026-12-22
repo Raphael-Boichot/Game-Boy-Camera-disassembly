@@ -3,7 +3,7 @@
 
   tools/kitty_gates.py [ROM]
 
-Every instruction of the trace (trace/trace_kitty.json) that ran in an observed run (port/cov_kitty_*.npz) and can go two ways
+Every instruction of the trace (trace/trace_kitty.json) that ran in an observed run (trace/cov_kitty_*.npz) and can go two ways
 (jr / jp / call / ret with a condition) is a gate when one of its two ways never ran: the never-run way leads into red code (code that no
 run executed). Per gate: site (bank:address), the routine it is in, the instruction, the way that never ran (taken / fall-through), the
 first never-run address, the red bytes reached from there through never-run code only (straight-line runs and the static jumps, calls

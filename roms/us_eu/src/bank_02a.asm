@@ -8,14 +8,14 @@ SECTION "ROM Bank $02a", ROMX[$4000], BANK[$2a]
 ; ================================================================================================================
 ; Sheet_MiscellaneousStampsJpn_2A_4000
 ; Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 226 tiles | start of the 256-slot glyph font table:
-; slot k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5424 /
-; 09:4802); the $6000 table is the small-kana one.
+; slot k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5503 /
+; 09:4806); the $6000 table is the small-kana one.
 ; -- cross-references, generated from the code --
 ; Address taken by: CommentCard_DrawComment_Far, CommentEditor_DrawChar, CommentEditor_LoadGridPage,
 ;     Kb_LoadGlyphList, Kb_WriteNameChar, OwnerCard_LoadNameGlyphsB
 ; ================================================================================================================
 ; C: Spriter's Resource sheet "Miscellaneous - Stamps (JPN)", 226 tiles | start of the 256-slot glyph font table: slot
-; k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5424 / 09:4802);
+; k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5503 / 09:4806);
 ; the $6000 table is the small-kana one. L3 pass: read in BGB in 4 ...
 Sheet_MiscellaneousStampsJpn_2A_4000::
     db $00, $00, $00, $00, $00, $00, $00, $00, $20, $20, $fc, $fc, $28, $28, $38, $38
@@ -104,14 +104,14 @@ Sheet_MiscellaneousStampsJpn_2A_4000::
 ; Gfx_2A_44D4_FontSlot26
 ; 6 bytes inside slot $26 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot);
 ; every byte is read in the organic coverage runs, by no Kb_LoadGlyphList list (A, B, C) names it: it is read
-; through Glyph_LoadFromCharCode (09:4802, char code = slot + 1); content pixel data (the Spriters sheet match
+; through Glyph_LoadFromCharCode (09:4806, char code = slot + 1); content pixel data (the Spriters sheet match
 ; stops short of it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 6 bytes inside slot $26 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot);
 ; every byte is read in the organic coverage runs, by no Kb_LoadGlyphList list (A, B, C) names it: it is read through
-; Glyph_LoadFromCharCode (09:4802, char code = slot + 1); content pixel ...
+; Glyph_LoadFromCharCode (09:4806, char code = slot + 1); content pixel ...
 Gfx_2A_44D4_FontSlot26::
     db $60, $40, $60, $20, $20, $20
 
@@ -126,8 +126,8 @@ Gfx_2A_44D4_FontSlot26::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 16 bytes inside slots $27-$28 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x
-; slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 /
-; 5417); content pixel data (the Spriters sheet match stops short of it)
+; slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:54C6 / 54DE /
+; 54F6); content pixel data (the Spriters sheet match stops short of it)
 Gfx_2A_44F4_FontSlots27to28::
     INCBIN "data/bank_2a/Gfx_2A_44F4_FontSlots27to28.2bpp" ; $44F4, 16 bytes
 
@@ -145,13 +145,13 @@ Sheet_MiscellaneousStampsJpn_2A_4504::
 ; ================================================================================================================
 ; Gfx_2A_4A23_FontSlot51
 ; 23 bytes inside slot $51 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot);
-; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 /
-; 5417); content pixel data (the Spriters sheet match stops short of it).
+; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:54C6 / 54DE /
+; 54F6); content pixel data (the Spriters sheet match stops short of it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 23 bytes inside slot $51 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot);
-; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417);
+; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:54C6 / 54DE / 54F6);
 ; content pixel data (the Spriters sheet match stops short of it)
 Gfx_2A_4A23_FontSlot51::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $48, $48, $44
@@ -164,13 +164,13 @@ Gfx_2A_4A23_FontSlot51::
 ; ================================================================================================================
 ; Gfx_2A_4A4E_FontSlot52
 ; 12 bytes inside slot $52 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot);
-; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 /
-; 5417); content pixel data (the Spriters sheet match stops short of it).
+; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:54C6 / 54DE /
+; 54F6); content pixel data (the Spriters sheet match stops short of it).
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 12 bytes inside slot $52 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot);
-; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417);
+; every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:54C6 / 54DE / 54F6);
 ; content pixel data (the Spriters sheet match stops short of it)
 Gfx_2A_4A4E_FontSlot52::
     db $20, $20, $10, $10, $38, $38, $44, $44, $04, $04, $18, $18
@@ -609,8 +609,8 @@ Sheet_MiscellaneousStampsJpn_2A_590A::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 105 bytes inside slots $CF-$D3 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x
-; slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set C, lists at 09:53D3 / 53F5 /
-; 5417); content pixel data (the Spriters sheet match stops short of it)
+; slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set C, lists at 09:54C6 / 54DE /
+; 54F6); content pixel data (the Spriters sheet match stops short of it)
 Gfx_2A_59FF_FontSlotsCFtoD3::
     INCBIN "data/bank_2a/Gfx_2A_59FF_FontSlotsCFtoD3.bin" ; $59FF, 123 bytes
 
@@ -621,7 +621,7 @@ Gfx_2A_59FF_FontSlotsCFtoD3::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 12 zero bytes inside slots $D3-$D4 of the glyph font at 2A:4000, read organically by the call to
-; Vram_CopyFromBank in Kb_LoadGlyphList (09:5445); Kb_LoadGlyphList (glyph set C, lists at 09:53D3 / 53F5 / 5417);
+; Vram_CopyFromBank in Kb_LoadGlyphList (09:5524); Kb_LoadGlyphList (glyph set C, lists at 09:54C6 / 54DE / 54F6);
 ; blank part of a glyph (was 'a stamp tile load'); was Data_2A_5A7A. L3 pass: not reached ...
 Gfx_2A_5A7A_FontSlotsD3toD4_Blank::
     INCBIN "data/bank_2a/Gfx_2A_5A7A_FontSlotsD3toD4_Blank.bin" ; $5A7A, 12 bytes
@@ -640,14 +640,14 @@ Sheet_MiscellaneousStampsJpn_2A_5A86::
 ; ================================================================================================================
 ; Font_2A_5DBE_GlyphsEEtoF3
 ; Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name
-; / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README
+; / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README
 ; 16.27), codes $EE, $EF, $F0, $F1, $F2, $F3 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these
 ; characters.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name /
-; comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27),
+; comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README 16.27),
 ; codes $EE, $EF, $F0, $F1, $F2, $F3 of ...
 Font_2A_5DBE_GlyphsEEtoF3::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $38, $38, $44, $44, $44, $44
@@ -667,13 +667,13 @@ Font_2A_5DBE_GlyphsEEtoF3::
 ; ================================================================================================================
 ; Font_2A_5E62_GlyphF4
 ; Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name
-; / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README
+; / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README
 ; 16.27), codes $F4 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name /
-; comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27),
+; comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README 16.27),
 ; codes $F4 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed ...
 Font_2A_5E62_GlyphF4::
     db $6c, $6c, $24, $24, $48, $48
@@ -685,13 +685,13 @@ Font_2A_5E62_GlyphF4::
 ; ================================================================================================================
 ; Font_2A_5E84_GlyphF5
 ; Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name
-; / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README
+; / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README
 ; 16.27), codes $F5 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name /
-; comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27),
+; comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README 16.27),
 ; codes $F5 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed ...
 Font_2A_5E84_GlyphF5::
     db $38, $38, $44, $44, $92, $92, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $aa, $9c, $9c

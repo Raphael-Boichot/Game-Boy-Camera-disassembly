@@ -4049,7 +4049,7 @@ bank,addr,place,label,tag,text
 06,729D,step,Mode14_State0C_Reinit,C,The picture buffer and its VRAM tiles cleared.
 06,72C1,step,Mode14_State0C_Reinit,C,The live view's tiles and map.
 06,7358,step,Mode14_State0C_Reinit,C,"The burst icons, the effect's tiles; the split at line $54, screen on, fade in, the live view."
-06,738F,header,Shoot_CallVariantHandler,C,Jumps through the table at 06:73EF by the shot variant: the effect regions of the live picture.
+06,738F,header,Shoot_CallVariantHandler,C,"Shot variant x 4 + phase gives an effect number (`Shoot_CallVariantHandler_Tbl60DB`), then jumps through the table at 06:73AF by that number: the effect regions of the live picture."
 06,738F,step,Shoot_CallVariantHandler,C,"Four phases per variant: the effect number, then its routine."
 06,73EF,header,Shoot_FxRegion00,C,"Effect region entry $00 of the live picture: sets HL and A, then runs the region routine."
 06,73F7,header,Shoot_FxRegion01,C,"Effect region entry $01: sets HL and A, then runs the region routine."

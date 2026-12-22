@@ -207,9 +207,9 @@ bank,addr,name,conf,note,source
 00,1F98,ObjCmd_WaitBitsSet,C,"object-script command {address, mask}: the script waits (one frame at a time, the command run again) until [address] & mask is not 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfBits owner)",hand
 00,1FA2,ObjCmd_WaitBitsClear,C,"object-script command {address, mask}: the script waits (one frame at a time, the command run again) until [address] & mask is 0, then goes on after its 3 argument bytes; no jump (named ObjCmd_JumpIfNoBits owner)",hand
 00,1FCC,ObjCmd_CopyAtLine20,C,"waits for line $20, then a copy from the record that follows; code read",hand
-00,1FF8,ObjCmd_JumpRandom,C,"object script command {n, n words}: Rng_Scaled picks one of the n words and the script jumps there; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+00,1FF8,ObjCmd_JumpRandom,C,"object script command {n, n words}: Rng_Scaled picks one of the n words and the script jumps there; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 00,2009,ObjCmd_JumpByByte,C,reads the byte at the address of the next word and jumps through the word table that follows,hand
-00,2030,ObjCmd_CreateObject,C,"object script command {descriptor}: Object_Create with DE = the word that follows; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+00,2030,ObjCmd_CreateObject,C,"object script command {descriptor}: Object_Create with DE = the word that follows; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 00,204A,ObjCmd_StartSlotScript,C,ScriptSlots_Add with the next word,hand
 00,205A,Object_Create,C,object creation with BC = 0; falls into Object_CreateWithParam,hand
 00,205D,Object_CreateWithParam,C,DE = descriptor in bank 2; BC = parameter; fills a 23-byte slot at $DAEE,hand
@@ -309,7 +309,7 @@ bank,addr,name,conf,note,source
 01,5046,Script_01_5046_Puzzle15_ScriptSetPtrByItem,C,"named by the code of Puzzle15_ScriptSetPtrByItem (01:5039); read in the runs by ScriptSlots_Run, Puzzle15_ScriptSetPtrByItem, ScriptSlots_Add; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)",data
 01,5068,Puzzle15_ScriptSetMapPtr,C,script callback: Puzzle15_SetMapPtr,hand
 01,5074,Script_01_5074_Mode0F_FifteenPuzzle_State05,C,"read in the runs by ScriptSlots_Run, ScriptSlots_Add, ScriptCmd_SetE1; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz)",data
-01,508A,Puzzle15_ScriptSetMapPtrPrev,C,script callback: Puzzle15_SetMapPtrPrev and the cell of Puzzle15_CellAddrPrev; runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
+01,508A,Puzzle15_ScriptSetMapPtrPrev,C,script callback: Puzzle15_SetMapPtrPrev and the cell of Puzzle15_CellAddrPrev; runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
 01,50B8,Map_01_50B8_Mode0F_FifteenPuzzle_State0A,C,"read in the runs by Map_CopyRect, ScriptSlots_Run, ScriptSlots_Add; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind MAP from the evidence of tools/kitty_layout_kinds.py",data
 01,510A,Script_01_510A_Mode0F_FifteenPuzzle_State0A,C,"read in the runs by ScriptSlots_Run, ScriptCmd_Jump, ScriptCmd_JumpByByte; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz)",data
 01,5198,Leftover_01_5198,I,leftover: 146 bytes (01:5198-5229) that no run reads or executes and that no code names,data_left
@@ -320,20 +320,20 @@ bank,addr,name,conf,note,source
 01,5240,Script_01_5240_Mode0F_FifteenPuzzle_State08,C,named by the code of Mode0F_State08 (07:5C65); read in the runs by ScriptSlots_Add; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz),data
 01,5244,Script_ClearD8E0,C,script callback: $D8E0 = 0,hand
 01,524A,Script_01_524A_Mode11_StrawberryChannel_State08,C,"read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptSlots_Add; first read on the screen Mode11_StrawberryChannel_State08 (trace/read_screens_kitty*.npz)",data
-01,5434,Menu_ScriptOnItemChange,C,when $D8F4 differs from hFFEA: hFFEA = $D8F4 and the script 01:5443 is started (00:2263); runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
+01,5434,Menu_ScriptOnItemChange,C,when $D8F4 differs from hFFEA: hFFEA = $D8F4 and the script 01:5443 is started (00:2263); runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
 01,5443,Script_01_5443_Menu_ScriptOnItemChange,C,"named by the code of Menu_ScriptOnItemChange (01:543D); read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptCmd_JumpByByte; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz)",data
 01,54A3,NameCard_ScriptFillD810,C,script callback: $34 bytes of $A8 at $D810,hand
 01,54B3,NameCard_ScriptStepRight,C,script callback: $D800 + $20,hand
-01,54BD,NameCard_ScriptStartRight,C,"script callback: $D800 = $40, hFFEA-hFFEB from NameCard_LoadBackgroundTiles with $D934: start of a page turn; runs on its screen in the core replays (port/entry_modes_kitty.csv)",hand
-01,54D7,NameCard_ScriptDrawStep,C,"script callback: $D800 + $20, then 00:0BBB with [$D800] + $A0 and the address in hFFEA; runs on its screen in the core replays (port/entry_modes_kitty.csv)",hand
+01,54BD,NameCard_ScriptStartRight,C,"script callback: $D800 = $40, hFFEA-hFFEB from NameCard_LoadBackgroundTiles with $D934: start of a page turn; runs on its screen in the core replays (trace/entry_modes_kitty.csv)",hand
+01,54D7,NameCard_ScriptDrawStep,C,"script callback: $D800 + $20, then 00:0BBB with [$D800] + $A0 and the address in hFFEA; runs on its screen in the core replays (trace/entry_modes_kitty.csv)",hand
 01,54EE,NameCard_ScriptEndTurn,C,"script callback: $D800 = 0, ModeState_Set $0A / $01",hand
 01,54FE,Script_01_54FE_Mode0A_NameCard_State03,C,"read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptCmd_SetE1; first read on the screen Mode0A_NameCard_State03 (trace/read_screens_kitty*.npz)",data
 01,5576,NameCard_ScriptNop5576,C,ret (code after it not traced),hand
 01,5589,Script_01_5589_Mode0A_NameCard_State03,C,read in the runs by ScriptSlots_Add; first read on the screen Mode0A_NameCard_State03 (trace/read_screens_kitty*.npz),data
 01,558D,NameCard_ScriptFillD810_B,C,the same as 01:54A3,hand
 01,559D,NameCard_ScriptStepLeft,C,script callback: $D800 - $20,hand
-01,55A7,NameCard_ScriptStartLeft,C,as 01:54BD with $D800 = $C0; runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
-01,55C1,NameCard_ScriptDrawStepLeft,C,as 01:54D7 subtracting; runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
+01,55A7,NameCard_ScriptStartLeft,C,as 01:54BD with $D800 = $C0; runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
+01,55C1,NameCard_ScriptDrawStepLeft,C,as 01:54D7 subtracting; runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
 01,55D8,NameCard_ScriptEndTurn_B,C,the same as 01:54EE,hand
 01,55E8,Script_01_55E8_Mode0A_NameCard_State03,C,"read in the runs by ScriptSlots_Run, ScriptCmd_SetE3, ScriptCmd_SetE1; first read on the screen Mode0A_NameCard_State03 (trace/read_screens_kitty*.npz)",data
 01,5660,NameCard_ScriptNop5660,C,ret (code after it not traced),hand
@@ -388,13 +388,13 @@ bank,addr,name,conf,note,source
 01,67F6,Number_DrawDigit,C,digit A of 0C:7C40 into HL,hand
 01,680C,PrintGame_DrawAppleCount,C,"[$D94F], the apples caught in the printing game, as three tall digits (hundreds / tens / units) of 0C:7E40 into $8400; runs in mode $06 state $23, when the game starts while the printer works (BGB, print with the printer helper on the link); state $23 also draws [$D94F] and [$DAD8] with Number_DrawTwoDigits and, when [$D951] is set, adds [$D94F] to the Kitts (Kitts_Add)",hand
 01,6832,Number_DrawTallDigit,C,tall digit A of 0C:7E40 into HL,hand
-01,684C,PrintFrame_Select,C,the 3-byte record [$D935] of 01:687D into $D386 / $D38A (the records read by TakePhotos_DrawRows*); runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
+01,684C,PrintFrame_Select,C,the 3-byte record [$D935] of 01:687D into $D386 / $D38A (the records read by TakePhotos_DrawRows*); runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
 01,687D,PrintFrame_Select_Tbl687D,C,"named by the code of PrintFrame_Select, PrintFrame_LoadTiles, PrintFrame_LoadPart (01:6856 01:6896 01:68D5); read in the runs by PrintFrame_LoadTiles; first read on the screen Mode06_Printing_State07 (trace/read_screens_kitty*.npz)",data
-01,688F,PrintFrame_LoadTiles,C,tiles of the record A of 01:687D into $9000; runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
-01,68CE,PrintFrame_LoadPart,C,the record A of 01:687D + $3C0; runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
+01,688F,PrintFrame_LoadTiles,C,tiles of the record A of 01:687D into $9000; runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
+01,68CE,PrintFrame_LoadPart,C,the record A of 01:687D + $3C0; runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
 01,6941,Print_SetFrameSide,C,"by [$D933] odd or even: the print stream pointer $D3F4-$D3F6; runs in mode $06 state $15 (BGB: album print with START, the second page with the comment lines, the ID card fields and Kitty)",hand
 01,6969,Print_LoadFrameGfx,C,Copy_FarInline from 26:5C00 and from 0D:6000 or 0D:6400 by [$D933] parity; runs in mode $06 states $15 and $1C (BGB: album print with START),hand
-01,6991,Print_LoadItemPicture,C,the pointer [$D98B] of 01:69DD: $230 bytes into $CBB0; runs on its screen in the core replays (port/entry_modes_kitty.csv),hand
+01,6991,Print_LoadItemPicture,C,the pointer [$D98B] of 01:69DD: $230 bytes into $CBB0; runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
 01,69DD,Print_LoadItemPicture_Tbl69DD,C,"named by the code of Print_LoadItemPicture (01:6999); read in the runs by Print_LoadItemPicture, PrintScript_NextState, Mode06_State1A; first read on the screen Mode06_Printing_State16 (trace/read_screens_kitty*.npz)",data
 01,6A37,PrintScript_NextState,C,"B = 6 (printing), C = the next byte of the script [$D93B]: the next state",hand
 01,6A4C,PrintScript_SameState,C,"B = 6, C = the last byte read again",hand
@@ -507,9 +507,9 @@ bank,addr,name,conf,note,source
 02,4CFD,PlayMenu_CursorUpdate,C,"menu cursor object of the Play menu: D-pad through the 8-byte item records (table 02:5AB7), A copies the target mode and state into hFF95-hFF96 and sets $D8E0 = 1",hand
 02,4DB2,Obj_ClearD8E0,C,$D8E0 = 0,hand
 02,4DB7,ObjScript_02_4DB7_Mode01_MainMenu_State02,C,"read in the runs by PlayMenu_CursorUpdate, Object_RunAll, ObjCmd_Wait; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4DEB,MainMenu_CursorTick,C,02:5BED then PlayMenu_CursorUpdate (a menu cursor that Start ends); runs on its screen (01:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,4DEB,MainMenu_CursorTick,C,02:5BED then PlayMenu_CursorUpdate (a menu cursor that Start ends); runs on its screen (01:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,4DF2,ObjScript_02_4DF2_Mode01_MainMenu_State00,C,"named by the code of Mode01_State00 (05:4591); read in the runs by PlayMenu_CursorUpdate, Object_RunAll, Object_CreateWithParam; first read on the screen Mode01_MainMenu_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4E32,MainMenu_CursorTickB,C,02:5BFE then PlayMenu_CursorUpdate (a menu cursor that B ends); runs on its screen (01:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,4E32,MainMenu_CursorTickB,C,02:5BFE then PlayMenu_CursorUpdate (a menu cursor that B ends); runs on its screen (01:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,4E39,ObjScript_02_4E39_Mode01_MainMenu_State03,C,named by the code of Mode01_State03 (05:4716); read in the runs by Object_CreateWithParam; first read on the screen Mode01_MainMenu_State05 (trace/read_screens_kitty*.npz),data
 02,4E45,Album_CursorUpdate,C,"menu cursor like PlayMenu_CursorUpdate, ignored while Start is held; runs in the album (mode $03 state $02)",hand
 02,4F15,ObjScript_02_4F15_Mode03_ViewAlbum_State02,C,"read in the runs by Album_CursorUpdate, Object_RunAll, ObjCmd_SetDC61; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
@@ -517,20 +517,20 @@ bank,addr,name,conf,note,source
 02,4F7A,Album_MenuItemGfx_Tbl4F7A,C,named by the code of Album_MenuItemGfx (02:4F64); read in the runs by Album_MenuItemGfx; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz),data
 02,4F92,Obj_SetD8E0One,C,$D8E0 = 1 (script callback),hand
 02,4F99,ObjScript_02_4F99_Album_CursorUpdate,C,"named by the code of Album_CursorUpdate (02:4F08); read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode11_StrawberryChannel_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,4FD8,StrawberryCh_DotPosition,C,hFFD2 = the x of channel [$D92A] (02:4FEB): the dot under the channel; runs on its screen (11:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,4FD8,StrawberryCh_DotPosition,C,hFFD2 = the x of channel [$D92A] (02:4FEB): the dot under the channel; runs on its screen (11:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,4FEB,StrawberryCh_DotPosition_Tbl4FEB,C,named by the code of StrawberryCh_DotPosition (02:4FE0); read in the runs by StrawberryCh_DotPosition; first read on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz),data
-02,4FF9,StrawberryCh_DotTick,C,StrawberryCh_DotPosition; hidden ($C0) while $D92C is set; runs on its screen (11:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,500B,StrawberryCh_DotHidden,C,"waits for $D92C = 0, then back to 02:4FF9; runs on its screen (11:09) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,4FF9,StrawberryCh_DotTick,C,StrawberryCh_DotPosition; hidden ($C0) while $D92C is set; runs on its screen (11:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,500B,StrawberryCh_DotHidden,C,"waits for $D92C = 0, then back to 02:4FF9; runs on its screen (11:09) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,5016,ObjScript_02_5016_Mode11_StrawberryChannel_State00,C,read in the runs by Object_CreateWithParam; first read on the screen Mode11_StrawberryChannel_State00 (trace/read_screens_kitty*.npz),data
-02,501C,StrawberryCh_HintTick,C,hFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early; runs on its screen (11:04 11:07) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,501C,StrawberryCh_HintTick,C,hFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early; runs on its screen (11:04 11:07) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5032,ObjScript_02_5032_Mode11_StrawberryChannel_State04,C,"read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_JumpByByte; first read on the screen Mode11_StrawberryChannel_State04 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5070,Puzzle15_ObjFrameByD97C,C,hFFD2 = byte [$D97C] of 02:507E,hand
 02,5087,ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A,C,"read in the runs by Puzzle15_ObjFrameByD97C, Object_CreateWithParam, Object_RunAll; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,5099,Puzzle15_ObjWaitMove,C,"waits for $D975 bit 0, then 02:50AB; runs on its screen (0F:0A 0F:0B) in the core replays (port/entry_modes_kitty.csv); code read",hand
-02,50AB,Puzzle15_ObjMoving,C,"while $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099; runs on its screen (0F:0A 0F:0B) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,5099,Puzzle15_ObjWaitMove,C,"waits for $D975 bit 0, then 02:50AB; runs on its screen (0F:0A 0F:0B) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+02,50AB,Puzzle15_ObjMoving,C,"while $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099; runs on its screen (0F:0A 0F:0B) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,50C8,ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A,C,read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State0A (trace/read_screens_kitty*.npz),data
-02,50CE,Puzzle15_ObjTick,C,ends when $D8E0 bit 2 is set; animates on hFF9D bit 3; runs on its screen (0F:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,51AA,Puzzle15_ObjArrived,C,compares the object position with Puzzle15_ScreenPosPrev (script callback); runs on its screen (0F:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,50CE,Puzzle15_ObjTick,C,ends when $D8E0 bit 2 is set; animates on hFF9D bit 3; runs on its screen (0F:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,51AA,Puzzle15_ObjArrived,C,compares the object position with Puzzle15_ScreenPosPrev (script callback); runs on its screen (0F:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,51EC,ObjScript_02_51EC_Puzzle15_ObjArrived,C,"named by the code of Puzzle15_ObjArrived (02:51E6); read in the runs by Object_RunAll, ObjCmd_SetCallback, ObjCmd_SetSpeed; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,51FC,Puzzle15_ObjToCell,C,"$D975 bit 0 cleared, Puzzle15_CursorToCell (script callback)",hand
 02,520D,Puzzle15_ObjDrawCell,C,"$D975 bit 0 set, Puzzle15_DrawCell (script callback)",hand
@@ -544,7 +544,7 @@ bank,addr,name,conf,note,source
 02,5283,Puzzle15_ObjSetCE_D977,C,hFFCE = $D977 (script callback),hand
 02,528A,Puzzle15_ObjRet528A,C,ret,hand
 02,528B,ObjScript_02_528B_Mode0F_FifteenPuzzle_State05,C,read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
-02,5291,Puzzle15_ShuffleTick,C,every 8 frames sound $02 on channel 0 and the next shuffle move; runs on its screen (0F:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5291,Puzzle15_ShuffleTick,C,every 8 frames sound $02 on channel 0 and the next shuffle move; runs on its screen (0F:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,52A6,ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05,C,"read in the runs by Object_RunAll, ObjCmd_Wait, ObjCmd_Jump; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,52E7,Puzzle15_ShuffleStartScript,C,ScriptSlots_Add with the script 02:5074 (script callback),hand
 02,52F6,Puzzle15_ShuffleScriptedKey,C,Puzzle15_ScriptedKey with hFFD8 (script callback),hand
@@ -554,7 +554,7 @@ bank,addr,name,conf,note,source
 02,5319,Puzzle15_ShuffleDirDown,C,direction $80 of 02:5304,hand
 02,531D,Puzzle15_ShuffleDirLeft,C,direction $20 of 02:5304,hand
 02,5321,Puzzle15_ShuffleDirRight,C,direction $10 of 02:5304,hand
-02,5334,Puzzle15_ShuffleCheckDir,C,tests whether the direction in A can move the empty cell; runs on its screen (0F:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5334,Puzzle15_ShuffleCheckDir,C,tests whether the direction in A can move the empty cell; runs on its screen (0F:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5374,Obj_SetD8E0Four,C,$D8E0 = 4 (script callback),hand
 02,537B,Puzzle15_ShuffleInit,C,"hFFD8 = Rng_Next & 3, $D979 = 0",hand
 02,5387,ObjScript_02_5387_Mode0F_FifteenPuzzle_State05,C,read in the runs by Object_CreateWithParam; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
@@ -563,32 +563,32 @@ bank,addr,name,conf,note,source
 02,53DB,Scratch_CursorUpdate,C,menu cursor like PlayMenu_CursorUpdate (another menu); runs on the scratch card (mode $10 state $02),hand
 02,54E3,ObjScript_02_54E3_Scratch_CursorUpdate,C,"named by the code of Scratch_CursorUpdate (02:546F); read in the runs by Object_RunAll, ObjCmd_Wait, ObjCmd_SetPosRel; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5643,Obj_SetD8E0Four_B,C,$D8E0 = 4 (script callback),hand
-02,564A,Scratch_ObjPlace,C,position from the record at [$DC5E] - 8; runs on its screen (10:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,564A,Scratch_ObjPlace,C,position from the record at [$DC5E] - 8; runs on its screen (10:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,565E,ObjScript_02_565E_Scratch_ObjTick,C,"named by the code of Scratch_ObjTick (02:5676); read in the runs by Object_RunAll, ObjCmd_Jump; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,5662,Scratch_ObjTick,C,"waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C); runs on its screen (10:02) in the core replays (port/entry_modes_kitty.csv); code read",hand
-02,567C,Scratch_ObjCountdown,C,hFFD8 - 1; at 0 $D8E0 = 0 and back to 02:5662; runs on its screen (10:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5662,Scratch_ObjTick,C,"waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C); runs on its screen (10:02) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+02,567C,Scratch_ObjCountdown,C,hFFD8 - 1; at 0 $D8E0 = 0 and back to 02:5662; runs on its screen (10:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5691,ObjScript_02_5691_Mode10_ScratchCard_State03,C,"read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen Mode10_ScratchCard_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,569E,Scratch_ObjEndCountdown,C,hFFD8 - 1; at 0 $D8E0 = 8; runs on its screen (10:03) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,569E,Scratch_ObjEndCountdown,C,hFFD8 - 1; at 0 $D8E0 = 8; runs on its screen (10:03) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,56A9,ObjScript_02_56A9_Mode10_ScratchCard_State02,C,"read in the runs by ObjCmd_CopyAtLine20, Object_CreateWithParam, Object_RunAll; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5702,ObjScript_02_5702_Mode10_ScratchCard_State02,C,read in the runs by Object_CreateWithParam; first read on the screen Mode10_ScratchCard_State02 (trace/read_screens_kitty*.npz),data
-02,570F,KittHost_ObjBlink,C,blinks on hFF9D bit 3 ($C0 = hidden); runs on its screen (0E:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,570F,KittHost_ObjBlink,C,blinks on hFF9D bit 3 ($C0 = hidden); runs on its screen (0E:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5726,ObjScript_02_5726_Mode0E_KittGamesHost_State05,C,"read in the runs by Object_RunAll, ObjCmd_SetCallback, ObjCmd_Jump; first read on the screen Mode0E_KittGamesHost_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5730,KittHost_ObjSaveD2,C,hFFD8 = hFFD2 (script callback),hand
 02,5736,ObjScript_02_5736_Mode0E_KittGamesHost_State15,C,"named by the code of Mode0E_State15, Mode0E_State1D (07:6AD6 07:6B94); read in the runs by Object_CreateWithParam; first read on the screen Mode0E_KittGamesHost_State05 (trace/read_screens_kitty*.npz)",data
 02,573C,KittHost_ObjCountdown,C,hFFD8 - 1; at 0 $D8E0 = 1 and the object ends,hand
-02,5749,KittHost_YesNoCursor,C,menu cursor like PlayMenu_CursorUpdate (the yes / no choice of the Kitt games); runs on its screen (0E:13) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,582F,KittHost_ItemRecord,C,the item record [$D8F4] of the table at hFFD1-hFFD3; runs on its screen (0E:13) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5749,KittHost_YesNoCursor,C,menu cursor like PlayMenu_CursorUpdate (the yes / no choice of the Kitt games); runs on its screen (0E:13) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,582F,KittHost_ItemRecord,C,the item record [$D8F4] of the table at hFFD1-hFFD3; runs on its screen (0E:13) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,584A,ObjScript_02_584A_KittHost_YesNoCursor,C,"named by the code of KittHost_YesNoCursor (02:580D); read in the runs by KittHost_YesNoCursor, Object_RunAll, Object_CreateWithParam; first read on the screen Mode0E_KittGamesHost_State13 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5944,KittHost_ObjEndOnD8E0Bit2,C,ends when $D8E0 bit 2 is set,hand
 02,594D,ObjScript_02_594D_Mode0E_KittGamesHost_State13,C,read in the runs by Object_CreateWithParam; first read on the screen Mode0E_KittGamesHost_State13 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-02,5971,KittHost_ObjShowKitts,C,"sound $05, then Kitts_DrawAt9420Vram (script callback); runs on its screen (0E:08 0E:14) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,5971,KittHost_ObjShowKitts,C,"sound $05, then Kitts_DrawAt9420Vram (script callback); runs on its screen (0E:08 0E:14) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,5984,Obj_SetD8E0One_B,C,$D8E0 = 1 (script callback),hand
 02,598B,ObjScript_02_598B_Mode0E_KittGamesHost_State08,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, PlayMenu_CursorUpdate; first read on the screen Mode0E_KittGamesHost_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5AF1,PlayMenu_ObjFollowItem,C,restarts the object script 02:5AFF when $D8F4 changes; runs in the Play menu (mode $04),hand
 02,5AFF,ObjScript_02_5AFF_PlayMenu_ObjFollowItem,C,"named by the code of PlayMenu_ObjFollowItem (02:5AF8); read in the runs by ObjCmd_JumpByByte, Object_RunAll; first read on the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5B0D,PlayMenu_ObjItemRecord,C,"hFFD8 = $D8F4, the position from the 4-byte record of that item (02:5B35) and its $240-byte BG map from bank $1A into $9800 (the Play menu picture of the item); runs in the Play menu (mode $04)",hand
 02,5B35,ObjScript_02_5B35_PlayMenu_ObjItemRecord,C,"named by the code of PlayMenu_ObjItemRecord (02:5B1A); read in the runs by PlayMenu_ObjItemRecord, Object_CreateWithParam; first read on the screen Mode04_PlayMenu_State01 (trace/read_screens_kitty*.npz)",data
-02,5B51,Title_ObjKeys,C,A or Start ($D8D9 & 9): sound $03 and the next step of the title; runs on its screen (00:05 00:08) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5B51,Title_ObjKeys,C,A or Start ($D8D9 & 9): sound $03 and the next step of the title; runs on its screen (00:05 00:08) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5B67,ObjScript_02_5B67_Title_ObjKeys,C,"named by the code of Title_ObjKeys (02:5B60); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read on the screen Mode00_BootAndTitle_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5B77,Obj_SetD8E0Four_C,C,$D8E0 = 4 (script callback),hand
 02,5B7E,Obj_ClearD8E0_B,C,$D8E0 = 0,hand
@@ -596,53 +596,53 @@ bank,addr,name,conf,note,source
 02,5BD9,Menu_ObjSkipIfSameItem,C,skips two script bytes when $D8F4 equals hFFD8; code read; runs on the title and the main menu,hand
 02,5BED,Menu_EndOnStart,C,ends the object on Start ($D8D9 bit 3) unless $D8D4 is set,hand
 02,5BFE,Menu_EndOnB,C,ends the object on B ($D8D9 bit 1) unless $D8D4 is set,hand
-02,5C0F,MainMenu_ObjTick,C,"Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,5C0F,MainMenu_ObjTick,C,"Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,5C2A,ObjScript_02_5C2A_MainMenu_ObjTick,C,"named by the code of MainMenu_ObjTick (02:5C1F); read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,5CB3,MainMenu_ObjTickB,C,"Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,5CB3,MainMenu_ObjTickB,C,"Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,5CCE,ObjScript_02_5CCE_MainMenu_ObjTickB,C,"named by the code of MainMenu_ObjTickB (02:5CC3); read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, MainMenu_ObjTickB; first read on the screen Mode01_MainMenu_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,5D73,Obj_BlockKeys,C,"$D8D4 = 1, $D8E0 = 0",hand
 02,5D7D,MainMenu_PickMode01,C,"hFF95-hFF96 = mode $01 state $01, $D8E0 = 1",hand
 02,5D90,Obj_UnblockKeys,C,$D8D4 = 0 (script callback),hand
 02,5D96,ObjScript_02_5D96_Mode01_MainMenu_State05,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode01_MainMenu_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,5E4F,TakePhotos_ObjCursor,C,an object of the camera view that moves to y $48 and reads the keys; runs on its screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5E4F,TakePhotos_ObjCursor,C,an object of the camera view that moves to y $48 and reads the keys; runs on its screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5E6B,ObjScript_02_5E6B_Mode02_TakePhotos_State01,C,"read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_Jump; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,5E94,TakePhotos_ObjPosDelta,C,ends unless Start is held; the distance to the target position; runs on its screen (02:01 02:0B) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,5ECB,TakePhotos_ObjMoveA,C,moves while the distance is not 0 (script 02:5F08); runs on its screen (02:01 02:0B) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,5ED9,TakePhotos_ObjMoveB,C,moves once the distance is 0 (script 02:5F00); runs on its screen (02:0B) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,5EE7,TakePhotos_ObjPosFromDA1E,C,position from [$DA1E] - 1 (00:0C25); runs on its screen (02:01 02:0B) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5E94,TakePhotos_ObjPosDelta,C,ends unless Start is held; the distance to the target position; runs on its screen (02:01 02:0B) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,5ECB,TakePhotos_ObjMoveA,C,moves while the distance is not 0 (script 02:5F08); runs on its screen (02:01 02:0B) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,5ED9,TakePhotos_ObjMoveB,C,moves once the distance is 0 (script 02:5F00); runs on its screen (02:0B) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,5EE7,TakePhotos_ObjPosFromDA1E,C,position from [$DA1E] - 1 (00:0C25); runs on its screen (02:01 02:0B) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5EFE,ObjScript_02_5EFE_Mode02_TakePhotos_State01,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,5F16,TakePhotos_ObjPosFromDA1F,C,ends unless Start is held; position from [$DA1F] - 1 x $666; runs on its screen (02:01 02:0B) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5F16,TakePhotos_ObjPosFromDA1F,C,ends unless Start is held; position from [$DA1F] - 1 x $666; runs on its screen (02:01 02:0B) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5F2E,ObjScript_02_5F2E_Mode02_TakePhotos_State01,C,"read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_SetPos; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,5F3C,TakePhotos_FrameCursorTick,C,ends at frame $08 ($D8FD); follows $D8FE / $D8FC; runs on its screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5F3C,TakePhotos_FrameCursorTick,C,ends at frame $08 ($D8FD); follows $D8FE / $D8FC; runs on its screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5F6B,ObjScript_02_5F6B_Mode02_TakePhotos_State01,C,read in the runs by Object_CreateWithParam; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz),data
 02,5F7F,FramePick_UnhideWindow,C,$D8D3 bit 7 cleared,hand
 02,5F85,FramePick_Prev,C,"$D931 - 1, wrapping to $18: 25 frames (script callback)",hand
 02,5F94,FramePick_Next,C,"$D931 + 1, wrapping to 0 (script callback)",hand
 02,5FA3,FramePick_DrawLeftBg,C,TakePhotos_DrawRowsLeftBg with $D931 (script callback),hand
-02,5FB2,FramePick_Load,C,00:077D with $D931 (script callback); runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,5FB2,FramePick_Load,C,00:077D with $D931 (script callback); runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,5FBC,FramePick_DrawRightBg,C,TakePhotos_DrawRowsRightBg with $D931 (script callback),hand
 02,5FCB,FramePick_DrawLeftWin,C,TakePhotos_DrawRowsLeftWin with $D931 (script callback),hand
 02,5FDA,FramePick_DrawRightWin,C,TakePhotos_DrawRowsRightWin with $D931 (script callback),hand
-02,5FE9,FramePick_LoadAndHide,C,"00:07CE with $D931, $D8D3 bit 7 set (script callback); runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,5FE9,FramePick_LoadAndHide,C,"00:07CE with $D931, $D8D3 bit 7 set (script callback); runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,5FF8,ObjScript_02_5FF8_Mode02_TakePhotos_State08,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode02_TakePhotos_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,60C8,Obj_Timeout78,C,hFFD8 + 1; ends at $78 frames or on a key; code read; runs in the camera view,hand
 02,60DA,ObjScript_02_60DA_Mode02_TakePhotos_State01,C,"read in the runs by Object_CreateWithParam, Object_RunAll, ObjCmd_SetPos; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,614A,Album_Arrow614A,C,album arrow object: restarts its script when $D933 is not 0; runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,614A,Album_Arrow614A,C,album arrow object: restarts its script when $D933 is not 0; runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,6155,ObjScript_02_6155_Album_Arrow615F,C,"named by the code of Album_Arrow615F (02:6164); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,615F,Album_Arrow615F,C,album arrow object: restarts its script when $D933 is 0; runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,615F,Album_Arrow615F,C,album arrow object: restarts its script when $D933 is 0; runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,616A,ObjScript_02_616A_Album_Arrow614A,C,"named by the code of Album_Arrow614A (02:614F); read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,617C,Album_Arrow617C,C,album arrow object: restarts its script when $D933 differs from $D932; runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,617C,Album_Arrow617C,C,album arrow object: restarts its script when $D933 differs from $D932; runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,618A,ObjScript_02_618A_Album_Arrow6194,C,"named by the code of Album_Arrow6194 (02:619C); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6194,Album_Arrow6194,C,album arrow object: restarts its script when $D933 equals $D932; runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,6194,Album_Arrow6194,C,album arrow object: restarts its script when $D933 equals $D932; runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,61A2,ObjScript_02_61A2_Album_Arrow617C,C,"named by the code of Album_Arrow617C (02:6184); read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,61B4,Album_ObjOnLeftRight,C,restarts the script 02:61CF on Left / Right ($D8DA & $30),hand
 02,61C0,Album_ObjDrawIndex,C,Photo_DrawNumber with [$D933] (script callback),hand
 02,61CF,ObjScript_02_61CF_Album_ObjOnLeftRight,C,"named by the code of Album_ObjOnLeftRight (02:61BA); read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen Mode03_ViewAlbum_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,61E9,Album_ObjEndOnKey,C,ends on any held key ($D8DA),hand
 02,61F2,ObjScript_02_61F2_Mode05_StampWindow_State06,C,"read in the runs by Object_RunAll, Object_CreateWithParam; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,61FE,Album_Arrow61FE,C,album arrow object: restarts its script when $D933 is not 0 (second arrow); runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,61FE,Album_Arrow61FE,C,album arrow object: restarts its script when $D933 is not 0 (second arrow); runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,6209,ObjScript_02_6209_Album_Arrow6213,C,"named by the code of Album_Arrow6213 (02:6218); read in the runs by Object_RunAll, ObjCmd_SetCallback; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6213,Album_Arrow6213,C,album arrow object: restarts its script when $D933 is 0 (second arrow); runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,6213,Album_Arrow6213,C,album arrow object: restarts its script when $D933 is 0 (second arrow); runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,621E,ObjScript_02_621E_Album_Arrow61FE,C,"named by the code of Album_Arrow61FE (02:6203); read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen Mode03_ViewAlbum_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,622E,Obj_BlockKeysHideWindow,C,"$D8D4 = 1, $D8D3 bit 7 cleared",hand
 02,6239,Obj_UnblockKeysShowWindow,C,"$D8D4 = 0, $D8D3 bit 7 set (script callback)",hand
@@ -650,20 +650,20 @@ bank,addr,name,conf,note,source
 02,62AA,Leftover_02_62AA,I,leftover: 98 bytes (02:62AA-630B) that no run reads or executes and that no code names,data_left
 02,630C,ObjScript_02_630C_Mode03_ViewAlbum_State03,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,636B,Album_ObjDrawIndexB,C,Photo_DrawNumber with [$D933] (script callback),hand
-02,637A,Album_ObjLoadSlot,C,"Photo_FindSlotA with [$D933], then a photo load (script callback); runs on its screen (03:03) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,637A,Album_ObjLoadSlot,C,"Photo_FindSlotA with [$D933], then a photo load (script callback); runs on its screen (03:03) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,63B6,ObjScript_02_63B6_Mode03_ViewAlbum_State03,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State03 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,6474,Album_ObjEndOnLeftRight,C,ends on Left / Right,hand
-02,647D,Album_ObjFollowDAA6,C,follows $DAA6 into $D936 and redraws (00:0924); runs on its screen (03:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,647D,Album_ObjFollowDAA6,C,follows $DAA6 into $D936 and redraws (00:0924); runs on its screen (03:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,648E,ObjScript_02_648E_Mode03_ViewAlbum_State05,C,"read in the runs by Object_RunAll, Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,649C,Printing_ObjWaitAorStart,C,"unless the keys are blocked ($D8D4), A or Start ($D8D9 & 9) ends the wait (hFFC9 = 1, callback cleared); in an object script of the printing screens (02:6576), runs in mode $06 state $04",hand
 02,64C9,Obj_ShowBgClearD8E0,C,"$D8D3 bit 6 cleared, $D8E0 = 0",hand
 02,64D3,Printing_ObjToState05,C,"state 5, $D8E0 = 2 (script callback)",hand
-02,64DE,Printing_ObjCall1918,C,00:1918 (script callback); runs on its screen (06:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,64DE,Printing_ObjCall1918,C,00:1918 (script callback); runs on its screen (06:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,64E5,Printing_ObjPhotoToVram,C,$C000 into tiles $9000 ($800) and $C800 into $8000 (script callback),hand
 02,650F,Obj_SetD8D3Bit6,C,$D8D3 bit 6 set (script callback),hand
 02,6518,ObjScript_02_6518_Mode06_Printing_State05,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode06_Printing_State05 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,657A,Obj_Ret657A,C,ret,hand
-02,657B,Printing_ObjCall1A80,C,00:1A80 (script callback); runs on its screen (06:08 06:09) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,657B,Printing_ObjCall1A80,C,00:1A80 (script callback); runs on its screen (06:08 06:09) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,6582,Printing_ObjFrameTiles,C,PrintFrame_LoadTiles with [$D935] (script callback),hand
 02,6591,Obj_ClearD8D3Bit6,C,$D8D3 bit 6 cleared (script callback),hand
 02,659A,ObjScript_02_659A_Mode06_Printing_State08,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Object_CreateWithParam; first read on the screen Mode06_Printing_State08 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
@@ -673,29 +673,29 @@ bank,addr,name,conf,note,source
 02,663E,PrintFrame_Prev,C,"$D935 - 1, wrapping to 5 (script callback)",hand
 02,665A,Obj_SetD8D3Bit7,C,$D8D3 bit 7 set (script callback),hand
 02,6663,ObjScript_02_6663_Mode06_Printing_State07,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, Obj_CallClearD882Bit4; first read on the screen Mode06_Printing_State07 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6A45,PrintFrame_Show,C,"$D8D3 bit 7 cleared, 00:1A80, PrintFrame_LoadTiles with [$D935]; runs on its screen (06:04 06:08) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,6A45,PrintFrame_Show,C,"$D8D3 bit 7 cleared, 00:1A80, PrintFrame_LoadTiles with [$D935]; runs on its screen (06:04 06:08) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,6A59,ObjScript_02_6A59_Mode06_Printing_State08,C,read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State08 (trace/read_screens_kitty*.npz),data
 02,6A65,Stamp_ObjLoadSelected,C,"Stamp_LoadSelected, $D993 bit 1 cleared (script callback)",hand
 02,6A76,Stamp_ObjSelectCategory,C,Stamp_SelectCategory and Stamp_LoadWindowMapDefault (script callback),hand
 02,6A9A,Stamp_ObjCursorCallback,C,Stamp_CursorCallback,hand
 02,6ACB,Stamp_ObjSelectCategoryB,C,Stamp_SelectCategory,hand
 02,6AD4,ObjScript_02_6AD4_Mode05_StampWindow_State06,C,read in the runs by Object_CreateWithParam; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz),data
-02,6ADA,Stamp_ObjPlaceOnStart,C,Start ($D8D9 bit 3): copies the stamp choice $D996-$D997 into $D9AF ...; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,6ADA,Stamp_ObjPlaceOnStart,C,Start ($D8D9 bit 3): copies the stamp choice $D996-$D997 into $D9AF ...; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,6BEF,Stamp_ObjWaitState06,C,moves on to 02:6ADA once the state hFF8E is 6,hand
 02,6BFC,Stamp_ObjStep0,C,restarts the script 02:6C4A when $D994 is 0,hand
-02,6C0A,Stamp_ObjClampX,C,keeps the stamp x inside the photo ($D9AD); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,6C0A,Stamp_ObjClampX,C,keeps the stamp x inside the photo ($D9AD); runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,6C3E,ObjScript_02_6C3E_Mode05_StampWindow_State06,C,"read in the runs by Object_RunAll, ObjCmd_SetCallback, Object_CreateWithParam; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,6C86,Stamp_ObjStepNot0,C,restarts the script 02:6D05 when $D994 is not 0,hand
 02,6CC0,Stamp_ObjAtState06,C,restarts the script 02:6CF3 when the state is 6,hand
 02,6CCD,Stamp_ObjStep0B,C,restarts the script 02:6CE3 when $D994 is 0,hand
 02,6CDB,ObjScript_02_6CDB_Mode05_StampWindow_State06,C,"read in the runs by Object_RunAll, ObjCmd_SetCallback, ObjCmd_Jump; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6D19,Stamp_ObjSlideIn,C,"$D882 bit 2 cleared, $D994 = 1, slides in until y $F0; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read",hand
-02,6D74,Stamp_ObjSlideOut,C,"$D994 = 3, slides until y $38; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,6D19,Stamp_ObjSlideIn,C,"$D882 bit 2 cleared, $D994 = 1, slides in until y $F0; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+02,6D74,Stamp_ObjSlideOut,C,"$D994 = 3, slides until y $38; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,6DD0,ObjScript_02_6DD0_Mode05_StampWindow_State06,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6E06,Printing_ObjPosDelta,C,the distance between the object position and its target; runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,6E47,Printing_ObjMoveA,C,moves while the distance is not 0 (script 02:6E7F); runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,6E55,Printing_ObjMoveB,C,moves once the distance is 0 (script 02:6E87); runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,6E63,Printing_ObjPosFromDAD6,C,y = [$DAD6] x $CC + $18; runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,6E06,Printing_ObjPosDelta,C,the distance between the object position and its target; runs on its screen (06:0D) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,6E47,Printing_ObjMoveA,C,moves while the distance is not 0 (script 02:6E7F); runs on its screen (06:0D) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,6E55,Printing_ObjMoveB,C,moves once the distance is 0 (script 02:6E87); runs on its screen (06:0D) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,6E63,Printing_ObjPosFromDAD6,C,y = [$DAD6] x $CC + $18; runs on its screen (06:0D) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,6E79,ObjScript_02_6E79_Mode06_Printing_State0D,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen Mode06_Printing_State0D (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,6E95,Leftover_02_6E95,I,leftover: 106 bytes (02:6E95-6EFE) that no run reads or executes and that no code names,data_left
 02,6EFF,ObjScript_02_6EFF_Mode06_Printing_State1F,C,"read in the runs by ObjCmd_CopyAtLine20, Object_RunAll, ObjCmd_Jump; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
@@ -703,47 +703,47 @@ bank,addr,name,conf,note,source
 02,6F1A,ObjScript_02_6F1A_Mode06_Printing_State1F,C,read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz),data
 02,6F20,Printing_ObjSpeedFromD939,C,hFFCB-hFFCC = $D939-$D93A (script callback),hand
 02,6F2E,ObjScript_02_6F2E_Mode06_Printing_State1F,C,"read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_Jump; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6F38,AppleGame_ObjKeys,C,"B ($D8D9 bit 1) stops the object (speed 0), ... (the falling-fruit game while printing); runs on its screen (06:1B) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,6F38,AppleGame_ObjKeys,C,"B ($D8D9 bit 1) stops the object (speed 0), ... (the falling-fruit game while printing); runs on its screen (06:1B) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,6F60,ObjScript_02_6F60_Mode06_Printing_State1F,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetCallback; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,6F9E,AppleGame_ObjSetD886,C,$D886 = $49 - hFFD2; runs on its screen (06:1B) in the core replays (port/entry_modes_kitty.csv); code read,hand
-02,6FA8,AppleGame_ObjFruitKind,C,"by the frame hFFD2 ($C0, $C1, $C2 ...); runs on its screen (06:20) in the core replays (port/entry_modes_kitty.csv); code read",hand
-02,6FC8,AppleGame_ObjCatch,C,A ($D8D9 bit 0): sound $03 on channel 2 ...; runs on its screen (06:1B) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,6F9E,AppleGame_ObjSetD886,C,$D886 = $49 - hFFD2; runs on its screen (06:1B) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+02,6FA8,AppleGame_ObjFruitKind,C,"by the frame hFFD2 ($C0, $C1, $C2 ...); runs on its screen (06:20) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+02,6FC8,AppleGame_ObjCatch,C,A ($D8D9 bit 0): sound $03 on channel 2 ...; runs on its screen (06:1B) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,701E,Obj_ClearD8E0_C,C,$D8E0 = 0,hand
 02,7023,ObjScript_02_7023_Mode06_Printing_State1F,C,read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz),data
-02,7029,PrintGame_ObjCheckLanded,C,"the falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,7029,PrintGame_ObjCheckLanded,C,"the falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 02,7044,ObjScript_02_7044_Mode06_Printing_State1F,C,"read in the runs by PrintGame_ObjCheckLanded, Object_RunAll, Object_CreateWithParam; first read on the screen Mode06_Printing_State1F (trace/read_screens_kitty*.npz)",data
 02,70A8,ObjScript_02_70A8_Mode06_Printing_State24,C,"read in the runs by ObjCmd_JumpByByte, PrintGame_ObjCheckLanded, Img_ReduceHalf; first read on the screen Mode06_Printing_State24 (trace/read_screens_kitty*.npz)",data
-02,70DE,PrintGame_ObjCheckCatch,C,"is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,7104,PrintGame_AddGravity,C,"BC + $20 (the fall speed grows); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,710B,PrintGame_ClampSpeed,C,"BC kept between -$180 and +$180; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,7121,PrintGame_ObjFall,C,"per-frame fall: speed + gravity, clamped; at y $78 the fruit bounces (hFFD8 counts the bounces up to 3); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,7175,PrintGame_ObjRandomStart,C,"a random start: x = [$D94C] + rnd(0-$7F) + $10, y = $28 + rnd(0-$0F); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,70DE,PrintGame_ObjCheckCatch,C,"is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,7104,PrintGame_AddGravity,C,"BC + $20 (the fall speed grows); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,710B,PrintGame_ClampSpeed,C,"BC kept between -$180 and +$180; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,7121,PrintGame_ObjFall,C,"per-frame fall: speed + gravity, clamped; at y $78 the fruit bounces (hFFD8 counts the bounces up to 3); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,7175,PrintGame_ObjRandomStart,C,"a random start: x = [$D94C] + rnd(0-$7F) + $10, y = $28 + rnd(0-$0F); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 02,7190,ObjScript_02_7190_Mode06_Printing_State24,C,"read in the runs by Object_RunAll, ObjCmd_JumpRandom, Object_CreateWithParam; first read on the screen Mode06_Printing_State24 (trace/read_screens_kitty*.npz)",data
-02,71EA,PrintGame_ObjEndIfNoneLeft,C,"Obj_End when no fruit is left ([$D950] = 0); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,71EA,PrintGame_ObjEndIfNoneLeft,C,"Obj_End when no fruit is left ([$D950] = 0); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 02,71F2,ObjScript_02_71F2_Mode06_Printing_State24,C,"read in the runs by Object_RunAll, ObjCmd_CopyAtLine20, Vram_CopyHBlank; first read on the screen Mode06_Printing_State24 (trace/read_screens_kitty*.npz)",data
 02,7345,ObjScript_02_7345_Mode06_Printing_State24,C,read in the runs by Object_CreateWithParam; first read on the screen Mode06_Printing_State24 (trace/read_screens_kitty*.npz),data
-02,734B,Obj_ScriptNop,C,"push hl / pop hl, carry set: a script command that does nothing; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,734B,Obj_ScriptNop,C,"push hl / pop hl, carry set: a script command that does nothing; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 02,734F,ObjScript_02_734F_Mode06_Printing_State2A,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen Mode06_Printing_State2A (trace/read_screens_kitty*.npz)",data
-02,7374,Obj_GetSpeed,C,"BC = hFFCB-hFFCC; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,737B,PrintGame_ClampX,C,"Kitty kept between x $08 and $98 (the fraction cleared at the edges); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,73A2,Obj_GetSpriteBC,C,"BC = hFFCD-hFFCE; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,73A9,Obj_SetSpriteBC,C,"hFFCD-hFFCE = BC; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,73C6,PrintGame_SpeedFromKeys,C,"Left / Right held ($D8D8 bits 5 / 4): the speed BC - 8 / + 8, kept in range; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,744D,PrintGame_SaveKittyPos,C,"Kitty position into $D94D / $D94E, and [$D94C] = x - $50 kept in 0-$5F (where the next fruit falls); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
-02,74AB,PrintGame_ObjKitty,C,"Kitty: speed from the keys, x clamped, position saved; A ($D8D9 bit 0) jumps (sound $3A on channel 1, script 02:7686); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,7374,Obj_GetSpeed,C,"BC = hFFCB-hFFCC; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,737B,PrintGame_ClampX,C,"Kitty kept between x $08 and $98 (the fraction cleared at the edges); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,73A2,Obj_GetSpriteBC,C,"BC = hFFCD-hFFCE; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,73A9,Obj_SetSpriteBC,C,"hFFCD-hFFCE = BC; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,73C6,PrintGame_SpeedFromKeys,C,"Left / Right held ($D8D8 bits 5 / 4): the speed BC - 8 / + 8, kept in range; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,744D,PrintGame_SaveKittyPos,C,"Kitty position into $D94D / $D94E, and [$D94C] = x - $50 kept in 0-$5F (where the next fruit falls); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,74AB,PrintGame_ObjKitty,C,"Kitty: speed from the keys, x clamped, position saved; A ($D8D9 bit 0) jumps (sound $3A on channel 1, script 02:7686); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 02,75D5,PrintGame_ObjKittyJump,C,"object callback of Kitty's jump in the fruit game (script 02:7686, started by A in PrintGame_ObjKitty): Obj_SetSpriteBC, then the rest of PrintGame_ObjKittyJumpStep; first run in the core path album_print_fruit_A (tools/kitty_core_paths.py); code read",hand
 02,75D8,PrintGame_ObjKittyJumpStep,C,"the jump step: Obj_GetSpeed, 02:7430, PrintGame_ClampX, PrintGame_SaveKittyPos (the moves of PrintGame_ObjKitty without the keys), ret; first run in the core path album_print_fruit_A; code read",hand
 02,75E5,Obj_SetD94D,C,"$D94D = $80, $D94E = $78 (not run in the core)",hand
 02,75F0,ObjScript_02_75F0_Mode06_Printing_State24,C,"read in the runs by Object_RunAll, ObjCmd_Jump, ObjCmd_SetCallback; first read on the screen Mode06_Printing_State24 (trace/read_screens_kitty*.npz)",data
 02,7725,ObjScript_02_7725_PrintGame_ShowResult,C,"named by the code of PrintGame_ShowResult (02:77CF); read in the runs by Object_RunAll, Img_ReduceHalf, ObjCmd_Jump; first read on the screen Mode06_Printing_State2A (trace/read_screens_kitty*.npz)",data
-02,7793,PrintGame_ShowResult,C,"the apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new record, 50 or more, 30 or more, or less pick the message (02:7777 ...); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
+02,7793,PrintGame_ShowResult,C,"the apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new record, 50 or more, 30 or more, or less pick the message (02:7777 ...); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read",hand
 02,77DE,ObjScript_02_77DE_Mode06_Printing_State2A,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetPos; first read on the screen Mode06_Printing_State2A (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,77EE,AlbumText_ObjCursor,C,"in step 2 ($D994) follows the text cursor $D98C, else hidden at y $A0; runs in the album text window (mode $03 state $0B)",hand
 02,781D,AlbumText_ObjCursor_Tbl781D,C,named by the code of AlbumText_ObjCursor (02:7802); read in the runs by AlbumText_ObjCursor; first read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz),data
 02,7853,Obj_Ret7853,C,ret,hand
 02,7854,ObjScript_02_7854_Mode03_ViewAlbum_State0B,C,read in the runs by Object_CreateWithParam; first read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz),data
-02,785A,AlbumText_ObjSlideIn,C,"$D994 = 1, slides in until y $F0; runs on its screen (03:0B) in the core replays (port/entry_modes_kitty.csv); code read",hand
-02,78AD,AlbumText_ObjSlideOut,C,"$D994 = 3, slides until y $38; runs on its screen (03:0B) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,785A,AlbumText_ObjSlideIn,C,"$D994 = 1, slides in until y $F0; runs on its screen (03:0B) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+02,78AD,AlbumText_ObjSlideOut,C,"$D994 = 3, slides until y $38; runs on its screen (03:0B) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,7901,ObjScript_02_7901_Mode03_ViewAlbum_State0B,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_Sound; first read on the screen Mode03_ViewAlbum_State0B (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,793B,AlbumText_ObjCursorCallback,C,Cursor_Callback61FF,hand
 02,7944,AlbumText_ObjPosFromD990,C,"hFFD2 / hFFD4 = $D990 / $D991, HL = 02:4858 (script callback)",hand
@@ -757,12 +757,12 @@ bank,addr,name,conf,note,source
 02,79BA,NameCard_ObjCursorCallback,C,Menu06_CursorCallback,hand
 02,79C3,NameCard_ObjCursorPlace,C,NameCardEdit_CursorPlace (script callback),hand
 02,79CD,ObjScript_02_79CD_Mode0B_NameCardEdit_State10,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_SetFrac; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
-02,79DD,NameCardEdit_ObjFieldPos,C,the position of field [$D97E] from 02:7A6B; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,79DD,NameCardEdit_ObjFieldPos,C,the position of field [$D97E] from 02:7A6B; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,79EE,ObjScript_02_79EE_Mode0B_NameCardEdit_State04,C,read in the runs by Object_RunAll; first read on the screen Mode0B_NameCardEdit_State04 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
-02,79F0,NameCardEdit_ObjFieldTick,C,ends at step 0 ($D994); else follows field [$D97E]; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,79F0,NameCardEdit_ObjFieldTick,C,ends at step 0 ($D994); else follows field [$D97E]; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,7A35,ObjScript_02_7A35_NameCardEdit_ObjFieldTick,C,"named by the code of NameCardEdit_ObjFieldTick (02:7A00); read in the runs by NameCardEdit_ObjFieldTick, NameCardEdit_ObjFieldPos, Object_CreateWithParam; first read on the screen Mode0B_NameCardEdit_State08 (trace/read_screens_kitty*.npz)",data
-02,7A7B,NameCardEdit_ObjSlideIn,C,"$D994 = 1, slides in until y $F0; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read",hand
-02,7ACE,NameCardEdit_ObjSlideOut,C,"$D994 = 3, slides until y $38; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read",hand
+02,7A7B,NameCardEdit_ObjSlideIn,C,"$D994 = 1, slides in until y $F0; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+02,7ACE,NameCardEdit_ObjSlideOut,C,"$D994 = 3, slides until y $38; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 02,7B22,ObjScript_02_7B22_Mode0B_NameCardEdit_State04,C,"read in the runs by Object_RunAll, Object_CreateWithParam, ObjCmd_Sound; first read on the screen Mode0B_NameCardEdit_State04 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,7B53,NameCardEdit_ObjPhotoCursor,C,NameCardEdit_PhotoCursorCallback,hand
 02,7B6E,NameCardEdit_ObjLoadField,C,"$D8E0 = 0, NameCardEdit_LoadFieldGlyphs",hand
@@ -773,7 +773,7 @@ bank,addr,name,conf,note,source
 02,7BD1,ObjScript_02_7BD1_Mode0B_NameCardEdit_State10,C,read in the runs by Object_RunAll; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py,data
 02,7BD3,Obj_Ret7BD3,C,ret,hand
 02,7BD4,ObjScript_02_7BD4_Mode0B_NameCardEdit_State10,C,read in the runs by Object_CreateWithParam; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz),data
-02,7BDA,Exchange_ObjFollowD9FD,C,next frame; follows $D9FD (the exchange direction); runs on its screen (07:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+02,7BDA,Exchange_ObjFollowD9FD,C,next frame; follows $D9FD (the exchange direction); runs on its screen (07:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 02,7C2A,ObjScript_02_7C2A_Mode07_Exchange_State02,C,"read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_Jump; first read on the screen Mode07_Exchange_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
 02,7C36,Obj_ClearD882Bit3,C,$D882 bit 3 cleared (script callback),hand
 02,7C3F,ObjScript_02_7C3F_Mode07_Exchange_State02,C,"read in the runs by Object_RunAll, ObjCmd_SetPos, ObjCmd_Jump; first read on the screen Mode07_Exchange_State02 (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py",data
@@ -849,14 +849,14 @@ bank,addr,name,conf,note,source
 04,49A0,Leftover_04_49A0_Cam_DitherRamp_ParamsUnused,I,"leftover: 64 bytes (04:49A0-49DF) that no run reads and that no code names: the same bytes as the Japanese Cam_DitherRamp_ParamsUnused (0A:7CA0), unused there too",hand
 04,49E0,Cam_CalibSanityCheck_Measure_Far,C,far wrapper of Cam_CalibSanityCheck_Measure,hand
 04,49F2,Cam_BuildDitherMatrix_Far,C,far wrapper of 04:4CF8; renamed with 04:4CF8; was Cam_LoadRegisterSet_Far,hand
-04,49F8,Cam_PopcountLevelByIndex,C,"level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E; runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read",hand
+04,49F8,Cam_PopcountLevelByIndex,C,"level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E; runs on its screen (02:00) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 04,4A0D,Cam_PopcountLevelByIndex_Tbl4A0D,C,read in the runs by Cam_PopcountLevelByIndex; first read on the screen Mode02_TakePhotos_State00 (trace/read_screens_kitty*.npz),data
 04,4A17,Cam_ApplyEffectOrFrame,C,"A bit 7 set: CameraFrame_RunType (bank 7, the camera frames); else Cam_DispatchEffect (the image effects)",hand
 04,4A26,Cam_DispatchEffect_Far,C,far wrapper of Cam_DispatchEffect,hand
 04,4A2C,Cam_Calib_ValidityCheck_Far,C,far wrapper of Cam_Calib_ValidityCheck (keeps the SRAM bank),hand
 04,4A32,Cam_FullCalibration_Far,C,far wrapper of Cam_FullCalibration,hand
 04,4A38,Cam_LiveInit_Far,C,far wrapper of Cam_LiveInit,hand
-04,4A3E,Cam_MainDispatch,C,"Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3, at most $9F); runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (0A:4000, the same code); was Cam_PopcountLevel",hand
+04,4A3E,Cam_MainDispatch,C,"Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3, at most $9F); runs on its screen (02:00) in the core replays (trace/entry_modes_kitty.csv); code read; the Japanese name (0A:4000, the same code); was Cam_PopcountLevel",hand
 04,4AF8,Cam_MainDispatch_EnterBand1,C,"same code as the Japanese Cam_MainDispatch_EnterBand1 (0A:40BA, 52 bytes, masked match)",port_jp
 04,4B2C,Cam_MainDispatch_Band1,C,"same code as the Japanese Cam_MainDispatch_Band1 (0A:40EE, 74 bytes, masked match)",port_jp
 04,4B76,Cam_MainDispatch_EnterBand0,C,"same code as the Japanese Cam_MainDispatch_EnterBand0 (0A:4138, 52 bytes, masked match)",port_jp
@@ -1038,15 +1038,15 @@ bank,addr,name,conf,note,source
 05,4CF4,Mode02_State0A,C,handler of state $0A of mode $02 (word 10 of Mode02_StateTable),modes
 05,4D10,Unused_Mode02_State0C,I,"handler of state $0C of mode $02 (word 12 of Mode02_StateTable): nothing enters it (no store of state $0C for mode $02, no ModeState_Set / inline / saved return with (2, $0C): byte search of the ROM)",hand
 05,4D21,TakePhotos_LoadFrameTiles_Tbl4D21,C,named by the code of TakePhotos_LoadFrameTiles (05:4DD4); read in the runs by TakePhotos_LoadFrameTiles; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz),data
-05,4DC1,TakePhotos_LoadFrameTiles,C,"the tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by A; first run in mode $02 state $01 (camera view); runs on its screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,4DC1,TakePhotos_LoadFrameTiles,C,"the tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by A; first run in mode $02 state $01 (camera view); runs on its screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,4E10,TakePhotos_PlaceFrameObjects_Tbl4E10,C,named by the code of TakePhotos_PlaceFrameObjects (05:4EC2); read in the runs by TakePhotos_PlaceFrameObjects; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz),data
-05,4EB0,TakePhotos_PlaceFrameObjects,C,"up to four objects (05:5F6B, 5F72, 5F79) at the positions of record 05:4E10 + 8 x [$D8FD] ($FF = none): the decorations of the frame; runs on its screen (02:01 02:05) in the core replays (port/entry_modes_kitty.csv); code read",hand
-05,4F07,TakePhotos_ResetFrameState,C,"$D8FF-$D902 = $FF, $D903-$D906 = 1, $D92D-$D92E = $41CE (a pointer); runs on its screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,4EB0,TakePhotos_PlaceFrameObjects,C,"up to four objects (05:5F6B, 5F72, 5F79) at the positions of record 05:4E10 + 8 x [$D8FD] ($FF = none): the decorations of the frame; runs on its screen (02:01 02:05) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+05,4F07,TakePhotos_ResetFrameState,C,"$D8FF-$D902 = $FF, $D903-$D906 = 1, $D92D-$D92E = $41CE (a pointer); runs on its screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,4F2E,TakePhotos_SetFrameCallback,C,Serial_SetFarCallback with 05:4F3F (inline argument),hand
 05,4F3F,TakePhotos_FrameCallback,C,"the callback set by 05:4F2E: Bank05_FrameUpdate, the sound requests of the keys ($D8D9), ...; mode $02 state $01",hand
 05,5004,Mode02_State0B,C,handler of state $0B of mode $02 (word 11 of Mode02_StateTable),modes
-05,5018,TakePhotos_FrameCallback2,C,"another frame callback of the camera view: Bank05_FrameUpdate, then the keys ($D8D8 bit 3) and 00:1680; runs on its screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read",hand
-05,50B7,TakePhotos_FrameCallback3,C,"a frame callback that stops while $D8D4 is set, then the keys and the frame index $D8FD ($08 = last); runs on its screen (02:01) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,5018,TakePhotos_FrameCallback2,C,"another frame callback of the camera view: Bank05_FrameUpdate, then the keys ($D8D8 bit 3) and 00:1680; runs on its screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+05,50B7,TakePhotos_FrameCallback3,C,"a frame callback that stops while $D8D4 is set, then the keys and the frame index $D8FD ($08 = last); runs on its screen (02:01) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,51E5,Mode02_State0D,C,handler of state $0D of mode $02 (word 13 of Mode02_StateTable),modes
 05,5244,Mode02_State0E,C,handler of state $0E of mode $02 (word 14 of Mode02_StateTable),modes
 05,52AB,Mode02_TakePhotos,C,ModeTable entry $02: BGB screens 02:01 (camera view) and 02:06 (photo taken),modes
@@ -1054,24 +1054,24 @@ bank,addr,name,conf,note,source
 05,52D5,Stamp_CursorTbls,C,"the stamp categories' 16-byte cursor and size records (5 of them), named by bytes 4-5 of a category record and copied to $D9CE by Stamp_SelectCategory; split from Mode02_StateTable",hand
 05,5325,Stamp_VariantTbls,C,"8-byte variant records, four per category ($20 apart): the mask's address and bank and the two small-tile blocks of bank $0D, named by bytes 6-7 of a category record and copied to $D9DE by Stamp_SelectCategory; split from Mode02_StateTable",hand
 05,5425,Stamp_CategoryRecords,C,"the 8-byte records of the stamp categories (source address and bank, size, cursor table, variant table), read by Stamp_SelectCategory with the category x 8; split from Mode02_StateTable",hand
-05,5465,Stamp_SelectCategory,C,copies the 8-byte record 05:5425 + 8 x [$D996] into $D9C6 and the 16 bytes at [$D9CA] into $D9CE; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand
+05,5465,Stamp_SelectCategory,C,copies the 8-byte record 05:5425 + 8 x [$D996] into $D9C6 and the 16 bytes at [$D9CA] into $D9CE; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 05,54D4,Stamp_LoadWindowMap,C,$100 bytes of map from [$D9D0] (bank $23) into the window map $9C00 (Vram_CopyHBlankFar); mode $05,hand
 05,54EA,Stamp_LoadWindowMapDefault,C,$100 bytes of map from 23:7150 into the window map $9C00; mode $05,hand
-05,54F8,Stamp_LoadPageTiles,C,"tiles of stamp [$D998 + $D996] (00:0C25 multiply) from bank [$D9C8] into $8A00, length [$D9D2]; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read",hand
-05,552D,Stamp_LoadSmallTiles,C,two blocks of $60 bytes from [$D9E2] and [$D9E4] (bank $0D) into $8600 and $8660; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand
+05,54F8,Stamp_LoadPageTiles,C,"tiles of stamp [$D998 + $D996] (00:0C25 multiply) from bank [$D9C8] into $8A00, length [$D9D2]; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+05,552D,Stamp_LoadSmallTiles,C,two blocks of $60 bytes from [$D9E2] and [$D9E4] (bank $0D) into $8600 and $8660; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 05,5556,Stamp_LoadSelected,C,"clears the four stamp buffers (00:01F2 x4), loads graphics and mask (05:559C, 05:55E2), Stamp_BuildGraphicsLayer, Stamp_BuildMaskLayer, Stamp_MirrorIfFlagged, then copies $C000 to $8A00 and $C1E0 to $8C00",hand
 05,559C,Stamp_LoadGfx,C,"the graphics of stamp [$D998 + $D996] from bank [$D9C8], offset [$D9C6], into $C3C0 (Copy_FarDEtoHL)",hand
-05,55E2,Stamp_LoadMask,C,the mask of the same stamp into $C5A0 when $D9E0 is neither 0 nor $FF (read in part); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read,hand
+05,55E2,Stamp_LoadMask,C,the mask of the same stamp into $C5A0 when $D9E0 is neither 0 nor $FF (read in part); runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 05,564E,Stamp_BuildGraphicsLayer,C,"copies the stamp tiles of $C3C0 into the work buffer $C000, [$D9DA] x [$D9DB] tiles, rows interleaved; mode $05 (stamp window) setup; the Japanese name (04:5AAD, the same code); was Stamp_ArrangeGfx",hand
 05,5695,Stamp_BuildMaskLayer,C,"the same for the mask: $C5A0 into $C1E0, every byte complemented (cpl); the Japanese name (04:5AFB, the same code); was Stamp_ArrangeMaskInverted",hand
 05,56E0,Stamp_MirrorIfFlagged,C,"when $D9E1 bit 5 is set: mirrors the four stamp buffers $C000, $C1E0 (05:56FF), $C3C0 (05:5768) and $C5A0 (05:57D1)",hand
 05,56FF,Stamp_MirrorSpriteTiles,C,"horizontal mirror of a buffer [$D9DA] tiles wide: each byte bit-reversed and swapped with its mirror position; the Japanese name (04:5E85, the same code); was Stamp_MirrorGfx",hand
-05,5768,Stamp_MirrorGfxBuffer,C,"mirror of $C3C0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the same code); was Stamp_MirrorSrcGfx",hand
-05,57D1,Stamp_MirrorMaskBuffer,C,"mirror of $C5A0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the same code); was Stamp_MirrorSrcMask",hand
+05,5768,Stamp_MirrorGfxBuffer,C,"mirror of $C3C0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read; the Japanese name (04:5EF8, the same code); was Stamp_MirrorSrcGfx",hand
+05,57D1,Stamp_MirrorMaskBuffer,C,"mirror of $C5A0 called beside 05:56FF by Stamp_MirrorIfFlagged (other row size; loop not read in full); runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read; the Japanese name (04:5F6B, the same code); was Stamp_MirrorSrcMask",hand
 05,583E,Stamp_CursorCallback,C,05:5844 then Far_Return,hand
-05,5844,Stamp_CursorUpdate,C,"object callback: position from $D9A9-$D9AA; in step $D994 = 0 shows it (00:222C), = 2 reads the D-pad ($D8DA) to move it; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,5844,Stamp_CursorUpdate,C,"object callback: position from $D9A9-$D9AA; in step $D994 = 0 shows it (00:222C), = 2 reads the D-pad ($D8DA) to move it; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,5A14,Stamp_CursorUpdate_Tbl5A14,C,"named by the code of Stamp_CursorUpdate (05:58FE); read in the runs by Blit_MakePatchEntry, Stamp_CursorUpdate; first read on the screen Mode05_StampWindow_State06 (trace/read_screens_kitty*.npz)",data
-05,5E5A,Stamp_SetBlitArea,C,"$D9F1-$D9F5 from the stamp position and size ($D9AB-$D9AE) and the buffer $C3C0, before Stamp_BlitOnPhoto; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,5E5A,Stamp_SetBlitArea,C,"$D9F1-$D9F5 from the stamp position and size ($D9AB-$D9AE) and the buffer $C3C0, before Stamp_BlitOnPhoto; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,5EA3,Stamp_BlitOnPhoto,C,"Blit_BuildPatchList, the shift masks (05:5F29), Blit_MaskPass_SrcA or _SrcB by $D9E1 bit 7, 00:2BB9, Blit_ApplyPatchList; first run in mode $05 state $06 (core)",hand
 05,5EC1,Blit_MakePatchEntry,C,"same code as the Japanese Blit_MakePatchEntry (00:1EEE, 44 bytes, masked match)",port_jp
 05,5EED,Blit_BuildPatchList,C,"the Japanese Blit_BuildPatchList (00:1F1A), 37 instructions against 37, with 3 small edits (variables moved between HRAM and WRAM, bank shadow hFF8C stores, a ret in place of a jump, parameters set inside); code compared",hand
@@ -1105,10 +1105,10 @@ bank,addr,name,conf,note,source
 05,65E0,Text_LoadBigGlyphPage,C,10 glyphs (640 B) of bank $09 from $4000 + $140 x [$D992] into tiles $8A00,hand
 05,65FD,Mode03_State0A,C,handler of state $0A of mode $03 (word 10 of Mode03_StateTable),modes
 05,66BD,Mode03_State0B,C,handler of state $0B of mode $03 (word 11 of Mode03_StateTable),modes
-05,674B,TakePhotos_DrawRowsLeftBg,C,"four 13-tile rows from the records at [$D386] into the BG map at $9842, $9862, $9A42, $9A62 (00:0ABA), and 2 tiles at $9887; mode $02 state $08; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read",hand
-05,679F,TakePhotos_DrawRowsRightBg,C,"the same at $984F, $986F, $9A4F, $9A6F and $988F; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read",hand
-05,6837,TakePhotos_DrawRowsLeftWin,C,"four 7-tile rows into the window map at $9C42, $9C62, $9E42, $9E62 (00:0ABE), and 2 tiles at $9C8D; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read",hand
-05,688B,TakePhotos_DrawRowsRightWin,C,the same from $9C49; runs on its screen (02:08) in the core replays (port/entry_modes_kitty.csv); code read,hand
+05,674B,TakePhotos_DrawRowsLeftBg,C,"four 13-tile rows from the records at [$D386] into the BG map at $9842, $9862, $9A42, $9A62 (00:0ABA), and 2 tiles at $9887; mode $02 state $08; runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+05,679F,TakePhotos_DrawRowsRightBg,C,"the same at $984F, $986F, $9A4F, $9A6F and $988F; runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+05,6837,TakePhotos_DrawRowsLeftWin,C,"four 7-tile rows into the window map at $9C42, $9C62, $9E42, $9E62 (00:0ABE), and 2 tiles at $9C8D; runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+05,688B,TakePhotos_DrawRowsRightWin,C,the same from $9C49; runs on its screen (02:08) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 05,68D7,Src_05_68D7_Mode02_TakePhotos_State01,C,"read in the runs by Map_Write5PlusA0Safe, FrameRec_LoadMap, FrameRec_LoadTiles; first read on the screen Mode02_TakePhotos_State01 (trace/read_screens_kitty*.npz)",data
 05,6A7D,Leftover_05_6A7D,I,leftover: 48 bytes (05:6A7D-6AAC) that no run reads or executes and that no code names,data_left
 05,6AAD,FrameRec_LoadTiles_Tbl6AAD,C,"read in the runs by FrameRec_LoadTiles, FrameRec_LoadMap; first read on the screen Mode02_TakePhotos_State09 (trace/read_screens_kitty*.npz)",data
@@ -1117,19 +1117,19 @@ bank,addr,name,conf,note,source
 05,6C31,Mode03_State07,C,handler of state $07 of mode $03 (word 7 of Mode03_StateTable),modes
 05,6CA5,Mode03_State08,C,handler of state $08 of mode $03 (word 8 of Mode03_StateTable),modes
 05,6CB1,Mode03_State09,C,handler of state $09 of mode $03 (word 9 of Mode03_StateTable),modes
-05,6CCD,TakePhotos_StorePhoto,C,"Sram_ComputeImageChecksums, 00:2A8F, a free slot by 01:4D81 with A = $FF, then 01:4D9F, 01:4DE4, 01:4C2B; first run in mode $02 state $06 (photo taken); runs on its screen (02:06) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,6CCD,TakePhotos_StorePhoto,C,"Sram_ComputeImageChecksums, 00:2A8F, a free slot by 01:4D81 with A = $FF, then 01:4D9F, 01:4DE4, 01:4C2B; first run in mode $02 state $06 (photo taken); runs on its screen (02:06) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,6CFF,Photo_StoreCurrent,C,"Photo_FindSlotA with A = [$D933]; when found, Photo_Store (01:4C2B); runs in the album, the stamp window and printing",hand
-05,6D18,Album_SlotOp6D18,C,"$D933 - 1 when equal to $D932, then 01:4D81, 01:4DCC, 01:4DE4, 01:49BD; mode $03 state $0D; runs on its screen (03:0D) in the core replays (port/entry_modes_kitty.csv); code read",hand
-05,6D60,Album_StorePhoto6D60,C,"00:2A8F, a free slot by 01:4D81 with A = $FF, 01:4D9F, 01:4DE4, 01:4C2B (05:6CCD without the checksums); mode $03 state $11; runs on its screen (03:11) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,6D18,Album_SlotOp6D18,C,"$D933 - 1 when equal to $D932, then 01:4D81, 01:4DCC, 01:4DE4, 01:49BD; mode $03 state $0D; runs on its screen (03:0D) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+05,6D60,Album_StorePhoto6D60,C,"00:2A8F, a free slot by 01:4D81 with A = $FF, 01:4D9F, 01:4DE4, 01:4C2B (05:6CCD without the checksums); mode $03 state $11; runs on its screen (03:11) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,6D8A,NameCard_NameGlyphAddr,C,DE = $6000 + 32 x A: an 8x16 glyph of bank $12,hand
 05,6D96,NameCard_DrawName,C,the 9 characters at $DADF as 8x16 glyphs of bank $12 into tiles $8A00; mode $03 state $00,hand
 05,6DB9,NameCard_DigitGlyphAddr,C,DE = $6E50 + 32 x A (bank $33),hand
-05,6DC5,NameCard_DrawBirthday,C,the 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into $8B60 (0 drawn as glyph $0A); the birthday of the ID card (I); runs on its screen (03:00) in the core replays (port/entry_modes_kitty.csv); code read,hand
-05,6E0E,NameCard_DrawBloodType,C,glyph ($DAE8 & 3) of 30:7FA0 into $8B20 (0 drawn as glyph 2); the blood type of the ID card (I); runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
-05,6E33,NameCard_DrawSex,C,glyph (($DAE8 >> 2) & 7) of 1D:7F40 into $8B40 (0 drawn as glyph 4); the boy / girl field of the ID card (I); runs on its screen (03:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+05,6DC5,NameCard_DrawBirthday,C,the 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into $8B60 (0 drawn as glyph $0A); the birthday of the ID card (I); runs on its screen (03:00) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+05,6E0E,NameCard_DrawBloodType,C,glyph ($DAE8 & 3) of 30:7FA0 into $8B20 (0 drawn as glyph 2); the blood type of the ID card (I); runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+05,6E33,NameCard_DrawSex,C,glyph (($DAE8 >> 2) & 7) of 1D:7F40 into $8B40 (0 drawn as glyph 4); the boy / girl field of the ID card (I); runs on its screen (03:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 05,6E5C,Photo_DrawNumber,C,A (0 taken as 1) as BCD (00:0C9A) with digit tiles of 0C:7840 into $87B0; mode $02 state $03; runs in the camera view and the album,hand
-05,6EE4,Album_LoadTilesBank0D,C,five blocks of $C0 bytes from bank $0D ($4600-$4A00) into $9380 and $84C0; mode $03 state $00; runs on its screen (03:00) in the core replays (port/entry_modes_kitty.csv); code read,hand
-05,6F2F,Album_LoadTilesBank15,C,"five blocks of $C0 bytes from bank $15 ($5380-$5500, $44C0-$4580) into $9380 and $84C0; mode $03 state $03; runs on its screen (03:03) in the core replays (port/entry_modes_kitty.csv); code read",hand
+05,6EE4,Album_LoadTilesBank0D,C,five blocks of $C0 bytes from bank $0D ($4600-$4A00) into $9380 and $84C0; mode $03 state $00; runs on its screen (03:00) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+05,6F2F,Album_LoadTilesBank15,C,"five blocks of $C0 bytes from bank $15 ($5380-$5500, $44C0-$4580) into $9380 and $84C0; mode $03 state $03; runs on its screen (03:03) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 05,6F7A,Mode03_State00,C,handler of state $00 of mode $03 (word 0 of Mode03_StateTable),modes
 05,70B0,Mode03_State01,C,handler of state $01 of mode $03 (word 1 of Mode03_StateTable),modes
 05,71BC,Mode03_State02,C,handler of state $02 of mode $03 (word 2 of Mode03_StateTable),modes
@@ -1177,7 +1177,7 @@ bank,addr,name,conf,note,source
 06,46A3,Menu06_CursorUpdate,C,"menu cursor object: the D-pad picks the next item from the 8-byte item records (as the Play menu cursor 02:4CFD), A ($D8D9 bit 0) selects",hand
 06,4781,Menu06_CursorUpdate_Tbl4781,C,"read in the runs by Menu06_CursorUpdate, NameCardEdit_CursorPlace; first read on the screen Mode0B_NameCardEdit_State02 (trace/read_screens_kitty*.npz)",data
 06,47C5,NameCardEdit_PhotoCursorCallback,C,06:47CB then Far_Return,hand
-06,47CB,NameCardEdit_PhotoCursorUpdate,C,"object callback in the photo choice of the name card (mode $0B state $04): position from [$DC5E] and $D984, steps by $D994; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read",hand
+06,47CB,NameCardEdit_PhotoCursorUpdate,C,"object callback in the photo choice of the name card (mode $0B state $04): position from [$DC5E] and $D984, steps by $D994; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 06,49D2,NameCardEdit_PhotoCursorUpdate_Tbl49D2,C,named by the code of NameCardEdit_PhotoCursorUpdate (06:4872 06:48DF); read in the runs by NameCardEdit_PhotoCursorUpdate; first read on the screen Mode0B_NameCardEdit_State08 (trace/read_screens_kitty*.npz),data
 06,4B3E,Obj_KeyMaskStep,C,"object callback: for step [$D97D] takes {frame, key mask} from 06:4B87 and ANDs the mask into the keys $D8D8; code read; runs in the name card editor (mode $0B)",hand
 06,4B88,ObjScript_06_4B88_Mode0B_NameCardEdit_State08,C,read in the runs by Obj_KeyMaskStep; first read on the screen Mode0B_NameCardEdit_State08 (trace/read_screens_kitty*.npz),data
@@ -1188,14 +1188,14 @@ bank,addr,name,conf,note,source
 06,4C64,IdCard_DrawNameToPrintBuf,C,"the same into the print buffer $CDE0 (Copy_FarDEtoHL); first run while printing, mode $06 state $16",hand
 06,4C87,IdCard_DrawNameChar,C,the character [$D97F] of the name into its tile $8DE0 + 32 x [$D97F] while it is typed,hand
 06,4CAD,IdCard_DigitGlyphAddr,C,DE = $6E50 + 32 x A (digit glyphs of bank $33),hand
-06,4CB9,IdCard_DrawBirthday,C,the 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into tiles $8F00 (0 drawn as glyph $0A); the birthday (I); runs on its screen (0B:0F) in the core replays (port/entry_modes_kitty.csv); code read,hand
-06,4D02,IdCard_DrawBirthdayToPrintBuf,C,the same into the print buffer $CF00; mode $06 state $16; runs on its screen (06:16) in the core replays (port/entry_modes_kitty.csv); code read,hand
-06,4D4B,IdCard_DrawBirthdayDigit,C,the digit [$D97F] of $DAE9 while it is typed (mode $0B state $0C); runs on its screen (0B:0C) in the core replays (port/entry_modes_kitty.csv); code read,hand
+06,4CB9,IdCard_DrawBirthday,C,the 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into tiles $8F00 (0 drawn as glyph $0A); the birthday (I); runs on its screen (0B:0F) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+06,4D02,IdCard_DrawBirthdayToPrintBuf,C,the same into the print buffer $CF00; mode $06 state $16; runs on its screen (06:16) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+06,4D4B,IdCard_DrawBirthdayDigit,C,the digit [$D97F] of $DAE9 while it is typed (mode $0B state $0C); runs on its screen (0B:0C) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 06,4D81,IdCard_DrawBloodType,C,glyph ($DAE8 & 3) of 30:7FA0 into $8B70 (0 drawn as glyph 2); the blood type (I); runs in the name card editor (mode $0B),hand
-06,4DA6,IdCard_DrawBloodTypeToPrintBuf,C,the same into the print buffer $CB70; runs on its screen (06:16) in the core replays (port/entry_modes_kitty.csv); code read,hand
+06,4DA6,IdCard_DrawBloodTypeToPrintBuf,C,the same into the print buffer $CB70; runs on its screen (06:16) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 06,4DCB,IdCard_DrawSex,C,glyph (($DAE8 >> 2) & 7) of 1D:7F40 into $8B90 (0 drawn as glyph 4); boy / girl (I); runs in the name card editor (mode $0B),hand
-06,4DF4,IdCard_DrawSexToPrintBuf,C,the same into the print buffer $CB90; runs on its screen (06:16) in the core replays (port/entry_modes_kitty.csv); code read,hand
-06,4E1D,NameCardEdit_FieldAction,C,dispatch on the field being edited [$D97E] (0-4) and the position [$D97F]; mode $0B state $05; runs on its screen (0B:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+06,4DF4,IdCard_DrawSexToPrintBuf,C,the same into the print buffer $CB90; runs on its screen (06:16) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+06,4E1D,NameCardEdit_FieldAction,C,dispatch on the field being edited [$D97E] (0-4) and the position [$D97F]; mode $0B state $05; runs on its screen (0B:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 06,4EFB,IdCard_ZeroDigitsToBlank,C,"in the 8 bytes from $DAE9 every 0 nibble becomes $B (the blank digit), by 06:4F15 / 06:4F1C",hand
 06,4F15,Digit_HighZeroToBlank,C,[HL] high nibble = $B,hand
 06,4F1C,Digit_LowZeroToBlank,C,[HL] low nibble = $B,hand
@@ -1204,14 +1204,14 @@ bank,addr,name,conf,note,source
 06,4F5D,NameCardEdit_LoadBloodGlyphs,C,3 glyphs of 30:7FA0 into $8000,hand
 06,4F6E,NameCardEdit_LoadSexGlyphs,C,5 glyphs of 1D:7F40 into $8000,hand
 06,4F7F,NameCardEdit_LoadFieldGlyphs,C,"the glyph page of field [$D97E]: kana (06:4F23), digits (06:4F40), blood type (06:4F5D), boy / girl (06:4F6E)",hand
-06,4FC5,NameCardEdit_ShrinkPhoto,C,"reads SRAM bank 0 from $A030, packs pairs of pixels (2:1) into $C000 (7 x 2 x 5 tiles); the photo of the card (mode $0B state $04); runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read",hand
-06,5077,NameCardEdit_RedrawScreen,C,"screen off, clears the objects and script slots, loads the tiles and maps of the editor again; first run in mode $0B state $0F; runs on its screen (0B:0F) in the core replays (port/entry_modes_kitty.csv); code read",hand
+06,4FC5,NameCardEdit_ShrinkPhoto,C,"reads SRAM bank 0 from $A030, packs pairs of pixels (2:1) into $C000 (7 x 2 x 5 tiles); the photo of the card (mode $0B state $04); runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+06,5077,NameCardEdit_RedrawScreen,C,"screen off, clears the objects and script slots, loads the tiles and maps of the editor again; first run in mode $0B state $0F; runs on its screen (0B:0F) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 06,5105,Mode0B_State00,C,handler of state $00 of mode $0B (word 0 of Mode0B_StateTable),modes
 06,511C,Mode0B_State01,C,handler of state $01 of mode $0B (word 1 of Mode0B_StateTable),modes
 06,51DA,Mode0B_State01_Tbl51DA,C,named by the code of Mode0B_State01 (06:5172); read in the runs by Mode0B_State01; first read on the screen Mode0B_NameCardEdit_State10 (trace/read_screens_kitty*.npz),data
 06,51E0,Mode0B_State02,C,handler of state $02 of mode $0B (word 2 of Mode0B_StateTable),modes
 06,5237,Bank06_FrameUpdate,C,"Object_RunAll, 00:21BE, 00:03D5, Far_Return (as Bank05_FrameUpdate)",hand
-06,5248,Bank06_FrameCallback,C,Bank06_FrameUpdate then a callback change when $D8E0 bit 0 is set; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read,hand
+06,5248,Bank06_FrameCallback,C,Bank06_FrameUpdate then a callback change when $D8E0 bit 0 is set; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 06,526A,Mode0B_State03,C,handler of state $03 of mode $0B (word 3 of Mode0B_StateTable),modes
 06,52F0,Mode0B_State04,C,handler of state $04 of mode $0B (word 4 of Mode0B_StateTable),modes
 06,536E,Mode0B_State05,C,handler of state $05 of mode $0B (word 5 of Mode0B_StateTable),modes
@@ -1225,7 +1225,7 @@ bank,addr,name,conf,note,source
 06,5585,Mode0B_State10,C,handler of state $10 of mode $0B (word 16 of Mode0B_StateTable),modes
 06,55C6,Mode0B_NameCardEdit,C,ModeTable entry $0B: BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos,modes
 06,55D1,Mode0B_StateTable,C,"state table of mode $0B, read by $0189 with hFF8E",modes
-06,55F3,NameCard_LoadBackgroundTiles,C,"$680 bytes of tiles into $9000 from the 6-byte record A of 00:0BF9 (address, bank); mode $0A state $00; runs on its screen (0A:00) in the core replays (port/entry_modes_kitty.csv); code read",hand
+06,55F3,NameCard_LoadBackgroundTiles,C,"$680 bytes of tiles into $9000 from the 6-byte record A of 00:0BF9 (address, bank); mode $0A state $00; runs on its screen (0A:00) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 06,560F,Mode0A_State00,C,handler of state $00 of mode $0A (word 0 of Mode0A_StateTable),modes
 06,56D5,Mode0A_State03,C,handler of state $03 of mode $0A (word 3 of Mode0A_StateTable),modes
 06,56D6,Mode0A_State01,C,handler of state $01 of mode $0A (word 1 of Mode0A_StateTable),modes
@@ -1247,8 +1247,8 @@ bank,addr,name,conf,note,source
 06,5A85,Counters_AddExchanged,C,the same for photos exchanged $DACD,hand
 06,5ADF,Counters_AddPrinted,C,the same for photos printed $DACF,hand
 06,5B1B,Kitts_Add,C,"the Kitts $DAD3 (3 bytes BCD) + DE ($0CB4), saved; carry returned",hand
-06,5B3A,Kitts_Subtract,C,"the Kitts - DE by 00:0CD3 (the BCD subtraction beside $0CB4), saved; carry returned; runs on its screen (0E:08 0E:14) in the core replays (port/entry_modes_kitty.csv); code read",hand
-06,5B59,Kitts_CheckAfford,C,"a copy of the Kitts in $D949 minus DE (00:0CD3), nothing saved: the carry says whether DE Kitts can be paid; runs on its screen (0E:08 0E:14 11:02) in the core replays (port/entry_modes_kitty.csv); code read",hand
+06,5B3A,Kitts_Subtract,C,"the Kitts - DE by 00:0CD3 (the BCD subtraction beside $0CB4), saved; carry returned; runs on its screen (0E:08 0E:14) in the core replays (trace/entry_modes_kitty.csv); code read",hand
+06,5B59,Kitts_CheckAfford,C,"a copy of the Kitts in $D949 minus DE (00:0CD3), nothing saved: the carry says whether DE Kitts can be paid; runs on its screen (0E:08 0E:14 11:02) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 06,5CDC,Mode0C_State00,C,handler of state $00 of mode $0C (word 0 of Mode0C_StateTable),modes
 06,5D75,Mode0C_State01,C,handler of state $01 of mode $0C (word 1 of Mode0C_StateTable),modes
 06,5D8C,Mode0C_RecordBook,C,ModeTable entry $0C: BGB screen 0C:01 (photo counters and Kitts),modes
@@ -1371,12 +1371,12 @@ bank,addr,name,conf,note,source
 07,4725,Menu07_CursorUpdate,C,"menu cursor object: the D-pad picks the next item from the 8-byte item records, A selects (as 02:4CFD)",hand
 07,4812,Menu07_CursorUpdate_Tbl4812,C,read in the runs by Menu07_CursorUpdate; first read on the screen Mode12_SlideShow_State01 (trace/read_screens_kitty*.npz),data
 07,4829,Leftover_07_4829,I,leftover: 107 bytes (07:4829-4893) that no run reads or executes and that no code names,data_left
-07,4894,SlideShow_SetInterval,C,$D927 = byte [$D907] of 07:48A5; slide show settings (mode $12 state $02); runs on its screen (12:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,4894,SlideShow_SetInterval,C,$D927 = byte [$D907] of 07:48A5; slide show settings (mode $12 state $02); runs on its screen (12:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,48A5,SlideShow_SetInterval_Tbl48A5,C,named by the code of SlideShow_SetInterval (07:489A); read in the runs by SlideShow_SetInterval; first read on the screen Mode12_SlideShow_State02 (trace/read_screens_kitty*.npz),data
 07,48AA,Mode12_State00,C,handler of state $00 of mode $12 (word 0 of Mode12_StateTable),modes
 07,4923,Mode12_State01,C,handler of state $01 of mode $12 (word 1 of Mode12_StateTable),modes
 07,4955,Mode12_State02,C,handler of state $02 of mode $12 (word 2 of Mode12_StateTable),modes
-07,49D1,SlideShow_FrameCallback,C,00:1AC5 then B (sound $1A) leaves; frame callback set during the fade into the slide show; runs on its screen (12:04) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,49D1,SlideShow_FrameCallback,C,00:1AC5 then B (sound $1A) leaves; frame callback set during the fade into the slide show; runs on its screen (12:04) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,49FE,Mode12_State03,C,handler of state $03 of mode $12 (word 3 of Mode12_StateTable),modes
 07,4A60,Mode12_State04,C,handler of state $04 of mode $12 (word 4 of Mode12_StateTable),modes
 07,4A7E,Mode12_SlideShow,C,ModeTable entry $12: BGB screens 12:01 (settings) and 12:04 (playing),modes
@@ -1417,7 +1417,7 @@ bank,addr,name,conf,note,source
 07,53A8,Mode11_State0E,C,handler of state $0E of mode $11 (word 14 of Mode11_StateTable),modes
 07,5414,Mode11_StrawberryChannel,C,ModeTable entry $11: BGB screens 11:07 (photo story) and 11:0C (paused: print / keep / cancel),modes
 07,541F,Mode11_StateTable,C,"state table of mode $11, read by $0189 with hFF8E",modes
-07,543D,StrawberryCh_FrameCallbackA,C,"00:1AC5, then the keys unless $D8E0 or $D8D4 is set (A, ...); mode $11 state $02; runs on its screen (11:02) in the core replays (port/entry_modes_kitty.csv); code read",hand
+07,543D,StrawberryCh_FrameCallbackA,C,"00:1AC5, then the keys unless $D8E0 or $D8D4 is set (A, ...); mode $11 state $02; runs on its screen (11:02) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 07,5477,StrawberryCh_LockedCallback,C,frame callback of a channel the Kitts do not pay for (StrawberryCh_CheckAfford sets carry; mode $11 states $03 / $08): A shows the notice (StrawberryCh_LockedNoticeCallback); BGB with 0 Kitts: the snow screen,hand
 07,54B8,StrawberryCh_LockedNoticeCallback,C,"frame callback while the notice is shown (""this channel can be watched with 50 Kitts""): a key goes back to StrawberryCh_LockedCallback; BGB with 0 Kitts",hand
 07,5569,Puzzle15_ResetBoard,C,"the 16 cells $D960-$D96F = 0, 1, ... 15 (solved)",hand
@@ -1425,7 +1425,7 @@ bank,addr,name,conf,note,source
 07,5586,Puzzle15_SavePos,C,"$D972-$D973 = $D970-$D971 (x, y of the empty cell)",hand
 07,5595,Puzzle15_CellAddr,C,HL = $D960 + x + 4 y of $D970-$D971,hand
 07,55AB,Puzzle15_CellAddrPrev,C,HL = $D960 + x + 4 y of $D972-$D973,hand
-07,55C1,Puzzle15_DrawCell,C,the piece of the cell at the cursor (value x 32 into 07:55FB) drawn into the map; runs on its screen (0F:05) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,55C1,Puzzle15_DrawCell,C,the piece of the cell at the cursor (value x 32 into 07:55FB) drawn into the map; runs on its screen (0F:05) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,55FB,Puzzle15_DrawCell_Tbl55FB,C,named by the code of Puzzle15_DrawCell (07:55D3); read in the runs by Puzzle15_DrawCell; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
 07,57DB,Leftover_07_57DB,I,leftover: 32 bytes (07:57DB-57FA) that no run reads or executes and that no code names,data_left
 07,57FB,Puzzle15_PosRecord_Tbl57FB,C,named by the code of Puzzle15_PosRecord (07:582E); read in the runs by Puzzle15_PosRecord; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
@@ -1442,20 +1442,20 @@ bank,addr,name,conf,note,source
 07,58FE,Puzzle15_SetMapPtrPrev,C,hFFE3-hFFE4 from Puzzle15_MapAddrPrev,hand
 07,5927,Puzzle15_CopyPiece,C,4 rows of 4 bytes from bank $26 at DE into the map at HL (rows $20 apart),hand
 07,593B,Puzzle15_DrawBoard,C,the tiles of each cell value (7C20 + 32 x value) for the 16 cells of $D960,hand
-07,596F,Puzzle15_EmptyCellMapAddr,C,the map address of the empty cell from 07:58B1 by $D970-$D971; runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,596F,Puzzle15_EmptyCellMapAddr,C,the map address of the empty cell from 07:58B1 by $D970-$D971; runs on its screen (0F:01) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,5996,Puzzle15_ScriptedKey,C,"the next key of the shuffle script 07:59AF + 16 x A + [$D979] written into $D8D9 (new keys), $D979 + 1: the board is shuffled by played moves",hand
 07,59AF,Puzzle15_ScriptedKey_Tbl59AF,C,named by the code of Puzzle15_ScriptedKey (07:599B); read in the runs by Puzzle15_ScriptedKey; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
 07,59BE,Leftover_07_59BE,I,leftover: 49 bytes (07:59BE-59EE) that no run reads or executes and that no code names,data_left
 07,59EF,Mode0F_State02,C,handler of state $02 of mode $0F (word 2 of Mode0F_StateTable),modes
-07,5A10,Puzzle15_LoadPicture,C,"FrameCorner_DrawSet with $D97A, then copies; mode $0F state $01; runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code read",hand
+07,5A10,Puzzle15_LoadPicture,C,"FrameCorner_DrawSet with $D97A, then copies; mode $0F state $01; runs on its screen (0F:01) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 07,5A33,Mode0F_State03,C,handler of state $03 of mode $0F (word 3 of Mode0F_StateTable),modes
-07,5A5C,Puzzle15_InitScreen,C,Lcd_SetupInline and the screen set-up of the 15 puzzle; runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,5A5C,Puzzle15_InitScreen,C,Lcd_SetupInline and the screen set-up of the 15 puzzle; runs on its screen (0F:01) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,5A7E,Mode0F_State04,C,handler of state $04 of mode $0F (word 4 of Mode0F_StateTable),modes
-07,5AB2,Puzzle15_DispatchA,C,jump by $D974 (inline table); runs on its screen (0F:00) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,5AB2,Puzzle15_DispatchA,C,jump by $D974 (inline table); runs on its screen (0F:00) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,5AB8,Puzzle15_DispatchA_JumpTbl5AB8,C,read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State00 (trace/read_screens_kitty*.npz),data
-07,5ABE,Puzzle15_DispatchB,C,jump by $D974 (inline table); runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,5ABE,Puzzle15_DispatchB,C,jump by $D974 (inline table); runs on its screen (0F:01) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,5AC4,Puzzle15_DispatchB_JumpTbl5AC4,C,read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State01 (trace/read_screens_kitty*.npz),data
-07,5ACA,Puzzle15_LoadGfx,C,Copy_FarInline of the puzzle graphics; runs on its screen (0F:00) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,5ACA,Puzzle15_LoadGfx,C,Copy_FarInline of the puzzle graphics; runs on its screen (0F:00) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,5B04,Mode0F_State00,C,handler of state $00 of mode $0F (word 0 of Mode0F_StateTable),modes
 07,5B7D,Mode0F_State00_JumpTbl5B7D,C,read in the runs by JumpTable_Inline; first read on the screen Mode0F_FifteenPuzzle_State05 (trace/read_screens_kitty*.npz),data
 07,5B83,Puzzle15_FadeToState05,C,"ei, fade to mode $0F state $05 ($0B16)",hand
@@ -1470,7 +1470,7 @@ bank,addr,name,conf,note,source
 07,5CB4,Puzzle15_SetState0A,C,ModeState_Set $0F / $0A,hand
 07,5CBD,Puzzle15_SetState0B,C,ModeState_Set $0F / $0B,hand
 07,5CC6,Puzzle15_SetState0C,C,ModeState_Set $0F / $0C,hand
-07,5CCF,Puzzle15_FrameCallback2,C,"Object_RunAll, ScriptSlots_Run, 00:21BE, 00:03D5, then the keys unless $D8D4 is set; runs on its screen (0F:0A 0F:0B) in the core replays (port/entry_modes_kitty.csv); code read",hand
+07,5CCF,Puzzle15_FrameCallback2,C,"Object_RunAll, ScriptSlots_Run, 00:21BE, 00:03D5, then the keys unless $D8D4 is set; runs on its screen (0F:0A 0F:0B) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 07,5D3C,Mode0F_State0A,C,handler of state $0A of mode $0F (word 10 of Mode0F_StateTable),modes
 07,5D3D,Mode0F_State0C,C,handler of state $0C of mode $0F (word 12 of Mode0F_StateTable),modes
 07,5D9D,Mode0F_State0D,C,handler of state $0D of mode $0F (word 13 of Mode0F_StateTable),modes
@@ -1479,8 +1479,8 @@ bank,addr,name,conf,note,source
 07,5E40,Mode0F_FifteenPuzzle,C,ModeTable entry $0F: forced BGB screen (15 puzzle board); reached in the core runs (from the Play menu),modes
 07,5E4B,Mode0F_StateTable,C,"state table of mode $0F, read by $0189 with hFF8E",modes
 07,5E6B,Scratch_ClearSpots,C,the 6 spots $D952-$D957 = 0,hand
-07,5E78,Scratch_HasPrize3,C,looks for a spot whose low nibble is 3; runs on its screen (10:02) in the core replays (port/entry_modes_kitty.csv); code read,hand
-07,5E8F,Scratch_DealSpots,C,"counters loaded, a random prize from the table of 07:5F05 into $D959, then free spots by 07:5EF1; runs on its screen (10:00) in the core replays (port/entry_modes_kitty.csv); code read",hand
+07,5E78,Scratch_HasPrize3,C,looks for a spot whose low nibble is 3; runs on its screen (10:02) in the core replays (trace/entry_modes_kitty.csv); code read,hand
+07,5E8F,Scratch_DealSpots,C,"counters loaded, a random prize from the table of 07:5F05 into $D959, then free spots by 07:5EF1; runs on its screen (10:00) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 07,5EF1,Scratch_PickFreeSpot,C,a random spot (Rng_Scaled 6) of $D952 that is still 0,hand
 07,5F05,Scratch_PrizeTable,C,"HL = 07:5F41, or 07:5F21 when $DADA is not 0",hand
 07,5F13,Scratch_PrizeTableB,C,"HL = 07:5F51, or 07:5F31 when $DADA is not 0",hand
@@ -1488,7 +1488,7 @@ bank,addr,name,conf,note,source
 07,5F6D,Scratch_PickCardArt,C,"one of two card pictures at random ($D95B), $230 bytes of bank $33 into $8F40",hand
 07,5FC7,Scratch_ReloadCardArt,C,the card picture $D95B again into $8F40,hand
 07,6012,Scratch_FirstMarkedSpot,C,the first spot with bit 7 set into $D8F4,hand
-07,6034,Scratch_DrawSpots,C,for spot 5 down to 0: the prize (low nibble) into $D95F and its drawing; runs on its screen (10:03) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,6034,Scratch_DrawSpots,C,for spot 5 down to 0: the prize (low nibble) into $D95F and its drawing; runs on its screen (10:03) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,605C,Mode10_State00,C,handler of state $00 of mode $10 (word 0 of Mode10_StateTable),modes
 07,60FF,Mode10_State01,C,handler of state $01 of mode $10 (word 1 of Mode10_StateTable),modes
 07,618C,Mode10_State02,C,handler of state $02 of mode $10 (word 2 of Mode10_StateTable),modes
@@ -1506,12 +1506,12 @@ bank,addr,name,conf,note,source
 07,6395,KittHost_TextStep_Tbl6395,C,"the 15 puzzle's text script of the Kitt host (the word at 07:669C of Mode0E_State00_Tbl668C), read by KittHost_TextStep since the puzzle runs  (tools/kitty_puzzle.py); was Mode0E_State00_Tbl668C_Entry6395, never read",hand
 07,63EE,KittHost_TextStep_Tbl63EE,C,"a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs  joined the read spans",hand
 07,6423,KittHost_TextStep_Tbl6423,C,"a text script of the Kitt host, read by KittHost_TextStep; kept as a label since the puzzle runs  joined the read spans",hand
-07,657B,KittHost_TextStep,C,when hFF9D bit 0 is clear: the text of entry [$D946] of the pointer table [$D944]; runs on its screen (0E:03) in the core replays (port/entry_modes_kitty.csv); code read,hand
+07,657B,KittHost_TextStep,C,when hFF9D bit 0 is clear: the text of entry [$D946] of the pointer table [$D944]; runs on its screen (0E:03) in the core replays (trace/entry_modes_kitty.csv); code read,hand
 07,6668,KittHost_SetTextPtr,C,$D941-$D942 = DE,hand
 07,6671,KittHost_SetTablePtr,C,$D944-$D945 = DE,hand
 07,667A,KittHost_NextTextByte,C,"A = byte [$D943] of the text [$D941], $D943 + 1",hand
 07,668C,Mode0E_State00_Tbl668C,C,"named by the code of Mode0E_State00 (07:67A8); read in the runs by KittHost_NextTextByte, KittHost_TextStep; first read on the screen Mode0E_KittGamesHost_State03 (trace/read_screens_kitty*.npz)",data
-07,6728,KittHost_InitScreen,C,"screen off, objects and slots cleared, $D8E0 / $D946 / $D947 = 0, ...; mode $0E state $01; runs on its screen (0E:01) in the core replays (port/entry_modes_kitty.csv); code read",hand
+07,6728,KittHost_InitScreen,C,"screen off, objects and slots cleared, $D8E0 / $D946 / $D947 = 0, ...; mode $0E state $01; runs on its screen (0E:01) in the core replays (trace/entry_modes_kitty.csv); code read",hand
 07,6780,Mode0E_State00,C,handler of state $00 of mode $0E (word 0 of Mode0E_StateTable),modes
 07,67B7,Mode0E_State01,C,handler of state $01 of mode $0E (word 1 of Mode0E_StateTable),modes
 07,67F8,Mode0E_State02,C,handler of state $02 of mode $0E (word 2 of Mode0E_StateTable),modes

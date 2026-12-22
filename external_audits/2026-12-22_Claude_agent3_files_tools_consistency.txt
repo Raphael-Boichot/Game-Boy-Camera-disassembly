@@ -1,0 +1,110 @@
+# Audit 3: tools, tables, structure, procedures (main 1fb9747)
+All paths relative to the repo root. Every item was checked on both sides unless marked. `D/` = `disasm/`.
+
+## HIGH (wrong technical data)
+
+**H1. The US and Gold sound tables hold Japanese addresses and counts.** `roms/us_eu/disasm/sound_names_us.csv`, `roms/gold/disasm/sound_names_gold.csv`
+- Both are byte-identical to `sound_names_jp.csv` (md5 50e51a97...), but `roms/us_eu/README.md:38` lists the file among this build's L4 tables.
+- Same request-site scan as the checker, run on each ROM with its own `Snd_Sfx1/3/4/Music` (US/Gold `00:2B7E/2B82/2B86/2B8A`): JP 221/221 cited sites right; US and Gold 178 of 221 cited addresses are NOT request sites.
+- `sites` is also wrong for 7 rows (table -> ROM): MUSIC_SLIDESHOW_TUNE_04 0->1, MUSIC_RUN_PICK_CHARACTER 1->0, MUSIC_STOP 13->14, SFX1_KEY_B 76->79, SFX3_DELETE_DIALOG_FIRST 1->7, SFX3_DELETE_DIALOG_SECOND 1->7, SFX4_MUSIC_SELECT 1->2. TUNE_04's "in no code path" fails in these builds; the list cited at `03:7615` is at `03:7643`.
+- Cause: `tools/port_l4.py:19,117` copies the file "as they are". Checker hole: only the JP file is tested against ROM bytes.
+- Fix: recompute `sites`/`evidence` per build and run the checker's test on all three builds. Confidence high.
+
+**H2. Comments in the US and Gold sources point at Japanese addresses.** `D/comments_us.csv`, `D/comments_gold.csv` (and `comments_*_own.csv`): 47 citations each, hence the generated `src/`.
+- Example: `roms/us_eu/src/bank_005.asm:5963` "39-entry row table at 05:5A67"; the table is `05:5A1B` (`D/sym_names_us.csv:1933`).
+- US corrections (routine: cited -> real): 03:534E 02:5110->515F (Gold 5176); 03:5BF9, 06:56E3 02:517B->51CA (Gold 51E1); 03:5F7E, 03:72F5 00:2FE5->30E7; 06:7393 06:73EF->73F3; bank 09: 5360 5293->5386, 54BD and 5503 53D3->54C6, 54D5 53F5->54DE, 54ED 5417->54F6, 59A0 58EA->59AD, 65EA 6596->6619, 6755 66E1->6764, 6D24 6CE1->6D64, 6FE4 6F9B->701E, 7288 7206->7271.
+- Own rows: 0C:7E00 04:6F80->6F2C; 10:78B8/7908/7AA0/7BA0/7D52/7F00 00:1615->1717 and 05:60EE->60A2; 11:5800 01:5504->54E4; 14:4554 00:289C->299E; 1D:6D11/7631 04:7436->73E2; 21:7BC0 08:4EBB->4F05, 08:5262->52AC; 28:6080 09:739E->7407; 2A:44D4/5DBE/5E62/5E84 09:4802->4806; 2A:4A23/4A4E 09:53D3->54C6; 34:7A40, 35:7A40, 3E:7E00 08:511F->5169.
+- Cause: `tools/comments_port.py` `fix()` translates names, not `BB:AAAA`. Fix: map addresses through the byte map (or write "Japanese ROM"), then regenerate `src/`; add a check. Confidence high.
+
+**H3. The same stale Japanese addresses in other US/Gold tables** (some visible in `src/`).
+- `D/const_names_us.csv:36` and `_gold.csv:36` "the mode table `00:2F3F`" -> `00:3041` (`src/const_us.inc:49`); docs/01:249 itself gives `0x2F3F -> 0x3041`. SNDCH_SFX1 `00:2A4B` -> `00:2B4D`.
+- `const_types_*`: `00:2A7C/80/84/88` -> `00:2B7E/82/86/8A`.
+- `ram_names_*` desc: wReducedRows `00:27F4`->`28F6` (`src/ram_us.inc:11`), wThumbGrid `00:2734`->`2836`, wRunState `09:66E1`->`6764`; Gold wHotSpotShownPhoto `02:4C80`->`4C97`, `02:4DD7`->`4E3D`.
+- `sym_names_*` notes: about 266 (US) / 279 (Gold) citations by script, e.g. Mode1D_State08_Exit "through 00:3483" (here `00:3592`), Blit_MakePatchEntry `00:2170` (here `00:2272`).
+- Fix as H2. Confidence high for the listed cases; the two totals are script counts, not read one by one.
+
+**H4. The never-run tables are not from the current coverage runs.** `roms/us_eu/port/never_run_us.csv`, `roms/gold/port/never_run_gold.csv`
+- Both are byte-identical to a run of `tools/port_never_run.py` on the OLD `cov_<s>_runs_v1.npz`, while SETUP and the docs cite `cov_<s>_runs.npz`. Fresh result:
+
+| | committed | fresh |
+|---|---|---|
+| US executed | 114,681 B, 97.1 % | 115,007 B, 97.3 % |
+| US never run | 3,472 B, 267 rows (JP_EQUIV 1,987) | 3,146 B, 252 rows (JP_DEAD 482, UNUSED 958, JP_EQUIV 1,661, UNREACHABLE 45) |
+| Gold executed | 113,427 B, 96.0 % | 113,828 B, 96.3 % |
+| Gold never run | 4,749 B, 308 rows (JP_EQUIV 3,223) | 4,348 B, 288 rows (470 / 1,011 / 2,822 / 45) |
+
+- `tools/facts.py` `gold.reach.green` already gives 2,822, so the map and the CSV disagree. Stale prose: docs/01:459, the table at docs/01:491 onward, docs/01:518.
+- Fix: rerun for both builds, update the three places, add a freshness check. Confidence high.
+
+**H5. `docs/13_coverage_run.md:251-253` and `coverage_compare_{jp,us,gold}.csv` are stale.** Rerunning `tools/coverage_compare.py` on the committed inputs (old-only / new-only bytes):
+- Japanese 962 / 865 (docs 967 / 846); international 1,613 / 1,202 (docs 1,624 / 1,178); Gold 896 / 1,622 (docs 896 / 1,598). Prototype unchanged.
+- E.g. JP `02:462F Photo_SaveReceived_Far` is now 183,178,183,0,5 (committed 173,5,0); the `07:4A17 Counters_IncReceivedBySender` row has gone.
+- Also, the tool counts the trace's 1,256 table-word marks (`code` value -1) as code (`max(1, n)`): denominators 118,883 / 119,407 / 119,430 instead of 117,627 / 118,153 / 118,176. The "traced code bytes" percentages are about one point low (JP 95.5 / 95.4, not 94.5 / 94.4) and disagree with the 118,153 of docs/01 §1.5.
+- Fix: skip negative values, rerun, update the table; add a check. Confidence high. Hello Kitty was not rerun.
+
+**H6. Dead roots: tag and prefix claims are false in the Japanese table.**
+- docs/01:177 "the 45 dead roots are named `Unused_*` and stay I"; docs/01:187 "each carries the `Unused_` prefix"; docs/13:195 (D2) "every one of them carries the `Unused_` prefix"; CLAUDE.md:104.
+- Joining the 45 DEAD rows of `coverage/v8/report_v8/roots_status.csv` with `D/sym_names_jp.csv`: **7 are tagged C** and are absent from `sym_settled_unused_jp.csv`: `00:1C2F` Unused_Prn_QueueBreak, `00:1C56` Unused_Prn_Ret, `00:2E82` Unused_Delay_BC, `09:6D00` Unused_Run_Sub16, `09:721D` Unused_Run_LoadCharacterGraphicsD, `1F:524B` Unused_Snd_Sfx_LoadNR2x, `1F:7FF3` Unused_Snd_StopEntry.
+- **9 have no prefix**: `00:0367` Reti_Unused, `00:10AC` Snd_UiEffect_Dead, `00:190B` Prn_StopSerial_Dead, `00:190F` Prn_StopSerial2_Dead, `00:19A2` Prn_Unused19A2, `00:1AEB` Prn_SendBreak_Dead, `00:24F1` / `00:2523` / `00:253C` Oam_AddMetaTile_*_Dead.
+- The same 7 names are I in the US and Gold tables. In all, 26 names common to the builds are C in JP and I in US/Gold (also six TCRF graphics and BallHeadAnim F5-F8). docs/01 says the four F5-F8 names are C on purpose, so review those one by one.
+- Fix: retag the 7 to I, add them to the settled list, and rename the 9 or write "`Unused_*` or `*_Dead`". Confidence high on the mismatch, medium on which side to change (CONTRIBUTING: negative claims are I).
+
+**H7. State-constant tags are stale in US and Gold.** `D/state_names_us.csv` has 39 rows, `state_names_gold.csv` 41, tagged I whose handler label is C in the final `sym_names` table (e.g. `Mode1D_State01_LoadScreen`, `00:315B`). Gold also has STATE_0D_PLAY_INIT / PLAY.
+- `tools/state_names.py` docstring: "with the tag of that label". JP: 0 mismatches. Cause: `tools/port_build.py:71` passes the port-layer names. The checker tests JP only.
+- Fix: regenerate from the merged `sym_names_<s>.csv`, extend the check. Confidence high.
+
+## MEDIUM (stale or contradictory statements)
+
+**M1. L3 name counts in the ROM READMEs and docs.** Counted from the CSVs and `tools/facts.py`: JP 5,351 = C 5,271 / I 80; US C 5,294 / I 123; Gold C 5,293 / I 123 (settled-unused US/Gold: 123 rows).
+- `roms/jp_rev_a/README.md:12` "5,349 names, C 5,262 / I 87 (the I names all proven unused": also change "proven" to "settled as unused, evidence I".
+- `roms/us_eu/README.md:12,28` "C 5,281 / I 130", `:29` "130 names tagged I"; `roms/gold/README.md:12,25` "C 5,280 / I 130", "130 names tagged I".
+- docs/01:451, docs/01:519 "C 5,281 / I 130". `tools/port_evidence_tags.py` docstring "(87 names)".
+- Fix: use the `<!--f:...-->` keys `jp/us/gold.names.C/.I`. Confidence high.
+
+**M2. docs/01:342,399,425** give "The names (now) stand at" C 5,274/I 137, 5,343/68, 5,351/57 in the present tense, against 5,294/123. Lines 399 and 425 send the reader to `port/l3_open_us.csv`, which does not exist. Fix: delete the intermediate totals and the pointers (rule: current finding, not history). High.
+
+**M3. docs/01:249 "no coverage run on this ROM yet" and docs/01:285 "no emulator run of this ROM exists"** (international). Contradicted by `roms/us_eu/trace/cov_us_runs.npz`, `roms/us_eu/README.md:11` and docs/01:459. Fix: delete both, or say the step uses only the static trace. High.
+
+**M4. `.sal` captures.** `CONTRIBUTING.md:89` says the raw captures "stay in the separate sensor repository" and `CLAUDE.md:58` lists them as not in git. 12 `.sal` files are tracked: 10 under `sensor/recordings/` (camera1_2024, camera2), 2 under `link_protocol/real_datalogs/`; README's `sensor/` row announces them. Fix both sentences. High.
+
+**M5. Core library.** `CLAUDE.md:58` lists "the built core library (`coverage/build.sh`)" as not in git; `coverage/src/libgbcov.so` is tracked. Fix the sentence or untrack the file. High.
+
+**M6. SETUP.md paths under a `port/` folder that does not exist** for the prototype and Hello Kitty (`roms/prototype_debagame/port`, `roms/hello_kitty/port`; HOWTO §0.1: these ROMs have no `port/`).
+- SETUP.md:58,63,98 (`port/cov_kitty_*.npz`); :66,67,69 (`$P/port/trace_proto.json`, `rom_map_proto.csv`, `cov_proto_runs.npz`, ...); :71 (`menu_paths_proto.csv`, `aging_*`). SETUP:68 itself uses `$P/trace/`.
+- Same path in notes: 146 rows of `sym_names_kitty.csv` (`port/entry_modes_kitty.csv`, `port/cov_kitty_paths.npz`, copied into `roms/hello_kitty/src/bank_000-007.asm`), 3 each in `sym_names_proto.csv` and `comments_proto.csv`; docstrings `tools/kitty_gates.py:6`, `tools/kitty_force_effects.py:10`.
+- Fix: `port/` -> `trace/`, regenerate. High.
+
+**M7. SETUP.md:102** calls `tools/kitty_reach_map.py $K`, which does not exist. Fix: `tools/reach_map.py --tag kitty $K`. High.
+
+**M8. Four versions of the mandatory check.** `CLAUDE.md:23`, `CONTRIBUTING.md:50`, `SETUP.md:38`: five ROMs, `--roundtrip --strict`. `SETUP.md:129`: `--rom ROM --rom-us ROM_US --roundtrip`. `SKILL.md:130` and `README.md:115`: `--rom ROM --roundtrip`. SKILL.md:107 itself warns "The full check needs its full flags". Fix: the CONTRIBUTING command, or a pointer to it, everywhere. High.
+
+**M9. ROM short names.** SETUP.md:17 "(+ short links `jp.gb`, `intl.gb`, ...)" and the prototype README's `proto.gb` contradict HOWTO §0.1 "The ROM files have no other names". `tools/setup_env.sh` creates no such links. Fix SETUP.md and the prototype README. High.
+
+**M10. SKILL.md:28 "1,066 operands"** vs 1,069 in docs/01:201 and docs/02:1453 (its ten groups add to 1,069). SKILL.md:24 claims "every count here is checked", so add this pattern to the checker. High.
+
+**M11. Layer order.** SKILL.md:37 says "assets < auto < hand < fixes"; HOWTO §0.1 (and line 132) gives `port < auto < loaders < reads < checked < hand`. Update SKILL. High.
+
+**M12. `roms/jp_rev_a/README.md:24`** calls `cov_jp_runs.npz` a copy of `coverage/v8/report_v8/`. It differs from `merged_cov.npz`; the identical file is `cov_jp_runs_v1.npz` (line 11 of the same README describes it rightly). `rom_map_jp.csv` is a true copy. High.
+
+**M13. `link_protocol/README.md:14`** says the run writes `roms/jp_rev_a/trace/cov_jp_link.npz`; it is not in the repo (only `link_core_jp.csv`). Fix: say it is not kept. Medium-high.
+
+## LOW (pointers, cosmetics)
+- **L1** CLAUDE.md:43 lists `extra_roots.json` and `rom_trace_labels.sym` under `tools/`: now `roms/jp_rev_a/trace/extra_roots_jp.json`, `rom_trace_labels_jp.sym`.
+- **L2** Old paths. docs/16:253,254 `assets/corocoro_intl/`, :740 `assets/counters/counter_scan.csv`, :1100 `assets/display_run/display_union.npz` -> `roms/jp_rev_a/experiments/...`. `unlock_runs/f1_organic/corpus.jsonl` (docs/02:1119, 15:12, 16:489,562,768,869,1550) -> `coverage/v8/unlock_fuzz/f1_organic/corpus.jsonl`. `unlock_runs/dj_route.json` (docs/16:996,1739) -> `roms/jp_rev_a/experiments/bgb_retrace/dj_route.json`.
+- **L3** docs/13:218 and docs/tools_appendix.md:85 "19 driver ... tools": `coverage/tools/` has 20 (coverage/README.md says 20). Same lines: `build.sh` is at `coverage/build.sh`, not in `src/`; `saves/` is listed as content but is not in git.
+- **L4** HOWTO:8 "six levels" and docs/01:193 "six different things (levels L0-L6": L0-L6 is seven.
+- **L5** HOWTO:124 and coverage/README.md:12 "~460 lines" for `gbcov.c`: `wc -l` = 532.
+- **L6** SETUP.md:56 and the `tools/port_evidence_tags.py` docstring write layer files to `disasm/`; the files and code use `disasm/layers/`. SETUP:56 also has `port/trace_<s>.json`, really `trace/`.
+- **L7** CONTRIBUTING says the default ROM folder is `/root/work/roms/`; `coverage/src/paths.py` defaults to `pocketcamera_jp.gb` at the repo top. Say which tools the default covers.
+- **L8** docs/tools_appendix.md omits roughly 100 existing tools (e.g. `facts.py`, `state_names.py`, `charmap_jp.py`, `status_maps.py`, `setup_env.sh`, most `kitty_*`, `proto_*`, `port_*`). Complete it or say it covers the Japanese pipeline only.
+
+## Checker holes behind these
+sound sites/evidence, state-name tags and `BB:AAAA` in comments/notes are tested for JP only; no freshness test for `never_run_{us,gold}.csv` and `coverage_compare_*.csv`; no test of name counts in the ROM READMEs; none that a cited repo path or script exists.
+
+## Checked and found clean
+Markdown links; CLI options quoted in the .md files exist in the tools (options only, commands not all run); every tool compiles; JP sound sites and state tags; "file.csv (N rows)" claims; prototype README counts; byte sums of prototype and Kitty tables; JP 60,449 instructions and 95.3 %; README INCBIN/PNG totals; port/hand/loader layer sizes, the hand-queue counts (98 / 44 / 1,200), 7,705-line symbol file and 373 states in docs/01 §1.5; US vs Gold tags of common names; md5s in Makefile, workflow and CONTRIBUTING; `libgbcov.so` exports match the source symbols.
+
+## Not verified / suspicions
+- `dwb` macro counts: docs/01:222 (JP 259) and :280 (US 250), but `grep '^ *dwb '` on `src/` gives 404 and 387. All other macro counts match. `make_source.py` probably counts only one of its two ways of writing `dwb`; reword or count both.
+- `jp.layout.unused_data` 21,879 (facts.py) vs 21,876 yellow bytes in docs/00:16: may be different measures.
+- Not run or examined: full checker (excluded by the task), Kitty `coverage_compare`, `port_evidence_tags.py --dry` (its `map_us.npy` is not in git); docs/19, the link guide, `research/`, `tcrf_check/` and `wram/` were not read in depth.

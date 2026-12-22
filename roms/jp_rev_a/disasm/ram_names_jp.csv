@@ -4,7 +4,7 @@ c000,3840,wPrintReadback,08,C,[8] print page read back from VRAM
 c000,3584,wPhotoImage,*,C,Photo image (slot bytes 000-DFF)
 c000,896,wPreviewImage,03:5C2D,C,[3] reduced preview image (64x56 px)
 c000,512,wBlendRows,06:578D;06:57C3;06:57F6,C,[6] two-photo blend rows
-c000,512,wLevelTileStaging,05:6F92;05:6FFA;Bank005_State08,C,[5] tile staging for a 4-row level display
+c000,512,wLevelTileStaging,05:6F92;05:6FFA;Mode1F_State08_EditPagesSetup,C,[5] tile staging for a 4-row level display
 c000,480,wIconTiles1,04:5A15;04:5AAD;04:5AFB;04:5E3B,C,[4] icon tile buffer 1 (30 tiles)
 c000,448,wReducedRows,06:5614;06:5657,C,[6] 2:1 reduced image rows (output of 00:27F4)
 c000,256,wThumbGrid,06:5414;06:5491;06:5512;06:5593,C,[6] 4x4-tile thumbnail grid (output of 00:2734)

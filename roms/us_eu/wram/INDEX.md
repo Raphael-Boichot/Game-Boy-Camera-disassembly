@@ -19,7 +19,7 @@ Access sites: 10,395 of 10,521 (98.8 %) pair through `port/code_map_us.csv` with
 | `AlbumB_CheckGate` | 6 |
 | `AnimEd_StartExitTransition` | 4 |
 | `CommentEditor_Sub0_Init` | 4 |
-| `Bank009_State19` | 3 |
+| `Mode08_State13_CreditsPageA` | 3 |
 | `Mode21_State00_Init` | 3 |
 | `Mode0D_State06_PlayInit` | 3 |
 | `HotSpotEd_ShowSoundTile` | 3 |
@@ -40,9 +40,9 @@ Access sites: 10,395 of 10,521 (98.8 %) pair through `port/code_map_us.csv` with
 | `Shoot_DrawContrastMark` | 1 |
 | `Mode20_State05_PlayDemo` | 1 |
 | `Kb_Page2_PressBirthDate` | 1 |
-| `Bank003_State21` | 1 |
-| `Bank003_State24` | 1 |
-| `Bank003_State16` | 1 |
+| `Mode12_State15_SaveDialogWait` | 1 |
+| `Mode12_State18_ExitDialogWait` | 1 |
+| `Mode12_State10_Pack` | 1 |
 | `Mode13_State01_MusicSelect` | 1 |
 | `DjEd_Tick` | 1 |
 | `Run_DrawPickedCharacter` | 1 |

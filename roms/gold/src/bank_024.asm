@@ -12,7 +12,7 @@ SECTION "ROM Bank $024", ROMX[$4000], BANK[$24]
 ; Shown on: mode $08 state $16
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 1 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 1 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_24_4000_CreditsGirlFrame01::
     INCBIN "data/bank_24/Gfx_24_4000_CreditsGirlFrame01.2bpp" ; $4000, 1152 bytes
@@ -129,7 +129,7 @@ Map_24_4B00_PenMenu_BuildSize::
 ; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
-; C: target 0 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 0 of the word table 04:6751 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 10)
 Map_24_4B20_PenMenuSizePanel0::
@@ -155,7 +155,7 @@ Map_24_4BE0_PenMenu_BuildSize::
 ; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
-; C: target 1 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 1 of the word table 04:6751 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: read in BGB in 4 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_24_4C00_PenMenuSizePanel1::
@@ -168,7 +168,7 @@ Map_24_4C00_PenMenuSizePanel1::
 ; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
-; C: target 2 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 2 of the word table 04:6751 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 10)
 Map_24_4CC0_PenMenuSizePanel2::
@@ -181,7 +181,7 @@ Map_24_4CC0_PenMenuSizePanel2::
 ; Shown on: mode $10 state $04
 ; Listed in: PenMenu_BuildSize_PtrTbl6751
 ; ================================================================================================================
-; C: target 3 of the word table 04:67A5 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 3 of the word table 04:6751 (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 10)
 Map_24_4D80_PenMenuSizePanel3::
@@ -206,7 +206,7 @@ Map_24_4E40_PenMenuSizePanel3_ExtraRow::
 ; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
-; C: target 0 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 0 of the word table 04:679B (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_24_4E60_PenMenuPatternPanel0::
@@ -231,9 +231,9 @@ Map_24_4F20_PenMenuPatternPanel0_ExtraRow::
 ; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
-; C: target 1 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 1 of the word table 04:679B (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; panel 1 of the word table 04:67EF read by the pattern page builder (4 ...
+; panel 1 of the word table 04:679B read by the pattern page builder (4 ...
 Map_24_4F40_PenMenuPatternPanel1::
     INCBIN "data/bank_24/Map_24_4F40_PenMenuPatternPanel1.tilemap" ; $4F40, 192 bytes
 
@@ -244,7 +244,7 @@ Map_24_4F40_PenMenuPatternPanel1::
 ; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
-; C: target 2 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 2 of the word table 04:679B (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 10)
 Map_24_5000_PenMenuPatternPanel2::
@@ -257,7 +257,7 @@ Map_24_5000_PenMenuPatternPanel2::
 ; Shown on: mode $10 state $05
 ; Listed in: PenMenu_BuildPattern_PtrTbl679B
 ; ================================================================================================================
-; C: target 3 of the word table 04:67EF (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
+; C: target 3 of the word table 04:679B (indexed by the page builder: 4 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 10)
 Map_24_50C0_PenMenuPatternPanel3::
@@ -325,9 +325,9 @@ Map_24_5500_PhotoPicker_PageTransitionPrev::
 ; Copied by: Cam_CalibSanityCheck (to $9000, $0300 bytes), Cam_FactoryCalibration (to $9000, $0300 bytes),
 ;     Unused_Link_LoadTiles (to $8ef0, $0100 bytes)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Unused_Link_LoadTiles, Cam_CalibSanityCheck, Cam_FactoryCalibration
-; (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: not reached by the 206 BGB replays; read in the organic runs of the
-; core emulator (coverage/results/merged_state/cov.npz, first read in mode 00)
+; C: the tile set of the two hidden calibration screens (hex digits at tile ids 0-15), the only code that runs and
+; loads it; also copied by the dead Unused_Link_LoadTiles, which gave the old name (renamed). copied to VRAM/WRAM by
+; Unused_Link_LoadTiles, Cam_CalibSanityCheck, Cam_FactoryCalibration ...
 Gfx_24_57E0_Cam_CalibScreenTiles::
     INCBIN "data/bank_24/Gfx_24_57E0_Cam_CalibScreenTiles.2bpp" ; $57E0, 256 bytes
 
@@ -451,9 +451,9 @@ Map_24_6080_Kb_Page2_PressBirthDate_ExtraRows::
 ; Shown on: mode $01 state $00, mode $01 state $03, mode $01 state $06
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
-; C: map of page 0 of the SHOOT parlor (04:743C list): 18 rows of 32 bytes (0x240 up to 24:62E0); Parlor_LoadPage
-; (04:73EF) ends each page list ($FF) with {lo,hi,bank} stored in $D7D9-$D7DB, which Parlor_SpiralWipeIn (04:7479)
-; hands to Map_SpiralWipeIn (00:0DA0); the coverage shows columns 0-19 of 18 ...
+; C: map of page 0 of the SHOOT parlor (04:73E8 list): 18 rows of 32 bytes (0x240 up to 24:62E0); Parlor_LoadPage
+; (04:739B) ends each page list ($FF) with {lo,hi,bank} stored in $D7D9-$D7DB, which Parlor_SpiralWipeIn (04:7425)
+; hands to Map_SpiralWipeIn (00:0E35); the coverage shows columns 0-19 of 18 ...
 Map_24_60A0_Parlor_Page0::
     INCBIN "data/bank_24/Map_24_60A0_Parlor_Page0.tilemap" ; $60A0, 160 bytes
 
@@ -465,7 +465,7 @@ Map_24_60A0_Parlor_Page0::
 ; Listed in: Parlor_AnimQueenTiles_Tbl7276
 ; ================================================================================================================
 ; C: rows 5-6 of the page 0 map (0x40 bytes): first entry of Parlor_AnimQueenTiles_Tbl72CA, copied from bank $24 to
-; $98A0 by Parlor_AnimQueenTiles (04:728C) every few frames; the neutral face of the queen (frame B is 24:62E0)
+; $98A0 by Parlor_AnimQueenTiles (04:7238) every few frames; the neutral face of the queen (frame B is 24:62E0)
 Map_24_6140_Parlor_Page0_QueenFrameA::
     INCBIN "data/bank_24/Map_24_6140_Parlor_Page0_QueenFrameA.tilemap" ; $6140, 128 bytes
 
@@ -489,7 +489,7 @@ Map_24_61C0_Mode01_State02_ApplyPageA::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 0x40 bytes: second entry of Parlor_AnimQueenTiles_Tbl72CA, copied from bank $24 to $98A0 (rows 5-6 of the BG map)
-; by Parlor_AnimQueenTiles (04:728C); the changed tiles ($CB-$CE, row 5) are the blink / mouth frame of the queen
+; by Parlor_AnimQueenTiles (04:7238); the changed tiles ($CB-$CE, row 5) are the blink / mouth frame of the queen
 Map_24_62E0_Parlor_Page0_QueenFrameB::
     INCBIN "data/bank_24/Map_24_62E0_Parlor_Page0_QueenFrameB.tilemap" ; $62E0, 64 bytes
 
@@ -690,7 +690,7 @@ Map_24_76A0_PenMenu_BuildSpeed::
 ; Shown on: mode $10 state $06
 ; Listed in: PenMenu_BuildSpeed_PtrTbl67E5
 ; ================================================================================================================
-; C: target 0 of the word table 04:6839 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
+; C: target 0 of the word table 04:67E5 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 10)
 Map_24_76C0_PenMenuSpeedPanel0::
@@ -716,7 +716,7 @@ Map_24_7720_PenMenu_BuildSpeed::
 ; Shown on: mode $10 state $06
 ; Listed in: PenMenu_BuildSpeed_PtrTbl67E5
 ; ================================================================================================================
-; C: target 1 of the word table 04:6839 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
+; C: target 1 of the word table 04:67E5 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: read in BGB in 1 replay(s) of the organic corpus, modes 10
 ; (roms/jp_rev_a/experiments/l3_names/)
 Map_24_77A0_PenMenuSpeedPanel1::
@@ -729,7 +729,7 @@ Map_24_77A0_PenMenuSpeedPanel1::
 ; Shown on: mode $10 state $06
 ; Listed in: PenMenu_BuildSpeed_PtrTbl67E5
 ; ================================================================================================================
-; C: target 2 of the word table 04:6839 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
+; C: target 2 of the word table 04:67E5 (indexed by the page builder: 3 panels of 192 bytes); length 192 from the
 ; nearby ld bc. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 10)
 Map_24_7800_PenMenuSpeedPanel2::

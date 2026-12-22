@@ -8,8 +8,8 @@ DEF wPreviewImage              EQU $c000 ; C 896  [3] reduced preview image (64x
 DEF wBlendRows                 EQU $c000 ; C 512  [6] two-photo blend rows
 DEF wLevelTileStaging          EQU $c000 ; C 512  [5] tile staging for a 4-row level display
 DEF wIconTiles1                EQU $c000 ; C 480  [4] icon tile buffer 1 (30 tiles)
-DEF wReducedRows               EQU $c000 ; C 448  [6] 2:1 reduced image rows (output of 00:27F4)
-DEF wThumbGrid                 EQU $c000 ; C 256  [6] 4x4-tile thumbnail grid (output of 00:2734)
+DEF wReducedRows               EQU $c000 ; C 448  [6] 2:1 reduced image rows (output of 00:28F6)
+DEF wThumbGrid                 EQU $c000 ; C 256  [6] 4x4-tile thumbnail grid (output of 00:2836)
 DEF wSettingsPreset            EQU $c000 ; C 89  [5] packed settings preset (staging)
 DEF wAnimScript                EQU $c000 ; C 50  [8] animation script (frame, duration) list
 DEF wCredAnimPhase             EQU $c000 ; C 1  [9] anim phase / frame index
@@ -56,7 +56,7 @@ DEF wSlotTagEcho               EQU $cf5c ; C 92  Tag echo F5C-FB7
 DEF wSlotTagEchoCopyFlag       EQU $cf8f ; C 1  Tag echo: copy flag
 DEF wSlotTail                  EQU $cfb8 ; U 71  Beyond the slot image
 DEF wLinkPeerGenderBlood       EQU $cfff ; C 1  Link buffer: gender/blood byte of the sender
-DEF wRunState                  EQU $d000 ; C 72  race state block $D000-$D047 (72 bytes, filled from 09:66E1 by Run_ClearRaceState, cleared
+DEF wRunState                  EQU $d000 ; C 72  race state block $D000-$D047 (72 bytes, filled from 09:6764 by Run_ClearRaceState, cleared
 DEF wCollisionMask0            EQU $d000 ; C 56  [7] collision mask 0 (silhouette of image A)
 DEF wBgRowBuffer               EQU $d000 ; C 20  [5] BG-row buffer (20 tiles)
 DEF wReducerResult             EQU $d000 ; C 2  [0] image-reducer result pair
@@ -67,7 +67,7 @@ DEF wRunPlayerRunCounter       EQU $d003 ; C 1  run counter (A presses), index o
 DEF wRunPlayerTickStep         EQU $d004 ; C 1  tick step passed to Run_DrawMeta
 DEF wRunPlayerJumpHeight       EQU $d005 ; C 1  jump height
 DEF wRunPlayerAirIndex         EQU $d007 ; C 1  index 0-31 of the air tables
-DEF wRunPlayerStepSize         EQU $d008 ; C 1  step stored at every A press (table 09:67BE)
+DEF wRunPlayerStepSize         EQU $d008 ; C 1  step stored at every A press (table 09:6841)
 DEF wRunPlayerPose             EQU $d009 ; C 1  pose / state (bit 7 ignored)
 DEF wRunPlayerAnimCounter      EQU $d00a ; C 1  animation counter
 DEF wRunChickPos               EQU $d00e ; C 2  second runner (chick) position, 16 bit
@@ -416,7 +416,7 @@ DEF wPerfLevelAtRelease        EQU $d8be ; C 1  level shown by the slider (DjPer
 DEF wPerfEqualiserPhase        EQU $d8bf ; C 1  equaliser animation phase (&3)
 DEF wPerfPaused                EQU $d8c0 ; C 1  paused flag (bit 0)
 DEF wPerfPausedIcon            EQU $d8c1 ; C 1  play / pause icon state read by DjPerf_DrawPlayIcon: wPerfPaused copied when performer scr
-DEF wPerfPausedAtStart         EQU $d8c2 ; C 1  wPerfPaused saved when Start is pressed (DjPerf_Input 05:54B3); on release, playback resta
+DEF wPerfPausedAtStart         EQU $d8c2 ; C 1  wPerfPaused saved when Start is pressed (DjPerf_Input 05:545D); on release, playback resta
 DEF wPerfStartHold             EQU $d8c3 ; C 1  frames Start has been held on the performance screen (DjPerf_Input): cleared on press, +1 
 DEF wPerfStepIncrement         EQU $d8c4 ; C 1  playback step increment (+1; `$FF` = backwards while Left is held)
 DEF wPerfPitchShift            EQU $d8c5 ; C 1  pitch shift (semitones, -12..+11), decays to 0

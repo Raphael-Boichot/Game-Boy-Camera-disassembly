@@ -1605,7 +1605,7 @@ Gfx_19_6D60_Mode21_State0B_ResultSetup::
 ; Shown on: mode $21 state $0B (RUN! RUN! RUN! - result setup)
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
-; (BGB replays, BGB scenarios, core organic runs); C from the code: $1B0 bytes copied by Run_PodiumSetup (09:6549)
+; (BGB replays, BGB scenarios, core organic runs); C from the code: $1B0 bytes copied by Run_PodiumSetup (09:65CC)
 ; when wRunState+$1F = 1
 Gfx_19_7160_Run_PodiumSetup::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup.bin" ; $7160, 13 bytes
@@ -1618,7 +1618,7 @@ Gfx_19_7160_Run_PodiumSetup::
 ; ================================================================================================================
 ; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass: no organic run reached it
 ; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
-; Run_PodiumSetup (09:6549); not a gap
+; Run_PodiumSetup (09:65CC); not a gap
 Gfx_19_7160_Run_PodiumSetup_Part716D::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part716D.bin" ; $716D, 4 bytes
 
@@ -1630,7 +1630,7 @@ Gfx_19_7160_Run_PodiumSetup_Part716D::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
 ; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
-; Run_PodiumSetup (09:6549)
+; Run_PodiumSetup (09:65CC)
 Gfx_19_7160_Run_PodiumSetup_Part7171::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part7171.bin" ; $7171, 149 bytes
 
@@ -1642,7 +1642,7 @@ Gfx_19_7160_Run_PodiumSetup_Part7171::
 ; ================================================================================================================
 ; C: bytes of a 2bpp tile block that no copy reads (organic readers on both sides). L3 pass: no organic run reached it
 ; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
-; Run_PodiumSetup (09:6549); not a gap
+; Run_PodiumSetup (09:65CC); not a gap
 Gfx_19_7160_Run_PodiumSetup_Part7206::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part7206.bin" ; $7206, 1 bytes
 
@@ -1654,7 +1654,7 @@ Gfx_19_7160_Run_PodiumSetup_Part7206::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Run_PodiumSetup (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
 ; (BGB replays, BGB scenarios, core organic runs); C from the code: inside the $1B0-byte copy 19:7160 of
-; Run_PodiumSetup (09:6549)
+; Run_PodiumSetup (09:65CC)
 Gfx_19_7160_Run_PodiumSetup_Part7207::
     INCBIN "data/bank_19/Gfx_19_7160_Run_PodiumSetup_Part7207.bin" ; $7207, 265 bytes
 
@@ -1873,7 +1873,7 @@ Gfx_19_77E0_Mode0F_State0A_EraseAll::
 ; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 4 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 4 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here
 ; (ViewMenu_AnimateBackground_Map5368) are the readers of the same ...
 Src_19_7E60_Tbl53A6_4::
@@ -1898,9 +1898,9 @@ Map_19_7FE0_ViewMenu_AnimateBackground::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl65FC
 ; ================================================================================================================
-; C: the 8 x 8 1-bit mask of the large pen, pattern 1: the large-pen record of Pen_Draw_Tbl6650 (04:6650) for this
-; pattern carries a second pointer, 19:7FE8, that Pen_Draw (04:65FE) passes to Blit_SpriteToBg as source B; read by
-; Blit_MaskPass_SrcB (the coverage runs record 00:1FD9 as its reader). Code ...
+; C: the 8 x 8 1-bit mask of the large pen, pattern 1: the large-pen record of Pen_Draw_Tbl6650 (04:65FC) for this
+; pattern carries a second pointer, 19:7FE8, that Pen_Draw (04:65AA) passes to Blit_SpriteToBg as source B; read by
+; Blit_MaskPass_SrcB (the coverage runs record 00:20DB as its reader). Code ...
 Pen_LargeMask1::
     db $3f, $3f, $ff, $ff, $ff, $ff, $ff, $ff
 
@@ -1912,9 +1912,9 @@ Pen_LargeMask1::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl65FC
 ; ================================================================================================================
-; C: the 8 x 8 1-bit mask of the large pen, pattern 2: the large-pen record of Pen_Draw_Tbl6650 (04:6650) for this
-; pattern carries a second pointer, 19:7FF0, that Pen_Draw (04:65FE) passes to Blit_SpriteToBg as source B; read by
-; Blit_MaskPass_SrcB (the coverage runs record 00:1FD9 as its reader). Code ...
+; C: the 8 x 8 1-bit mask of the large pen, pattern 2: the large-pen record of Pen_Draw_Tbl6650 (04:65FC) for this
+; pattern carries a second pointer, 19:7FF0, that Pen_Draw (04:65AA) passes to Blit_SpriteToBg as source B; read by
+; Blit_MaskPass_SrcB (the coverage runs record 00:20DB as its reader). Code ...
 Pen_LargeMask2::
     db $8f, $07, $07, $07, $8f, $ff, $ff, $ff
 
@@ -1926,8 +1926,8 @@ Pen_LargeMask2::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl65FC
 ; ================================================================================================================
-; C: the 8 x 8 1-bit mask of the large pen, pattern 3: the large-pen record of Pen_Draw_Tbl6650 (04:6650) for this
-; pattern carries a second pointer, 19:7FF8, that Pen_Draw (04:65FE) passes to Blit_SpriteToBg as source B; read by
-; Blit_MaskPass_SrcB (the coverage runs record 00:1FD9 as its reader). Code ...
+; C: the 8 x 8 1-bit mask of the large pen, pattern 3: the large-pen record of Pen_Draw_Tbl6650 (04:65FC) for this
+; pattern carries a second pointer, 19:7FF8, that Pen_Draw (04:65AA) passes to Blit_SpriteToBg as source B; read by
+; Blit_MaskPass_SrcB (the coverage runs record 00:20DB as its reader). Code ...
 Pen_LargeMask3::
     db $c3, $81, $00, $00, $00, $00, $81, $c3

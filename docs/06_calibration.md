@@ -11,7 +11,7 @@
 
 Fully traced, bank 0x0A, JP addresses (labels are in the shipped `.sym`):
 
-**`Cam_Calib_ValidityCheck` → `Call_00a_460f`** computes a checksum over the 12-byte vector at
+**`Cam_Calib_ValidityCheck` → `Cam_Calib_ReadPrimaryCopy`** computes a checksum over the 12-byte vector at
 SRAM flat `0x04FF2-0x04FFD`:
 ```
 b = sum(bytes) ; c = xor(bytes)      (12 bytes)
@@ -37,22 +37,22 @@ When `A != 0` (`Cam_Calib_ValidityCheck`'s first branch), the code writes a **fi
 
 ### The write-back side — now fully traced
 
-`Call_00a_46cf` / `Call_00a_46e1` are a generic pair, not calibration-specific:
+`Cam_Calib_CopyFromSram` (`0A:46CF`) / `Cam_Calib_CopyToSram` (`0A:46E1`) are a generic pair, not calibration-specific:
 
 ```
-Call_00a_46cf (LOAD 12+2 bytes FROM [hl] INTO WRAM):
+Cam_Calib_CopyFromSram (LOAD 12+2 bytes FROM [hl] INTO WRAM):
     de = 0xd5b5 ; repeat 12×: [de++] = [hl++]        ; the 12 data bytes
     0xff8b = [hl++] ; 0xff8c = [hl++]                  ; the 2 checksum bytes
 
-Call_00a_46e1 (STORE WRAM back TO [hl], SRAM-write-enabled):
+Cam_Calib_CopyToSram (STORE WRAM back TO [hl], SRAM-write-enabled):
     [0x0000] = 0x0A                                    ; enable SRAM writes (the MBC "RAM enable" register)
     de = 0xd5b5 ; repeat 12×: [hl++] = [de++]
     [hl++] = 0xff8b ; [hl] = 0xff8c                     ; re-use the SAME checksum bytes, not recomputed
     [0x0000] = 0x00                                     ; disable SRAM writes again
 ```
 
-`Cam_Calib_RepairPaths` = "primary good → overwrite echo": select bank 2, `Call_00a_46cf` from
-`0xAFF2` (loads primary into WRAM); select bank 8, `Call_00a_46e1` to `0xBFF2` (writes WRAM to echo).
+`Cam_Calib_RepairPaths` = "primary good → overwrite echo": select bank 2, `Cam_Calib_CopyFromSram` from
+`0xAFF2` (loads primary into WRAM); select bank 8, `Cam_Calib_CopyToSram` to `0xBFF2` (writes WRAM to echo).
 The mirror-image routine (`jr_00a_46b7`, "echo good → overwrite primary") does the same thing with
 the two banks swapped. Either way the **surviving copy's checksum bytes get copied verbatim**,
 which is correct — the checksum only depends on the 12 data bytes, and those didn't change.
@@ -66,8 +66,7 @@ So twelve `0xAA` in both copies is the "this camera has never been calibrated" s
 
 ### The calibration vector — complete byte-by-byte mapping
 
-Traced by reading all three branches of `Cam_ExposureBandSelect` (previously I'd only read the
-`gain=0` branch). The coarse gain search tries REG1 = 0, 1, 2 in sequence (stopping at the first
+Traced by reading all three branches of `Cam_ExposureBandSelect`. The coarse gain search tries REG1 = 0, 1, 2 in sequence (stopping at the first
 that produces a usable test capture); whichever wins picks **three** bytes out of the vector as
 the reference bytes of the first three boot offset searches (`0xd5cb`,`0xd5cc`,`0xd5cd`, §18.4):
 
@@ -90,7 +89,7 @@ slot C: 0x04FFA (shared 0&1)   0x04FFB (shared 2&3)    <- 0xd5cd, "tertiary" tar
 
 These three chosen bytes (`0xd5cb/cc/cd`) are **not** targets of the auto-exposure loop (the live loop never reads the vector, §10 and §18.6). They are the **flat matrix bytes of boot offset searches 1-3**: `Cam_Calib_BootMeasureSeq` fills the sensor matrix `0xA006-0xA035` with `0xD5CB`, `0xD5CC`, `0xD5CD`, then `0xD5BF` and `0xD5C0`, and for each runs the offset search `0A:4B6A`, which finds the sensor offset O (register 0) at which the pixel test flips at that level; the five (V, O) pairs go to `0xD5C1-0xD5CA` and become the registers of the five live register sets (§18.4). So **none of the 12 bytes is a register value**: each is (I) the **black-level reference of one sensor mode**, measured at the factory with the threshold scan `Cam_ThresholdConverge` at the offset found for that mode. The slot map (§18.5): slots 0-3 = horizontal-edge mode, E = 0, gain index 0-3; slots 4-10 = horizontal-edge mode, E = 2, gain index 0, 1, 2, 3, 4, 5, 8; slot 11 = positive image, gain index 10. For a winning gain G the table above picks slot G, slot 4+G and slot 8 (G = 0, 1) or 9 (G = 2, 3), which are the slots measured in the very mode (reg 1, reg 7) that boot searches 1-3 run in.
 
-`0x04FFC`/`0x04FFD` ("GAINA" on the factory screen, `0xd5bf`/`0xd5c0` = slots 10 and 11, gain index 8 and 10) are consumed twice: by the fast calibration sanity check (`0a:0x455A-0x45C8`), which re-measures the whole vector and compares these two with `0xAFFC`/`0xAFFD`, accepting a difference up to `0xAFF0` (= `0x1B`) and `0xAFF1` (= `0x13`) respectively (§3.3; `0xFF91` = 0 → "OK"), and as the matrix bytes of boot searches 4 and 5.
+`0x04FFC`/`0x04FFD` (GAIN8 and GAINA on the sanity-check screen, `0xd5bf`/`0xd5c0` = slots 10 and 11, gain index 8 and 10) are consumed twice: by the fast calibration sanity check (`0a:0x455A-0x45C8`), which re-measures the whole vector and compares these two with `0xAFFC`/`0xAFFD`, accepting a difference up to `0xAFF0` (= `0x1B`) and `0xAFF1` (= `0x13`) respectively (§3.3; `0xFF91` = 0 → "OK"), and as the matrix bytes of boot searches 4 and 5.
 
 The factory calibration has **twelve** points (§18.5): `Cam_FullCalibration` (`0a:4947`) runs `Cam_FactoryMeasure1` (12 offset searches at reg 1 = `0x20 0x21 0x22 0x23`, `0xE0 0xE1 0xE2 0xE3`, `0xE4`, `0xE5`, `0xE8`, `0x0A`, exposure `0x0030 / 0x0900 / 0x2000 / 0x3200 / 0x8000`, flat matrix `0x80`; V goes to `0xd59d-0xd5a8`, O to `0xd5a9-0xd5b4`), then `Cam_FactoryMeasure2` (12 threshold scans at C = `0x0010`; **their 12 results are the 12 bytes of the vector**: that is how the sweep becomes the vector), then `Cam_CommitVectorToSRAM` (`0a:0x4F58`), which copies the 12 bytes at WRAM `0xD5B5` to `0xAFF2` (RAM bank 2, slot 3) and `0xBFF2` (RAM bank 8, slot 16), each followed by `Σ+0x0D` and `XOR+0x23` (§3.3). A bus-analyser recording of this routine on a real unit (172 register loads) is decoded in §18.5.
 

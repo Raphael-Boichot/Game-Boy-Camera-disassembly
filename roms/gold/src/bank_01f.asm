@@ -634,7 +634,7 @@ Sfx1_Data_4391::
 ; ================================================================================================================
 ; Sfx1_Init_28_Shutter
 ; Channel-1 sound effect init handler of $28 (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter
+; and counters. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7849); by ear: shutter
 ; sound (sure).
 ; -- cross-references, generated from the code --
 ; Listed in: Sfx1_InitTbl
@@ -650,7 +650,7 @@ Sfx1_Init_28_Shutter::
 ; ================================================================================================================
 ; Sfx1_Step_28_Shutter
 ; Channel-1 sound effect step handler of $28 (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter
+; until it stops. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7849); by ear: shutter
 ; sound (sure).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
@@ -1312,7 +1312,7 @@ Sfx1_Data_4549::
 ; ================================================================================================================
 ; Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle
 ; Channel-1 sound effect init handler of $3C, $3D, $3E (the init table at `Sfx1_InitTbl`): starts the effect: its
-; registers and counters. Id $3C: Space Fever II: B during play makes the ship explode (07:5623); stops the song
+; registers and counters. Id $3C: Space Fever II: B during play makes the ship explode (07:55E5); stops the song
 ; and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C,
 ; requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by
 ; nothing; by ear: player death jingle in Space Fever II.
@@ -1339,7 +1339,7 @@ Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle::
 ; ================================================================================================================
 ; Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle
 ; Channel-1 sound effect step handler of $3C, $3D, $3E (the step table at `Sfx1_StepTbl`): runs one frame of the
-; effect, until it stops. Id $3C: Space Fever II: B during play makes the ship explode (07:5623); stops the song
+; effect, until it stops. Id $3C: Space Fever II: B during play makes the ship explode (07:55E5); stops the song
 ; and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C,
 ; requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by
 ; nothing; by ear: player death jingle in Space Fever II.
@@ -1863,7 +1863,7 @@ Sfx1_Data_46D8::
 ; ================================================================================================================
 ; I: channel-1 init handler in the id 20-23 series that no table lists (dead); L3 unref: no routine of this build
 ; names it; bytes equal to us_eu 1F:46DD; evidence I: the Japanese label Unused_Sfx1_Init_46DD (1F:46DD) is I; non-use
-; cannot be proven
+; cannot be proven, so the tag stays I
 Unused_Sfx1_Init_46DD::
     ld a, $10                                     ; $46DD
     ld hl, Sfx1_Data_46D8                         ; $46DF
@@ -2475,7 +2475,7 @@ Sfx1_Data_48B6::
 ; ================================================================================================================
 ; Sfx1_Init_2C
 ; Channel-1 sound effect init handler of $2C (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D).
+; and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:54F7).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx1_InitTbl
@@ -2513,13 +2513,13 @@ Sfx1_Init_2C::
 
 ; ================================================================================================================
 ; Sfx1_InitTail_ClearFlag
-; Shared tail of four channel-1 init routines (callers 4973, 49C3, 4A7B, 4AA2) after Snd_Sfx_Start: clears
+; Shared tail of four channel-1 init routines (callers 4980, 49D0, 4A88, 4AAF) after Snd_Sfx_Start: clears
 ; `wSndSeqIdx` and returns.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Sfx1_Init_2D, Sfx1_Init_30_RunCelebration, Sfx1_Init_31, Sfx1_Init_32, Sfx1_Init_33
 ; Writes: wSndSeqIdx
 ; ================================================================================================================
-; C: shared tail of four channel-1 init routines (callers 4973, 49C3, 4A7B, 4AA2) after Snd_Sfx_Start: clears $DD08
+; C: shared tail of four channel-1 init routines (callers 4980, 49D0, 4A88, 4AAF) after Snd_Sfx_Start: clears $DD08
 ; and returns (branch target; code read)
 Sfx1_InitTail_ClearFlag::
     xor a                                         ; $48E7
@@ -2577,13 +2577,13 @@ Sfx1_Data_4911::
 ; ================================================================================================================
 ; Sfx1_Init_2F
 ; Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure.
+; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:54F7); by ear: unsure.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
 ; ================================================================================================================
 ; C: channel-1 effect init handler of ids 2F (table $41FA). Review page, by ear: sfx1 2F: unsure; listed as the D.J.
-; performance screen SE 4 (05:554D).
+; performance screen SE 4 (05:54F7).
 Sfx1_Init_2F::
     ld a, $f0                                     ; $491B
     ld [wSndSfx1 + $7], a                         ; $491D
@@ -2596,7 +2596,7 @@ Sfx1_Init_2F::
 ; ================================================================================================================
 ; Sfx1_Step_2F
 ; Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure.
+; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:54F7); by ear: unsure.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -2906,7 +2906,7 @@ Sfx1_Init_34_SeqStep::
 ; ================================================================================================================
 ; I: step handler that no table lists (effect $34 uses the generic step; dead); L3 unref: no routine of this build
 ; names it; bytes equal to us_eu 1F:4A6E; evidence I: the name says it is unused / never loaded; non-use cannot be
-; proven
+; proven, so the tag stays I
 Unused_Sfx1_Step_4A6E::
     call Snd_Sfx_TickCounter                      ; $4A6E
     and a                                         ; $4A71
@@ -4440,7 +4440,7 @@ Sfx4_Data_4F0D::
 ; ================================================================================================================
 ; Sfx4_Init_03
 ; Channel-4 sound effect init handler of $03 (the init table at `Sfx4_InitTbl`): starts the effect: its registers
-; and counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26
+; and counters. Id $03: fourth of the four shutter sounds (list at 06:7849); the engine also posts it when sfx1 26
 ; ends.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
@@ -4683,7 +4683,8 @@ jr_01f_4fc4:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: sets $DD0D (snd_freeze) = 1; no caller; L3 unref: no routine of this build names it; bytes equal to us_eu
-; 1F:4FC9; evidence I: the Japanese label Unused_Snd_SetFreeze (1F:4FBC) is I; non-use cannot be proven
+; 1F:4FC9; evidence I: the Japanese label Unused_Snd_SetFreeze (1F:4FBC) is I; non-use cannot be proven, so the tag
+; stays I
 Unused_Snd_SetFreeze::
     ld a, $01                                     ; $4FC9
     ld [wSndFreeze], a                            ; $4FCB
@@ -5153,7 +5154,7 @@ Sfx3_Data_50F0::
 ; ================================================================================================================
 ; Sfx3_Step_05_0A
 ; Channel-3 sound effect step handler of $05, $0A (the step table at `Sfx3_StepTbl`): runs one frame of the
-; effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-
+; effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7849); same data as 0A; also hot-
 ; spot sound list (#23); id $0A: same data as 05, requested by nothing.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
@@ -5190,7 +5191,7 @@ jr_01f_510c:
 ; ================================================================================================================
 ; Sfx3_Init_05_0A
 ; Channel-3 sound effect init handler of $05, $0A (the init table at `Sfx3_InitTbl`): starts the effect: its
-; registers and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-
+; registers and counters. Id $05: third of the four shutter sounds (list at 06:7849); same data as 0A; also hot-
 ; spot sound list (#23); id $0A: same data as 05, requested by nothing.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51F5
@@ -5221,7 +5222,7 @@ Sfx3_Data_511B::
 ; ================================================================================================================
 ; Sfx3_Init_06
 ; Channel-3 sound effect init handler of $06 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
-; and counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
+; and counters. Id $06: second of the four shutter sounds (list at 06:7849); also hot-spot sound list (#24).
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51C5, Snd_Sfx_LoadNR3x
 ; Writes: wSndSfx3
@@ -5247,7 +5248,7 @@ jr_01f_512f:
 ; ================================================================================================================
 ; Sfx3_Step_06
 ; Channel-3 sound effect step handler of $06 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
-; until it stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
+; until it stops. Id $06: second of the four shutter sounds (list at 06:7849); also hot-spot sound list (#24).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -5327,7 +5328,7 @@ Sfx3_Stop::
 ; Called by: Sfx3_Init_01_MainMenuShoot, Sfx3_Init_02_MainMenuViewArcade
 ; Calls: Sfx3_Begin
 ; ================================================================================================================
-; C: Sfx3_Begin then loads the wave pattern at $51FA into wave RAM
+; C: Sfx3_Begin then loads the wave pattern at $5205 into wave RAM
 Sfx3_Begin_Wave5205::
     call Sfx3_Begin                               ; $516B
     ld hl, Sfx3_Wave_5205                         ; $516E
@@ -5341,7 +5342,7 @@ Sfx3_Begin_Wave5205::
 ; Called by: Sfx3_Init_06
 ; Calls: Sfx3_Begin
 ; ================================================================================================================
-; C: Sfx3_Begin then loads the wave pattern at $51BA into wave RAM
+; C: Sfx3_Begin then loads the wave pattern at $51C5 into wave RAM
 Sfx3_Begin_Wave51C5::
     call Sfx3_Begin                               ; $5173
     ld hl, Sfx3_Wave_51C5                         ; $5176
@@ -5355,7 +5356,7 @@ Sfx3_Begin_Wave51C5::
 ; Called by: Sfx3_Init_03_SpaceFeverBossHit
 ; Calls: Sfx3_Begin
 ; ================================================================================================================
-; C: Sfx3_Begin then loads the wave pattern at $51CA into wave RAM
+; C: Sfx3_Begin then loads the wave pattern at $51D5 into wave RAM
 Sfx3_Begin_Wave51D5::
     call Sfx3_Begin                               ; $517B
     ld hl, Sfx3_Wave_51D5                         ; $517E
@@ -5369,7 +5370,7 @@ Sfx3_Begin_Wave51D5::
 ; Called by: Sfx3_Init_04, Sfx3_Init_08_DeleteDialogFirst
 ; Calls: Sfx3_Begin
 ; ================================================================================================================
-; C: Sfx3_Begin then loads the wave pattern at $51DA into wave RAM
+; C: Sfx3_Begin then loads the wave pattern at $51E5 into wave RAM
 Sfx3_Begin_Wave51E5::
     call Sfx3_Begin                               ; $5183
     ld hl, Sfx3_Wave_51E5                         ; $5186
@@ -5383,7 +5384,7 @@ Sfx3_Begin_Wave51E5::
 ; Called by: Sfx3_Init_05_0A, Sfx3_Init_09_DeleteDialogSecond
 ; Calls: Sfx3_Begin
 ; ================================================================================================================
-; C: Sfx3_Begin then loads the wave pattern at $51EA into wave RAM
+; C: Sfx3_Begin then loads the wave pattern at $51F5 into wave RAM
 Sfx3_Begin_Wave51F5::
     call Sfx3_Begin                               ; $518B
     ld hl, Sfx3_Wave_51F5                         ; $518E
@@ -5397,7 +5398,7 @@ Sfx3_Begin_Wave51F5::
 ; Called by: Sfx3_Init_07
 ; Calls: Sfx3_Begin
 ; ================================================================================================================
-; C: Sfx3_Begin then loads the wave pattern at $51AA into wave RAM
+; C: Sfx3_Begin then loads the wave pattern at $51B5 into wave RAM
 Sfx3_Begin_Wave51B5::
     call Sfx3_Begin                               ; $5193
     ld hl, Sfx3_Wave_51B5                         ; $5196
@@ -5598,7 +5599,7 @@ Snd_Sfx_LoadNR1x::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX); evidence I: the name says it is unused /
-; never loaded; non-use cannot be proven
+; never loaded; non-use cannot be proven, so the tag stays I
 Unused_Snd_Sfx_LoadNR2x::
     push bc                                       ; $5256
     ld c, $16                                     ; $5257
@@ -5990,7 +5991,7 @@ Snd_StopSong_Tail::
 ; Called by: Snd_Tick_MusicRequest
 ; Calls: Snd_Sfx_Lookup, Snd_SongInit
 ; ================================================================================================================
-; C: $FF = stop; 1..$48 = start the song (header via the table at $57C6); other values ignored
+; C: $FF = stop; 1..$48 = start the song (header via the table at $57D1); other values ignored
 Snd_RequestSong::
     cp $ff                                        ; $5361
     jr z, Snd_StopSong_Tail                       ; $5363
@@ -6126,7 +6127,7 @@ Snd_PanReset::
 ; ================================================================================================================
 ; I: loads a 6-byte record at $5856 + 6 * (song - 1) into $DD55..; no caller (UNREFERENCED; README 16.21); L3 unref:
 ; no routine of this build names it; bytes equal to us_eu 1F:53C4; evidence I: the Japanese label
-; Unused_Snd_SongPan_Load (1F:53B9) is I; non-use cannot be proven
+; Unused_Snd_SongPan_Load (1F:53B9) is I; non-use cannot be proven, so the tag stays I
 Unused_Snd_SongPan_Load::
     ; 6 bytes per song.
     ld a, [wSndSong]                              ; $53C4
@@ -6185,7 +6186,7 @@ jr_01f_53d5:
 ; ================================================================================================================
 ; I: steps a panning sequence (NR51) from the $DD55 record; no caller (UNREFERENCED); L3 unref: no routine of this
 ; build names it; bytes equal to us_eu 1F:53F2; evidence I: the Japanese label Unused_Snd_Pan_Step (1F:53E7) is I;
-; non-use cannot be proven
+; non-use cannot be proven, so the tag stays I
 Unused_Snd_Pan_Step::
     ; 1: no panning.
     ld hl, wSndU55                                ; $53F2
@@ -7153,7 +7154,7 @@ Snd_Vib_Lookup::
 ; Reads: wSndCurTrack, wSndTmp
 ; Writes: wSndTmp
 ; ================================================================================================================
-; C: per-frame frequency modulation of the running note (depth in the low nibble of track byte +6; table $5771)
+; C: per-frame frequency modulation of the running note (depth in the low nibble of track byte +6; table $577C)
 Snd_Trk_Vibrato::
     ; Depth 0: no vibrato.
     push hl                                       ; $5718
@@ -7212,7 +7213,7 @@ jr_01f_573c:
 ; ================================================================================================================
 ; I: dead tail after an unconditional jr in Snd_Trk_Vibrato; the bytes of a removed branch; L3 unref: no routine of
 ; this build names it; bytes equal to us_eu 1F:574E; evidence I: the Japanese label Unused_Snd_Vib_Tail (1F:5743) is
-; I; non-use cannot be proven
+; I; non-use cannot be proven, so the tag stays I
 Unused_Snd_Vib_Tail::
     ; Never run: the jump before it skips it.
     cp $03                                        ; $574E
@@ -17079,7 +17080,7 @@ Song12_Pat7029::
 ; Data: 11 bytes
 ; Listed in: Snd_SongTbl
 ; ================================================================================================================
-; C: header of song id 13 = 4th entry of the animation list 03:61FD (BGM 04 in the jofamo article); the Japanese ROM
+; C: header of song id 13 = 4th entry of the animation list 03:61F0 (BGM 04 in the jofamo article); the Japanese ROM
 ; requests it only from the animation / hot-spot pickers, the international RUN! RUN! RUN! title does ($DD68 = $13;
 ; the Japanese one asks for $3C; BGB, README 16.27); C: the Japanese bytes ...
 Song13_Hdr::
@@ -23235,7 +23236,7 @@ Snd_TickEntry::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: stub jp Snd_StopSong; no caller in the ROM; evidence I: the name says it is unused / never loaded; non-use cannot
-; be proven
+; be proven, so the tag stays I
 Unused_Snd_StopEntry::
     jp Snd_StopSong                               ; $7FF3
 

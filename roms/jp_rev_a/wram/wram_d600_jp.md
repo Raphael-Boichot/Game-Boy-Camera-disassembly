@@ -1,6 +1,6 @@
 # WRAM $D600-$D7FF map
 
-**Coverage.** All 165 addresses of this range that appear in `wram_summary_jp.csv` lie inside a table row below (arrays and tables are one row with a size; the per-address access counts and the row that covers each address are in the appendix). Status of the 165 addresses (= status of the covering row): **C 156**, **I 4**, **U 5**, **? 0**. Twelve of the C addresses (`$D60D`, `$D641`, `$D642`, `$D675`, `$D7D2`, `$D7E3`, `$D7E4`, `$D7E9`, `$D7EB`, `$D7EE-$D7F1`) are code-traced as to data flow but keep an open sub-question about what the value *looks like on screen* or what an inferred step does; they are collected under "Still inconclusive". Rows are in address order; section titles name the bank(s) that use the sub-range.
+**Coverage.** All 165 addresses of this range that appear in `wram_summary_jp.csv` lie inside a table row below (arrays and tables are one row with a size; the per-address access counts and the row that covers each address are in the appendix). Status of the 165 addresses (= status of the covering row): **C 156**, **I 4**, **U 5**, **? 0**. Twelve of the C addresses (`$D60D`, `$D641`, `$D642`, `$D675`, `$D7D2`, `$D7E3`, `$D7E4`, `$D7E9`, `$D7EB`, `$D7EE-$D7F1`) are code-traced as to data flow but keep an open sub-question about what the value *looks like on screen* or what an inferred step does; they are collected under "Points this file leaves open". Rows are in address order; section titles name the bank(s) that use the sub-range.
 
 ## Overlay structure
 
@@ -230,7 +230,9 @@ Only one *mode bank* is active at a time (`$D5CE` = mode, `$D5CF` = state, both 
 7. **`$D7D2-$D7FF` is shared by three banks.** `$D7D2-$D7D6` belong to bank 7 (auto-play viewer) and `$D7D8-$D7DB` to bank 4 (main menu). `$D7DC-$D7FF` belong to bank 6: the timer (`$D7DC-$D7E2`), the variant `$D7E3` and phase `$D7E4`, the self-timer and interval settings (`$D7E6-$D7E8`), the four option-cross values (`$D7E9-$D7EC`), the burst list (`$D7ED/$D7EE`) and the cursors and photo numbers of the compose and 4-photo list screens (`$D7F3-$D7FF`).
 8. **`$D7E3`** is a variant selector: 30 read sites in bank 6, 4 write sites (06:4019, 06:415C, 06:4369, 06:496C).
 
-## Still inconclusive
+## Points this file leaves open
+
+This file is the detailed reading of the region. The current answer to these points, where there is one, is in `roms/jp_rev_a/disasm/ram_names_jp.csv` and docs §2.12.
 
 * **Photographic / visual meaning of the SHOOT variants and options.** `$D7E3` values 3-`$15`, the `$D7E4` phases (up to 3), `$D7E9` (6 five-byte vectors copied to `$DA44-$DA48`), `$D7EA` (3-position selector copied to `$D59C`), `$D7EB` (0/`$20`/`$40` added to the table byte passed to 0A:7CFE) and `$D7EC` (4 shutter sounds + off) are code-traced as to dispatch and data flow, but which on-screen choice each one is (image-region operations on `$C000`.. with the XOR masks of 06:6C74 and the bank-0A routines) is not established. Names in the table describe position / data flow only.
 * **`$D7EE-$D7F1`**: set to `$FF` by the start-up initialisation (`00:2EFD-2F08`); mode `$18` opened before any 4-shot sequence (SHOOT > MAGIC > PANORAMA > PRINT) shows no thumbnail (core, `tools/jp/panorama_print_cold.py`; docs §2).

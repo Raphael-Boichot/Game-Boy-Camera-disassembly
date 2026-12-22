@@ -5,7 +5,7 @@ The real saves that seeded the first runs (docs §11.9, §13) are not in the rep
 part of the code needs is listed here, with the code that tests it and the synthetic save that provides it. The saves are built by
 `tools/make_synthetic_seed_saves.py JP.gb INTL.gb OUTDIR` (the game itself writes them, in the project's core with the sensor model),
 then by the derivation tools named in the last column; nothing needs a real save. A part of the code that only an old run reached and
-none of these saves reaches is a missing condition: it gets a row here and a save in the generator (ROADMAP item 14).
+none of these saves reaches is a missing condition: it gets a row here and a save in the generator.
 
 | # | Condition of the SRAM | Code that needs it (docs) | Synthetic save(s) |
 |---|---|---|---|

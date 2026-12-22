@@ -102,7 +102,7 @@ jp_bank,jp_addr,jp_name,jp_tag,bytes,instructions,kitty,hits,kind
 00,1B97,Prn_QueueInit,C,13,5,00:1038,1,masked
 00,1BA4,Prn_QueuePrint,C,80,30,00:1045,1,masked
 00,1BFB,Prn_QueueData,C,52,24,00:109C,1,masked
-00,1C2F,Unused_Prn_QueueBreak,C,13,5,,0,
+00,1C2F,Unused_Prn_QueueBreak,I,13,5,,0,
 00,1C3C,Prn_QueueInquiry,C,13,5,00:10DD,1,masked
 00,1C49,Prn_QueueDataEnd,C,13,5,00:10EA,1,masked
 00,1C57,Prn_StartTransmit,C,60,28,00:10F8,1,masked
@@ -1626,7 +1626,7 @@ jp_bank,jp_addr,jp_name,jp_tag,bytes,instructions,kitty,hits,kind
 09,6C7B,Run_ConfettiRespawn,C,38,21,,0,
 09,6CA1,Run_Celebration,C,64,33,,0,
 09,6CEE,Run_Add16,C,18,14,,0,
-09,6D00,Unused_Run_Sub16,C,18,14,,0,
+09,6D00,Unused_Run_Sub16,I,18,14,,0,
 09,6D12,Run_DrawPlayer,C,138,70,,0,
 09,6E06,Run_DrawChick,C,46,23,,0,
 09,6E96,Run_DrawMoleAndScene,C,46,23,,0,
@@ -1648,7 +1648,7 @@ jp_bank,jp_addr,jp_name,jp_tag,bytes,instructions,kitty,hits,kind
 09,7194,Run_LoadCharacterGraphicsA,C,91,39,,0,
 09,71EF,Run_LoadCharacterGraphicsB,C,23,9,,0,
 09,7206,Run_LoadCharacterGraphicsC,C,23,9,,0,
-09,721D,Unused_Run_LoadCharacterGraphicsD,C,34,14,,0,
+09,721D,Unused_Run_LoadCharacterGraphicsD,I,34,14,,0,
 09,723F,Run_CharacterToGfxIndex,C,28,15,,0,
 09,725E,Run_CompareRecord,C,50,29,,0,
 09,729A,ResultScreen_Substate0_Init,C,152,69,,0,

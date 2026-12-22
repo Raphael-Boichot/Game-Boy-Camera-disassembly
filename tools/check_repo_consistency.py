@@ -50,6 +50,11 @@ What it checks (each line of the report is one check)
   headsets   (with --rom) why the ball head animation is stored twice: the frames F0-F4 and F5-F9 differ only inside the ids $20-$2F (10 or 11 tiles of 16), set A meets the body strip 16:5580 (seam 47-48) and set B the strip 11:4000 (41-42), each twice worse on the other, F4 and F9 carry the collar tiles of their strip byte for byte; the README paragraph of 16.24 that quotes them
   roundtrip  (--roundtrip) mgbdis + rgbasm rebuild the ROM from the sym byte-exact, plain, after sym_fix.py --tables, and after sym_fix.py --tables --ram (RAM names; the listing keeps only the excluded numbers); the plain listing's own labels are counted (`jr_` / `Jump_` / `Call_`, quoted in the README L5 row)
   kinds      in the three source trees, a block named as tiles (Gfx_ / Sheet_ / Font_) is not copied by `farcopy` to the BG map ($9800-$9FFF), and a block named as a map (Map_ / BgMap_) is not copied below $9800 (the layout maps take the kind from the name:, bank $20)
+  portaddr   the notes and comments of the international and Gold tables quote addresses of their own ROM (tools/port_addr.py --check, --scan)
+  neverrun, covcmp  never_run_{us,gold}.csv and coverage_compare_*.csv equal a fresh run on the current coverage files; sound, state: the same for the sound and state tables of the two ports
+  wramtable  the count table of docs §2.0 equals tools/wram_doc_table.py
+  cited      every repository path written in backticks in a Markdown file exists (tools/cited_files.py, which lists the paths that are absent on purpose)
+  anchors    every link to a heading in the Markdown files reaches a heading that exists (tools/doc_anchors.py; --fix repairs docs/index.md)
   texts      (with the ROMs) tools/text_check.py: every text decoded from character codes (Album B names and comments, the text tables of the trees, the prototype's screen texts) equals
              what that ROM's own table gives, and the docs §16.27 table quotes them as decoded
   facts      every figure tagged <!--f:KEY--> in README.md, ROADMAP.md, the four ROM pages of docs/ and roms/*/README.md equals what tools/facts.py computes from the files (and the
@@ -183,6 +188,35 @@ for _t in ('us', 'gold'):
 for _t in ('us', 'gold'):
     _m = subprocess.run([sys.executable, 'tools/port_settled.py', '--tag', _t, '--check'], capture_output=True, text=True, cwd=ROOT)
     (ok if not _m.returncode else bad)('settled', (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-300:])
+# the tables carried from the Japanese ROM hold the addresses, sounds, states and runs of their own build, not the Japanese ones
+def _tool(name, *cmd):
+    _m = subprocess.run([sys.executable] + list(cmd), capture_output=True, text=True, cwd=ROOT)
+    (ok if not _m.returncode else bad)(name, (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-300:]); return not _m.returncode
+def _same(name, path, *cmd):                       # cmd writes a fresh copy of path (the word OUT)
+    _h, _o = tempfile.mkstemp(suffix='.csv'); os.close(_h)
+    _m = subprocess.run([sys.executable] + [_o if c == 'OUT' else c for c in cmd], capture_output=True, text=True, cwd=ROOT)
+    if _m.returncode: bad(name, '%s failed: %s' % (cmd[0], _m.stderr[-200:]))
+    elif open(_o, 'rb').read() != open(P(path), 'rb').read(): bad(name, '%s is stale: run %s' % (path, ' '.join('%s' % (path if c == 'OUT' else c) for c in cmd)))
+    else: ok(name, '%s equals a fresh %s run' % (path, cmd[0]))
+    os.remove(_o)
+for _t, _d, _r, _s in (('us', 'roms/us_eu/', A.rom_us, 'gbcam_us.sym'), ('gold', 'roms/gold/', A.rom_gold, 'gbcam_gold.sym')):
+    _tool('portaddr', 'tools/port_addr.py', _t, '--check'); _tool('portaddr', 'tools/port_addr.py', _t, '--scan')
+    if not _r: skip('port', '%s sounds, states and never-run table (no --rom-%s)' % (_t, _t)); continue
+    _r = os.path.abspath(_r)
+    _tool('sound', 'tools/port_sounds.py', _t, '--rom', _r, '--check')
+    _tool('state', 'tools/state_names.py', '--rom', _r, '--names', _d + 'disasm/sym_names_%s.csv' % _t, '--sym', _d + _s, '--shared', _d + 'disasm/state_shared_%s.csv' % _t, '--out', _d + 'disasm/state_names_%s.csv' % _t, '--check')
+    _same('neverrun', _d + 'port/never_run_%s.csv' % _t, 'tools/port_never_run.py', _d.rstrip('/'), _t, 'OUT', _d + 'trace/cov_%s_runs.npz' % _t, _d + 'trace/cov_%s_witness.npz' % _t, '--rom', _r)
+_kt = 'roms/hello_kitty/trace/'
+_kold = ','.join([_kt + 'cov_kitty_runs.npz'] + sorted(_kt + f for f in os.listdir(P(_kt)) if re.fullmatch(r'cov_kitty_(?!runs|recipe)\w+\.npz', f)))
+for _t, _d in (('jp', 'jp_rev_a'), ('us', 'us_eu'), ('gold', 'gold'), ('kitty', 'hello_kitty'), ('proto', 'prototype_debagame')):
+    _c = 'roms/%s/trace/' % _d
+    _same('covcmp', _c + 'coverage_compare_%s.csv' % _t, 'tools/coverage_compare.py', _t, _kold if _t == 'kitty' else _c + 'cov_%s_runs_v1.npz' % _t, _c + 'cov_%s_recipe.npz' % _t, '--out', 'OUT')
+_tool('wramtable', 'tools/wram_doc_table.py', '--check')
+_tool('cited', 'tools/cited_files.py')
+_tool('anchors', 'tools/doc_anchors.py')
+_nc = {f: re.findall(p, rd(f)) for f, p in (('docs/01_toolchain_and_status.md', r'([\d,]+) operands read as constants'), ('docs/02_wram_hram_map.md', r'([\d,]+) operands read as constants'), ('skills/gb-rom-disassembly/SKILL.md', r'([\d,]+) operands, 62 mode-table bytes'))}
+if len({x for v in _nc.values() for x in v}) == 1 and all(_nc.values()): ok('operands', 'docs 01, docs 02 and the skill quote the same count of constant operands (%s)' % _nc['docs/01_toolchain_and_status.md'][0])
+else: bad('operands', 'the count of operands read as constants differs between files: %s' % _nc)
 # the final name and type tables of the ported builds are the merge of their layers (HOWTO section 0.1, rule 2)
 for _t in ('us', 'gold'):
     _m = subprocess.run([sys.executable, 'tools/merge_name_layers.py', '--tag', _t, '--check'], capture_output=True, text=True, cwd=ROOT)
@@ -1404,18 +1438,8 @@ SND_UNUSED = {(r['channel'], r['id'].upper()) for r in csv.DictReader(io.StringI
 SND_OWNER = {r['key'] for r in csv.DictReader(io.StringIO(rd('roms/jp_rev_a/disasm/owner_answers_jp.csv')))}
 SND_PREFIX = {'music': 'MUSIC_', 'sfx1': 'SFX1_', 'sfx3': 'SFX3_', 'sfx4': 'SFX4_'}
 SND_CONTROL = {('music', 'FE'), ('music', 'FF')}              # requests of the song mailbox that are engine commands, not songs
-SND_HELPER = {0x2A7C: 'sfx1', 0x2A80: 'sfx3', 0x2A84: 'sfx4', 0x2A88: 'music'}      # Snd_Sfx1 / Snd_Sfx3 / Snd_Sfx4 / Snd_Music (00:2A7C ...)
-SND_MAILBOX = {0xDD60: 'sfx1', 0xDD68: 'music', 0xDD70: 'sfx3', 0xDD78: 'sfx4'}     # the request mailboxes the engine posts its follow-up effects into
-SND_SITES = collections.defaultdict(list)
-if CROM:                                    # every `ld a, id` right before a call of a request routine (also `call nz, ...`) or before a store into a mailbox
-    for o in range(len(CROM) - 5):
-        if CROM[o] != 0x3E: continue
-        op = CROM[o + 2]; w = CROM[o + 3] | CROM[o + 4] << 8
-        if op in (0xCD, 0xC4, 0xCC, 0xD4, 0xDC) and w in SND_HELPER: ch = SND_HELPER[w]
-        elif op == 0xEA and w in SND_MAILBOX: ch = SND_MAILBOX[w]
-        else: continue
-        at = o + 2; bk = at // 0x4000
-        SND_SITES[(ch, '%02X' % CROM[o + 1])].append((bk, at % 0x4000 + (0x4000 if bk else 0)))
+import port_sounds as _psd
+SND_SITES = _psd.sites(CROM, 'jp') if CROM else {}                   # the request sites, read from the ROM (tools/port_sounds.py)
 keys = [(r['channel'], r['id'].upper()) for r in SND_ROWS]
 if len(set(keys)) != len(keys) or set(keys) != set(SND_INV) | SND_CONTROL:
     bad('sound', 'sound_names_jp.csv must have one row for each of the %d ids of sound_inventory.csv and the two control requests (%s)' % (len(SND_INV), sorted(set(keys) ^ (set(SND_INV) | SND_CONTROL))[:6])); SND_BAD += 1
@@ -1470,7 +1494,7 @@ else: ok('tcrf', '%d checklist ids in both files' % len(ids_md))
 _fa = [sys.executable, 'tools/facts.py']
 for _t in ('us', 'gold', 'kitty', 'proto'):
     if getattr(A, 'rom_' + _t, None): _fa += ['--rom-' + _t, getattr(A, 'rom_' + _t)]
-_docs = ['README.md', 'ROADMAP.md', 'docs/rom_layout.md', 'docs/rom_coverage.md', 'docs/screens_bgb.md', 'docs/unused_and_trivia.md'] + sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, 'roms', '*', 'README.md')))
+_docs = ['README.md', 'ROADMAP.md', 'docs/rom_layout.md', 'docs/rom_coverage.md', 'docs/screens_bgb.md', 'docs/unused_and_trivia.md', 'docs/01_toolchain_and_status.md'] + sorted(os.path.relpath(f, ROOT) for f in glob.glob(os.path.join(ROOT, 'roms', '*', 'README.md')))
 if all(getattr(A, 'rom_' + _t, None) for _t in ('us', 'gold', 'kitty', 'proto')):
     _m = subprocess.run(_fa + ['--check'] + _docs, capture_output=True, text=True, cwd=ROOT)
     for _l in _m.stdout.strip().split('\n')[:-1]: bad('facts', _l)
@@ -1584,7 +1608,7 @@ if A.roundtrip:
                            lambda mm: (tuple(int(mo.group(k)) for k in (1, 2, 4, 6, 7, 8, 9, 10)), tuple(num(g) for g in mm.groups())), docs=('README.md',), need=('README.md',))
                 mc = re.search(r'macros: farcopy (\d+), farcall (\d+), dwb (\d+), set_state (\d+), next_state (\d+), play_\* (\d+), ui_sfx (\d+), screen_off (\d+), stat_irq_off (\d+), screen_on (\d+), REPT (\d+) \((\d+) lines\)', ms.stdout)
                 ok('source', 'macros: farcopy %s, farcall %s, dwb %s, set_state %s, next_state %s, play_* %s, ui_sfx %s, screen_off %s, stat_irq_off %s, screen_on %s, REPT %s (%s lines)' % mc.groups())
-                quoted('source macros', r'`farcopy` \(([\d,]+)\), `farcall` \(([\d,]+)\), `dwb` \(([\d,]+)\), `set_state` \(([\d,]+)\), `next_state` \(([\d,]+)\), `play_sfx1` / `play_sfx3` / `play_sfx4` / `play_music` \(([\d,]+)\), `ui_sfx` \(([\d,]+)\), `screen_off` \(([\d,]+)\), `stat_irq_off` \(([\d,]+)\) and `screen_on` \(([\d,]+)\); ([\d,]+) unrolled copies are `REPT` blocks \(([\d,]+) lines\)',
+                quoted('source macros', r'`farcopy` \(([\d,]+)\), `farcall` \(([\d,]+)\), `dwb` \(([\d,]+)(?:;[^)]*)?\), `set_state` \(([\d,]+)\), `next_state` \(([\d,]+)\), `play_sfx1` / `play_sfx3` / `play_sfx4` / `play_music` \(([\d,]+)\), `ui_sfx` \(([\d,]+)\), `screen_off` \(([\d,]+)\), `stat_irq_off` \(([\d,]+)\) and `screen_on` \(([\d,]+)\); ([\d,]+) unrolled copies are `REPT` blocks \(([\d,]+) lines\)',
                        lambda mm: (tuple(int(g) for g in mc.groups()), tuple(num(g) for g in mm.groups())), docs=('README.md',), need=('README.md',))
                 quoted('source stats', r'(\d+) bank files, ([\d,]+) `INCBIN` files \(([\d,]+) bytes; ([\d,]+) tile blocks as PNG\), ([\d,]+) label notes, ([\d,]+) far pointers written as labels \((\d+) left as numbers\)',
                        lambda mm: (tuple(int(g) for g in m.groups()), tuple(num(g) for g in mm.groups())), docs=('README.md',), need=('README.md',))

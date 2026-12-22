@@ -14,7 +14,7 @@ The range is **three unrelated subsystems plus unused space**.
 | `$DD00-$DD7F` | **Sound driver state** (bank `$1F`): song header copy, 4 music track blocks, SFX channel blocks, request mailboxes | bank `$1F` `$5293-$5730` plus `$41FA-$57C6` tables; requests posted from bank 0 `$2A4B/$2A7C/$2A80/$2A84/$2A88` (421 + 81 + 10 + 10 + 10 proven call sites) | C |
 | `$DD80-$DDFF` | unused (but cleared by the sound init) | - | U |
 
-(The print-job variables of the print *menus* are in `$D800-$D814` and `$DB4D-$DB6D`: see `wram_d800_jp.md` / the `DA00` file. The music *editor* variables are in `$D890-$D9D6`; no proven bank-0 instruction other than the mailbox helpers `00:2A4B-2A88` and `00:16F4` touches `$DD00-$DD7F`, so the bank-0 editor player `$1017-$1560` drives the APU on its own: I, see "Still inconclusive".)
+(The print-job variables of the print *menus* are in `$D800-$D814` and `$DB4D-$DB6D`: see `wram_d800_jp.md` / the `DA00` file. The music *editor* variables are in `$D890-$D9D6`; no proven bank-0 instruction other than the mailbox helpers `00:2A4B-2A88` and `00:16F4` touches `$DD00-$DD7F`, so the bank-0 editor player `$1017-$1560` drives the APU on its own: I, see "Points this file leaves open".)
 
 ### Method and evidence
 
@@ -365,7 +365,9 @@ DD7D  R  0 W  0 P  2  banks 1f:2                   -> snd_sfx4 (C)
 5. **`$DBCF`** gets the link abort reason: bank 7 State01 maps `$DC50` through the 4-byte table `07:4186` = `09 09 0A 0B` (`07:416F-4185`). `$DBCF` itself is outside this range.
 6. **Link variables:** `DC47` page count, `DC48:49` RX base, `DC4A:4B` TX base, `DC4C:4D` index, `DC56` command. The 16-bit values are big-endian.
 
-### Still inconclusive
+### Points this file leaves open
+
+This file is the detailed reading of the region. The current answer to these points, where there is one, is in `roms/jp_rev_a/disasm/ram_names_jp.csv` and docs §2.12.
 
 * `DC5D` (`lnk_flag_55`) and the `$55` hello byte: `$55` is accepted when received (it sets `DC5D`, which nothing reads) but no proven code sends it (immediate scan).
 * The variable-length/compressed print path (`DBFE...DC0C`, `DC21`, `DC2A`): present but dead in the proven code; whether a data-driven callback could reach it is **?**.

@@ -24,7 +24,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 00:34EB,Mode1D_State07_WaitPrinted,51,35,51,0,16
 02:43A8,Sram_ValidateVector,40,40,37,3,0
 02:4541,Photo_Erase_UnlinkAll_Far,119,119,116,3,0
-02:4646,Photo_SaveReceived_Far,183,18,173,0,155
+02:4646,Photo_SaveReceived_Far,183,18,183,0,165
 02:4700,Sram_ZeroTagBytes,7,0,7,0,7
 02:47DB,Photo_StoreImage_Far,107,102,107,0,5
 02:4D18,AlbumB_CheckGate,182,178,174,4,0
@@ -82,6 +82,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 07:468A,Mode0E_State0B_ExchangeBarsB,111,96,111,0,15
 07:46F9,Mode0E_State0C_ExchangeWaitB,40,35,40,0,5
 07:4866,Mode0E_State11_ExchangeDoneB,72,50,71,0,21
+07:49D4,Counters_IncReceivedBySender,54,40,54,0,14
 07:4B1B,Link_ShowScreenB,101,101,94,7,0
 07:4BCF,LinkPick_Substate0_Init,212,212,208,4,0
 07:4CA3,LinkPick_SetBrowseLimit,22,15,22,0,7

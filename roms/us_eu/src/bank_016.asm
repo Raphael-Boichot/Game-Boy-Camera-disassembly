@@ -56,7 +56,7 @@ Gfx_16_5000_Mode0B_State00_Init::
 ; ================================================================================================================
 ; C: frame 0 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
 ; bank $16 at pitch 0x500, frames 4-6 in bank $11): Tbl1 step 4; resting tiles when $DA16 < 3
-; (MainMenu_LoadIconTilesB, 07:784C)
+; (MainMenu_LoadIconTilesB, 07:7863)
 Gfx_16_5580_MainMenu_IconStripB_F0::
     INCBIN "data/bank_16/Gfx_16_5580_MainMenu_IconStripB_F0.2bpp" ; $5580, 1280 bytes
 
@@ -170,7 +170,7 @@ Gfx_16_6F80_MainMenu_BallHeadAnim_F3::
 ; ================================================================================================================
 ; C: frame 4 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
 ; pitch 0x200, copied to $9100 by the page transition A): Tbl0 step 4 (end of the forward sweep); resting tiles when
-; $DA16 = 1 or 2 (MainMenu_LoadIconTilesA, 07:7818); read by the organic ...
+; $DA16 = 1 or 2 (MainMenu_LoadIconTilesA, 07:782F); read by the organic ...
 Gfx_16_7180_MainMenu_BallHeadAnim_F4::
     INCBIN "data/bank_16/Gfx_16_7180_MainMenu_BallHeadAnim_F4.2bpp" ; $7180, 512 bytes
 
@@ -232,7 +232,7 @@ Gfx_16_7980_MainMenu_BallHeadAnim_F8_Unref::
 ; ================================================================================================================
 ; C: frame 9 of 10 of the camera ball head animation, the head in the centre of the main menu (0x200 bytes = 32 tiles,
 ; pitch 0x200, copied to $9100 by the page transition A): Tbl2 step 4 (no caller); resting tiles when $DA16 >= 3
-; (MainMenu_LoadIconTilesA, 07:7827, read by the organic runs); read by the ...
+; (MainMenu_LoadIconTilesA, 07:783E, read by the organic runs); read by the ...
 Gfx_16_7B80_MainMenu_BallHeadAnim_F9::
     INCBIN "data/bank_16/Gfx_16_7B80_MainMenu_BallHeadAnim_F9.2bpp" ; $7B80, 512 bytes
 

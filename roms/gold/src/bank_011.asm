@@ -41,7 +41,7 @@ Gfx_11_4500_MainMenu_IconStripB_F5::
 ; ================================================================================================================
 ; C: frame 6 of 7 of the menu strip B (0x500 bytes = 80 tiles, copied to $9200 by the page transition B; frames 0-3 in
 ; bank $16 at pitch 0x500, frames 4-6 in bank $11): Tbl2 steps 3-4; resting tiles when $DA16 >= 3
-; (MainMenu_LoadIconTilesB, 07:785B); L3 same: the readers here (MainMenu_LoadIconTilesB, ...
+; (MainMenu_LoadIconTilesB, 07:7872); L3 same: the readers here (MainMenu_LoadIconTilesB, ...
 Gfx_11_4A00_MainMenu_IconStripB_F6::
     INCBIN "data/bank_11/Gfx_11_4A00_MainMenu_IconStripB_F6.2bpp" ; $4A00, 1280 bytes
 
@@ -132,7 +132,7 @@ Gfx_11_5600_MainMenu_LoadBaseTiles::
 ; Unused_TCRF_HandNewspaperFrames_Gfx
 ; Nine sprite frames of a hand flipping a newspaper (TCRF B16, Unused Graphic Bank 11): 25 tiles per frame in
 ; 512-byte slots at 11:5800 + $200*j (j 0-8, the last one cut at 11:693F); arranged by OAM list $BA
-; (OamList_B01_4000_BA, 01:5504, 5 x 5 sprites 40 x 40 px, attr $10, tile T of slot j =
+; (OamList_B01_4000_BA, 01:54E4, 5 x 5 sprites 40 x 40 px, attr $10, tile T of slot j =
 ; 11:5800+$200*j+16*(T-$50)); frames 0 1 3 7 8 equal the TCRF picture pixel for pixel, frames 5 and 6 within 3 px
 ; (frame 2 has an extra top row there, frame 4 is clipped and lacks its bottom tile row), and every non-blank cell
 ; of that picture is a tile of this span; read only in forced runs; no code that draws list $BA or loads these
@@ -144,7 +144,7 @@ Gfx_11_5600_MainMenu_LoadBaseTiles::
 ; ================================================================================================================
 ; I: nine sprite frames of a hand flipping a newspaper (TCRF B16, Unused Graphic Bank 11): 25 tiles per frame in
 ; 512-byte slots at 11:5800 + $200*j (j 0-8, the last one cut at 11:693F); arranged by OAM list $BA
-; (OamList_B01_4000_BA, 01:5504, 5 x 5 sprites 40 x 40 px, attr $10, tile T of slot j = ...
+; (OamList_B01_4000_BA, 01:54E4, 5 x 5 sprites 40 x 40 px, attr $10, tile T of slot j = ...
 Unused_TCRF_HandNewspaperFrames_Gfx::
     db $7f, $00, $ff, $7f, $ff, $40, $ff, $40, $ff, $40, $ff, $40, $ff, $40, $ff, $40
     db $ff, $00, $ff, $ff, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00
@@ -447,7 +447,7 @@ Gfx_11_7000_Mode18_State00_Init::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Listed in: Mode18_LoadThumb_Tbl5D43
 ; ================================================================================================================
-; C: entry 0 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
+; C: entry 0 of the {lo,hi,bank} table 06:5D43, 256 bytes each (constant pitch)
 Gfx_11_7200_Icon06_5D43::
     INCBIN "data/bank_11/Gfx_11_7200_Icon06_5D43.2bpp" ; $7200, 256 bytes
 
@@ -458,7 +458,7 @@ Gfx_11_7200_Icon06_5D43::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Listed in: Mode18_LoadThumb_Tbl5D43
 ; ================================================================================================================
-; C: entry 1 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
+; C: entry 1 of the {lo,hi,bank} table 06:5D43, 256 bytes each (constant pitch)
 Gfx_11_7300_Icon06_5D43::
     INCBIN "data/bank_11/Gfx_11_7300_Icon06_5D43.2bpp" ; $7300, 256 bytes
 
@@ -469,7 +469,7 @@ Gfx_11_7300_Icon06_5D43::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Listed in: Mode18_LoadThumb_Tbl5D43
 ; ================================================================================================================
-; C: entry 2 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
+; C: entry 2 of the {lo,hi,bank} table 06:5D43, 256 bytes each (constant pitch)
 Gfx_11_7400_Icon06_5D43::
     INCBIN "data/bank_11/Gfx_11_7400_Icon06_5D43.2bpp" ; $7400, 256 bytes
 
@@ -480,7 +480,7 @@ Gfx_11_7400_Icon06_5D43::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Listed in: Mode18_LoadThumb_Tbl5D43
 ; ================================================================================================================
-; C: entry 3 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
+; C: entry 3 of the {lo,hi,bank} table 06:5D43, 256 bytes each (constant pitch)
 Gfx_11_7500_Icon06_5D43::
     INCBIN "data/bank_11/Gfx_11_7500_Icon06_5D43.2bpp" ; $7500, 256 bytes
 
@@ -491,7 +491,7 @@ Gfx_11_7500_Icon06_5D43::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Listed in: Mode18_LoadThumb_Tbl5D43
 ; ================================================================================================================
-; C: entry 6 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
+; C: entry 6 of the {lo,hi,bank} table 06:5D43, 256 bytes each (constant pitch)
 Gfx_11_7600_Icon06_5D43::
     INCBIN "data/bank_11/Gfx_11_7600_Icon06_5D43.2bpp" ; $7600, 256 bytes
 
@@ -542,7 +542,7 @@ Gfx_11_7C40_Mode18_DrawThumbFrame::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Listed in: Mode18_LoadThumb_Tbl5D43
 ; ================================================================================================================
-; C: entry 5 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
+; C: entry 5 of the {lo,hi,bank} table 06:5D43, 256 bytes each (constant pitch)
 Gfx_11_7D00_Icon06_5D43::
     INCBIN "data/bank_11/Gfx_11_7D00_Icon06_5D43.2bpp" ; $7D00, 256 bytes
 
@@ -553,7 +553,7 @@ Gfx_11_7D00_Icon06_5D43::
 ; Shown on: mode $18 state $00, mode $18 state $01, mode $18 state $02
 ; Listed in: Mode18_LoadThumb_Tbl5D43
 ; ================================================================================================================
-; C: entry 7 of the {lo,hi,bank} table 06:5D54, 256 bytes each (constant pitch)
+; C: entry 7 of the {lo,hi,bank} table 06:5D43, 256 bytes each (constant pitch)
 Gfx_11_7E00_Icon06_5D43::
     INCBIN "data/bank_11/Gfx_11_7E00_Icon06_5D43.2bpp" ; $7E00, 256 bytes
 

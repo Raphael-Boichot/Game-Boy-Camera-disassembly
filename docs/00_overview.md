@@ -73,7 +73,7 @@ Per-bank byte counts of every colour: `roms/jp_rev_a/assets/layout_by_bank_jp.cs
 | `0x36`-`0x3D` | the 30 stock photos of Album B, 94 % picture tiles and thumbnails per bank, 5-6 % footers and tables |
 | `0x3E`-`0x3F` | tile sets (88 % and 82 %), border tiles 9 % in `0x3E`, tile maps 10 % in `0x3F` |
 
-*What nothing reaches, by bank (the csv; bytes):* the never-run code sits in banks `0x00` and `0x02`-`0x0A` and in the sound driver of `0x1F`; the unused data sits in the tile and map banks `0x0D`-`0x26` (plus 3 B of `0x1F`); banks `0x27`-`0x3F` hold nothing that no run reached except padding and 904 B of identified data the v8 run never read. The last column is the largest span of the list of §16.24 in the bank, counted whole (part of a span can be padding or read, so it can exceed the outlined bytes of the bank).
+*What nothing reaches, by bank (the csv; bytes):* the never-run code sits in banks `0x00` and `0x02`-`0x0A` and in the sound driver of `0x1F`; the unused data sits in the tile and map banks `0x0D`-`0x26` (plus 3 B of `0x1F`); banks `0x27`-`0x3F` hold nothing that no run reached except padding and 1,151 B of identified data the v8 run never read. The last column is the largest span of the list of §16.24 in the bank, counted whole (part of a span can be padding or read, so it can exceed the outlined bytes of the bank).
 
 | bank | never-run code | unused data | unread, identified | largest unused span (listed in §16.24) |
 |---|---:|---:|---:|---|
@@ -91,6 +91,7 @@ Per-bank byte counts of every colour: `roms/jp_rev_a/assets/layout_by_bank_jp.cs
 | `0x0D` |  | 2,016 |  | 1,632 B `Unused_TCRF_MagicBankTile_Gfx` |
 | `0x10` |  | 64 | 20 | 32 B `Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx` |
 | `0x11` |  | 2,855 |  | 4,416 B `Unused_TCRF_HandNewspaperFrames_Gfx` |
+| `0x13` |  | 94 |  |  |
 | `0x14` |  | 4,120 |  | 2,780 B `Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr` |
 | `0x15` |  | 797 |  | 512 B `Gfx_15_5200_MainMenu_DrawUpperItem2_Aux` |
 | `0x16` |  | 1,960 |  | 512 B `Gfx_16_7380_MainMenu_BallHeadAnim_F5_Unref` |
@@ -134,7 +135,7 @@ Per-bank byte counts of every colour: `roms/jp_rev_a/assets/layout_by_bank_jp.cs
 * 4 that share their data with a used id (song `08`, `sfx1 2B`, `3D`, `3E`);
 * 4 that have a static caller but were reached only by forced runs (songs `27`, `44`, `sfx4 05`, `11`; not proof of dead code).
 
-Nobody listened: the sound results are mailbox logs. Names: 159 of the 162 ids are named by role and context in `roms/jp_rev_a/disasm/sound_names_jp.csv` (§2.14); what is known of these 15 is in §16.24.
+Nobody listened: the sound results are mailbox logs. Names: the 162 ids are named by role and context in `roms/jp_rev_a/disasm/sound_names_jp.csv` (§2.14); what is known of these 15 is in §16.24.
 
 *Spans that look unused but are used by code.* They are in `unused_manual.csv` with the tier `used (withdrawn)` and are not in the count above.
 

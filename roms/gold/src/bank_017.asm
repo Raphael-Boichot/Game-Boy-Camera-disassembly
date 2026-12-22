@@ -12,8 +12,8 @@ SECTION "ROM Bank $017", ROMX[$4000], BANK[$17]
 ; Address taken by: Shoot_DrawDigitAt
 ; ================================================================================================================
 ; C: digit table of the SHOOT screens: 10 digits x 32 bytes (2 tiles each), digit n at $4000 + 32 x n;
-; Shoot_DrawDigitAt (06:7125) adds digit x 32 to $4000 and copies the two 16-byte halves of bank $17 through
-; Shoot_CopyTileSafe (copy sites 06:7150 / 06:7155); all 320 bytes are read in the organic runs; ...
+; Shoot_DrawDigitAt (06:7129) adds digit x 32 to $4000 and copies the two 16-byte halves of bank $17 through
+; Shoot_CopyTileSafe (copy sites 06:7154 / 06:7159); all 320 bytes are read in the organic runs; ...
 Gfx_17_4000_Shoot_DrawDigitAt_Digits::
     INCBIN "data/bank_17/Gfx_17_4000_Shoot_DrawDigitAt_Digits.2bpp" ; $4000, 320 bytes
 
@@ -25,7 +25,7 @@ Gfx_17_4000_Shoot_DrawDigitAt_Digits::
 ; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv) | also
-; the first sources of lists 1 and 2 of Shoot_LoadTimerScreen (06:6E06, table 06:6E32): 4140 -> $8950 and 4160 ->
+; the first sources of lists 1 and 2 of Shoot_LoadTimerScreen (06:6E0A, table 06:6E36): 4140 -> $8950 and 4160 ->
 ; $8A50, 32 bytes each (C). L3 pass: read in BGB in 72 replay(s) of the ...
 Gfx_17_4140_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_4140_Mode14_State00_Init.2bpp" ; $4140, 64 bytes
@@ -38,7 +38,7 @@ Gfx_17_4140_Mode14_State00_Init::
 ; Shown on: mode $14 state $00, mode $14 state $0C
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode14_State00_Init, Mode14_State0C_Reinit (roms/jp_rev_a/assets/catalog_jp.csv) | also
-; the first record of every list of Shoot_LoadTimerScreen (06:6E06): 4180 -> $89A0 and 41C0 -> $8AA0, 0x40 bytes each
+; the first record of every list of Shoot_LoadTimerScreen (06:6E0A): 4180 -> $89A0 and 41C0 -> $8AA0, 0x40 bytes each
 ; (C). L3 pass: read in BGB in 72 replay(s) of the organic corpus, modes ...
 Gfx_17_4180_Mode14_State00_Init::
     INCBIN "data/bank_17/Gfx_17_4180_Mode14_State00_Init.2bpp" ; $4180, 128 bytes
@@ -50,7 +50,7 @@ Gfx_17_4180_Mode14_State00_Init::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 18 pieces of 0x40 bytes (two 32-byte halves, to $8900 and $8A00): the clock frames of the self-timer screen.
-; Shoot_LoadTimerScreen (06:6E06) indexes Shoot_LoadTimerScreen_Tbl6E32 (22 lists of 7-byte records {src
+; Shoot_LoadTimerScreen (06:6E0A) indexes Shoot_LoadTimerScreen_Tbl6E32 (22 lists of 7-byte records {src
 ; lo,hi,bank,dst lo,hi,len lo,hi} ended by $FF) with $D7E3 and copies each record with ...
 Gfx_17_4200_Shoot_LoadTimerScreen_Frames::
     INCBIN "data/bank_17/Gfx_17_4200_Shoot_LoadTimerScreen_Frames.2bpp" ; $4200, 1152 bytes
@@ -167,8 +167,8 @@ Gfx_17_4800_Compose_DrawFreeCount::
 ; Data: 2bpp tiles, 18 tiles (288 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: digits 1-9 of the digit table at 4800 (32 bytes each, $4800 + 32 x digit): Shoot_DrawShotsLeft (06:6196) copies
-; tens to $8720 (06:61BB) and units to $8700 (06:61D3); Compose_DrawFreeCount (06:5916) reads the same table; all 288
+; C: digits 1-9 of the digit table at 4800 (32 bytes each, $4800 + 32 x digit): Shoot_DrawShotsLeft (06:6199) copies
+; tens to $8720 (06:61BE) and units to $8700 (06:61D6); Compose_DrawFreeCount (06:5905) reads the same table; all 288
 ; bytes are read in the organic runs (C); the shapes are numerals (I)
 Gfx_17_4820_Shoot_DrawShotsLeft_Digits1to9::
     INCBIN "data/bank_17/Gfx_17_4820_Shoot_DrawShotsLeft_Digits1to9.2bpp" ; $4820, 288 bytes
@@ -391,7 +391,7 @@ Gfx_17_54E0_Mode14_State00_Init::
 ; Data: 2bpp tiles, 304 tiles (4864 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tile block (304 tiles, 4,864 bytes) of an unused one-page main menu: the map 25:7820 uses ids 0-233 of it and BGB
+; C: tile block (304 tiles, 4,864 bytes) of an unused one-page main menu: the map 25:75E0 uses ids 0-233 of it and BGB
 ; draws the flow-chart menu with it (README 16.25); tiles 234-303 are line / arc fragments (by eye). Replaces the
 ; 'glyph strips of the SHOOT option menus' reading (by eye), which the seam ...
 Gfx_17_5500_Unused_MainMenuTiles::
@@ -491,7 +491,7 @@ Gfx_17_7940_AnimTitleTickTiles::
 ; Shown on: mode $08 state $16
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 4 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 4 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_17_7B00_CreditsGirlFrame04::
     INCBIN "data/bank_17/Gfx_17_7B00_CreditsGirlFrame04.2bpp" ; $7B00, 1280 bytes

@@ -200,7 +200,7 @@ Vec_Stat::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: jp 2D50
+; C: jp 2E52
 Vec_Timer::
     jp Link_TimerIrq                              ; $0050
 
@@ -822,7 +822,7 @@ Irq_Stat_HandlerTable::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced reti; L3 unref: no routine of this build names it; evidence I: the Japanese label Reti_Unused
-; (00:0367) is I; non-use cannot be proven
+; (00:0367) is I; non-use cannot be proven, so the tag stays I
 Reti_Unused::
     reti                                          ; $0367
 
@@ -881,7 +881,7 @@ Irq_Serial_Exit::
 ; Data: 4 bytes
 ; Address taken by: Irq_Serial
 ; ================================================================================================================
-; C: 2 words: printer 0F16 / link 2AE9; C: the Japanese bytes with relocated pointers only (every differing byte is in
+; C: 2 words: printer 0FAB / link 2BEB; C: the Japanese bytes with relocated pointers only (every differing byte is in
 ; a word that maps through the byte map)
 Irq_Serial_HandlerTable::
     dw Prn_SerialIrq
@@ -1388,7 +1388,7 @@ Vram_CopyFromBankAuto::
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
 ; C: copies a 20-tile-wide screen map (HL source, bank in A or SRAM bit; DE = VRAM $98xx) adding C to every tile
-; number, 32-tile row stride in VRAM; no STAT wait (LCD off); callers 08:5079 (border picker, C = $90)
+; number, 32-tile row stride in VRAM; no STAT wait (LCD off); callers 08:50C3 (border picker, C = $90)
 Border_CopyFrameAddTile_LcdOff::
     bit 7, h                                      ; $04A9
     jr nz, jr_000_04bc                            ; $04AB
@@ -1512,7 +1512,7 @@ jr_000_050a:
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
-; C: same copy as Border_CopyFrameAddTile_LcdOff with STAT waits (LCD on); callers 08:50C1 and 08:50F2 (border picker)
+; C: same copy as Border_CopyFrameAddTile_LcdOff with STAT waits (LCD on); callers 08:510B and 08:513C (border picker)
 Border_CopyFrameAddTile_Safe::
     ; The source: ROM bank A when HL is below $8000 (mapped, carry set to restore it), else SRAM bank A.
     bit 7, h                                      ; $0516
@@ -4926,7 +4926,7 @@ jr_000_11ad:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; loads NR10-NR14 from Snd_UiEffect_Table; L3 unref: no routine of this build names it; evidence I:
-; the Japanese label Snd_UiEffect_Dead (00:10AC) is I; non-use cannot be proven
+; the Japanese label Snd_UiEffect_Dead (00:10AC) is I; non-use cannot be proven, so the tag stays I
 Snd_UiEffect_Dead::
     ld a, [wUiSfxRequest]                         ; $11AE
     and a                                         ; $11B1
@@ -4970,7 +4970,7 @@ Snd_UiEffect_Dead::
 ; Address taken by: Snd_UiEffect_Dead
 ; ================================================================================================================
 ; I: L3 same: the readers here (Snd_UiEffect_Dead) are the readers of the same name in the Japanese listing; evidence
-; I: the Japanese label Snd_UiEffect_Table (00:10D0) is I; non-use cannot be proven
+; I: the Japanese label Snd_UiEffect_Table (00:10D0) is I; non-use cannot be proven, so the tag stays I
 Snd_UiEffect_Table::
     db $08, $0c, $10, $14, $18, $1c, $20, $24, $17, $78, $f1, $00, $c7, $17, $7d, $f1
     db $40, $c7, $1f, $7d, $f1, $40, $c7, $77, $60, $f3, $80, $c7, $7f, $60, $8b, $80
@@ -5645,7 +5645,7 @@ DjSnd_WaveA::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 32 nibbles. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code:
-; wave 2 of DjSnd_WavePtrs (00:13F1, read by the wave loader at 00:13D1)
+; wave 2 of DjSnd_WavePtrs (00:14F3, read by the wave loader at 00:14D3)
 DjSnd_WaveB::
     dw $0209
     dw $0604
@@ -5947,7 +5947,7 @@ jr_000_1664:
 ; Reads: hRomBankShadow, wShootPhase
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: ANDs a 7x8-tile image (pointer from Img_AndMaskTiles_Ptrs indexed by $D7E4) with the mask at 27:5BB0, 2 image
+; C: ANDs a 7x8-tile image (pointer from Img_AndMaskTiles_Ptrs indexed by $D7E4) with the mask at 27:6210, 2 image
 ; bytes per mask byte; callers in bank 6
 Img_AndMaskTiles_Bank27::
     ldh a, [hRomBankShadow]                       ; $166B
@@ -6147,7 +6147,7 @@ jr_000_1713:
 ; Writes: hRomBankShadow
 ; ================================================================================================================
 ; C: glyph A of the font table of bank $10 ($7600 + 16 x A, 160 slots up to $7FFF) copied as 16 bytes to DE; the DJ
-; print renderer (05:60EE) calls it twice per character: glyph code and code + $10 (an 8x16 character, two tiles one
+; print renderer (05:60A2) calls it twice per character: glyph code and code + $10 (an 8x16 character, two tiles one
 ; over the other, to $C200 + col x 16 and +$130 for the second row), except ...
 Gfx_Copy16FromBank10::
     ; BC = 16 x A, the offset of the glyph.
@@ -6195,8 +6195,8 @@ Gfx_Copy16FromBank10::
 ; Writes: hFarcallAArg
 ; Takes the address of: wCollisionMask0, wCollisionMask1, wCollisionMask2
 ; ================================================================================================================
-; C: builds the three boss collision masks at D000/D040/D080 (via 05:7F69 and 16C4); C: the routine is executed in
-; this build's coverage run and at most a quarter of its Japanese instructions are unpaired
+; C: builds the three boss collision masks at D000/D040/D080 (via 05:7F69 and 16C4 (Japanese ROM)); C: the routine is
+; executed in this build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Sf2_BuildBossMasks::
     ; One mask per collision frame. The group's pictures are read in the order 2, 0, 1.
     call Sf2_BossVariantToGroup                   ; $176A
@@ -6865,7 +6865,7 @@ Prn_ReceiveStatus_Ret::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_StopSerial_Dead
-; (00:190B) is I; non-use cannot be proven
+; (00:190B) is I; non-use cannot be proven, so the tag stays I
 Prn_StopSerial_Dead::
     xor a                                         ; $1A0D
     ldh [rSC], a                                  ; $1A0E
@@ -6877,7 +6877,7 @@ Prn_StopSerial_Dead::
 ; -- cross-references, generated from the code --
 ; Jumped to from: Prn_SerialStep
 ; ================================================================================================================
-; C: RET at 190E shared by the live sync-byte and packet-byte branches of Prn_SerialStep (the dead Prn_StopSerial_Dead
+; C: RET at 1A10 shared by the live sync-byte and packet-byte branches of Prn_SerialStep (the dead Prn_StopSerial_Dead
 ; bytes sit around it) (branch target; code read)
 Prn_SerialStep_Exit::
     ret                                           ; $1A10
@@ -6891,7 +6891,7 @@ Prn_SerialStep_Exit::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_StopSerial2_Dead
-; (00:190F) is I; non-use cannot be proven
+; (00:190F) is I; non-use cannot be proven, so the tag stays I
 Prn_StopSerial2_Dead::
     xor a                                         ; $1A11
     ldh [rSC], a                                  ; $1A12
@@ -7062,7 +7062,7 @@ jr_000_1aa2:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_Unused19A2
-; (00:19A2) is I; non-use cannot be proven
+; (00:19A2) is I; non-use cannot be proven, so the tag stays I
 Prn_Unused1AA4::
     xor a                                         ; $1AA4
     ld [wPrnLastType], a                          ; $1AA5
@@ -7417,7 +7417,7 @@ jr_000_1bde:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese label Prn_SendBreak_Dead
-; (00:1AEB) is I; non-use cannot be proven
+; (00:1AEB) is I; non-use cannot be proven, so the tag stays I
 Prn_SendBreak_Dead::
     ; Allowed in states 1 and 3 only.
     ld a, [wPrnState]                             ; $1BED
@@ -8381,8 +8381,8 @@ jr_000_1fd8:
 ; Data: 16 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 16 bytes identical to 1FA2; no reader found; L3 unref: no routine of this build names it; evidence I: the
-; Japanese label Blit_MaskTbl_Copy_Dead (00:1EDE) is I; non-use cannot be proven
+; I: 16 bytes identical to 20A4; no reader found; L3 unref: no routine of this build names it; evidence I: the
+; Japanese label Blit_MaskTbl_Copy_Dead (00:1EDE) is I; non-use cannot be proven, so the tag stays I
 Blit_MaskTbl_Copy_Dead::
     db $ff, $7f, $3f, $1f, $0f, $07, $03, $01, $ff, $80, $c0, $e0, $f0, $f8, $fc, $fe
 
@@ -8394,7 +8394,7 @@ Blit_MaskTbl_Copy_Dead::
 ; -- cross-references, generated from the code --
 ; Called by: Blit_BuildPatchList
 ; ================================================================================================================
-; C: computes the tile address for one cell through the row table 00:2170 and stores a patch record. L3 pass: executed
+; C: computes the tile address for one cell through the row table 00:2272 and stores a patch record. L3 pass: executed
 ; in BGB in 7 replay(s) of the organic corpus, modes 10 11 (roms/jp_rev_a/experiments/l3_names/)
 Blit_MakePatchEntry::
     ; The row's VRAM address: entry C / 8 of the pointer table.
@@ -9131,7 +9131,7 @@ Blit_TileAddrTbl::
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: adds an OAM list from the pointer table 02:6E4B (A = index) at the OAM cursor; BC = Y/X offset
+; C: adds an OAM list from the pointer table 02:6F16 (A = index) at the OAM cursor; BC = Y/X offset
 Oam_AddMeta_B02_6F16::
     ; DE = 2 x the list number.
     push bc                                       ; $2566
@@ -9161,7 +9161,7 @@ Oam_AddMeta_B02_6F16::
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: same with the table 02:5272
+; C: same with the table 02:52BD
 Oam_AddMeta_B02_52BD::
     ; DE = 2 x the list number.
     push bc                                       ; $257F
@@ -9193,7 +9193,7 @@ Oam_AddMeta_B02_52BD::
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: same with the table 01:5D47 (246 entries)
+; C: same with the table 01:5D2B (246 entries)
 Oam_AddMeta_B01_5D2B::
     ; DE = 2 x the list number.
     push bc                                       ; $2598
@@ -9312,7 +9312,8 @@ jr_000_25e6:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant of the adder that also adds D to the tile number; unreferenced; L3 unref: no routine of this build names
-; it; evidence I: the Japanese label Oam_AddMetaTile_B02_6E4B_Dead (00:24F1) is I; non-use cannot be proven
+; it; evidence I: the Japanese label Oam_AddMetaTile_B02_6E4B_Dead (00:24F1) is I; non-use cannot be proven, so the
+; tag stays I
 Oam_AddMetaTile_B02_6F16_Dead::
     ; DE = 2 x the list number.
     push bc                                       ; $25F3
@@ -9342,7 +9343,7 @@ Oam_AddMetaTile_B02_6F16_Dead::
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
-; C: variant that also adds D to the tile number (one caller 09:5046)
+; C: variant that also adds D to the tile number (one caller 09:5139)
 Oam_AddMetaTile_B02_52BD::
     ; DE = 2 x the list number.
     push bc                                       ; $260C
@@ -9372,7 +9373,7 @@ Oam_AddMetaTile_B02_52BD::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant with tile offset; unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; non-use cannot be proven
+; label Oam_AddMetaTile_B01_5D47_Dead (00:2523) is I; non-use cannot be proven, so the tag stays I
 Oam_AddMetaTile_B01_5D2B_Dead::
     ; DE = 2 x the list number.
     push bc                                       ; $2625
@@ -9403,7 +9404,7 @@ Oam_AddMetaTile_B01_5D2B_Dead::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: variant with tile offset; unreferenced; L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Oam_AddMetaTile_B01_4000_Dead (00:253C) is I; non-use cannot be proven
+; label Oam_AddMetaTile_B01_4000_Dead (00:253C) is I; non-use cannot be proven, so the tag stays I
 Oam_AddMetaTile_B01_4000_Dead::
     push bc                                       ; $263E
     push de                                       ; $263F
@@ -11925,7 +11926,7 @@ Mode_Table::
 ;     Mode12_State07_ToolsSlideIn, Mode12_State08_ToolsMenu, Mode14_State04_OptionsPage,
 ;     Mode1C_State04_OptionsMenu, Mode1C_State06_OptionToggle
 ; ================================================================================================================
-; C: 16 signed deltas added to scroll Y per frame for the popup slide (03:43EF). L3 pass: read in BGB in 91 replay(s)
+; C: 16 signed deltas added to scroll Y per frame for the popup slide (03:43F6). L3 pass: read in BGB in 91 replay(s)
 ; of the organic corpus, modes 09 0A 12 14 1C (roms/jp_rev_a/experiments/l3_names/)
 Slide_ScyDeltaTbl::
     db $ff, $fa, $f7, $fa, $ff, $03, $04, $03, $00, $ff, $fe, $ff, $00, $00, $01, $00
@@ -11962,7 +11963,7 @@ Mode09_State03_PageLeft_Tbl30B7::
 ;     CommentEditor_SlidePanelOut, DjPanel_SlideIn, DjPanel_SlideOut, HotSpotEd_DialogSlideIn,
 ;     HotSpotEd_DialogSlideOut (+ 8 more)
 ; ================================================================================================================
-; C: 36 deltas added to window Y per frame for the window slide (03:5F55). L3 pass: read in BGB in 25 replay(s) of the
+; C: 36 deltas added to window Y per frame for the window slide (03:5F85). L3 pass: read in BGB in 25 replay(s) of the
 ; organic corpus, modes 10 11 12 1A (roms/jp_rev_a/experiments/l3_names/)
 Slide_WyDeltaTbl::
     db $18, $16, $0b, $02, $ff, $fd, $fa, $f9, $fa, $ff, $07, $09, $06, $02, $00, $00
@@ -12127,7 +12128,7 @@ Mode1D_State02_SendInit::
 ; Reads: wPrintLayoutType, wPrintPageNo
 ; Writes: wPrintProgressStep
 ; ================================================================================================================
-; C: reads the progress step of the page from the table at 30F9
+; C: reads the progress step of the page from the table at 31FB
 Mode1D_LoadProgressStep::
     ; The layout's own list of steps, through an offset relative to its place.
     ld a, [wPrintLayoutType]                      ; $31DF
@@ -12513,8 +12514,8 @@ jr_000_3333:
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
-; C: interleaves bitplanes of a row of 8x8 tiles into the band buffer; called only at 00:31B4 for descriptors whose
-; flag byte has bit 4, which only Print_Layout3_FourPhotosRotated (08:656E) has (252 descriptors): the 4-photo
+; C: interleaves bitplanes of a row of 8x8 tiles into the band buffer; called only at 00:32B6 for descriptors whose
+; flag byte has bit 4, which only Print_Layout3_FourPhotosRotated (08:65B8) has (252 descriptors): the 4-photo
 ; panorama print of the row pick (wOpt3ToggleB = 0); BGB (print_pano1b, printer ...
 Mode1D_InterleaveTileRows::
     ; Bank A = $FF: blank tiles instead. ROM or SRAM source as in `Border_CopyFrameAddTile_Safe`.
@@ -12998,7 +12999,7 @@ Mode1D_UserCancel::
 ; Writes: wPrnPollEnable
 ; Listed in: Mode1D_StateTable
 ; ================================================================================================================
-; C: fade out and return to the calling mode through 00:3483
+; C: fade out and return to the calling mode through 00:3592
 Mode1D_State08_Exit::
     screen_off                                    ; $3569
     ld hl, rIE                                    ; $356F
@@ -13016,7 +13017,7 @@ Mode1D_State08_Exit::
 ; Reads: wPrintReturnIdx
 ; Writes: wAbResult, wMode, wState
 ; ================================================================================================================
-; C: sets mode / state from the table at 3483 using DB6E
+; C: sets mode / state from the table at 3592 using DB6E
 Mode1D_ReturnToCaller::
     ; The mode and state to go back to, by the index of the job's caller.
     ld a, $01                                     ; $3578
@@ -13077,7 +13078,7 @@ Mode1D_State09_Cleanup::
 ; Writes: hFarcallAArg
 ; Listed in: Mode1D_StateTable
 ; ================================================================================================================
-; C: far call 09:7290 (shared result / error screen)
+; C: far call 09:72FB (shared result / error screen)
 Mode1D_State0A_ErrorScreen::
     ldh [hFarcallAArg], a                         ; $35B4
     farcall ResultScreen_Far                      ; $35B6
@@ -13091,7 +13092,7 @@ Mode1D_State0A_ErrorScreen::
 ; -- cross-references, generated from the code --
 ; Listed in: Mode1D_StateTable
 ; ================================================================================================================
-; C: jp 3469
+; C: jp 3578
 Mode1D_State0B_Return::
     jp Mode1D_ReturnToCaller                      ; $35BF
 
@@ -13265,7 +13266,7 @@ jr_000_3647:
 ; Writes: hFarcallAArg
 ; Takes the address of: wCntPrinted
 ; ================================================================================================================
-; C: far calls 02:503F then adds 1 to the printed-photos counter (BCD saturating) and far calls 02:4BB2
+; C: far calls 02:508E then adds 1 to the printed-photos counter (BCD saturating) and far calls 02:4BB2
 Print_CountPrintedPhoto::
     ldh [hFarcallAArg], a                         ; $365C
     farcall Counters_Load_Far                     ; $365E

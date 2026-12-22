@@ -9291,7 +9291,7 @@ HotSpotEd_StoreSpotFields::
 ; Takes the address of: wHotspotBlock, wState
 ; Listed in: Mode1A_StateTable
 ; ================================================================================================================
-; C: picks the transition effect 0..7
+; C: picks the transition effect: OFF or 0-6 (effect 7 cannot be picked, docs §16.8)
 Mode1A_State06_PickEffect::
     ; The spot's effect, scrolled among OFF and 0 to 6.
     ld a, [wHsSelected]                           ; $6D0E

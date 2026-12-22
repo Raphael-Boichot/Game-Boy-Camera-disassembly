@@ -17,7 +17,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 00:31F2,Mode1D_ReadByteFromBank,34,34,30,4,0
 02:43A8,Sram_ValidateVector,40,40,37,3,0
 02:452A,Photo_Erase_UnlinkAll_Far,119,119,116,3,0
-02:462F,Photo_SaveReceived_Far,183,178,173,5,0
+02:462F,Photo_SaveReceived_Far,183,178,183,0,5
 02:4D05,AlbumB_CheckGate,123,123,119,4,0
 03:4DDA,Mode12_State12_TestRun,142,136,96,40,0
 03:5580,AnimEd_ReadStepKeys,25,25,7,18,0
@@ -61,6 +61,7 @@ label_at,name,code_bytes,old_executed,new_executed,old_only,new_only
 06:6B76,Shoot_LoadBurstIcons,219,219,162,57,0
 06:7467,Shoot_FxRegion0D,8,0,8,0,8
 07:45FD,Mode0E_State09_ExchangeDoneA,72,72,71,1,0
+07:4A17,Counters_IncReceivedBySender,54,40,54,0,14
 07:6079,SpaceFever_Wave3_ReapKilled,72,72,51,21,0
 07:620F,SpaceFever_Boss_Play,108,82,54,28,0
 07:62D5,SpaceFever_Boss_EndA,65,65,46,19,0

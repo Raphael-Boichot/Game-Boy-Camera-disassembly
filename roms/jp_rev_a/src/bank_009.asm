@@ -9551,7 +9551,7 @@ jr_009_6cfb:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: UNREFERENCED: 16-bit subtraction helper
+; I: UNREFERENCED: 16-bit subtraction helper
 Unused_Run_Sub16::
     ; The low byte.
     ld a, [de]                                    ; $6D00
@@ -10686,7 +10686,7 @@ Run_LoadCharacterGraphicsC::
 ; Writes: hFarcallAArg
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: UNREFERENCED: twin of 09:7206
+; I: UNREFERENCED: twin of 09:7206
 Unused_Run_LoadCharacterGraphicsD::
     call Run_CharacterToGfxIndex                  ; $721D
     ldh [hFarcallAArg], a                         ; $7220

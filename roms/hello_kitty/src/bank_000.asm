@@ -7885,7 +7885,7 @@ jr_000_1ff6:
 ; Listed in: ObjScript_02_7190_Mode06_Printing_State24, ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: object script command {n, n words}: Rng_Scaled picks one of the n words and the script jumps there; first run in
-; the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game,
+; the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game,
 ; mode $06 states $23 / $24); code read
 ObjCmd_JumpRandom::
     ; One of n.
@@ -7949,8 +7949,8 @@ ObjCmd_JumpByByte::
 ; Listed in: ObjScript_02_7190_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: object script command {descriptor}: Object_Create with DE = the word that follows; first run in the core replays
-; of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23
-; / $24); code read
+; of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states
+; $23 / $24); code read
 ObjCmd_CreateObject::
     ld a, [hl+]                                   ; $2030
     ld e, a                                       ; $2031
@@ -10507,7 +10507,8 @@ jr_000_2c5f:
 
 ; ================================================================================================================
 ; Snd_Init_Tramp
-; Sound (bank 0, the requests to the driver of bank $1F): Calls 1F:7FF6 (sound init) from bank 0.
+; Sound (bank 0, the requests to the driver of bank $0F): calls `Snd_Init` (0F:5308) from bank 0, the bank
+; restored.
 ; -- cross-references, generated from the code --
 ; Called by: Boot, Jump_000_1810
 ; Calls: Snd_Init
@@ -10531,8 +10532,8 @@ Snd_Init_Tramp::
 
 ; ================================================================================================================
 ; Snd_Tick_Tramp
-; Sound (bank 0, the requests to the driver of bank $1F): Calls the sound tick 1F:7FF0 from the timer-or-frame
-; hook 00:0333.
+; Sound (bank 0, the requests to the driver of bank $0F): calls `Snd_Tick` (0F:5337), the sound tick, from bank 0,
+; the bank restored.
 ; -- cross-references, generated from the code --
 ; Called by: Jump_000_1ae0, Jump_000_1b8f
 ; Calls: Snd_Tick

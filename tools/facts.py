@@ -16,7 +16,7 @@ Keys (TAG = jp, us, gold, kitty, proto):
                          light blue, blue, padding, fill, green); needs the ROM; not for jp (its map is drawn by rom_reach_map.py)
   TAG.never_run          bytes of trace/red_TAG.csv (red + purple: the code no run executed), kitty and proto; TAG.never_run_pieces
   TAG.redclass.CLASS     bytes per way in of trace/red_TAG.csv (GATE, BEHIND, TABLE, FORCED, HAND, VECTOR)
-  TAG.verdict.CLASS      bytes per verdict class of trace/red_verdicts_TAG.csv (kitty, proto); TAG.unverdicted: never-run pieces with no verdict row
+  TAG.verdict.CLASS      bytes per verdict class of trace/red_verdicts_TAG.csv (kitty, proto); TAG.unverdicted: never-run pieces with no verdict row, or an OPEN one
   TAG.names, TAG.names.C / I / Q   rows of disasm/sym_names_TAG.csv and per tag (Q = '?'); TAG.leftovers: its Leftover_* names (TAG.leftovers.C / I: per tag);
                                    TAG.settled, TAG.settled.GROUP, TAG.settled_bytes.GROUP: rows of disasm/sym_settled_unused_TAG.csv (settled as unused, final),
                                    per group, and their bytes per group
@@ -26,7 +26,7 @@ Keys (TAG = jp, us, gold, kitty, proto):
   kitty.jpx.CATEGORY     bytes per category of trace/jp_crosscheck_kitty.csv (NO_JP, JP_RAN, JP_VERDICT, JP_RED, JP_PART)
   kitty.puzzle.bgb_games / bgb_solved / core_games / core_solved   tools/kitty_puzzle.py (trace/puzzle_{bgb,core}_kitty.csv)
   kitty.code.bytes / executed / never_ran   proven code bytes (trace/trace_kitty.json) and those an organic core run executed (cov_kitty_*.npz)
-  kitty.redcls.total / effect / gate / forced-mode / not-run, kitty.gates   trace/red_classes_kitty.csv, trace/gates_kitty.csv
+  kitty.redcls.total / effect / gate / forced-mode / forced-run / not-run, kitty.gates   trace/red_classes_kitty.csv, trace/gates_kitty.csv
   kitty.types.padding / typed / default, kitty.kinds.given / left   tools/sym_build.py --report and tools/kitty_layout_kinds.py (with --rom-kitty)
   TAG.ram, TAG.ram.C / I     rows of disasm/ram_names_TAG.csv and per tag (every ROM that has the table)
   kitty.ram.hand / jp / auto  its rows by source (tools/kitty_ram_names.py: the hand layer, a paired Japanese site, routine + address)
@@ -72,7 +72,9 @@ def facts():
             F['%s.never_run_pieces' % t] = len(rows)
             if os.path.exists(ver):
                 size = {(r['bank'], r['start']): int(r['bytes']) for r in rows}; c = collections.Counter(); seen = set()
-                for v in csv.DictReader(open(ver)): c[v['class']] += size.get((v['bank'], v['start']), 0); seen.add((v['bank'], v['start']))
+                for v in csv.DictReader(open(ver)):
+                    c[v['class']] += size.get((v['bank'], v['start']), 0)
+                    if v['class'] != 'OPEN': seen.add((v['bank'], v['start']))      # OPEN = not examined: no verdict
                 F['%s.unverdicted' % t] = len(set(size) - seen)
                 for k, v in c.items(): F['%s.verdict.%s' % (t, k)] = v
     for t, d in DIRS.items():                          # the names and their tags (disasm/sym_names_TAG.csv)
@@ -145,7 +147,7 @@ def facts():
     p = os.path.join(KD, 'trace', 'red_classes_kitty.csv')
     if os.path.exists(p):
         rc = list(csv.DictReader(open(p, encoding='utf-8'))); F['kitty.redcls.total'] = sum(int(r['red_bytes']) for r in rc)
-        for c in ('effect', 'gate', 'forced-mode', 'not-run'): F['kitty.redcls.%s' % c] = sum(int(r[c]) for r in rc)
+        for c in ('effect', 'gate', 'forced-mode', 'forced-run', 'not-run'): F['kitty.redcls.%s' % c] = sum(int(r[c]) for r in rc)
         F['kitty.gates'] = len(list(csv.DictReader(open(os.path.join(KD, 'trace', 'gates_kitty.csv')))))
     if a.rom_kitty:                                                 # the type counts of tools/sym_build.py and the data kinds of tools/kitty_layout_kinds.py
         _sp = __import__("subprocess")

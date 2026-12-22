@@ -25,7 +25,7 @@ Gfx_1A_4000_Mode1F_State04_PerformanceSetup::
 ; Shown on: mode $1F state $04, mode $1F state $05
 ; Address taken by: DjPerf_DrawLevelDigit, DjPerf_DrawTempo
 ; ================================================================================================================
-; C: digit table: DjPerf_DrawTempo (05:56F4) and DjPerf_DrawLevelDigit copy 16 bytes (1 tile) from $4D60 + digit x 16;
+; C: digit table: DjPerf_DrawTempo (05:569E) and DjPerf_DrawLevelDigit copy 16 bytes (1 tile) from $4D60 + digit x 16;
 ; 10 entries = 4D60-4E00, rendered as the digits 0-9; was followed by Gfx_1A_4D80_DjPerf_DrawTempo_Aux
 Gfx_1A_4D60_DjPerf_DrawTempo::
     INCBIN "data/bank_1a/Gfx_1A_4D60_DjPerf_DrawTempo.2bpp" ; $4D60, 160 bytes
@@ -209,7 +209,7 @@ Gfx_1A_7600_Album_ShowPageScreenB::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: two 8 x 8 tiles that make one 16 x 8 px glyph (a small arrow: a triangle over a dash tail, by eye) between the
-; two choice icons of the Right page of the photo-option menu. Album_ShowPageScreenB (04:6E3D, copy site 04:6E61)
+; two choice icons of the Right page of the photo-option menu. Album_ShowPageScreenB (04:6DE9, copy site 04:6E0D)
 ; copies 1A:7600-7CFF to $8900, so the two tiles sit in VRAM at $8F90 / $8FA0 ...
 Gfx_1A_7C90_Album_ShowPageScreenB_ArrowGlyph::
     INCBIN "data/bank_1a/Gfx_1A_7C90_Album_ShowPageScreenB_ArrowGlyph.2bpp" ; $7C90, 32 bytes

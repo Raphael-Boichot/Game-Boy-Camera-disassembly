@@ -1069,7 +1069,7 @@ Mode16_State01_Redraw::
 ; Shown on: mode $16 state $01
 ; Address taken by: Mode16_State01_Redraw
 ; ================================================================================================================
-; C: 4 bytes: menu item (wOptMenuCursor) -> state that Mode16_State01_Redraw (06:45F7) resumes after rebuilding the
+; C: 4 bytes: menu item (wOptMenuCursor) -> state that Mode16_State01_Redraw (06:45F1) resumes after rebuilding the
 ; screen: 03 TRICK LENSES, 04 MONTAGE, 05 PANORAMA, 06 GAME FACE (read)
 Mode16_RedrawStateTbl::
     db $03, $04, $05, $06
@@ -1142,7 +1142,7 @@ jr_006_4640:
 ; Address taken by: Mode16_State02_MainMenu
 ; ================================================================================================================
 ; C: 4 bytes: menu item -> state of its sub-screen when A is pressed (03-06), read by Mode16_State02_MainMenu
-; (06:4631); a value of $22 or more would be refused with sound $0B, none is (read)
+; (06:4628); a value of $22 or more would be refused with sound $0B, none is (read)
 Mode16_ItemStateTbl::
     db $03, $04, $05, $06
 
@@ -1155,7 +1155,7 @@ Mode16_ItemStateTbl::
 ; Address taken by: Mode16_State02_MainMenu
 ; ================================================================================================================
 ; C: 4 x {y; x} of the cursor of the four MAGIC items: y = $4C / $5C / $6C / $7C, x = $30; Mode16_DrawCursorFromTable
-; (06:4A70) from Mode16_State02_MainMenu (read)
+; (06:4A5F) from Mode16_State02_MainMenu (read)
 Mode16_MenuCursorPosTbl::
     db $4c, $30, $5c, $30, $6c, $30, $7c, $30
 
@@ -1252,9 +1252,9 @@ Mode16_TrickLensRowPosTbl::
 ; Shown on: mode $16 state $03
 ; Address taken by: Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
-; C: 9 x {OAM list id; OAM list id or $FF} drawn at (x, y) = ($60, $60) by Mode16_DrawIcon (06:4AA3) for wOpt1Value
+; C: 9 x {OAM list id; OAM list id or $FF} drawn at (x, y) = ($60, $60) by Mode16_DrawIcon (06:4A92) for wOpt1Value
 ; 0-8, $FF = no second list (read); L3 same: the readers here (Mode16_State03_TrickLensesMenu) are the readers of the
-; same name in the Japanese listing; bytes equal to us_eu 06:46D4
+; same name in the Japanese listing; bytes equal to us_eu 06:46CB
 Mode16_TrickLensIconTbl::
     db $35, $ff, $36, $ff, $37, $ff, $38, $ff, $39, $ff, $3a, $ff, $3b, $ff, $3c, $ff
     db $3d, $ff
@@ -1268,7 +1268,7 @@ Mode16_TrickLensIconTbl::
 ; Address taken by: Mode16_State00_Init, Mode16_State01_Redraw, Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
 ; C: 9 x {lo; hi; bank} = 0D:6000 6100 6300 6200 6400 6500 6600 6700 6800 (the Gfx_0D_*_Icon06_46EF rows):
-; Mode16_LoadIconTiles (06:4B23) copies $100 B of the entry wOpt1Value to $9300; one table of 27 B (read)
+; Mode16_LoadIconTiles (06:4B12) copies $100 B of the entry wOpt1Value to $9300; one table of 27 B (read)
 Mode16_TrickLensIconSrcTbl::
     dwb Gfx_0D_6000_Icon06_46E6
     dwb Gfx_0D_6100_Icon06_46E6
@@ -1569,7 +1569,7 @@ jr_006_4860:
 ; Address taken by: Mode16_State05_PanoramaMenu
 ; ================================================================================================================
 ; C: 4 x {y; x} of the row cursor of the PANORAMA sub-screen (y = $60 / $68 / $70 / $78, x = $37);
-; Mode16_State05_PanoramaMenu (06:47C1) limits the row $D5E8 to 0-1, so entries 2-3 are not read by it (read); L3
+; Mode16_State05_PanoramaMenu (06:47B8) limits the row $D5E8 to 0-1, so entries 2-3 are not read by it (read); L3
 ; same: the readers here (Mode16_State05_PanoramaMenu) are the readers of the same name in the ...
 Mode16_PanoramaRowPosTbl::
     db $60, $36, $68, $36, $70, $36, $78, $36
@@ -1676,8 +1676,8 @@ jr_006_48eb:
 ; Address taken by: Mode16_State06_GameFaceMenu
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the GAME FACE page; row 2 (the hidden third choice) is reachable only while
-; Select is held (06:487A, README 16.15) (read); L3 same: the readers here (Mode16_State06_GameFaceMenu) are the
-; readers of the same name in the Japanese listing; bytes equal to us_eu 06:490D
+; Select is held (06:4871, README 16.15) (read); L3 same: the readers here (Mode16_State06_GameFaceMenu) are the
+; readers of the same name in the Japanese listing; bytes equal to us_eu 06:48FC
 Mode16_GameFaceRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
@@ -2076,7 +2076,7 @@ Unused_Mode16_LoadPageTiles::
 ; Data: 12 bytes
 ; Address taken by: Unused_Mode16_LoadPageTiles
 ; ================================================================================================================
-; C: 4 x {lo; hi; bank} = 0D:5A80 5800 5580 5300 (the Gfx_0D_*_Strip06_4B17 rows): Mode16_LoadPageTiles (06:4AF8)
+; C: 4 x {lo; hi; bank} = 0D:5A80 5800 5580 5300 (the Gfx_0D_*_Strip06_4B17 rows): Mode16_LoadPageTiles (06:4AE7)
 ; copies $280 B of the entry wOptMenuCursor to $9000 (read)
 Mode16_PageTilesSrcTbl::
     dwb Gfx_0D_5A80_Strip06_4B06
@@ -2167,8 +2167,8 @@ Mode16_BuildOptionList::
 ; Shown on: mode $16 state $01, mode $16 state $02
 ; Address taken by: Mode16_BuildOptionList
 ; ================================================================================================================
-; C: 4 x {lo; hi; bank} = 25:71A0, 25:50C0, 24:63A0, 25:5360 (Map_*_Mode16_OptionPage0-3): Mode16_BuildOptionList
-; (06:4B43) copies $200 B of the entry wOptMenuCursor to $9840; far pointers to maps, not a map (read); L3 same: the
+; C: 4 x {lo; hi; bank} = 25:6F60, 25:50C0, 24:63A0, 25:5360 (Map_*_Mode16_OptionPage0-3): Mode16_BuildOptionList
+; (06:4B32) copies $200 B of the entry wOptMenuCursor to $9840; far pointers to maps, not a map (read); L3 same: the
 ; readers here (Mode16_BuildOptionList) are the readers of the same name in ...
 Mode16_OptionMapSrcTbl::
     dw Map_25_6F20_Mode16_OptionPage0_HeadRows + $20
@@ -3959,7 +3959,7 @@ Mode17_State11_ResultPrepare::
 ; Writes: hFarcallAArg
 ; Listed in: Mode17_StateTable
 ; ================================================================================================================
-; C: far call 09:7290
+; C: far call 09:72FB
 Mode17_State12_ResultScreen::
     ldh [hFarcallAArg], a                         ; $53F2
     farcall ResultScreen_Far                      ; $53F4
@@ -4474,7 +4474,7 @@ jr_006_56a2:
 
 ; ================================================================================================================
 ; Compose_LoadPhotoThumb
-; COMPOSE (mode $17): Far 02:517B photo to buffer then tiles.
+; COMPOSE (mode $17): Far 02:51E1 photo to buffer then tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Compose_DrawLayoutPreview, Mode17_State03_Split_Pick1, Mode17_State04_Split_Pick2,
 ;     Mode17_State05_Split_Pick3, Mode17_State06_Split_Pick4, Mode17_State0B_Fusion_Pick1,
@@ -4482,7 +4482,7 @@ jr_006_56a2:
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
 ; Writes: hFarcallAArg
 ; ================================================================================================================
-; C: far 02:517B photo to buffer then tiles
+; C: far 02:51E1 photo to buffer then tiles
 Compose_LoadPhotoThumb::
     push de                                       ; $56E3
     ldh [hFarcallAArg], a                         ; $56E4
@@ -5717,7 +5717,7 @@ jr_006_5c20:
 ; Address taken by: Mode18_Pick1_DrawCursor
 ; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the first panorama pick: one row, y = $18, x = $10 / $30 / $50 / $70, indexed by
-; wSelSlot in Mode18_Pick1_DrawCursor (06:5C07) (read)
+; wSelSlot in Mode18_Pick1_DrawCursor (06:5BF6) (read)
 Mode18_Pick1_SlotPosTbl::
     db $18, $10, $18, $30, $18, $50, $18, $70
 
@@ -5730,7 +5730,7 @@ Mode18_Pick1_SlotPosTbl::
 ; Address taken by: Mode18_Pick1_DrawCursor
 ; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $54, $55, $56, 5 ticks each, then $FF (loop to frame 0): frame wSelCursorFrame, tick
-; wSelCursorTick (06:5C16) (read)
+; wSelCursorTick (06:5C05) (read)
 Mode18_Pick1_CursorAnimTbl::
     db $54, $05, $55, $05, $56, $05, $ff
 
@@ -5799,7 +5799,7 @@ jr_006_5c66:
 ; Address taken by: Mode18_Pick2_DrawCursor
 ; ================================================================================================================
 ; C: 4 x {y; x} of the slot cursor of the second panorama pick: one column, x = $70, y = $18 / $34 / $50 / $6C,
-; indexed by wSelSlot in Mode18_Pick2_DrawCursor (06:5C4D); byte pairs, not words (read)
+; indexed by wSelSlot in Mode18_Pick2_DrawCursor (06:5C3C); byte pairs, not words (read)
 Mode18_Pick2_SlotPosTbl::
     dw $7018
     dw $7034
@@ -5815,7 +5815,7 @@ Mode18_Pick2_SlotPosTbl::
 ; Address taken by: Mode18_Pick2_DrawCursor
 ; ================================================================================================================
 ; C: {OAM list id; ticks} x 3 = $57, $58, $59, 5 ticks each, then $FF (loop): read by Mode18_Pick2_DrawCursor
-; (06:5C5C) (read)
+; (06:5C4B) (read)
 Mode18_Pick2_CursorAnimTbl::
     db $57, $05, $58, $05, $59, $05, $ff
 
@@ -9180,7 +9180,7 @@ jr_006_6e19:
 ; Address taken by: Shoot_LoadTimerScreen
 ; ================================================================================================================
 ; C: auto: 514 bytes, bytes; referenced by Shoot_LoadTimerScreen | 22 words 6E5E, 6E6D, 6E8A ... 70A3 (the last two
-; words of the old reading, 4180 and A017, belong to the next bytes); the lists they point to run from 6E5E to 70B2
+; words of the old reading, 4180 and A017, belong to the next bytes); the lists they point to run from 6E5E to 70B6
 ; (the labels at 7034 and 706C were `ld bc` sprite positions of ...
 Shoot_LoadTimerScreen_Tbl6E36::
     dw Shoot_LoadTimerScreen_Tbl6E36 + $2C
@@ -9554,7 +9554,7 @@ Shoot_SetCaptureMode::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; bytes equal to us_eu 06:71D0; evidence I: the Japanese
-; label Unused_Shoot_TimerKeys (06:71CC) is I; non-use cannot be proven
+; label Unused_Shoot_TimerKeys (06:71CC) is I; non-use cannot be proven, so the tag stays I
 Unused_Shoot_TimerKeys::
     ; Every 15 vertical blanks,
     ldh a, [hVblankCounter]                       ; $71D0
@@ -9713,7 +9713,7 @@ Mode14_State0A_ResultPrepare::
 ; Writes: hFarcallAArg
 ; Listed in: Mode14_StateTable
 ; ================================================================================================================
-; C: far call 09:7290
+; C: far call 09:72FB
 Mode14_State0B_ResultScreen::
     ldh [hFarcallAArg], a                         ; $727B
     farcall ResultScreen_Far                      ; $727D
@@ -9802,14 +9802,15 @@ Mode14_State0C_Reinit::
 
 ; ================================================================================================================
 ; Shoot_CallVariantHandler
-; Jumps through the table at 06:73EF by the shot variant: the effect regions of the live picture.
+; Shot variant x 4 + phase gives an effect number (Shoot_CallVariantHandler_Tbl60DB (Japanese ROM)), then jumps
+; through the table at 06:73B3 by that number: the effect regions of the live picture.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
 ;     Shoot_Options_ReadKeysD
 ; Reads: wShootVariant
 ; Takes the address of: wShootPhase
 ; ================================================================================================================
-; C: jump through the shoot_variant table at 73EF
+; C: jump through the shoot_variant table at 73F3
 Shoot_CallVariantHandler::
     ; Four phases per variant: the effect number, then its routine.
     ld a, [wShootVariant]                         ; $7393
@@ -9841,8 +9842,9 @@ Shoot_CallVariantHandler::
 ; Shown on: mode $14 state $01, mode $14 state $07, mode $14 state $08
 ; Address taken by: Shoot_CallVariantHandler
 ; ================================================================================================================
-; C: 40 code pointers indexed by shoot_variant * 4 + shoot_phase; C: the Japanese bytes with relocated pointers only
-; (every differing byte is in a word that maps through the byte map)
+; C: 32 code pointers indexed by the effect number (Shoot_CallVariantHandler_Tbl60DB[shoot_variant * 4 +
+; shoot_phase]); C: the Japanese bytes with relocated pointers only (every differing byte is in a word that maps
+; through the byte map)
 Shoot_FxHandlerTbl::
     dw Shoot_FxRegion00
     dw Shoot_FxRegion00
@@ -10132,7 +10134,7 @@ Shoot_FxRegion0F::
 ; -- cross-references, generated from the code --
 ; Listed in: Shoot_FxHandlerTbl
 ; ================================================================================================================
-; C: ret; then at 7480 the row-wise XOR with shoot_fx_vector over A tile rows (shared body)
+; C: ret; then at 7484 the row-wise XOR with shoot_fx_vector over A tile rows (shared body)
 Shoot_FxXorRows::
     ret                                           ; $7483
 

@@ -163,7 +163,7 @@ Gfx_20_66AA_DjPerf_Equaliser::
 ; Data: 2bpp tiles, 16 tiles (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: inside the 0x300 bytes 64C0-67C0 that Kb_Page0_Press copies to $8800 (copy site 09:5CF9); was Gfx_20_66C0_Unref;
+; C: inside the 0x300 bytes 64C0-67C0 that Kb_Page0_Press copies to $8800 (copy site 09:5DA3); was Gfx_20_66C0_Unref;
 ; L3 relabel: loaded here by Kb_Page0_Press_ToPage1 (coverage: 256 of 256 read bytes); the Japanese name
 ; Gfx_20_66C0_Kb_Page0_Press describes the Japanese loader; bytes equal to us_eu ...
 Gfx_20_66C0_Kb_Page0_Press_ToPage1::

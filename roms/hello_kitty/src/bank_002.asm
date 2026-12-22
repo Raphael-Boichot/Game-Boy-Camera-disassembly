@@ -2151,7 +2151,7 @@ ObjScript_02_4DB7_Mode01_MainMenu_State02::
 ; Listed in: ObjScript_02_4DB7_Mode01_MainMenu_State02, ObjScript_02_4DF2_Mode01_MainMenu_State00
 ; ================================================================================================================
 ; C: 02:5BED then PlayMenu_CursorUpdate (a menu cursor that Start ends); runs on its screen (01:02) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 MainMenu_CursorTick::
     call Menu_EndOnStart                          ; $4DEB
     call PlayMenu_CursorUpdate                    ; $4DEE
@@ -2203,7 +2203,7 @@ ObjScript_02_4DF2_Mode01_MainMenu_State00::
 ; Listed in: ObjScript_02_4DF2_Mode01_MainMenu_State00, ObjScript_02_4E39_Mode01_MainMenu_State03
 ; ================================================================================================================
 ; C: 02:5BFE then PlayMenu_CursorUpdate (a menu cursor that B ends); runs on its screen (01:05) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 MainMenu_CursorTickB::
     call Menu_EndOnB                              ; $4E32
     call PlayMenu_CursorUpdate                    ; $4E35
@@ -2531,7 +2531,7 @@ ObjScript_02_4F99_Album_CursorUpdate::
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
 ; ================================================================================================================
 ; C: hFFD2 = the x of channel [$D92A] (02:4FEB): the dot under the channel; runs on its screen (11:02) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 StrawberryCh_DotPosition::
     ld a, [wStrawberryCh_LockedNoticeCallback_D92A] ; $4FD8
     sla a                                         ; $4FDB
@@ -2571,7 +2571,7 @@ StrawberryCh_DotPosition_Tbl4FEB::
 ; Listed in: ObjScript_02_5016_Mode11_StrawberryChannel_State00
 ; ================================================================================================================
 ; C: StrawberryCh_DotPosition; hidden ($C0) while $D92C is set; runs on its screen (11:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 StrawberryCh_DotTick::
     call StrawberryCh_DotPosition                 ; $4FF9
     ld a, [wStrawberryCh_DotTick_D92C]            ; $4FFC
@@ -2593,7 +2593,7 @@ StrawberryCh_DotTick::
 ; Address taken by: StrawberryCh_DotTick
 ; ================================================================================================================
 ; C: waits for $D92C = 0, then back to 02:4FF9; runs on its screen (11:09) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 StrawberryCh_DotHidden::
     ld a, [wStrawberryCh_DotTick_D92C]            ; $500B
     and a                                         ; $500E
@@ -2627,7 +2627,7 @@ ObjScript_02_5016_Mode11_StrawberryChannel_State00::
 ; Listed in: ObjScript_02_5032_Mode11_StrawberryChannel_State04
 ; ================================================================================================================
 ; C: hFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early; runs on its screen (11:04 11:07) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 StrawberryCh_HintTick::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $501C
     dec [hl]                                      ; $501F
@@ -2751,7 +2751,7 @@ ObjScript_02_5087_Mode0F_FifteenPuzzle_State0A::
 ; Listed in: ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A
 ; ================================================================================================================
 ; C: waits for $D975 bit 0, then 02:50AB; runs on its screen (0F:0A 0F:0B) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_ObjWaitMove::
     ld a, [wPuzzle15_ObjWaitMove_D975]            ; $5099
     bit 0, a                                      ; $509C
@@ -2775,7 +2775,7 @@ Puzzle15_ObjWaitMove::
 ; Address taken by: Puzzle15_ObjWaitMove
 ; ================================================================================================================
 ; C: while $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099; runs on its screen (0F:0A 0F:0B) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 Puzzle15_ObjMoving::
     ; The puzzle is moving: 20 more frames.
     ld a, [wPuzzle15_ObjWaitMove_D975]            ; $50AB
@@ -2825,7 +2825,7 @@ ObjScript_02_50C8_Mode0F_FifteenPuzzle_State0A::
 ; Listed in: ObjScript_02_51EC_Puzzle15_ObjArrived
 ; ================================================================================================================
 ; C: ends when $D8E0 bit 2 is set; animates on hFF9D bit 3; runs on its screen (0F:05) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_ObjTick::
     ; Ends when bit 2 of the choice flag is set; waits during a fade.
     ld a, [wObjResult]                            ; $50CE
@@ -3030,7 +3030,7 @@ jr_002_51a9:
 ;     ObjScript_02_5254_Puzzle15_ObjTick, ObjScript_02_526F_Puzzle15_ObjTick
 ; ================================================================================================================
 ; C: compares the object position with Puzzle15_ScreenPosPrev (script callback); runs on its screen (0F:05) in the
-; core replays (port/entry_modes_kitty.csv); code read
+; core replays (trace/entry_modes_kitty.csv); code read
 Puzzle15_ObjArrived::
     ; Is the piece at its new place?
     ld b, BANK(Puzzle15_ScreenPosPrev)            ; $51AA
@@ -3336,7 +3336,7 @@ ObjScript_02_528B_Mode0F_FifteenPuzzle_State05::
 ; Listed in: ObjScript_02_52A6_Mode0F_FifteenPuzzle_State05
 ; ================================================================================================================
 ; C: every 8 frames sound $02 on channel 0 and the next shuffle move; runs on its screen (0F:05) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_ShuffleTick::
     ldh a, [hFrameCounter]                        ; $5291
     and $07                                       ; $5293
@@ -3556,7 +3556,7 @@ jr_002_5323:
 ; Writes: wPuzzle15_ShuffleCheckDir_D976
 ; ================================================================================================================
 ; C: tests whether the direction in A can move the empty cell; runs on its screen (0F:05) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_ShuffleCheckDir::
     ; Which direction?
     bit 5, a                                      ; $5334
@@ -4138,7 +4138,7 @@ Obj_SetD8E0Four_B::
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
 ; ================================================================================================================
 ; C: position from the record at [$DC5E] - 8; runs on its screen (10:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Scratch_ObjPlace::
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E] ; $564A
     ld l, a                                       ; $564D
@@ -4181,7 +4181,7 @@ ObjScript_02_565E_Scratch_ObjTick::
 ; Listed in: ObjScript_02_5691_Mode10_ScratchCard_State03
 ; ================================================================================================================
 ; C: waits for $D8E0 bit 0, then a $6C-frame countdown (02:567C); runs on its screen (10:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Scratch_ObjTick::
     ld a, [wObjResult]                            ; $5662
     bit 0, a                                      ; $5665
@@ -4210,7 +4210,7 @@ jr_002_566c:
 ; Address taken by: Scratch_ObjTick
 ; ================================================================================================================
 ; C: hFFD8 - 1; at 0 $D8E0 = 0 and back to 02:5662; runs on its screen (10:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Scratch_ObjCountdown::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $567C
     dec [hl]                                      ; $567F
@@ -4254,7 +4254,8 @@ ObjScript_02_5691_Mode10_ScratchCard_State03::
 ; Takes the address of: hExchange_ObjFollowD9FD_FFD8
 ; Listed in: ObjScript_02_56A9_Mode10_ScratchCard_State02
 ; ================================================================================================================
-; C: hFFD8 - 1; at 0 $D8E0 = 8; runs on its screen (10:03) in the core replays (port/entry_modes_kitty.csv); code read
+; C: hFFD8 - 1; at 0 $D8E0 = 8; runs on its screen (10:03) in the core replays (trace/entry_modes_kitty.csv); code
+; read
 Scratch_ObjEndCountdown::
     ld hl, hExchange_ObjFollowD9FD_FFD8           ; $569E
     dec [hl]                                      ; $56A1
@@ -4353,7 +4354,7 @@ ObjScript_02_5702_Mode10_ScratchCard_State02::
 ; Listed in: ObjScript_02_5726_Mode0E_KittGamesHost_State05
 ; ================================================================================================================
 ; C: blinks on hFF9D bit 3 ($C0 = hidden); runs on its screen (0E:05) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 KittHost_ObjBlink::
     ldh a, [hFrameCounter]                        ; $570F
     and $08                                       ; $5711
@@ -4457,7 +4458,7 @@ KittHost_ObjCountdown::
 ; Listed in: ObjScript_02_584A_KittHost_YesNoCursor
 ; ================================================================================================================
 ; C: menu cursor like PlayMenu_CursorUpdate (the yes / no choice of the Kitt games); runs on its screen (0E:13) in the
-; core replays (port/entry_modes_kitty.csv); code read
+; core replays (trace/entry_modes_kitty.csv); code read
 KittHost_YesNoCursor::
     ld a, [wFadeRunning]                          ; $5749
     and a                                         ; $574C
@@ -4642,7 +4643,7 @@ jr_002_57f8:
 ; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
 ; ================================================================================================================
 ; C: the item record [$D8F4] of the table at hFFD1-hFFD3; runs on its screen (0E:13) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 KittHost_ItemRecord::
     ; 8 bytes per item.
     ldh a, [hMode07_StateTable_FFD1]              ; $582F
@@ -4815,7 +4816,7 @@ ObjScript_02_594D_Mode0E_KittGamesHost_State13::
 ; Listed in: ObjScript_02_598B_Mode0E_KittGamesHost_State08
 ; ================================================================================================================
 ; C: sound $05, then Kitts_DrawAt9420Vram (script callback); runs on its screen (0E:08 0E:14) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 KittHost_ObjShowKitts::
     push hl                                       ; $5971
     push af                                       ; $5972
@@ -5060,7 +5061,7 @@ ObjScript_02_5B35_PlayMenu_ObjItemRecord::
 ; Listed in: ObjScript_02_5B83_Mode00_BootAndTitle_State00
 ; ================================================================================================================
 ; C: A or Start ($D8D9 & 9): sound $03 and the next step of the title; runs on its screen (00:05 00:08) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 Title_ObjKeys::
     ld a, [wKeysNew]                              ; $5B51
     and PADF_A | PADF_START                       ; $5B54
@@ -5287,7 +5288,7 @@ jr_002_5c0e:
 ; Listed in: ObjScript_02_5C2A_MainMenu_ObjTick
 ; ================================================================================================================
 ; C: Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 MainMenu_ObjTick::
     ; Another item than the last time?
     call Menu_EndOnStart                          ; $5C0F
@@ -5405,7 +5406,7 @@ ObjScript_02_5C2A_MainMenu_ObjTick::
 ; Listed in: ObjScript_02_5CCE_MainMenu_ObjTickB
 ; ================================================================================================================
 ; C: Menu_EndOnStart, then follows the selected item; runs on its screen (01:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 MainMenu_ObjTickB::
     ; Another item than the last time?
     call Menu_EndOnStart                          ; $5CB3
@@ -5602,7 +5603,7 @@ ObjScript_02_5D96_Mode01_MainMenu_State05::
 ; Listed in: ObjScript_02_5E6B_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: an object of the camera view that moves to y $48 and reads the keys; runs on its screen (02:01) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 TakePhotos_ObjCursor::
     ; In place at y $48: it stops.
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $5E4F
@@ -5672,7 +5673,7 @@ ObjScript_02_5E6B_Mode02_TakePhotos_State01::
 ; Writes: hCopyReqSrcDstCnt
 ; ================================================================================================================
 ; C: ends unless Start is held; the distance to the target position; runs on its screen (02:01 02:0B) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosDelta::
     ; START released: the object ends.
     ld a, [wKeysHeld]                             ; $5E94
@@ -5720,7 +5721,7 @@ TakePhotos_ObjPosDelta::
 ; Listed in: ObjScript_02_5EFE_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: moves while the distance is not 0 (script 02:5F08); runs on its screen (02:01 02:0B) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_ObjMoveA::
     call TakePhotos_ObjPosDelta                   ; $5ECB
     ld a, l                                       ; $5ECE
@@ -5743,7 +5744,7 @@ jr_002_5ed8:
 ; Listed in: ObjScript_02_5EFE_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: moves once the distance is 0 (script 02:5F00); runs on its screen (02:0B) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_ObjMoveB::
     call TakePhotos_ObjPosDelta                   ; $5ED9
     ld a, l                                       ; $5EDC
@@ -5768,7 +5769,7 @@ jr_002_5ee6:
 ; Listed in: ObjScript_02_5EFE_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: position from [$DA1E] - 1 (00:0C25); runs on its screen (02:01 02:0B) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosFromDA1E::
     ; The brightness step times $054C, from y $20.
     push hl                                       ; $5EE7
@@ -5823,7 +5824,7 @@ ObjScript_02_5EFE_Mode02_TakePhotos_State01::
 ; Listed in: ObjScript_02_5F2E_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: ends unless Start is held; position from [$DA1F] - 1 x $666; runs on its screen (02:01 02:0B) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_ObjPosFromDA1F::
     ld a, [wKeysHeld]                             ; $5F16
     bit PADB_START, a                             ; $5F19
@@ -5869,7 +5870,7 @@ ObjScript_02_5F2E_Mode02_TakePhotos_State01::
 ; Listed in: ObjScript_02_5F6B_Mode02_TakePhotos_State01
 ; ================================================================================================================
 ; C: ends at frame $08 ($D8FD); follows $D8FE / $D8FC; runs on its screen (02:01) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 TakePhotos_FrameCursorTick::
     ; Lens 8: the object ends.
     ld a, [wLensSel]                              ; $5F3C
@@ -6023,7 +6024,7 @@ FramePick_DrawLeftBg::
 ; Listed in: ObjScript_02_5FF8_Mode02_TakePhotos_State08
 ; ================================================================================================================
 ; C: 00:077D with $D931 (script callback); runs on its screen (02:08) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 FramePick_Load::
     push hl                                       ; $5FB2
     ld a, [wMode06_State00_D931]                  ; $5FB3
@@ -6107,7 +6108,7 @@ FramePick_DrawRightWin::
 ; Listed in: ObjScript_02_5FF8_Mode02_TakePhotos_State08
 ; ================================================================================================================
 ; C: 00:07CE with $D931, $D8D3 bit 7 set (script callback); runs on its screen (02:08) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 FramePick_LoadAndHide::
     push hl                                       ; $5FE9
     ld a, [wMode06_State00_D931]                  ; $5FEA
@@ -6295,7 +6296,7 @@ ObjScript_02_60DA_Mode02_TakePhotos_State01::
 ; Listed in: ObjScript_02_6155_Album_Arrow615F
 ; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is not 0; runs on its screen (03:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Album_Arrow614A::
     ld a, [wMode03_State02_D933]                  ; $614A
     and a                                         ; $614D
@@ -6331,7 +6332,7 @@ ObjScript_02_6155_Album_Arrow615F::
 ; Listed in: ObjScript_02_616A_Album_Arrow614A
 ; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is 0; runs on its screen (03:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Album_Arrow615F::
     ld a, [wMode03_State02_D933]                  ; $615F
     and a                                         ; $6162
@@ -6373,7 +6374,7 @@ ObjScript_02_616A_Album_Arrow614A::
 ; Listed in: ObjScript_02_618A_Album_Arrow6194
 ; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 differs from $D932; runs on its screen (03:02) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 Album_Arrow617C::
     ld hl, wAlbum_SlotOp6D18_D932                 ; $617C
     ld a, [wMode03_State02_D933]                  ; $617F
@@ -6411,7 +6412,7 @@ ObjScript_02_618A_Album_Arrow6194::
 ; Listed in: ObjScript_02_61A2_Album_Arrow617C
 ; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 equals $D932; runs on its screen (03:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Album_Arrow6194::
     ld hl, wAlbum_SlotOp6D18_D932                 ; $6194
     ld a, [wMode03_State02_D933]                  ; $6197
@@ -6553,7 +6554,7 @@ ObjScript_02_61F2_Mode05_StampWindow_State06::
 ; Listed in: ObjScript_02_6209_Album_Arrow6213
 ; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is not 0 (second arrow); runs on its screen (03:02) in the
-; core replays (port/entry_modes_kitty.csv); code read
+; core replays (trace/entry_modes_kitty.csv); code read
 Album_Arrow61FE::
     ld a, [wMode03_State02_D933]                  ; $61FE
     and a                                         ; $6201
@@ -6589,7 +6590,7 @@ ObjScript_02_6209_Album_Arrow6213::
 ; Listed in: ObjScript_02_621E_Album_Arrow61FE
 ; ================================================================================================================
 ; C: album arrow object: restarts its script when $D933 is 0 (second arrow); runs on its screen (03:02) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 Album_Arrow6213::
     ld a, [wMode03_State02_D933]                  ; $6213
     and a                                         ; $6216
@@ -6794,7 +6795,7 @@ Album_ObjDrawIndexB::
 ; Listed in: ObjScript_02_630C_Mode03_ViewAlbum_State03, ObjScript_02_63B6_Mode03_ViewAlbum_State03
 ; ================================================================================================================
 ; C: Photo_FindSlotA with [$D933], then a photo load (script callback); runs on its screen (03:03) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Album_ObjLoadSlot::
     ; Is there a photo at this place of the album?
     push hl                                       ; $637A
@@ -6918,7 +6919,7 @@ Album_ObjEndOnLeftRight::
 ; Listed in: ObjScript_02_648E_Mode03_ViewAlbum_State05
 ; ================================================================================================================
 ; C: follows $DAA6 into $D936 and redraws (00:0924); runs on its screen (03:05) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Album_ObjFollowDAA6::
     push hl                                       ; $647D
     ld hl, wAlbum_ObjFollowDAA6_D936              ; $647E
@@ -7050,7 +7051,8 @@ Printing_ObjToState05::
 ; Calls: Stat_SetTileToggleAt4F
 ; Listed in: ObjScript_02_6518_Mode06_Printing_State05
 ; ================================================================================================================
-; C: 00:1918 (script callback); runs on its screen (06:05) in the core replays (port/entry_modes_kitty.csv); code read
+; C: 00:1918 (script callback); runs on its screen (06:05) in the core replays (trace/entry_modes_kitty.csv); code
+; read
 Printing_ObjCall1918::
     push hl                                       ; $64DE
     call Stat_SetTileToggleAt4F                   ; $64DF
@@ -7168,7 +7170,7 @@ Obj_Ret657A::
 ; Calls: Stat_SetTileToggleAt27
 ; Listed in: ObjScript_02_659A_Mode06_Printing_State08
 ; ================================================================================================================
-; C: 00:1A80 (script callback); runs on its screen (06:08 06:09) in the core replays (port/entry_modes_kitty.csv);
+; C: 00:1A80 (script callback); runs on its screen (06:08 06:09) in the core replays (trace/entry_modes_kitty.csv);
 ; code read
 Printing_ObjCall1A80::
     push hl                                       ; $657B
@@ -7624,7 +7626,7 @@ ObjScript_02_6663_Mode06_Printing_State07::
 ; Listed in: ObjScript_02_6A59_Mode06_Printing_State08
 ; ================================================================================================================
 ; C: $D8D3 bit 7 cleared, 00:1A80, PrintFrame_LoadTiles with [$D935]; runs on its screen (06:04 06:08) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 PrintFrame_Show::
     ld hl, wMode06_State0E_D8D3                   ; $6A45
     res 7, [hl]                                   ; $6A48
@@ -7767,7 +7769,7 @@ ObjScript_02_6AD4_Mode05_StampWindow_State06::
 ; Listed in: ObjScript_02_6C3E_Mode05_StampWindow_State06
 ; ================================================================================================================
 ; C: Start ($D8D9 bit 3): copies the stamp choice $D996-$D997 into $D9AF ...; runs on its screen (05:06) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 Stamp_ObjPlaceOnStart::
     ld a, [wKeysNew]                              ; $6ADA
 
@@ -8011,7 +8013,7 @@ jr_002_6c09:
 ; Listed in: ObjScript_02_6C3E_Mode05_StampWindow_State06
 ; ================================================================================================================
 ; C: keeps the stamp x inside the photo ($D9AD); runs on its screen (05:06) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Stamp_ObjClampX::
     ; Past the left edge, or past the right one (159)?
     push hl                                       ; $6C0A
@@ -8261,7 +8263,7 @@ ObjScript_02_6CDB_Mode05_StampWindow_State06::
 ; Listed in: ObjScript_02_6DD0_Mode05_StampWindow_State06
 ; ================================================================================================================
 ; C: $D882 bit 2 cleared, $D994 = 1, slides in until y $F0; runs on its screen (05:06) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Stamp_ObjSlideIn::
     ld a, [wLcdcShadow]                           ; $6D19
     and LCDCF_ON | LCDCF_WIN9C00 | LCDCF_WINON | LCDCF_BLK01 | LCDCF_BG9C00 | LCDCF_OBJON | LCDCF_BGON ; $6D1C
@@ -8339,7 +8341,7 @@ jr_002_6d5c:
 ;     wStamp_ObjSlideIn_D994
 ; Listed in: ObjScript_02_6DD0_Mode05_StampWindow_State06
 ; ================================================================================================================
-; C: $D994 = 3, slides until y $38; runs on its screen (05:06) in the core replays (port/entry_modes_kitty.csv); code
+; C: $D994 = 3, slides until y $38; runs on its screen (05:06) in the core replays (trace/entry_modes_kitty.csv); code
 ; read
 Stamp_ObjSlideOut::
     ld a, $03                                     ; $6D74
@@ -8458,7 +8460,7 @@ ObjScript_02_6DD0_Mode05_StampWindow_State06::
 ; Writes: hCopyReqSrcDstCnt
 ; ================================================================================================================
 ; C: the distance between the object position and its target; runs on its screen (06:0D) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Printing_ObjPosDelta::
     ; Minus the current y, and the target's height from the print intensity.
     ldh a, [hMode07_StateTable_FFD3]              ; $6E06
@@ -8520,7 +8522,7 @@ jr_002_6e46:
 ; Listed in: ObjScript_02_6E79_Mode06_Printing_State0D
 ; ================================================================================================================
 ; C: moves while the distance is not 0 (script 02:6E7F); runs on its screen (06:0D) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Printing_ObjMoveA::
     call Printing_ObjPosDelta                     ; $6E47
     ld a, l                                       ; $6E4A
@@ -8543,7 +8545,7 @@ jr_002_6e54:
 ; Listed in: ObjScript_02_6E79_Mode06_Printing_State0D
 ; ================================================================================================================
 ; C: moves once the distance is 0 (script 02:6E87); runs on its screen (06:0D) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Printing_ObjMoveB::
     call Printing_ObjPosDelta                     ; $6E55
     ld a, l                                       ; $6E58
@@ -8567,7 +8569,7 @@ jr_002_6e62:
 ; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
 ; Listed in: ObjScript_02_6E79_Mode06_Printing_State0D
 ; ================================================================================================================
-; C: y = [$DAD6] x $CC + $18; runs on its screen (06:0D) in the core replays (port/entry_modes_kitty.csv); code read
+; C: y = [$DAD6] x $CC + $18; runs on its screen (06:0D) in the core replays (trace/entry_modes_kitty.csv); code read
 Printing_ObjPosFromDAD6::
     push hl                                       ; $6E63
     ld bc, $00cc                                  ; $6E64
@@ -8721,7 +8723,7 @@ ObjScript_02_6F2E_Mode06_Printing_State1F::
 ; Listed in: ObjScript_02_6F60_Mode06_Printing_State1F
 ; ================================================================================================================
 ; C: B ($D8D9 bit 1) stops the object (speed 0), ... (the falling-fruit game while printing); runs on its screen
-; (06:1B) in the core replays (port/entry_modes_kitty.csv); code read
+; (06:1B) in the core replays (trace/entry_modes_kitty.csv); code read
 AppleGame_ObjKeys::
     ld a, [wKeysNew]                              ; $6F38
     bit PADB_B, a                                 ; $6F3B
@@ -8817,7 +8819,7 @@ ObjScript_02_6F60_Mode06_Printing_State1F::
 ; Reads: hMode07_StateTable_FFD2
 ; Writes: wScxShadow
 ; ================================================================================================================
-; C: $D886 = $49 - hFFD2; runs on its screen (06:1B) in the core replays (port/entry_modes_kitty.csv); code read
+; C: $D886 = $49 - hFFD2; runs on its screen (06:1B) in the core replays (trace/entry_modes_kitty.csv); code read
 AppleGame_ObjSetD886::
     ldh a, [hMode07_StateTable_FFD2]              ; $6F9E
     xor $ff                                       ; $6FA0
@@ -8836,7 +8838,7 @@ AppleGame_ObjSetD886::
 ; Listed in: ObjScript_02_6F60_Mode06_Printing_State1F
 ; ================================================================================================================
 ; C: by the frame hFFD2 ($C0, $C1, $C2 ...); runs on its screen (06:20) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 AppleGame_ObjFruitKind::
     ; One of the x positions $C0 to $C3?
     ldh a, [hMode07_StateTable_FFD2]              ; $6FA8
@@ -8877,7 +8879,7 @@ jr_002_6fc7:
 ; Listed in: ObjScript_02_6F60_Mode06_Printing_State1F
 ; ================================================================================================================
 ; C: A ($D8D9 bit 0): sound $03 on channel 2 ...; runs on its screen (06:1B) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 AppleGame_ObjCatch::
     ld a, [wKeysNew]                              ; $6FC8
 
@@ -8993,7 +8995,7 @@ ObjScript_02_7023_Mode06_Printing_State1F::
 ; Listed in: ObjScript_02_7044_Mode06_Printing_State1F
 ; ================================================================================================================
 ; C: the falling fruit at the bottom (hFFD2 = $D0 / $D1): $D8E0 = 8, speed 0, callback cleared; first run in the core
-; replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06
+; replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06
 ; states $23 / $24); code read
 PrintGame_ObjCheckLanded::
     ; At x $D0 or $D1?
@@ -9156,7 +9158,7 @@ ObjScript_02_70A8_Mode06_Printing_State24::
 ;     wPrintGame_ObjCheckCatch_D94E
 ; ================================================================================================================
 ; C: is the fruit within 8 pixels of Kitty ($D94D / $D94E); first run in the core replays of tools/kitty_core_paths.py
-; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
+; (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ObjCheckCatch::
     ; Within 8 pixels of Kitty in x?
     ld a, [wPrintGame_ObjCheckCatch_D94D]         ; $70DE
@@ -9201,7 +9203,7 @@ jr_002_7102:
 ; Called by: PrintGame_ObjFall
 ; ================================================================================================================
 ; C: BC + $20 (the fall speed grows); first run in the core replays of tools/kitty_core_paths.py
-; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
+; (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_AddGravity::
     ld hl, $0020                                  ; $7104
     add hl, bc                                    ; $7107
@@ -9218,7 +9220,7 @@ PrintGame_AddGravity::
 ; Called by: PrintGame_ObjFall
 ; ================================================================================================================
 ; C: BC kept between -$180 and +$180; first run in the core replays of tools/kitty_core_paths.py
-; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
+; (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ClampSpeed::
     bit 7, b                                      ; $710B
     jr z, jr_002_7118                             ; $710D
@@ -9253,7 +9255,7 @@ jr_002_7118:
 ; Listed in: ObjScript_02_7190_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: per-frame fall: speed + gravity, clamped; at y $78 the fruit bounces (hFFD8 counts the bounces up to 3); first
-; run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit
+; run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit
 ; game, mode $06 states $23 / $24); code read
 PrintGame_ObjFall::
     call Obj_GetSpriteBC                          ; $7121
@@ -9328,7 +9330,7 @@ jr_002_7174:
 ; Listed in: ObjScript_02_7190_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: a random start: x = [$D94C] + rnd(0-$7F) + $10, y = $28 + rnd(0-$0F); first run in the core replays of
-; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
+; tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
 PrintGame_ObjRandomStart::
     ; x: a random place on the screen, 16 to 143 pixels from its left edge.
@@ -9419,7 +9421,7 @@ ObjScript_02_7190_Mode06_Printing_State24::
 ; Listed in: ObjScript_02_71F2_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: Obj_End when no fruit is left ([$D950] = 0); first run in the core replays of tools/kitty_core_paths.py
-; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
+; (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ObjEndIfNoneLeft::
     ld a, [wMode06_State10_D950]                  ; $71EA
     and a                                         ; $71ED
@@ -9585,7 +9587,7 @@ ObjScript_02_7345_Mode06_Printing_State24::
 ; Listed in: ObjScript_02_734F_Mode06_Printing_State2A
 ; ================================================================================================================
 ; C: push hl / pop hl, carry set: a script command that does nothing; first run in the core replays of
-; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
+; tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
 Obj_ScriptNop::
     push hl                                       ; $734B
@@ -9626,7 +9628,7 @@ ObjScript_02_734F_Mode06_Printing_State2A::
 ;     PrintGame_ObjKittyJumpStep, PrintGame_SaveKittyPos_7470
 ; Reads: hCopyReqSrcDstCnt
 ; ================================================================================================================
-; C: BC = hFFCB-hFFCC; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the
+; C: BC = hFFCB-hFFCC; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the
 ; prints that end with the fruit game, mode $06 states $23 / $24); code read
 Obj_GetSpeed::
     ldh a, [hCopyReqSrcDstCnt]                    ; $7374
@@ -9648,7 +9650,7 @@ Obj_GetSpeed::
 ; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD1, hMode07_StateTable_FFD2
 ; ================================================================================================================
 ; C: Kitty kept between x $08 and $98 (the fraction cleared at the edges); first run in the core replays of
-; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
+; tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
 PrintGame_ClampX::
     ; The left edge: x 8, speed 0.
@@ -9691,7 +9693,7 @@ jr_002_739b:
 ;     PrintGame_ObjKitty_75AE
 ; Reads: hCopyReqSrcDstCnt
 ; ================================================================================================================
-; C: BC = hFFCD-hFFCE; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the
+; C: BC = hFFCD-hFFCE; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the
 ; prints that end with the fruit game, mode $06 states $23 / $24); code read
 Obj_GetSpriteBC::
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $73A2
@@ -9710,7 +9712,7 @@ Obj_GetSpriteBC::
 ;     PrintGame_ObjKittyJump
 ; Writes: hCopyReqSrcDstCnt
 ; ================================================================================================================
-; C: hFFCD-hFFCE = BC; first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the
+; C: hFFCD-hFFCE = BC; first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the
 ; prints that end with the fruit game, mode $06 states $23 / $24); code read
 Obj_SetSpriteBC::
     ld a, c                                       ; $73A9
@@ -9757,7 +9759,7 @@ jr_002_73bd:
 ; Reads: wKeysHeld
 ; ================================================================================================================
 ; C: Left / Right held ($D8D8 bits 5 / 4): the speed BC - 8 / + 8, kept in range; first run in the core replays of
-; tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
+; tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states $23 /
 ; $24); code read
 PrintGame_SpeedFromKeys::
     ld a, [wKeysHeld]                             ; $73C6
@@ -9875,7 +9877,7 @@ jr_002_744c:
 ; Writes: wPrintGame_ObjCheckCatch_D94D, wPrintGame_ObjCheckCatch_D94E, wPrintGame_SaveKittyPos_D94C
 ; ================================================================================================================
 ; C: Kitty position into $D94D / $D94E, and [$D94C] = x - $50 kept in 0-$5F (where the next fruit falls); first run in
-; the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end with the fruit game,
+; the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end with the fruit game,
 ; mode $06 states $23 / $24); code read
 PrintGame_SaveKittyPos::
     ldh a, [hMode07_StateTable_FFD2]              ; $744D
@@ -9974,7 +9976,7 @@ jr_002_74aa:
 ; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
 ; C: Kitty: speed from the keys, x clamped, position saved; A ($D8D9 bit 0) jumps (sound $3A on channel 1, script
-; 02:7686); first run in the core replays of tools/kitty_core_paths.py (port/cov_kitty_paths.npz: the prints that end
+; 02:7686); first run in the core replays of tools/kitty_core_paths.py (trace/cov_kitty_paths.npz: the prints that end
 ; with the fruit game, mode $06 states $23 / $24); code read
 PrintGame_ObjKitty::
     ; Each pose: the speed from the keys, X kept in the field, the position saved for the fruits.
@@ -10494,7 +10496,7 @@ ObjScript_02_7725_PrintGame_ShowResult::
 ; ================================================================================================================
 ; C: the apples caught [$D94F] against the record [$DAD8] (Counters_Load first): a new record, 50 or more, 30 or more,
 ; or less pick the message (02:7777 ...); first run in the core replays of tools/kitty_core_paths.py
-; (port/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states ...
+; (trace/cov_kitty_paths.npz: the prints that end with the fruit game, mode $06 states ...
 PrintGame_ShowResult::
     ; The saved record.
     ld a, [wMode06_State23_D94F]                  ; $7793
@@ -10678,7 +10680,7 @@ ObjScript_02_7854_Mode03_ViewAlbum_State0B::
 ; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
 ; Listed in: ObjScript_02_7901_Mode03_ViewAlbum_State0B
 ; ================================================================================================================
-; C: $D994 = 1, slides in until y $F0; runs on its screen (03:0B) in the core replays (port/entry_modes_kitty.csv);
+; C: $D994 = 1, slides in until y $F0; runs on its screen (03:0B) in the core replays (trace/entry_modes_kitty.csv);
 ; code read
 AlbumText_ObjSlideIn::
     ld a, $01                                     ; $785A
@@ -10753,7 +10755,7 @@ jr_002_7895:
 ; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
 ; Listed in: ObjScript_02_7901_Mode03_ViewAlbum_State0B
 ; ================================================================================================================
-; C: $D994 = 3, slides until y $38; runs on its screen (03:0B) in the core replays (port/entry_modes_kitty.csv); code
+; C: $D994 = 3, slides until y $38; runs on its screen (03:0B) in the core replays (trace/entry_modes_kitty.csv); code
 ; read
 AlbumText_ObjSlideOut::
     ld a, $03                                     ; $78AD
@@ -11092,7 +11094,7 @@ ObjScript_02_79CD_Mode0B_NameCardEdit_State10::
 ; Listed in: ObjScript_02_79EE_Mode0B_NameCardEdit_State04
 ; ================================================================================================================
 ; C: the position of field [$D97E] from 02:7A6B; runs on its screen (0B:04) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 NameCardEdit_ObjFieldPos::
     ld a, [wNameCardEdit_PhotoCursorUpdate_D97E]  ; $79DD
     sla a                                         ; $79E0
@@ -11131,7 +11133,7 @@ ObjScript_02_79EE_Mode0B_NameCardEdit_State04::
 ; Listed in: ObjScript_02_7A35_NameCardEdit_ObjFieldTick
 ; ================================================================================================================
 ; C: ends at step 0 ($D994); else follows field [$D97E]; runs on its screen (0B:04) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 NameCardEdit_ObjFieldTick::
     ; The field's window closed: the object ends.
     ld a, [wStamp_ObjSlideIn_D994]                ; $79F0
@@ -11220,7 +11222,7 @@ ObjScript_02_7A35_NameCardEdit_ObjFieldTick::
 ; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
 ; Listed in: ObjScript_02_7B22_Mode0B_NameCardEdit_State04
 ; ================================================================================================================
-; C: $D994 = 1, slides in until y $F0; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv);
+; C: $D994 = 1, slides in until y $F0; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv);
 ; code read
 NameCardEdit_ObjSlideIn::
     ld a, $01                                     ; $7A7B
@@ -11295,7 +11297,7 @@ jr_002_7ab6:
 ; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4, wStamp_ObjSlideIn_D994, wWyShadow
 ; Listed in: ObjScript_02_7B22_Mode0B_NameCardEdit_State04
 ; ================================================================================================================
-; C: $D994 = 3, slides until y $38; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code
+; C: $D994 = 3, slides until y $38; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code
 ; read
 NameCardEdit_ObjSlideOut::
     ld a, $03                                     ; $7ACE
@@ -11570,7 +11572,7 @@ ObjScript_02_7BD4_Mode0B_NameCardEdit_State10::
 ; Listed in: ObjScript_02_7C68_Mode07_Exchange_State02
 ; ================================================================================================================
 ; C: next frame; follows $D9FD (the exchange direction); runs on its screen (07:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Exchange_ObjFollowD9FD::
     call Obj_AdvanceFrame30                       ; $7BDA
 

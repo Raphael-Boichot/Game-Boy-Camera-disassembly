@@ -1147,7 +1147,7 @@ bank,addr,place,label,tag,text
 03,52CC,step,Mode12_State22_BorderPickerReturn,C,"Display, palettes, scroll and graphics of the editor, as in state 0."
 03,52FA,step,Mode12_State22_BorderPickerReturn,C,"The map, and the highlight left on the border."
 03,5339,step,Mode12_State22_BorderPickerReturn,C,"The rest of the fields, fade in."
-03,534E,header,AnimEd_LoadEntryPhoto,C,Animation editor (mode $12): Loads the photo of play_entry into VRAM (far 02:5110).
+03,534E,header,AnimEd_LoadEntryPhoto,C,Animation editor (mode $12): Loads the photo of play_entry into VRAM (far 02:515F).
 03,5367,header,AnimEd_DrawTimingMarkers,C,Animation editor (mode $12): Draws the timing / loop markers of the 47 entries on the grid.
 03,536A,step,AnimEd_DrawTimingMarkers,C,For the 47 entries: tile $5C for a plain entry.
 03,5380,step,AnimEd_DrawTimingMarkers,C,"Bit 7 opens a loop (tile $A4); the entries inside get $A5 until the one with bit 6, which closes it ($A6)."
@@ -1156,7 +1156,7 @@ bank,addr,place,label,tag,text
 03,53C4,header,AnimEd_DrawEntryCursor,C,Animation editor (mode $12): Animated cursor sprite on the current entry.
 03,53C9,step,AnimEd_DrawEntryCursor,C,"The position from the entry's value (4 pixels a step), the row by bit 7."
 03,53EA,step,AnimEd_DrawEntryCursor,C,"Frame 0-2 of the animation table (2 bytes: meta-sprite, ticks); the next frame when the ticks run out."
-03,542D,header,AnimEd_DrawHandSprite,C,Animation editor (mode $12): Animated pointer sprite (position from the table at 5466).
+03,542D,header,AnimEd_DrawHandSprite,C,Animation editor (mode $12): Animated pointer sprite (position from the table at 5496).
 03,5437,step,AnimEd_DrawHandSprite,C,The position of entry `wCurEntryIndex` from the table.
 03,5442,step,AnimEd_DrawHandSprite,C,"The pose by the entry's row (0-$0E, $0F-$1E, then by bit 7)."
 03,5465,step,AnimEd_DrawHandSprite,C,"The animation table, another one in range mode; frame 0-2 by its ticks."
@@ -1187,7 +1187,7 @@ bank,addr,place,label,tag,text
 03,5623,header,AnimEd_CursorUpDown,C,Animation editor (mode $12): Moves by 16 entries (one row).
 03,5623,step,AnimEd_CursorUpDown,C,Up: a row back; entry 15 has no entry above it.
 03,5634,step,AnimEd_CursorUpDown,C,"Down: a row on, from the first two rows only."
-03,5644,header,AnimEd_StartDecorations,C,Animation editor (mode $12): Sets the three decoration contexts (5691 / 57BE / 5847).
+03,5644,header,AnimEd_StartDecorations,C,Animation editor (mode $12): Sets the three decoration contexts (56C1 / 57EE / 5877).
 03,5644,step,AnimEd_StartDecorations,C,Animation counters of the two moving borders.
 03,5658,step,AnimEd_StartDecorations,C,The entry points of the three coroutines.
 03,566C,step,AnimEd_StartDecorations,C,The first one starts at once.
@@ -1222,7 +1222,7 @@ bank,addr,place,label,tag,text
 03,595D,step,AnimEd_StartExitTransition,C,The first frame: three sprites.
 03,597D,step,AnimEd_StartExitTransition,C,"The top-left corner's tiles: $60, $61, the rest blank ($FE)."
 03,59CD,step,AnimEd_StartExitTransition,C,The tiles at $9500; context 0 started.
-03,59DF,header,AnimEd_CoroYield_B,C,Animation editor (mode $12): Same switch as 5649 for the exit contexts.
+03,59DF,header,AnimEd_CoroYield_B,C,Animation editor (mode $12): Same switch as 5679 for the exit contexts.
 03,59E3,step,AnimEd_CoroYield_B,C,Save this context's registers (16 bytes a context).
 03,59FD,step,AnimEd_CoroYield_B,C,"Next context; after the third, sprites hidden and a frame waited."
 03,5A06,step,AnimEd_CoroYield_B,C,Restore the next context's registers and return into it.
@@ -1247,7 +1247,7 @@ bank,addr,place,label,tag,text
 03,5BC8,header,AnimEd_ExitCtx2_Sprite,C,Animation editor: the exit sprite of context 2.
 03,5BC8,step,AnimEd_ExitCtx2_Sprite,C,"The picture follows the step count, modulo 8."
 03,5BE8,header,AnimEd_DrawFrameSprites,C,Animation editor (mode $12): Two fixed sprites of the editor frame.
-03,5BF9,header,AnimEd_LoadEntryThumb,C,Animation editor (mode $12): Loads the thumbnail tiles of the current entry (far 02:517B) or the blank picture tiles.
+03,5BF9,header,AnimEd_LoadEntryThumb,C,Animation editor (mode $12): Loads the thumbnail tiles of the current entry (far 02:51CA) or the blank picture tiles.
 03,5C00,step,AnimEd_LoadEntryThumb,C,An empty entry ($FE / $FF): the blank picture tiles.
 03,5C08,step,AnimEd_LoadEntryThumb,C,Bit 7: an Album B picture (30 + n).
 03,5C16,step,AnimEd_LoadEntryThumb,C,"The thumbnail after the image: three rows of $40 bytes to $91A0, then four 8-byte pieces."
@@ -1290,7 +1290,7 @@ bank,addr,place,label,tag,text
 03,5F3A,step,AnimEd_DrawSpark,C,"Two sprites: $7B one pixel to the left at the offset height, then $7C at the spark's own place."
 03,5F5B,header,AnimEd_CopyDigitTile,C,Animation editor (mode $12): Copies a digit glyph from bank 0C to VRAM.
 03,5F71,header,AnimEd_SplitDecimal,C,Animation editor (mode $12): A+1 -> C = tens.
-03,5F7E,header,AnimEd_WindowSlideIn,C,Animation editor (mode $12): Moves the window up with the table 00:2FE5 and runs the contexts.
+03,5F7E,header,AnimEd_WindowSlideIn,C,Animation editor (mode $12): Moves the window up with the table 00:30E7 and runs the contexts.
 03,5F7E,step,AnimEd_WindowSlideIn,C,36 steps from the table.
 03,5F8A,step,AnimEd_WindowSlideIn,C,One step of the window's Y.
 03,5F96,step,AnimEd_WindowSlideIn,C,The caller's routine (DE) runs once per step and returns to the resume point pushed above.
@@ -1546,7 +1546,7 @@ bank,addr,place,label,tag,text
 03,72E1,step,HotSpot_FindUnderPointer,C,or another row.
 03,72EB,step,HotSpot_FindUnderPointer,C,"Found: carry, C is the spot."
 03,72EE,step,HotSpot_FindUnderPointer,C,The next of 5; none: no carry.
-03,72F5,header,HotSpotEd_PickerSlideOut,C,Hot-spot editor (mode $1A): Slides the picker window out (WY table 00:2FE5) keeping the icons drawn.
+03,72F5,header,HotSpotEd_PickerSlideOut,C,Hot-spot editor (mode $1A): Slides the picker window out (WY table 00:30E7) keeping the icons drawn.
 03,72F5,step,HotSpotEd_PickerSlideOut,C,"36 steps from the table, one a frame."
 03,7309,step,HotSpotEd_PickerSlideOut,C,One step; the icons follow the window.
 03,732A,header,HotSpotEd_PickerSlideIn,C,Hot-spot editor (mode $1A): Draws the three pickers and slides the window in.
@@ -1604,7 +1604,7 @@ bank,addr,place,label,tag,text
 03,75E9,step,HotSpotEd_PickerScrollStep,C,"Up: 2, 4 ... 18, 0; the value changes at the end."
 03,75F4,header,HotSpotEd_DrawArrows,C,"Hot-spot editor (mode $1A): Arrow sprite of the HotSpotEd pickers: the caller puts the position in BC (the effect picker passes x = $3F, y = $78 through `ld bc`); the meta is $CF while no key is held, $D1 while Up ($FFA1 bit 6) and $D0 while Down (bit 7) is held, drawn by Oam_AddMeta_B01_4000."
 03,7607,header,HotSpotEd_ClearAnim,C,Hot-spot editor (mode $1A): Zeroes the pointer animation state.
-03,7617,header,HotSpotEd_PreviewSound,C,Hot-spot editor (mode $1A): Plays the chosen sound from the list at 7615.
+03,7617,header,HotSpotEd_PreviewSound,C,Hot-spot editor (mode $1A): Plays the chosen sound from the list at 7643.
 03,7617,step,HotSpotEd_PreviewSound,C,OFF: silence.
 03,762E,step,HotSpotEd_PreviewSound,C,"A sound effect: the song stops first, one frame before."
 03,763C,step,HotSpotEd_PreviewSound,C,Effects and songs are in one list.
@@ -1978,7 +1978,7 @@ bank,addr,place,label,tag,text
 04,5B4B,header,Stamp_PaletteInput,C,"The palette keys. On the category column (`wStampPaletteFocus` 1), B or Left go back to the stamps. On the stamps, a direction (with repeat) reads the category's move table (Stamp_PaletteInput_Tbl5584 (Japanese ROM), 4 entries per place on the page): low bits 1 = the previous page (if any), 2 = the next page (up to the category's last, Stamp_PaletteInput_Tbl55FA (Japanese ROM), or `wStampPageLimitC2` for category 2), 3 = over to the category column; the high bits move the stamp by that many places (signed); a page change reloads its tiles."
 04,5B62,step,Stamp_PaletteInput,C,The place on the page and the direction give the table entry.
 04,5BCC,step,Stamp_PaletteInput,C,Move the stamp by the entry's step.
-04,5BD7,header,Stamp_PageStrideCall,C,STAMP tool (mode $11): Jumps through the 17-entry table at 560B.
+04,5BD7,header,Stamp_PageStrideCall,C,STAMP tool (mode $11): Jumps through the 17-entry table at 55C7.
 04,5BE8,header,Mode11_State04_Place,C,"STAMP state 4, the stamp on the picture: the D-pad moves it (`Stamp_MoveCursor`); A held mirrors it after a while (`Stamp_HoldAMirror`), releasing A stamps it (`Stamp_Commit`); Start, or pushing against an edge of the screen for 10 frames, brings the palette back (state 3); B leaves, through the save dialog when something was stamped (state 6, this state kept to come back to)."
 04,5BE8,step,Mode11_State04_Place,C,"The stamp: drawn, moved, mirrored after A held, stamped on A's release."
 04,5BF6,step,Mode11_State04_Place,C,Counts the frames spent pushing against the edge the cursor is on.
@@ -2248,7 +2248,7 @@ bank,addr,place,label,tag,text
 04,7368,header,Parlor_ScreenOn,C,SHOOT parlor (mode $01): Clears OAM and fades the screen in once; sets lcdc and palettes.
 04,7368,step,Parlor_ScreenOn,C,"The LCD was off: it comes on, and fades to black."
 04,737F,step,Parlor_ScreenOn,C,Display and palettes; the background stays black until the picture is there.
-04,739B,header,Parlor_LoadPage,C,SHOOT parlor (mode $01): Graphics and map of page A in the table at 7436 (A = page).
+04,739B,header,Parlor_LoadPage,C,SHOOT parlor (mode $01): Graphics and map of page A in the table at 73E2 (A = page).
 04,73A0,step,Parlor_LoadPage,C,The page's record list.
 04,73A8,step,Parlor_LoadPage,C,"Each 7-byte record: bank, source, destination, length, copied to VRAM; $FF ends the list."
 04,73C6,step,Parlor_LoadPage,C,After it the page's map pointer (3 bytes); the sprite animations reset.
@@ -2278,7 +2278,7 @@ bank,addr,place,label,tag,text
 04,7736,step,Mode0A_State05_PageLeft,C,Not A: the page slides out.
 04,773D,step,Mode0A_State05_PageLeft,C,"A: the chosen line is marked in the map,"
 04,7754,step,Mode0A_State05_PageLeft,C,and the arrow plays to its last picture.
-04,7762,header,Mode0A_State05_PageLeft_SlideOut,C,"The tail of the left page of mode $0A (the table at 00:2FB5, as in mode $09)."
+04,7762,header,Mode0A_State05_PageLeft_SlideOut,C,"The tail of the left page of mode $0A (the table at 00:30B7, as in mode $09)."
 04,7762,step,Mode0A_State05_PageLeft_SlideOut,C,"The page slides back in 16 frames, by the steps of a table."
 04,7778,step,Mode0A_State05_PageLeft_SlideOut,C,B: back to the arrows.
 04,7783,step,Mode0A_State05_PageLeft_SlideOut,C,A: screen off.
@@ -2510,10 +2510,10 @@ bank,addr,place,label,tag,text
 05,4ABC,step,DjEd_ColumnVisible,C,"Too far right: scroll to x - $60,"
 05,4AC7,step,DjEd_ColumnVisible,C,not over $90.
 05,4ACE,header,DjEd_DrawNoteMarker,C,"The marker under note step A of the grid: x = 8 A + $1C, y $57, through the blink tail with the table offset $0F."
-05,4AE0,header,DjEd_DrawNoteCursorBlink,C,D.J. editor (mode $1F): Blinking cursor on the note grid (blink table at 4B84).
+05,4AE0,header,DjEd_DrawNoteCursorBlink,C,D.J. editor (mode $1F): Blinking cursor on the note grid (blink table at 4B2E).
 05,4AE0,step,DjEd_DrawNoteCursorBlink,C,"The note's record: Y, then X after the scroll."
 05,4AF6,step,DjEd_DrawNoteCursorBlink,C,D = 0 and E = $25: the two notes with their own picture.
-05,4AF9,header,DjEd_DrawNoteCursor_BlinkTail,C,"D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B84 by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893."
+05,4AF9,header,DjEd_DrawNoteCursor_BlinkTail,C,"D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B2E by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893."
 05,4AF9,step,DjEd_DrawNoteCursor_BlinkTail,C,"4 phases, 2 bytes each: picture and duration. The note itself is compared with D and E."
 05,4B19,step,DjEd_DrawNoteCursor_BlinkTail,C,The duration is over: the next phase.
 05,4B36,header,DjEd_DrawNoteColumn,C,D.J. editor: a column of the note grid.
@@ -2730,7 +2730,7 @@ bank,addr,place,label,tag,text
 05,59E5,step,DjPrint_SendPrint,C,Printer error: carry.
 05,59E7,header,DjPrint_WaitDone,C,Waits for the printer's status to show the page done.
 05,59FD,header,DjPrint_EndSerial,C,Ends the print: the status poll off.
-05,5A07,header,DjPrint_RowDispatch,C,Builds the next printed row: jumps through the 39-entry row table at 05:5A67 by `wPerfPrintRow`.
+05,5A07,header,DjPrint_RowDispatch,C,Builds the next printed row: jumps through the 39-entry row table at 05:5A1B by `wPerfPrintRow`.
 05,5A69,header,DjPrintRow_Text0,C,Score-sheet row builder: a fixed text line (rows 0 and 4).
 05,5A83,header,DjPrintRow_Text1,C,Score-sheet row builder: a fixed text line (rows 1 and 3).
 05,5A9D,header,DjPrintRow_Text2,C,Score-sheet row builder: a fixed text line (row 2).
@@ -3622,7 +3622,7 @@ bank,addr,place,label,tag,text
 06,5691,step,Compose_DrawPhotoNumber,C,Album B (30 on): B = 1 and the index from 0.
 06,5699,step,Compose_DrawPhotoNumber,C,"The number (index + 1): tens in C, units in A."
 06,56AE,step,Compose_DrawPhotoNumber,C,"Units to $8060, tens to $8050, the album's letter (A or B) to $8030."
-06,56E3,header,Compose_LoadPhotoThumb,C,COMPOSE (mode $17): Far 02:517B photo to buffer then tiles.
+06,56E3,header,Compose_LoadPhotoThumb,C,COMPOSE (mode $17): Far 02:51CA photo to buffer then tiles.
 06,56E6,step,Compose_LoadPhotoThumb,C,The picture's place; its thumbnail at + $E00.
 06,56F4,step,Compose_LoadPhotoThumb,C,"The first $C8 bytes as they are, then three 8-byte pieces after gaps."
 06,573F,header,Compose_StepPhoto,C,"While the picker is open: Up (+1) / Down (-1) step the picture over $1E + `wStockPictureCount` positions (the 30 photo slots, then the stock pictures), wrapping both ways, with a sound."
@@ -3972,7 +3972,7 @@ bank,addr,place,label,tag,text
 06,72A1,step,Mode14_State0C_Reinit,C,The picture buffer and its VRAM tiles cleared.
 06,72C5,step,Mode14_State0C_Reinit,C,The live view's tiles and map.
 06,735C,step,Mode14_State0C_Reinit,C,"The burst icons, the effect's tiles; the split at line $54, screen on, fade in, the live view."
-06,7393,header,Shoot_CallVariantHandler,C,Jumps through the table at 06:73EF by the shot variant: the effect regions of the live picture.
+06,7393,header,Shoot_CallVariantHandler,C,"Shot variant x 4 + phase gives an effect number (Shoot_CallVariantHandler_Tbl60DB (Japanese ROM)), then jumps through the table at 06:73B3 by that number: the effect regions of the live picture."
 06,7393,step,Shoot_CallVariantHandler,C,"Four phases per variant: the effect number, then its routine."
 06,73F3,header,Shoot_FxRegion00,C,"Effect region entry $00 of the live picture: sets HL and A, then runs the region routine."
 06,73FB,header,Shoot_FxRegion01,C,"Effect region entry $01: sets HL and A, then runs the region routine."
@@ -4311,7 +4311,7 @@ bank,addr,place,label,tag,text
 07,5688,header,Mode07_State05_GotoDj,C,"Space Fever state 5, the D.J. target was shot: the counters stored, mode $1F (D.J.)."
 07,56A6,header,Mode07_State06_GotoBall,C,"Space Fever state 6, the BALL target was shot: the counters stored, mode $20."
 07,56C4,header,Mode07_State07_GotoRun,C,"Space Fever state 7, the third target was shot: the counters stored, mode $21 (RUN! RUN! RUN!)."
-07,56E2,header,SpaceFever_DrawChoiceCursor,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite $60 with bob (5747/5749)."
+07,56E2,header,SpaceFever_DrawChoiceCursor,C,"Space Fever II (mode $07, the shooting game of PLAY): Sprite $60 with bob (5709/570B)."
 07,56E2,step,SpaceFever_DrawChoiceCursor,C,The X of the choice.
 07,56EC,step,SpaceFever_DrawChoiceCursor,C,The next of 12 steps.
 07,56F7,step,SpaceFever_DrawChoiceCursor,C,Up to 24 pixels to the right and back.
@@ -4432,7 +4432,7 @@ bank,addr,place,label,tag,text
 07,6046,step,SpaceFever_Wave3_ReapKilled,C,"Counted only once; bit 7, the double shot, goes to the carry."
 07,6055,step,SpaceFever_Wave3_ReapKilled,C,"Enemy 0, the big one: 30 points, or 60."
 07,606C,step,SpaceFever_Wave3_ReapKilled,C,"The others: 5, or 10."
-07,6093,header,SpaceFever_Boss_Init,C,"Space Fever II (mode $07, the shooting game of PLAY): Boss graphics; speed table 07:6130; music."
+07,6093,header,SpaceFever_Boss_Init,C,"Space Fever II (mode $07, the shooting game of PLAY): Boss graphics; speed table 07:60F2; music."
 07,6093,step,SpaceFever_Boss_Init,C,The length of its path.
 07,609D,step,SpaceFever_Boss_Init,C,"Its speed, by round."
 07,60AB,step,SpaceFever_Boss_Init,C,The tiles of this boss.
@@ -4529,7 +4529,7 @@ bank,addr,place,label,tag,text
 07,6622,step,SpaceFever_BulletVsPlayer,C,The ship is always at line $88.
 07,6627,step,SpaceFever_BulletVsPlayer,C,"6 pixels in Y,"
 07,6633,step,SpaceFever_BulletVsPlayer,C,6 in X: the ship is lost.
-07,6649,header,SpaceFever_PlayerDieB,C,"Space Fever II (mode $07, the shooting game of PLAY): Duplicate of 6644."
+07,6649,header,SpaceFever_PlayerDieB,C,"Space Fever II (mode $07, the shooting game of PLAY): Duplicate of 6606."
 07,665F,header,SpaceFever_ShotVsBullet,C,Space Fever II: the player's shot against the enemy bullets.
 07,6662,step,SpaceFever_ShotVsBullet,C,A shot from $FC up is off the screen.
 07,666E,step,SpaceFever_ShotVsBullet,C,"8 pixels in Y,"
@@ -5377,7 +5377,7 @@ bank,addr,place,label,tag,text
 09,530C,step,UserMap_AnimateDecoSprites,C,"Four clocks, each with its own length."
 09,531E,step,UserMap_AnimateDecoSprites,C,This one is over: the next of its 4 pictures.
 09,532D,step,UserMap_AnimateDecoSprites,C,The four sprites; the second has two pictures only.
-09,5360,header,UserMap_DrawCursor,C,The planet map of the owner screens (mode $08): Sprite $6F/$71 at table 09:5293.
+09,5360,header,UserMap_DrawCursor,C,The planet map of the owner screens (mode $08): Sprite $6F/$71 at table 09:5386.
 09,5360,step,UserMap_DrawCursor,C,"The place of the planet; two pictures, 4 frames each."
 09,5392,header,UserMap_ScrollOut,C,The planet map of the owner screens (mode $08): Music $46; SCY ramp.
 09,5392,step,UserMap_ScrollOut,C,The music; the sprites go.
@@ -5406,16 +5406,16 @@ bank,addr,place,label,tag,text
 09,548C,step,HiScore_DrawScores,C,RUN!: the record is stored as 9999 - time.
 09,54A2,header,HiScore_DrawBcdByte,C,High scores: a BCD byte as two tall digits.
 09,54AD,header,HiScore_DrawTallDigit,C,High scores: one tall digit (two tiles).
-09,54BD,header,Kb_LoadGlyphSetA,C,On-screen keyboard of the owner card editor (mode $08): Loads glyph list A (09:53D3) to $8800 with Kb_LoadGlyphList.
-09,54D5,header,Kb_LoadGlyphSetB,C,On-screen keyboard of the owner card editor (mode $08): Loads glyph list B (09:53F5) to $8800 with Kb_LoadGlyphList.
-09,54ED,header,Unused_Kb_LoadGlyphSetC,C,On-screen keyboard of the owner card editor (mode $08): Loads glyph list C (09:5417) to $8800 with Kb_LoadGlyphList.
-09,5503,header,Kb_LoadGlyphList,C,"On-screen keyboard of the owner card editor (mode $08): List in HL: entry n,g = n glyphs from slot g; entry $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from 2A:$4000 + 32 x slot copied to DE; lists A / B / C at 09:53D3 / 53F5 / 5417."
+09,54BD,header,Kb_LoadGlyphSetA,C,On-screen keyboard of the owner card editor (mode $08): Loads glyph list A (09:54C6) to $8800 with Kb_LoadGlyphList.
+09,54D5,header,Kb_LoadGlyphSetB,C,On-screen keyboard of the owner card editor (mode $08): Loads glyph list B (09:54DE) to $8800 with Kb_LoadGlyphList.
+09,54ED,header,Unused_Kb_LoadGlyphSetC,C,On-screen keyboard of the owner card editor (mode $08): Loads glyph list C (09:54F6) to $8800 with Kb_LoadGlyphList.
+09,5503,header,Kb_LoadGlyphList,C,"On-screen keyboard of the owner card editor (mode $08): List in HL: entry n,g = n glyphs from slot g; entry $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from 2A:$4000 + 32 x slot copied to DE; lists A / B / C at 09:54C6 / 54DE / 54F6."
 09,5503,step,Kb_LoadGlyphList,C,0 ends the list.
 09,550D,step,Kb_LoadGlyphList,C,"Bit 7: one character, several times."
 09,5512,step,Kb_LoadGlyphList,C,The glyphs of this entry.
 09,552C,step,Kb_LoadGlyphList,C,The next entry.
 09,552F,header,Kb_GlyphOffset,C,On-screen keyboard of the owner card editor (mode $08): BC = A x 32 (byte offset of glyph slot A).
-09,553E,header,Kb_FindCharInList,C,"On-screen keyboard of the owner card editor (mode $08): A = key index ($DA3C), HL = one of the three glyph lists Kb_GlyphListA/B/C (pairs {n, slot}, $80+n = n copies of the slot, 0 ends): returns the character code of the key = slot + 1 (0 for the blank run, slot $FF); the only caller is Kb_Page0_Press (09:5BE9), which stores it in the name at $DA4D + $DA3B (C)."
+09,553E,header,Kb_FindCharInList,C,"On-screen keyboard of the owner card editor (mode $08): A = key index ($DA3C), HL = one of the three glyph lists Kb_GlyphListA/B/C (pairs {n, slot}, $80+n = n copies of the slot, 0 ends): returns the character code of the key = slot + 1 (0 for the blank run, slot $FF); the only caller is Kb_Page0_Press (09:5CA0), which stores it in the name at $DA4D + $DA3B (C)."
 09,553E,step,Kb_FindCharInList,C,"C: the key, counted from 1."
 09,5542,step,Kb_FindCharInList,C,0 ends the list: no character.
 09,5545,step,Kb_FindCharInList,C,Is the key in this entry?
@@ -5477,7 +5477,7 @@ bank,addr,place,label,tag,text
 09,5967,step,Kb_TabAnimFrame,C,"The next one; after the last, frame 0."
 09,5985,header,Kb_DrawKeyHighlight,C,Owner card keyboard: the highlight of the key under the cursor.
 09,5985,step,Kb_DrawKeyHighlight,C,The place of the key; hidden 4 frames out of 16.
-09,59A0,header,Kb_Page0_Navigate,C,On-screen keyboard of the owner card editor (mode $08): Key map tables 09:58EA / 593B / 598B.
+09,59A0,header,Kb_Page0_Navigate,C,On-screen keyboard of the owner card editor (mode $08): Key map tables 09:59AD / 59FE / 5A4E.
 09,5A9E,header,Kb_Page1_Navigate,C,"Owner card keyboard, page 1: moves the cursor."
 09,5AF6,header,Kb_Page2_Navigate,C,"Owner card keyboard, page 2: moves the cursor."
 09,5B7C,header,Kb_Page3_Navigate,C,"Owner card keyboard, page 3: moves the cursor."
@@ -5491,7 +5491,7 @@ bank,addr,place,label,tag,text
 09,5C4C,header,Kb_NavigateHorizontal,C,"On-screen keyboard of the owner card editor (mode $08): Grid step left / right: A = column, D = step limits of the row (high nibble = left step, low nibble = right step); $FFA3 bit 5 (Left) subtracts the high nibble, bit 4 (Right) adds the low nibble; returns A (C)."
 09,5C53,step,Kb_NavigateHorizontal,C,"Left: some keys are wider, the step comes from the table."
 09,5C60,step,Kb_NavigateHorizontal,C,Right: the same.
-09,5C68,header,Kb_Page0_Press,C,On-screen keyboard of the owner card editor (mode $08): A on a key; handlers via table 09:5C0E.
+09,5C68,header,Kb_Page0_Press,C,On-screen keyboard of the owner card editor (mode $08): A on a key; handlers via table 09:5CC5.
 09,5C6D,step,Kb_Page0_Press,C,"A on the control keys: next page, the three glyph sets, cursor left and right."
 09,5C96,step,Kb_Page0_Press,C,"Otherwise the key's character from the page's list, written at the cursor, which moves on (up to place 8)."
 09,5CCB,header,Kb_Page0_Press_CursorRight,C,On-screen keyboard of the owner card editor (mode $08): Keys $3E-$40 of the name page: name cursor $DA3B + 1 (sfx $21); at the ninth place the page changes (Kb_Page0_Press_ToPage1).
@@ -5612,7 +5612,7 @@ bank,addr,place,label,tag,text
 09,65A4,step,Run_PodiumSetup,C,"The chick has won: its flag, already at the top."
 09,65C3,step,Run_PodiumSetup,C,The mole has won: the same.
 09,65DD,step,Run_PodiumSetup,C,The three runners and the confetti.
-09,65EA,header,Run_DrawPodiumPlayer,C,RUN! RUN! RUN! (mode $21): Tables 09:6596.
+09,65EA,header,Run_DrawPodiumPlayer,C,RUN! RUN! RUN! (mode $21): Tables 09:6619.
 09,65EA,step,Run_DrawPodiumPlayer,C,"4 bytes per place: X, height, pose, state."
 09,6605,step,Run_DrawPodiumPlayer,C,The animation starts again.
 09,6625,header,Run_DrawPodiumChick,C,RUN!: the chick on the podium.
@@ -5638,7 +5638,7 @@ bank,addr,place,label,tag,text
 09,672E,step,Run_FlagUpConfettiDone,C,Is the Y of all 10 confetti 0?
 09,673E,header,Mode21_State0D_Unused,C,RUN! state $0D: a lone `ret`.
 09,673F,header,Mode21_State0E_Leave,C,RUN! state $0E: back to state 0.
-09,6755,header,Run_ClearRaceState,C,RUN! RUN! RUN! (mode $21): Copies 72 B from 09:66E1 to $D000.
+09,6755,header,Run_ClearRaceState,C,RUN! RUN! RUN! (mode $21): Copies 72 B from 09:6764 to $D000.
 09,67AC,header,Run_UpdatePlayer,C,"RUN!: the player's runner: speed, jumps, frames."
 09,67C2,header,Run_StumbleTick,C,"After a hurdle hit: the stumble counter counts down, holding the run counter at its value and ignoring A."
 09,67D4,header,Run_PlayerRun,C,On the ground: each A press raises the run counter by `Run_SpeedStepTbl` [counter] (smaller steps as it grows) and sets the step size from the speed level (Run_PlayerRun_Tbl67BE (Japanese ROM)); without A (and without Up) the counter falls by one a frame.
@@ -5669,10 +5669,10 @@ bank,addr,place,label,tag,text
 09,6999,step,Run_PlayerLanding,C,Only from pose $0C on; the tick step 1.
 09,69B3,step,Run_PlayerLanding,C,Pose $0C: the height falls by the table's step; below $10 the landing pose $10.
 09,69D9,step,Run_PlayerLanding,C,"Pose $12: on the ground, the run counter minus $20."
-09,6A11,header,Run_UpdateChick,C,RUN! RUN! RUN! (mode $21): Table 69AB (3 px/frame) or 69B7 (5 px/frame).
+09,6A11,header,Run_UpdateChick,C,RUN! RUN! RUN! (mode $21): Table 6A2E (3 px/frame) or 6A3A (5 px/frame).
 09,6A11,step,Run_UpdateChick,C,Every fourth race the chick is fast.
 09,6A1E,step,Run_UpdateChick,C,Its speed in this state.
-09,6A46,header,Run_UpdateMole,C,RUN! RUN! RUN! (mode $21): Table 69DF (4 px) or 69E3 (5 px).
+09,6A46,header,Run_UpdateMole,C,RUN! RUN! RUN! (mode $21): Table 6A62 (4 px) or 6A66 (5 px).
 09,6A46,step,Run_UpdateMole,C,The mole is fast once the player has led by enough.
 09,6A52,step,Run_UpdateMole,C,Its speed in this state.
 09,6A72,header,Run_HurdleCollision,C,RUN! RUN! RUN! (mode $21): 0 < x - hurdle <= 24: stumble; sound $04.
@@ -5719,7 +5719,7 @@ bank,addr,place,label,tag,text
 09,6CFE,header,Run_ConfettiRespawn,C,"RUN! RUN! RUN! (mode $21): Respawn of a confetti record: when $D048 = 2 it sets y and dy to 0 (the piece stays), else a new random x ((random & $F8) + 4) and y (random & $0F) (C)."
 09,6D05,step,Run_ConfettiRespawn,C,"A new one, near the top."
 09,6D1C,step,Run_ConfettiRespawn,C,The flag is up: no more of them.
-09,6D24,header,Run_Celebration,C,RUN! RUN! RUN! (mode $21): Requests $30 then $16; pose table 09:6CE1.
+09,6D24,header,Run_Celebration,C,RUN! RUN! RUN! (mode $21): Requests $30 then $16; pose table 09:6D64.
 09,6D2C,step,Run_Celebration,C,"12 steps, with a sound on the first"
 09,6D3A,step,Run_Celebration,C,and on the last.
 09,6D45,step,Run_Celebration,C,The height of the crown.
@@ -5751,7 +5751,7 @@ bank,addr,place,label,tag,text
 09,6F9C,step,Run_DrawRunner3,C,X is turned around.
 09,6FA8,header,Run_DrawPodiumBanner,C,"RUN! RUN! RUN! (mode $21): Draws the podium banner at x = $36, y = $40 with Run_BannerSpriteTbl and the state $D02A (Run_DrawMeta, tick step 1) (C)."
 09,6FD3,header,Run_DrawBackgroundScroll,C,RUN! RUN! RUN! (mode $21): Background scroll: $FFBC := -(camera $D020/$D021 / 2) (C).
-09,6FE4,header,Run_DrawHurdles,C,RUN! RUN! RUN! (mode $21): 12 hurdles from table 09:6F9B.
+09,6FE4,header,Run_DrawHurdles,C,RUN! RUN! RUN! (mode $21): 12 hurdles from table 09:701E.
 09,6FE4,step,Run_DrawHurdles,C,12 hurdles.
 09,6FEC,step,Run_DrawHurdles,C,"The place on the screen, at half scale."
 09,7002,step,Run_DrawHurdles,C,"Standing or fallen, by its state."
@@ -5792,7 +5792,7 @@ bank,addr,place,label,tag,text
 09,724F,step,Run_LoadCharacterGraphicsA,C,"The rest, in the next block."
 09,725A,header,Run_LoadCharacterGraphicsB,C,"RUN!: the character's graphics, set B."
 09,7271,header,Run_LoadCharacterGraphicsC,C,"RUN!: the character's graphics, set C."
-09,7288,header,Unused_Run_LoadCharacterGraphicsD,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206."
+09,7288,header,Unused_Run_LoadCharacterGraphicsD,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7271."
 09,72AA,header,Run_CharacterToGfxIndex,C,"RUN! RUN! RUN! (mode $21): Graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)."
 09,72AA,step,Run_CharacterToGfxIndex,C,Choice 2 is the Game Face;
 09,72B9,step,Run_CharacterToGfxIndex,C,"without one, the choice alternates between the two others."
@@ -6524,8 +6524,8 @@ bank,addr,place,label,tag,text
 1F,4370,header,Sfx1_IsRunning26,C,Z when the running channel-1 effect is $26; callers refuse to cut it.
 1F,437C,header,Sfx1_Init_3B_EraseAnim,C,Channel-1 sound effect init handler of $3B (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $3B: photo erase animation (EraseAnim_Run); the engine adds sfx4 06 when it ends.
 1F,4384,header,Sfx1_Step_3B_EraseAnim,C,"Channel-1 sound effect step handler of $3B (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $3B: photo erase animation (EraseAnim_Run); the engine adds sfx4 06 when it ends."
-1F,439B,header,Sfx1_Init_28_Shutter,C,"Channel-1 sound effect init handler of $28 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter sound (sure)."
-1F,43A3,header,Sfx1_Step_28_Shutter,C,"Channel-1 sound effect step handler of $28 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7845); by ear: shutter sound (sure)."
+1F,439B,header,Sfx1_Init_28_Shutter,C,"Channel-1 sound effect init handler of $28 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7849); by ear: shutter sound (sure)."
+1F,43A3,header,Sfx1_Step_28_Shutter,C,"Channel-1 sound effect step handler of $28 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $28: first of the four shutter sounds (wShutterSound = 0, list at 06:7849); by ear: shutter sound (sure)."
 1F,43C2,header,Sfx1_Init_2A_ChooseC,C,Channel-1 sound effect init handler of $2A (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2A: A in the VIEW menu; B in the animation range browse.
 1F,43CA,header,Sfx1_Step_2A_ChooseC,C,"Channel-1 sound effect step handler of $2A (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $2A: A in the VIEW menu; B in the animation range browse."
 1F,43E4,header,Sfx1_Init_24_LoopTone,C,"Channel-1 sound effect init handler of $24 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $24: no caller and no list: named by its channel and id only (no ear review); by ear: Space Fever II probably, uncertain; its neighbours 25-27 are Space Fever II; the handlers (Sfx1_Init_24_LoopTone, Sfx1_Step_24_LoopTone) make a falling tone of about 910 Hz that retriggers every 21 frames and never stops by itself (BGB, 45 s), which fits no named moment; final: no request site, in none of the six sound lists (all 64 hot-spot entries included) and never run in an organic run of the v8 corpus."
@@ -6557,8 +6557,8 @@ bank,addr,place,label,tag,text
 1F,451E,header,Sfx1_Step_1B_SpaceFeverMenuPickGame,C,"Channel-1 sound effect step handler of $1B (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $1B: Space Fever II first-wave menu: A on D.J. or BALL (Mode07_State04_PauseMenu, then state 8)."
 1F,4530,header,Sfx1_Init_16_OptionChange,C,"Channel-1 sound effect init handler of $16 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $16: A on a slide-show option, a key of the name keyboard or the animation loop count; RUN celebration (Run_Celebration)."
 1F,453D,header,Sfx1_Step_16_OptionChange,C,"Channel-1 sound effect step handler of $16 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $16: A on a slide-show option, a key of the name keyboard or the animation loop count; RUN celebration (Run_Celebration)."
-1F,4554,header,Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle,C,"Channel-1 sound effect init handler of $3C, $3D, $3E (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $3C: Space Fever II: B during play makes the ship explode (07:5623); stops the song and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II."
-1F,4569,header,Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle,C,"Channel-1 sound effect step handler of $3C, $3D, $3E (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $3C: Space Fever II: B during play makes the ship explode (07:5623); stops the song and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II."
+1F,4554,header,Sfx1_Init_3C_3D_3E_SpaceFeverPlayerDeathJingle,C,"Channel-1 sound effect init handler of $3C, $3D, $3E (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $3C: Space Fever II: B during play makes the ship explode (07:55E5); stops the song and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II."
+1F,4569,header,Sfx1_Step_3C_3D_3E_SpaceFeverPlayerDeathJingle,C,"Channel-1 sound effect step handler of $3C, $3D, $3E (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $3C: Space Fever II: B during play makes the ship explode (07:55E5); stops the song and posts sfx4 02; 3D and 3E are the same data, heard as the player death jingle; id $3D: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II; id $3E: same data as 3C, requested by nothing; by ear: player death jingle in Space Fever II."
 1F,4583,header,Sfx1_Init_17,C,Channel-1 sound effect init handler of $17 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $17: only the hot-spot sound list (#4).
 1F,4590,header,Sfx1_Step_17,C,"Channel-1 sound effect step handler of $17 (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $17: only the hot-spot sound list (#4)."
 1F,4590,step,Sfx1_Step_17,C,Not time for a step yet.
@@ -6615,13 +6615,13 @@ bank,addr,place,label,tag,text
 1F,487E,header,Sfx1_Init_12_1D_PanelOpen,C,"Channel-1 sound effect init handler of $12, $1D (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $12: a panel slides open (pen menu, palette, D.J. panel, dialogs: 8 sites); same data as 1D; id $1D: same data as 12; only the hot-spot sound list (#10)."
 1F,4890,header,Sfx1_Init_0C_SpaceFeverEnemyKill,C,Channel-1 sound effect init handler of $0C (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $0C: Space Fever II: an enemy of waves 1-3 is shot (after SpaceFever_AddScore).
 1F,48A1,header,Sfx1_Init_07_MainMenuMove,C,"Channel-1 sound effect init handler of $07 (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $07: main menu, lower page: the cursor moves between the four items (Mode00 states 04-07)."
-1F,48BB,header,Sfx1_Init_2C,C,"Channel-1 sound effect init handler of $2C (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D)."
+1F,48BB,header,Sfx1_Init_2C,C,"Channel-1 sound effect init handler of $2C (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:54F7)."
 1F,48BB,step,Sfx1_Init_2C,C,"One of four starts, by the divider: never the same sound."
 1F,48CD,step,Sfx1_Init_2C,C,"The pitch too: high half from a list, low half from the divider."
-1F,48E7,header,Sfx1_InitTail_ClearFlag,C,"Shared tail of four channel-1 init routines (callers 4973, 49C3, 4A7B, 4AA2) after Snd_Sfx_Start: clears `wSndSeqIdx` and returns."
+1F,48E7,header,Sfx1_InitTail_ClearFlag,C,"Shared tail of four channel-1 init routines (callers 4980, 49D0, 4A88, 4AAF) after Snd_Sfx_Start: clears `wSndSeqIdx` and returns."
 1F,48F9,header,Sfx1_Init_2D,C,"Channel-1 sound effect init handler of $2D (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2D: D.J. performance screen, sound effect 2 of 9."
-1F,491B,header,Sfx1_Init_2F,C,"Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure."
-1F,4928,header,Sfx1_Step_2F,C,"Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure."
+1F,491B,header,Sfx1_Init_2F,C,"Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:54F7); by ear: unsure."
+1F,4928,header,Sfx1_Step_2F,C,"Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect, until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:54F7); by ear: unsure."
 1F,4928,step,Sfx1_Step_2F,C,Not time for a step yet.
 1F,492D,step,Sfx1_Step_2F,C,The next pitch of the list.
 1F,494D,step,Sfx1_Step_2F,C,"The end of the list: again from the start, quieter."
@@ -6717,7 +6717,7 @@ bank,addr,place,label,tag,text
 1F,4EEA,header,Sfx4_Init_08_SpaceFeverPlayerDeath,C,"Channel-4 sound effect init handler of $08 (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $08: Space Fever II: the ship is hit by an enemy or a bullet (SpaceFever_PlayerDie, SpaceFever_PlayerDieB)."
 1F,4EF9,header,Sfx4_Init_02,C,"Channel-4 sound effect init handler of $02 (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $02: posted by the engine right after the song stop of sfx1 3C, 3D and 3E."
 1F,4F05,header,Sfx4_Init_0C,C,Channel-4 sound effect init handler of $0C (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $0C: only the hot-spot sound list (#28).
-1F,4F1A,header,Sfx4_Init_03,C,Channel-4 sound effect init handler of $03 (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26 ends.
+1F,4F1A,header,Sfx4_Init_03,C,Channel-4 sound effect init handler of $03 (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $03: fourth of the four shutter sounds (list at 06:7849); the engine also posts it when sfx1 26 ends.
 1F,4F1A,step,Sfx4_Init_03,C,The volume and the length.
 1F,4F22,step,Sfx4_Init_03,C,"One of 8 noises, by the divider."
 1F,4F39,header,Sfx4_Init_10,C,Channel-4 sound effect init handler of $10 (the init table at `Sfx4_InitTbl`): starts the effect: its registers and counters. Id $10: only the hot-spot sound list (#32).
@@ -6763,12 +6763,12 @@ bank,addr,place,label,tag,text
 1F,50C9,step,Sfx3_Step_01_MainMenuShoot,C,22 frames.
 1F,50D3,step,Sfx3_Step_01_MainMenuShoot,C,"From frame 5 the pitch rises, by 6 a frame."
 1F,50E2,header,Sfx3_Init_01_MainMenuShoot,C,Channel-3 sound effect init handler of $01 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $01: main menu: the cursor goes to SHOOT (Mode00_State01_Item0_Shoot); also hot-spot sound list (#21).
-1F,50F5,header,Sfx3_Step_05_0A,C,"Channel-3 sound effect step handler of $05, $0A (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
+1F,50F5,header,Sfx3_Step_05_0A,C,"Channel-3 sound effect step handler of $05, $0A (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7849); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
 1F,50F5,step,Sfx3_Step_05_0A,C,24 frames.
 1F,50FE,step,Sfx3_Step_05_0A,C,"From frame 4 the pitch falls, by 6 a frame."
-1F,510D,header,Sfx3_Init_05_0A,C,"Channel-3 sound effect init handler of $05, $0A (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
-1F,5120,header,Sfx3_Init_06,C,Channel-3 sound effect init handler of $06 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
-1F,5132,header,Sfx3_Step_06,C,"Channel-3 sound effect step handler of $06 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24)."
+1F,510D,header,Sfx3_Init_05_0A,C,"Channel-3 sound effect init handler of $05, $0A (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $05: third of the four shutter sounds (list at 06:7849); same data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing."
+1F,5120,header,Sfx3_Init_06,C,Channel-3 sound effect init handler of $06 (the init table at `Sfx3_InitTbl`): starts the effect: its registers and counters. Id $06: second of the four shutter sounds (list at 06:7849); also hot-spot sound list (#24).
+1F,5132,header,Sfx3_Step_06,C,"Channel-3 sound effect step handler of $06 (the step table at `Sfx3_StepTbl`): runs one frame of the effect, until it stops. Id $06: second of the four shutter sounds (list at 06:7849); also hot-spot sound list (#24)."
 1F,5132,step,Sfx3_Step_06,C,"A turn at frame 10, the end at frame 34."
 1F,513F,step,Sfx3_Step_06,C,Before the turn or after it?
 1F,5143,step,Sfx3_Step_06,C,"Down by 4 a frame,"
@@ -6936,7 +6936,7 @@ bank,addr,place,label,tag,text
 00,2902,step,Img_ReduceAlternateLinePairs,C,"In ROM: its bank, the old one kept."
 00,2911,step,Img_ReduceAlternateLinePairs,C,In the save RAM. The carry remembers which it was.
 00,2915,step,Img_ReduceAlternateLinePairs,C,7 rows of tiles.
-02,79C9,header,OamList_B02_6F16_77,C,OAM list 77 of the table 6E4B; C: entry of the same word table as the Japanese name (structure).
+02,79C9,header,OamList_B02_6F16_77,C,OAM list 77 of the table 6F16; C: entry of the same word table as the Japanese name (structure).
 03,4F1B,step,Mode12_State15_SaveDialogWait,C,"A or B, kept for the next state."
 03,4F23,step,Mode12_State15_SaveDialogWait,C,Each has its sound.
 03,4FA3,step,Mode12_State18_ExitDialogWait,C,"A or B, kept for the next state."
@@ -7014,21 +7014,21 @@ bank,addr,place,label,tag,text
 0B,6A66,header,Sgb_MaskEnPackets,C,MASK_EN freeze $B9 $01 (6A66) and cancel $B9 $00 (6A76).
 0C,68D0,header,Gfx_0C_68D0_AnimEdLabelStrips,C,Animation-editor label strips: read by Mode12_State17_ExitDialogOpen (960 bytes; mode $12 is the animation editor) and AnimEd_LoadMenuTiles (198).
 0C,6FA0,header,Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen,C,"Tiles of the animation editor's SORT popup (mode $12 state $1D): 656 bytes to $8570 (`Mode12_State1D_SortDialogOpen`); drawn from the bytes, the words CANCEL, Normal and Shuffle. The bytes differ from the Japanese ones."
-0C,7E00,header,Gfx_0C_7E00_Album_LoadNumeralTile,C,"Numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux."
+0C,7E00,header,Gfx_0C_7E00_Album_LoadNumeralTile,C,"Numeral table: Album_LoadNumeralTile (04:6F2C) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux."
 0D,5D00,header,Gfx_0D_5D00_MsgStrip,C,"Entry 13 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 13 of this build's table points here."
 0F,5C0F,header,Gfx_0F_5C0F_UserMap_LoadPlanetTiles,C,"Part of the planet tiles of the USER map (`UserMap_LoadPlanetTiles`): no copy starts here, but its first 16 bytes were seen in VRAM in BGB (menu walk node U02, `tools/jp/guide_nodes.py`)."
 0F,5C80,header,Gfx_0F_5C80_UserMap_LoadPlanetTiles,C,Tiles of the USER planet map: 640 bytes to $8500 (`UserMap_LoadPlanetTiles`). The bytes differ from the Japanese ones.
 10,7400,header,Gfx_10_7400_DjTitle_LoadNumeralTile,C,"Numeral table: DjTitle_LoadNumeralTile (05:423A) copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540 (the next asset starts there); were Gfx_10_7420_..._Aux, TileGap_10_74A0 and Gfx_10_74A3_Unref."
-10,78B8,header,Gfx_10_78B8_DjPrintFont_Tiles2Bto2C,C,"Tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
-10,7908,header,Gfx_10_7908_DjPrintFont_Tiles30to3F,C,"Tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
-10,7AA0,header,Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C,C,"Tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
-10,7BA0,header,Gfx_10_7BA0_DjPrintFont_Tiles5Ato5B,C,"Tiles 5A-5B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
-10,7D52,header,Gfx_10_7D52_DjPrintFont_Tiles75to8B,C,"Tiles 75-8B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
-10,7F00,header,Gfx_10_7F00_DjPrintFont_Tiles90to9B,C,"Tiles 90-9B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
-11,5800,header,Unused_TCRF_HandNewspaperFrames_Gfx,I,"Nine sprite frames of a hand flipping a newspaper (TCRF B16, Unused Graphic Bank 11): 25 tiles per frame in 512-byte slots at 11:5800 + $200*j (j 0-8, the last one cut at 11:693F); arranged by OAM list $BA (OamList_B01_4000_BA, 01:5504, 5 x 5 sprites 40 x 40 px, attr $10, tile T of slot j = 11:5800+$200*j+16*(T-$50)); frames 0 1 3 7 8 equal the TCRF picture pixel for pixel, frames 5 and 6 within 3 px (frame 2 has an extra top row there, frame 4 is clipped and lacks its bottom tile row), and every non-blank cell of that picture is a tile of this span; read only in forced runs; no code that draws list $BA or loads these slots was found; yes (confirmed: ""11:5700 is exactly the TCRF image with the tiles reorganised""; the picture is a hand-made assembly of these tiles, README 16.24); evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
+10,78B8,header,Gfx_10_78B8_DjPrintFont_Tiles2Bto2C,C,"Tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
+10,7908,header,Gfx_10_7908_DjPrintFont_Tiles30to3F,C,"Tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
+10,7AA0,header,Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C,C,"Tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
+10,7BA0,header,Gfx_10_7BA0_DjPrintFont_Tiles5Ato5B,C,"Tiles 5A-5B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
+10,7D52,header,Gfx_10_7D52_DjPrintFont_Tiles75to8B,C,"Tiles 75-8B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
+10,7F00,header,Gfx_10_7F00_DjPrintFont_Tiles90to9B,C,"Tiles 90-9B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
+11,5800,header,Unused_TCRF_HandNewspaperFrames_Gfx,I,"Nine sprite frames of a hand flipping a newspaper (TCRF B16, Unused Graphic Bank 11): 25 tiles per frame in 512-byte slots at 11:5800 + $200*j (j 0-8, the last one cut at 11:693F); arranged by OAM list $BA (OamList_B01_4000_BA, 01:54E4, 5 x 5 sprites 40 x 40 px, attr $10, tile T of slot j = 11:5800+$200*j+16*(T-$50)); frames 0 1 3 7 8 equal the TCRF picture pixel for pixel, frames 5 and 6 within 3 px (frame 2 has an extra top row there, frame 4 is clipped and lacks its bottom tile row), and every non-blank cell of that picture is a tile of this span; read only in forced runs; no code that draws list $BA or loads these slots was found; yes (confirmed: ""11:5700 is exactly the TCRF image with the tiles reorganised""; the picture is a hand-made assembly of these tiles, README 16.24); evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
 12,7800,header,Gfx_12_7800_Mode03_State00_Init,C,"Tiles of the HOT-SPOT / COMPOSE menu (mode $03, Mario in a kart in this build): 1,920 bytes to $8800 (`Mode03_State00_Init`). The bytes differ from the Japanese ones, whose screen has another picture (docs §16.2)."
 13,6E00,header,Gfx_13_6E00_Icon04_44DC,C,"Entry 6 of the {lo,hi,bank} table 04:44DC, 256 bytes each (constant pitch); C: entry 6 of this build's table points here."
-14,4554,header,Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr,C,"Tiles 85 (from its 5th byte) to 258 of the same unreferenced screen (tile set 14:4000, map 23:5CC0). Only reader seen: the thumbnail reducer (nibble expander 00:289C) from the stray pointer 14:4554 (bytes 54 45 54 at 02:527B = AlbumB_SlotTbl[33], past its 30 entries; bank $54 = $14 on the 6-bit mapper), which is why the read starts 4 bytes into a tile; the display tracker sees the bytes reach the screen only as that reducer's thumbnail. Re-checked: the visible 20 x 18 cells of map 23:5CC0 use 160 distinct ids from 85 to 244 (270 cells), all inside this span (tile 85 starts at 14:4550), so the span is the tail of the 14:4000 tile set that the map indexes (I, like 14:4000; the screen itself was identified by eye).; read in the organic runs of the core emulator."
+14,4554,header,Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr,C,"Tiles 85 (from its 5th byte) to 258 of the same unreferenced screen (tile set 14:4000, map 23:5CC0). Only reader seen: the thumbnail reducer (nibble expander 00:299E) from the stray pointer 14:4554 (bytes 54 45 54 at 02:52C6 = AlbumB_SlotTbl[33], past its 30 entries; bank $54 = $14 on the 6-bit mapper), which is why the read starts 4 bytes into a tile; the display tracker sees the bytes reach the screen only as that reducer's thumbnail. Re-checked: the visible 20 x 18 cells of map 23:5CC0 use 160 distinct ids from 85 to 244 (270 cells), all inside this span (tile 85 starts at 14:4550), so the span is the tail of the 14:4000 tile set that the map indexes (I, like 14:4000; the screen itself was identified by eye).; read in the organic runs of the core emulator."
 14,7F00,header,Gfx_14_7F00_Mode10_State02_Setup,C,"Tiles of PAINT (mode $10): 160 bytes to $8500 (`Mode10_State02_Setup`); I, read from the tiles: the pen tips and the cursor."
 15,7B00,header,Gfx_15_7B00_Mode0E_State0A_ExchangeSetupB,C,"The blocks on both sides are T_UI (layout kinds) and the reader is Mode0E_State0A_ExchangeSetupB: taken as part of the same asset; not seen in the BGB menu walk; L3 shared: read here by Mode0E_State0A_ExchangeSetupB (132), Mode0E_State06_ExchangeSetup (68); the name gives one consumer (read sites of the interrupt-safe coverage replay, bytes read per routine)."
 17,4BE0,header,Gfx_17_4BE0_Shoot_DrawTimerMinutes,C,"One tile to $8A90 (`Shoot_DrawTimerMinutes`): the unit of the timer's minutes, drawn from the bytes an 'm'. The bytes differ from the Japanese ones."
@@ -7048,9 +7048,9 @@ bank,addr,place,label,tag,text
 1C,4E39,header,Gfx_1C_4E39_Mode01_State03,C,"Part of the tiles of mode $01 state 3: no copy starts here, but its first 16 bytes were seen in VRAM in BGB (menu walk node H00, `tools/jp/guide_nodes.py`)."
 1C,4F60,header,Gfx_1C_4F60_Mode1A_State02_Setup,C,"Tiles of the HOT-SPOT photo picker (mode $1A state 2, 'select photo.'): 448 bytes to $8900 (`Mode1A_State02_Setup`); also inside record 2 of page 1 of `Parlor_PageTbl` (1C:4800 + $0800 -> $8800). The bytes differ from the Japanese ones."
 1D,5D00,header,Gfx_1D_5D00_Mode20_State02_GameSetup,C,"Tiles of BALL (mode $20): 3,456 bytes to $8000 (`Mode20_State02_GameSetup`); `Parlor_PageTbl` points into it too (+ $E00)."
-1D,6D11,header,Gfx_1D_6D11_Parlor_Page0,C,"Inside record 1 of page 0 (1D:6B00 +$0800 -> $9000, VRAM $9211 onward) of Parlor_PageTbl (04:7436), loaded by Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile data by its look (I); L3 module: read here by Parlor_LoadPage (2682), of the module its name gives (read sites, bytes per routine)."
-1D,7631,header,Gfx_1D_7631_Parlor_Page0,C,"Inside record 2 of page 0 (1D:7300 +$0800 -> $8800, VRAM $8B31 onward) of Parlor_PageTbl (04:7436), loaded by Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile data by its look (I)."
-1D,7F40,header,Src_1D_7F40_Tbl539D_20,C,"Target 20 of the {lo,hi,bank} table 04:539D.; C from the code: target 20 of the stamp-category icon table 04:539D (Stamp_CatIconSrcTbl2); L3 same: the readers here (Stamp_CatIconSrcTbl2) are the readers of the same name in the Japanese listing."
+1D,6D11,header,Gfx_1D_6D11_Parlor_Page0,C,"Inside record 1 of page 0 (1D:6B00 +$0800 -> $9000, VRAM $9211 onward) of Parlor_PageTbl (04:73E2), loaded by Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile data by its look (I); L3 module: read here by Parlor_LoadPage (2682), of the module its name gives (read sites, bytes per routine)."
+1D,7631,header,Gfx_1D_7631_Parlor_Page0,C,"Inside record 2 of page 0 (1D:7300 +$0800 -> $8800, VRAM $8B31 onward) of Parlor_PageTbl (04:73E2), loaded by Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile data by its look (I)."
+1D,7F40,header,Src_1D_7F40_Tbl539D_20,C,"Target 20 of the {lo,hi,bank} table 04:5391.; C from the code: target 20 of the stamp-category icon table 04:5391 (Stamp_CatIconSrcTbl2); L3 same: the readers here (Stamp_CatIconSrcTbl2) are the readers of the same name in the Japanese listing."
 1E,6620,header,Unused_TCRF_CannotCombineSamePicture_Gfx,I,"TCRF unused graphic ""cannot combine the same picture"" (prohibition sign + the two lines of Japanese text): exact match of the TCRF image, 56 of 56 tiles (the first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never on screen in any replay and never read in an organic run (README 16.24); C: the 848 bytes of the Japanese type row are equal here (the change is after the block); evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
 1E,7800,header,Gfx_1E_7800_SaveDialog_Substate3_ExitInit,C,"Tiles of the EXIT? dialog: 1,264 bytes to $8B00 (`SaveDialog_Substate3_ExitInit`); drawn from the bytes, EXIT? with circled-A YES and circled-B NO. The bytes differ from the Japanese ones."
 1E,7D00,header,Gfx_1E_7D00_Unref,I,"Tile data that no code points to directly. Drawn from the bytes: the tops of a circled A and a circled B, and two other round glyphs. Evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
@@ -7060,19 +7060,19 @@ bank,addr,place,label,tag,text
 21,5870,header,Gfx_21_5870_CommentCard_DrawCopyBadge_Far,C,"224 bytes to $92B0 (`CommentCard_DrawCopyBadge_Far`, 09:4755: the copy badge of the comment card); `Parlor_PageTbl` points into it too (+ $190)."
 21,65C0,header,Gfx_21_65C0_SaveDialog_Substate0_Init,C,"Tiles of the SAVE? dialog: 1,264 bytes to $8B00 (`SaveDialog_Substate0_Init`); drawn from the bytes, SAVE? with circled-A YES and circled-B NO. Also inside record 2 of page 2 of `Parlor_PageTbl` (21:6200 + $0800 -> $8800). The bytes differ from the Japanese ones."
 21,6AC7,header,Gfx_21_6AC7_Unref,I,"Tile data that no code points to directly. Evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
-21,7BC0,header,Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4,C,Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4EBB) and WildFramePicker_AnimateIcon (08:5262) copy 16 bytes with Mem_CopyFromBank (copy site 08:4ECF) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0.
+21,7BC0,header,Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4,C,Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4F05) and WildFramePicker_AnimateIcon (08:52AC) copy 16 bytes with Mem_CopyFromBank (copy site 08:4F19) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0.
 22,6AB0,header,Gfx_22_6AB0_Mode11_State02_Setup,C,One tile (16 bytes) to $8500 for STAMP (`Mode11_State02_Setup`).
 23,4B00,header,Map_23_4B00_FillRows_Unref,I,"448 bytes = 14 map rows of $BF and $00, right after the map 23:48C0 that mode $13 copies to $9800; in this build no code copies 23:4B00 (the Japanese Mode13_State02_Start did, to $9920); nothing in the code points to it (no instruction operand with its address after a load of its bank, no table word, no copy whose range covers it); was Map_23_4B00_Mode13_State02_Start; evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
 23,5350,header,Gfx_23_5350_Mode16_State08_StartShoot,C,Tiles for SHUTTERBUG's start of a shot (mode $16 state 8): 320 bytes to $8600 (`Mode16_State08_StartShoot`); the same reader as the Japanese block of this name.
 23,60C0,header,Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog,C,"Tiles of the hot-spot editor's change-or-delete dialog (mode $1A state 9): 1,024 bytes to $8B00 (`Mode1A_State09_ChangeOrDeleteDialog`); drawn from the bytes, DELETE, YES and NO among them."
-26,7BC0,header,Gfx_26_7BC0_Album_LoadNumeralTileB,C,Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here is paired by the port with a Japanese operand pointing to the Japanese block.
+26,7BC0,header,Gfx_26_7BC0_Album_LoadNumeralTileB,C,Numeral table: Album_LoadNumeralTileB (04:7CCD) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here is paired by the port with a Japanese operand pointing to the Japanese block.
 27,7DB0,header,Map_27_7DB0_Mode1F_State08_EditPagesSetup,C,The page tabs of the D.J. edit pages: 192 bytes (6 map rows) to the window map $9C00 (`Mode1F_State08_EditPagesSetup`). The 192 bytes are the Japanese ones (the change is after the block).
-28,6080,header,Gfx_28_6080_MsgStripB,C,"Entry 14 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch)."
+28,6080,header,Gfx_28_6080_MsgStripB,C,"Entry 14 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch)."
 29,7D64,header,DjPresetTune2_29_7D64,C,"Entry 2 of Dj_PresetTuneTbl (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they moved to the end of the bank, after the stock faces."
-2A,4000,header,Sheet_MiscellaneousStampsJpn_2A_4000,C,"Spriter's Resource sheet ""Miscellaneous - Stamps (JPN)"", 226 tiles | start of the 256-slot glyph font table: slot k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5424 / 09:4802); the $6000 table is the small-kana one."
-2A,44D4,header,Gfx_2A_44D4_FontSlot26,C,"6 bytes inside slot $26 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by no Kb_LoadGlyphList list (A, B, C) names it: it is read through Glyph_LoadFromCharCode (09:4802, char code = slot + 1); content pixel data (the Spriters sheet match stops short of it)."
-2A,4A23,header,Gfx_2A_4A23_FontSlot51,C,"23 bytes inside slot $51 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417); content pixel data (the Spriters sheet match stops short of it)."
-2A,4A4E,header,Gfx_2A_4A4E_FontSlot52,C,"12 bytes inside slot $52 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:53D3 / 53F5 / 5417); content pixel data (the Spriters sheet match stops short of it)."
+2A,4000,header,Sheet_MiscellaneousStampsJpn_2A_4000,C,"Spriter's Resource sheet ""Miscellaneous - Stamps (JPN)"", 226 tiles | start of the 256-slot glyph font table: slot k at $4000 + 32 k, read by Kb_LoadGlyphList (index) and Glyph_LoadFromCharCode (code - 1) (C, 09:5503 / 09:4806); the $6000 table is the small-kana one."
+2A,44D4,header,Gfx_2A_44D4_FontSlot26,C,"6 bytes inside slot $26 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by no Kb_LoadGlyphList list (A, B, C) names it: it is read through Glyph_LoadFromCharCode (09:4806, char code = slot + 1); content pixel data (the Spriters sheet match stops short of it)."
+2A,4A23,header,Gfx_2A_4A23_FontSlot51,C,"23 bytes inside slot $51 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:54C6 / 54DE / 54F6); content pixel data (the Spriters sheet match stops short of it)."
+2A,4A4E,header,Gfx_2A_4A4E_FontSlot52,C,"12 bytes inside slot $52 of the glyph font at 2A:4000 (32 B = 2 tiles per glyph, address = $4000 + 32 x slot); every byte is read in the organic coverage runs, by Kb_LoadGlyphList (glyph set A, lists at 09:54C6 / 54DE / 54F6); content pixel data (the Spriters sheet match stops short of it)."
 2A,5401,header,Font_2A_5401_Glyphs_z_MidDot,C,Glyph font 2A:4000 (32 B = an 8 x 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: z and the start of a middle dot (the Japanese name described the katakana slot).
 2A,5430,header,Font_2A_5430_Glyphs_MidDot_Tilde,C,"Glyph font 2A:4000 (32 B = an 8 x 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: middle dot, start of ~ (the Japanese name described the katakana slot)."
 2A,5452,header,Font_2A_5452_Glyphs_Tilde_Phone,C,Glyph font 2A:4000 (32 B = an 8 x 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: ~ and the start of a telephone icon (the Japanese name described the katakana slot).
@@ -7083,13 +7083,13 @@ bank,addr,place,label,tag,text
 2A,58C2,header,Gfx_2A_58C2_Kb_LoadGlyphList,C,"Part of the glyph font that `Kb_LoadGlyphList` copies: no copy starts here, but its first 16 bytes were seen in VRAM in BGB (menu walk node U11, `tools/jp/guide_nodes.py`)."
 2A,58D6,header,Font_2A_58D6_Glyphs_Quote_At,C,"Glyph font 2A:4000 (32 B = an 8 x 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: "", start of @ (the Japanese name described the katakana slot)."
 2A,58F6,header,Font_2A_58F6_Glyph_At_Part,C,Glyph font 2A:4000 (32 B = an 8 x 16 glyph); in this build the Japanese katakana area 2A:4A60-5909 holds the Latin set drawn on roms/jp_rev_a/experiments/l3_by_eye/font_2A_4A60_jp_vs_intl.png: end of @ (the Japanese name described the katakana slot).
-2A,5DBE,header,Font_2A_5DBE_GlyphsEEtoF3,C,"Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27), codes $EE, $EF, $F0, $F1, $F2, $F3 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters."
-2A,5E62,header,Font_2A_5E62_GlyphF4,C,"Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27), codes $F4 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters."
-2A,5E84,header,Font_2A_5E84_GlyphF5,C,"Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4802, BGB glyph rule, README 16.27), codes $F5 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters."
+2A,5DBE,header,Font_2A_5DBE_GlyphsEEtoF3,C,"Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README 16.27), codes $EE, $EF, $F0, $F1, $F2, $F3 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters."
+2A,5E62,header,Font_2A_5E62_GlyphF4,C,"Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README 16.27), codes $F4 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters."
+2A,5E84,header,Font_2A_5E84_GlyphF5,C,"Tiles of the small kana / ASCII font (voiced and semi-voiced kana variants among them). glyph bytes of the name / comment font: code c is at 2A:4000 + (c-1) x 32 (Glyph_LoadFromCharCode 09:4806, BGB glyph rule, README 16.27), codes $F5 of roms/jp_rev_a/disasm/charset_jp.csv; no organic run typed these characters."
 2F,7000,header,StampCat10_11_Digits_Gfx,C,"Stamp categories 10 and 11 (same graphics, different mask fill): digits 0-9 and kanji numerals, 20 items x $40 B."
-34,7A40,header,Border08_Map,C,Entry 8 of Border_SrcTbl (08:511F).
-35,7A40,header,Border17_Map,C,Entry 17 of Border_SrcTbl (08:511F).
-3E,7E00,header,Border18_Map,C,Entry 18 of Border_SrcTbl (08:511F); C: entry 18 of Border_SrcTbl points here.
+34,7A40,header,Border08_Map,C,Entry 8 of Border_SrcTbl (08:5169).
+35,7A40,header,Border17_Map,C,Entry 17 of Border_SrcTbl (08:5169).
+3E,7E00,header,Border18_Map,C,Entry 18 of Border_SrcTbl (08:5169); C: entry 18 of Border_SrcTbl points here.
 3F,7280,header,Map_3F_7280_Mode19_State00_CopyrightScreens,C,"The map that mode $19 copies to $9800 in states 0, 1 and 2 (1,024 bytes; the title screen: Game Boy camera, Mario, Nintendo)."
 3F,7700,header,Gfx_3F_7700_Mode0C_State02_Setup,C,"Tiles of VIEW's hot-spot photo picker (mode $0C state 2, 'view which photo?'): 496 bytes to $8E00 (`Mode0C_State02_Setup`); drawn from the bytes, HOT-SPOT among them."
 3F,7D00,header,Map_3F_7D00_Mode0C_State02_Setup,C,The map of the same screen: 576 bytes (18 rows) to $9800 (`Mode0C_State02_Setup`).

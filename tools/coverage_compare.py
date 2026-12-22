@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Old runs against new runs of one ROM (ROADMAP item 14): which traced code only one of them executed, routine by routine.
+"""Old runs against new runs of one ROM (docs §13.9): which traced code only one of them executed, routine by routine.
 
-  tools/coverage_compare.py TAG OLD.npz NEW.npz [--out roms/<folder>/trace/coverage_compare_<tag>.csv]
+  tools/coverage_compare.py TAG OLD.npz[,OLD2.npz...] NEW.npz [--out roms/<folder>/trace/coverage_compare_<tag>.csv]
 
 OLD: the merged runs before (the old synthetic picture, each ROM's own recipe); NEW: the one recipe with the sensor model
 (coverage/tools/rerun_rom.py + tools/sensor_model_scenarios.py). Counts the code bytes of the static trace executed by each (every run: key ex of OLD, fex of
@@ -19,9 +19,9 @@ def flat(b, ad): return ad if b == 0 and ad < 0x4000 else b * 0x4000 + (ad - 0x4
 tr = json.load(open(os.path.join(R, 'trace', 'trace_%s.json' % t)))
 code = np.zeros(1 << 20, bool)
 for k, n in tr['code'].items():
-    b, ad = (int(x, 16) for x in k.split(':')); o = flat(b, ad); code[o:o + max(1, n)] = True
-zo, zn = np.load(a.old), np.load(a.new)
-O = zo['ex'] != 0; N = (zn['fex'] if 'fex' in zn.files else zn['ex']) != 0          # every run, forced ones included (a recipe file: fex)
+    b, ad = (int(x, 16) for x in k.split(':')); o = flat(b, ad); code[o:o + max(0, n)] = True
+olds = [np.load(f) for f in a.old.split(',')]; zo, zn = olds[0], np.load(a.new)
+O = np.any([z['ex'] != 0 for z in olds], axis=0); N = (zn['fex'] if 'fex' in zn.files else zn['ex']) != 0          # every run, forced ones included (a recipe file: fex)
 Oo = (zo['oex'] if 'oex' in zo.files else None); No = zn['ex'] != 0 if 'fex' in zn.files else (zn['oex'] != 0 if 'oex' in zn.files else None)   # joypad and SRAM only
 both, oo, nn = (code & O & N).sum(), (code & O & ~N).sum(), (code & N & ~O).sum()
 labs = sorted(((int(r['bank'], 16), int(r['addr'], 16), r['name']) for r in csv.DictReader(open(os.path.join(R, 'disasm', 'sym_names_%s.csv' % t))) if r['name'] != '-'), key=lambda x: flat(x[0], x[1]))

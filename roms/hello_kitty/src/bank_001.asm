@@ -2095,7 +2095,7 @@ Script_01_5074_Mode0F_FifteenPuzzle_State05::
 ; Listed in: Script_01_5074_Mode0F_FifteenPuzzle_State05
 ; ================================================================================================================
 ; C: script callback: Puzzle15_SetMapPtrPrev and the cell of Puzzle15_CellAddrPrev; runs on its screen in the core
-; replays (port/entry_modes_kitty.csv)
+; replays (trace/entry_modes_kitty.csv)
 Puzzle15_ScriptSetMapPtrPrev::
     ; The cell that moves: its place on the map,
     push hl                                       ; $508A
@@ -2645,7 +2645,7 @@ Script_01_524A_Mode11_StrawberryChannel_State08::
 ; Listed in: Script_01_5443_Menu_ScriptOnItemChange
 ; ================================================================================================================
 ; C: when $D8F4 differs from hFFEA: hFFEA = $D8F4 and the script 01:5443 is started (00:2263); runs on its screen in
-; the core replays (port/entry_modes_kitty.csv)
+; the core replays (trace/entry_modes_kitty.csv)
 Menu_ScriptOnItemChange::
     ld hl, hRecordBook_GetReceivedX11_FFEA        ; $5434
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $5437
@@ -2763,7 +2763,7 @@ NameCard_ScriptStepRight::
 ; Listed in: Script_01_54FE_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $D800 = $40, hFFEA-hFFEB from NameCard_LoadBackgroundTiles with $D934: start of a page turn;
-; runs on its screen in the core replays (port/entry_modes_kitty.csv)
+; runs on its screen in the core replays (trace/entry_modes_kitty.csv)
 NameCard_ScriptStartRight::
     ; Where the turn starts.
     push hl                                       ; $54BD
@@ -2796,7 +2796,7 @@ NameCard_ScriptStartRight::
 ; Listed in: Script_01_54FE_Mode0A_NameCard_State03
 ; ================================================================================================================
 ; C: script callback: $D800 + $20, then 00:0BBB with [$D800] + $A0 and the address in hFFEA; runs on its screen in the
-; core replays (port/entry_modes_kitty.csv)
+; core replays (trace/entry_modes_kitty.csv)
 NameCard_ScriptDrawStep::
     ; One column of tiles further right.
     push hl                                       ; $54D7
@@ -2969,7 +2969,7 @@ NameCard_ScriptStepLeft::
 ; Writes: hRecordBook_CountHundreds_FFEB, hRecordBook_GetReceivedX11_FFEA, wDoodleFromShutterbug
 ; Listed in: Script_01_55E8_Mode0A_NameCard_State03
 ; ================================================================================================================
-; C: as 01:54BD with $D800 = $C0; runs on its screen in the core replays (port/entry_modes_kitty.csv)
+; C: as 01:54BD with $D800 = $C0; runs on its screen in the core replays (trace/entry_modes_kitty.csv)
 NameCard_ScriptStartLeft::
     ; Where the turn starts.
     push hl                                       ; $55A7
@@ -3000,7 +3000,7 @@ NameCard_ScriptStartLeft::
 ; Writes: wDoodleFromShutterbug
 ; Listed in: Script_01_55E8_Mode0A_NameCard_State03
 ; ================================================================================================================
-; C: as 01:54D7 subtracting; runs on its screen in the core replays (port/entry_modes_kitty.csv)
+; C: as 01:54D7 subtracting; runs on its screen in the core replays (trace/entry_modes_kitty.csv)
 NameCard_ScriptDrawStepLeft::
     ; One column of tiles further left.
     push hl                                       ; $55C1
@@ -4496,7 +4496,7 @@ Number_DrawTallDigit::
 ; Writes: wPrintSrcTable
 ; ================================================================================================================
 ; C: the 3-byte record [$D935] of 01:687D into $D386 / $D38A (the records read by TakePhotos_DrawRows*); runs on its
-; screen in the core replays (port/entry_modes_kitty.csv)
+; screen in the core replays (trace/entry_modes_kitty.csv)
 PrintFrame_Select::
     ; 3 bytes per frame: address and bank.
     ld a, [wPrintFrame_Next_D935]                 ; $684C
@@ -4555,7 +4555,7 @@ PrintFrame_Select_Tbl687D::
 ; Calls: Vram_CopyHBlankFar
 ; Address taken by: Mode06_State02, PrintFrame_Next, PrintFrame_Prev, PrintFrame_Show, Printing_ObjFrameTiles
 ; ================================================================================================================
-; C: tiles of the record A of 01:687D into $9000; runs on its screen in the core replays (port/entry_modes_kitty.csv)
+; C: tiles of the record A of 01:687D into $9000; runs on its screen in the core replays (trace/entry_modes_kitty.csv)
 PrintFrame_LoadTiles::
     ; 3 bytes per frame: address and bank.
     ld c, a                                       ; $688F
@@ -4603,7 +4603,7 @@ PrintFrame_LoadTiles::
 ; Calls: Vram_CopyHBlankFar
 ; Address taken by: Mode06_State0F
 ; ================================================================================================================
-; C: the record A of 01:687D + $3C0; runs on its screen in the core replays (port/entry_modes_kitty.csv)
+; C: the record A of 01:687D + $3C0; runs on its screen in the core replays (trace/entry_modes_kitty.csv)
 PrintFrame_LoadPart::
     ld c, a                                       ; $68CE
     sla a                                         ; $68CF
@@ -4800,7 +4800,7 @@ jr_001_6990:
 ; Writes: wPrint_SetFrameSide_D3F6, wPrint_StreamFromD3F4, wPrint_StreamFromD3F4_D3F5
 ; ================================================================================================================
 ; C: the pointer [$D98B] of 01:69DD: $230 bytes into $CBB0; runs on its screen in the core replays
-; (port/entry_modes_kitty.csv)
+; (trace/entry_modes_kitty.csv)
 Print_LoadItemPicture::
     ; The picture of this item.
     ld a, [wPrint_LoadItemPicture_D98B]           ; $6991

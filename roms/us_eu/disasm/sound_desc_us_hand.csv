@@ -1,0 +1,8 @@
+channel,id,desc
+music,13,RUN! RUN! RUN!: pick a character (Mode21_State00_Init; the Japanese ROM plays song 3C there); also slide-show player list (#4); also hot-spot sound list (#36: song 4 of the hot-spot sound picker)
+music,3C,"in no code path: only the slide-show player list (#28); also hot-spot sound list (#60: song 28 of the hot-spot sound picker). The name is the one of the Japanese ROM, whose RUN! character screen plays it; here that screen plays song 13"
+music,1E,"same data as song 01; only the slide-show player list (#15); entry #47 of the hot-spot sound list, which holds this song in the Japanese ROM, holds song 2D here"
+music,2D,"BALL in-game music, second pick of the list at 05:77F2; also hot-spot sound list (#47: song 15 of the hot-spot sound picker, song 1E in the Japanese ROM); by ear: ""Ball BGM"" (sure)"
+sfx3,08,"A in the dialogs: hot-spot editor delete dialog, A on the first choice (Mode1A_State0A_DeleteDialog), and, in this build, A in the save / exit dialogs of the animation editor (Mode12 states 15 and 18), of the D.J. (Mode1F states 06 and 07) and of SaveDialog"
+sfx3,09,"B in the dialogs: hot-spot editor delete dialog, A on the second choice, and, in this build, B in the save / exit dialogs of the animation editor (Mode12 states 15 and 18), of the D.J. (Mode1F states 06 and 07) and of SaveDialog"
+sfx4,12,slide-show player: Up and Down change the tune (Mode13_State01_MusicSelect)

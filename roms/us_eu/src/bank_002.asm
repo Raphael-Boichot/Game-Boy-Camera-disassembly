@@ -3214,7 +3214,7 @@ jr_002_4c74:
 ; Writes: hFarcallAArg
 ; Takes the address of: wPhotoCount, wPhotoImage
 ; ================================================================================================================
-; C: A = photo number: copies its image to $C000; numbers >= $1E are built-in images from bank $36 / table 02:5218; C:
+; C: A = photo number: copies its image to $C000; numbers >= $1E are built-in images from bank $36 / table 02:5263; C:
 ; the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Photo_LoadImage_Far::
     cp $1e                                        ; $4C80
@@ -4650,7 +4650,7 @@ AlbumB_SlotTbl::
 ; Address taken by: Oam_AddMeta_B02_52BD, Oam_AddMetaTile_B02_52BD
 ; ================================================================================================================
 ; C: 203 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
-; Oam_AddMeta_B02_5272 (00:247D); C: an operand pointing here is paired by the port with a Japanese operand pointing
+; Oam_AddMeta_B02_5272 (00:257F); C: an operand pointing here is paired by the port with a Japanese operand pointing
 ; to the Japanese block
 OamPtrTbl_B02_52BD::
     dw OamList_B02_52BD_00
@@ -4867,7 +4867,7 @@ OamPtrTbl_B02_52BD::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 00 of the table 5272
+; C: OAM list 00 of the table 52BD
 OamList_B02_52BD_00::
     db $09
     db $21
@@ -4897,7 +4897,7 @@ OamList_B02_52BD_00::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 01 of the table 5272
+; C: OAM list 01 of the table 52BD
 OamList_B02_52BD_01::
     db $09
     db $22
@@ -4927,7 +4927,7 @@ OamList_B02_52BD_01::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 02 of the table 5272; C: entry $02 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 02 of the table 52BD; C: entry $02 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_02::
     db $03
@@ -4950,7 +4950,7 @@ OamList_B02_52BD_02::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 03 of the table 5272; C: entry $03 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 03 of the table 52BD; C: entry $03 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_03::
     db $02
@@ -4973,7 +4973,7 @@ OamList_B02_52BD_03::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 04 of the table 5272; C: entry $04 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 04 of the table 52BD; C: entry $04 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_04::
     db $02
@@ -4996,7 +4996,7 @@ OamList_B02_52BD_04::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 05 of the table 5272; C: entry $05 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 05 of the table 52BD; C: entry $05 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_05::
     db $03
@@ -5019,7 +5019,7 @@ OamList_B02_52BD_05::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 06 of the table 5272; C: entry $06 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 06 of the table 52BD; C: entry $06 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_06::
     db $03
@@ -5042,7 +5042,7 @@ OamList_B02_52BD_06::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 07 of the table 5272; C: entry $07 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 07 of the table 52BD; C: entry $07 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_07::
     db $02
@@ -5065,7 +5065,7 @@ OamList_B02_52BD_07::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 08 of the table 5272; C: entry $08 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 08 of the table 52BD; C: entry $08 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_08::
     db $02
@@ -5088,7 +5088,7 @@ OamList_B02_52BD_08::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 09 of the table 5272; C: entry $09 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 09 of the table 52BD; C: entry $09 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_09::
     db $03
@@ -5111,7 +5111,7 @@ OamList_B02_52BD_09::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 0A of the table 5272
+; C: OAM list 0A of the table 52BD
 OamList_B02_52BD_0A::
     db $08
     db $00
@@ -5129,7 +5129,7 @@ OamList_B02_52BD_0A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 0B of the table 5272
+; C: OAM list 0B of the table 52BD
 OamList_B02_52BD_0B::
     db $07
     db $00
@@ -5147,7 +5147,7 @@ OamList_B02_52BD_0B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 0C of the table 5272
+; C: OAM list 0C of the table 52BD
 OamList_B02_52BD_0C::
     db $07
     db $ff
@@ -5165,7 +5165,7 @@ OamList_B02_52BD_0C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 0D of the table 5272
+; C: OAM list 0D of the table 52BD
 OamList_B02_52BD_0D::
     db $08
     db $ff
@@ -5183,7 +5183,7 @@ OamList_B02_52BD_0D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 0E of the table 5272
+; C: OAM list 0E of the table 52BD
 OamList_B02_52BD_0E::
     db $08
     db $08
@@ -5201,7 +5201,7 @@ OamList_B02_52BD_0E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 0F of the table 5272
+; C: OAM list 0F of the table 52BD
 OamList_B02_52BD_0F::
     db $07
     db $08
@@ -5219,7 +5219,7 @@ OamList_B02_52BD_0F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 10 of the table 5272
+; C: OAM list 10 of the table 52BD
 OamList_B02_52BD_10::
     db $07
     db $09
@@ -5237,7 +5237,7 @@ OamList_B02_52BD_10::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 11 of the table 5272
+; C: OAM list 11 of the table 52BD
 OamList_B02_52BD_11::
     db $08
     db $09
@@ -5255,7 +5255,7 @@ OamList_B02_52BD_11::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 12 of the table 5272
+; C: OAM list 12 of the table 52BD
 OamList_B02_52BD_12::
     db $08
     db $07
@@ -5277,7 +5277,7 @@ OamList_B02_52BD_12::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 13 of the table 5272
+; C: OAM list 13 of the table 52BD
 OamList_B02_52BD_13::
     db $08
     db $09
@@ -5299,7 +5299,7 @@ OamList_B02_52BD_13::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 14 of the table 5272
+; C: OAM list 14 of the table 52BD
 OamList_B02_52BD_14::
     db $08
     db $0b
@@ -5321,7 +5321,7 @@ OamList_B02_52BD_14::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 15 of the table 5272
+; C: OAM list 15 of the table 52BD
 OamList_B02_52BD_15::
     db $08
     db $0d
@@ -5343,7 +5343,7 @@ OamList_B02_52BD_15::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 16 of the table 5272
+; C: OAM list 16 of the table 52BD
 OamList_B02_52BD_16::
     db $08
     db $00
@@ -5365,7 +5365,7 @@ OamList_B02_52BD_16::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 17 of the table 5272
+; C: OAM list 17 of the table 52BD
 OamList_B02_52BD_17::
     db $08
     db $fe
@@ -5387,7 +5387,7 @@ OamList_B02_52BD_17::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 18 of the table 5272
+; C: OAM list 18 of the table 52BD
 OamList_B02_52BD_18::
     db $08
     db $fc
@@ -5409,7 +5409,7 @@ OamList_B02_52BD_18::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 19 of the table 5272
+; C: OAM list 19 of the table 52BD
 OamList_B02_52BD_19::
     db $08
     db $fa
@@ -5431,7 +5431,7 @@ OamList_B02_52BD_19::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 1A of the table 5272
+; C: OAM list 1A of the table 52BD
 OamList_B02_52BD_1A::
     db $10
     db $04
@@ -5449,7 +5449,7 @@ OamList_B02_52BD_1A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 1B of the table 5272
+; C: OAM list 1B of the table 52BD
 OamList_B02_52BD_1B::
     db $12
     db $04
@@ -5467,7 +5467,7 @@ OamList_B02_52BD_1B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 1C of the table 5272
+; C: OAM list 1C of the table 52BD
 OamList_B02_52BD_1C::
     db $08
     db $04
@@ -5485,7 +5485,7 @@ OamList_B02_52BD_1C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 1D of the table 5272
+; C: OAM list 1D of the table 52BD
 OamList_B02_52BD_1D::
     db $06
     db $04
@@ -5503,7 +5503,7 @@ OamList_B02_52BD_1D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 1E of the table 5272
+; C: OAM list 1E of the table 52BD
 OamList_B02_52BD_1E::
     db $08
     db $20
@@ -5545,7 +5545,7 @@ OamList_B02_52BD_1E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 1F of the table 5272
+; C: OAM list 1F of the table 52BD
 OamList_B02_52BD_1F::
     db $07
     db $20
@@ -5587,7 +5587,7 @@ OamList_B02_52BD_1F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 20 of the table 5272
+; C: OAM list 20 of the table 52BD
 OamList_B02_52BD_20::
     db $00
     db $20
@@ -5665,7 +5665,7 @@ OamList_B02_52BD_20::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 21 of the table 5272
+; C: OAM list 21 of the table 52BD
 OamList_B02_52BD_21::
     db $00
     db $20
@@ -5743,7 +5743,7 @@ OamList_B02_52BD_21::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 22 of the table 5272; C: entry $22 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 22 of the table 52BD; C: entry $22 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_22::
     db $28
@@ -5822,7 +5822,7 @@ OamList_B02_52BD_22::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 23 of the table 5272; C: entry $23 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 23 of the table 52BD; C: entry $23 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_23::
     db $27
@@ -5901,7 +5901,7 @@ OamList_B02_52BD_23::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 24 of the table 5272; C: entry $24 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 24 of the table 52BD; C: entry $24 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_24::
     db $19
@@ -5980,7 +5980,7 @@ OamList_B02_52BD_24::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 25 of the table 5272; C: entry $25 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 25 of the table 52BD; C: entry $25 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_25::
     db $08
@@ -6059,7 +6059,7 @@ OamList_B02_52BD_25::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 26 of the table 5272; C: entry $26 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 26 of the table 52BD; C: entry $26 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_26::
     db $07
@@ -6138,7 +6138,7 @@ OamList_B02_52BD_26::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 27 of the table 5272; C: entry $27 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 27 of the table 52BD; C: entry $27 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_27::
     db $09
@@ -6217,7 +6217,7 @@ OamList_B02_52BD_27::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 28 of the table 5272
+; C: OAM list 28 of the table 52BD
 OamList_B02_52BD_28::
     db $0a
     db $fe
@@ -6235,7 +6235,7 @@ OamList_B02_52BD_28::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 29 of the table 5272
+; C: OAM list 29 of the table 52BD
 OamList_B02_52BD_29::
     db $0a
     db $ff
@@ -6253,7 +6253,7 @@ OamList_B02_52BD_29::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 2A of the table 5272
+; C: OAM list 2A of the table 52BD
 OamList_B02_52BD_2A::
     db $09
     db $ff
@@ -6271,7 +6271,7 @@ OamList_B02_52BD_2A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 2B of the table 5272
+; C: OAM list 2B of the table 52BD
 OamList_B02_52BD_2B::
     db $09
     db $fe
@@ -6289,7 +6289,7 @@ OamList_B02_52BD_2B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 2C of the table 5272
+; C: OAM list 2C of the table 52BD
 OamList_B02_52BD_2C::
     db $0a
     db $0a
@@ -6307,7 +6307,7 @@ OamList_B02_52BD_2C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 2D of the table 5272
+; C: OAM list 2D of the table 52BD
 OamList_B02_52BD_2D::
     db $0a
     db $09
@@ -6325,7 +6325,7 @@ OamList_B02_52BD_2D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 2E of the table 5272
+; C: OAM list 2E of the table 52BD
 OamList_B02_52BD_2E::
     db $09
     db $09
@@ -6343,7 +6343,7 @@ OamList_B02_52BD_2E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 2F of the table 5272
+; C: OAM list 2F of the table 52BD
 OamList_B02_52BD_2F::
     db $09
     db $0a
@@ -6361,7 +6361,7 @@ OamList_B02_52BD_2F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 30 of the table 5272; C: entry $30 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 30 of the table 52BD; C: entry $30 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_30::
     db $08
@@ -6380,7 +6380,7 @@ OamList_B02_52BD_30::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 31 of the table 5272; C: entry $31 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 31 of the table 52BD; C: entry $31 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_31::
     db $08
@@ -6399,7 +6399,7 @@ OamList_B02_52BD_31::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 32 of the table 5272; C: entry $32 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 32 of the table 52BD; C: entry $32 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_32::
     db $08
@@ -6418,7 +6418,7 @@ OamList_B02_52BD_32::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 33 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 33 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_33::
     db $08
     db $0f
@@ -6444,7 +6444,7 @@ OamList_B02_52BD_33::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 34 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 34 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_34::
     db $08
     db $10
@@ -6470,7 +6470,7 @@ OamList_B02_52BD_34::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 35 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 35 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_35::
     db $08
     db $15
@@ -6488,7 +6488,7 @@ OamList_B02_52BD_35::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 36 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 36 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_36::
     db $08
     db $15
@@ -6506,7 +6506,7 @@ OamList_B02_52BD_36::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 37 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 37 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_37::
     db $08
     db $15
@@ -6524,7 +6524,7 @@ OamList_B02_52BD_37::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 38 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 38 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_38::
     db $08
     db $15
@@ -6542,7 +6542,7 @@ OamList_B02_52BD_38::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 39 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 39 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_39::
     db $08
     db $15
@@ -6560,7 +6560,7 @@ OamList_B02_52BD_39::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 3A of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3A of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_3A::
     db $08
     db $15
@@ -6578,7 +6578,7 @@ OamList_B02_52BD_3A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 3B of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3B of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_3B::
     db $08
     db $15
@@ -6596,7 +6596,7 @@ OamList_B02_52BD_3B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 3C of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3C of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_3C::
     db $08
     db $15
@@ -6614,7 +6614,7 @@ OamList_B02_52BD_3C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 3D of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3D of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_3D::
     db $08
     db $15
@@ -6632,7 +6632,7 @@ OamList_B02_52BD_3D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 3E of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3E of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_3E::
     db $08
     db $10
@@ -6650,7 +6650,7 @@ OamList_B02_52BD_3E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 3F of the table 5272; C: entry $3F of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 3F of the table 52BD; C: entry $3F of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_3F::
     db $08
@@ -6669,7 +6669,7 @@ OamList_B02_52BD_3F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 40 of the table 5272; C: entry $40 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 40 of the table 52BD; C: entry $40 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_40::
     db $08
@@ -6688,7 +6688,7 @@ OamList_B02_52BD_40::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 41 of the table 5272; C: entry $41 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 41 of the table 52BD; C: entry $41 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_41::
     db $08
@@ -6707,7 +6707,7 @@ OamList_B02_52BD_41::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 42 of the table 5272; C: entry $42 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 42 of the table 52BD; C: entry $42 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_42::
     db $08
@@ -6726,7 +6726,7 @@ OamList_B02_52BD_42::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 43 of the table 5272; C: entry $43 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 43 of the table 52BD; C: entry $43 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_43::
     db $20
@@ -6805,7 +6805,7 @@ OamList_B02_52BD_43::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 44 of the table 5272; C: entry $44 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 44 of the table 52BD; C: entry $44 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_44::
     db $64
@@ -6884,7 +6884,7 @@ OamList_B02_52BD_44::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 45 of the table 5272; C: entry $45 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 45 of the table 52BD; C: entry $45 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_45::
     db $08
@@ -6907,7 +6907,7 @@ OamList_B02_52BD_45::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 46 of the table 5272; C: entry $46 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 46 of the table 52BD; C: entry $46 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_46::
     db $08
@@ -6930,7 +6930,7 @@ OamList_B02_52BD_46::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 47 of the table 5272; C: entry $47 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 47 of the table 52BD; C: entry $47 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_47::
     db $08
@@ -6953,7 +6953,7 @@ OamList_B02_52BD_47::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 48 of the table 5272; C: entry $48 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 48 of the table 52BD; C: entry $48 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_48::
     db $08
@@ -6976,7 +6976,7 @@ OamList_B02_52BD_48::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 49 of the table 5272
+; C: OAM list 49 of the table 52BD
 OamList_B02_52BD_49::
     db $2b
     db $2a
@@ -7022,7 +7022,7 @@ OamList_B02_52BD_49::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 4A of the table 5272
+; C: OAM list 4A of the table 52BD
 OamList_B02_52BD_4A::
     db $2b
     db $1c
@@ -7068,7 +7068,7 @@ OamList_B02_52BD_4A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 4B of the table 5272
+; C: OAM list 4B of the table 52BD
 OamList_B02_52BD_4B::
     db $2b
     db $2a
@@ -7114,7 +7114,7 @@ OamList_B02_52BD_4B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 4C of the table 5272
+; C: OAM list 4C of the table 52BD
 OamList_B02_52BD_4C::
     db $18
     db $30
@@ -7176,7 +7176,7 @@ OamList_B02_52BD_4C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 4D of the table 5272
+; C: OAM list 4D of the table 52BD
 OamList_B02_52BD_4D::
     db $18
     db $30
@@ -7238,7 +7238,7 @@ OamList_B02_52BD_4D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 4E of the table 5272; C: entry $4E of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 4E of the table 52BD; C: entry $4E of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_4E::
     db $18
@@ -7301,7 +7301,7 @@ OamList_B02_52BD_4E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 4F of the table 5272
+; C: OAM list 4F of the table 52BD
 OamList_B02_52BD_4F::
     db $2b
     db $f0
@@ -7347,7 +7347,7 @@ OamList_B02_52BD_4F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 50 of the table 5272
+; C: OAM list 50 of the table 52BD
 OamList_B02_52BD_50::
     db $2b
     db $e2
@@ -7393,7 +7393,7 @@ OamList_B02_52BD_50::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 51 of the table 5272
+; C: OAM list 51 of the table 52BD
 OamList_B02_52BD_51::
     db $2b
     db $f0
@@ -7439,7 +7439,7 @@ OamList_B02_52BD_51::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 52 of the table 5272
+; C: OAM list 52 of the table 52BD
 OamList_B02_52BD_52::
     db $28
     db $24
@@ -7469,7 +7469,7 @@ OamList_B02_52BD_52::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 53 of the table 5272
+; C: OAM list 53 of the table 52BD
 OamList_B02_52BD_53::
     db $29
     db $25
@@ -7499,7 +7499,7 @@ OamList_B02_52BD_53::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 54 of the table 5272
+; C: OAM list 54 of the table 52BD
 OamList_B02_52BD_54::
     db $33
     db $08
@@ -7545,7 +7545,7 @@ OamList_B02_52BD_54::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 55 of the table 5272
+; C: OAM list 55 of the table 52BD
 OamList_B02_52BD_55::
     db $33
     db $08
@@ -7591,7 +7591,7 @@ OamList_B02_52BD_55::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 56 of the table 5272
+; C: OAM list 56 of the table 52BD
 OamList_B02_52BD_56::
     db $33
     db $08
@@ -7637,7 +7637,7 @@ OamList_B02_52BD_56::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 57 of the table 5272
+; C: OAM list 57 of the table 52BD
 OamList_B02_52BD_57::
     db $19
     db $f2
@@ -7683,7 +7683,7 @@ OamList_B02_52BD_57::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 58 of the table 5272
+; C: OAM list 58 of the table 52BD
 OamList_B02_52BD_58::
     db $19
     db $f2
@@ -7729,7 +7729,7 @@ OamList_B02_52BD_58::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 59 of the table 5272
+; C: OAM list 59 of the table 52BD
 OamList_B02_52BD_59::
     db $19
     db $f2
@@ -7775,7 +7775,7 @@ OamList_B02_52BD_59::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 5A of the table 5272
+; C: OAM list 5A of the table 52BD
 OamList_B02_52BD_5A::
     db $28
     db $20
@@ -7853,7 +7853,7 @@ OamList_B02_52BD_5A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 5B of the table 5272
+; C: OAM list 5B of the table 52BD
 OamList_B02_52BD_5B::
     db $28
     db $20
@@ -7931,7 +7931,7 @@ OamList_B02_52BD_5B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 5C of the table 5272
+; C: OAM list 5C of the table 52BD
 OamList_B02_52BD_5C::
     db $18
     db $10
@@ -7961,7 +7961,7 @@ OamList_B02_52BD_5C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 5D of the table 5272
+; C: OAM list 5D of the table 52BD
 OamList_B02_52BD_5D::
     db $18
     db $10
@@ -7991,7 +7991,7 @@ OamList_B02_52BD_5D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 5E of the table 5272
+; C: OAM list 5E of the table 52BD
 OamList_B02_52BD_5E::
     db $18
     db $50
@@ -8085,7 +8085,7 @@ OamList_B02_52BD_5E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 5F of the table 5272
+; C: OAM list 5F of the table 52BD
 OamList_B02_52BD_5F::
     db $f8
     db $18
@@ -8155,7 +8155,7 @@ OamList_B02_52BD_5F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 60 of the table 5272
+; C: OAM list 60 of the table 52BD
 OamList_B02_52BD_60::
     db $f8
     db $18
@@ -8225,7 +8225,7 @@ OamList_B02_52BD_60::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 61 of the table 5272
+; C: OAM list 61 of the table 52BD
 OamList_B02_52BD_61::
     db $f0
     db $f0
@@ -8247,7 +8247,7 @@ OamList_B02_52BD_61::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 62 of the table 5272
+; C: OAM list 62 of the table 52BD
 OamList_B02_52BD_62::
     db $f0
     db $f0
@@ -8269,7 +8269,7 @@ OamList_B02_52BD_62::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 63 of the table 5272
+; C: OAM list 63 of the table 52BD
 OamList_B02_52BD_63::
     db $f0
     db $f0
@@ -8291,7 +8291,7 @@ OamList_B02_52BD_63::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 64 of the table 5272
+; C: OAM list 64 of the table 52BD
 OamList_B02_52BD_64::
     db $f0
     db $f0
@@ -8313,7 +8313,7 @@ OamList_B02_52BD_64::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 65 of the table 5272
+; C: OAM list 65 of the table 52BD
 OamList_B02_52BD_65::
     db $f0
     db $f0
@@ -8335,7 +8335,7 @@ OamList_B02_52BD_65::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 66 of the table 5272
+; C: OAM list 66 of the table 52BD
 OamList_B02_52BD_66::
     db $f0
     db $f0
@@ -8357,7 +8357,7 @@ OamList_B02_52BD_66::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 67 of the table 5272
+; C: OAM list 67 of the table 52BD
 OamList_B02_52BD_67::
     db $f8
     db $00
@@ -8395,7 +8395,7 @@ OamList_B02_52BD_67::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 68 of the table 5272
+; C: OAM list 68 of the table 52BD
 OamList_B02_52BD_68::
     db $f8
     db $00
@@ -8433,7 +8433,7 @@ OamList_B02_52BD_68::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 69 of the table 5272
+; C: OAM list 69 of the table 52BD
 OamList_B02_52BD_69::
     db $f8
     db $00
@@ -8471,7 +8471,7 @@ OamList_B02_52BD_69::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 6A of the table 5272
+; C: OAM list 6A of the table 52BD
 OamList_B02_52BD_6A::
     db $f8
     db $00
@@ -8509,7 +8509,7 @@ OamList_B02_52BD_6A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 6B of the table 5272
+; C: OAM list 6B of the table 52BD
 OamList_B02_52BD_6B::
     db $f0
     db $f0
@@ -8531,7 +8531,7 @@ OamList_B02_52BD_6B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 6C of the table 5272
+; C: OAM list 6C of the table 52BD
 OamList_B02_52BD_6C::
     db $f0
     db $f1
@@ -8553,7 +8553,7 @@ OamList_B02_52BD_6C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 6D of the table 5272
+; C: OAM list 6D of the table 52BD
 OamList_B02_52BD_6D::
     db $f1
     db $f1
@@ -8575,7 +8575,7 @@ OamList_B02_52BD_6D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 6E of the table 5272
+; C: OAM list 6E of the table 52BD
 OamList_B02_52BD_6E::
     db $f1
     db $f0
@@ -8597,7 +8597,7 @@ OamList_B02_52BD_6E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 6F of the table 5272
+; C: OAM list 6F of the table 52BD
 OamList_B02_52BD_6F::
     db $f6
     db $fa
@@ -8619,7 +8619,7 @@ OamList_B02_52BD_6F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 70 of the table 5272
+; C: OAM list 70 of the table 52BD
 OamList_B02_52BD_70::
     db $f6
     db $fb
@@ -8641,7 +8641,7 @@ OamList_B02_52BD_70::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 71 of the table 5272
+; C: OAM list 71 of the table 52BD
 OamList_B02_52BD_71::
     db $fa
     db $04
@@ -8663,7 +8663,7 @@ OamList_B02_52BD_71::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 72 of the table 5272
+; C: OAM list 72 of the table 52BD
 OamList_B02_52BD_72::
     db $fa
     db $05
@@ -8685,7 +8685,7 @@ OamList_B02_52BD_72::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 73 of the table 5272
+; C: OAM list 73 of the table 52BD
 OamList_B02_52BD_73::
     db $f0
     db $30
@@ -8739,7 +8739,7 @@ OamList_B02_52BD_73::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 74 of the table 5272
+; C: OAM list 74 of the table 52BD
 OamList_B02_52BD_74::
     db $f0
     db $28
@@ -8789,7 +8789,7 @@ OamList_B02_52BD_74::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 75 of the table 5272
+; C: OAM list 75 of the table 52BD
 OamList_B02_52BD_75::
     db $18
     db $10
@@ -8819,7 +8819,7 @@ OamList_B02_52BD_75::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 76 of the table 5272
+; C: OAM list 76 of the table 52BD
 OamList_B02_52BD_76::
     db $18
     db $10
@@ -8849,7 +8849,7 @@ OamList_B02_52BD_76::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 77 of the table 5272
+; C: OAM list 77 of the table 52BD
 OamList_B02_52BD_77::
     db $17
     db $10
@@ -8879,7 +8879,7 @@ OamList_B02_52BD_77::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 78 of the table 5272
+; C: OAM list 78 of the table 52BD
 OamList_B02_52BD_78::
     db $19
     db $10
@@ -8909,7 +8909,7 @@ OamList_B02_52BD_78::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 79 of the table 5272
+; C: OAM list 79 of the table 52BD
 OamList_B02_52BD_79::
     db $10
     db $10
@@ -8931,7 +8931,7 @@ OamList_B02_52BD_79::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 7A of the table 5272
+; C: OAM list 7A of the table 52BD
 OamList_B02_52BD_7A::
     db $11
     db $17
@@ -8961,7 +8961,7 @@ OamList_B02_52BD_7A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 7B of the table 5272
+; C: OAM list 7B of the table 52BD
 OamList_B02_52BD_7B::
     db $10
     db $18
@@ -8991,7 +8991,7 @@ OamList_B02_52BD_7B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 7C of the table 5272
+; C: OAM list 7C of the table 52BD
 OamList_B02_52BD_7C::
     db $18
     db $08
@@ -9009,7 +9009,7 @@ OamList_B02_52BD_7C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 7D of the table 5272
+; C: OAM list 7D of the table 52BD
 OamList_B02_52BD_7D::
     db $1f
     db $0f
@@ -9039,7 +9039,7 @@ OamList_B02_52BD_7D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 7E of the table 5272
+; C: OAM list 7E of the table 52BD
 OamList_B02_52BD_7E::
     db $18
     db $18
@@ -9125,7 +9125,7 @@ OamList_B02_52BD_7E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 7F of the table 5272
+; C: OAM list 7F of the table 52BD
 OamList_B02_52BD_7F::
     db $10
     db $f8
@@ -9211,7 +9211,7 @@ OamList_B02_52BD_7F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 80 of the table 5272
+; C: OAM list 80 of the table 52BD
 OamList_B02_52BD_80::
     db $18
     db $f8
@@ -9297,7 +9297,7 @@ OamList_B02_52BD_80::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 81 of the table 5272
+; C: OAM list 81 of the table 52BD
 OamList_B02_52BD_81::
     db $00
     db $08
@@ -9327,7 +9327,7 @@ OamList_B02_52BD_81::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 82 of the table 5272
+; C: OAM list 82 of the table 52BD
 OamList_B02_52BD_82::
     db $ff
     db $08
@@ -9357,7 +9357,7 @@ OamList_B02_52BD_82::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 83 of the table 5272
+; C: OAM list 83 of the table 52BD
 OamList_B02_52BD_83::
     db $fe
     db $08
@@ -9387,7 +9387,7 @@ OamList_B02_52BD_83::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 84 of the table 5272
+; C: OAM list 84 of the table 52BD
 OamList_B02_52BD_84::
     db $10
     db $08
@@ -9417,7 +9417,7 @@ OamList_B02_52BD_84::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 85 of the table 5272
+; C: OAM list 85 of the table 52BD
 OamList_B02_52BD_85::
     db $11
     db $08
@@ -9447,7 +9447,7 @@ OamList_B02_52BD_85::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 86 of the table 5272
+; C: OAM list 86 of the table 52BD
 OamList_B02_52BD_86::
     db $12
     db $08
@@ -9477,7 +9477,7 @@ OamList_B02_52BD_86::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 87 of the table 5272
+; C: OAM list 87 of the table 52BD
 OamList_B02_52BD_87::
     db $0c
     db $f0
@@ -9519,7 +9519,7 @@ OamList_B02_52BD_87::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 88 of the table 5272
+; C: OAM list 88 of the table 52BD
 OamList_B02_52BD_88::
     db $0a
     db $f0
@@ -9561,7 +9561,7 @@ OamList_B02_52BD_88::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 89 of the table 5272
+; C: OAM list 89 of the table 52BD
 OamList_B02_52BD_89::
     db $08
     db $f0
@@ -9603,7 +9603,7 @@ OamList_B02_52BD_89::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 8A of the table 5272
+; C: OAM list 8A of the table 52BD
 OamList_B02_52BD_8A::
     db $06
     db $f0
@@ -9645,7 +9645,7 @@ OamList_B02_52BD_8A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 8B of the table 5272
+; C: OAM list 8B of the table 52BD
 OamList_B02_52BD_8B::
     db $04
     db $f0
@@ -9687,7 +9687,7 @@ OamList_B02_52BD_8B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 8C of the table 5272
+; C: OAM list 8C of the table 52BD
 OamList_B02_52BD_8C::
     db $02
     db $f0
@@ -9729,7 +9729,7 @@ OamList_B02_52BD_8C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 8D of the table 5272
+; C: OAM list 8D of the table 52BD
 OamList_B02_52BD_8D::
     db $00
     db $f0
@@ -9771,7 +9771,7 @@ OamList_B02_52BD_8D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 8E of the table 5272
+; C: OAM list 8E of the table 52BD
 OamList_B02_52BD_8E::
     db $08
     db $08
@@ -9801,7 +9801,7 @@ OamList_B02_52BD_8E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 8F of the table 5272
+; C: OAM list 8F of the table 52BD
 OamList_B02_52BD_8F::
     db $08
     db $08
@@ -9819,7 +9819,7 @@ OamList_B02_52BD_8F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 90 of the table 5272
+; C: OAM list 90 of the table 52BD
 OamList_B02_52BD_90::
     db $08
     db $08
@@ -9837,7 +9837,7 @@ OamList_B02_52BD_90::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 91 of the table 5272
+; C: OAM list 91 of the table 52BD
 OamList_B02_52BD_91::
     db $08
     db $18
@@ -9875,7 +9875,7 @@ OamList_B02_52BD_91::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 92 of the table 5272
+; C: OAM list 92 of the table 52BD
 OamList_B02_52BD_92::
     db $08
     db $18
@@ -9913,7 +9913,7 @@ OamList_B02_52BD_92::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 93 of the table 5272
+; C: OAM list 93 of the table 52BD
 OamList_B02_52BD_93::
     db $00
     db $18
@@ -9951,7 +9951,7 @@ OamList_B02_52BD_93::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 94 of the table 5272
+; C: OAM list 94 of the table 52BD
 OamList_B02_52BD_94::
     db $08
     db $18
@@ -9989,7 +9989,7 @@ OamList_B02_52BD_94::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 95 of the table 5272
+; C: OAM list 95 of the table 52BD
 OamList_B02_52BD_95::
     db $08
     db $18
@@ -10027,7 +10027,7 @@ OamList_B02_52BD_95::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 96 of the table 5272
+; C: OAM list 96 of the table 52BD
 OamList_B02_52BD_96::
     db $08
     db $18
@@ -10065,7 +10065,7 @@ OamList_B02_52BD_96::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 97 of the table 5272; C: entry $97 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list 97 of the table 52BD; C: entry $97 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_97::
     db $18
@@ -10136,7 +10136,7 @@ OamList_B02_52BD_97::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 98 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 98 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_98::
     db $18
     db $15
@@ -10176,7 +10176,7 @@ OamList_B02_6125::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 99 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 99 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_99::
     db $18, $15, $41, $00
     db $18, $0d, $40, $00
@@ -10204,7 +10204,7 @@ OamList_B02_52BD_99::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 9A of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9A of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_9A::
     db $18, $15, $41, $00
     db $18, $0d, $40, $00
@@ -10232,7 +10232,7 @@ OamList_B02_52BD_9A::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 9B of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9B of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_9B::
     db $18, $15, $41, $00
     db $18, $0d, $40, $00
@@ -10268,7 +10268,7 @@ OamList_B02_52BD_9B::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 9C of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9C of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_9C::
     db $18
     db $15
@@ -10338,7 +10338,7 @@ OamList_B02_52BD_9C::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 9D of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9D of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_9D::
     db $08
     db $0d
@@ -10408,7 +10408,7 @@ OamList_B02_52BD_9D::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 9E of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9E of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_9E::
     db $08
     db $0d
@@ -10478,7 +10478,7 @@ OamList_B02_52BD_9E::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list 9F of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9F of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_9F::
     db $08
     db $0d
@@ -10548,7 +10548,7 @@ OamList_B02_52BD_9F::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A0 of the table 5272
+; C: OAM list A0 of the table 52BD
 OamList_B02_52BD_A0::
     db $18
     db $0a
@@ -10606,7 +10606,7 @@ OamList_B02_52BD_A0::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A1 of the table 5272
+; C: OAM list A1 of the table 52BD
 OamList_B02_52BD_A1::
     db $19
     db $09
@@ -10664,7 +10664,7 @@ OamList_B02_52BD_A1::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A2 of the table 5272
+; C: OAM list A2 of the table 52BD
 OamList_B02_52BD_A2::
     db $17
     db $0a
@@ -10722,7 +10722,7 @@ OamList_B02_52BD_A2::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A3 of the table 5272; C: entry $A3 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list A3 of the table 52BD; C: entry $A3 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_A3::
     db $16
@@ -10742,7 +10742,7 @@ OamList_B02_52BD_A3::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A4 of the table 5272
+; C: OAM list A4 of the table 52BD
 OamList_B02_52BD_A4::
     db $0c, $08, $45, $00
     db $80
@@ -10757,7 +10757,7 @@ OamList_B02_52BD_A4::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A5 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A5 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_A5::
     db $ef, $ea, $00, $00
     db $80
@@ -10772,7 +10772,7 @@ OamList_B02_52BD_A5::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A6 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A6 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_A6::
     db $f0, $e8, $00, $00
     db $80
@@ -10787,7 +10787,7 @@ OamList_B02_52BD_A6::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A7 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A7 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_A7::
     db $f0, $e4, $00, $00
     db $80
@@ -10802,7 +10802,7 @@ OamList_B02_52BD_A7::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A8 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A8 of the table 52BD; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52BD_A8::
     db $10, $30, $fc, $10
     db $10, $28, $fa, $10
@@ -10826,7 +10826,7 @@ OamList_B02_52BD_A8::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list A9 of the table 5272; C: entry $A9 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list A9 of the table 52BD; C: entry $A9 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_A9::
     db $10, $18, $3e, $10
@@ -10848,7 +10848,7 @@ OamList_B02_52BD_A9::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list AA of the table 5272
+; C: OAM list AA of the table 52BD
 OamList_B02_52BD_AA::
     db $1d, $21, $c9, $00
     db $15, $21, $c4, $00
@@ -10893,7 +10893,7 @@ OamList_B02_52BD_AA::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list AB of the table 5272
+; C: OAM list AB of the table 52BD
 OamList_B02_52BD_AB::
     db $23, $18, $e3, $00
     db $23, $10, $e2, $00
@@ -10933,7 +10933,7 @@ OamList_B02_52BD_AB::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list AC of the table 5272
+; C: OAM list AC of the table 52BD
 OamList_B02_52BD_AC::
     db $08, $00, $8b, $10
     db $00, $00, $8a, $10
@@ -10953,7 +10953,7 @@ OamList_B02_52BD_AC::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list AD of the table 5272
+; C: OAM list AD of the table 52BD
 OamList_B02_52BD_AD::
     db $0b, $0b, $95, $20
     db $03, $0b, $94, $20
@@ -10973,7 +10973,7 @@ OamList_B02_52BD_AD::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list AE of the table 5272
+; C: OAM list AE of the table 52BD
 OamList_B02_52BD_AE::
     db $10, $10, $9a, $30
     db $10, $f8, $9a, $10
@@ -10995,7 +10995,7 @@ OamList_B02_52BD_AE::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list AF of the table 5272
+; C: OAM list AF of the table 52BD
 OamList_B02_52BD_AF::
     db $18, $e8, $9c, $10
     db $18, $28, $9d, $10
@@ -11018,7 +11018,7 @@ OamList_B02_52BD_AF::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B0 of the table 5272
+; C: OAM list B0 of the table 52BD
 OamList_B02_52BD_B0::
     db $18, $08, $af, $10
     db $18, $00, $ae, $10
@@ -11036,7 +11036,7 @@ OamList_B02_52BD_B0::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B1 of the table 5272
+; C: OAM list B1 of the table 52BD
 OamList_B02_52BD_B1::
     db $10, $10, $a3, $10
     db $10, $08, $a2, $10
@@ -11054,7 +11054,7 @@ OamList_B02_52BD_B1::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B2 of the table 5272
+; C: OAM list B2 of the table 52BD
 OamList_B02_52BD_B2::
     db $10, $18, $b1, $10
     db $10, $10, $b0, $10
@@ -11080,7 +11080,7 @@ OamList_B02_52BD_B2::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B3 of the table 5272
+; C: OAM list B3 of the table 52BD
 OamList_B02_52BD_B3::
     db $10, $18, $bd, $00
     db $10, $10, $bc, $00
@@ -11106,7 +11106,7 @@ OamList_B02_52BD_B3::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B4 of the table 5272
+; C: OAM list B4 of the table 52BD
 OamList_B02_52BD_B4::
     db $0c, $40, $26, $10
     db $0c, $38, $24, $10
@@ -11136,7 +11136,7 @@ OamList_B02_52BD_B4::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B5 of the table 5272
+; C: OAM list B5 of the table 52BD
 OamList_B02_52BD_B5::
     db $2c, $50, $4e, $10
     db $2c, $48, $4c, $10
@@ -11170,7 +11170,7 @@ OamList_B02_52BD_B5::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B6 of the table 5272
+; C: OAM list B6 of the table 52BD
 OamList_B02_52BD_B6::
     db $0c, $18, $5a, $10
     db $0c, $10, $58, $10
@@ -11200,7 +11200,7 @@ OamList_B02_52BD_B6::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B7 of the table 5272
+; C: OAM list B7 of the table 52BD
 OamList_B02_52BD_B7::
     db $2c, $18, $66, $10
     db $2c, $10, $64, $10
@@ -11234,7 +11234,7 @@ OamList_B02_52BD_B7::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B8 of the table 5272
+; C: OAM list B8 of the table 52BD
 OamList_B02_52BD_B8::
     db $dc, $f2, $00, $80
     db $dc, $fa, $02, $80
@@ -11274,7 +11274,7 @@ OamList_B02_52BD_B8::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list B9 of the table 5272
+; C: OAM list B9 of the table 52BD
 OamList_B02_52BD_B9::
     db $d3, $fb, $00, $80
     db $d3, $03, $02, $80
@@ -11323,7 +11323,7 @@ OamList_B02_52BD_B9::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list BA of the table 5272
+; C: OAM list BA of the table 52BD
 OamList_B02_52BD_BA::
     db $da, $ea, $00, $80
     db $da, $f2, $02, $80
@@ -11372,7 +11372,7 @@ OamList_B02_52BD_BA::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list BB of the table 5272
+; C: OAM list BB of the table 52BD
 OamList_B02_52BD_BB::
     db $48, $ff, $26, $80
     db $c8, $0c, $00, $80
@@ -11426,7 +11426,7 @@ OamList_B02_52BD_BB::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list BC of the table 5272
+; C: OAM list BC of the table 52BD
 OamList_B02_52BD_BC::
     db $d9, $e1, $00, $80
     db $d9, $e9, $02, $80
@@ -11480,7 +11480,7 @@ OamList_B02_52BD_BC::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list BD of the table 5272
+; C: OAM list BD of the table 52BD
 OamList_B02_52BD_BD::
     db $cd, $fe, $00, $80
     db $cd, $06, $02, $80
@@ -11530,7 +11530,7 @@ OamList_B02_52BD_BD::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list BE of the table 5272
+; C: OAM list BE of the table 52BD
 OamList_B02_52BD_BE::
     db $d7, $e3, $00, $80
     db $d7, $eb, $02, $80
@@ -11580,7 +11580,7 @@ OamList_B02_52BD_BE::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list BF of the table 5272
+; C: OAM list BF of the table 52BD
 OamList_B02_52BD_BF::
     db $d3, $ef, $00, $80
     db $d3, $f7, $02, $80
@@ -11629,7 +11629,7 @@ OamList_B02_52BD_BF::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C0 of the table 5272
+; C: OAM list C0 of the table 52BD
 OamList_B02_52BD_C0::
     db $e4, $e1, $00, $80
     db $e4, $e9, $02, $80
@@ -11675,7 +11675,7 @@ OamList_B02_52BD_C0::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C1 of the table 5272
+; C: OAM list C1 of the table 52BD
 OamList_B02_52BD_C1::
     db $cb, $ea, $00, $80
     db $cb, $f2, $02, $80
@@ -11727,7 +11727,7 @@ OamList_B02_52BD_C1::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C2 of the table 5272
+; C: OAM list C2 of the table 52BD
 OamList_B02_52BD_C2::
     db $d7, $e3, $00, $80
     db $d7, $eb, $02, $80
@@ -11776,7 +11776,7 @@ OamList_B02_52BD_C2::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C3 of the table 5272
+; C: OAM list C3 of the table 52BD
 OamList_B02_52BD_C3::
     db $da, $e3, $00, $80
     db $da, $eb, $02, $80
@@ -11824,7 +11824,7 @@ OamList_B02_52BD_C3::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C4 of the table 5272
+; C: OAM list C4 of the table 52BD
 OamList_B02_52BD_C4::
     db $d3, $eb, $00, $80
     db $d3, $f3, $02, $80
@@ -11868,7 +11868,7 @@ OamList_B02_52BD_C4::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C5 of the table 5272; C: entry $C5 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
+; C: OAM list C5 of the table 52BD; C: entry $C5 of OamPtrTbl_B02_52BD points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52BD_C5::
     db $26, $f6, $5f, $10
@@ -11905,7 +11905,7 @@ OamList_B02_52BD_C5::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C6 of the table 5272
+; C: OAM list C6 of the table 52BD
 OamList_B02_52BD_C6::
     db $10, $08, $71, $10
     db $10, $00, $70, $10
@@ -11923,7 +11923,7 @@ OamList_B02_52BD_C6::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C7 of the table 5272
+; C: OAM list C7 of the table 52BD
 OamList_B02_52BD_C7::
     db $08, $08, $6b, $10
     db $08, $00, $6a, $10
@@ -11941,7 +11941,7 @@ OamList_B02_52BD_C7::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C8 of the table 5272
+; C: OAM list C8 of the table 52BD
 OamList_B02_52BD_C8::
     db $f8, $20, $75, $10
     db $f8, $18, $74, $10
@@ -11973,7 +11973,7 @@ OamList_B02_52BD_C8::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list C9 of the table 5272
+; C: OAM list C9 of the table 52BD
 OamList_B02_52BD_C9::
     db $f0, $28, $64, $10
     db $f0, $20, $64, $10
@@ -12005,7 +12005,7 @@ OamList_B02_52BD_C9::
 ;     map), mode $08 state $15 (USER - credits sheriff bonus) (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52BD
 ; ================================================================================================================
-; C: OAM list CA of the table 5272
+; C: OAM list CA of the table 52BD
 OamList_B02_52BD_CA::
     db $f0, $e0, $f4, $10
     db $e8, $e8, $f3, $10
@@ -12026,7 +12026,7 @@ OamList_B02_52BD_CA::
 ; Address taken by: Oam_AddMeta_B02_6F16, Oam_AddMetaTile_B02_6F16_Dead
 ; ================================================================================================================
 ; C: 122 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
-; Oam_AddMeta_B02_6E4B (00:2464); C: an operand pointing here is paired by the port with a Japanese operand pointing
+; Oam_AddMeta_B02_6E4B (00:2566); C: an operand pointing here is paired by the port with a Japanese operand pointing
 ; to the Japanese block
 OamPtrTbl_B02_6F16::
     dw OamList_B02_6F16_00
@@ -12161,7 +12161,7 @@ OamPtrTbl_B02_6F16::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 00 of the table 6E4B
+; C: OAM list 00 of the table 6F16
 OamList_B02_6F16_00::
     db $10
     db $08
@@ -12184,7 +12184,7 @@ OamList_B02_6F16_00::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 01 of the table 6E4B
+; C: OAM list 01 of the table 6F16
 OamList_B02_6F16_01::
     db $08
     db $08
@@ -12207,7 +12207,7 @@ OamList_B02_6F16_01::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 02 of the table 6E4B
+; C: OAM list 02 of the table 6F16
 OamList_B02_6F16_02::
     db $18
     db $40
@@ -12238,7 +12238,7 @@ OamList_B02_6F16_02::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 03 of the table 6E4B
+; C: OAM list 03 of the table 6F16
 OamList_B02_6F16_03::
     db $18
     db $40
@@ -12269,7 +12269,7 @@ OamList_B02_6F16_03::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 04 of the table 6E4B
+; C: OAM list 04 of the table 6F16
 OamList_B02_6F16_04::
     db $10
     db $2b
@@ -12292,7 +12292,7 @@ OamList_B02_6F16_04::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 05 of the table 6E4B
+; C: OAM list 05 of the table 6F16
 OamList_B02_6F16_05::
     db $10
     db $2b
@@ -12315,7 +12315,7 @@ OamList_B02_6F16_05::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 06 of the table 6E4B
+; C: OAM list 06 of the table 6F16
 OamList_B02_6F16_06::
     db $0f
     db $2b
@@ -12338,7 +12338,7 @@ OamList_B02_6F16_06::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 07 of the table 6E4B
+; C: OAM list 07 of the table 6F16
 OamList_B02_6F16_07::
     db $10
     db $2b
@@ -12361,7 +12361,7 @@ OamList_B02_6F16_07::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 08 of the table 6E4B
+; C: OAM list 08 of the table 6F16
 OamList_B02_6F16_08::
     db $18
     db $10
@@ -12392,7 +12392,7 @@ OamList_B02_6F16_08::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 09 of the table 6E4B
+; C: OAM list 09 of the table 6F16
 OamList_B02_6F16_09::
     db $18
     db $10
@@ -12423,7 +12423,7 @@ OamList_B02_6F16_09::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 0A of the table 6E4B
+; C: OAM list 0A of the table 6F16
 OamList_B02_6F16_0A::
     db $10
     db $10
@@ -12454,7 +12454,7 @@ OamList_B02_6F16_0A::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 0B of the table 6E4B
+; C: OAM list 0B of the table 6F16
 OamList_B02_6F16_0B::
     db $10
     db $10
@@ -12485,7 +12485,7 @@ OamList_B02_6F16_0B::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 0C of the table 6E4B; C: entry $0C of OamPtrTbl_B02_6F16 points here, as in the Japanese build (bytes
+; C: OAM list 0C of the table 6F16; C: entry $0C of OamPtrTbl_B02_6F16 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_6F16_0C::
     db $10
@@ -12510,7 +12510,7 @@ OamList_B02_6F16_0C::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 0D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 0D of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_0D::
     db $08
     db $08
@@ -12529,7 +12529,7 @@ OamList_B02_6F16_0D::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 0E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 0E of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_0E::
     db $08
     db $08
@@ -12548,7 +12548,7 @@ OamList_B02_6F16_0E::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 0F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 0F of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_0F::
     db $08
     db $08
@@ -12567,7 +12567,7 @@ OamList_B02_6F16_0F::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 10 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 10 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_10::
     db $03
     db $18
@@ -12610,7 +12610,7 @@ OamList_B02_6F16_10::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 11 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 11 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_11::
     db $fd
     db $13
@@ -12645,7 +12645,7 @@ OamList_B02_6F16_11::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 12 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 12 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_12::
     db $f3
     db $ff
@@ -12676,7 +12676,7 @@ OamList_B02_6F16_12::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 13 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 13 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_13::
     db $f9
     db $11
@@ -12719,7 +12719,7 @@ OamList_B02_6F16_13::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 14 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 14 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_14::
     db $fc
     db $08
@@ -12766,7 +12766,7 @@ OamList_B02_6F16_14::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 15 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 15 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_15::
     db $fe
     db $08
@@ -12813,7 +12813,7 @@ OamList_B02_6F16_15::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 16 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 16 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_16::
     db $02
     db $08
@@ -12844,7 +12844,7 @@ OamList_B02_6F16_16::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 17 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 17 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_17::
     db $fd
     db $0c
@@ -12887,7 +12887,7 @@ OamList_B02_6F16_17::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 18 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 18 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_18::
     db $00
     db $00
@@ -12910,7 +12910,7 @@ OamList_B02_6F16_18::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 19 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 19 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_19::
     db $f8
     db $00
@@ -12937,7 +12937,7 @@ OamList_B02_6F16_19::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 1A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1A of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_1A::
     db $00
     db $fb
@@ -12960,7 +12960,7 @@ OamList_B02_6F16_1A::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 1B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1B of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_1B::
     db $00
     db $f3
@@ -12987,7 +12987,7 @@ OamList_B02_6F16_1B::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 1C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1C of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_1C::
     db $00
     db $0c
@@ -13014,7 +13014,7 @@ OamList_B02_6F16_1C::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 1D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1D of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_1D::
     db $fa
     db $0a
@@ -13041,7 +13041,7 @@ OamList_B02_6F16_1D::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 1E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1E of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_1E::
     db $01
     db $0a
@@ -13068,7 +13068,7 @@ OamList_B02_6F16_1E::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 1F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1F of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_1F::
     db $f7
     db $fa
@@ -13095,7 +13095,7 @@ OamList_B02_6F16_1F::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 20 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 20 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_20::
     db $fc
     db $40
@@ -13142,7 +13142,7 @@ OamList_B02_6F16_20::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 21 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 21 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_21::
     db $fc
     db $40
@@ -13189,7 +13189,7 @@ OamList_B02_6F16_21::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 22 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 22 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_22::
     db $fc
     db $3d
@@ -13236,7 +13236,7 @@ OamList_B02_6F16_22::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 23 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 23 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_23::
     db $00
     db $14
@@ -13271,7 +13271,7 @@ OamList_B02_6F16_23::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 24 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 24 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_24::
     db $00
     db $14
@@ -13306,7 +13306,7 @@ OamList_B02_6F16_24::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 25 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 25 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_25::
     db $00
     db $14
@@ -13341,7 +13341,7 @@ OamList_B02_6F16_25::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 26 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 26 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_26::
     db $08
     db $16
@@ -13376,7 +13376,7 @@ OamList_B02_6F16_26::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 27 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 27 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_27::
     db $00
     db $1a
@@ -13411,7 +13411,7 @@ OamList_B02_6F16_27::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 28 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 28 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_28::
     db $03
     db $17
@@ -13446,7 +13446,7 @@ OamList_B02_6F16_28::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 29 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 29 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_29::
     db $fb
     db $1f
@@ -13465,7 +13465,7 @@ OamList_B02_6F16_29::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 2A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2A of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_2A::
     db $d3
     db $19
@@ -13508,7 +13508,7 @@ OamList_B02_6F16_2A::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 2B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2B of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_2B::
     db $d3
     db $19
@@ -13551,7 +13551,7 @@ OamList_B02_6F16_2B::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 2C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2C of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_2C::
     db $d3
     db $19
@@ -13594,7 +13594,7 @@ OamList_B02_6F16_2C::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 2D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2D of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_2D::
     db $e1
     db $0f
@@ -13617,7 +13617,7 @@ OamList_B02_6F16_2D::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 2E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2E of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_2E::
     db $df
     db $13
@@ -13640,7 +13640,7 @@ OamList_B02_6F16_2E::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 2F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2F of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_2F::
     db $dd
     db $17
@@ -13663,7 +13663,7 @@ OamList_B02_6F16_2F::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 30 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 30 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_30::
     db $fc
     db $30
@@ -13702,7 +13702,7 @@ OamList_B02_6F16_30::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 31 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 31 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_31::
     db $13
     db $30
@@ -13737,7 +13737,7 @@ OamList_B02_6F16_31::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 32 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 32 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_32::
     db $20
     db $00
@@ -13788,7 +13788,7 @@ OamList_B02_6F16_32::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 33 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 33 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_33::
     db $20
     db $00
@@ -13839,7 +13839,7 @@ OamList_B02_6F16_33::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 34 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 34 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_34::
     db $20
     db $00
@@ -13890,7 +13890,7 @@ OamList_B02_6F16_34::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 35 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 35 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_35::
     db $09
     db $18
@@ -13941,7 +13941,7 @@ OamList_B02_6F16_35::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 36 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 36 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_36::
     db $f9
     db $18
@@ -13992,7 +13992,7 @@ OamList_B02_6F16_36::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 37 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 37 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_37::
     db $09
     db $18
@@ -14043,7 +14043,7 @@ OamList_B02_6F16_37::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 38 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 38 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_38::
     db $09
     db $18
@@ -14094,7 +14094,7 @@ OamList_B02_6F16_38::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 39 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 39 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_39::
     db $09
     db $18
@@ -14145,7 +14145,7 @@ OamList_B02_6F16_39::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 3A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3A of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_3A::
     db $0b
     db $0b
@@ -14180,7 +14180,7 @@ OamList_B02_6F16_3A::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 3B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3B of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_3B::
     db $03
     db $10
@@ -14215,7 +14215,7 @@ OamList_B02_6F16_3B::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 3C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3C of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_3C::
     db $fe
     db $0e
@@ -14250,7 +14250,7 @@ OamList_B02_6F16_3C::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 3D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3D of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_3D::
     db $fa
     db $08
@@ -14285,7 +14285,7 @@ OamList_B02_6F16_3D::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 3E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3E of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_3E::
     db $fb
     db $10
@@ -14320,7 +14320,7 @@ OamList_B02_6F16_3E::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 3F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3F of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_3F::
     db $fb
     db $10
@@ -14355,7 +14355,7 @@ OamList_B02_6F16_3F::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 40 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 40 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_40::
     db $02
     db $15
@@ -14390,7 +14390,7 @@ OamList_B02_6F16_40::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 41 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 41 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_41::
     db $01
     db $16
@@ -14425,7 +14425,7 @@ OamList_B02_6F16_41::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 42 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 42 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_42::
     db $fb
     db $0b
@@ -14456,7 +14456,7 @@ OamList_B02_6F16_42::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 43 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 43 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_43::
     db $03
     db $07
@@ -14487,7 +14487,7 @@ OamList_B02_6F16_43::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 44 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 44 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_44::
     db $fb
     db $0c
@@ -14518,7 +14518,7 @@ OamList_B02_6F16_44::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 45 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 45 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_45::
     db $fb
     db $0d
@@ -14553,7 +14553,7 @@ OamList_B02_6F16_45::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 46 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 46 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_46::
     db $08
     db $08
@@ -14572,7 +14572,7 @@ OamList_B02_6F16_46::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 47 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 47 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_47::
     db $08
     db $08
@@ -14591,7 +14591,7 @@ OamList_B02_6F16_47::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 48 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 48 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_48::
     db $08
     db $08
@@ -14610,7 +14610,7 @@ OamList_B02_6F16_48::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 49 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 49 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_49::
     db $08
     db $08
@@ -14629,7 +14629,7 @@ OamList_B02_6F16_49::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 4A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4A of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_4A::
     db $08
     db $08
@@ -14648,7 +14648,7 @@ OamList_B02_6F16_4A::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 4B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4B of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_4B::
     db $08
     db $08
@@ -14667,7 +14667,7 @@ OamList_B02_6F16_4B::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 4C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4C of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_4C::
     db $08
     db $08
@@ -14686,7 +14686,7 @@ OamList_B02_6F16_4C::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 4D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4D of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_4D::
     db $08
     db $08
@@ -14705,7 +14705,7 @@ OamList_B02_6F16_4D::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 4E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4E of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_4E::
     db $08
     db $08
@@ -14724,7 +14724,7 @@ OamList_B02_6F16_4E::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 4F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4F of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_4F::
     db $08
     db $08
@@ -14743,7 +14743,7 @@ OamList_B02_6F16_4F::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 50 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 50 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_50::
     db $0c
     db $fc
@@ -14798,7 +14798,7 @@ OamList_B02_6F16_50::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 51 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 51 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_51::
     db $fc
     db $0d
@@ -14861,7 +14861,7 @@ OamList_B02_6F16_51::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 52 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 52 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_52::
     db $f4
     db $07
@@ -14920,7 +14920,7 @@ OamList_B02_6F16_52::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 53 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 53 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_53::
     db $01
     db $09
@@ -14971,7 +14971,7 @@ OamList_B02_6F16_53::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 54 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 54 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_54::
     db $0c
     db $08
@@ -15002,7 +15002,7 @@ OamList_B02_6F16_54::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 55 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 55 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_55::
     db $18
     db $24
@@ -15109,7 +15109,7 @@ OamList_B02_6F16_55::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 56 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 56 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_56::
     db $18
     db $24
@@ -15216,7 +15216,7 @@ OamList_B02_6F16_56::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 57 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 57 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_57::
     db $18
     db $24
@@ -15327,7 +15327,7 @@ OamList_B02_6F16_57::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 58 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 58 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_58::
     db $18
     db $24
@@ -15438,7 +15438,7 @@ OamList_B02_6F16_58::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 59 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 59 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_59::
     db $00
     db $2c
@@ -15545,7 +15545,7 @@ OamList_B02_6F16_59::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 5A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5A of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_5A::
     db $00
     db $2c
@@ -15652,7 +15652,7 @@ OamList_B02_6F16_5A::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 5B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5B of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_5B::
     db $08
     db $08
@@ -15671,7 +15671,7 @@ OamList_B02_6F16_5B::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 5C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5C of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_5C::
     db $08
     db $09
@@ -15690,7 +15690,7 @@ OamList_B02_6F16_5C::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 5D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5D of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_5D::
     db $08
     db $08
@@ -15709,7 +15709,7 @@ OamList_B02_6F16_5D::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 5E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5E of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_5E::
     db $08
     db $07
@@ -15728,7 +15728,7 @@ OamList_B02_6F16_5E::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 5F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5F of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_5F::
     db $00
     db $10
@@ -15763,7 +15763,7 @@ OamList_B02_6F16_5F::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 60 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 60 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_60::
     db $00
     db $10
@@ -15798,7 +15798,7 @@ OamList_B02_6F16_60::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 61 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 61 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_61::
     db $00
     db $10
@@ -15833,7 +15833,7 @@ OamList_B02_6F16_61::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 62 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 62 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_62::
     db $fe
     db $10
@@ -15868,7 +15868,7 @@ OamList_B02_6F16_62::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 63 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 63 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_63::
     db $08
     db $00
@@ -15887,7 +15887,7 @@ OamList_B02_6F16_63::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 64 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 64 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_64::
     db $08
     db $ff
@@ -15906,7 +15906,7 @@ OamList_B02_6F16_64::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 65 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 65 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_65::
     db $08
     db $08
@@ -15925,7 +15925,7 @@ OamList_B02_6F16_65::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 66 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 66 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_66::
     db $08
     db $09
@@ -15944,7 +15944,7 @@ OamList_B02_6F16_66::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 67 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 67 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_67::
     db $08
     db $00
@@ -15963,7 +15963,7 @@ OamList_B02_6F16_67::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 68 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 68 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_68::
     db $08
     db $ff
@@ -15982,7 +15982,7 @@ OamList_B02_6F16_68::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 69 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 69 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_69::
     db $08
     db $08
@@ -16001,7 +16001,7 @@ OamList_B02_6F16_69::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 6A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6A of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_6A::
     db $08
     db $09
@@ -16020,7 +16020,7 @@ OamList_B02_6F16_6A::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 6B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6B of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_6B::
     db $08
     db $00
@@ -16039,7 +16039,7 @@ OamList_B02_6F16_6B::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 6C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6C of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_6C::
     db $08
     db $00
@@ -16058,7 +16058,7 @@ OamList_B02_6F16_6C::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 6D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6D of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_6D::
     db $08
     db $00
@@ -16077,7 +16077,7 @@ OamList_B02_6F16_6D::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 6E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6E of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_6E::
     db $08
     db $10
@@ -16108,7 +16108,7 @@ OamList_B02_6F16_6E::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 6F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6F of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_6F::
     db $08
     db $10
@@ -16135,7 +16135,7 @@ OamList_B02_6F16_6F::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 70 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 70 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_70::
     db $08
     db $18
@@ -16174,7 +16174,7 @@ OamList_B02_6F16_70::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 71 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 71 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_71::
     db $08
     db $08
@@ -16197,7 +16197,7 @@ OamList_B02_6F16_71::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 72 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 72 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_72::
     db $08
     db $08
@@ -16220,7 +16220,7 @@ OamList_B02_6F16_72::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 73 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 73 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_73::
     db $08
     db $18
@@ -16255,7 +16255,7 @@ OamList_B02_6F16_73::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 74 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 74 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_74::
     db $08
     db $10
@@ -16282,7 +16282,7 @@ OamList_B02_6F16_74::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 75 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 75 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_75::
     db $08
     db $10
@@ -16309,7 +16309,7 @@ OamList_B02_6F16_75::
 ;     RUN! RUN! - race setup), mode $21 state $04 (RUN! RUN! RUN! - countdown) (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 76 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 76 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_76::
     db $08
     db $08
@@ -16320,11 +16320,11 @@ OamList_B02_6F16_76::
 
 ; ================================================================================================================
 ; OamList_B02_6F16_77
-; OAM list 77 of the table 6E4B; C: entry of the same word table as the Japanese name (structure).
+; OAM list 77 of the table 6F16; C: entry of the same word table as the Japanese name (structure).
 ; -- cross-references, generated from the code --
 ; Listed in: OamPtrTbl_B02_6F16
 ; ================================================================================================================
-; C: OAM list 77 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 77 of the table 6F16; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F16_77::
     db $10
     db $0d

@@ -14,7 +14,7 @@ SECTION "ROM Bank $001", ROMX[$4000], BANK[$1]
 ; Address taken by: Oam_AddMeta_B01_4000, Oam_AddMetaTile_B01_4000_Dead
 ; ================================================================================================================
 ; C: 249 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
-; Oam_AddMeta_B01_4000 (00:24AF); C: an operand pointing here is paired by the port with a Japanese operand pointing
+; Oam_AddMeta_B01_4000 (00:25B1); C: an operand pointing here is paired by the port with a Japanese operand pointing
 ; to the Japanese block; Gold: bytes equal to the international block 01:4000 (L3)
 OamPtrTbl_B01_4000::
     dw OamList_B01_4000_00
@@ -7303,7 +7303,7 @@ OamList_B01_4000_F8::
 ; Address taken by: Oam_AddMeta_B01_5D2B, Oam_AddMetaTile_B01_5D2B_Dead
 ; ================================================================================================================
 ; C: 246 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
-; Oam_AddMeta_B01_5D47 (00:2496); C: the Japanese bytes with relocated pointers only (every differing byte is in a
+; Oam_AddMeta_B01_5D47 (00:2598); C: the Japanese bytes with relocated pointers only (every differing byte is in a
 ; word that maps through the byte map)
 OamPtrTbl_B01_5D2B::
     dw OamList_B01_5D2B_00
@@ -7562,7 +7562,7 @@ OamPtrTbl_B01_5D2B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 00 of the table 5D47
+; C: OAM list 00 of the table 5D2B
 OamList_B01_5D2B_00::
     db $20
     db $10
@@ -7599,7 +7599,7 @@ OamList_B01_5D2B_00::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 01 of the table 5D47
+; C: OAM list 01 of the table 5D2B
 OamList_B01_5D2B_01::
     db $20
     db $10
@@ -7636,7 +7636,7 @@ OamList_B01_5D2B_01::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 02 of the table 5D47
+; C: OAM list 02 of the table 5D2B
 OamList_B01_5D2B_02::
     db $20
     db $10
@@ -7673,7 +7673,7 @@ OamList_B01_5D2B_02::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 03 of the table 5D47
+; C: OAM list 03 of the table 5D2B
 OamList_B01_5D2B_03::
     db $20
     db $10
@@ -7710,7 +7710,7 @@ OamList_B01_5D2B_03::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 04 of the table 5D47
+; C: OAM list 04 of the table 5D2B
 OamList_B01_5D2B_04::
     db $20
     db $10
@@ -7747,7 +7747,7 @@ OamList_B01_5D2B_04::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 05 of the table 5D47
+; C: OAM list 05 of the table 5D2B
 OamList_B01_5D2B_05::
     db $20
     db $10
@@ -7784,7 +7784,7 @@ OamList_B01_5D2B_05::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 06 of the table 5D47
+; C: OAM list 06 of the table 5D2B
 OamList_B01_5D2B_06::
     db $20
     db $08
@@ -7821,7 +7821,7 @@ OamList_B01_5D2B_06::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 07 of the table 5D47
+; C: OAM list 07 of the table 5D2B
 OamList_B01_5D2B_07::
     db $20
     db $08
@@ -7858,7 +7858,7 @@ OamList_B01_5D2B_07::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 08 of the table 5D47
+; C: OAM list 08 of the table 5D2B
 OamList_B01_5D2B_08::
     db $20
     db $08
@@ -7895,7 +7895,7 @@ OamList_B01_5D2B_08::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 09 of the table 5D47
+; C: OAM list 09 of the table 5D2B
 OamList_B01_5D2B_09::
     db $20
     db $08
@@ -7932,7 +7932,7 @@ OamList_B01_5D2B_09::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 0A of the table 5D47
+; C: OAM list 0A of the table 5D2B
 OamList_B01_5D2B_0A::
     db $20
     db $08
@@ -7969,7 +7969,7 @@ OamList_B01_5D2B_0A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 0B of the table 5D47
+; C: OAM list 0B of the table 5D2B
 OamList_B01_5D2B_0B::
     db $10
     db $08
@@ -8006,7 +8006,7 @@ OamList_B01_5D2B_0B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 0C of the table 5D47
+; C: OAM list 0C of the table 5D2B
 OamList_B01_5D2B_0C::
     db $20
     db $08
@@ -8043,7 +8043,7 @@ OamList_B01_5D2B_0C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 0D of the table 5D47
+; C: OAM list 0D of the table 5D2B
 OamList_B01_5D2B_0D::
     db $20
     db $08
@@ -8080,7 +8080,7 @@ OamList_B01_5D2B_0D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 0E of the table 5D47
+; C: OAM list 0E of the table 5D2B
 OamList_B01_5D2B_0E::
     db $20
     db $08
@@ -8117,7 +8117,7 @@ OamList_B01_5D2B_0E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 0F of the table 5D47
+; C: OAM list 0F of the table 5D2B
 OamList_B01_5D2B_0F::
     db $20
     db $10
@@ -8154,7 +8154,7 @@ OamList_B01_5D2B_0F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 10 of the table 5D47
+; C: OAM list 10 of the table 5D2B
 OamList_B01_5D2B_10::
     db $20
     db $10
@@ -8191,7 +8191,7 @@ OamList_B01_5D2B_10::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 11 of the table 5D47
+; C: OAM list 11 of the table 5D2B
 OamList_B01_5D2B_11::
     db $20
     db $10
@@ -8228,7 +8228,7 @@ OamList_B01_5D2B_11::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 12 of the table 5D47
+; C: OAM list 12 of the table 5D2B
 OamList_B01_5D2B_12::
     db $10
     db $10
@@ -8265,7 +8265,7 @@ OamList_B01_5D2B_12::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 13 of the table 5D47
+; C: OAM list 13 of the table 5D2B
 OamList_B01_5D2B_13::
     db $20
     db $08
@@ -8302,7 +8302,7 @@ OamList_B01_5D2B_13::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 14 of the table 5D47
+; C: OAM list 14 of the table 5D2B
 OamList_B01_5D2B_14::
     db $20
     db $08
@@ -8339,7 +8339,7 @@ OamList_B01_5D2B_14::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 15 of the table 5D47
+; C: OAM list 15 of the table 5D2B
 OamList_B01_5D2B_15::
     db $20
     db $08
@@ -8376,7 +8376,7 @@ OamList_B01_5D2B_15::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 16 of the table 5D47
+; C: OAM list 16 of the table 5D2B
 OamList_B01_5D2B_16::
     db $20
     db $08
@@ -8413,7 +8413,7 @@ OamList_B01_5D2B_16::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 17 of the table 5D47
+; C: OAM list 17 of the table 5D2B
 OamList_B01_5D2B_17::
     db $20
     db $08
@@ -8450,7 +8450,7 @@ OamList_B01_5D2B_17::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 18 of the table 5D47
+; C: OAM list 18 of the table 5D2B
 OamList_B01_5D2B_18::
     db $10
     db $10
@@ -8487,7 +8487,7 @@ OamList_B01_5D2B_18::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 19 of the table 5D47
+; C: OAM list 19 of the table 5D2B
 OamList_B01_5D2B_19::
     db $20
     db $10
@@ -8524,7 +8524,7 @@ OamList_B01_5D2B_19::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 1A of the table 5D47
+; C: OAM list 1A of the table 5D2B
 OamList_B01_5D2B_1A::
     db $20
     db $10
@@ -8561,7 +8561,7 @@ OamList_B01_5D2B_1A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 1B of the table 5D47
+; C: OAM list 1B of the table 5D2B
 OamList_B01_5D2B_1B::
     db $20
     db $10
@@ -8598,7 +8598,7 @@ OamList_B01_5D2B_1B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 1C of the table 5D47
+; C: OAM list 1C of the table 5D2B
 OamList_B01_5D2B_1C::
     db $20
     db $10
@@ -8635,7 +8635,7 @@ OamList_B01_5D2B_1C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 1D of the table 5D47
+; C: OAM list 1D of the table 5D2B
 OamList_B01_5D2B_1D::
     db $20
     db $10
@@ -8672,7 +8672,7 @@ OamList_B01_5D2B_1D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 1E of the table 5D47
+; C: OAM list 1E of the table 5D2B
 OamList_B01_5D2B_1E::
     db $20
     db $10
@@ -8709,7 +8709,7 @@ OamList_B01_5D2B_1E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 1F of the table 5D47
+; C: OAM list 1F of the table 5D2B
 OamList_B01_5D2B_1F::
     db $20
     db $10
@@ -8746,7 +8746,7 @@ OamList_B01_5D2B_1F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 20 of the table 5D47
+; C: OAM list 20 of the table 5D2B
 OamList_B01_5D2B_20::
     db $20
     db $10
@@ -8783,7 +8783,7 @@ OamList_B01_5D2B_20::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 21 of the table 5D47
+; C: OAM list 21 of the table 5D2B
 OamList_B01_5D2B_21::
     db $20
     db $10
@@ -8820,7 +8820,7 @@ OamList_B01_5D2B_21::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 22 of the table 5D47
+; C: OAM list 22 of the table 5D2B
 OamList_B01_5D2B_22::
     db $20
     db $08
@@ -8857,7 +8857,7 @@ OamList_B01_5D2B_22::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 23 of the table 5D47
+; C: OAM list 23 of the table 5D2B
 OamList_B01_5D2B_23::
     db $20
     db $08
@@ -8894,7 +8894,7 @@ OamList_B01_5D2B_23::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 24 of the table 5D47
+; C: OAM list 24 of the table 5D2B
 OamList_B01_5D2B_24::
     db $20
     db $08
@@ -8931,7 +8931,7 @@ OamList_B01_5D2B_24::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 25 of the table 5D47
+; C: OAM list 25 of the table 5D2B
 OamList_B01_5D2B_25::
     db $20
     db $08
@@ -8968,7 +8968,7 @@ OamList_B01_5D2B_25::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 26 of the table 5D47; C: entry $26 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
+; C: OAM list 26 of the table 5D2B; C: entry $26 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B01_5D2B_26::
     db $11
@@ -9043,7 +9043,7 @@ OamList_B01_5D2B_26::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 27 of the table 5D47; C: entry $27 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
+; C: OAM list 27 of the table 5D2B; C: entry $27 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B01_5D2B_27::
     db $f6
@@ -9141,7 +9141,7 @@ OamList_B01_5D2B_27::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 28 of the table 5D47
+; C: OAM list 28 of the table 5D2B
 OamList_B01_5D2B_28::
     db $08
     db $00
@@ -9162,7 +9162,7 @@ OamList_B01_5D2B_28::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 29 of the table 5D47
+; C: OAM list 29 of the table 5D2B
 OamList_B01_5D2B_29::
     db $08
     db $00
@@ -9183,7 +9183,7 @@ OamList_B01_5D2B_29::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 2A of the table 5D47
+; C: OAM list 2A of the table 5D2B
 OamList_B01_5D2B_2A::
     db $08
     db $00
@@ -9204,7 +9204,7 @@ OamList_B01_5D2B_2A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 2B of the table 5D47
+; C: OAM list 2B of the table 5D2B
 OamList_B01_5D2B_2B::
     db $08
     db $00
@@ -9225,7 +9225,7 @@ OamList_B01_5D2B_2B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 2C of the table 5D47
+; C: OAM list 2C of the table 5D2B
 OamList_B01_5D2B_2C::
     db $08
     db $00
@@ -9246,7 +9246,7 @@ OamList_B01_5D2B_2C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 2D of the table 5D47
+; C: OAM list 2D of the table 5D2B
 OamList_B01_5D2B_2D::
     db $08
     db $00
@@ -9267,7 +9267,7 @@ OamList_B01_5D2B_2D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 2E of the table 5D47
+; C: OAM list 2E of the table 5D2B
 OamList_B01_5D2B_2E::
     db $08
     db $00
@@ -9288,7 +9288,7 @@ OamList_B01_5D2B_2E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 2F of the table 5D47
+; C: OAM list 2F of the table 5D2B
 OamList_B01_5D2B_2F::
     db $08
     db $00
@@ -9309,7 +9309,7 @@ OamList_B01_5D2B_2F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 30 of the table 5D47
+; C: OAM list 30 of the table 5D2B
 OamList_B01_5D2B_30::
     db $08
     db $00
@@ -9330,7 +9330,7 @@ OamList_B01_5D2B_30::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 31 of the table 5D47
+; C: OAM list 31 of the table 5D2B
 OamList_B01_5D2B_31::
     db $08
     db $00
@@ -9351,7 +9351,7 @@ OamList_B01_5D2B_31::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 32 of the table 5D47
+; C: OAM list 32 of the table 5D2B
 OamList_B01_5D2B_32::
     db $11
     db $01
@@ -9372,7 +9372,7 @@ OamList_B01_5D2B_32::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 33 of the table 5D47
+; C: OAM list 33 of the table 5D2B
 OamList_B01_5D2B_33::
     db $11
     db $1b
@@ -9393,7 +9393,7 @@ OamList_B01_5D2B_33::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 34 of the table 5D47; C: entry $34 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
+; C: OAM list 34 of the table 5D2B; C: entry $34 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B01_5D2B_34::
     db $18
@@ -9456,7 +9456,7 @@ OamList_B01_5D2B_34::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 35 of the table 5D47
+; C: OAM list 35 of the table 5D2B
 OamList_B01_5D2B_35::
     db $08
     db $00
@@ -9473,7 +9473,7 @@ OamList_B01_5D2B_35::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 36 of the table 5D47
+; C: OAM list 36 of the table 5D2B
 OamList_B01_5D2B_36::
     db $08
     db $08
@@ -9490,7 +9490,7 @@ OamList_B01_5D2B_36::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 37 of the table 5D47
+; C: OAM list 37 of the table 5D2B
 OamList_B01_5D2B_37::
     db $f8
     db $f0
@@ -9519,7 +9519,7 @@ OamList_B01_5D2B_37::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 38 of the table 5D47
+; C: OAM list 38 of the table 5D2B
 OamList_B01_5D2B_38::
     db $f8
     db $18
@@ -9588,7 +9588,7 @@ OamList_B01_5D2B_38::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 39 of the table 5D47
+; C: OAM list 39 of the table 5D2B
 OamList_B01_5D2B_39::
     db $f8
     db $18
@@ -9657,7 +9657,7 @@ OamList_B01_5D2B_39::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 3A of the table 5D47
+; C: OAM list 3A of the table 5D2B
 OamList_B01_5D2B_3A::
     db $10
     db $20
@@ -9734,7 +9734,7 @@ OamList_B01_5D2B_3A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 3B of the table 5D47
+; C: OAM list 3B of the table 5D2B
 OamList_B01_5D2B_3B::
     db $28
     db $08
@@ -9811,7 +9811,7 @@ OamList_B01_5D2B_3B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 3C of the table 5D47
+; C: OAM list 3C of the table 5D2B
 OamList_B01_5D2B_3C::
     db $3d
     db $08
@@ -9836,7 +9836,7 @@ OamList_B01_5D2B_3C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 3D of the table 5D47
+; C: OAM list 3D of the table 5D2B
 OamList_B01_5D2B_3D::
     db $51
     db $08
@@ -9861,7 +9861,7 @@ OamList_B01_5D2B_3D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 3E of the table 5D47
+; C: OAM list 3E of the table 5D2B
 OamList_B01_5D2B_3E::
     db $10
     db $26
@@ -9890,7 +9890,7 @@ OamList_B01_5D2B_3E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 3F of the table 5D47
+; C: OAM list 3F of the table 5D2B
 OamList_B01_5D2B_3F::
     db $10
     db $36
@@ -9919,7 +9919,7 @@ OamList_B01_5D2B_3F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 40 of the table 5D47
+; C: OAM list 40 of the table 5D2B
 OamList_B01_5D2B_40::
     db $2f
     db $14
@@ -9968,7 +9968,7 @@ OamList_B01_5D2B_40::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 41 of the table 5D47
+; C: OAM list 41 of the table 5D2B
 OamList_B01_5D2B_41::
     db $2f
     db $24
@@ -10017,7 +10017,7 @@ OamList_B01_5D2B_41::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 42 of the table 5D47
+; C: OAM list 42 of the table 5D2B
 OamList_B01_5D2B_42::
     db $0c
     db $f7
@@ -10038,7 +10038,7 @@ OamList_B01_5D2B_42::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 43 of the table 5D47
+; C: OAM list 43 of the table 5D2B
 OamList_B01_5D2B_43::
     db $0c
     db $f7
@@ -10059,7 +10059,7 @@ OamList_B01_5D2B_43::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 44 of the table 5D47
+; C: OAM list 44 of the table 5D2B
 OamList_B01_5D2B_44::
     db $0c
     db $f9
@@ -10080,7 +10080,7 @@ OamList_B01_5D2B_44::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 45 of the table 5D47
+; C: OAM list 45 of the table 5D2B
 OamList_B01_5D2B_45::
     db $10
     db $00
@@ -10109,7 +10109,7 @@ OamList_B01_5D2B_45::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 46 of the table 5D47
+; C: OAM list 46 of the table 5D2B
 OamList_B01_5D2B_46::
     db $10
     db $08
@@ -10138,7 +10138,7 @@ OamList_B01_5D2B_46::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 47 of the table 5D47
+; C: OAM list 47 of the table 5D2B
 OamList_B01_5D2B_47::
     db $10
     db $08
@@ -10167,7 +10167,7 @@ OamList_B01_5D2B_47::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 48 of the table 5D47
+; C: OAM list 48 of the table 5D2B
 OamList_B01_5D2B_48::
     db $10
     db $08
@@ -10196,7 +10196,7 @@ OamList_B01_5D2B_48::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 49 of the table 5D47
+; C: OAM list 49 of the table 5D2B
 OamList_B01_5D2B_49::
     db $10
     db $08
@@ -10225,7 +10225,7 @@ OamList_B01_5D2B_49::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 4A of the table 5D47
+; C: OAM list 4A of the table 5D2B
 OamList_B01_5D2B_4A::
     db $10
     db $00
@@ -10254,7 +10254,7 @@ OamList_B01_5D2B_4A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 4B of the table 5D47
+; C: OAM list 4B of the table 5D2B
 OamList_B01_5D2B_4B::
     db $10
     db $00
@@ -10283,7 +10283,7 @@ OamList_B01_5D2B_4B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 4C of the table 5D47
+; C: OAM list 4C of the table 5D2B
 OamList_B01_5D2B_4C::
     db $10
     db $00
@@ -10312,7 +10312,7 @@ OamList_B01_5D2B_4C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 4D of the table 5D47
+; C: OAM list 4D of the table 5D2B
 OamList_B01_5D2B_4D::
     db $10
     db $08
@@ -10341,7 +10341,7 @@ OamList_B01_5D2B_4D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 4E of the table 5D47; C: entry $4E of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
+; C: OAM list 4E of the table 5D2B; C: entry $4E of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B01_5D2B_4E::
     db $08
@@ -10395,7 +10395,7 @@ OamList_B01_5D2B_4E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 4F of the table 5D47
+; C: OAM list 4F of the table 5D2B
 OamList_B01_5D2B_4F::
     db $08
     db $08
@@ -10416,7 +10416,7 @@ OamList_B01_5D2B_4F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 50 of the table 5D47
+; C: OAM list 50 of the table 5D2B
 OamList_B01_5D2B_50::
     db $08
     db $08
@@ -10437,7 +10437,7 @@ OamList_B01_5D2B_50::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 51 of the table 5D47
+; C: OAM list 51 of the table 5D2B
 OamList_B01_5D2B_51::
     db $08
     db $00
@@ -10458,7 +10458,7 @@ OamList_B01_5D2B_51::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 52 of the table 5D47
+; C: OAM list 52 of the table 5D2B
 OamList_B01_5D2B_52::
     db $08
     db $08
@@ -10479,7 +10479,7 @@ OamList_B01_5D2B_52::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 53 of the table 5D47
+; C: OAM list 53 of the table 5D2B
 OamList_B01_5D2B_53::
     db $08
     db $00
@@ -10500,7 +10500,7 @@ OamList_B01_5D2B_53::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 54 of the table 5D47
+; C: OAM list 54 of the table 5D2B
 OamList_B01_5D2B_54::
     db $08
     db $08
@@ -10521,7 +10521,7 @@ OamList_B01_5D2B_54::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 55 of the table 5D47
+; C: OAM list 55 of the table 5D2B
 OamList_B01_5D2B_55::
     db $08
     db $08
@@ -10542,7 +10542,7 @@ OamList_B01_5D2B_55::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 56 of the table 5D47
+; C: OAM list 56 of the table 5D2B
 OamList_B01_5D2B_56::
     db $08
     db $08
@@ -10563,7 +10563,7 @@ OamList_B01_5D2B_56::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 57 of the table 5D47
+; C: OAM list 57 of the table 5D2B
 OamList_B01_5D2B_57::
     db $0c
     db $08
@@ -10584,7 +10584,7 @@ OamList_B01_5D2B_57::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 58 of the table 5D47
+; C: OAM list 58 of the table 5D2B
 OamList_B01_5D2B_58::
     db $0c
     db $08
@@ -10605,7 +10605,7 @@ OamList_B01_5D2B_58::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 59 of the table 5D47
+; C: OAM list 59 of the table 5D2B
 OamList_B01_5D2B_59::
     db $0c
     db $08
@@ -10626,7 +10626,7 @@ OamList_B01_5D2B_59::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 5A of the table 5D47
+; C: OAM list 5A of the table 5D2B
 OamList_B01_5D2B_5A::
     db $0c
     db $04
@@ -10643,7 +10643,7 @@ OamList_B01_5D2B_5A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 5B of the table 5D47
+; C: OAM list 5B of the table 5D2B
 OamList_B01_5D2B_5B::
     db $0c
     db $04
@@ -10660,7 +10660,7 @@ OamList_B01_5D2B_5B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 5C of the table 5D47
+; C: OAM list 5C of the table 5D2B
 OamList_B01_5D2B_5C::
     db $08
     db $08
@@ -10681,7 +10681,7 @@ OamList_B01_5D2B_5C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 5D of the table 5D47
+; C: OAM list 5D of the table 5D2B
 OamList_B01_5D2B_5D::
     db $0a
     db $07
@@ -10698,7 +10698,7 @@ OamList_B01_5D2B_5D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 5E of the table 5D47
+; C: OAM list 5E of the table 5D2B
 OamList_B01_5D2B_5E::
     db $0c
     db $04
@@ -10715,7 +10715,7 @@ OamList_B01_5D2B_5E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 5F of the table 5D47
+; C: OAM list 5F of the table 5D2B
 OamList_B01_5D2B_5F::
     db $0c
     db $04
@@ -10732,7 +10732,7 @@ OamList_B01_5D2B_5F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 60 of the table 5D47
+; C: OAM list 60 of the table 5D2B
 OamList_B01_5D2B_60::
     db $0f
     db $00
@@ -10749,7 +10749,7 @@ OamList_B01_5D2B_60::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 61 of the table 5D47
+; C: OAM list 61 of the table 5D2B
 OamList_B01_5D2B_61::
     db $0c
     db $04
@@ -10766,7 +10766,7 @@ OamList_B01_5D2B_61::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 62 of the table 5D47
+; C: OAM list 62 of the table 5D2B
 OamList_B01_5D2B_62::
     db $20
     db $20
@@ -10907,7 +10907,7 @@ OamList_B01_5D2B_62::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 63 of the table 5D47
+; C: OAM list 63 of the table 5D2B
 OamList_B01_5D2B_63::
     db $20
     db $20
@@ -11048,7 +11048,7 @@ OamList_B01_5D2B_63::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 64 of the table 5D47
+; C: OAM list 64 of the table 5D2B
 OamList_B01_5D2B_64::
     db $20
     db $20
@@ -11189,7 +11189,7 @@ OamList_B01_5D2B_64::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 65 of the table 5D47
+; C: OAM list 65 of the table 5D2B
 OamList_B01_5D2B_65::
     db $20
     db $20
@@ -11314,7 +11314,7 @@ OamList_B01_5D2B_65::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 66 of the table 5D47
+; C: OAM list 66 of the table 5D2B
 OamList_B01_5D2B_66::
     db $20
     db $20
@@ -11439,7 +11439,7 @@ OamList_B01_5D2B_66::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 67 of the table 5D47
+; C: OAM list 67 of the table 5D2B
 OamList_B01_5D2B_67::
     db $20
     db $20
@@ -11564,7 +11564,7 @@ OamList_B01_5D2B_67::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 68 of the table 5D47
+; C: OAM list 68 of the table 5D2B
 OamList_B01_5D2B_68::
     db $1e
     db $1e
@@ -11705,7 +11705,7 @@ OamList_B01_5D2B_68::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 69 of the table 5D47
+; C: OAM list 69 of the table 5D2B
 OamList_B01_5D2B_69::
     db $1c
     db $1c
@@ -11846,7 +11846,7 @@ OamList_B01_5D2B_69::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 6A of the table 5D47
+; C: OAM list 6A of the table 5D2B
 OamList_B01_5D2B_6A::
     db $1a
     db $1a
@@ -11987,7 +11987,7 @@ OamList_B01_5D2B_6A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 6B of the table 5D47
+; C: OAM list 6B of the table 5D2B
 OamList_B01_5D2B_6B::
     db $1e
     db $1e
@@ -12112,7 +12112,7 @@ OamList_B01_5D2B_6B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 6C of the table 5D47
+; C: OAM list 6C of the table 5D2B
 OamList_B01_5D2B_6C::
     db $1c
     db $1c
@@ -12237,7 +12237,7 @@ OamList_B01_5D2B_6C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 6D of the table 5D47
+; C: OAM list 6D of the table 5D2B
 OamList_B01_5D2B_6D::
     db $1a
     db $1a
@@ -12362,7 +12362,7 @@ OamList_B01_5D2B_6D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 6E of the table 5D47
+; C: OAM list 6E of the table 5D2B
 OamList_B01_5D2B_6E::
     db $0b
     db $03
@@ -12379,7 +12379,7 @@ OamList_B01_5D2B_6E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 6F of the table 5D47
+; C: OAM list 6F of the table 5D2B
 OamList_B01_5D2B_6F::
     db $0b
     db $05
@@ -12396,7 +12396,7 @@ OamList_B01_5D2B_6F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 70 of the table 5D47
+; C: OAM list 70 of the table 5D2B
 OamList_B01_5D2B_70::
     db $0b
     db $03
@@ -12413,7 +12413,7 @@ OamList_B01_5D2B_70::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 71 of the table 5D47
+; C: OAM list 71 of the table 5D2B
 OamList_B01_5D2B_71::
     db $0b
     db $05
@@ -12430,7 +12430,7 @@ OamList_B01_5D2B_71::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 72 of the table 5D47
+; C: OAM list 72 of the table 5D2B
 OamList_B01_5D2B_72::
     db $0e
     db $06
@@ -12447,7 +12447,7 @@ OamList_B01_5D2B_72::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 73 of the table 5D47
+; C: OAM list 73 of the table 5D2B
 OamList_B01_5D2B_73::
     db $0e
     db $06
@@ -12464,7 +12464,7 @@ OamList_B01_5D2B_73::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 74 of the table 5D47
+; C: OAM list 74 of the table 5D2B
 OamList_B01_5D2B_74::
     db $0e
     db $05
@@ -12481,7 +12481,7 @@ OamList_B01_5D2B_74::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 75 of the table 5D47
+; C: OAM list 75 of the table 5D2B
 OamList_B01_5D2B_75::
     db $0e
     db $05
@@ -12498,7 +12498,7 @@ OamList_B01_5D2B_75::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 76 of the table 5D47
+; C: OAM list 76 of the table 5D2B
 OamList_B01_5D2B_76::
     db $0c
     db $06
@@ -12515,7 +12515,7 @@ OamList_B01_5D2B_76::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 77 of the table 5D47
+; C: OAM list 77 of the table 5D2B
 OamList_B01_5D2B_77::
     db $0c
     db $06
@@ -12532,7 +12532,7 @@ OamList_B01_5D2B_77::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 78 of the table 5D47
+; C: OAM list 78 of the table 5D2B
 OamList_B01_5D2B_78::
     db $0e
     db $06
@@ -12549,7 +12549,7 @@ OamList_B01_5D2B_78::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 79 of the table 5D47
+; C: OAM list 79 of the table 5D2B
 OamList_B01_5D2B_79::
     db $0e
     db $06
@@ -12566,7 +12566,7 @@ OamList_B01_5D2B_79::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 7A of the table 5D47
+; C: OAM list 7A of the table 5D2B
 OamList_B01_5D2B_7A::
     db $0b
     db $03
@@ -12583,7 +12583,7 @@ OamList_B01_5D2B_7A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 7B of the table 5D47
+; C: OAM list 7B of the table 5D2B
 OamList_B01_5D2B_7B::
     db $0b
     db $03
@@ -12600,7 +12600,7 @@ OamList_B01_5D2B_7B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 7C of the table 5D47
+; C: OAM list 7C of the table 5D2B
 OamList_B01_5D2B_7C::
     db $0c
     db $06
@@ -12617,7 +12617,7 @@ OamList_B01_5D2B_7C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 7D of the table 5D47
+; C: OAM list 7D of the table 5D2B
 OamList_B01_5D2B_7D::
     db $16
     db $05
@@ -12638,7 +12638,7 @@ OamList_B01_5D2B_7D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 7E of the table 5D47
+; C: OAM list 7E of the table 5D2B
 OamList_B01_5D2B_7E::
     db $08
     db $00
@@ -12655,7 +12655,7 @@ OamList_B01_5D2B_7E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 7F of the table 5D47
+; C: OAM list 7F of the table 5D2B
 OamList_B01_5D2B_7F::
     db $08
     db $08
@@ -12672,7 +12672,7 @@ OamList_B01_5D2B_7F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 80 of the table 5D47
+; C: OAM list 80 of the table 5D2B
 OamList_B01_5D2B_80::
     db $08
     db $08
@@ -12689,7 +12689,7 @@ OamList_B01_5D2B_80::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 81 of the table 5D47
+; C: OAM list 81 of the table 5D2B
 OamList_B01_5D2B_81::
     db $08
     db $08
@@ -12706,7 +12706,7 @@ OamList_B01_5D2B_81::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 82 of the table 5D47
+; C: OAM list 82 of the table 5D2B
 OamList_B01_5D2B_82::
     db $08
     db $08
@@ -12723,7 +12723,7 @@ OamList_B01_5D2B_82::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 83 of the table 5D47
+; C: OAM list 83 of the table 5D2B
 OamList_B01_5D2B_83::
     db $08
     db $08
@@ -12740,7 +12740,7 @@ OamList_B01_5D2B_83::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 84 of the table 5D47
+; C: OAM list 84 of the table 5D2B
 OamList_B01_5D2B_84::
     db $08
     db $08
@@ -12757,7 +12757,7 @@ OamList_B01_5D2B_84::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 85 of the table 5D47
+; C: OAM list 85 of the table 5D2B
 OamList_B01_5D2B_85::
     db $08
     db $08
@@ -12774,7 +12774,7 @@ OamList_B01_5D2B_85::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 86 of the table 5D47
+; C: OAM list 86 of the table 5D2B
 OamList_B01_5D2B_86::
     db $08
     db $08
@@ -12791,7 +12791,7 @@ OamList_B01_5D2B_86::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 87 of the table 5D47
+; C: OAM list 87 of the table 5D2B
 OamList_B01_5D2B_87::
     db $08
     db $08
@@ -12808,7 +12808,7 @@ OamList_B01_5D2B_87::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 88 of the table 5D47
+; C: OAM list 88 of the table 5D2B
 OamList_B01_5D2B_88::
     db $08
     db $08
@@ -12825,7 +12825,7 @@ OamList_B01_5D2B_88::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 89 of the table 5D47
+; C: OAM list 89 of the table 5D2B
 OamList_B01_5D2B_89::
     db $08
     db $08
@@ -12842,7 +12842,7 @@ OamList_B01_5D2B_89::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 8A of the table 5D47
+; C: OAM list 8A of the table 5D2B
 OamList_B01_5D2B_8A::
     db $0b
     db $04
@@ -12859,7 +12859,7 @@ OamList_B01_5D2B_8A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 8B of the table 5D47
+; C: OAM list 8B of the table 5D2B
 OamList_B01_5D2B_8B::
     db $f1
     db $08
@@ -12888,7 +12888,7 @@ OamList_B01_5D2B_8B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 8C of the table 5D47
+; C: OAM list 8C of the table 5D2B
 OamList_B01_5D2B_8C::
     db $0c
     db $0d
@@ -12909,7 +12909,7 @@ OamList_B01_5D2B_8C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 8D of the table 5D47
+; C: OAM list 8D of the table 5D2B
 OamList_B01_5D2B_8D::
     db $0c
     db $0e
@@ -12930,7 +12930,7 @@ OamList_B01_5D2B_8D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 8E of the table 5D47
+; C: OAM list 8E of the table 5D2B
 OamList_B01_5D2B_8E::
     db $0c
     db $fd
@@ -12947,7 +12947,7 @@ OamList_B01_5D2B_8E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 8F of the table 5D47
+; C: OAM list 8F of the table 5D2B
 OamList_B01_5D2B_8F::
     db $0c
     db $fc
@@ -12964,7 +12964,7 @@ OamList_B01_5D2B_8F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 90 of the table 5D47
+; C: OAM list 90 of the table 5D2B
 OamList_B01_5D2B_90::
     db $0c
     db $0d
@@ -12981,7 +12981,7 @@ OamList_B01_5D2B_90::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 91 of the table 5D47
+; C: OAM list 91 of the table 5D2B
 OamList_B01_5D2B_91::
     db $0c
     db $0e
@@ -12998,7 +12998,7 @@ OamList_B01_5D2B_91::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 92 of the table 5D47
+; C: OAM list 92 of the table 5D2B
 OamList_B01_5D2B_92::
     db $08
     db $08
@@ -13023,7 +13023,7 @@ OamList_B01_5D2B_92::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 93 of the table 5D47
+; C: OAM list 93 of the table 5D2B
 OamList_B01_5D2B_93::
     db $08
     db $16
@@ -13048,7 +13048,7 @@ OamList_B01_5D2B_93::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 94 of the table 5D47
+; C: OAM list 94 of the table 5D2B
 OamList_B01_5D2B_94::
     db $08
     db $18
@@ -13073,7 +13073,7 @@ OamList_B01_5D2B_94::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 95 of the table 5D47
+; C: OAM list 95 of the table 5D2B
 OamList_B01_5D2B_95::
     db $08
     db $08
@@ -13098,7 +13098,7 @@ OamList_B01_5D2B_95::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 96 of the table 5D47
+; C: OAM list 96 of the table 5D2B
 OamList_B01_5D2B_96::
     db $08
     db $16
@@ -13123,7 +13123,7 @@ OamList_B01_5D2B_96::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 97 of the table 5D47
+; C: OAM list 97 of the table 5D2B
 OamList_B01_5D2B_97::
     db $08
     db $18
@@ -13148,7 +13148,7 @@ OamList_B01_5D2B_97::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 98 of the table 5D47
+; C: OAM list 98 of the table 5D2B
 OamList_B01_5D2B_98::
     db $08
     db $08
@@ -13173,7 +13173,7 @@ OamList_B01_5D2B_98::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 99 of the table 5D47
+; C: OAM list 99 of the table 5D2B
 OamList_B01_5D2B_99::
     db $08
     db $08
@@ -13198,7 +13198,7 @@ OamList_B01_5D2B_99::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 9A of the table 5D47
+; C: OAM list 9A of the table 5D2B
 OamList_B01_5D2B_9A::
     db $08
     db $18
@@ -13223,7 +13223,7 @@ OamList_B01_5D2B_9A::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 9B of the table 5D47
+; C: OAM list 9B of the table 5D2B
 OamList_B01_5D2B_9B::
     db $08
     db $14
@@ -13248,7 +13248,7 @@ OamList_B01_5D2B_9B::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 9C of the table 5D47
+; C: OAM list 9C of the table 5D2B
 OamList_B01_5D2B_9C::
     db $08
     db $16
@@ -13273,7 +13273,7 @@ OamList_B01_5D2B_9C::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 9D of the table 5D47
+; C: OAM list 9D of the table 5D2B
 OamList_B01_5D2B_9D::
     db $08
     db $18
@@ -13298,7 +13298,7 @@ OamList_B01_5D2B_9D::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 9E of the table 5D47
+; C: OAM list 9E of the table 5D2B
 OamList_B01_5D2B_9E::
     db $08
     db $08
@@ -13323,7 +13323,7 @@ OamList_B01_5D2B_9E::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list 9F of the table 5D47
+; C: OAM list 9F of the table 5D2B
 OamList_B01_5D2B_9F::
     db $08
     db $08
@@ -13348,7 +13348,7 @@ OamList_B01_5D2B_9F::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A0 of the table 5D47
+; C: OAM list A0 of the table 5D2B
 OamList_B01_5D2B_A0::
     db $08
     db $18
@@ -13373,7 +13373,7 @@ OamList_B01_5D2B_A0::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A1 of the table 5D47
+; C: OAM list A1 of the table 5D2B
 OamList_B01_5D2B_A1::
     db $08
     db $08
@@ -13398,7 +13398,7 @@ OamList_B01_5D2B_A1::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A2 of the table 5D47
+; C: OAM list A2 of the table 5D2B
 OamList_B01_5D2B_A2::
     db $08
     db $08
@@ -13423,7 +13423,7 @@ OamList_B01_5D2B_A2::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A3 of the table 5D47
+; C: OAM list A3 of the table 5D2B
 OamList_B01_5D2B_A3::
     db $08
     db $18
@@ -13448,7 +13448,7 @@ OamList_B01_5D2B_A3::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A4 of the table 5D47
+; C: OAM list A4 of the table 5D2B
 OamList_B01_5D2B_A4::
     db $08
     db $10
@@ -13469,7 +13469,7 @@ OamList_B01_5D2B_A4::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A5 of the table 5D47
+; C: OAM list A5 of the table 5D2B
 OamList_B01_5D2B_A5::
     db $10
     db $08
@@ -13506,7 +13506,7 @@ OamList_B01_5D2B_A5::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A6 of the table 5D47
+; C: OAM list A6 of the table 5D2B
 OamList_B01_5D2B_A6::
     db $10
     db $10
@@ -13547,7 +13547,7 @@ OamList_B01_5D2B_A6::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A7 of the table 5D47; C: entry $A7 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
+; C: OAM list A7 of the table 5D2B; C: entry $A7 of OamPtrTbl_B01_5D2B points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B01_5D2B_A7::
     db $08
@@ -13598,7 +13598,7 @@ OamList_01_6EA0_DjEd_DrawPageTabs::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A8 of the table 5D47
+; C: OAM list A8 of the table 5D2B
 OamList_B01_5D2B_A8::
     db $01
     db $02
@@ -13619,7 +13619,7 @@ OamList_B01_5D2B_A8::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list A9 of the table 5D47
+; C: OAM list A9 of the table 5D2B
 OamList_B01_5D2B_A9::
     db $01
     db $08
@@ -13640,7 +13640,7 @@ OamList_B01_5D2B_A9::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list AA of the table 5D47
+; C: OAM list AA of the table 5D2B
 OamList_B01_5D2B_AA::
     db $14
     db $0c
@@ -13665,7 +13665,7 @@ OamList_B01_5D2B_AA::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list AB of the table 5D47
+; C: OAM list AB of the table 5D2B
 OamList_B01_5D2B_AB::
     db $14
     db $02
@@ -13686,7 +13686,7 @@ OamList_B01_5D2B_AB::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list AC of the table 5D47
+; C: OAM list AC of the table 5D2B
 OamList_B01_5D2B_AC::
     db $14
     db $08
@@ -13707,7 +13707,7 @@ OamList_B01_5D2B_AC::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list AD of the table 5D47
+; C: OAM list AD of the table 5D2B
 OamList_B01_5D2B_AD::
     db $14
     db $0c
@@ -13728,7 +13728,7 @@ OamList_B01_5D2B_AD::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list AE of the table 5D47
+; C: OAM list AE of the table 5D2B
 OamList_B01_5D2B_AE::
     db $14
     db $02
@@ -13745,7 +13745,7 @@ OamList_B01_5D2B_AE::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list AF of the table 5D47
+; C: OAM list AF of the table 5D2B
 OamList_B01_5D2B_AF::
     db $14
     db $08
@@ -13762,7 +13762,7 @@ OamList_B01_5D2B_AF::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B0 of the table 5D47
+; C: OAM list B0 of the table 5D2B
 OamList_B01_5D2B_B0::
     db $08
     db $08
@@ -13791,7 +13791,7 @@ OamList_B01_5D2B_B0::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B1 of the table 5D47
+; C: OAM list B1 of the table 5D2B
 OamList_B01_5D2B_B1::
     db $10
     db $18
@@ -13832,7 +13832,7 @@ OamList_B01_5D2B_B1::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B2 of the table 5D47
+; C: OAM list B2 of the table 5D2B
 OamList_B01_5D2B_B2::
     db $10
     db $f0
@@ -13873,7 +13873,7 @@ OamList_B01_5D2B_B2::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B3 of the table 5D47
+; C: OAM list B3 of the table 5D2B
 OamList_B01_5D2B_B3::
     db $18
     db $18
@@ -13922,7 +13922,7 @@ OamList_B01_5D2B_B3::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B4 of the table 5D47
+; C: OAM list B4 of the table 5D2B
 OamList_B01_5D2B_B4::
     db $18
     db $f0
@@ -13971,7 +13971,7 @@ OamList_B01_5D2B_B4::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B5 of the table 5D47
+; C: OAM list B5 of the table 5D2B
 OamList_B01_5D2B_B5::
     db $08
     db $f0
@@ -14016,7 +14016,7 @@ OamList_B01_5D2B_B5::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B6 of the table 5D47
+; C: OAM list B6 of the table 5D2B
 OamList_B01_5D2B_B6::
     db $08
     db $18
@@ -14061,7 +14061,7 @@ OamList_B01_5D2B_B6::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B7 of the table 5D47
+; C: OAM list B7 of the table 5D2B
 OamList_B01_5D2B_B7::
     db $08
     db $18
@@ -14094,7 +14094,7 @@ OamList_B01_5D2B_B7::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B8 of the table 5D47
+; C: OAM list B8 of the table 5D2B
 OamList_B01_5D2B_B8::
     db $08
     db $18
@@ -14127,7 +14127,7 @@ OamList_B01_5D2B_B8::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list B9 of the table 5D47
+; C: OAM list B9 of the table 5D2B
 OamList_B01_5D2B_B9::
     db $08
     db $20
@@ -14168,7 +14168,7 @@ OamList_B01_5D2B_B9::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list BA of the table 5D47
+; C: OAM list BA of the table 5D2B
 OamList_B01_5D2B_BA::
     db $08
     db $10
@@ -14197,7 +14197,7 @@ OamList_B01_5D2B_BA::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list BB of the table 5D47
+; C: OAM list BB of the table 5D2B
 OamList_B01_5D2B_BB::
     db $08
     db $10
@@ -14226,7 +14226,7 @@ OamList_B01_5D2B_BB::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list BC of the table 5D47
+; C: OAM list BC of the table 5D2B
 OamList_B01_5D2B_BC::
     db $08
     db $18
@@ -14279,7 +14279,7 @@ OamList_B01_5D2B_BC::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list BD of the table 5D47
+; C: OAM list BD of the table 5D2B
 OamList_B01_5D2B_BD::
     db $15
     db $fb
@@ -14344,7 +14344,7 @@ OamList_B01_5D2B_BD::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list BE of the table 5D47
+; C: OAM list BE of the table 5D2B
 OamList_B01_5D2B_BE::
     db $0e
     db $21
@@ -14397,7 +14397,7 @@ OamList_B01_5D2B_BE::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list BF of the table 5D47
+; C: OAM list BF of the table 5D2B
 OamList_B01_5D2B_BF::
     db $2a
     db $03
@@ -14422,7 +14422,7 @@ OamList_B01_5D2B_BF::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C0 of the table 5D47
+; C: OAM list C0 of the table 5D2B
 OamList_B01_5D2B_C0::
     db $19
     db $f7
@@ -14447,7 +14447,7 @@ OamList_B01_5D2B_C0::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C1 of the table 5D47
+; C: OAM list C1 of the table 5D2B
 OamList_B01_5D2B_C1::
     db $22
     db $0e
@@ -14472,7 +14472,7 @@ OamList_B01_5D2B_C1::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C2 of the table 5D47
+; C: OAM list C2 of the table 5D2B
 OamList_B01_5D2B_C2::
     db $1a
     db $17
@@ -14497,7 +14497,7 @@ OamList_B01_5D2B_C2::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C3 of the table 5D47
+; C: OAM list C3 of the table 5D2B
 OamList_B01_5D2B_C3::
     db $15
     db $0d
@@ -14562,7 +14562,7 @@ OamList_B01_5D2B_C3::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C4 of the table 5D47
+; C: OAM list C4 of the table 5D2B
 OamList_B01_5D2B_C4::
     db $0e
     db $e7
@@ -14615,7 +14615,7 @@ OamList_B01_5D2B_C4::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C5 of the table 5D47
+; C: OAM list C5 of the table 5D2B
 OamList_B01_5D2B_C5::
     db $2a
     db $05
@@ -14640,7 +14640,7 @@ OamList_B01_5D2B_C5::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C6 of the table 5D47
+; C: OAM list C6 of the table 5D2B
 OamList_B01_5D2B_C6::
     db $19
     db $11
@@ -14665,7 +14665,7 @@ OamList_B01_5D2B_C6::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C7 of the table 5D47
+; C: OAM list C7 of the table 5D2B
 OamList_B01_5D2B_C7::
     db $22
     db $fa
@@ -14690,7 +14690,7 @@ OamList_B01_5D2B_C7::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C8 of the table 5D47
+; C: OAM list C8 of the table 5D2B
 OamList_B01_5D2B_C8::
     db $1a
     db $f1
@@ -14715,7 +14715,7 @@ OamList_B01_5D2B_C8::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list C9 of the table 5D47
+; C: OAM list C9 of the table 5D2B
 OamList_B01_5D2B_C9::
     db $09
     db $11
@@ -14736,7 +14736,7 @@ OamList_B01_5D2B_C9::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list CA of the table 5D47
+; C: OAM list CA of the table 5D2B
 OamList_B01_5D2B_CA::
     db $09
     db $11
@@ -14757,7 +14757,7 @@ OamList_B01_5D2B_CA::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list CB of the table 5D47
+; C: OAM list CB of the table 5D2B
 OamList_B01_5D2B_CB::
     db $09
     db $08
@@ -14778,7 +14778,7 @@ OamList_B01_5D2B_CB::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list CC of the table 5D47
+; C: OAM list CC of the table 5D2B
 OamList_B01_5D2B_CC::
     db $09
     db $08
@@ -14799,7 +14799,7 @@ OamList_B01_5D2B_CC::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list CD of the table 5D47
+; C: OAM list CD of the table 5D2B
 OamList_B01_5D2B_CD::
     db $08
     db $08
@@ -14820,7 +14820,7 @@ OamList_B01_5D2B_CD::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list CE of the table 5D47
+; C: OAM list CE of the table 5D2B
 OamList_B01_5D2B_CE::
     db $08
     db $08
@@ -14841,7 +14841,7 @@ OamList_B01_5D2B_CE::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list CF of the table 5D47
+; C: OAM list CF of the table 5D2B
 OamList_B01_5D2B_CF::
     db $08
     db $11
@@ -14862,7 +14862,7 @@ OamList_B01_5D2B_CF::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D0 of the table 5D47
+; C: OAM list D0 of the table 5D2B
 OamList_B01_5D2B_D0::
     db $08
     db $11
@@ -14883,7 +14883,7 @@ OamList_B01_5D2B_D0::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D1 of the table 5D47
+; C: OAM list D1 of the table 5D2B
 OamList_B01_5D2B_D1::
     db $08
     db $08
@@ -14900,7 +14900,7 @@ OamList_B01_5D2B_D1::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D2 of the table 5D47
+; C: OAM list D2 of the table 5D2B
 OamList_B01_5D2B_D2::
     db $08
     db $08
@@ -14917,7 +14917,7 @@ OamList_B01_5D2B_D2::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D3 of the table 5D47
+; C: OAM list D3 of the table 5D2B
 OamList_B01_5D2B_D3::
     db $04
     db $17
@@ -14938,7 +14938,7 @@ OamList_B01_5D2B_D3::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D4 of the table 5D47
+; C: OAM list D4 of the table 5D2B
 OamList_B01_5D2B_D4::
     db $04
     db $17
@@ -14959,7 +14959,7 @@ OamList_B01_5D2B_D4::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D5 of the table 5D47
+; C: OAM list D5 of the table 5D2B
 OamList_B01_5D2B_D5::
     db $08
     db $20
@@ -14988,7 +14988,7 @@ OamList_B01_5D2B_D5::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D6 of the table 5D47
+; C: OAM list D6 of the table 5D2B
 OamList_B01_5D2B_D6::
     db $08
     db $20
@@ -15017,7 +15017,7 @@ OamList_B01_5D2B_D6::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D7 of the table 5D47
+; C: OAM list D7 of the table 5D2B
 OamList_B01_5D2B_D7::
     db $08
     db $20
@@ -15046,7 +15046,7 @@ OamList_B01_5D2B_D7::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D8 of the table 5D47
+; C: OAM list D8 of the table 5D2B
 OamList_B01_5D2B_D8::
     db $08
     db $20
@@ -15075,7 +15075,7 @@ OamList_B01_5D2B_D8::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list D9 of the table 5D47
+; C: OAM list D9 of the table 5D2B
 OamList_B01_5D2B_D9::
     db $08
     db $10
@@ -15096,7 +15096,7 @@ OamList_B01_5D2B_D9::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list DA of the table 5D47
+; C: OAM list DA of the table 5D2B
 OamList_B01_5D2B_DA::
     db $08
     db $08
@@ -15117,7 +15117,7 @@ OamList_B01_5D2B_DA::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list DB of the table 5D47
+; C: OAM list DB of the table 5D2B
 OamList_B01_5D2B_DB::
     db $07
     db $08
@@ -15138,7 +15138,7 @@ OamList_B01_5D2B_DB::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list DC of the table 5D47
+; C: OAM list DC of the table 5D2B
 OamList_B01_5D2B_DC::
     db $08
     db $08
@@ -15159,7 +15159,7 @@ OamList_B01_5D2B_DC::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list DD of the table 5D47
+; C: OAM list DD of the table 5D2B
 OamList_B01_5D2B_DD::
     db $f0
     db $09
@@ -15244,7 +15244,7 @@ OamList_B01_5D2B_DD::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list DE of the table 5D47
+; C: OAM list DE of the table 5D2B
 OamList_B01_5D2B_DE::
     db $d9
     db $0d
@@ -15341,7 +15341,7 @@ OamList_B01_5D2B_DE::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list DF of the table 5D47
+; C: OAM list DF of the table 5D2B
 OamList_B01_5D2B_DF::
     db $0f
     db $15
@@ -15434,7 +15434,7 @@ OamList_B01_5D2B_DF::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E0 of the table 5D47
+; C: OAM list E0 of the table 5D2B
 OamList_B01_5D2B_E0::
     db $0f
     db $15
@@ -15527,7 +15527,7 @@ OamList_B01_5D2B_E0::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E1 of the table 5D47
+; C: OAM list E1 of the table 5D2B
 OamList_B01_5D2B_E1::
     db $0f
     db $19
@@ -15620,7 +15620,7 @@ OamList_B01_5D2B_E1::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E2 of the table 5D47
+; C: OAM list E2 of the table 5D2B
 OamList_B01_5D2B_E2::
     db $f2
     db $18
@@ -15713,7 +15713,7 @@ OamList_B01_5D2B_E2::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E3 of the table 5D47
+; C: OAM list E3 of the table 5D2B
 OamList_B01_5D2B_E3::
     db $11
     db $09
@@ -15798,7 +15798,7 @@ OamList_B01_5D2B_E3::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E4 of the table 5D47
+; C: OAM list E4 of the table 5D2B
 OamList_B01_5D2B_E4::
     db $28
     db $02
@@ -15891,7 +15891,7 @@ OamList_B01_5D2B_E4::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E5 of the table 5D47
+; C: OAM list E5 of the table 5D2B
 OamList_B01_5D2B_E5::
     db $18
     db $16
@@ -15984,7 +15984,7 @@ OamList_B01_5D2B_E5::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E6 of the table 5D47
+; C: OAM list E6 of the table 5D2B
 OamList_B01_5D2B_E6::
     db $f2
     db $19
@@ -16085,7 +16085,7 @@ OamList_B01_5D2B_E6::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E7 of the table 5D47
+; C: OAM list E7 of the table 5D2B
 OamList_B01_5D2B_E7::
     db $ea
     db $e7
@@ -16174,7 +16174,7 @@ OamList_B01_5D2B_E7::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E8 of the table 5D47
+; C: OAM list E8 of the table 5D2B
 OamList_B01_5D2B_E8::
     db $ea
     db $e7
@@ -16259,7 +16259,7 @@ OamList_B01_5D2B_E8::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list E9 of the table 5D47
+; C: OAM list E9 of the table 5D2B
 OamList_B01_5D2B_E9::
     db $b8
     db $01
@@ -16316,7 +16316,7 @@ OamList_B01_5D2B_E9::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list EA of the table 5D47
+; C: OAM list EA of the table 5D2B
 OamList_B01_5D2B_EA::
     db $b8
     db $07
@@ -16373,7 +16373,7 @@ OamList_B01_5D2B_EA::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list EB of the table 5D47
+; C: OAM list EB of the table 5D2B
 OamList_B01_5D2B_EB::
     db $d0
     db $00
@@ -16422,7 +16422,7 @@ OamList_B01_5D2B_EB::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list EC of the table 5D47
+; C: OAM list EC of the table 5D2B
 OamList_B01_5D2B_EC::
     db $d0
     db $08
@@ -16471,7 +16471,7 @@ OamList_B01_5D2B_EC::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list ED of the table 5D47
+; C: OAM list ED of the table 5D2B
 OamList_B01_5D2B_ED::
     db $ef
     db $d9
@@ -16524,7 +16524,7 @@ OamList_B01_5D2B_ED::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list EE of the table 5D47
+; C: OAM list EE of the table 5D2B
 OamList_B01_5D2B_EE::
     db $ef
     db $2f
@@ -16577,7 +16577,7 @@ OamList_B01_5D2B_EE::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list EF of the table 5D47
+; C: OAM list EF of the table 5D2B
 OamList_B01_5D2B_EF::
     db $e0
     db $f8
@@ -16626,7 +16626,7 @@ OamList_B01_5D2B_EF::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list F0 of the table 5D47
+; C: OAM list F0 of the table 5D2B
 OamList_B01_5D2B_F0::
     db $e0
     db $10
@@ -16675,7 +16675,7 @@ OamList_B01_5D2B_F0::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list F1 of the table 5D47
+; C: OAM list F1 of the table 5D2B
 OamList_B01_5D2B_F1::
     db $f0
     db $09
@@ -16724,7 +16724,7 @@ OamList_B01_5D2B_F1::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list F2 of the table 5D47
+; C: OAM list F2 of the table 5D2B
 OamList_B01_5D2B_F2::
     db $f0
     db $ff
@@ -16773,7 +16773,7 @@ OamList_B01_5D2B_F2::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list F3 of the table 5D47
+; C: OAM list F3 of the table 5D2B
 OamList_B01_5D2B_F3::
     db $d0
     db $09
@@ -16822,7 +16822,7 @@ OamList_B01_5D2B_F3::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list F4 of the table 5D47
+; C: OAM list F4 of the table 5D2B
 OamList_B01_5D2B_F4::
     db $d0
     db $ff
@@ -16871,7 +16871,7 @@ OamList_B01_5D2B_F4::
 ;     mode $07 state $06 (+ 26 more)
 ; Listed in: OamPtrTbl_B01_5D2B
 ; ================================================================================================================
-; C: OAM list F5 of the table 5D47
+; C: OAM list F5 of the table 5D2B
 OamList_B01_5D2B_F5::
     db $38
     db $c0

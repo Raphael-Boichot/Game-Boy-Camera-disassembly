@@ -76,7 +76,7 @@ bank,addr,name,conf,note,source
 00,0E4F,DUMP_1MEN,C,"developers' name: same code as DUMP_1MEN in the old build of table 2A at old 0E55 and 35 at old 114F (80 bytes, masked match)",port_old
 00,0E9F,MAKE_MOVIE,C,"developers' name: same code as MAKE_MOVIE in the old build of table 2A at old 0EA5 (107 bytes, masked match)",port_old
 00,0F0A,PARA_SET,C,"developers' name: same code as PARA_SET in the old build of table 2A at old 0F10 (102 bytes, masked match)",port_old
-00,0F70,Seq06_MovieMain,C,"GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, port/menu_paths_proto.csv)",hand
+00,0F70,Seq06_MovieMain,C,"GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, trace/menu_paths_proto.csv)",hand
 00,0FF2,Leftover_00_0FF2_MOVIE_MODE_VariantPart4F83,I,"leftover: a variant (98 % of the bytes equal) of 45 bytes of MOVIE_MODE (from 20:4F83, under the label Leftover_20_4F01_MOVIE_MODE), a part of the block; step 4b-4: a run of 45 bytes, 98 % equal at that shift; nothing in this build reads, runs or explains it (never read nor run in the L2 runs); code that this build never runs (typed data)",variant
 00,101F,Seq06_MovieMain_Part101F,C,continuation of Seq06_MovieMain after a data label or a never-traced byte,part
 00,1094,GET_A_IMMAGE,C,"developers' name: same code as GET_A_IMMAGE in the old build of table 2A at old 109A (49 bytes, masked match)",port_old
@@ -93,7 +93,7 @@ bank,addr,name,conf,note,source
 00,1266,TIMER_INT,C,"developers' name: same code as TIMER_INT in the old build of table 2A at old 126C and 35 at old 18B5 (5 bytes, exact match); code read: the timer handler (vector $50 jumps here): increments wTIME_CT, reti",port_old
 00,126B,VB_MOVIE,C,"developers' name: same code as VB_MOVIE in the old build of table 2A at old 1271 and 35 at old 18BA (10 bytes, exact match); code read: calls the OAM DMA routine in HRAM ($FFB6, DMADATA) and tests wDRAWING_F: VBlank work",port_old
 00,1275,MAKE_CONFIG,C,"developers' name: same code as MAKE_CONFIG in the old build of table 2A at old 127B (135 bytes, masked match)",port_old
-00,12FC,Seq09_ConfigMain,C,"GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09, port/menu_paths_proto.csv)",hand
+00,12FC,Seq09_ConfigMain,C,"GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09, trace/menu_paths_proto.csv)",hand
 00,1528,Config_PutItem,C,"code read: dispatches on hR0 ($FF88) to the PUT_ routines of the settings screen (1: PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...)",hand
 00,1533,Unreached_00_1533,C,jr +$54 after jr +$56 (Config_PutItem): an instruction no path reaches (the trace and the L2 runs never reach it),hand
 00,1535,Config_PutItem_Part1535,C,continuation of Config_PutItem after a data label or a never-traced byte,part
@@ -131,7 +131,7 @@ bank,addr,name,conf,note,source
 00,1D35,NANBANNI,C,"developers' name: the same bytes as the data label NANBANNI in the old build of table 2A at old 1D07 and 35 at old 2903 (20 bytes, data match)",port_old
 00,1D49,SAVESIMASITA,C,"developers' name: the same bytes as the data label SAVESIMASITA in the old build of table 2A at old 1D1B and 35 at old 2917 (24 bytes, data match)",port_old
 00,1D61,MAKE_GALLERY,C,"developers' name: same code as MAKE_GALLERY in the old build of table 2A at old 1D33 and 35 at old 292F (124 bytes, masked match)",port_old
-00,1DDD,Seq0D_GalleryMain,C,"GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, port/menu_paths_proto.csv)",hand
+00,1DDD,Seq0D_GalleryMain,C,"GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, trace/menu_paths_proto.csv)",hand
 00,1E5D,PUT_PICTURE,C,"developers' name: same code as PUT_PICTURE in the old build of table 2A at old 1E32 and 35 at old 2A2E (15 bytes, masked match); code read: while wVRAM_ADD_H is below $96 calls H_BLANK_TX2 (the H-blank picture transfer), then clears wPP_FLAG: puts the picture into VRAM",port_old
 00,1E6D,H_BLANK_TX2,C,"developers' name: same code as H_BLANK_TX2 in the old build of table 2A at old 1E42 and 35 at old 2A3E (84 bytes, masked match)",port_old
 00,1EC1,GALLERY_OBJ_SET,C,"developers' name: same code as GALLERY_OBJ_SET in the old build of table 2A at old 1E96 and 35 at old 2A92 (53 bytes, exact match)",port_old

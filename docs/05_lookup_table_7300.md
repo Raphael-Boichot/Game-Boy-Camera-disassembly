@@ -6,12 +6,12 @@
 by direct comparison for all 256 input values — not a fit, an exact match.
 
 How it's used: the auto-exposure metering routine (`Cam_PopcountSampleLoop`, bank 0x0A `0x4FBD`)
-walks the *thresholded* 1-bit sensor output in the `0xA000` capture window 8 pixels (1 byte) at a
-time and looks each byte up in this table to get "how many of these 8 pixels are above/below the
-comparator threshold" in one memory read instead of a bit-counting loop. The running total feeds
+walks the dithered 2-bit picture in the `0xA000` capture window 8 pixels (1 byte of each bit plane) at a
+time and looks each byte up in this table to get "how many of these 8 pixels have this bit set"
+(plane 0 counts once, plane 1 twice, §10) in one memory read instead of a bit-counting loop. The running total feeds
 the coarse-then-fine auto-exposure adjustment. By emulating the sample-address sequence directly (script
-below), the routine's row coverage is **y = 24 to 103** of the 128-row buffer (entry `Call_00a_4000`,
-`DE = 0xA320` initially: 168 samples, x 16-112, y 24-103) — it stays well clear of the bottom of the
+below), the routine's row coverage is **y = 24 to 103** of the 128-row buffer (entry `Cam_MainDispatch`, `0A:4000`,
+`DE = 0xA320` initially: 168 samples, x 16-119, y 24-103) — it stays well clear of the bottom of the
 frame (see §9 on masked lines).
 
 So: it's not a brightness/contrast curve, it's a **fast bit-population counter** — "brightness" is

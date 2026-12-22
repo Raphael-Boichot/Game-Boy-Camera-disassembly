@@ -1,0 +1,150 @@
+# Auditor 2 report (meaning of the prose). Copy audited: /tmp/audit/a2 at 1fb9747. Nothing in the repository was changed.
+Paths are relative to the repository root. `d/NN` = the `docs/` file starting with NN (16 = docs/16_menus_international_rom_bgb.md). "Conf." = confidence.
+
+## HIGH (wrong technical fact)
+
+**H1. Glitch festival: "the game has 30 modes, no such mode $20".** research/Glitch_festival/03_hotspot_jump_and_effect.md:55 "the game has 30 modes, `$00-$1D`" ... "**mode `$20`** (no such mode)"; HOW_TO_TRIGGER.md:194-195 the same.
+Contradicted by: roms/jp_rev_a/disasm/const_jp.inc:46-49 (`MODE_DJ_EDITOR $1f`, `MODE_BALL EQU $20`, `MODE_RUN_RUN_RUN $21`, `MODE_COUNT $22`), 34-entry `Mode_Table` 00:2F3F, d/13 "34 mode tables".
+Fix: "34 modes, `$00-$21`"; `$20` is a real mode, BALL (state 9 = `Mode20_State09_ResultInit`), entered without its set-up; only `$3D` does not exist. Conf. high.
+
+**H2. Which wild frame is common to both ROMs.** d/04:16 "only wild-frame index 4 (the 5th) is byte-identical between JP and international".
+ROM diff of 0C4000 + i*1800: index 3 (4th, 0C8800) differs in 0 bytes, index 4 in 4,749. d/20 (Frames, Wild row) also says "page 3 is byte-equal to the Japanese one".
+Fix: "index 3 (the 4th)"; also "everything else is region-swapped": index 0 differs in 31 bytes only. Conf. high.
+
+**H3. Hot-spot effect 7 is not offered by the normal game.** d/15:59 "effects 0-7 ... (eight different handlers: the eight icons of the normal game)"; label note roms/jp_rev_a/disasm/sym_names_jp.csv:1410 "picks the transition effect 0..7" (printed at src/bank_003.asm:9294).
+Code 03:6D18 `ld d,$07` + `HotSpotEd_PickerScroll` (03:759F: value = D becomes OFF) gives OFF and 0-6; bank_003.asm:9296 "OFF and 0 to 6"; the §16.8 table puts 7 among the eight extra icons (7-14).
+Fix: "eight different handlers; the normal picker offers OFF and 0-6, 7 is one of the extra icons"; note "OFF, 0-6". Conf. high.
+
+**H4. Hot-spot sound picker range.** d/01:265 the entry `0x2E` is "past the 34 entries the hot-spot picker offers (code read)".
+Code: `Mode1A_State05_PickSound` loads `ld d,$40` (JP 03:6C9F, bank_003.asm:9199; international 03:6C9C, roms/us_eu/src/bank_003.asm:9233), so the picker offers OFF + 64 values, `0x2E` (song 15 of 32) included. d/16 §16.29 C16 says values 0x20-0x3F are songs, and its BGB run requests entries of that part.
+Fix: "one of the 64 entries the picker offers". Conf. high.
+
+**H5. GAIN8 / GAINA bytes swapped.** d/03:176 "`0xAFFC` / `0xAFFD` (... printed next to "GAINA" on the factory screen); `0xAFF0` ... `0xAFF1` ..., printed next to "GAIN8""; d/06:93 "`0x04FFC`/`0x04FFD` ("GAINA" on the factory screen".
+Code 0A:6AB6-6AD7: AFF0 -> $982F, AFF1 -> $984F (top right), AFFC -> $9908 (GAIN8 row), AFFD -> $9968 (GAINA row), on the sanity-check screen; d/08:31 agrees with the code.
+Fix: AFFC next to GAIN8, AFFD next to GAINA, AFF0/AFF1 at the top right; "sanity-check screen", not "factory screen". Also "presumably a +/- glyph" is settled in d/08 step 3 (0x24 = "+"). Conf. high.
+
+**H6. Tolerance bytes given a 16-byte range.** d/08:22 "the two tolerance bytes `0x04FF0-0x04FFF` (`0xAFF0-0xAFF1`)", d/08:31 the same, sensor/calibration_saves/README.md:12 "the tolerance bytes `0x04FF0-0x04FFF` stay `AA AA`".
+`0x04FF2-0x04FFF` is vector + checksum (d/03:168). Fix: `0x04FF0-0x04FF1` in the three places. Conf. high.
+
+**H7. "No direct caller" of the boot wait.** d/18:69 "The wait at `09:5F4B` ... no direct caller was found by byte pattern (?)".
+09:5F4B is `Boot_EraseAllPrompt_Far`: `farcall` at 00:0200 and 00:0293 (roms/jp_rev_a/src/bank_000.asm:515, 602); BGB frame 2 of every boot, d/16 §16.31.
+Fix: "far-called at every boot and soft reset (00:0200, 00:0293), C". Conf. high.
+
+**H8. Select on SHOOT.** d/16:236 "With the cursor on SHOOT, Select does nothing in the core (the STUDIO page opens from the VIEW and PLAY cursors ...)".
+Code 07:72CE-72E9 (bank_007.asm, "Select: the lower page", in the SHOOT state) calls `MainMenu_TransitionToLowerPage`; the same section, d/16:211 and FunkyLizard item 1, says it works from SHOOT (BGB, both ROMs); so does the §16.25.4 table (Select from `00:01` -> `00:04`). Fix: delete the sentence. Conf. high.
+
+**H9. G > 0 and the vector.** d/19:685 "G > 0 needs a vector or a sensor that the probe's first trial fails".
+`Cam_ExposureBandSelect` (0A:4859-48D4) reads no vector byte (§19.7's own code comment: "Uses no vector byte"). Fix: "needs a sensor". Related: d/18:374 calls the probe gain chosen at boot "light dependent", while §18.15 / §19.10 get G = 0 at every light. Conf. high (first), medium (related).
+
+**H10. Printer capture: DATA count.** d/17:214 "68 DATA of 640 bytes (uncompressed) plus one empty DATA per job"; link_protocol/README.md:71 "68 DATA (640 bytes each, uncompressed)".
+link_protocol/real_datalogs/print_sessions_packets.csv: 60 DATA of 640 + 8 of 0 = 68; 6 + 68 + 8 + 923 = 1,005 only if the empty ones are inside the 68. Fix: "68 DATA: 60 of 640 bytes and 8 empty, one before each PRINT". Conf. high.
+
+**H11. What the exposure meter counts.** d/05:9 "walks the *thresholded* 1-bit sensor output ... above/below the comparator threshold"; d/05:14 "x 16-112".
+The routine sums popcount(plane 0) + 2 x popcount(plane 1), i.e. the 2-bit dithered pixels (d/10, d/18 §18.6, code); d/10 gives x 16-119 (the last sampled byte covers 112-119). Fix both. Conf. high.
+
+**H12. Font "used only by" the sanity check.** d/04:17 "charset used only by the hidden fast calibration sanity check".
+`Cam_FactoryCalibration` (0A:6B73) loads the same font `24:57E0` (d/08:22), and the dead routine 07:4BC3 copies its 16 hex glyphs (d/16 §16.26). Fix: "used by the two hidden boot screens". Conf. high.
+
+## MEDIUM (stale or contradictory)
+
+**M1. International "None of these 95 blocks was read".** docs/unused_and_trivia.md:83. roms/us_eu/assets/never_reached_us.csv: the 8 blocks read organically are AMONG the 95 (Data_20_667D, Map_22_7F40, Data_22_7F61, 7F81, 7FA4, 7FC4, 7FE0, Map_24_6080). Also 90 + 5 + 11 = 106 of 131: the 25 "small match elsewhere" rows are not mentioned. Fix: "87 of the 95 were never read; 8 were" and add the 25. Conf. high.
+
+**M2. Gold "86 are in the Gold ROM (81 ..., 5 moved)".** docs/unused_and_trivia.md:117. never_reached_gold.csv: 90 same address + 5 moved = 95 are in the ROM; 86 is the number never read (9 read, next bullet). Fix: "95 are in the Gold ROM (90 + 5); 86 of them no organic run read". Conf. high.
+
+**M3. Checklist group D "11 rows C, 3 open".** docs/15_tcrf_and_unlocks.md:6. The checklist has D01-D12, D14 = C, D13 = I; D11-D13 read "LOCATED, byte-exact"; the same file (line 29) says 0 open. Fix: "13 rows C, 1 I, none open", drop the parenthesis. Conf. high.
+
+**M4. "The checklist (54 items)".** d/15:27, against d/15:29 "69 items" and 69 rows (A16 B19 C20 D14); the breakdown there omits D (14). Fix heading to 69 and add the prototype rows. Conf. high.
+
+**M5. "?" left on settled SRAM bytes.** d/03:82 (`10A1`) and d/03:86 (`10B7-10B8`) carry **?**; d/03:295 item 1, d/16 §16.35 and ram_names_jp.csv (D9AD, D9C1: C) settle them (TIME box; NOISE 1/2 switch). Fix the two rows. d/03:293 "Still inconclusive" heads a list that contains settled items: retitle. Conf. high.
+
+**M6. Birth date order "not established".** d/03:143 (`F0E-F11`: which row is month / day is I). d/02:869 and neighbours: DA57-58 year, DA59 month, DA5A day (C). Fix: copy the order, C. Conf. high.
+
+**M7. "Nine scenarios are logged".** d/14:11. link_protocol/sniff_logs/ holds 11 CSV files, and its README lists 11. Fix: eleven. Conf. high.
+
+**M8. Thumbnail deadline "inferred, not tried on hardware".** d/14:130 (§14.7). d/14 §14.10 and d/13:242: six pages measured on two real cameras, 174.2-177.8 frames, in time. Fix: tag "real", quote it. Conf. high.
+
+**M9. `.sal` captures "stay in the separate sensor repository".** CONTRIBUTING.md:89, CLAUDE.md:58, d/18:345. `git ls-files` shows 12 `.sal` under sensor/recordings/camera1_2024 and camera2, and d/18:466 says they are there. Fix the three. Conf. high.
+
+**M10. "no save is in git ... one exception, sensor/calibration_saves/".** CLAUDE.md:58; research/Glitch_festival/README.md:24 "Saves ... stay out of git". Tracked: 3 `.sav` in ACE_SRAM_POC/, 4 in sensor/recordings/camera1_2024/. (The two camera saves and the ACE control checked hold no photo.) Fix: list these photo-free exceptions. Conf. high.
+
+**M11. "Nothing here is linked from the top-level README.md yet".** research/Glitch_festival/README.md:20, against README.md:83, which links it. Delete. Conf. high.
+
+**M12. Effect sweep "the two halves are identical picture for picture".** 03_hotspot_jump_and_effect.md:42-43 (and the table's soft-reset row for `$5D` "+ $80 gives the same"). results/hotspot/results.json: `5D` ends mode $19, PC $0040; `DD` ends 0C:04, PC $AF4A (the only differing pair); how_to_ACE.md §2 says so. Fix: "identical except $5D / $DD". Conf. high.
+
+**M13. International ROM "no coverage run on this ROM yet" / "no emulator run of this ROM exists".** d/01:249 and d/01:285, against the same §1.5 ("L2, observed": 97.1 % executed, trace/cov_us_runs.npz). Fix both. Conf. high.
+
+**M14. "The international ROM is a separate job of the same size as L1-L3".** d/01:205. roms/us_eu/README.md: levels done to L6. Fix: "done, §1.5". Conf. high.
+
+**M15. "Gold has no generated listing yet".** d/01:340. roms/gold/src/ is a complete tree. Remove. The section also stacks superseded counts ("The names now stand at C 5,274 / I 137" :342, "5,343 / I 68" :399, "5,351 / I 57" :425, then 5,281 / I 130) against the "current finding, not the history" rule: keep the last. Conf. high.
+
+**M16. Missing file cited as the open list.** d/01:342, 399, 425 "listed ... in `port/l3_open_us.csv`": it exists nowhere (roms/us_eu/port/ checked). Point only to `disasm/sym_settled_unused_us.csv`. Conf. high.
+
+**M17. 108 or 115 undecided operands.** d/01:224 "108 undecided", d/01:233 "The 115 undecided". rom_operands_jp.csv: 108 rows of kind `?`. Fix 115 -> 108 and recount its "48 byte pairs". Conf. high.
+
+**M18. Lens / montage icons "were not compared".** d/16:1715 (§16.28), against §16.36, which compares every icon with its effect in BGB. Fix: "compared in §16.36". Conf. high.
+
+**M19. Never-run bytes after the witnesses.** d/16:265 "§16.14 takes 3,276 B of the code out of it, which leaves 1,995 B". d/16:399 / 417: 4,076 B witnessed, 1,192 B left. Fix: 4,076 -> 1,195 B (1,192 code + 3 data). Conf. high.
+
+**M20. "(95 ranges ...)" in asset_map_jp.csv.** d/16:263. The CSV has 110 rows, as the same section and d/16:1451 say. Fix 110. Conf. high.
+
+**M21. Pieces called unreachable / left that have run.** d/16:634 "What is left of bank 9 (67 B)" lists `09:6435`, `63FE`, `5CAF` ("OPEN"), `66BB`, `7273`; d/16:459-460 counts `00:1A87` (33 B) and the three RUN! pieces (12 B) in the UNREACHABLE group of 72 components / 371 B; d/16:462 excludes `00:1A87` from what ran.
+roms/jp_rev_a/assets/witness_jp.csv:91, 118-122 credits all six (`force_open`, C), and they are not in reach_components_jp.csv. Fix: bank 9 left = `721D` + `6D00` = 52 B; printer pieces = `1B25` + `1B36`; the others "ran forced (§16.21)". Conf. high.
+
+**M22. Sound names.** d/00:137 "159 of the 162 ids are named"; d/02:1424 "**I** only for the 5 ids ... `MUSIC_SPACE_FEVER_1F`"; CLAUDE.md "5 tagged I". sound_names_jp.csv: every id named, 4 tagged I; id 1F is `MUSIC_HOTSPOT_SONG_16`, C. Fix the three (162 of 162; 4; drop 1F). Conf. high.
+
+**M23. Hello Kitty forced-run bytes.** roms/hello_kitty/README.md:177 "2,272 bytes, forced-run" (untagged). red_classes_kitty.csv sums to 1,767, and only that closes 4,155 + 338 + 795 + 1,767 + 1,737 = 8,792. Fix 1,767 with a facts tag. Conf. high.
+
+**M24. Hello Kitty "None is unexamined".** roms/hello_kitty/README.md, Verdicts bullet. red_verdicts_kitty.csv: `02:73B9-73BC` and `02:73C2-73C5` are `OPEN`, "not examined yet" (8 B, `Obj_SetSpriteBC`); the listed verdicts sum to 1,729 of 1,737. Fix: give verdicts or say 8 B OPEN. Conf. high.
+
+**M25. Prototype "Hand names (88".** roms/prototype_debagame/README.md:150. sym_names_proto_hand.csv has 143 rows. Conf. high.
+
+**M26. Prototype leftover shown as UNCERTAIN.** roms/prototype_debagame/README.md:183 (`Leftover_06_7A00_RepeatingPattern`, "*UNCERTAIN*"). layout_by_bank_proto.csv bank 06: UNC 0, TBL 1537; the README says 0 uncertain bytes. Fix: "tables". Conf. high.
+
+**M27. Prototype label `Leftover_2B_4400` does not exist.** roms/prototype_debagame/README.md (`0xFF` runs item, "`2B:4400-7FFE`"). The symbol is `Leftover_2B_4200_PcRam` (2B:4200). Fix the name; the FF run lies inside it. Conf. high.
+
+**M28. TCRF difference rows still "open".** docs/20_tcrf_regional_differences.md:14, 15, 24 "open (to look for)". The checklist holds C06, C08, C09 (located / retrieved: syringe, "Love" screen, stand-by art; §16.29, §14.4) and C17 (C, album B hot spots). ROADMAP says nothing is open. Fix: "located", say only that the source of the Peach / Wario picture is not identified. Conf. medium-high (the international side may be meant).
+
+**M29. Checklist C19 "A comparison with the international ROM is not possible here."** tcrf_check/TCRF_CHECKLIST.md:78 / .csv:55 (generator tcrf_checklist.py:113). It was made: d/01 §1.5 "Credits", d/16 §16.22 and experiments/credits_intl/credits_intro_jp_vs_intl.png. Fix in the generator. Conf. high.
+
+**M30. Gain range.** d/18:235 "G (14-38 dB)" against d/21:15 "14.0-51.5 dB with +6 dB for G4" and the §19.12 table. 38 dB is only G = 0x0A + G4. Fix: "14.0-51.5 dB, +6 dB with G4". Conf. high.
+
+**M31. Register set 2 called "the second register set".** d/07:43, d/18:117. The sets are 0-4 (d/10, d/18), so set 2 is the third. Fix: "register set 2, the middle one". Conf. medium-high.
+
+**M32. "Which user action reaches `bank2:0x462F`" listed as unknown.** d/11:129. Settled: the link exchange (d/14 §14.4, d/13:83, d/03:144). Remove. Conf. high.
+
+**M33. "from `1C:01` to `1C:03` was not walked".** d/17:19 (§17.2), against d/18:221 (§18.7, "Settled"). Point there. Conf. medium-high.
+
+**M34. Superseded text next to its correction** (CLAUDE.md: "correct it in place"): d/07:22 "not yet fully diffed against variant 1" with d/07:28 "**Update** ..."; d/18:221 "not conclusive ... **Settled (C)**"; d/15:85 heading "(I, new names)" over text tagged C; d/16:749 "this corrects the WRAM map, which said ..."; d/16:1749 "39 C, 7 I, 8 open instead of 34, 7, 13" (now 60 / 5 / 4, 0 open). Conf. high.
+
+**M35. The 61 differing bytes of bank 0A.** d/03:276 "61 bytes only, fast calibration sanity check text and tiles". d/18:274: all 61 are operand bytes of `call` (41) / `jp` (20); ROM diff: 43 in 6A67-6BD9, 18 in the stubs 7CE4-7D15. Fix: "re-linked call / jp targets". d/19:640 tags the 43 as I: C. Conf. high.
+
+**M36. Printer polling period.** docs/21_pandocs_crosscheck.md:51 "polls every 90 ms". The real capture (d/17 §17.11): 89-90 ms is the silence between packets, the period is 100.5 ms. Fix: "leaves 90 ms of silence between polls". Conf. medium-high.
+
+## LOW (cosmetic, pointers, rules)
+
+**L1.** Discussion traces (rule in CLAUDE.md): d/16:119 "(the owner of the cameras explained it)"; tcrf_check/TCRF_CHECKLIST.md:5 "the TCRF PDFs you supplied" (generator tcrf_checklist.py:162); d/15:50 "user observation"; d/04:5 "both uploaded TCRF pages"; d/04:17 "anywhere we've seen"; d/10:5-6 "I did, last round"; d/06:69 "previously I'd only read". Reword. Conf. high.
+**L2.** Exposure register in lower case (rule: capitals): d/18:28 and 425 `e >> s`, 183 `e >> 2` / `e >> 3`, 206 `e'`. Write C, as line 206 itself does. Conf. high.
+**L3.** d/08:32 "`0x24` = "+" when the stored value is the larger": code `cp b; jr c` also gives "+" when equal. "larger or equal". Conf. high.
+**L4.** CLAUDE.md:40 "16 banks per row since 2026-10-27". The tools default to `--bank-cols 8` (tools/rom_layout_map.py:40), d/00:7 says 8, and the PNGs are 2,254 px wide. Fix: 8 per row. Conf. high.
+**L5.** d/17 §17.7 "55-111 each in banks `02`-`04`, `1F`": 1F has 53. Conf. high.
+**L6.** d/19:769 "byte 3 is 4 off, byte 10 3": byte 7 (`7E` / `7B`) is also 3 off. Conf. high.
+**L7.** d/18:431 "11.7 mV per step" against d/19:423 "11.8 mV" (3.0 / 255 = 11.76). Use 11.8. Conf. high.
+**L8.** d/16:133 "The sixteen icons", d/16:242 "the 16 hot-spot icons": the §16.8 table says value 15 has none (15 icons). Conf. medium-high.
+**L9.** Address of another ROM in Japanese-ROM text: docs/unused_and_trivia.md:63 `LinkPick_RequestRemotePage`, `07:5126` is the international / Gold address; Japanese 07:5169 (d/14 cites the Japanese code). Give both. Conf. high.
+**L10.** d/15:67 Game Genie "`??FD-199-F76`": that is one character too many; the code is `0FD-199-F76` (checklist B05, unused_and_trivia). Conf. high.
+**L11.** Dead paths: link_protocol/README.md:14 `roms/jp_rev_a/trace/cov_jp_link.npz` (no such file); d/16:253-254 `assets/corocoro_intl/`, d/16:740 `assets/counters/counter_scan.csv`, d/16:1100 `assets/display_run/display_union.npz`, d/17:84 `assets/bgb_printer/dj_score/` are all under roms/jp_rev_a/experiments/; `unlock_runs/dj_route.json` (d/16:1739) is experiments/bgb_retrace/dj_route.json. Conf. high.
+**L12.** "main README, unused assets" (roms/us_eu/README.md:15, roms/gold/README.md:15): the section is docs/unused_and_trivia.md. "the map at the top of this README" (d/16:1122): docs/00. Conf. high.
+**L13.** Label names in none of the symbol files: d/04:8 `Call_000_0450` / `Call_000_0586`; d/05:13 `Call_00a_4000`; d/06:14 `Call_00a_460f`; d/08:82, 87, 107 `Bank004_State*`, `Call_004_440b`; d/13:198 `Bank005_State12`. Replace with the current labels. Conf. high.
+**L14.** coverage/README.md "`gbcov.c` ... (C, ~460 lines)": 532 lines. Conf. high.
+**L15.** d/16:1565 "C for the 122 codes that occur in a comment and I for the other 122": 245 rows, 122 C and 123 I. Conf. high.
+**L16.** d/11:162 "The retail ROM never reads `FF0-FF1` ...; only the fast calibration sanity check compares against them": contradicts itself (0A:45B0 / 45B9, 6AB9 / 6AC2 read them). "reads them only in the sanity check". Conf. high.
+
+## Checked and found clean
+JP / international byte differences per bank (total 466,317); green / purple / yellow totals and tier sums of docs/00; the §16.14 witness table (4,076), witness 138 rows, catalogue 385, components 121; SRAM byte accounting of §3; calibration vector, threshold scan, offset search, gain probe, dither formula and exposure arithmetic of §6-§10 / §18 / §19 (GBDK C of §19 and §22 against the .asm); correction and gap tables; checklist tag totals; prototype L1 sum and verdict sums; Hello Kitty name / RAM / cross-check sums; §16.28 slot counts (33 never selected = 21 + 12); §16.25 orange-byte sum; glitch effect-handler classes (111 values).
+
+## Suspicions, not verified
+* roms/prototype_debagame/README.md:159 "the 398 never-run bytes": the coverage bullet gives 12,893 - 12,574 = 319, and 398 - 183 = 215 is not the 220 left. Probably figures of different runs.
+* d/16 §16.5 gives the international unlock routine as `02:4D0D`, §16.18 as `02:4D01` (label `AlbumB_CheckGate` is at 4D01): may be entry against first test.
+* d/16 §16.5: "pages 6 -> 8" and "one extra page (7 instead of 6)" for the international ROM in adjacent bullets; docs/20 says 6 or 7.
+* d/01:82 "The byte timing of the BGB link stays the open point of §16.10", while the docs say nothing is open.
+* roms/hello_kitty/README.md: 211 mode changes and 195 mode-change calls, possibly two different counts.

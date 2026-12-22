@@ -7,7 +7,7 @@ trace/forced_effects_kitty.csv.
 The live view (Mode02_State01, 05:4A61) reads the effect byte from table 05:4C5F[D8FD*4 + D8FE] (`add hl,bc; ld a,[hl]` at
 05:4A85) and hands it to Cam_ApplyEffectOrFrame (04:4A17). In a copy of the ROM those two bytes become `ld a,EFFECT`; the core boots
 with a blank save, goes title A, camera A, waits 300 frames, then runs 240 frames per effect from the same snapshot. Per effect: the
-red bytes of the trace (never run in the observed runs, port/cov_kitty_*.npz) that ran. Forced runs: evidence I for any use.
+red bytes of the trace (never run in the observed runs, trace/cov_kitty_*.npz) that ran. Forced runs: evidence I for any use.
 """
 import os, sys, csv, json, glob
 import numpy as np

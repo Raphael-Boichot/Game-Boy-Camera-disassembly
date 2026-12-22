@@ -9,7 +9,7 @@ build is set to I when
   - its Japanese counterpart (the same name, or the Japanese label at the same place through the byte map, bytes equal) is I there, or
   - its name says so: Unused_*, *_Dead, *_Unref*, TileGap_*, *_ExtraRow(s), *_HeadRows, *_BlankRows, *_FillRows*, *_Fill, *_ZeroTail, ZeroFill
     (except the padding names Bank*_ZeroFill / *_Padding*, which are typed by their bytes, as in the Japanese listing).
-Rows go to <TREE>/disasm/sym_names_<s>_hand.csv with source 'evidence' (earlier evidence rows replaced; the hand layer is the last one).
+Rows go to <TREE>/disasm/layers/sym_names_<s>_hand.csv with source 'evidence' (earlier evidence rows replaced; the hand layer is the last one).
 The other names keep their tag."""
 import sys, os, re, csv, bisect
 import numpy as np

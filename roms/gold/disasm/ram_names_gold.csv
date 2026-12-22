@@ -4,10 +4,10 @@ c000,3840,wPrintReadback,08,C,[8] print page read back from VRAM
 c000,3584,wPhotoImage,*,C,Photo image (slot bytes 000-DFF)
 c000,896,wPreviewImage,03:5C5D,C,[3] reduced preview image (64x56 px)
 c000,512,wBlendRows,06:577C;06:57B2;06:57E5,C,[6] two-photo blend rows
-c000,512,wLevelTileStaging,05:6F65;05:6FCD;Bank005_State08,C,[5] tile staging for a 4-row level display
+c000,512,wLevelTileStaging,05:6F65;05:6FCD;Mode1F_State08_EditPagesSetup,C,[5] tile staging for a 4-row level display
 c000,480,wIconTiles1,04:59BF;04:5A57;04:5AA5;04:5DE5,C,[4] icon tile buffer 1 (30 tiles)
-c000,448,wReducedRows,06:5603;06:5646,C,[6] 2:1 reduced image rows (output of 00:27F4)
-c000,256,wThumbGrid,06:5403;06:5480;06:5501;06:5582,C,[6] 4x4-tile thumbnail grid (output of 00:2734)
+c000,448,wReducedRows,06:5603;06:5646,C,[6] 2:1 reduced image rows (output of 00:28F6)
+c000,256,wThumbGrid,06:5403;06:5480;06:5501;06:5582,C,[6] 4x4-tile thumbnail grid (output of 00:2836)
 c000,89,wSettingsPreset,05:622E;02:4F8D,C,[5] packed settings preset (staging)
 c000,50,wAnimScript,08:74B1;08:751F,C,"[8] animation script (frame, duration) list"
 c000,1,_RAM,00:0150;00:0210,C,"start of WRAM (hardware.inc _RAM), boot clear loop"
@@ -46,7 +46,7 @@ ce00,256,wMotionPath,07,C,"[7] motion-path table (x,y pairs)"
 ce00,256,wThumbnail,*,C,Thumbnail (slot bytes E00-EFF)
 cf00,18,wSlotTagOwnerCopy,*,C,Tag: owner copy F00-F11
 cf12,3,wSlotTagRecvCounters,*,C,Tag: reception counters F12-F14
-cf15,30,wSlotTagComment,*,C,"Tag bytes F15-F32 of the photo in the slot buffer ($C000 = slot offset 0): the 27 comment cells F15-F2F and F30-F32; moved only with the whole slot (Photo_LoadImage_Far 02:4CAC copies it in, Photo_SaveShot_Far / Photo_SaveReceived_Far and Sram_Checksum read it, the link sends it); no code reads it as a field (the comment editor works on $DA70)"
+cf15,30,wSlotTagComment,*,C,"Tag bytes F15-F32 of the photo in the slot buffer ($C000 = slot offset 0): the 27 comment cells F15-F2F and F30-F32; moved only with the whole slot (Photo_LoadImage_Far 02:4CC3 copies it in, Photo_SaveShot_Far / Photo_SaveReceived_Far and Sram_Checksum read it, the link sends it); no code reads it as a field (the comment editor works on $DA70)"
 cf33,1,wSlotTagCopyFlag,*,C,Tag: copy flag F33
 cf34,2,wSlotTagImageCheck,*,C,Tag: photo checksum F34-F35
 cf36,30,wSlotTagHotspotFields,*,C,Tag: hotspot fields F36-F53
@@ -55,7 +55,7 @@ cf5c,92,wSlotTagEcho,*,C,Tag echo F5C-FB7
 cf8f,1,wSlotTagEchoCopyFlag,*,C,Tag echo: copy flag
 cfb8,71,wSlotTail,*,U,Beyond the slot image
 cfff,1,wLinkPeerGenderBlood,07,C,Link buffer: gender/blood byte of the sender
-d000,72,wRunState,09,C,"race state block $D000-$D047 (72 bytes, filled from 09:66E1 by Run_ClearRaceState, cleared by Mode21_State03_RaceSetup)"
+d000,72,wRunState,09,C,"race state block $D000-$D047 (72 bytes, filled from 09:6764 by Run_ClearRaceState, cleared by Mode21_State03_RaceSetup)"
 d000,56,wCollisionMask0,07;00:176A,C,[7] collision mask 0 (silhouette of image A)
 d000,20,wBgRowBuffer,05,C,[5] BG-row buffer (20 tiles)
 d000,2,wReducerResult,00,C,[0] image-reducer result pair
@@ -66,7 +66,7 @@ d003,1,wRunPlayerRunCounter,09,C,"run counter (A presses), index of the jump / s
 d004,1,wRunPlayerTickStep,09,C,tick step passed to Run_DrawMeta
 d005,1,wRunPlayerJumpHeight,09,C,jump height
 d007,1,wRunPlayerAirIndex,09,C,index 0-31 of the air tables
-d008,1,wRunPlayerStepSize,09,C,step stored at every A press (table 09:67BE)
+d008,1,wRunPlayerStepSize,09,C,step stored at every A press (table 09:6841)
 d009,1,wRunPlayerPose,09,C,pose / state (bit 7 ignored)
 d00a,1,wRunPlayerAnimCounter,09,C,animation counter
 d00e,2,wRunChickPos,09,C,"second runner (chick) position, 16 bit"
@@ -183,7 +183,7 @@ d5f7,1,wCopyPhotoIdxD,*,C,copy_photo_idx_d
 d5f8,1,wCopyPhotoIdxE,*,C,copy_photo_idx_e
 d5f9,1,wCopyPhotoIdxF,*,C,copy_photo_idx_f
 d5fa,1,wYesnoH8,*,C,yesno_h8
-d5fb,1,wHotSpotShownPhoto,*,C,"number of the photo shown by the hot-spot viewer (mode $0C): wPhotoIndex at setup, the target photo of a hot spot (HotSpot_LoadTargetPhoto), passed to Photo_LoadImage_Far 02:4C80 and Photo_LoadHotspotsTranslated_Far 02:4DD7 again after every effect"
+d5fb,1,wHotSpotShownPhoto,*,C,"number of the photo shown by the hot-spot viewer (mode $0C): wPhotoIndex at setup, the target photo of a hot spot (HotSpot_LoadTargetPhoto), passed to Photo_LoadImage_Far 02:4C97 and Photo_LoadHotspotsTranslated_Far 02:4E3D again after every effect"
 d5fc,1,wSlideshowIdx,*,C,slideshow_idx
 d5fd,1,wChoice4Cursor,*,C,choice4_cursor
 d5fe,1,wYesnoV7,*,C,yesno_v7
@@ -415,7 +415,7 @@ d8be,1,wPerfLevelAtRelease,*,C,level shown by the slider (DjPerf_DrawLevelSlider
 d8bf,1,wPerfEqualiserPhase,*,C,equaliser animation phase (&3)
 d8c0,1,wPerfPaused,*,C,paused flag (bit 0)
 d8c1,1,wPerfPausedIcon,*,C,play / pause icon state read by DjPerf_DrawPlayIcon: wPerfPaused copied when performer script 7 ends
-d8c2,1,wPerfPausedAtStart,*,C,"wPerfPaused saved when Start is pressed (DjPerf_Input 05:54B3); on release, playback restarts only if it was not paused and the hold was short"
+d8c2,1,wPerfPausedAtStart,*,C,"wPerfPaused saved when Start is pressed (DjPerf_Input 05:545D); on release, playback restarts only if it was not paused and the hold was short"
 d8c3,1,wPerfStartHold,*,C,"frames Start has been held on the performance screen (DjPerf_Input): cleared on press, +1 per held frame, compared with $1E on release"
 d8c4,1,wPerfStepIncrement,*,C,playback step increment (+1; `$FF` = backwards while Left is held)
 d8c5,1,wPerfPitchShift,*,C,"pitch shift (semitones, -12..+11), decays to 0"

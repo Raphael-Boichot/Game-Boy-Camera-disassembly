@@ -7487,7 +7487,7 @@ Prn_QueueData::
 ; -- cross-references, generated from the code --
 ; Called by: Prn_SendBreak_Dead
 ; ================================================================================================================
-; C: Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).
+; I: Dead-code root: only the dead routine Prn_SendBreak_Dead calls it; assembled as code tagged unused (README 13.6).
 Unused_Prn_QueueBreak::
     ld a, $04                                     ; $1C2F
     ld d, $00                                     ; $1C31
@@ -7539,7 +7539,7 @@ Prn_QueueDataEnd::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).
+; I: Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).
 Unused_Prn_Ret::
     ret                                           ; $1C56
 
@@ -11430,7 +11430,7 @@ jr_000_2e74:
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).
+; I: dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).
 Unused_Delay_BC::
     dec bc                                        ; $2E82
     ld a, b                                       ; $2E83

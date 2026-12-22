@@ -12,7 +12,7 @@ SECTION "ROM Bank $03f", ROMX[$4000], BANK[$3f]
 ; Shown on: mode $19 state $01, mode $19 state $02, mode $19 state $03
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 4 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 4 of this build's table
+; C: entry 4 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 4 of this build's table
 ; points here
 Gfx_3F_4000_TitleScene::
     INCBIN "data/bank_3f/Gfx_3F_4000_TitleScene.2bpp" ; $4000, 3584 bytes
@@ -24,7 +24,7 @@ Gfx_3F_4000_TitleScene::
 ; Shown on: mode $19 state $01, mode $19 state $02, mode $19 state $03
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 5 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 5 of this build's table
+; C: entry 5 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 5 of this build's table
 ; points here
 Gfx_3F_4E00_TitleScene::
     INCBIN "data/bank_3f/Gfx_3F_4E00_TitleScene.2bpp" ; $4E00, 3584 bytes
@@ -36,7 +36,7 @@ Gfx_3F_4E00_TitleScene::
 ; Shown on: mode $19 state $01, mode $19 state $02, mode $19 state $03
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 6 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 6 of this build's table
+; C: entry 6 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 6 of this build's table
 ; points here
 Gfx_3F_5C00_TitleScene::
     INCBIN "data/bank_3f/Gfx_3F_5C00_TitleScene.2bpp" ; $5C00, 3584 bytes

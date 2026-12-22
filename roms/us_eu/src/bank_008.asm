@@ -1396,7 +1396,7 @@ Mode1C_State09_FadeToBorderPicker::
 ; Writes: hFarcallAArg
 ; Listed in: Mode1C_StateTable
 ; ================================================================================================================
-; C: far call 08:4DF2
+; C: far call 08:4E3C
 Mode1C_State0A_BorderPicker::
     ldh [hFarcallAArg], a                         ; $4798
     farcall BorderPicker_Far                      ; $479A
@@ -1453,7 +1453,7 @@ Mode1C_State0C_FadeToWildPicker::
 ; Writes: hFarcallAArg
 ; Listed in: Mode1C_StateTable
 ; ================================================================================================================
-; C: far call 08:5191
+; C: far call 08:51DB
 Mode1C_State0D_WildFramePicker::
     ldh [hFarcallAArg], a                         ; $47D5
     farcall WildFramePicker_Far                   ; $47D7
@@ -1489,7 +1489,7 @@ Mode1C_State0E_AfterWildFrame::
 ; Reads: wBorderNormalised, wBorderNumber, wCopyPhotoIdxB, wPrintLayoutFlag
 ; Writes: hFarcallAArg, wBorderNormalised, wBorderNumber
 ; ================================================================================================================
-; C: tilemap 27:4472 and border tiles; BGB watchpoint pass: ran only in mode 1C (4 hits in 2 runs: 1C:05 x4;
+; C: tilemap 27:5072 and border tiles; BGB watchpoint pass: ran only in mode 1C (4 hits in 2 runs: 1C:05 x4;
 ; roms/jp_rev_a/experiments/mode_state_wp/); C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode1C_DrawPrintScreen::
@@ -2626,7 +2626,7 @@ Print_ShiftMaskTbl::
 ; Reads: wPrintCursor
 ; Writes: hFarcallAArg, wPrintIdleCounter
 ; ================================================================================================================
-; C: far call 02:517B; tiles to $8CA0
+; C: far call 02:51CA; tiles to $8CA0
 Print_LoadCursorThumbnail::
     ; The thumbnail is $E00 bytes after the start of the photo.
     xor a                                         ; $4D17
@@ -4338,7 +4338,7 @@ Wild_MemCopyAdvance::
 ; Calls: Vram_CopyFromBank, Wild_VramCopyAdvance
 ; Reads: wPageIndex8
 ; ================================================================================================================
-; C: far: called from 08:4847. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
+; C: far: called from 08:4855. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core
 ; emulator (coverage/results/merged_state/cov.npz)
 WildFrame_LoadForOptionScreen::
     ; The frame's own data, from its line of 60 tiles on.
@@ -4423,7 +4423,7 @@ WildFrame_PageSrcTbl::
 ; Address taken by: Mode1D_AdvanceProgress
 ; ================================================================================================================
 ; C: 16 VRAM-queue streams of 5 bytes {dest hi, dest lo, control $01 = 1 byte, tile, $00 end}: cell k of the progress
-; bar at $9A22 + k gets tile $A9 (k = 0), $AA (1-14) or $AB (15); Mode1D_AdvanceProgress (00:3515) selects record a =
+; bar at $9A22 + k gets tile $A9 (k = 0), $AA (1-14) or $AB (15); Mode1D_AdvanceProgress (00:3624) selects record a =
 ; min(hi byte of print_progress_acc >> 3, 15) with BC = $54DE + 5 x a ...
 Print_ProgressPackets::
     db $9a, $22, $01, $a9, $00
@@ -4451,7 +4451,7 @@ Print_ProgressPackets::
 ; Shown on: mode $1D state $03 (Print job state machine - build band)
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
-; C: layout script 0 of Mode1D_LayoutScriptPtrs (00:32E8, index print_layout_type $DB6D = 0, the plain print): 360
+; C: layout script 0 of Mode1D_LayoutScriptPtrs (00:33EA, index print_layout_type $DB6D = 0, the plain print): 360
 ; two-byte descriptors {tile, flags} = 20 x 18 tiles = 9 bands of 40 = ONE printer page (720 B). Rows 2-15: 16 photo
 ; tiles $00-$DF of source 0 between two border tiles each side; border tiles ...
 Print_Layout0_Plain::
@@ -4477,7 +4477,7 @@ Print_Layout1_Framed::
 ; Shown on: mode $1D state $03 (Print job state machine - build band)
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
-; C: layout script 2 (print_layout_type 2 = ($D5EA xor 1) + 2 at 06:5B22, the 4-photo SHOOT print): 4 printer pages of
+; C: layout script 2 (print_layout_type 2 = ($D5EA xor 1) + 2 at 06:5B11, the 4-photo SHOOT print): 4 printer pages of
 ; 7 bands (14 rows, 560 B each, 2,240 B): page k holds photo k (source k, tiles $00-$DF, 16 per row) between two blank
 ; tiles ($4000) each side; pages end on $C000, the last on $C800 (last ...
 Print_Layout2_FourPhotos::
@@ -4491,7 +4491,7 @@ Print_Layout2_FourPhotos::
 ; Listed in: Mode1D_LayoutScriptPtrs
 ; ================================================================================================================
 ; C: layout script 3 (print_layout_type 3, the other 4-photo layout): 4 printer pages of 8 bands (16 rows, 640 B each,
-; 2,560 B): photo k (source k) turned by 90 degrees, i.e. descriptors with flags $10 | k (bit 4: 00:3249 rotates each
+; 2,560 B): photo k (source k) turned by 90 degrees, i.e. descriptors with flags $10 | k (bit 4: 00:334B rotates each
 ; 8 x 8 tile) in transposed order $x0D0, $x0C0 ... $x000, $x0D1 ..., 14 ...
 Print_Layout3_FourPhotosRotated::
     INCBIN "data/bank_08/Print_Layout3_FourPhotosRotated.bin" ; $65B8, 2560 bytes
@@ -4505,7 +4505,7 @@ Print_Layout3_FourPhotosRotated::
 ; ================================================================================================================
 ; C: layout script 4 (print_layout_type 4 = the info page of 08:475F, source 0 = the page built at $C000 of bank 0):
 ; one page of 9 bands, 360 descriptors (720 B), tiles $00-$BB and $C0 / $C1 (the end word $C8C0 = last band, blank
-; tile, last page); progress word $5B at 00:3112 (C); ends at 08:723D, ...
+; tile, last page); progress word $5B at 00:3214 (C); ends at 08:7287, ...
 Print_Layout4_InfoPage::
     INCBIN "data/bank_08/Print_Layout4_InfoPage.bin" ; $6FB8, 720 bytes
 

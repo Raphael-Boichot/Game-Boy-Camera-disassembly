@@ -4160,14 +4160,14 @@ jr_000_0f3f:
 ; go (`H_BLANK_TX`); once it is all sent, the keys held: A, once per press (`wIKKAI_FLAG`), the picture save
 ; (`MK_PIC_SAVE`); Down / Up the brightness `wAKARUSA` by 2 (0-$A8); Left / Right the contrast `wCONTRAST` by 1
 ; (1-$83) with the matrix rebuilt; then the next picture (`GET_A_IMMAGE`) and its first part sent. GAME_SEQ $06
-; handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, port/menu_paths_proto.csv).
+; handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, trace/menu_paths_proto.csv).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: BUNKATU_HYOUJI, MAKE_CONFIG, MAKE_MENU, Obj_PutHexDigits
 ; Reads: hTRG1, wBUNKATU_MODE, wTEST
 ; Writes: wBUNKATU_MODE, wINF_CUR
 ; ================================================================================================================
-; C: GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, port/menu_paths_proto.csv)
+; C: GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, trace/menu_paths_proto.csv)
 Seq06_MovieMain::
     ; The test value `wTEST` as hex digits, then the keys.
     ld a, [wTEST]                                 ; $0F70
@@ -5070,7 +5070,7 @@ MAKE_CONFIG::
 ; first press acts, then after a delay every 4 frames (`wPANASI2` for Up / Down, `wPANASI` for Left / Right, which
 ; only the rows $65, $75 and $85 repeat); B or Start goes back to MOVIE TEST (`MAKE_MOVIE`); a key released clears
 ; both repeat counters (roms/prototype_debagame/README.md, Every key the program tests). GAME_SEQ $09 handler of
-; MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09, port/menu_paths_proto.csv).
+; MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09, trace/menu_paths_proto.csv).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: MAKE_MOVIE
@@ -5078,7 +5078,7 @@ MAKE_CONFIG::
 ; Writes: wPANASI, wPANASI2
 ; ================================================================================================================
 ; C: GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09,
-; port/menu_paths_proto.csv)
+; trace/menu_paths_proto.csv)
 Seq09_ConfigMain::
     ; The rows $65, $75 and $85 repeat Left / Right while held.
     ld a, [wOBJRAM]                               ; $12FC
@@ -7189,7 +7189,7 @@ jr_000_1da2:
 ; (`PUT_PICTURE`); otherwise, keys held: B moves the slot on by one and returns to the main menu (cursor on
 ; GALLERY); Up the next slot, Down the previous one (00-29, wrapping), each starting to send its picture ($E00
 ; bytes from SRAM bank slot / 2 + 1, $A000 or $B000, to $8800, over several frames); A does nothing. GAME_SEQ $0D
-; handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, port/menu_paths_proto.csv).
+; handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, trace/menu_paths_proto.csv).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: GALLERY_OBJ_SET, MAKE_MENU
@@ -7197,7 +7197,7 @@ jr_000_1da2:
 ; Writes: wINF_CUR, wPICT_NUM, wPP_FLAG
 ; Takes the address of: wIMMAGE_ADD_L, wVRAM_ADD_L
 ; ================================================================================================================
-; C: GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, port/menu_paths_proto.csv)
+; C: GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, trace/menu_paths_proto.csv)
 Seq0D_GalleryMain::
     ; A picture being sent: its next part.
     ld a, [wPP_FLAG]                              ; $1DDD

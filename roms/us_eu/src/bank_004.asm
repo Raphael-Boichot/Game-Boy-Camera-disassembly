@@ -2389,7 +2389,7 @@ jr_004_4e0b:
 ; Writes: hFarcallAArg
 ; Takes the address of: wAnimList
 ; ================================================================================================================
-; C: far 02:4EE8 then marks every animation entry $FE and stores it (02:4A07)
+; C: far 02:4F37 then marks every animation entry $FE and stores it (02:4A07)
 Mode0F_ForgetAllAnimations::
     ; The list with its entries as photo numbers.
     ldh [hFarcallAArg], a                         ; $4E26
@@ -3571,7 +3571,7 @@ EraseAnim_DrawOne::
 ; ================================================================================================================
 ; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
 ; tools/intl_stamp_walk.py walks them all): 15 records x 6 B, one per stamp category ([$D63D] x 6): {sheet pointer lo;
-; hi; bank; block bytes lo; hi; blocks}. Stamp_LoadPageGfx (04:589E) steps the pointer by ...
+; hi; bank; block bytes lo; hi; blocks}. Stamp_LoadPageGfx (04:5848) steps the pointer by ...
 Stamp_PageGfxTbl::
     dwb StampCat00_SmallFace_Gfx
     db $80, $01, $02
@@ -3714,7 +3714,7 @@ Stamp_CatMapSrcTbl::
 ; ================================================================================================================
 ; C: 15 categories in this build (the Japanese one has 17; the next table starts after 15 records,
 ; tools/intl_stamp_walk.py walks them all): 15 records x 5 B by category ([$D63D] x 5): {sheet pointer lo; hi; bank;
-; bytes per stamp lo; hi}; Stamp_CopyStampTiles (04:5A73) steps the pointer by [$D63F] ...
+; bytes per stamp lo; hi}; Stamp_CopyStampTiles (04:5A1D) steps the pointer by [$D63F] ...
 Stamp_IconSrcGfxTbl::
     dwb StampCat00_SmallFace_Gfx
     db $80, $00
@@ -4000,7 +4000,7 @@ Stamp_PaletteInput_Tbl55B8::
 ; Shown on: mode $11 state $03 (STAMP tool - palette)
 ; Address taken by: Stamp_PageStrideCall
 ; ================================================================================================================
-; C: 17 code pointers (5634 / 562D / 563D) selected by category; L3 same: the readers here (Stamp_PageStrideCall) are
+; C: 17 code pointers (55EC / 55E5 / 55F5) selected by category; L3 same: the readers here (Stamp_PageStrideCall) are
 ; the readers of the same name in the Japanese listing
 Stamp_PageStrideJmpTbl::
     dw Stamp_PageTimes3
@@ -5241,12 +5241,12 @@ jr_004_5bcc:
 
 ; ================================================================================================================
 ; Stamp_PageStrideCall
-; STAMP tool (mode $11): Jumps through the 17-entry table at 560B.
+; STAMP tool (mode $11): Jumps through the 17-entry table at 55C7.
 ; -- cross-references, generated from the code --
 ; Called by: Stamp_DrawPaletteCursor, Stamp_PaletteInput
 ; Reads: wCategoryIndex
 ; ================================================================================================================
-; C: jumps through the 17-entry table at 560B
+; C: jumps through the 17-entry table at 55C7
 Stamp_PageStrideCall::
     push hl                                       ; $5BD7
     ld a, [wCategoryIndex]                        ; $5BD8
@@ -5451,7 +5451,7 @@ Mode11_State06_SaveInit::
 ; Writes: hFarcallAArg
 ; Listed in: Mode11_StateTable
 ; ================================================================================================================
-; C: far call 07:699C
+; C: far call 07:695E
 Mode11_State07_SaveDialog::
     ldh [hFarcallAArg], a                         ; $5CDF
     farcall SaveDialog_Far                        ; $5CE1
@@ -6885,7 +6885,7 @@ Mode10_State08_SaveInit::
 ; Writes: hFarcallAArg
 ; Listed in: Mode10_StateTable
 ; ================================================================================================================
-; C: far call 07:699C
+; C: far call 07:695E
 Mode10_State09_SaveDialog::
     ldh [hFarcallAArg], a                         ; $6382
     farcall SaveDialog_Far                        ; $6384
@@ -8563,7 +8563,7 @@ Mode09_State07_LeaveToShoot::
 ; Writes: hFarcallAArg, wSubstate
 ; Listed in: Mode09_StateTable
 ; ================================================================================================================
-; C: loads the frame of the photo (02:4E31)
+; C: loads the frame of the photo (02:4E80)
 Mode09_State08_FrameInit::
     screen_off                                    ; $6CFA
     stat_irq_off                                  ; $6D00
@@ -8585,7 +8585,7 @@ Mode09_State08_FrameInit::
 ; Writes: hFarcallAArg
 ; Listed in: Mode09_StateTable
 ; ================================================================================================================
-; C: far call 08:4DF2
+; C: far call 08:4E3C
 Mode09_State09_FrameEdit::
     ldh [hFarcallAArg], a                         ; $6D20
     farcall BorderPicker_Far                      ; $6D22
@@ -8620,7 +8620,7 @@ Mode09_State0A_FrameSave::
 ; Writes: hFarcallAArg, wCmtPhotoIndex, wSubstate
 ; Listed in: Mode09_StateTable
 ; ================================================================================================================
-; C: loads the tag fields of the photo (02:4E5F)
+; C: loads the tag fields of the photo (02:4EAE)
 Mode09_State0B_CommentInit::
     screen_off                                    ; $6D3B
     stat_irq_off                                  ; $6D41
@@ -8679,7 +8679,7 @@ Mode09_State0D_CommentSave::
 ; Calls: Album_DrawPhotoNumber, Oam_ClearShadow, Vram_CopyFromBank
 ; Writes: hBgpShadow, hObp0Shadow, hObp1Shadow
 ; ================================================================================================================
-; C: tilemap 27:4470 and the number tiles; C: the routine is executed in this build's coverage run and at most a
+; C: tilemap 27:5070 and the number tiles; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Album_ShowPageScreen::
     ; Palettes and the slider's map.
@@ -9110,7 +9110,7 @@ Mode01_State01_MenuPageA::
 ; Shown on: mode $01 state $01 (SHOOT parlor - menu page a)
 ; Address taken by: Mode01_State01_MenuPageA
 ; ================================================================================================================
-; C: 5 x {y; x} of the cursor sprite $DC of parlor page A, indexed by wMode1CursorA: Parlor_DrawCursor (04:7279) loads
+; C: 5 x {y; x} of the cursor sprite $DC of parlor page A, indexed by wMode1CursorA: Parlor_DrawCursor (04:7225) loads
 ; C = y, B = x for Oam_AddMeta_B01_4000; items 0-2 (SHOOT / ITEMS / MAGIC) at x = $09, items 3-4 (CHECK / RUN) at x =
 ; $41 (read); L3 same: the readers here (Mode01_State01_MenuPageA) are ...
 Parlor_PageA_CursorPosTbl::
@@ -9183,7 +9183,7 @@ jr_004_700c:
 ; Address taken by: Mode01_State02_ApplyPageA
 ; ================================================================================================================
 ; C: 5 x {mode; state} of parlor page A (SHOOT / ITEMS / MAGIC / CHECK / RUN): $15:00, $01:06, $16:00, $09:00, $01:09;
-; Mode01_State02_ApplyPageA (04:706B) writes them to wMode / wState when the choice is A (also in const_tables_jp.csv)
+; Mode01_State02_ApplyPageA (04:7017) writes them to wMode / wState when the choice is A (also in const_tables_jp.csv)
 ; (read)
 Parlor_PageA_TargetTbl::
     db MODE_SELF_TIMER_INTERVAL, STATE_15_RETURN_TO_SHOOT, MODE_SHOOT_PARLOR, STATE_01_INTRO_PAGE_C, MODE_SHUTTERBUG_MAGIC, STATE_16_INIT, MODE_ALBUM_EDIT, STATE_09_INIT, MODE_SHOOT_PARLOR, STATE_01_RUN_INIT
@@ -9329,7 +9329,7 @@ jr_004_70b3:
 ; Shown on: mode $01 state $05 (SHOOT parlor - apply page b)
 ; Address taken by: Mode01_State05_ApplyPageB
 ; ================================================================================================================
-; C: 5 x {mode; state} of parlor page B, the same five targets as page A; Mode01_State05_ApplyPageB (04:7112) (read)
+; C: 5 x {mode; state} of parlor page B, the same five targets as page A; Mode01_State05_ApplyPageB (04:70BE) (read)
 Parlor_PageB_TargetTbl::
     db MODE_SELF_TIMER_INTERVAL, STATE_15_RETURN_TO_SHOOT, MODE_SHOOT_PARLOR, STATE_01_INTRO_PAGE_C, MODE_SHUTTERBUG_MAGIC, STATE_16_INIT, MODE_ALBUM_EDIT, STATE_09_INIT, MODE_SHOOT_PARLOR, STATE_01_RUN_INIT
 
@@ -9459,7 +9459,7 @@ jr_004_7142:
 ; Address taken by: Mode01_State08_ApplyPageC
 ; ================================================================================================================
 ; C: 2 x {mode; state} of the ITEMS sub-menu: $15:01 (self-timer, Mode15_State01_TimerInit) and $15:05 (interval,
-; Mode15_State05_IntervalInit); Mode01_State08_ApplyPageC (04:71A4) (read)
+; Mode15_State05_IntervalInit); Mode01_State08_ApplyPageC (04:7150) (read)
 Parlor_PageC_TargetTbl::
     db MODE_SELF_TIMER_INTERVAL, STATE_15_TIMER_INIT, MODE_SELF_TIMER_INTERVAL, STATE_15_INTERVAL_INIT
 
@@ -9501,7 +9501,7 @@ jr_004_7178:
 ; Writes: hFarcallAArg
 ; Listed in: Mode01_StateTable
 ; ================================================================================================================
-; C: far call 09:7290 (result screen)
+; C: far call 09:72FB (result screen)
 Mode01_State0A_RunResult::
     ldh [hFarcallAArg], a                         ; $7181
     farcall ResultScreen_Far                      ; $7183
@@ -9636,7 +9636,7 @@ jr_004_71d3:
 ; Shown on: mode $01 state $01 (SHOOT parlor - menu page a), mode $01 state $04 (SHOOT parlor - menu page b)
 ; Address taken by: Mode01_State01_MenuPageA, Mode01_State04_MenuPageB
 ; ================================================================================================================
-; C: cursor graph of parlor pages A and B for Parlor_MenuInput (04:720D): 5 offset bytes (one per item, relative to
+; C: cursor graph of parlor pages A and B for Parlor_MenuInput (04:71B9): 5 offset bytes (one per item, relative to
 ; the byte itself), then per item a list of {new-key mask; next item} ended by 0; Down / Right / Up / Left between
 ; SHOOT, ITEMS, MAGIC (left column) and CHECK, RUN (right column); 34 B, not ...
 Parlor_PageAB_NavTbl::
@@ -9760,7 +9760,7 @@ jr_004_7271:
 ; Address taken by: Parlor_AnimQueenTiles
 ; ================================================================================================================
 ; C: 4-byte records {src lo, src hi, duration, flag}: 24:6140 for $10 ticks, 24:62E0 for $0E, ... flag $FF wraps the
-; frame index; the record is read by Parlor_AnimQueenTiles (04:728C) with the frame index $D500 x 4; 6 records + end
+; frame index; the record is read by Parlor_AnimQueenTiles (04:7238) with the frame index $D500 x 4; 6 records + end
 Parlor_AnimQueenTiles_Tbl7276::
     dw Map_24_6140_Parlor_Page0_QueenFrameA
     db $10, $00, $e0, $62, $0e, $00
@@ -9897,7 +9897,7 @@ jr_004_731a:
 ; Shown on: mode $01 state $04 (SHOOT parlor - menu page b)
 ; Address taken by: Parlor_AnimateB
 ; ================================================================================================================
-; C: word table: the two 11-row map pieces 23:7040 and 23:7280 copied by Parlor_AnimateB (04:7340), index $D500 xor 1
+; C: word table: the two 11-row map pieces 23:7040 and 23:7280 copied by Parlor_AnimateB (04:72EC), index $D500 xor 1
 ; every $14 frames
 Parlor_AnimateB_PtrTbl731E::
     dw Map_23_7040_Parlor_Page1
@@ -10030,13 +10030,13 @@ jr_004_737f:
 
 ; ================================================================================================================
 ; Parlor_LoadPage
-; SHOOT parlor (mode $01): Graphics and map of page A in the table at 7436 (A = page).
+; SHOOT parlor (mode $01): Graphics and map of page A in the table at 73E2 (A = page).
 ; -- cross-references, generated from the code --
 ; Called by: Mode01_State00_Intro, Mode01_State03_IntroPageB, Mode01_State06_IntroPageC
 ; Calls: Vram_CopyFromBank
 ; Writes: wMenuMapPtr, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: graphics and map of page A in the table at 7436 (A = page)
+; C: graphics and map of page A in the table at 73E2 (A = page)
 Parlor_LoadPage::
     sla a                                         ; $739B
     ld c, a                                       ; $739D
@@ -10105,7 +10105,7 @@ jr_004_73c5:
 ; Address taken by: Parlor_LoadPage
 ; ================================================================================================================
 ; C: 3 pointers to lists of 7-byte records {src lo, src hi, bank, dst lo, dst hi, len lo, len hi} ended by $FF; the
-; tail of each list is {lo,hi,bank} of the page map: page 0 -> 24:60A0, page 1 -> 23:7040, page 2 -> 26:7BC0 (C, read
+; tail of each list is {lo,hi,bank} of the page map: page 0 -> 24:60A0, page 1 -> 23:7040, page 2 -> 26:7740 (C, read
 ; from the ROM); L3 same: the readers here (Parlor_LoadPage) are the ...
 Parlor_PageTbl::
     dw Parlor_PageTbl + $6
@@ -10639,7 +10639,7 @@ jr_004_7754:
 
 ; ================================================================================================================
 ; Mode0A_State05_PageLeft_SlideOut
-; The tail of the left page of mode $0A (the table at 00:2FB5, as in mode $09).
+; The tail of the left page of mode $0A (the table at 00:30B7, as in mode $09).
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0A_State05_PageLeft
 ; Calls: Oam_ClearShadow
@@ -11442,7 +11442,7 @@ Mode0A_State0A_FrameInit::
 ; Writes: hFarcallAArg
 ; Listed in: Mode0A_StateTable
 ; ================================================================================================================
-; C: far call 08:4DF2
+; C: far call 08:4E3C
 Mode0A_State0B_FrameEdit::
     ldh [hFarcallAArg], a                         ; $7AE5
     farcall BorderPicker_Far                      ; $7AE7
@@ -11677,7 +11677,8 @@ jr_004_7c33:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: Left / Right steps copy_photo_idx_a with wrap in 0..29 / 30..59; L3 unref: no routine of this build
-; names it; evidence I: the Japanese label Unused_Mode0A_PhotoStepWrap (04:7C9D) is I; non-use cannot be proven
+; names it; evidence I: the Japanese label Unused_Mode0A_PhotoStepWrap (04:7C9D) is I; non-use cannot be proven, so
+; the tag stays I
 Unused_Mode0A_PhotoStepWrap::
     ; Within the album,
     ld hl, hKeysRepeatSticky                      ; $7C49
@@ -11824,7 +11825,7 @@ jr_004_7cba:
 ; Called by: Album_DrawSliderNumber
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: numeral tile (32 bytes) from bank 26:7E00
+; C: numeral tile (32 bytes) from bank 26:7BC0
 Album_LoadNumeralTileB::
     swap a                                        ; $7CCD
     ld c, a                                       ; $7CCF

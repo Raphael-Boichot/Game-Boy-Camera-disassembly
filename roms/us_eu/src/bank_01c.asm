@@ -35,7 +35,7 @@ Sheet_MenusShootMenu_1C_4010::
 ; Data: binary (607 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: inside record 1 of page 1 (1C:4000 +$0800 -> $9000, VRAM $9241 onward) of Parlor_PageTbl (04:7436), loaded by
+; C: inside record 1 of page 1 (1C:4000 +$0800 -> $9000, VRAM $9241 onward) of Parlor_PageTbl (04:73E2), loaded by
 ; Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile
 ; data by its look (I); L3 module: read here by Parlor_LoadPage (1150), of ...
 Gfx_1C_4241_Parlor_Page1::
@@ -58,7 +58,7 @@ Gfx_1C_44A0_Mode01_State03::
 ; Data: 2bpp tiles, 28 tiles (448 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: inside record 1 of page 1 (1C:4000 +$0800 -> $9000, VRAM $94B0 onward) of Parlor_PageTbl (04:7436), loaded by
+; C: inside record 1 of page 1 (1C:4000 +$0800 -> $9000, VRAM $94B0 onward) of Parlor_PageTbl (04:73E2), loaded by
 ; Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile
 ; data by its look (I); L3 module: read here by Parlor_LoadPage (896), of ...
 Gfx_1C_44B0_Parlor_Page1::
@@ -236,7 +236,7 @@ TileGap_1C_5620::
 ;     pick jump)
 ; Address taken by: HotSpotEd_CopyNumberTile
 ; ================================================================================================================
-; C: digit table: HotSpotEd_CopyNumberTile (03:74C7) copies 16 bytes (1 tile) from $5660 + digit x 16 (+ B, 0 or a
+; C: digit table: HotSpotEd_CopyNumberTile (03:74F5) copies 16 bytes (1 tile) from $5660 + digit x 16 (+ B, 0 or a
 ; small offset); 10 entries = 5660-5700; was followed by Gfx_1C_5670_..._Aux
 Gfx_1C_5660_HotSpotEd_CopyNumberTile::
     INCBIN "data/bank_1c/Gfx_1C_5660_HotSpotEd_CopyNumberTile.bin" ; $5660, 174 bytes
@@ -249,7 +249,7 @@ Gfx_1C_5660_HotSpotEd_CopyNumberTile::
 ; ================================================================================================================
 ; I: 18 bytes read by HotSpotEd_ShowJump (from HotSpotEd_PickerSlideIn) and HotSpotEd_CopyNumberTile in this build
 ; (coverage read sites); byte-equal to Japan (the earlier name TileGap_1C_570E); evidence I: the Japanese label
-; TileGap_1C_570E (1C:570E) is I; non-use cannot be proven
+; TileGap_1C_570E (1C:570E) is I; non-use cannot be proven, so the tag stays I
 Gfx_1C_570E_HotSpotEd_ShowJump::
     INCBIN "data/bank_1c/Gfx_1C_570E_HotSpotEd_ShowJump.bin" ; $570E, 2 bytes
 
@@ -289,7 +289,7 @@ Gfx_1C_5720_HotSpotEd_CopyNumberTile::
 ;     spots - exit dialog)
 ; Address taken by: HotSpotEd_ShowEffect_CopyThumb
 ; ================================================================================================================
-; C: 64-byte entries: 03:74EA-7504 copies 64 bytes from $5760 + A x 64 to $8CF0 (A = byte of the table $D657 indexed
+; C: 64-byte entries: 03:7518-7532 copies 64 bytes from $5760 + A x 64 to $8CF0 (A = byte of the table $D657 indexed
 ; by $D665, swap a then two shifts left); the icons of the hot-spot editor; the block 57A0-58A0 was
 ; Gfx_1C_57A0_..._Aux. Extent of the table not known (the extra icons at 5920 are ...
 Gfx_1C_5760_HotSpotEd_ShowEffectIcon::
@@ -511,7 +511,7 @@ Gfx_1C_5E20_Mode1A_State04_PlaceOrDelete::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Link_ShowScreenA, Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no
 ; organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: tiles loaded by
-; Link_ShowScreenA and Link_ShowScreenB (07:4B0F / 4B74, $800 B to $9000); L3 same: the ...
+; Link_ShowScreenA and Link_ShowScreenB (07:4ACC / 4B31, $800 B to $9000); L3 same: the ...
 Gfx_1C_5E60_Link_ShowScreenA::
     INCBIN "data/bank_1c/Gfx_1C_5E60_Link_ShowScreenA.2bpp" ; $5E60, 1808 bytes
 
@@ -549,7 +549,7 @@ Gfx_1C_6660_Link_ShowScreenA::
 ; ================================================================================================================
 ; C: far pointer loaded by Link_ShowScreenA, Link_ShowScreenB (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3
 ; pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: tile loaded by
-; Link_ShowScreenA and Link_ShowScreenB (07:4B2B / 4B90, 16 B to $8FF0)
+; Link_ShowScreenA and Link_ShowScreenB (07:4AE8 / 4B4D, 16 B to $8FF0)
 Gfx_1C_6D50_Link_ShowScreenB::
     INCBIN "data/bank_1c/Gfx_1C_6D50_Link_ShowScreenB.2bpp" ; $6D50, 16 bytes
 

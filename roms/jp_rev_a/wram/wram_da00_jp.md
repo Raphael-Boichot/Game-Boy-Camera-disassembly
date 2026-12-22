@@ -264,17 +264,15 @@ These ranges never appear in `wram_summary_jp.csv` and no row above covers them.
 8. **`$DC2D`** is the printer packet (`$DC08` = 1, `$DC09` margin, `$DC0A` = `$E4`, `$DC34` = print density `DAAB`); see the DC00 file.
 9. **`$CFFF`** is the exchange byte that carries the sender's `DA56` during the link exchange (`7:4409`, `7:477D`, `7:4A17`); see `wram_lowwram_jp.md`.
 
-### Still inconclusive
+### Points this file leaves open
+
+This file is the detailed reading of the region. The current answer to these points, where there is one, is in `roms/jp_rev_a/disasm/ram_names_jp.csv` and docs §2.12.
 
 * `$DBCF`: the on-screen texts of the ids and which GB Printer condition each status bit of `0:343B` means.
 * Purpose of print descriptor flag bit 5, and why only `$DB61` of the table `$DB5D-$DB6C` is ever written.
-* `$DA5B-$DA5E` (tag owner ID): no proven reader; and `$DA8E` (tag flag F33): its meaning is unknown.
+* `$DA5B-$DA5E` (tag owner ID): no proven reader.
 * `$DA07/$DA08`: mechanism fully decoded, but the visual effect on screen was not observed.
-* `$DA44-$DA48`: data flow decoded, visual meaning of the six effects not known.
 * Which of the two bits of `$DA56` is male and which female (docs §3.3 says bit 0 = male, bit 1 = female, status B; no instruction states it), and what gender key 0 means.
-* `$DA1A-$DA2E` writers and the `DA2E` reader are in hand-decoded code that the tracer does not reach (`7:7AF1-7B43`, `7:7BF4-7D30`).
-* Units of the link time-outs `$DA0B:DA0C` (frames assumed).
-* `$DAA6-$DAA7`: what the number measures (a time? lower is better; `$D028/$D029` is in the d000 region).
 * Exact meaning of `DA32`'s state 3 (edge-push exit target) in bank 4 pen/stamp.
 * Length of the table at `$DBFE` (runs into `$DC00`) and `$DBEC` (18 is the distance to `$DBFE`).
 

@@ -8,15 +8,15 @@ bank,addr,name,conf,note,source
 00,045A,MenFade_Start,C,"code read: writes 1 to wMEN_FADE_F ($C0A1, MEN_FADE_F in both old symbol tables), which MEN_FADE_END clears: the start of the menu fade",hand
 00,06A4,BankTest_InitScreen,C,"code read: calls LCDCOFF, VRAM_CLR and DMACLR, then goes on into the BANK screen setup; one caller (call z at 00:0611)",hand
 00,0C50,Aging_FillSram,C,"for SRAM bank D: writes the pattern B,B,C,C over $A000-$BFFF (ld [$4000],d; ld [hl+],a ...); called by SRAM_AGING four times",hand
-00,0F70,Seq06_MovieMain,C,"GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, port/menu_paths_proto.csv)",hand
+00,0F70,Seq06_MovieMain,C,"GAME_SEQ $06 handler of MAIN_SUB; MOVIE TEST in BGB (menu entry 4 -> GAME_SEQ $06, trace/menu_paths_proto.csv)",hand
 00,11AC,Obj_PutHexDigits,C,"code read: writes two OAM entries from $C02C (Y $10, X $30, then X + 8) whose tiles are the high and low nibbles of A: the hex digits drawn as sprites (""3A"" top left of screens/screen_06_00.png, MOVIE TEST)",hand
-00,12FC,Seq09_ConfigMain,C,"GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09, port/menu_paths_proto.csv)",hand
+00,12FC,Seq09_ConfigMain,C,"GAME_SEQ $09 handler of MAIN_SUB; the settings screen in BGB (Start on MOVIE TEST -> GAME_SEQ $09, trace/menu_paths_proto.csv)",hand
 00,1528,Config_PutItem,C,"code read: dispatches on hR0 ($FF88) to the PUT_ routines of the settings screen (1: PUT_DITH_PAT; 2: PUT_MODE, PUT_VREF; 3: PUT_EDGE, PUT_VREF; 4: PUT_VREF ...)",hand
 00,163A,Stub_Ret_163A,C,"a lone ret (the byte before PUT_MODE), called twice",hand
 00,16AC,Config_PutC0FDFlag,C,"code read: prints one of two entries of ZERO0 ($1911, step $1C) chosen by bit 7 of wB_CNTR5 ($C0FD)",hand
 00,175D,Config_PutHexC0F9,C,writes the two nibbles of $C0F9 as tiles $80+n to BG $9946 / $9966,hand
 00,17E9,MODE0,C,"C: positional: in table $2A MODE0 (old 17BB) lies between DITH_P0 (old 1773 -> 17A1) and EDGE0 (old 1863 -> 1891), both matched by their bytes with the same shift +$2E, and 17BB + $2E = 17E9; PUT_MODE (00:163B) reads it as 5 entries of $18 bytes (two rows of 12 tiles), one per camera mode (its tile numbers $2E/$2F/$3E/$3F are BG tiles at $92E0-$93F0 under LCDC bit 4 = 0, not the arrow tiles of 02:42E1)",hand
-00,1DDD,Seq0D_GalleryMain,C,"GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, port/menu_paths_proto.csv)",hand
+00,1DDD,Seq0D_GalleryMain,C,"GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, trace/menu_paths_proto.csv)",hand
 00,1EF6,OamDma_Run,C,call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret,hand
 00,1FF2,ImageCopy_Mode00,C,entry 0 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF),hand
 00,1FFE,ImageCopy_Mode01,C,entry 1 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF),hand

@@ -55,6 +55,7 @@ RULES = [
     ('GAME', 'I', lambda o, g: not o.startswith('KittHost_Pay') and re.match(r'(Puzzle15_|Scratch_|KittHost_|Mode0E_|Mode0F_|Mode10_|RecordBook_)', o), 'an outcome of a Kitt game the runs did not produce (a solved puzzle, a prize, a record)'),
     ('ARGS', 'I', lambda o, g: re.match(r'(Vram_|Copy_|Call_DE|Rst18_|Bcd_|Bin_ToBcd|Digits_|Delay_Frames|Object_|Objects_|Img_ReduceToThumbnail|Text_CopyBigLineVram|ScriptSlots_Add|Obj_SoundCh1|ObjCmd_SoundCh1|ScriptCmd_SoundCh1|KeyPrompt_SoundCh1|Rng_Init)', o),
      'a path of a shared helper for an argument or a table entry that no caller passed in the runs (a short length, a digit value, a sound channel command)'),
+    ('INPUT', 'I', lambda o, g: KEY in ('02:73B9', '02:73C2'), 'the speed limit of the player in the fruit game (02:73B0, called by PrintGame_ObjKitty_74E6 and _752B): BC is cut to -$0180 / +$0180, which takes Left or Right held for 48 frames at 8 a frame; the runs did not hold a key that long there (code read)'),
     ('INPUT', 'I', lambda o, g: re.match(r'(IdCard_|NameCardEdit_|Stamp_|Album|Photo_DrawNumber|TakePhotos_|CameraFrame_|FrameCorner_|PhotoTrain_|Mode0[0-5BD]_|Mode11_)', o),
      'a menu value, a card field or a key sequence that the runs did not use'),
     ('LINK', 'I', lambda o, g: o.startswith('Counters_AddExchanged'), 'the counter of exchanged photos: after an exchange path the BGB exchanges did not finish'),

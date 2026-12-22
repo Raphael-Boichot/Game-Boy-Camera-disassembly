@@ -5,7 +5,7 @@ Written for the next Claude session that gets a new ROM; section 11 adds the les
 The ROM is never in the repository: ask for it, and for every sibling ROM (other region, revision, edition).
 A condensed copy of this playbook, in skill format, is `skills/gb-rom-disassembly/SKILL.md`.
 
-## 0. What "done" means: six levels
+## 0. What "done" means: seven levels, L0 to L6
 
 Say which level a claim is about. The Pocket Camera status is in docs §1.3.
 
@@ -121,7 +121,7 @@ The existing folders were moved onto this layout  (steps 2-3 of the consistency 
 2. Collect every sibling ROM and diff them byte-wise per bank. The Pocket Camera pair differs in 44 % of its bytes (§16.1): static traces and coverage numbers **do not transfer** between builds, only the structure (mode numbers, flow) does. Do not assume a diff of two regions is small.
 3. Toolchain, pin the versions: `rgbds v1.0.4` (the 1.0 syntax wants `ldh a, [$FFxx]`, not `ldh a, [$xx]`), `mgbdis` master after the v3.0 tag (`github.com/mattcurrie/mgbdis`, commit 95d951a here): the v3.0 tag ignores the row width of `.data:LEN:WIDTH` and has no `.padding`, so its listing puts each table on one `db` line, `sym_fix.py` finds no word or far-pointer row, and the md5 still matches (nothing warns). `pip` and `npm` work in the sandbox, other hosts do not (the shell is allow-listed).
 4. Round trip with **no** symbols first: `python3 mgbdis.py --output-dir out rom.gb && cd out && make`. If the md5 differs here, fix this before anything else (header, global checksum, bank size).
-5. Emulators: write a small SM83 core you own (this project: `coverage/src/gbcov.c`, ~460 lines + a `ctypes` wrapper; `gbcov_display.c` adds ROM-to-screen tracking and the forcing interface) for speed and instrumentation, **and keep BGB (Windows exe under `xvfb-run wine`) as the reference** for every screenshot, VRAM comparison and sound clip. The core draws some screens wrongly (docs §15.8); BGB is not cycle-exact either but it is the judge.
+5. Emulators: write a small SM83 core you own (this project: `coverage/src/gbcov.c`, 532 lines + a `ctypes` wrapper; `gbcov_display.c` adds ROM-to-screen tracking and the forcing interface) for speed and instrumentation, **and keep BGB (Windows exe under `xvfb-run wine`) as the reference** for every screenshot, VRAM comparison and sound clip. The core draws some screens wrongly (docs §15.8); BGB is not cycle-exact either but it is the judge.
 
 ## 2. Stage A: symbol file, the one source of truth for L1-L3
 

@@ -122,7 +122,7 @@ for name, cmd in steps:
     if r.returncode: sys.exit('regen: %s failed:\n%s' % (name, (r.stderr or r.stdout)[-800:]))
     print('        %.0f s  %s' % (time.time() - t, last), flush=True)
 if not a.dry:                                   # the tagged figures of the docs follow the files (tools/facts.py --fix)
-    docs = ['README.md', 'ROADMAP.md', 'docs/rom_layout.md', 'docs/rom_coverage.md', 'docs/screens_bgb.md', 'docs/unused_and_trivia.md'] + sorted(os.path.relpath(f, REPO) for f in glob.glob(os.path.join(REPO, 'roms', '*', 'README.md')))
+    docs = ['README.md', 'ROADMAP.md', 'docs/rom_layout.md', 'docs/rom_coverage.md', 'docs/screens_bgb.md', 'docs/unused_and_trivia.md', 'docs/01_toolchain_and_status.md'] + sorted(os.path.relpath(f, REPO) for f in glob.glob(os.path.join(REPO, 'roms', '*', 'README.md')))
     fx = [PY, 'tools/facts.py'] + (['--rom-kitty', a.kitty] if a.kitty else []) + (['--rom-proto', a.proto] if a.proto else []) + ['--fix'] + docs
     r = subprocess.run(fx, cwd=REPO, capture_output=True, text=True)
     for l in r.stdout.strip().split('\n'):

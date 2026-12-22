@@ -9759,7 +9759,8 @@ Mode14_State0C_Reinit::
 
 ; ================================================================================================================
 ; Shoot_CallVariantHandler
-; Jumps through the table at 06:73EF by the shot variant: the effect regions of the live picture.
+; Shot variant x 4 + phase gives an effect number (`Shoot_CallVariantHandler_Tbl60DB`), then jumps through the
+; table at 06:73AF by that number: the effect regions of the live picture.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
 ;     Shoot_Options_ReadKeysD
@@ -9799,7 +9800,7 @@ Shoot_CallVariantHandler::
 ;     option palette), mode $14 state $08 (Live view and shutter - option flip effect)
 ; Address taken by: Shoot_CallVariantHandler
 ; ================================================================================================================
-; C: 40 code pointers indexed by shoot_variant * 4 + shoot_phase
+; C: 32 code pointers indexed by the effect number (Shoot_CallVariantHandler_Tbl60DB[shoot_variant * 4 + shoot_phase])
 Shoot_FxHandlerTbl::
     dw Shoot_FxRegion00
     dw Shoot_FxRegion00

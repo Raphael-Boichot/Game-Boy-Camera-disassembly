@@ -13,7 +13,7 @@ SECTION "ROM Bank $034", ROMX[$4000], BANK[$34]
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 0 of Border_SrcTbl (08:511F); C: entry 00 of Border_SrcTbl points here
+; C: entry 0 of Border_SrcTbl (08:5169); C: entry 00 of Border_SrcTbl points here
 Border00_Tiles::
     INCBIN "data/bank_34/Border00_Tiles.2bpp" ; $4000, 1536 bytes
 
@@ -25,7 +25,7 @@ Border00_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 0 of Border_SrcTbl (08:511F); C: entry 00 of Border_SrcTbl points here
+; C: entry 0 of Border_SrcTbl (08:5169); C: entry 00 of Border_SrcTbl points here
 Border00_Map::
     INCBIN "data/bank_34/Border00_Map.tilemap" ; $4600, 136 bytes
 
@@ -37,7 +37,7 @@ Border00_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 1 of Border_SrcTbl (08:511F); C: entry 01 of Border_SrcTbl points here
+; C: entry 1 of Border_SrcTbl (08:5169); C: entry 01 of Border_SrcTbl points here
 Border01_Tiles::
     INCBIN "data/bank_34/Border01_Tiles.2bpp" ; $4688, 1536 bytes
 
@@ -49,7 +49,7 @@ Border01_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 1 of Border_SrcTbl (08:511F); C: entry 01 of Border_SrcTbl points here
+; C: entry 1 of Border_SrcTbl (08:5169); C: entry 01 of Border_SrcTbl points here
 Border01_Map::
     INCBIN "data/bank_34/Border01_Map.tilemap" ; $4C88, 136 bytes
 
@@ -61,7 +61,7 @@ Border01_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 2 of Border_SrcTbl (08:511F)
+; C: entry 2 of Border_SrcTbl (08:5169)
 Border02_Tiles::
     INCBIN "data/bank_34/Border02_Tiles.2bpp" ; $4D10, 1536 bytes
 
@@ -73,7 +73,7 @@ Border02_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 2 of Border_SrcTbl (08:511F)
+; C: entry 2 of Border_SrcTbl (08:5169)
 Border02_Map::
     INCBIN "data/bank_34/Border02_Map.tilemap" ; $5310, 136 bytes
 
@@ -85,7 +85,7 @@ Border02_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 3 of Border_SrcTbl (08:511F)
+; C: entry 3 of Border_SrcTbl (08:5169)
 Border03_Tiles::
     INCBIN "data/bank_34/Border03_Tiles.2bpp" ; $5398, 1536 bytes
 
@@ -97,7 +97,7 @@ Border03_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 3 of Border_SrcTbl (08:511F)
+; C: entry 3 of Border_SrcTbl (08:5169)
 Border03_Map::
     INCBIN "data/bank_34/Border03_Map.tilemap" ; $5998, 136 bytes
 
@@ -109,7 +109,7 @@ Border03_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 4 of Border_SrcTbl (08:511F)
+; C: entry 4 of Border_SrcTbl (08:5169)
 Border04_Tiles::
     INCBIN "data/bank_34/Border04_Tiles.2bpp" ; $5A20, 1536 bytes
 
@@ -121,7 +121,7 @@ Border04_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 4 of Border_SrcTbl (08:511F)
+; C: entry 4 of Border_SrcTbl (08:5169)
 Border04_Map::
     INCBIN "data/bank_34/Border04_Map.tilemap" ; $6020, 136 bytes
 
@@ -133,7 +133,7 @@ Border04_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 5 of Border_SrcTbl (08:511F)
+; C: entry 5 of Border_SrcTbl (08:5169)
 Border05_Tiles::
     INCBIN "data/bank_34/Border05_Tiles.2bpp" ; $60A8, 1536 bytes
 
@@ -145,7 +145,7 @@ Border05_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 5 of Border_SrcTbl (08:511F)
+; C: entry 5 of Border_SrcTbl (08:5169)
 Border05_Map::
     INCBIN "data/bank_34/Border05_Map.tilemap" ; $66A8, 136 bytes
 
@@ -157,7 +157,7 @@ Border05_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 6 of Border_SrcTbl (08:511F); C: entry 06 of Border_SrcTbl points here
+; C: entry 6 of Border_SrcTbl (08:5169); C: entry 06 of Border_SrcTbl points here
 Border06_Tiles::
     INCBIN "data/bank_34/Border06_Tiles.2bpp" ; $6730, 1536 bytes
 
@@ -169,7 +169,7 @@ Border06_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 6 of Border_SrcTbl (08:511F); C: entry 06 of Border_SrcTbl points here
+; C: entry 6 of Border_SrcTbl (08:5169); C: entry 06 of Border_SrcTbl points here
 Border06_Map::
     INCBIN "data/bank_34/Border06_Map.tilemap" ; $6D30, 136 bytes
 
@@ -181,7 +181,7 @@ Border06_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 7 of Border_SrcTbl (08:511F)
+; C: entry 7 of Border_SrcTbl (08:5169)
 Border07_Tiles::
     INCBIN "data/bank_34/Border07_Tiles.2bpp" ; $6DB8, 1536 bytes
 
@@ -193,7 +193,7 @@ Border07_Tiles::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 7 of Border_SrcTbl (08:511F)
+; C: entry 7 of Border_SrcTbl (08:5169)
 Border07_Map::
     INCBIN "data/bank_34/Border07_Map.tilemap" ; $73B8, 136 bytes
 
@@ -205,17 +205,17 @@ Border07_Map::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 8 of Border_SrcTbl (08:511F); C: entry 08 of Border_SrcTbl points here
+; C: entry 8 of Border_SrcTbl (08:5169); C: entry 08 of Border_SrcTbl points here
 Border08_Tiles::
     INCBIN "data/bank_34/Border08_Tiles.2bpp" ; $7440, 1536 bytes
 
 ; ================================================================================================================
 ; Border08_Map
-; Entry 8 of Border_SrcTbl (08:511F).
+; Entry 8 of Border_SrcTbl (08:5169).
 ; -- cross-references, generated from the code --
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 8 of Border_SrcTbl (08:511F)
+; C: entry 8 of Border_SrcTbl (08:5169)
 Border08_Map::
     db $00, $01, $02, $03, $01, $02, $03, $01
     db $02, $03, $01, $02, $03, $01, $02, $03

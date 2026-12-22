@@ -1,9 +1,9 @@
 site,access,address,sensor register,bits,routine (nearest label),value source (previous instruction)
-06:5F7C,write,$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Bank006_State09,cb C7 (set/res bit)
-06:5F82,read (via HL),$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Bank006_State09,"ld hl,$A000 (RAM bank $10 selected just before)"
-06:5FAB,write,$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Bank006_State09,cb C7 (set/res bit)
-06:5FEB,read (via HL),$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Bank006_State09,"ld hl,$A000 (RAM bank $10 selected just before)"
-09:5F54,read (via HL),$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Bank009_State24,"ld hl,$A000 (RAM bank $10 selected just before)"
+06:5F7C,write,$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Mode15_State09_IntervalApply,cb C7 (set/res bit)
+06:5F82,read (via HL),$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Mode15_State09_IntervalApply,"ld hl,$A000 (RAM bank $10 selected just before)"
+06:5FAB,write,$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Mode15_State09_IntervalApply,cb C7 (set/res bit)
+06:5FEB,read (via HL),$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Mode15_State09_IntervalApply,"ld hl,$A000 (RAM bank $10 selected just before)"
+09:5F54,read (via HL),$A000,control,"control: bit 0 = start (write) / busy (read), polled until clear; bits 2-1 = P/M selector (Pan Docs)",Mode08_State18_Leave,"ld hl,$A000 (RAM bank $10 selected just before)"
 0A:40C5,write,$A001,reg1 (001),N VH1 VH0 G4-G0,Cam_MainDispatch,(same value as the previous write)
 0A:40CC,write,$A002,reg2 (010),C1 exposure high byte (3.906 ms; datasheet: 4.096 ms),Cam_MainDispatch,(same value as the previous write)
 0A:40D4,write,$A003,reg3 (011),C0 exposure low byte (15.26 us; datasheet: 16 us),Cam_MainDispatch,(same value as the previous write)

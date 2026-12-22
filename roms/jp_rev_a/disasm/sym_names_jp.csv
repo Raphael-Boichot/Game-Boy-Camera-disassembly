@@ -160,10 +160,10 @@ bank,addr,name,conf,note,source
 00,1BA4,Prn_QueuePrint,C,"developers' name PREPAREPACKET2 (the prototype's older builds, printer library at 2C:6F6F, the code 83 % the same; alias, I for this ROM); builds the PRINT body from sheets / margin / palette / intensity",hand+auto
 00,1BF4,Prn_AddToChecksumDE,C,DE += A,hand+auto
 00,1BFB,Prn_QueueData,C,"developers' name PREPAREPACKET3 (the prototype's older builds, printer library at 2C:6FC9, the code the same; alias, I for this ROM)",hand+auto
-00,1C2F,Unused_Prn_QueueBreak,C,"Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).",hand+auto
+00,1C2F,Unused_Prn_QueueBreak,I,"Dead-code root: only the dead routine Prn_SendBreak_Dead calls it; assembled as code tagged unused (README 13.6).",hand+auto
 00,1C3C,Prn_QueueInquiry,C,"developers' name PREPAREPACKET5 (the prototype's older builds, printer library at 2C:700A, the code the same; alias, I for this ROM)",hand+auto
 00,1C49,Prn_QueueDataEnd,C,"developers' name PREPAREPACKET6 (the prototype's older builds, printer library at 2C:7017, the code 91 % the same; alias, I for this ROM)",hand+auto
-00,1C56,Unused_Prn_Ret,C,"Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).",hand+auto
+00,1C56,Unused_Prn_Ret,I,"Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).",hand+auto
 00,1C57,Prn_StartTransmit,C,"developers' name STARTSTRINGTRANS (the prototype's older builds, printer library at 2C:7025, the code the same; alias, I for this ROM); starts the queued packet and sends the first sync byte",hand+auto
 00,1C93,Sgb_SendPacket,C,A = bank; HL = packets (16 bytes each,hand+auto
 00,1CDE,Sgb_Delay,C,,hand+auto
@@ -237,7 +237,7 @@ bank,addr,name,conf,note,source
 00,2E0E,Link_QueueCommand,C,sends the command byte $40 + slot (or the $EF cancel),hand+auto
 00,2E41,Link_QueuePageRequest,C,sends the command byte $80 + slot,hand+auto
 00,2E68,Link_UpdateInfoByte,C,ORs own photo count / album-full bits into the info byte,hand+auto
-00,2E82,Unused_Delay_BC,C,"dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).",hand+auto
+00,2E82,Unused_Delay_BC,I,"dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6).",hand+auto
 00,2E88,Unused_Str_MainPass,I,"ASCII 'MAIN PASS',0 right after Delay_BC; no immediate load of its address in the trace",fix
 00,2E92,Main_Entry,C,far-jumped from the reset code; runs the self-test,hand+auto
 00,2F2D,Main_Loop,C,mode dispatcher + OAM hide + sticky keys + wait vblank,hand+auto
@@ -1407,7 +1407,7 @@ bank,addr,name,conf,note,source
 03,6C2D,Mode1A_State04_PlaceOrDelete,C,A opens the sound picker; BGB watchpoint pass: ran only in mode 1A and state 04 (6412 hits in 16 runs: 1A:04 x6412; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 03,6C96,Mode1A_State05_PickSound,C,picks the sound of the hot spot,hand+auto
 03,6CEB,HotSpotEd_StoreSpotFields,C,copies the edit variables back to the block; Z if the spot is not new,hand+auto
-03,6D0E,Mode1A_State06_PickEffect,C,picks the transition effect 0..7,hand+auto
+03,6D0E,Mode1A_State06_PickEffect,C,"picks the transition effect: OFF or 0-6 (effect 7 cannot be picked, docs §16.8)",hand+auto
 03,6D5A,Mode1A_State07_PickJump,C,picks the JUMP target photo,hand+auto
 03,6DAD,Mode1A_State08_PickConfirm,C,A confirms with the button animation; BGB watchpoint pass: ran only in mode 1A and state 08 (1120 hits in 5 runs: 1A:08 x1120; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
 03,6E04,Mode1A_State09_ChangeOrDeleteDialog,C,keep / discard dialog; BGB watchpoint pass: ran only in mode 1A and state 09 (1368 hits in 2 runs: 1A:09 x1368; roms/jp_rev_a/experiments/mode_state_wp/),hand+auto
@@ -2448,7 +2448,7 @@ bank,addr,name,conf,note,source
 06,7277,Mode14_State0B_ResultScreen,C,far call 09:7290,hand+auto
 06,7282,Mode14_State0C_Reinit,C,,hand+auto
 06,738F,Shoot_CallVariantHandler,C,jump through the shoot_variant table at 73EF,hand+auto
-06,73AF,Shoot_FxHandlerTbl,C,40 code pointers indexed by shoot_variant * 4 + shoot_phase,hand+auto
+06,73AF,Shoot_FxHandlerTbl,C,32 code pointers indexed by the effect number (Shoot_CallVariantHandler_Tbl60DB[shoot_variant * 4 + shoot_phase]),hand+auto
 06,73EF,Shoot_FxRegion00,C,entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477),hand+auto
 06,73F7,Shoot_FxRegion01,C,entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477),hand+auto
 06,73FF,Shoot_FxRegion02,C,entry that sets HL / A and runs the region routine (README: region-entry list 06:73EF-7477),hand+auto
@@ -3206,7 +3206,7 @@ bank,addr,name,conf,note,source
 09,6CA1,Run_Celebration,C,requests $30 then $16; pose table 09:6CE1,hand+auto
 09,6CE1,Run_CelebrationPoseTbl,C,,hand+auto
 09,6CEE,Run_Add16,C,[DE] += [HL] with sign extension,hand+auto
-09,6D00,Unused_Run_Sub16,C,UNREFERENCED: 16-bit subtraction helper,hand+auto
+09,6D00,Unused_Run_Sub16,I,UNREFERENCED: 16-bit subtraction helper,hand+auto
 09,6D12,Run_DrawPlayer,C,,hand+auto
 09,6D9C,Run_DrawPlayer_Tbl6D9C,C,"8 vertical offsets for the metas $13-$1A, added to height/2 by Run_DrawPlayer before the second layer (SplitScreenLine): FF FF 00 00 01 04 06 02 (C)",auto
 09,6DA4,Run_DrawPlayer_Tbl6DA4,C,4 vertical offsets for the metas $53-$56: 04 03 04 02 (Run_DrawPlayer) (C),auto
@@ -3242,7 +3242,7 @@ bank,addr,name,conf,note,source
 09,7194,Run_LoadCharacterGraphicsA,C,toggle D9F9,hand+auto
 09,71EF,Run_LoadCharacterGraphicsB,C,far 05:7F69,hand+auto
 09,7206,Run_LoadCharacterGraphicsC,C,far 05:7F69,hand+auto
-09,721D,Unused_Run_LoadCharacterGraphicsD,C,UNREFERENCED: twin of 09:7206,hand+auto
+09,721D,Unused_Run_LoadCharacterGraphicsD,I,UNREFERENCED: twin of 09:7206,hand+auto
 09,723F,Run_CharacterToGfxIndex,C,"graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)",hand+auto
 09,725B,Run_CharacterToGfxIndex_Tbl725B,C,"3 graphics indices 00 05 06 for the characters 0, 1, 2 (C)",auto
 09,725E,Run_CompareRecord,C,time vs record DAA6/7 (nine complement),hand+auto
@@ -4188,7 +4188,7 @@ bank,addr,name,conf,note,source
 1F,51FA,Sfx3_Wave_51FA,C,16-byte wave pattern for channel-3 SFX,hand+auto
 1F,520A,Snd_Sfx_Start,C,starts an SFX: stores the running id ($DD51); counters = 0; sets the busy flag of the channel; loads the register block at HL,hand+auto
 1F,5244,Snd_Sfx_LoadNR1x,C,copies 5 bytes from HL to NR10-NR14,hand+auto
-1F,524B,Unused_Snd_Sfx_LoadNR2x,C,copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX),hand+auto
+1F,524B,Unused_Snd_Sfx_LoadNR2x,I,copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX),hand+auto
 1F,5252,Snd_Sfx_LoadNR3x,C,copies 5 bytes from HL to NR30-NR34,hand+auto
 1F,5259,Snd_Sfx_LoadNR4x,C,copies 4 bytes from HL to NR41-NR44,hand+auto
 1F,525E,Snd_Sfx_LoadRegs,C,loop: B bytes from [HL+] to $FF00+C; C++,hand+auto
@@ -4815,7 +4815,7 @@ bank,addr,name,conf,note,source
 1F,7F8D,Song0E_ShootIntroC_Pat7F8D,C,note pattern ($00 ends it),hand+auto
 1F,7F95,Song0E_ShootIntroC_Pat7F95,C,note pattern ($00 ends it),hand+auto
 1F,7FF0,Snd_TickEntry,C,stub jp Snd_Tick; the only per-frame entry (bank 0 Snd_Tick_Tramp calls $7FF0),hand+auto
-1F,7FF3,Unused_Snd_StopEntry,C,stub jp Snd_StopSong; no caller in the ROM,hand+auto
+1F,7FF3,Unused_Snd_StopEntry,I,stub jp Snd_StopSong; no caller in the ROM,hand+auto
 1F,7FF6,Snd_InitEntry,C,stub jp Snd_Init; called by bank 0 Snd_Init_Tramp,hand+auto
 20,4000,Gfx_20_4000_Mode08_State14_CreditsPageB,C,"copied to VRAM/WRAM by Mode08_State14_CreditsPageB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets
 20,4800,Gfx_20_4800_Mode08_State14_CreditsPageB,C,"copied to VRAM/WRAM by Mode08_State14_CreditsPageB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)",assets

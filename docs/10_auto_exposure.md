@@ -2,8 +2,7 @@
 
 ## 10. Auto-exposure: what part of the image, and the full algorithm
 
-**There are two genuinely different sampling mechanisms** in this code, easy to conflate — I did,
-last round. Clearing that up:
+**There are two genuinely different sampling mechanisms** in this code, easy to conflate:
 
 ### A. The pixel test of the gain probe and the offset searches — 12 pixels in the first tile row, NOT the main metering
 

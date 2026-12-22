@@ -17,11 +17,10 @@ interest is in understanding the ROM, not in a remotely reachable vulnerability.
 
 Work in progress (started 2026-11-29). Glitches of the Game Boy Camera / Pocket Camera ROMs that a save file alone can trigger: a value
 that the ROM writes or accepts in SRAM but that it never range-checks when it reads it back. Crashes count as well as visual glitches.
-Nothing here is linked from the top-level `README.md` yet.
 
 Rules: a glitch save must pass the ROM's own checks (`Magic` + checksums), otherwise the boot reformats the block and nothing happens;
 every save is built from a synthetic camera (no real photo, no real picture); BGB is the judge for screens, the core is used only where
-BGB cannot run (said in the entry). Saves, BMPs and per-run files stay out of git: every result is rebuilt by the commands below.
+BGB cannot run (said in the entry). The saves of the runs, BMPs and per-run files stay out of git (the three photo-free saves of `ACE_SRAM_POC/` are kept): every result is rebuilt by the commands below.
 
 **Start here: [`HOW_TO_TRIGGER.md`](HOW_TO_TRIGGER.md)** — every glitch with the bytes to change, the buttons to press and what you see,
 plus `tools/make_glitch_saves.py`, which builds one ready-to-play save per glitch from any save.

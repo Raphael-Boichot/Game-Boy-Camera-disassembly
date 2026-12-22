@@ -5556,7 +5556,7 @@ Snd_Sfx_LoadNR1x::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX)
+; I: copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX)
 Unused_Snd_Sfx_LoadNR2x::
     push bc                                       ; $524B
     ld c, $16                                     ; $524C
@@ -13974,7 +13974,7 @@ Snd_TickEntry::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: stub jp Snd_StopSong; no caller in the ROM
+; I: stub jp Snd_StopSong; no caller in the ROM
 Unused_Snd_StopEntry::
     jp Snd_StopSong                               ; $7FF3
 

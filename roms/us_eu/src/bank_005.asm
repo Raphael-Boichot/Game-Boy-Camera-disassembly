@@ -2200,12 +2200,12 @@ DjEd_DrawNoteMarker::
 
 ; ================================================================================================================
 ; DjEd_DrawNoteCursorBlink
-; D.J. editor (mode $1F): Blinking cursor on the note grid (blink table at 4B84).
+; D.J. editor (mode $1F): Blinking cursor on the note grid (blink table at 4B2E).
 ; -- cross-references, generated from the code --
 ; Called by: DjNs_Field06_DrawCursor, DjS1_Field0A_DrawCursor, DjS2_Field08_DrawCursor
 ; Calls: DjEd_ColumnVisible
 ; ================================================================================================================
-; C: blinking cursor on the note grid (blink table at 4B84)
+; C: blinking cursor on the note grid (blink table at 4B2E)
 DjEd_DrawNoteCursorBlink::
     ; The note's record: Y, then X after the scroll.
     ld c, a                                       ; $4AE0
@@ -2231,7 +2231,7 @@ DjEd_DrawNoteCursorBlink::
 ; ================================================================================================================
 ; DjEd_DrawNoteCursor_BlinkTail
 ; D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink
-; table 4B84 by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter
+; table 4B2E by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter
 ; $D892 / phase $D893.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjEd_DrawNoteMarker
@@ -2240,7 +2240,7 @@ DjEd_DrawNoteCursorBlink::
 ; Writes: wSndNoteBlinkCounter
 ; Takes the address of: wSndNoteBlinkPhase
 ; ================================================================================================================
-; C: shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B84 by the phase
+; C: shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B2E by the phase
 ; $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893 (branch
 ; target; code read)
 DjEd_DrawNoteCursor_BlinkTail::
@@ -3318,7 +3318,7 @@ jr_005_4fe2:
 ; ================================================================================================================
 ; C: auto: 4 bytes, bytes; referenced by DjPerf_PerformerScript | 5 bytes 22 25 50 60 03 (the last one was cut off by
 ; a false label at 5048 = `ld bc,$5048` in Ball_DrawPauseText, a sprite position); the code of DjPerf_PerformerScript
-; starts at 5049. L3 pass: no organic run reached it (BGB replays, BGB ...
+; starts at 4FF3. L3 pass: no organic run reached it (BGB replays, BGB ...
 DjPerf_PerformerScript_Tbl4FEE::
     db $22, $25, $50, $60, $03
 
@@ -5665,7 +5665,7 @@ jr_005_58e8:
 ; Writes: hKeysNewSticky, wPerfPrintRow
 ; Takes the address of: wPerfPrintBandFlags
 ; ================================================================================================================
-; C: the TRIPY-H score print job (reached by A on Start-held in the editor, 05:4758): DjPrint_BeginSerial, INIT, bands
+; C: the TRIPY-H score print job (reached by A on Start-held in the editor, 05:4768): DjPrint_BeginSerial, INIT, bands
 ; of 9 rows (DjPrint_RowDispatch, DjPrint_SendBand), PRINT, wait, repeated until row $27 or B; ends with
 ; DjPrint_EndSerial (branch target; code read)
 DjPrint_Job::
@@ -5960,13 +5960,13 @@ DjPrint_EndSerial::
 
 ; ================================================================================================================
 ; DjPrint_RowDispatch
-; Builds the next printed row: jumps through the 39-entry row table at 05:5A67 by `wPerfPrintRow`.
+; Builds the next printed row: jumps through the 39-entry row table at 05:5A1B by `wPerfPrintRow`.
 ; -- cross-references, generated from the code --
 ; Called by: DjPrint_Job
 ; Reads: wPerfPrintRow
 ; Writes: wPerfPrintRow
 ; ================================================================================================================
-; C: jumps through the 39-entry row table at 5A67
+; C: jumps through the 39-entry row table at 5A1B
 DjPrint_RowDispatch::
     ld a, [wPerfPrintRow]                         ; $5A07
     ld c, a                                       ; $5A0A
@@ -6054,7 +6054,7 @@ DjPrintRow_Text0::
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Text0
 ; ================================================================================================================
-; C: row table of DjPrintRow_Text0 (ld hl,5ABB; jp 60EE): 20 x $8B (blank row); was typed as padding
+; C: row table of DjPrintRow_Text0 (ld hl,5A6F; jp 60A2): 20 x $8B (blank row); was typed as padding
 DjPrintRow_Text0_Tbl5A6F::
     db $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b, $8b
 
@@ -6214,7 +6214,7 @@ DjPrintRow_Text6::
 ; Data: 20 bytes
 ; Address taken by: DjPrintRow_Text6
 ; ================================================================================================================
-; C: row table of DjPrintRow_Text6 (ld hl,5B57; jp 60EE): 20 x $4D; was typed as padding
+; C: row table of DjPrintRow_Text6 (ld hl,5B0B; jp 60A2): 20 x $4D; was typed as padding
 DjPrintRow_Text6_Tbl5B0B::
     db $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d, $4d
 
@@ -6453,7 +6453,7 @@ DjPrintRow_NsNotes3::
 ; Writes: hScratchA
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
-; C: shared tail of the five noise-step note rows (callers 5B8D-5BB9): copies the 20-byte template Tbl5C7E to $C480,
+; C: shared tail of the five noise-step note rows (callers 5B41-5BB9): copies the 20-byte template Tbl5C7E to $C480,
 ; then writes the notes of one 4-note group (branch target; code read)
 DjPrintRow_NsNotes_Build::
     ; The row template, 20 glyphs.
@@ -6706,7 +6706,7 @@ DjPrintRow_NsEnvelope::
 ; Reads: hScratchA, hScratchB, hScratchC, hScratchD
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
-; C: shared tail of the two envelope rows (callers 5CFB, 5D12): copies the template Tbl5D4A to $C480 and writes the
+; C: shared tail of the two envelope rows (callers 5CAF, 5CC6): copies the template Tbl5D4A to $C480 and writes the
 ; step number, the dash and the envelope values (branch target; code read)
 DjPrintRow_NsEnvelope_Build::
     ; The 20-character template.
@@ -6854,7 +6854,7 @@ DjPrintRow_S2Modulation::
 ; Reads: hScratchA, hScratchB, hScratchC
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
-; C: shared tail of the two modulation rows (callers 5D9E, 5DB0): copies the template Tbl5DE8 to $C480, then the
+; C: shared tail of the two modulation rows (callers 5D52, 5D64): copies the template Tbl5DE8 to $C480, then the
 ; numbers with DjPrint_PutNumber2 / DjPrint_PutDash (branch target; code read)
 DjPrintRow_S2Modulation_Build::
     ; The 20-character template.
@@ -6978,7 +6978,7 @@ DjPrintRow_NsLoop::
 ; Reads: hScratchA
 ; Takes the address of: wTextLineSrc
 ; ================================================================================================================
-; C: shared tail of the three loop rows (callers 5E04, 5E0C, 5E14): template Tbl5E33 to $C480, step number, then
+; C: shared tail of the three loop rows (callers 5DB8, 5DC0, 5DC8): template Tbl5E33 to $C480, step number, then
 ; DjPrint_RenderTextRow (branch target; code read)
 DjPrintRow_NsLoop_Build::
     ; The 20-character template.
@@ -8083,7 +8083,7 @@ DjEd_LoadPerformerTiles8D80::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_DjEd_LoadPerformerTiles9100 (05:622D) is I; non-use cannot be proven
+; Unused_DjEd_LoadPerformerTiles9100 (05:622D) is I; non-use cannot be proven, so the tag stays I
 Unused_DjEd_LoadPerformerTiles9100::
     call DjTitle_PickGraphicsBank                 ; $61E1
     ldh [hFarcallAArg], a                         ; $61E4
@@ -13764,7 +13764,7 @@ Mode20_State04_Play::
 ; Reads: hKeysNew
 ; Listed in: Mode20_StateTable
 ; ================================================================================================================
-; C: input from the demo / autopilot (7DCC)
+; C: input from the demo / autopilot (7DB4)
 Mode20_State05_PlayDemo::
     ; The real keys are kept aside: the demo writes its own.
     ldh a, [hKeysNew]                             ; $7830
@@ -14322,7 +14322,7 @@ Ball_PoseScroll_Tbl7AA4::
 ;     wBallSpeedAcc, wBallStepFlag
 ; Takes the address of: wBallDir, wBallPos
 ; ================================================================================================================
-; C: speed table 05:7B6D; objects 0..2; bounce / miss; end of game
+; C: speed table 05:7B55; objects 0..2; bounce / miss; end of game
 Ball_StepObjects::
     ; The speed word: from the score (BCD), see the header.
     xor a                                         ; $7AA7
@@ -15244,7 +15244,7 @@ Ball_LoadGfx8D80::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Ball_LoadGfx9100
-; (05:7F1C) is I; non-use cannot be proven
+; (05:7F1C) is I; non-use cannot be proven, so the tag stays I
 Unused_Ball_LoadGfx9100::
     call Ball_PickGfxBank                         ; $7F04
     ldh [hFarcallAArg], a                         ; $7F07
@@ -15265,7 +15265,7 @@ Unused_Ball_LoadGfx9100::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Ball_LoadGfx9480
-; (05:7F33) is I; non-use cannot be proven
+; (05:7F33) is I; non-use cannot be proven, so the tag stays I
 Unused_Ball_LoadGfx9480::
     call Ball_PickGfxBank                         ; $7F1B
     ldh [hFarcallAArg], a                         ; $7F1E

@@ -86,8 +86,8 @@ Gfx_21_4C60_SpaceFever_DrawBestHud::
 ; Address taken by: CommentCard_DrawDigitC, CommentCard_DrawPhotoNumber_Far
 ; ================================================================================================================
 ; C: tens digits 0-3 of the photo number on the comment card: 4 entries of 0x40 bytes (4 tiles each), $4D00 + 0x40 x
-; tens; CommentCard_DrawPhotoNumber_Far (09:4775) takes the photo number [$DA95] (+1, minus 30 above 29), counts the
-; tens in C and calls CommentCard_DrawDigitC (09:479F: A x 64 + HL, 0x40 ...
+; tens; CommentCard_DrawPhotoNumber_Far (09:4779) takes the photo number [$DA95] (+1, minus 30 above 29), counts the
+; tens in C and calls CommentCard_DrawDigitC (09:47A3: A x 64 + HL, 0x40 ...
 Gfx_21_4D00_CommentCard_DrawPhotoNumber_Tens::
     INCBIN "data/bank_21/Gfx_21_4D00_CommentCard_DrawPhotoNumber_Tens.2bpp" ; $4D00, 256 bytes
 
@@ -99,7 +99,7 @@ Gfx_21_4D00_CommentCard_DrawPhotoNumber_Tens::
 ; Address taken by: CommentCard_DrawPhotoNumber_Far
 ; ================================================================================================================
 ; C: units digits 0-9 of the photo number on the comment card: 10 entries of 0x40 bytes, $4E00 + 0x40 x digit; the
-; second call of CommentCard_DrawPhotoNumber_Far (09:4796, HL = $4E00) via CommentCard_DrawDigitC (copy site 09:47B2);
+; second call of CommentCard_DrawPhotoNumber_Far (09:479A, HL = $4E00) via CommentCard_DrawDigitC (copy site 09:47B6);
 ; ends where Gfx_21_5080_CommentCard_DrawDigit starts (C)
 Gfx_21_4E00_CommentCard_DrawPhotoNumber_Ones::
     INCBIN "data/bank_21/Gfx_21_4E00_CommentCard_DrawPhotoNumber_Ones.2bpp" ; $4E00, 640 bytes
@@ -186,7 +186,7 @@ Gfx_21_5790_CommentCard_DrawCopyBadge_Far::
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawCopyBadge_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
 ; 224 from the nearby ld bc. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C
-; from the code: badge tiles loaded by CommentCard_DrawCopyBadge_Far (09:4755)
+; from the code: badge tiles loaded by CommentCard_DrawCopyBadge_Far (09:4759)
 Gfx_21_5870_CommentCard_DrawCopyBadge_Far::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -226,7 +226,7 @@ Sheet_MenusShootMenu_21_5A10::
 ; Data: binary (927 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: inside record 1 of page 2 (21:5A00 +$0800 -> $9000, VRAM $9231 onward) of Parlor_PageTbl (04:7436), loaded by
+; C: inside record 1 of page 2 (21:5A00 +$0800 -> $9000, VRAM $9231 onward) of Parlor_PageTbl (04:73E2), loaded by
 ; Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile
 ; data by its look (I); L3 module: read here by Parlor_LoadPage (1447), ...
 Gfx_21_5C31_Parlor_Page2::
@@ -263,7 +263,7 @@ Gfx_21_6521_Mode01_State06::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: inside record 2 of page 2 (21:6200 +$0800 -> $8800, VRAM $8B66 onward) and record 3 of page 2 (21:6560 +$0010 ->
-; $8DF0, VRAM $8DF6 onward) of Parlor_PageTbl (04:7436), loaded by Parlor_LoadPage; load extent from the code and the
+; $8DF0, VRAM $8DF6 onward) of Parlor_PageTbl (04:73E2), loaded by Parlor_LoadPage; load extent from the code and the
 ; coverage log (every byte of the record is read), content = tile data ...
 Gfx_21_6566_Parlor_Page2::
     INCBIN "data/bank_21/Gfx_21_6566_Parlor_Page2.bin" ; $6566, 90 bytes
@@ -458,14 +458,14 @@ Src_21_7BB0_BorderPicker_AnimateIcon::
 ; ================================================================================================================
 ; Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4
 ; Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame):
-; BorderPicker_AnimateIcon (08:4EBB) and WildFramePicker_AnimateIcon (08:5262) copy 16 bytes with Mem_CopyFromBank
-; (copy site 08:4ECF) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is
+; BorderPicker_AnimateIcon (08:4F05) and WildFramePicker_AnimateIcon (08:52AC) copy 16 bytes with Mem_CopyFromBank
+; (copy site 08:4F19) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is
 ; Src_21_7BB0.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon
-; (08:4EBB) and WildFramePicker_AnimateIcon (08:5262) copy 16 bytes with Mem_CopyFromBank (copy site 08:4ECF) to a
+; (08:4F05) and WildFramePicker_AnimateIcon (08:52AC) copy 16 bytes with Mem_CopyFromBank (copy site 08:4F19) to a
 ; Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); ...
 Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4::
     db $83, $00, $6f, $00, $01, $00, $98, $00, $63, $00, $f9, $00, $8f, $00, $f0, $00

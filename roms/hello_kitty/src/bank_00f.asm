@@ -2035,7 +2035,7 @@ Snd_0F_487E_Mode10_ScratchCard_State02::
 ; ================================================================================================================
 ; Sfx1_Init_2C
 ; Channel-1 sound effect init handler of $2C (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D).
+; and counters. Id $2C: D.J. performance screen, sound effect 1 of 9 (list at 05:554D in the Japanese ROM).
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx1_InitTbl
@@ -2135,7 +2135,8 @@ Snd_0F_48D9_Mode10_ScratchCard_State04::
 ; ================================================================================================================
 ; Sfx1_Init_2F
 ; Channel-1 sound effect init handler of $2F (the init table at `Sfx1_InitTbl`): starts the effect: its registers
-; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure.
+; and counters. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D in the Japanese ROM); by
+; ear: unsure.
 ; -- cross-references, generated from the code --
 ; Writes: wSndSfx1
 ; Listed in: Sfx1_InitTbl
@@ -2154,7 +2155,8 @@ Sfx1_Init_2F::
 ; ================================================================================================================
 ; Sfx1_Step_2F
 ; Channel-1 sound effect step handler of $2F (the step table at `Sfx1_StepTbl`): runs one frame of the effect,
-; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D); by ear: unsure.
+; until it stops. Id $2F: D.J. performance screen, sound effect 4 of 9 (list at 05:554D in the Japanese ROM); by
+; ear: unsure.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_TickCounter
 ; Reads: wSndSfx1
@@ -3798,8 +3800,8 @@ Sfx4_Init_0C::
 ; ================================================================================================================
 ; Sfx4_Init_03
 ; Channel-4 sound effect init handler of $03 (the init table at `Sfx4_InitTbl`): starts the effect: its registers
-; and counters. Id $03: fourth of the four shutter sounds (list at 06:7845); the engine also posts it when sfx1 26
-; ends.
+; and counters. Id $03: fourth of the four shutter sounds (list at 06:7845 in the Japanese ROM); the engine also
+; posts it when sfx1 26 ends.
 ; -- cross-references, generated from the code --
 ; Calls: Snd_Sfx_Start
 ; Listed in: Sfx4_InitTbl
@@ -4423,8 +4425,8 @@ Sfx3_Init_01::
 ; ================================================================================================================
 ; Sfx3_Step_05_0A
 ; Channel-3 sound effect step handler of $05, $0A (the step table at `Sfx3_StepTbl`): runs one frame of the
-; effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-
-; spot sound list (#23); id $0A: same data as 05, requested by nothing.
+; effect, until it stops. Id $05: third of the four shutter sounds (list at 06:7845 in the Japanese ROM); same
+; data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing.
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl
@@ -4460,8 +4462,8 @@ jr_00f_50d1:
 ; ================================================================================================================
 ; Sfx3_Init_05_0A
 ; Channel-3 sound effect init handler of $05, $0A (the init table at `Sfx3_InitTbl`): starts the effect: its
-; registers and counters. Id $05: third of the four shutter sounds (list at 06:7845); same data as 0A; also hot-
-; spot sound list (#23); id $0A: same data as 05, requested by nothing.
+; registers and counters. Id $05: third of the four shutter sounds (list at 06:7845 in the Japanese ROM); same
+; data as 0A; also hot-spot sound list (#23); id $0A: same data as 05, requested by nothing.
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51BA
 ; Writes: wSndSfx3
@@ -4484,7 +4486,8 @@ Sfx3_Init_05_0A::
 ; ================================================================================================================
 ; Sfx3_Init_06
 ; Channel-3 sound effect init handler of $06 (the init table at `Sfx3_InitTbl`): starts the effect: its registers
-; and counters. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
+; and counters. Id $06: second of the four shutter sounds (list at 06:7845 in the Japanese ROM); also hot-spot
+; sound list (#24).
 ; -- cross-references, generated from the code --
 ; Calls: Call_00f_5222, Sfx3_Begin_Wave518A
 ; Writes: wSndSfx3
@@ -4510,7 +4513,8 @@ jr_00f_50f4:
 ; ================================================================================================================
 ; Sfx3_Step_06
 ; Channel-3 sound effect step handler of $06 (the step table at `Sfx3_StepTbl`): runs one frame of the effect,
-; until it stops. Id $06: second of the four shutter sounds (list at 06:7845); also hot-spot sound list (#24).
+; until it stops. Id $06: second of the four shutter sounds (list at 06:7845 in the Japanese ROM); also hot-spot
+; sound list (#24).
 ; -- cross-references, generated from the code --
 ; Takes the address of: wSndSfx3
 ; Listed in: Sfx3_StepTbl

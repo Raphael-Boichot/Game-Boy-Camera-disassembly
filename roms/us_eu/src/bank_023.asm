@@ -12,7 +12,7 @@ SECTION "ROM Bank $023", ROMX[$4000], BANK[$23]
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 9 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 9 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_23_4000_CreditsGirlFrame09::
     INCBIN "data/bank_23/Gfx_23_4000_CreditsGirlFrame09.2bpp" ; $4000, 1216 bytes
@@ -388,7 +388,7 @@ Map_23_6C00_Mode1F_State0A_PageSound2::
 ; Shown on: mode $08 state $16 (USER - credits scroll)
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 12 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 12 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll | the real
 ; tile data stops at 23:7040 (the parlor map starts there): ...
 Gfx_23_6C80_CreditsGirlFrame12::
@@ -402,9 +402,9 @@ Gfx_23_6C80_CreditsGirlFrame12::
 ;     state $04 (SHOOT parlor - menu page b), mode $01 state $06 (SHOOT parlor - intro page c)
 ; Listed in: Parlor_AnimateB_PtrTbl731E, Parlor_PageTbl
 ; ================================================================================================================
-; C: map of page 1 of the SHOOT parlor (04:744E list): 18 rows of 32 bytes (0x240 up to 23:7280); Parlor_LoadPage
-; (04:73EF) ends each page list ($FF) with {lo,hi,bank} stored in $D7D9-$D7DB, which Parlor_SpiralWipeIn (04:7479)
-; hands to Map_SpiralWipeIn (00:0DA0); the coverage shows columns 0-19 of 18 ...
+; C: map of page 1 of the SHOOT parlor (04:73FA list): 18 rows of 32 bytes (0x240 up to 23:7280); Parlor_LoadPage
+; (04:739B) ends each page list ($FF) with {lo,hi,bank} stored in $D7D9-$D7DB, which Parlor_SpiralWipeIn (04:7425)
+; hands to Map_SpiralWipeIn (00:0E35); the coverage shows columns 0-19 of 18 ...
 Map_23_7040_Parlor_Page1::
     INCBIN "data/bank_23/Map_23_7040_Parlor_Page1.tilemap" ; $7040, 576 bytes
 
@@ -416,7 +416,7 @@ Map_23_7040_Parlor_Page1::
 ; Listed in: Parlor_AnimateB_PtrTbl731E
 ; ================================================================================================================
 ; C: 0x160 bytes (11 rows): second entry of Parlor_AnimateB_PtrTbl7372, copied from bank $23 to $9800 by
-; Parlor_AnimateB (04:7366) every 20 frames, alternating with the first 11 rows of 23:7040; only 4 tiles of row 0
+; Parlor_AnimateB (04:7312) every 20 frames, alternating with the first 11 rows of 23:7040; only 4 tiles of row 0
 ; differ ($D7-$DA instead of $D4-$D1): a blink of the face
 Map_23_7280_Parlor_Page1_AltTopRows::
     INCBIN "data/bank_23/Map_23_7280_Parlor_Page1_AltTopRows.tilemap" ; $7280, 352 bytes
@@ -563,7 +563,7 @@ Map_23_7C00_ShowMenu_LoadNormalTiles::
 ; Address taken by: ShowMenu_LoadHighlightTiles
 ; ================================================================================================================
 ; C: far pointer loaded by ShowMenu_LoadHighlightTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 96
-; from the nearby ld bc | item 0 of 3: ShowMenu_LoadHighlightTiles (03:7A62) copies 0x60 bytes (3 map rows) from $7D60
+; from the nearby ld bc | item 0 of 3: ShowMenu_LoadHighlightTiles (03:7A9E) copies 0x60 bytes (3 map rows) from $7D60
 ; + 0x60 x item ([$D5EF] = 0-2) to the BG map at $9900 + 0x60 x item ...
 Map_23_7D60_ShowMenu_LoadHighlightTiles::
     INCBIN "data/bank_23/Map_23_7D60_ShowMenu_LoadHighlightTiles.tilemap" ; $7D60, 96 bytes
@@ -574,9 +574,9 @@ Map_23_7D60_ShowMenu_LoadHighlightTiles::
 ; Data: tile map, 3 rows of 32 (96 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: item 1 of 3 highlighted menu strips (3 map rows of 32, 0x60 bytes): ShowMenu_LoadHighlightTiles (03:7A62) copies
-; $7D60 + 0x60 x item to $9900 + 0x60 x item through Vram_CopyFromBank (copy site 03:7A80), item = [$D5EF] limited to
-; 0-2 by the cp $02 test of the caller (03:7A48); 7DC0-7E1F; was ...
+; C: item 1 of 3 highlighted menu strips (3 map rows of 32, 0x60 bytes): ShowMenu_LoadHighlightTiles (03:7A9E) copies
+; $7D60 + 0x60 x item to $9900 + 0x60 x item through Vram_CopyFromBank (copy site 03:7ABC), item = [$D5EF] limited to
+; 0-2 by the cp $02 test of the caller (03:7A84); 7DC0-7E1F; was ...
 Map_23_7DC0_ShowMenu_LoadHighlightTiles_Item1::
     INCBIN "data/bank_23/Map_23_7DC0_ShowMenu_LoadHighlightTiles_Item1.tilemap" ; $7DC0, 96 bytes
 
@@ -587,7 +587,7 @@ Map_23_7DC0_ShowMenu_LoadHighlightTiles_Item1::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: item 2 of 3 highlighted menu strips (3 map rows of 32, 0x60 bytes) 7E20-7E7F, same loader as Map_23_7D60 /
-; Map_23_7DC0 (ShowMenu_LoadHighlightTiles, 03:7A62)
+; Map_23_7DC0 (ShowMenu_LoadHighlightTiles, 03:7A9E)
 Map_23_7E20_ShowMenu_LoadHighlightTiles_Item2::
     INCBIN "data/bank_23/Map_23_7E20_ShowMenu_LoadHighlightTiles_Item2.tilemap" ; $7E20, 96 bytes
 
@@ -598,7 +598,7 @@ Map_23_7E20_ShowMenu_LoadHighlightTiles_Item2::
 ; Shown on: mode $02 state $01 (VIEW menu - choose)
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 3 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 3 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 same: the readers here
 ; (ViewMenu_AnimateBackground_Map5368) are the readers of the same ...
 Src_23_7E80_Tbl53A6_3::

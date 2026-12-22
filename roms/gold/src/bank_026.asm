@@ -12,7 +12,7 @@ SECTION "ROM Bank $026", ROMX[$4000], BANK[$26]
 ; Shown on: mode $08 state $16
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: frame 6 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:509C (13
+; C: frame 6 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
 ; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
 Gfx_26_4000_CreditsGirlFrame06::
     INCBIN "data/bank_26/Gfx_26_4000_CreditsGirlFrame06.2bpp" ; $4000, 1280 bytes
@@ -99,7 +99,7 @@ Map_26_5340_Mode02_State00_Init::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 0 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 0 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 0 of the
 ; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_26_5380_ViewMenu_AnimateBackground_0::
@@ -137,7 +137,7 @@ Map_26_57C0_MainMenu_LoadBackground::
 ; Shown on: mode $00 state $04, mode $00 state $05, mode $00 state $06, mode $00 state $07
 ; Listed in: MainMenu_SlideC_Tbl1
 ; ================================================================================================================
-; C: target 7 of the {lo,hi,bank} table 07:7CF9. L3 pass: read in BGB in 203 replay(s) of the organic corpus, modes 00
+; C: target 7 of the {lo,hi,bank} table 07:7CBC. L3 pass: read in BGB in 203 replay(s) of the organic corpus, modes 00
 ; (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 0 of the pointer table MainMenu_SlideC_Tbl1 here; the earlier
 ; name Src_26_5820_Tbl7CF9_7 numbered it after a Japanese table; bytes ...
 Src_26_5820_MainMenu_SlideC_Tbl1_0::
@@ -164,7 +164,7 @@ Map_26_5A00_Mode1D_State06_LoadWaitScreen::
 ; Shown on: mode $08 state $12, mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
-; C: map 0 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
+; C: map 0 of the dancing man (Kentaro Nishimura) (table 09:5270, 0x240 bytes to $9800), cycled by
 ; Credits_NextDancingFrame
 Map_26_5C40_CreditsNishimuraDanceMap0::
     INCBIN "data/bank_26/Map_26_5C40_CreditsNishimuraDanceMap0.tilemap" ; $5C40, 576 bytes
@@ -204,7 +204,7 @@ Map_26_60C0_Mode08_State0C_RecordInit::
 ; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
-; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenB (07:4B9E); C: the
+; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenB (07:4B5B); C: the
 ; bytes changed but Link_ShowScreenB reads them in this build (coverage ...
 Map_26_6300_Link_ShowScreenB::
     INCBIN "data/bank_26/Map_26_6300_Link_ShowScreenB.tilemap" ; $6300, 576 bytes
@@ -279,7 +279,7 @@ Map_26_6E40_Unused_Picture::
 ; Shown on: mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
-; C: map 2 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
+; C: map 2 of the dancing man (Kentaro Nishimura) (table 09:5270, 0x240 bytes to $9800), cycled by
 ; Credits_NextDancingFrame
 Map_26_7080_CreditsNishimuraDanceMap2::
     INCBIN "data/bank_26/Map_26_7080_CreditsNishimuraDanceMap2.tilemap" ; $7080, 576 bytes
@@ -291,7 +291,7 @@ Map_26_7080_CreditsNishimuraDanceMap2::
 ; Shown on: mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
-; C: map 3 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
+; C: map 3 of the dancing man (Kentaro Nishimura) (table 09:5270, 0x240 bytes to $9800), cycled by
 ; Credits_NextDancingFrame
 Map_26_72C0_CreditsNishimuraDanceMap3::
     INCBIN "data/bank_26/Map_26_72C0_CreditsNishimuraDanceMap3.tilemap" ; $72C0, 576 bytes
@@ -303,7 +303,7 @@ Map_26_72C0_CreditsNishimuraDanceMap3::
 ; Shown on: mode $08 state $18
 ; Listed in: Credits_NishimuraDanceMapTbl
 ; ================================================================================================================
-; C: map 4 of the dancing man (Kentaro Nishimura) (table 09:517D, 0x240 bytes to $9800), cycled by
+; C: map 4 of the dancing man (Kentaro Nishimura) (table 09:5270, 0x240 bytes to $9800), cycled by
 ; Credits_NextDancingFrame
 Map_26_7500_CreditsNishimuraDanceMap4::
     INCBIN "data/bank_26/Map_26_7500_CreditsNishimuraDanceMap4.tilemap" ; $7500, 576 bytes
@@ -346,14 +346,14 @@ Map_26_7980_Mode04_State00_Init::
 
 ; ================================================================================================================
 ; Gfx_26_7BC0_Album_LoadNumeralTileB
-; Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
+; Numeral table: Album_LoadNumeralTileB (04:7CCD) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
 ; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here
 ; is paired by the port with a Japanese operand pointing to the Japanese block; Gold: bytes equal to the
-; international block 26:7BC0 (L3).
+; international block 26:7740 (L3).
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTileB
 ; ================================================================================================================
-; C: numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
+; C: numeral table: Album_LoadNumeralTileB (04:7CCD) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
 ; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here is
 ; paired by the port with a Japanese operand pointing to the Japanese ...
 Gfx_26_7BC0_Album_LoadNumeralTileB::

@@ -62,7 +62,7 @@ Gfx_0F_5500_UserMap_LoadPlanetTiles::
 ; Copied by: UserMap_LoadPlanetTiles (to $8500, $0280 bytes)
 ; Shown on: mode $08 state $00
 ; ================================================================================================================
-; C: 40 tiles (640 bytes) copied whole to $8500 by UserMap_LoadPlanetTiles (copy site 09:51DC,
+; C: 40 tiles (640 bytes) copied whole to $8500 by UserMap_LoadPlanetTiles (copy site 09:52CF,
 ; roms/jp_rev_a/assets/copy_sites_jp.csv); the four planet sets are 5500 / 5780 / 5A00 / 5C80; the labels 5800 (Aux),
 ; 5904 (Unref), 596C and 5984 (Data) inside it were fill-run splits; C: the bytes changed but ...
 Gfx_0F_5780_UserMap_LoadPlanetTiles::

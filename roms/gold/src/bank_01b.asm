@@ -15,7 +15,7 @@ SECTION "ROM Bank $01b", ROMX[$4000], BANK[$1b]
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name gives: a
-; shared asset or table; first organic loader in the core: 09:42CC; L3 same: ...
+; shared asset or table; first organic loader in the core: 09:42D0; L3 same: ...
 Gfx_1B_4000_Mode1C_State08_PrintJob::
     INCBIN "data/bank_1b/Gfx_1B_4000_Mode1C_State08_PrintJob.2bpp" ; $4000, 2048 bytes
 
@@ -29,7 +29,7 @@ Gfx_1B_4000_Mode1C_State08_PrintJob::
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by Mode1C_State08_PrintJob, CommentEditor_Sub0_Init (roms/jp_rev_a/assets/catalog_jp.csv). L3
 ; pass: read in BGB in 2 replay(s), modes 09 0A (states 09:0C 0A:0E), not only by the consumer the name gives: a
-; shared asset or table; first organic loader in the core: 09:42DA; L3 same: ...
+; shared asset or table; first organic loader in the core: 09:42DE; L3 same: ...
 Gfx_1B_4800_Mode1C_State08_PrintJob::
     INCBIN "data/bank_1b/Gfx_1B_4800_Mode1C_State08_PrintJob.2bpp" ; $4800, 2048 bytes
 
@@ -96,7 +96,7 @@ Gfx_1B_6680_Mode21_State02_RaceSceneInit::
 ; Shown on: mode $21 state $06
 ; Address taken by: Run_DrawTimerDigitB
 ; ================================================================================================================
-; C: 10 digits 0-9 of 32 bytes (2 tiles, 8 x 16 pixels), rendered; Run_DrawTimerDigitB (09:717E) copies 32 bytes from
+; C: 10 digits 0-9 of 32 bytes (2 tiles, 8 x 16 pixels), rendered; Run_DrawTimerDigitB (09:71E9) copies 32 bytes from
 ; $6E80 + digit x 32 to VRAM; the last 8 digits were Data_1B_6EA0 / Gfx_1B_6EBA_Unref / Gfx_1B_6F7C_Unref (never shown
 ; in a run)
 Gfx_1B_6E80_Run_DrawTimerDigitB::

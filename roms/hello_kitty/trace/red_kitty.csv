@@ -46,8 +46,8 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 02,7114,7117,4,PrintGame_ClampSpeed,GATE,02:7113,ret c (d8) [after cc],PrintGame_ClampSpeed,02:7114<-02:7113 after cc,PRINTER
 02,7381,738B,11,PrintGame_ClampX,GATE,02:737F,jr nc (30 0b) [after cc],PrintGame_ClampX,02:7381<-02:737F after cc,PRINTER
 02,7390,739A,11,PrintGame_ClampX,GATE,02:738E,jr c (38 0b) [after cc],PrintGame_ClampX,02:7390<-02:738E after cc,PRINTER
-02,73B9,73BC,4,Obj_SetSpriteBC,GATE,02:73B8,ret c (d8) [after cc],Obj_SetSpriteBC,02:73B9<-02:73B8 after cc,OPEN
-02,73C2,73C5,4,Obj_SetSpriteBC,GATE,02:73C1,ret nc (d0) [after cc],Obj_SetSpriteBC,02:73C2<-02:73C1 after cc,OPEN
+02,73B9,73BC,4,Obj_SetSpriteBC,GATE,02:73B8,ret c (d8) [after cc],Obj_SetSpriteBC,02:73B9<-02:73B8 after cc,INPUT
+02,73C2,73C5,4,Obj_SetSpriteBC,GATE,02:73C1,ret nc (d0) [after cc],Obj_SetSpriteBC,02:73C2<-02:73C1 after cc,INPUT
 02,746A,746F,6,PrintGame_SaveKittyPos,GATE,02:745F,jr nc (30 09) [branch],PrintGame_SaveKittyPos,02:746A<-02:745F branch,PRINTER
 02,77D4,77D8,5,PrintGame_ShowResult,GATE,02:77A8,jr nc (30 2a) [branch],PrintGame_ShowResult,02:77D4<-02:77A8 branch; 02:77D4<-02:77AC branch,PRINTER
 05,4357,4357,1,Mode00_State07,GATE,05:42C2,jp nz (c2 57 43) [branch],Mode00_State07,05:4357<-05:42C2 branch,INPUT

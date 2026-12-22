@@ -11,7 +11,7 @@ SECTION "ROM Bank $028", ROMX[$4000], BANK[$28]
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 0 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 0 of this build's table
+; C: entry 0 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 0 of this build's table
 ; points here
 Gfx_28_4000_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_4000_MsgStripB.2bpp" ; $4000, 640 bytes
@@ -22,7 +22,7 @@ Gfx_28_4000_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 1 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 1 of this build's table
+; C: entry 1 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 1 of this build's table
 ; points here
 Gfx_28_4280_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_4280_MsgStripB.2bpp" ; $4280, 640 bytes
@@ -33,7 +33,7 @@ Gfx_28_4280_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 2 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 2 of this build's table
+; C: entry 2 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 2 of this build's table
 ; points here
 Gfx_28_4500_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_4500_MsgStripB.2bpp" ; $4500, 640 bytes
@@ -44,7 +44,7 @@ Gfx_28_4500_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 3 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 3 of this build's table
+; C: entry 3 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 3 of this build's table
 ; points here
 Gfx_28_4780_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_4780_MsgStripB.2bpp" ; $4780, 640 bytes
@@ -55,7 +55,7 @@ Gfx_28_4780_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 4 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 4 of this build's table
+; C: entry 4 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 4 of this build's table
 ; points here
 Gfx_28_4A00_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_4A00_MsgStripB.2bpp" ; $4A00, 640 bytes
@@ -66,7 +66,7 @@ Gfx_28_4A00_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 5 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 5 of this build's table
+; C: entry 5 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 5 of this build's table
 ; points here
 Gfx_28_4C80_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_4C80_MsgStripB.2bpp" ; $4C80, 640 bytes
@@ -77,7 +77,7 @@ Gfx_28_4C80_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 6 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 6 of this build's table
+; C: entry 6 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 6 of this build's table
 ; points here
 Gfx_28_4F00_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_4F00_MsgStripB.2bpp" ; $4F00, 640 bytes
@@ -88,7 +88,7 @@ Gfx_28_4F00_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 7 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 7 of this build's table
+; C: entry 7 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 7 of this build's table
 ; points here
 Gfx_28_5180_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_5180_MsgStripB.2bpp" ; $5180, 640 bytes
@@ -99,7 +99,7 @@ Gfx_28_5180_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 8 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 8 of this build's table
+; C: entry 8 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 8 of this build's table
 ; points here
 Gfx_28_5400_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_5400_MsgStripB.2bpp" ; $5400, 640 bytes
@@ -110,7 +110,7 @@ Gfx_28_5400_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 9 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 9 of this build's table
+; C: entry 9 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 9 of this build's table
 ; points here
 Gfx_28_5680_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_5680_MsgStripB.2bpp" ; $5680, 640 bytes
@@ -121,7 +121,7 @@ Gfx_28_5680_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 10 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 10 of this build's table
+; C: entry 10 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 10 of this build's table
 ; points here
 Gfx_28_5900_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_5900_MsgStripB.2bpp" ; $5900, 640 bytes
@@ -132,7 +132,7 @@ Gfx_28_5900_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 11 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 11 of this build's table
+; C: entry 11 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 11 of this build's table
 ; points here
 Gfx_28_5B80_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_5B80_MsgStripB.2bpp" ; $5B80, 640 bytes
@@ -143,18 +143,18 @@ Gfx_28_5B80_MsgStripB::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 12 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch); C: entry 12 of this build's table
+; C: entry 12 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch); C: entry 12 of this build's table
 ; points here
 Gfx_28_5E00_MsgStripB::
     INCBIN "data/bank_28/Gfx_28_5E00_MsgStripB.2bpp" ; $5E00, 640 bytes
 
 ; ================================================================================================================
 ; Gfx_28_6080_MsgStripB
-; Entry 14 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch).
+; Entry 14 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch).
 ; -- cross-references, generated from the code --
 ; Listed in: ResultScreen_MessageTbl
 ; ================================================================================================================
-; C: entry 14 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch)
+; C: entry 14 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch)
 Gfx_28_6080_MsgStripB::
     db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
     db $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff

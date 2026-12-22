@@ -1871,7 +1871,7 @@ jr_002_46e4:
 ; Data: 3 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 3 bytes 00 C0 00 between the jp of Photo_SaveReceived_Far (02:46E3) and Sram_ZeroTagBytes (02:46E9); read as code
+; I: 3 bytes 00 C0 00 between the jp of Photo_SaveReceived_Far (02:46FA) and Sram_ZeroTagBytes (02:4700); read as code
 ; they would be nop / ret nz / nop but nothing jumps here. Evidence: never executed or read in the 18,739-entry replay
 ; coverage (organic or forced runs: only the forced runs touched the ...
 Unused_Photo_SaveReceived_Far_Stray46FD::
@@ -2583,7 +2583,7 @@ jr_002_4a12:
 ; Reads: wAnimBorder, wAnimSpeed
 ; Takes the address of: wAnimList, wAnimTiming
 ; ================================================================================================================
-; C: as 49A8 but translates the 47 animation entries photo number -> slot id
+; C: as 49BF but translates the 47 animation entries photo number -> slot id
 Settings_StoreAnimTranslated_Far::
     push af                                       ; $4A1E
     ld a, $0a                                     ; $4A1F
@@ -3236,7 +3236,7 @@ jr_002_4c8b:
 ; Writes: hFarcallAArg
 ; Takes the address of: wPhotoCount, wPhotoImage
 ; ================================================================================================================
-; C: A = photo number: copies its image to $C000; numbers >= $1E are built-in images from bank $36 / table 02:5218; C:
+; C: A = photo number: copies its image to $C000; numbers >= $1E are built-in images from bank $36 / table 02:527A; C:
 ; the routine is executed in this build's coverage run and at most a quarter of its Japanese instructions are unpaired
 Photo_LoadImage_Far::
     cp $1e                                        ; $4C97
@@ -3984,7 +3984,7 @@ jr_002_4f98:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B1E. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: inverse of 4B35. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackDutyLength::
     ld a, [hl]                                    ; $5016
@@ -4005,7 +4005,7 @@ Dj_UnpackDutyLength::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B2B. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: inverse of 4B42. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackEnvelope::
     ; Direction (bit 7), period (bits 4-6), volume (bits 0-3).
@@ -4032,7 +4032,7 @@ Dj_UnpackEnvelope::
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B40. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: inverse of 4B57. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackModulation::
     ; The two 7-bit values; HL comes back to the first byte.
@@ -4088,7 +4088,7 @@ jr_002_5051:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B64. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: inverse of 4B7B. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackStereoCodes::
     ld b, $04                                     ; $5058
@@ -4129,7 +4129,7 @@ jr_002_505a:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B8B. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: inverse of 4BA2. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackWave::
     ld b, $10                                     ; $507C
@@ -4158,7 +4158,7 @@ jr_002_507e:
 ; -- cross-references, generated from the code --
 ; Called by: Dj_LoadTune_Far
 ; ================================================================================================================
-; C: inverse of 4B9E. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
+; C: inverse of 4BB5. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz)
 Dj_UnpackNoiseBits::
     ld b, $02                                     ; $508E
@@ -4688,7 +4688,7 @@ AlbumB_SlotTbl::
 ; Address taken by: Oam_AddMeta_B02_52D4, Oam_AddMetaTile_B02_52D4
 ; ================================================================================================================
 ; C: 203 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
-; Oam_AddMeta_B02_5272 (00:247D); C: an operand pointing here is paired by the port with a Japanese operand pointing
+; Oam_AddMeta_B02_5272 (00:257F); C: an operand pointing here is paired by the port with a Japanese operand pointing
 ; to the Japanese block; Gold: the international block 02:52BD with 222 bytes changed ...
 OamPtrTbl_B02_52D4::
     dw OamList_B02_52D4_00
@@ -4904,7 +4904,7 @@ OamPtrTbl_B02_52D4::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 00 of the table 5272
+; C: OAM list 00 of the table 52D4
 OamList_B02_52D4_00::
     db $09
     db $21
@@ -4933,7 +4933,7 @@ OamList_B02_52D4_00::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 01 of the table 5272
+; C: OAM list 01 of the table 52D4
 OamList_B02_52D4_01::
     db $09
     db $22
@@ -4962,7 +4962,7 @@ OamList_B02_52D4_01::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 02 of the table 5272; C: entry $02 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 02 of the table 52D4; C: entry $02 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_02::
     db $03
@@ -4984,7 +4984,7 @@ OamList_B02_52D4_02::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 03 of the table 5272; C: entry $03 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 03 of the table 52D4; C: entry $03 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_03::
     db $02
@@ -5006,7 +5006,7 @@ OamList_B02_52D4_03::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 04 of the table 5272; C: entry $04 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 04 of the table 52D4; C: entry $04 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_04::
     db $02
@@ -5028,7 +5028,7 @@ OamList_B02_52D4_04::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 05 of the table 5272; C: entry $05 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 05 of the table 52D4; C: entry $05 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_05::
     db $03
@@ -5050,7 +5050,7 @@ OamList_B02_52D4_05::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 06 of the table 5272; C: entry $06 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 06 of the table 52D4; C: entry $06 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_06::
     db $03
@@ -5072,7 +5072,7 @@ OamList_B02_52D4_06::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 07 of the table 5272; C: entry $07 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 07 of the table 52D4; C: entry $07 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_07::
     db $02
@@ -5094,7 +5094,7 @@ OamList_B02_52D4_07::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 08 of the table 5272; C: entry $08 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 08 of the table 52D4; C: entry $08 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_08::
     db $02
@@ -5116,7 +5116,7 @@ OamList_B02_52D4_08::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 09 of the table 5272; C: entry $09 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 09 of the table 52D4; C: entry $09 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_09::
     db $03
@@ -5138,7 +5138,7 @@ OamList_B02_52D4_09::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 0A of the table 5272
+; C: OAM list 0A of the table 52D4
 OamList_B02_52D4_0A::
     db $08
     db $00
@@ -5155,7 +5155,7 @@ OamList_B02_52D4_0A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 0B of the table 5272
+; C: OAM list 0B of the table 52D4
 OamList_B02_52D4_0B::
     db $07
     db $00
@@ -5172,7 +5172,7 @@ OamList_B02_52D4_0B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 0C of the table 5272
+; C: OAM list 0C of the table 52D4
 OamList_B02_52D4_0C::
     db $07
     db $ff
@@ -5189,7 +5189,7 @@ OamList_B02_52D4_0C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 0D of the table 5272
+; C: OAM list 0D of the table 52D4
 OamList_B02_52D4_0D::
     db $08
     db $ff
@@ -5206,7 +5206,7 @@ OamList_B02_52D4_0D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 0E of the table 5272
+; C: OAM list 0E of the table 52D4
 OamList_B02_52D4_0E::
     db $08
     db $08
@@ -5223,7 +5223,7 @@ OamList_B02_52D4_0E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 0F of the table 5272
+; C: OAM list 0F of the table 52D4
 OamList_B02_52D4_0F::
     db $07
     db $08
@@ -5240,7 +5240,7 @@ OamList_B02_52D4_0F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 10 of the table 5272
+; C: OAM list 10 of the table 52D4
 OamList_B02_52D4_10::
     db $07
     db $09
@@ -5257,7 +5257,7 @@ OamList_B02_52D4_10::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 11 of the table 5272
+; C: OAM list 11 of the table 52D4
 OamList_B02_52D4_11::
     db $08
     db $09
@@ -5274,7 +5274,7 @@ OamList_B02_52D4_11::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 12 of the table 5272
+; C: OAM list 12 of the table 52D4
 OamList_B02_52D4_12::
     db $08
     db $07
@@ -5295,7 +5295,7 @@ OamList_B02_52D4_12::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 13 of the table 5272
+; C: OAM list 13 of the table 52D4
 OamList_B02_52D4_13::
     db $08
     db $09
@@ -5316,7 +5316,7 @@ OamList_B02_52D4_13::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 14 of the table 5272
+; C: OAM list 14 of the table 52D4
 OamList_B02_52D4_14::
     db $08
     db $0b
@@ -5337,7 +5337,7 @@ OamList_B02_52D4_14::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 15 of the table 5272
+; C: OAM list 15 of the table 52D4
 OamList_B02_52D4_15::
     db $08
     db $0d
@@ -5358,7 +5358,7 @@ OamList_B02_52D4_15::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 16 of the table 5272
+; C: OAM list 16 of the table 52D4
 OamList_B02_52D4_16::
     db $08
     db $00
@@ -5379,7 +5379,7 @@ OamList_B02_52D4_16::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 17 of the table 5272
+; C: OAM list 17 of the table 52D4
 OamList_B02_52D4_17::
     db $08
     db $fe
@@ -5400,7 +5400,7 @@ OamList_B02_52D4_17::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 18 of the table 5272
+; C: OAM list 18 of the table 52D4
 OamList_B02_52D4_18::
     db $08
     db $fc
@@ -5421,7 +5421,7 @@ OamList_B02_52D4_18::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 19 of the table 5272
+; C: OAM list 19 of the table 52D4
 OamList_B02_52D4_19::
     db $08
     db $fa
@@ -5442,7 +5442,7 @@ OamList_B02_52D4_19::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 1A of the table 5272
+; C: OAM list 1A of the table 52D4
 OamList_B02_52D4_1A::
     db $10
     db $04
@@ -5459,7 +5459,7 @@ OamList_B02_52D4_1A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 1B of the table 5272
+; C: OAM list 1B of the table 52D4
 OamList_B02_52D4_1B::
     db $12
     db $04
@@ -5476,7 +5476,7 @@ OamList_B02_52D4_1B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 1C of the table 5272
+; C: OAM list 1C of the table 52D4
 OamList_B02_52D4_1C::
     db $08
     db $04
@@ -5493,7 +5493,7 @@ OamList_B02_52D4_1C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 1D of the table 5272
+; C: OAM list 1D of the table 52D4
 OamList_B02_52D4_1D::
     db $06
     db $04
@@ -5510,7 +5510,7 @@ OamList_B02_52D4_1D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 1E of the table 5272
+; C: OAM list 1E of the table 52D4
 OamList_B02_52D4_1E::
     db $08
     db $20
@@ -5551,7 +5551,7 @@ OamList_B02_52D4_1E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 1F of the table 5272
+; C: OAM list 1F of the table 52D4
 OamList_B02_52D4_1F::
     db $07
     db $20
@@ -5592,7 +5592,7 @@ OamList_B02_52D4_1F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 20 of the table 5272
+; C: OAM list 20 of the table 52D4
 OamList_B02_52D4_20::
     db $00
     db $20
@@ -5669,7 +5669,7 @@ OamList_B02_52D4_20::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 21 of the table 5272
+; C: OAM list 21 of the table 52D4
 OamList_B02_52D4_21::
     db $00
     db $20
@@ -5746,7 +5746,7 @@ OamList_B02_52D4_21::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 22 of the table 5272; C: entry $22 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 22 of the table 52D4; C: entry $22 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_22::
     db $28
@@ -5824,7 +5824,7 @@ OamList_B02_52D4_22::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 23 of the table 5272; C: entry $23 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 23 of the table 52D4; C: entry $23 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_23::
     db $27
@@ -5902,7 +5902,7 @@ OamList_B02_52D4_23::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 24 of the table 5272; C: entry $24 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 24 of the table 52D4; C: entry $24 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_24::
     db $19
@@ -5980,7 +5980,7 @@ OamList_B02_52D4_24::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 25 of the table 5272; C: entry $25 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 25 of the table 52D4; C: entry $25 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_25::
     db $08
@@ -6058,7 +6058,7 @@ OamList_B02_52D4_25::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 26 of the table 5272; C: entry $26 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 26 of the table 52D4; C: entry $26 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_26::
     db $07
@@ -6136,7 +6136,7 @@ OamList_B02_52D4_26::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 27 of the table 5272; C: entry $27 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 27 of the table 52D4; C: entry $27 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_27::
     db $09
@@ -6214,7 +6214,7 @@ OamList_B02_52D4_27::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 28 of the table 5272
+; C: OAM list 28 of the table 52D4
 OamList_B02_52D4_28::
     db $0a
     db $fe
@@ -6231,7 +6231,7 @@ OamList_B02_52D4_28::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 29 of the table 5272
+; C: OAM list 29 of the table 52D4
 OamList_B02_52D4_29::
     db $0a
     db $ff
@@ -6248,7 +6248,7 @@ OamList_B02_52D4_29::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 2A of the table 5272
+; C: OAM list 2A of the table 52D4
 OamList_B02_52D4_2A::
     db $09
     db $ff
@@ -6265,7 +6265,7 @@ OamList_B02_52D4_2A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 2B of the table 5272
+; C: OAM list 2B of the table 52D4
 OamList_B02_52D4_2B::
     db $09
     db $fe
@@ -6282,7 +6282,7 @@ OamList_B02_52D4_2B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 2C of the table 5272
+; C: OAM list 2C of the table 52D4
 OamList_B02_52D4_2C::
     db $0a
     db $0a
@@ -6299,7 +6299,7 @@ OamList_B02_52D4_2C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 2D of the table 5272
+; C: OAM list 2D of the table 52D4
 OamList_B02_52D4_2D::
     db $0a
     db $09
@@ -6316,7 +6316,7 @@ OamList_B02_52D4_2D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 2E of the table 5272
+; C: OAM list 2E of the table 52D4
 OamList_B02_52D4_2E::
     db $09
     db $09
@@ -6333,7 +6333,7 @@ OamList_B02_52D4_2E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 2F of the table 5272
+; C: OAM list 2F of the table 52D4
 OamList_B02_52D4_2F::
     db $09
     db $0a
@@ -6350,7 +6350,7 @@ OamList_B02_52D4_2F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 30 of the table 5272; C: entry $30 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 30 of the table 52D4; C: entry $30 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_30::
     db $08
@@ -6368,7 +6368,7 @@ OamList_B02_52D4_30::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 31 of the table 5272; C: entry $31 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 31 of the table 52D4; C: entry $31 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_31::
     db $08
@@ -6386,7 +6386,7 @@ OamList_B02_52D4_31::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 32 of the table 5272; C: entry $32 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 32 of the table 52D4; C: entry $32 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_32::
     db $08
@@ -6404,7 +6404,7 @@ OamList_B02_52D4_32::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 33 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 33 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_33::
     db $08
     db $0f
@@ -6429,7 +6429,7 @@ OamList_B02_52D4_33::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 34 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 34 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_34::
     db $08
     db $10
@@ -6454,7 +6454,7 @@ OamList_B02_52D4_34::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 35 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 35 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_35::
     db $08
     db $15
@@ -6471,7 +6471,7 @@ OamList_B02_52D4_35::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 36 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 36 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_36::
     db $08
     db $15
@@ -6488,7 +6488,7 @@ OamList_B02_52D4_36::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 37 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 37 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_37::
     db $08
     db $15
@@ -6505,7 +6505,7 @@ OamList_B02_52D4_37::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 38 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 38 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_38::
     db $08
     db $15
@@ -6522,7 +6522,7 @@ OamList_B02_52D4_38::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 39 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 39 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_39::
     db $08
     db $15
@@ -6539,7 +6539,7 @@ OamList_B02_52D4_39::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 3A of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3A of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3A::
     db $08
     db $15
@@ -6556,7 +6556,7 @@ OamList_B02_52D4_3A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 3B of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3B of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3B::
     db $08
     db $15
@@ -6573,7 +6573,7 @@ OamList_B02_52D4_3B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 3C of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3C of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3C::
     db $08
     db $15
@@ -6590,7 +6590,7 @@ OamList_B02_52D4_3C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 3D of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3D of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3D::
     db $08
     db $15
@@ -6607,7 +6607,7 @@ OamList_B02_52D4_3D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 3E of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3E of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_3E::
     db $08
     db $10
@@ -6624,7 +6624,7 @@ OamList_B02_52D4_3E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 3F of the table 5272; C: entry $3F of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 3F of the table 52D4; C: entry $3F of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_3F::
     db $08
@@ -6642,7 +6642,7 @@ OamList_B02_52D4_3F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 40 of the table 5272; C: entry $40 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 40 of the table 52D4; C: entry $40 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_40::
     db $08
@@ -6660,7 +6660,7 @@ OamList_B02_52D4_40::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 41 of the table 5272; C: entry $41 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 41 of the table 52D4; C: entry $41 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_41::
     db $08
@@ -6678,7 +6678,7 @@ OamList_B02_52D4_41::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 42 of the table 5272; C: entry $42 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 42 of the table 52D4; C: entry $42 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_42::
     db $08
@@ -6696,7 +6696,7 @@ OamList_B02_52D4_42::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 43 of the table 5272; C: entry $43 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 43 of the table 52D4; C: entry $43 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_43::
     db $20
@@ -6774,7 +6774,7 @@ OamList_B02_52D4_43::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 44 of the table 5272; C: entry $44 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 44 of the table 52D4; C: entry $44 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_44::
     db $64
@@ -6852,7 +6852,7 @@ OamList_B02_52D4_44::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 45 of the table 5272; C: entry $45 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 45 of the table 52D4; C: entry $45 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_45::
     db $08
@@ -6874,7 +6874,7 @@ OamList_B02_52D4_45::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 46 of the table 5272; C: entry $46 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 46 of the table 52D4; C: entry $46 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_46::
     db $08
@@ -6896,7 +6896,7 @@ OamList_B02_52D4_46::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 47 of the table 5272; C: entry $47 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 47 of the table 52D4; C: entry $47 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_47::
     db $08
@@ -6918,7 +6918,7 @@ OamList_B02_52D4_47::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 48 of the table 5272; C: entry $48 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 48 of the table 52D4; C: entry $48 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_48::
     db $08
@@ -6940,7 +6940,7 @@ OamList_B02_52D4_48::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 49 of the table 5272
+; C: OAM list 49 of the table 52D4
 OamList_B02_52D4_49::
     db $2b
     db $2a
@@ -6985,7 +6985,7 @@ OamList_B02_52D4_49::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 4A of the table 5272
+; C: OAM list 4A of the table 52D4
 OamList_B02_52D4_4A::
     db $2b
     db $1c
@@ -7030,7 +7030,7 @@ OamList_B02_52D4_4A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 4B of the table 5272
+; C: OAM list 4B of the table 52D4
 OamList_B02_52D4_4B::
     db $2b
     db $2a
@@ -7075,7 +7075,7 @@ OamList_B02_52D4_4B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 4C of the table 5272
+; C: OAM list 4C of the table 52D4
 OamList_B02_52D4_4C::
     db $18
     db $30
@@ -7136,7 +7136,7 @@ OamList_B02_52D4_4C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 4D of the table 5272
+; C: OAM list 4D of the table 52D4
 OamList_B02_52D4_4D::
     db $18
     db $30
@@ -7197,7 +7197,7 @@ OamList_B02_52D4_4D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 4E of the table 5272; C: entry $4E of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 4E of the table 52D4; C: entry $4E of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_4E::
     db $18
@@ -7259,7 +7259,7 @@ OamList_B02_52D4_4E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 4F of the table 5272
+; C: OAM list 4F of the table 52D4
 OamList_B02_52D4_4F::
     db $2b
     db $f0
@@ -7304,7 +7304,7 @@ OamList_B02_52D4_4F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 50 of the table 5272
+; C: OAM list 50 of the table 52D4
 OamList_B02_52D4_50::
     db $2b
     db $e2
@@ -7349,7 +7349,7 @@ OamList_B02_52D4_50::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 51 of the table 5272
+; C: OAM list 51 of the table 52D4
 OamList_B02_52D4_51::
     db $2b
     db $f0
@@ -7394,7 +7394,7 @@ OamList_B02_52D4_51::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 52 of the table 5272
+; C: OAM list 52 of the table 52D4
 OamList_B02_52D4_52::
     db $28
     db $24
@@ -7423,7 +7423,7 @@ OamList_B02_52D4_52::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 53 of the table 5272
+; C: OAM list 53 of the table 52D4
 OamList_B02_52D4_53::
     db $29
     db $25
@@ -7452,7 +7452,7 @@ OamList_B02_52D4_53::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 54 of the table 5272
+; C: OAM list 54 of the table 52D4
 OamList_B02_52D4_54::
     db $33
     db $08
@@ -7497,7 +7497,7 @@ OamList_B02_52D4_54::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 55 of the table 5272
+; C: OAM list 55 of the table 52D4
 OamList_B02_52D4_55::
     db $33
     db $08
@@ -7542,7 +7542,7 @@ OamList_B02_52D4_55::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 56 of the table 5272
+; C: OAM list 56 of the table 52D4
 OamList_B02_52D4_56::
     db $33
     db $08
@@ -7587,7 +7587,7 @@ OamList_B02_52D4_56::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 57 of the table 5272
+; C: OAM list 57 of the table 52D4
 OamList_B02_52D4_57::
     db $19
     db $f2
@@ -7632,7 +7632,7 @@ OamList_B02_52D4_57::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 58 of the table 5272
+; C: OAM list 58 of the table 52D4
 OamList_B02_52D4_58::
     db $19
     db $f2
@@ -7677,7 +7677,7 @@ OamList_B02_52D4_58::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 59 of the table 5272
+; C: OAM list 59 of the table 52D4
 OamList_B02_52D4_59::
     db $19
     db $f2
@@ -7722,7 +7722,7 @@ OamList_B02_52D4_59::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 5A of the table 5272
+; C: OAM list 5A of the table 52D4
 OamList_B02_52D4_5A::
     db $28
     db $20
@@ -7799,7 +7799,7 @@ OamList_B02_52D4_5A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 5B of the table 5272
+; C: OAM list 5B of the table 52D4
 OamList_B02_52D4_5B::
     db $28
     db $20
@@ -7876,7 +7876,7 @@ OamList_B02_52D4_5B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 5C of the table 5272
+; C: OAM list 5C of the table 52D4
 OamList_B02_52D4_5C::
     db $18
     db $10
@@ -7905,7 +7905,7 @@ OamList_B02_52D4_5C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 5D of the table 5272
+; C: OAM list 5D of the table 52D4
 OamList_B02_52D4_5D::
     db $18
     db $10
@@ -7934,7 +7934,7 @@ OamList_B02_52D4_5D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 5E of the table 5272
+; C: OAM list 5E of the table 52D4
 OamList_B02_52D4_5E::
     db $18
     db $50
@@ -8027,7 +8027,7 @@ OamList_B02_52D4_5E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 5F of the table 5272
+; C: OAM list 5F of the table 52D4
 OamList_B02_52D4_5F::
     db $f8
     db $18
@@ -8096,7 +8096,7 @@ OamList_B02_52D4_5F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 60 of the table 5272
+; C: OAM list 60 of the table 52D4
 OamList_B02_52D4_60::
     db $f8
     db $18
@@ -8165,7 +8165,7 @@ OamList_B02_52D4_60::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 61 of the table 5272
+; C: OAM list 61 of the table 52D4
 OamList_B02_52D4_61::
     db $f0
     db $f0
@@ -8186,7 +8186,7 @@ OamList_B02_52D4_61::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 62 of the table 5272
+; C: OAM list 62 of the table 52D4
 OamList_B02_52D4_62::
     db $f0
     db $f0
@@ -8207,7 +8207,7 @@ OamList_B02_52D4_62::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 63 of the table 5272
+; C: OAM list 63 of the table 52D4
 OamList_B02_52D4_63::
     db $f0
     db $f0
@@ -8228,7 +8228,7 @@ OamList_B02_52D4_63::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 64 of the table 5272
+; C: OAM list 64 of the table 52D4
 OamList_B02_52D4_64::
     db $f0
     db $f0
@@ -8249,7 +8249,7 @@ OamList_B02_52D4_64::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 65 of the table 5272
+; C: OAM list 65 of the table 52D4
 OamList_B02_52D4_65::
     db $f0
     db $f0
@@ -8270,7 +8270,7 @@ OamList_B02_52D4_65::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 66 of the table 5272
+; C: OAM list 66 of the table 52D4
 OamList_B02_52D4_66::
     db $f0
     db $f0
@@ -8291,7 +8291,7 @@ OamList_B02_52D4_66::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 67 of the table 5272
+; C: OAM list 67 of the table 52D4
 OamList_B02_52D4_67::
     db $f8
     db $00
@@ -8328,7 +8328,7 @@ OamList_B02_52D4_67::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 68 of the table 5272
+; C: OAM list 68 of the table 52D4
 OamList_B02_52D4_68::
     db $f8
     db $00
@@ -8365,7 +8365,7 @@ OamList_B02_52D4_68::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 69 of the table 5272
+; C: OAM list 69 of the table 52D4
 OamList_B02_52D4_69::
     db $f8
     db $00
@@ -8402,7 +8402,7 @@ OamList_B02_52D4_69::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 6A of the table 5272
+; C: OAM list 6A of the table 52D4
 OamList_B02_52D4_6A::
     db $f8
     db $00
@@ -8439,7 +8439,7 @@ OamList_B02_52D4_6A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 6B of the table 5272
+; C: OAM list 6B of the table 52D4
 OamList_B02_52D4_6B::
     db $f0
     db $f0
@@ -8460,7 +8460,7 @@ OamList_B02_52D4_6B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 6C of the table 5272
+; C: OAM list 6C of the table 52D4
 OamList_B02_52D4_6C::
     db $f0
     db $f1
@@ -8481,7 +8481,7 @@ OamList_B02_52D4_6C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 6D of the table 5272
+; C: OAM list 6D of the table 52D4
 OamList_B02_52D4_6D::
     db $f1
     db $f1
@@ -8502,7 +8502,7 @@ OamList_B02_52D4_6D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 6E of the table 5272
+; C: OAM list 6E of the table 52D4
 OamList_B02_52D4_6E::
     db $f1
     db $f0
@@ -8523,7 +8523,7 @@ OamList_B02_52D4_6E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 6F of the table 5272
+; C: OAM list 6F of the table 52D4
 OamList_B02_52D4_6F::
     db $f6
     db $fa
@@ -8544,7 +8544,7 @@ OamList_B02_52D4_6F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 70 of the table 5272
+; C: OAM list 70 of the table 52D4
 OamList_B02_52D4_70::
     db $f6
     db $fb
@@ -8565,7 +8565,7 @@ OamList_B02_52D4_70::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 71 of the table 5272
+; C: OAM list 71 of the table 52D4
 OamList_B02_52D4_71::
     db $fa
     db $04
@@ -8586,7 +8586,7 @@ OamList_B02_52D4_71::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 72 of the table 5272
+; C: OAM list 72 of the table 52D4
 OamList_B02_52D4_72::
     db $fa
     db $05
@@ -8607,7 +8607,7 @@ OamList_B02_52D4_72::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 73 of the table 5272
+; C: OAM list 73 of the table 52D4
 OamList_B02_52D4_73::
     db $f0
     db $30
@@ -8660,7 +8660,7 @@ OamList_B02_52D4_73::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 74 of the table 5272
+; C: OAM list 74 of the table 52D4
 OamList_B02_52D4_74::
     db $f0
     db $28
@@ -8709,7 +8709,7 @@ OamList_B02_52D4_74::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 75 of the table 5272
+; C: OAM list 75 of the table 52D4
 OamList_B02_52D4_75::
     db $18
     db $10
@@ -8738,7 +8738,7 @@ OamList_B02_52D4_75::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 76 of the table 5272
+; C: OAM list 76 of the table 52D4
 OamList_B02_52D4_76::
     db $18
     db $10
@@ -8767,7 +8767,7 @@ OamList_B02_52D4_76::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 77 of the table 5272
+; C: OAM list 77 of the table 52D4
 OamList_B02_52D4_77::
     db $17
     db $10
@@ -8796,7 +8796,7 @@ OamList_B02_52D4_77::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 78 of the table 5272
+; C: OAM list 78 of the table 52D4
 OamList_B02_52D4_78::
     db $19
     db $10
@@ -8825,7 +8825,7 @@ OamList_B02_52D4_78::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 79 of the table 5272
+; C: OAM list 79 of the table 52D4
 OamList_B02_52D4_79::
     db $10
     db $10
@@ -8846,7 +8846,7 @@ OamList_B02_52D4_79::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 7A of the table 5272
+; C: OAM list 7A of the table 52D4
 OamList_B02_52D4_7A::
     db $11
     db $17
@@ -8875,7 +8875,7 @@ OamList_B02_52D4_7A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 7B of the table 5272
+; C: OAM list 7B of the table 52D4
 OamList_B02_52D4_7B::
     db $10
     db $18
@@ -8904,7 +8904,7 @@ OamList_B02_52D4_7B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 7C of the table 5272
+; C: OAM list 7C of the table 52D4
 OamList_B02_52D4_7C::
     db $18
     db $08
@@ -8921,7 +8921,7 @@ OamList_B02_52D4_7C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 7D of the table 5272
+; C: OAM list 7D of the table 52D4
 OamList_B02_52D4_7D::
     db $1f
     db $0f
@@ -8950,7 +8950,7 @@ OamList_B02_52D4_7D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 7E of the table 5272
+; C: OAM list 7E of the table 52D4
 OamList_B02_52D4_7E::
     db $18
     db $18
@@ -9035,7 +9035,7 @@ OamList_B02_52D4_7E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 7F of the table 5272
+; C: OAM list 7F of the table 52D4
 OamList_B02_52D4_7F::
     db $10
     db $f8
@@ -9120,7 +9120,7 @@ OamList_B02_52D4_7F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 80 of the table 5272
+; C: OAM list 80 of the table 52D4
 OamList_B02_52D4_80::
     db $18
     db $f8
@@ -9205,7 +9205,7 @@ OamList_B02_52D4_80::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 81 of the table 5272
+; C: OAM list 81 of the table 52D4
 OamList_B02_52D4_81::
     db $00
     db $08
@@ -9234,7 +9234,7 @@ OamList_B02_52D4_81::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 82 of the table 5272
+; C: OAM list 82 of the table 52D4
 OamList_B02_52D4_82::
     db $ff
     db $08
@@ -9263,7 +9263,7 @@ OamList_B02_52D4_82::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 83 of the table 5272
+; C: OAM list 83 of the table 52D4
 OamList_B02_52D4_83::
     db $fe
     db $08
@@ -9292,7 +9292,7 @@ OamList_B02_52D4_83::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 84 of the table 5272
+; C: OAM list 84 of the table 52D4
 OamList_B02_52D4_84::
     db $10
     db $08
@@ -9321,7 +9321,7 @@ OamList_B02_52D4_84::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 85 of the table 5272
+; C: OAM list 85 of the table 52D4
 OamList_B02_52D4_85::
     db $11
     db $08
@@ -9350,7 +9350,7 @@ OamList_B02_52D4_85::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 86 of the table 5272
+; C: OAM list 86 of the table 52D4
 OamList_B02_52D4_86::
     db $12
     db $08
@@ -9379,7 +9379,7 @@ OamList_B02_52D4_86::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 87 of the table 5272
+; C: OAM list 87 of the table 52D4
 OamList_B02_52D4_87::
     db $0c
     db $f0
@@ -9420,7 +9420,7 @@ OamList_B02_52D4_87::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 88 of the table 5272
+; C: OAM list 88 of the table 52D4
 OamList_B02_52D4_88::
     db $0a
     db $f0
@@ -9461,7 +9461,7 @@ OamList_B02_52D4_88::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 89 of the table 5272
+; C: OAM list 89 of the table 52D4
 OamList_B02_52D4_89::
     db $08
     db $f0
@@ -9502,7 +9502,7 @@ OamList_B02_52D4_89::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 8A of the table 5272
+; C: OAM list 8A of the table 52D4
 OamList_B02_52D4_8A::
     db $06
     db $f0
@@ -9543,7 +9543,7 @@ OamList_B02_52D4_8A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 8B of the table 5272
+; C: OAM list 8B of the table 52D4
 OamList_B02_52D4_8B::
     db $04
     db $f0
@@ -9584,7 +9584,7 @@ OamList_B02_52D4_8B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 8C of the table 5272
+; C: OAM list 8C of the table 52D4
 OamList_B02_52D4_8C::
     db $02
     db $f0
@@ -9625,7 +9625,7 @@ OamList_B02_52D4_8C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 8D of the table 5272
+; C: OAM list 8D of the table 52D4
 OamList_B02_52D4_8D::
     db $00
     db $f0
@@ -9666,7 +9666,7 @@ OamList_B02_52D4_8D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 8E of the table 5272
+; C: OAM list 8E of the table 52D4
 OamList_B02_52D4_8E::
     db $08
     db $08
@@ -9695,7 +9695,7 @@ OamList_B02_52D4_8E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 8F of the table 5272
+; C: OAM list 8F of the table 52D4
 OamList_B02_52D4_8F::
     db $08
     db $08
@@ -9712,7 +9712,7 @@ OamList_B02_52D4_8F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 90 of the table 5272
+; C: OAM list 90 of the table 52D4
 OamList_B02_52D4_90::
     db $08
     db $08
@@ -9729,7 +9729,7 @@ OamList_B02_52D4_90::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 91 of the table 5272
+; C: OAM list 91 of the table 52D4
 OamList_B02_52D4_91::
     db $08
     db $18
@@ -9766,7 +9766,7 @@ OamList_B02_52D4_91::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 92 of the table 5272
+; C: OAM list 92 of the table 52D4
 OamList_B02_52D4_92::
     db $08
     db $18
@@ -9803,7 +9803,7 @@ OamList_B02_52D4_92::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 93 of the table 5272
+; C: OAM list 93 of the table 52D4
 OamList_B02_52D4_93::
     db $00
     db $18
@@ -9840,7 +9840,7 @@ OamList_B02_52D4_93::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 94 of the table 5272
+; C: OAM list 94 of the table 52D4
 OamList_B02_52D4_94::
     db $08
     db $18
@@ -9877,7 +9877,7 @@ OamList_B02_52D4_94::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 95 of the table 5272
+; C: OAM list 95 of the table 52D4
 OamList_B02_52D4_95::
     db $08
     db $18
@@ -9914,7 +9914,7 @@ OamList_B02_52D4_95::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 96 of the table 5272
+; C: OAM list 96 of the table 52D4
 OamList_B02_52D4_96::
     db $08
     db $18
@@ -9951,7 +9951,7 @@ OamList_B02_52D4_96::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 97 of the table 5272; C: entry $97 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list 97 of the table 52D4; C: entry $97 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_97::
     db $18
@@ -10021,7 +10021,7 @@ OamList_B02_52D4_97::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 98 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 98 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_98::
     db $18
     db $15
@@ -10059,7 +10059,7 @@ OamList_B02_613C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 99 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 99 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_99::
     db $18, $15, $41, $00
     db $18, $0d, $40, $00
@@ -10086,7 +10086,7 @@ OamList_B02_52D4_99::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 9A of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9A of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9A::
     db $18, $15, $41, $00
     db $18, $0d, $40, $00
@@ -10113,7 +10113,7 @@ OamList_B02_52D4_9A::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 9B of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9B of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9B::
     db $18, $15, $41, $00
     db $18, $0d, $40, $00
@@ -10148,7 +10148,7 @@ OamList_B02_52D4_9B::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 9C of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9C of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9C::
     db $18
     db $15
@@ -10217,7 +10217,7 @@ OamList_B02_52D4_9C::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 9D of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9D of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9D::
     db $08
     db $0d
@@ -10286,7 +10286,7 @@ OamList_B02_52D4_9D::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 9E of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9E of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9E::
     db $08
     db $0d
@@ -10355,7 +10355,7 @@ OamList_B02_52D4_9E::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list 9F of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 9F of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_9F::
     db $08
     db $0d
@@ -10424,7 +10424,7 @@ OamList_B02_52D4_9F::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A0 of the table 5272
+; C: OAM list A0 of the table 52D4
 OamList_B02_52D4_A0::
     db $18
     db $0a
@@ -10481,7 +10481,7 @@ OamList_B02_52D4_A0::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A1 of the table 5272
+; C: OAM list A1 of the table 52D4
 OamList_B02_52D4_A1::
     db $19
     db $09
@@ -10538,7 +10538,7 @@ OamList_B02_52D4_A1::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A2 of the table 5272
+; C: OAM list A2 of the table 52D4
 OamList_B02_52D4_A2::
     db $17
     db $0a
@@ -10595,7 +10595,7 @@ OamList_B02_52D4_A2::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A3 of the table 5272; C: entry $A3 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list A3 of the table 52D4; C: entry $A3 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_A3::
     db $16
@@ -10614,7 +10614,7 @@ OamList_B02_52D4_A3::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A4 of the table 5272
+; C: OAM list A4 of the table 52D4
 OamList_B02_52D4_A4::
     db $0c, $08, $45, $00
     db $80
@@ -10628,7 +10628,7 @@ OamList_B02_52D4_A4::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A5 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A5 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A5::
     db $ef, $ea, $00, $00
     db $80
@@ -10642,7 +10642,7 @@ OamList_B02_52D4_A5::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A6 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A6 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A6::
     db $f0, $e8, $00, $00
     db $80
@@ -10656,7 +10656,7 @@ OamList_B02_52D4_A6::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A7 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A7 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A7::
     db $f0, $e4, $00, $00
     db $80
@@ -10670,7 +10670,7 @@ OamList_B02_52D4_A7::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A8 of the table 5272; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list A8 of the table 52D4; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_52D4_A8::
     db $10, $30, $fc, $10
     db $10, $28, $fa, $10
@@ -10693,7 +10693,7 @@ OamList_B02_52D4_A8::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list A9 of the table 5272; C: entry $A9 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list A9 of the table 52D4; C: entry $A9 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_A9::
     db $10, $18, $3e, $10
@@ -10714,7 +10714,7 @@ OamList_B02_52D4_A9::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list AA of the table 5272
+; C: OAM list AA of the table 52D4
 OamList_B02_52D4_AA::
     db $1d, $21, $c9, $00
     db $15, $21, $c4, $00
@@ -10758,7 +10758,7 @@ OamList_B02_52D4_AA::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list AB of the table 5272
+; C: OAM list AB of the table 52D4
 OamList_B02_52D4_AB::
     db $23, $18, $e3, $00
     db $23, $10, $e2, $00
@@ -10797,7 +10797,7 @@ OamList_B02_52D4_AB::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list AC of the table 5272
+; C: OAM list AC of the table 52D4
 OamList_B02_52D4_AC::
     db $08, $00, $8b, $10
     db $00, $00, $8a, $10
@@ -10816,7 +10816,7 @@ OamList_B02_52D4_AC::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list AD of the table 5272
+; C: OAM list AD of the table 52D4
 OamList_B02_52D4_AD::
     db $0b, $0b, $95, $20
     db $03, $0b, $94, $20
@@ -10835,7 +10835,7 @@ OamList_B02_52D4_AD::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list AE of the table 5272
+; C: OAM list AE of the table 52D4
 OamList_B02_52D4_AE::
     db $10, $10, $9a, $30
     db $10, $f8, $9a, $10
@@ -10856,7 +10856,7 @@ OamList_B02_52D4_AE::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list AF of the table 5272
+; C: OAM list AF of the table 52D4
 OamList_B02_52D4_AF::
     db $18, $e8, $9c, $10
     db $18, $28, $9d, $10
@@ -10878,7 +10878,7 @@ OamList_B02_52D4_AF::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B0 of the table 5272
+; C: OAM list B0 of the table 52D4
 OamList_B02_52D4_B0::
     db $18, $08, $af, $10
     db $18, $00, $ae, $10
@@ -10895,7 +10895,7 @@ OamList_B02_52D4_B0::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B1 of the table 5272
+; C: OAM list B1 of the table 52D4
 OamList_B02_52D4_B1::
     db $10, $10, $a3, $10
     db $10, $08, $a2, $10
@@ -10912,7 +10912,7 @@ OamList_B02_52D4_B1::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B2 of the table 5272
+; C: OAM list B2 of the table 52D4
 OamList_B02_52D4_B2::
     db $10, $18, $b1, $10
     db $10, $10, $b0, $10
@@ -10937,7 +10937,7 @@ OamList_B02_52D4_B2::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B3 of the table 5272
+; C: OAM list B3 of the table 52D4
 OamList_B02_52D4_B3::
     db $10, $18, $bd, $00
     db $10, $10, $bc, $00
@@ -10962,7 +10962,7 @@ OamList_B02_52D4_B3::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B4 of the table 5272
+; C: OAM list B4 of the table 52D4
 OamList_B02_52D4_B4::
     db $0c, $40, $26, $10
     db $0c, $38, $24, $10
@@ -10991,7 +10991,7 @@ OamList_B02_52D4_B4::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B5 of the table 5272
+; C: OAM list B5 of the table 52D4
 OamList_B02_52D4_B5::
     db $2c, $50, $4e, $10
     db $2c, $48, $4c, $10
@@ -11024,7 +11024,7 @@ OamList_B02_52D4_B5::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B6 of the table 5272
+; C: OAM list B6 of the table 52D4
 OamList_B02_52D4_B6::
     db $0c, $18, $5a, $10
     db $0c, $10, $58, $10
@@ -11053,7 +11053,7 @@ OamList_B02_52D4_B6::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B7 of the table 5272
+; C: OAM list B7 of the table 52D4
 OamList_B02_52D4_B7::
     db $2c, $18, $66, $10
     db $2c, $10, $64, $10
@@ -11086,7 +11086,7 @@ OamList_B02_52D4_B7::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B8 of the table 5272
+; C: OAM list B8 of the table 52D4
 OamList_B02_52D4_B8::
     db $dc, $f2, $00, $80
     db $dc, $fa, $02, $80
@@ -11125,7 +11125,7 @@ OamList_B02_52D4_B8::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list B9 of the table 5272
+; C: OAM list B9 of the table 52D4
 OamList_B02_52D4_B9::
     db $d3, $fb, $00, $80
     db $d3, $03, $02, $80
@@ -11173,7 +11173,7 @@ OamList_B02_52D4_B9::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list BA of the table 5272
+; C: OAM list BA of the table 52D4
 OamList_B02_52D4_BA::
     db $da, $ea, $00, $80
     db $da, $f2, $02, $80
@@ -11221,7 +11221,7 @@ OamList_B02_52D4_BA::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list BB of the table 5272
+; C: OAM list BB of the table 52D4
 OamList_B02_52D4_BB::
     db $48, $ff, $26, $80
     db $c8, $0c, $00, $80
@@ -11274,7 +11274,7 @@ OamList_B02_52D4_BB::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list BC of the table 5272
+; C: OAM list BC of the table 52D4
 OamList_B02_52D4_BC::
     db $d9, $e1, $00, $80
     db $d9, $e9, $02, $80
@@ -11327,7 +11327,7 @@ OamList_B02_52D4_BC::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list BD of the table 5272
+; C: OAM list BD of the table 52D4
 OamList_B02_52D4_BD::
     db $cd, $fe, $00, $80
     db $cd, $06, $02, $80
@@ -11376,7 +11376,7 @@ OamList_B02_52D4_BD::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list BE of the table 5272
+; C: OAM list BE of the table 52D4
 OamList_B02_52D4_BE::
     db $d7, $e3, $00, $80
     db $d7, $eb, $02, $80
@@ -11425,7 +11425,7 @@ OamList_B02_52D4_BE::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list BF of the table 5272
+; C: OAM list BF of the table 52D4
 OamList_B02_52D4_BF::
     db $d3, $ef, $00, $80
     db $d3, $f7, $02, $80
@@ -11473,7 +11473,7 @@ OamList_B02_52D4_BF::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C0 of the table 5272
+; C: OAM list C0 of the table 52D4
 OamList_B02_52D4_C0::
     db $e4, $e1, $00, $80
     db $e4, $e9, $02, $80
@@ -11518,7 +11518,7 @@ OamList_B02_52D4_C0::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C1 of the table 5272
+; C: OAM list C1 of the table 52D4
 OamList_B02_52D4_C1::
     db $cb, $ea, $00, $80
     db $cb, $f2, $02, $80
@@ -11569,7 +11569,7 @@ OamList_B02_52D4_C1::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C2 of the table 5272
+; C: OAM list C2 of the table 52D4
 OamList_B02_52D4_C2::
     db $d7, $e3, $00, $80
     db $d7, $eb, $02, $80
@@ -11617,7 +11617,7 @@ OamList_B02_52D4_C2::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C3 of the table 5272
+; C: OAM list C3 of the table 52D4
 OamList_B02_52D4_C3::
     db $da, $e3, $00, $80
     db $da, $eb, $02, $80
@@ -11664,7 +11664,7 @@ OamList_B02_52D4_C3::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C4 of the table 5272
+; C: OAM list C4 of the table 52D4
 OamList_B02_52D4_C4::
     db $d3, $eb, $00, $80
     db $d3, $f3, $02, $80
@@ -11707,7 +11707,7 @@ OamList_B02_52D4_C4::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C5 of the table 5272; C: entry $C5 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
+; C: OAM list C5 of the table 52D4; C: entry $C5 of OamPtrTbl_B02_52D4 points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_52D4_C5::
     db $26, $f6, $5f, $10
@@ -11743,7 +11743,7 @@ OamList_B02_52D4_C5::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C6 of the table 5272
+; C: OAM list C6 of the table 52D4
 OamList_B02_52D4_C6::
     db $10, $08, $71, $10
     db $10, $00, $70, $10
@@ -11760,7 +11760,7 @@ OamList_B02_52D4_C6::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C7 of the table 5272
+; C: OAM list C7 of the table 52D4
 OamList_B02_52D4_C7::
     db $08, $08, $6b, $10
     db $08, $00, $6a, $10
@@ -11777,7 +11777,7 @@ OamList_B02_52D4_C7::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C8 of the table 5272
+; C: OAM list C8 of the table 52D4
 OamList_B02_52D4_C8::
     db $f8, $20, $75, $10
     db $f8, $18, $74, $10
@@ -11808,7 +11808,7 @@ OamList_B02_52D4_C8::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list C9 of the table 5272
+; C: OAM list C9 of the table 52D4
 OamList_B02_52D4_C9::
     db $f0, $28, $64, $10
     db $f0, $20, $64, $10
@@ -11839,7 +11839,7 @@ OamList_B02_52D4_C9::
 ;     mode $08 state $15 (+ 40 more)
 ; Listed in: OamPtrTbl_B02_52D4
 ; ================================================================================================================
-; C: OAM list CA of the table 5272
+; C: OAM list CA of the table 52D4
 OamList_B02_52D4_CA::
     db $f0, $e0, $f4, $10
     db $e8, $e8, $f3, $10
@@ -11858,7 +11858,7 @@ OamList_B02_52D4_CA::
 ; Address taken by: Oam_AddMeta_B02_6F2D, Oam_AddMetaTile_B02_6F2D_Dead
 ; ================================================================================================================
 ; C: 122 words: list number -> OAM record list (4-byte records Y X tile attr; ends with Y=$80); used by
-; Oam_AddMeta_B02_6E4B (00:2464); C: an operand pointing here is paired by the port with a Japanese operand pointing
+; Oam_AddMeta_B02_6E4B (00:2566); C: an operand pointing here is paired by the port with a Japanese operand pointing
 ; to the Japanese block; Gold: the international block 02:6F16 with 127 bytes changed ...
 OamPtrTbl_B02_6F2D::
     dw OamList_B02_6F2D_00
@@ -11991,7 +11991,7 @@ OamPtrTbl_B02_6F2D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 00 of the table 6E4B
+; C: OAM list 00 of the table 6F2D
 OamList_B02_6F2D_00::
     db $10
     db $08
@@ -12012,7 +12012,7 @@ OamList_B02_6F2D_00::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 01 of the table 6E4B
+; C: OAM list 01 of the table 6F2D
 OamList_B02_6F2D_01::
     db $08
     db $08
@@ -12033,7 +12033,7 @@ OamList_B02_6F2D_01::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 02 of the table 6E4B
+; C: OAM list 02 of the table 6F2D
 OamList_B02_6F2D_02::
     db $18
     db $40
@@ -12062,7 +12062,7 @@ OamList_B02_6F2D_02::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 03 of the table 6E4B
+; C: OAM list 03 of the table 6F2D
 OamList_B02_6F2D_03::
     db $18
     db $40
@@ -12091,7 +12091,7 @@ OamList_B02_6F2D_03::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 04 of the table 6E4B
+; C: OAM list 04 of the table 6F2D
 OamList_B02_6F2D_04::
     db $10
     db $2b
@@ -12112,7 +12112,7 @@ OamList_B02_6F2D_04::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 05 of the table 6E4B
+; C: OAM list 05 of the table 6F2D
 OamList_B02_6F2D_05::
     db $10
     db $2b
@@ -12133,7 +12133,7 @@ OamList_B02_6F2D_05::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 06 of the table 6E4B
+; C: OAM list 06 of the table 6F2D
 OamList_B02_6F2D_06::
     db $0f
     db $2b
@@ -12154,7 +12154,7 @@ OamList_B02_6F2D_06::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 07 of the table 6E4B
+; C: OAM list 07 of the table 6F2D
 OamList_B02_6F2D_07::
     db $10
     db $2b
@@ -12175,7 +12175,7 @@ OamList_B02_6F2D_07::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 08 of the table 6E4B
+; C: OAM list 08 of the table 6F2D
 OamList_B02_6F2D_08::
     db $18
     db $10
@@ -12204,7 +12204,7 @@ OamList_B02_6F2D_08::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 09 of the table 6E4B
+; C: OAM list 09 of the table 6F2D
 OamList_B02_6F2D_09::
     db $18
     db $10
@@ -12233,7 +12233,7 @@ OamList_B02_6F2D_09::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 0A of the table 6E4B
+; C: OAM list 0A of the table 6F2D
 OamList_B02_6F2D_0A::
     db $10
     db $10
@@ -12262,7 +12262,7 @@ OamList_B02_6F2D_0A::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 0B of the table 6E4B
+; C: OAM list 0B of the table 6F2D
 OamList_B02_6F2D_0B::
     db $10
     db $10
@@ -12291,7 +12291,7 @@ OamList_B02_6F2D_0B::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 0C of the table 6E4B; C: entry $0C of OamPtrTbl_B02_6F2D points here, as in the Japanese build (bytes
+; C: OAM list 0C of the table 6F2D; C: entry $0C of OamPtrTbl_B02_6F2D points here, as in the Japanese build (bytes
 ; changed, role kept)
 OamList_B02_6F2D_0C::
     db $10
@@ -12314,7 +12314,7 @@ OamList_B02_6F2D_0C::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 0D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 0D of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_0D::
     db $08
     db $08
@@ -12331,7 +12331,7 @@ OamList_B02_6F2D_0D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 0E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 0E of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_0E::
     db $08
     db $08
@@ -12348,7 +12348,7 @@ OamList_B02_6F2D_0E::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 0F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 0F of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_0F::
     db $08
     db $08
@@ -12365,7 +12365,7 @@ OamList_B02_6F2D_0F::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 10 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 10 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_10::
     db $03
     db $18
@@ -12406,7 +12406,7 @@ OamList_B02_6F2D_10::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 11 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 11 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_11::
     db $fd
     db $13
@@ -12439,7 +12439,7 @@ OamList_B02_6F2D_11::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 12 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 12 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_12::
     db $f3
     db $ff
@@ -12468,7 +12468,7 @@ OamList_B02_6F2D_12::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 13 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 13 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_13::
     db $f9
     db $11
@@ -12509,7 +12509,7 @@ OamList_B02_6F2D_13::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 14 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 14 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_14::
     db $fc
     db $08
@@ -12554,7 +12554,7 @@ OamList_B02_6F2D_14::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 15 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 15 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_15::
     db $fe
     db $08
@@ -12599,7 +12599,7 @@ OamList_B02_6F2D_15::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 16 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 16 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_16::
     db $02
     db $08
@@ -12628,7 +12628,7 @@ OamList_B02_6F2D_16::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 17 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 17 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_17::
     db $fd
     db $0c
@@ -12669,7 +12669,7 @@ OamList_B02_6F2D_17::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 18 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 18 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_18::
     db $00
     db $00
@@ -12690,7 +12690,7 @@ OamList_B02_6F2D_18::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 19 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 19 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_19::
     db $f8
     db $00
@@ -12715,7 +12715,7 @@ OamList_B02_6F2D_19::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 1A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1A of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1A::
     db $00
     db $fb
@@ -12736,7 +12736,7 @@ OamList_B02_6F2D_1A::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 1B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1B of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1B::
     db $00
     db $f3
@@ -12761,7 +12761,7 @@ OamList_B02_6F2D_1B::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 1C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1C of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1C::
     db $00
     db $0c
@@ -12786,7 +12786,7 @@ OamList_B02_6F2D_1C::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 1D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1D of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1D::
     db $fa
     db $0a
@@ -12811,7 +12811,7 @@ OamList_B02_6F2D_1D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 1E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1E of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1E::
     db $01
     db $0a
@@ -12836,7 +12836,7 @@ OamList_B02_6F2D_1E::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 1F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 1F of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_1F::
     db $f7
     db $fa
@@ -12861,7 +12861,7 @@ OamList_B02_6F2D_1F::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 20 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 20 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_20::
     db $fc
     db $40
@@ -12906,7 +12906,7 @@ OamList_B02_6F2D_20::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 21 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 21 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_21::
     db $fc
     db $40
@@ -12951,7 +12951,7 @@ OamList_B02_6F2D_21::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 22 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 22 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_22::
     db $fc
     db $3d
@@ -12996,7 +12996,7 @@ OamList_B02_6F2D_22::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 23 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 23 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_23::
     db $00
     db $14
@@ -13029,7 +13029,7 @@ OamList_B02_6F2D_23::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 24 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 24 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_24::
     db $00
     db $14
@@ -13062,7 +13062,7 @@ OamList_B02_6F2D_24::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 25 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 25 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_25::
     db $00
     db $14
@@ -13095,7 +13095,7 @@ OamList_B02_6F2D_25::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 26 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 26 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_26::
     db $08
     db $16
@@ -13128,7 +13128,7 @@ OamList_B02_6F2D_26::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 27 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 27 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_27::
     db $00
     db $1a
@@ -13161,7 +13161,7 @@ OamList_B02_6F2D_27::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 28 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 28 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_28::
     db $03
     db $17
@@ -13194,7 +13194,7 @@ OamList_B02_6F2D_28::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 29 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 29 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_29::
     db $fb
     db $1f
@@ -13211,7 +13211,7 @@ OamList_B02_6F2D_29::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 2A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2A of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2A::
     db $d3
     db $19
@@ -13252,7 +13252,7 @@ OamList_B02_6F2D_2A::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 2B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2B of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2B::
     db $d3
     db $19
@@ -13293,7 +13293,7 @@ OamList_B02_6F2D_2B::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 2C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2C of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2C::
     db $d3
     db $19
@@ -13334,7 +13334,7 @@ OamList_B02_6F2D_2C::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 2D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2D of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2D::
     db $e1
     db $0f
@@ -13355,7 +13355,7 @@ OamList_B02_6F2D_2D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 2E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2E of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2E::
     db $df
     db $13
@@ -13376,7 +13376,7 @@ OamList_B02_6F2D_2E::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 2F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 2F of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_2F::
     db $dd
     db $17
@@ -13397,7 +13397,7 @@ OamList_B02_6F2D_2F::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 30 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 30 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_30::
     db $fc
     db $30
@@ -13434,7 +13434,7 @@ OamList_B02_6F2D_30::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 31 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 31 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_31::
     db $13
     db $30
@@ -13467,7 +13467,7 @@ OamList_B02_6F2D_31::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 32 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 32 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_32::
     db $20
     db $00
@@ -13516,7 +13516,7 @@ OamList_B02_6F2D_32::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 33 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 33 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_33::
     db $20
     db $00
@@ -13565,7 +13565,7 @@ OamList_B02_6F2D_33::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 34 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 34 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_34::
     db $20
     db $00
@@ -13614,7 +13614,7 @@ OamList_B02_6F2D_34::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 35 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 35 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_35::
     db $09
     db $18
@@ -13663,7 +13663,7 @@ OamList_B02_6F2D_35::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 36 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 36 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_36::
     db $f9
     db $18
@@ -13712,7 +13712,7 @@ OamList_B02_6F2D_36::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 37 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 37 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_37::
     db $09
     db $18
@@ -13761,7 +13761,7 @@ OamList_B02_6F2D_37::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 38 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 38 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_38::
     db $09
     db $18
@@ -13810,7 +13810,7 @@ OamList_B02_6F2D_38::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 39 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 39 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_39::
     db $09
     db $18
@@ -13859,7 +13859,7 @@ OamList_B02_6F2D_39::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 3A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3A of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3A::
     db $0b
     db $0b
@@ -13892,7 +13892,7 @@ OamList_B02_6F2D_3A::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 3B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3B of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3B::
     db $03
     db $10
@@ -13925,7 +13925,7 @@ OamList_B02_6F2D_3B::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 3C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3C of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3C::
     db $fe
     db $0e
@@ -13958,7 +13958,7 @@ OamList_B02_6F2D_3C::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 3D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3D of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3D::
     db $fa
     db $08
@@ -13991,7 +13991,7 @@ OamList_B02_6F2D_3D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 3E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3E of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3E::
     db $fb
     db $10
@@ -14024,7 +14024,7 @@ OamList_B02_6F2D_3E::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 3F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 3F of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_3F::
     db $fb
     db $10
@@ -14057,7 +14057,7 @@ OamList_B02_6F2D_3F::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 40 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 40 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_40::
     db $02
     db $15
@@ -14090,7 +14090,7 @@ OamList_B02_6F2D_40::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 41 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 41 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_41::
     db $01
     db $16
@@ -14123,7 +14123,7 @@ OamList_B02_6F2D_41::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 42 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 42 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_42::
     db $fb
     db $0b
@@ -14152,7 +14152,7 @@ OamList_B02_6F2D_42::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 43 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 43 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_43::
     db $03
     db $07
@@ -14181,7 +14181,7 @@ OamList_B02_6F2D_43::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 44 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 44 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_44::
     db $fb
     db $0c
@@ -14210,7 +14210,7 @@ OamList_B02_6F2D_44::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 45 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 45 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_45::
     db $fb
     db $0d
@@ -14243,7 +14243,7 @@ OamList_B02_6F2D_45::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 46 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 46 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_46::
     db $08
     db $08
@@ -14260,7 +14260,7 @@ OamList_B02_6F2D_46::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 47 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 47 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_47::
     db $08
     db $08
@@ -14277,7 +14277,7 @@ OamList_B02_6F2D_47::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 48 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 48 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_48::
     db $08
     db $08
@@ -14294,7 +14294,7 @@ OamList_B02_6F2D_48::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 49 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 49 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_49::
     db $08
     db $08
@@ -14311,7 +14311,7 @@ OamList_B02_6F2D_49::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 4A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4A of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4A::
     db $08
     db $08
@@ -14328,7 +14328,7 @@ OamList_B02_6F2D_4A::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 4B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4B of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4B::
     db $08
     db $08
@@ -14345,7 +14345,7 @@ OamList_B02_6F2D_4B::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 4C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4C of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4C::
     db $08
     db $08
@@ -14362,7 +14362,7 @@ OamList_B02_6F2D_4C::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 4D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4D of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4D::
     db $08
     db $08
@@ -14379,7 +14379,7 @@ OamList_B02_6F2D_4D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 4E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4E of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4E::
     db $08
     db $08
@@ -14396,7 +14396,7 @@ OamList_B02_6F2D_4E::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 4F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 4F of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_4F::
     db $08
     db $08
@@ -14413,7 +14413,7 @@ OamList_B02_6F2D_4F::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 50 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 50 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_50::
     db $0c
     db $fc
@@ -14466,7 +14466,7 @@ OamList_B02_6F2D_50::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 51 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 51 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_51::
     db $fc
     db $0d
@@ -14527,7 +14527,7 @@ OamList_B02_6F2D_51::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 52 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 52 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_52::
     db $f4
     db $07
@@ -14584,7 +14584,7 @@ OamList_B02_6F2D_52::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 53 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 53 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_53::
     db $01
     db $09
@@ -14633,7 +14633,7 @@ OamList_B02_6F2D_53::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 54 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 54 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_54::
     db $0c
     db $08
@@ -14662,7 +14662,7 @@ OamList_B02_6F2D_54::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 55 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 55 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_55::
     db $18
     db $24
@@ -14767,7 +14767,7 @@ OamList_B02_6F2D_55::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 56 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 56 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_56::
     db $18
     db $24
@@ -14872,7 +14872,7 @@ OamList_B02_6F2D_56::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 57 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 57 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_57::
     db $18
     db $24
@@ -14981,7 +14981,7 @@ OamList_B02_6F2D_57::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 58 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 58 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_58::
     db $18
     db $24
@@ -15090,7 +15090,7 @@ OamList_B02_6F2D_58::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 59 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 59 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_59::
     db $00
     db $2c
@@ -15195,7 +15195,7 @@ OamList_B02_6F2D_59::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 5A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5A of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5A::
     db $00
     db $2c
@@ -15300,7 +15300,7 @@ OamList_B02_6F2D_5A::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 5B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5B of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5B::
     db $08
     db $08
@@ -15317,7 +15317,7 @@ OamList_B02_6F2D_5B::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 5C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5C of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5C::
     db $08
     db $09
@@ -15334,7 +15334,7 @@ OamList_B02_6F2D_5C::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 5D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5D of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5D::
     db $08
     db $08
@@ -15351,7 +15351,7 @@ OamList_B02_6F2D_5D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 5E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5E of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5E::
     db $08
     db $07
@@ -15368,7 +15368,7 @@ OamList_B02_6F2D_5E::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 5F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 5F of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_5F::
     db $00
     db $10
@@ -15401,7 +15401,7 @@ OamList_B02_6F2D_5F::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 60 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 60 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_60::
     db $00
     db $10
@@ -15434,7 +15434,7 @@ OamList_B02_6F2D_60::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 61 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 61 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_61::
     db $00
     db $10
@@ -15467,7 +15467,7 @@ OamList_B02_6F2D_61::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 62 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 62 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_62::
     db $fe
     db $10
@@ -15500,7 +15500,7 @@ OamList_B02_6F2D_62::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 63 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 63 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_63::
     db $08
     db $00
@@ -15517,7 +15517,7 @@ OamList_B02_6F2D_63::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 64 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 64 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_64::
     db $08
     db $ff
@@ -15534,7 +15534,7 @@ OamList_B02_6F2D_64::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 65 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 65 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_65::
     db $08
     db $08
@@ -15551,7 +15551,7 @@ OamList_B02_6F2D_65::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 66 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 66 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_66::
     db $08
     db $09
@@ -15568,7 +15568,7 @@ OamList_B02_6F2D_66::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 67 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 67 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_67::
     db $08
     db $00
@@ -15585,7 +15585,7 @@ OamList_B02_6F2D_67::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 68 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 68 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_68::
     db $08
     db $ff
@@ -15602,7 +15602,7 @@ OamList_B02_6F2D_68::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 69 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 69 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_69::
     db $08
     db $08
@@ -15619,7 +15619,7 @@ OamList_B02_6F2D_69::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 6A of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6A of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6A::
     db $08
     db $09
@@ -15636,7 +15636,7 @@ OamList_B02_6F2D_6A::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 6B of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6B of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6B::
     db $08
     db $00
@@ -15653,7 +15653,7 @@ OamList_B02_6F2D_6B::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 6C of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6C of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6C::
     db $08
     db $00
@@ -15670,7 +15670,7 @@ OamList_B02_6F2D_6C::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 6D of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6D of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6D::
     db $08
     db $00
@@ -15687,7 +15687,7 @@ OamList_B02_6F2D_6D::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 6E of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6E of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6E::
     db $08
     db $10
@@ -15716,7 +15716,7 @@ OamList_B02_6F2D_6E::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 6F of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 6F of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_6F::
     db $08
     db $10
@@ -15741,7 +15741,7 @@ OamList_B02_6F2D_6F::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 70 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 70 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_70::
     db $08
     db $18
@@ -15778,7 +15778,7 @@ OamList_B02_6F2D_70::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 71 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 71 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_71::
     db $08
     db $08
@@ -15799,7 +15799,7 @@ OamList_B02_6F2D_71::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 72 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 72 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_72::
     db $08
     db $08
@@ -15820,7 +15820,7 @@ OamList_B02_6F2D_72::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 73 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 73 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_73::
     db $08
     db $18
@@ -15853,7 +15853,7 @@ OamList_B02_6F2D_73::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 74 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 74 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_74::
     db $08
     db $10
@@ -15878,7 +15878,7 @@ OamList_B02_6F2D_74::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 75 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 75 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_75::
     db $08
     db $10
@@ -15903,7 +15903,7 @@ OamList_B02_6F2D_75::
 ;     mode $21 state $04 (+ 5 more)
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 76 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 76 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_76::
     db $08
     db $08
@@ -15914,11 +15914,11 @@ OamList_B02_6F2D_76::
 
 ; ================================================================================================================
 ; OamList_B02_6F2D_77
-; OAM list 77 of the table 6E4B; C: entry of the same word table as the Japanese name (structure).
+; OAM list 77 of the table 6F2D; C: entry of the same word table as the Japanese name (structure).
 ; -- cross-references, generated from the code --
 ; Listed in: OamPtrTbl_B02_6F2D
 ; ================================================================================================================
-; C: OAM list 77 of the table 6E4B; C: entry of the same word table as the Japanese name (structure)
+; C: OAM list 77 of the table 6F2D; C: entry of the same word table as the Japanese name (structure)
 OamList_B02_6F2D_77::
     db $10
     db $0d

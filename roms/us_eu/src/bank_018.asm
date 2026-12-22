@@ -75,7 +75,7 @@ Unused_TCRF_MarginPrint_BFilmRoll_Gfx::
 ; ================================================================================================================
 ; C: continues the span of Gfx_18_5470_Mode1C_DrawOptionScreen (the label before the TCRF-unused block). L3 pass: read
 ; in BGB in 1 replay(s), modes 1E (states 1E:00), not only by the consumer the name gives: a shared asset or table;
-; first organic loader in the core: 08:48C5; L3 relabel: loaded here by ...
+; first organic loader in the core: 08:490F; L3 relabel: loaded here by ...
 Gfx_18_5AB0_Mode1E_State00_Init_Cont::
     INCBIN "data/bank_18/Gfx_18_5AB0_Mode1E_State00_Init_Cont.2bpp" ; $5AB0, 448 bytes
 
@@ -114,7 +114,7 @@ Unused_TCRF_MarginPrint_OutlinedText_Gfx::
 ; ================================================================================================================
 ; C: continues the span of Gfx_18_5C70_Mode1C_DrawOptionScreen (the label before the TCRF-unused block). L3 pass: read
 ; in BGB in 1 replay(s), modes 1E (states 1E:00), not only by the consumer the name gives: a shared asset or table;
-; first organic loader in the core: 08:48D3
+; first organic loader in the core: 08:491D
 Gfx_18_6050_Mode1C_DrawOptionScreen_Cont::
     INCBIN "data/bank_18/Gfx_18_6050_Mode1C_DrawOptionScreen_Cont.2bpp" ; $6050, 1056 bytes
 

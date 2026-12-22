@@ -177,9 +177,9 @@ Gfx_10_7400_DjTitle_LoadNumeralTile::
 ; Data: binary (680 bytes, INCBIN)
 ; Address taken by: Gfx_Copy16FromBank10
 ; ================================================================================================================
-; C: tiles 00-2A of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 00-2A of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7600_DjPrintFont_Tiles00to2A::
     INCBIN "data/bank_10/Gfx_10_7600_DjPrintFont_Tiles00to2A.bin" ; $7600, 680 bytes
 
@@ -197,16 +197,16 @@ DjPrintFont_10_78A8_Slots2Ato2B::
 
 ; ================================================================================================================
 ; Gfx_10_78B8_DjPrintFont_Tiles2Bto2C
-; Tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the
-; 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed
+; Tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the
+; 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed
 ; only to a Game Boy Printer), never in an organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_78B8_DjPrintFont_Tiles2Bto2C::
     db $a1, $a1, $bd, $bd, $81, $81, $ff, $ff, $00, $00, $00, $00, $00, $00, $00, $00
     db $e0, $e0, $a0, $a0, $a0, $a0, $a0, $a0
@@ -229,16 +229,16 @@ DjPrintFont_10_78E8_Slots2Eto30::
 
 ; ================================================================================================================
 ; Gfx_10_7908_DjPrintFont_Tiles30to3F
-; Tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the
-; 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed
+; Tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the
+; 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed
 ; only to a Game Boy Printer), never in an organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7908_DjPrintFont_Tiles30to3F::
     db $30, $30, $30, $30, $10, $10, $20, $20, $76, $76, $76, $76, $66, $66, $66, $66
     db $66, $66, $3c, $3c, $00, $00, $00, $00, $18, $18, $18, $18, $18, $18, $18, $18
@@ -278,9 +278,9 @@ DjPrintFont_10_7A08_Slots40to42::
 ; Data: binary (92 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 42-47 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 42-47 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7A24_DjPrintFont_Tiles42to47::
     INCBIN "data/bank_10/Gfx_10_7A24_DjPrintFont_Tiles42to47.bin" ; $7A24, 92 bytes
 
@@ -298,16 +298,16 @@ Unused_TCRF_SoundPrintModulationIcon_TopRow_Gfx::
 
 ; ================================================================================================================
 ; Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C
-; Tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the
-; 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed
+; Tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the
+; 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed
 ; only to a Game Boy Printer), never in an organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C::
     db $00, $00, $00, $00, $03, $03, $04, $04, $08, $08, $08, $08, $00, $00, $00, $00
     db $00, $00, $00, $00, $80, $80, $40, $40, $20, $20, $20, $20, $20, $20, $40, $40
@@ -323,9 +323,9 @@ Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C::
 ; Data: binary (162 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 4D-57 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 4D-57 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7ADE_DjPrintFont_Tiles4Dto57::
     INCBIN "data/bank_10/Gfx_10_7ADE_DjPrintFont_Tiles4Dto57.bin" ; $7ADE, 162 bytes
 
@@ -343,16 +343,16 @@ Unused_TCRF_SoundPrintModulationIcon_BottomRow_Gfx::
 
 ; ================================================================================================================
 ; Gfx_10_7BA0_DjPrintFont_Tiles5Ato5B
-; Tiles 5A-5B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the
-; 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed
+; Tiles 5A-5B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the
+; 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed
 ; only to a Game Boy Printer), never in an organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 5A-5B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 5A-5B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7BA0_DjPrintFont_Tiles5Ato5B::
     db $00, $00, $01, $01, $01, $01, $00, $00, $01, $01, $01, $01, $00, $00, $00, $00
     db $80, $80
@@ -391,9 +391,9 @@ DjPrintFont_10_7BE4_Slots5Eto5F::
 ; Data: binary (345 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 5F-75 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 5F-75 of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7BF8_DjPrintFont_Tiles5Fto75::
     INCBIN "data/bank_10/Gfx_10_7BF8_DjPrintFont_Tiles5Fto75.bin" ; $7BF8, 345 bytes
 
@@ -411,16 +411,16 @@ DjPrintFont_10_7D51_Slot75::
 
 ; ================================================================================================================
 ; Gfx_10_7D52_DjPrintFont_Tiles75to8B
-; Tiles 75-8B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the
-; 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed
+; Tiles 75-8B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the
+; 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed
 ; only to a Game Boy Printer), never in an organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 75-8B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 75-8B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7D52_DjPrintFont_Tiles75to8B::
     db $60, $60, $60, $60, $60, $60, $60, $60, $60, $60, $00, $00, $00, $00, $6e, $6e
     db $66, $66, $66, $66, $66, $66, $66, $66, $3e, $3e, $00, $00, $00, $00, $7e, $7e
@@ -452,16 +452,16 @@ Gfx_10_7D52_DjPrintFont_Tiles75to8B::
 
 ; ================================================================================================================
 ; Gfx_10_7F00_DjPrintFont_Tiles90to9B
-; Tiles 90-9B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the
-; 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed
+; Tiles 90-9B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the
+; 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed
 ; only to a Game Boy Printer), never in an organic run.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: tiles 90-9B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615)
-; which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code
-; row tables (05:5ABB-5EBE) and the computed codes; read in the forced ...
+; C: tiles 90-9B of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717)
+; which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code
+; row tables (05:5A6F-5E72) and the computed codes; read in the forced ...
 Gfx_10_7F00_DjPrintFont_Tiles90to9B::
     db $76, $76, $76, $76, $6e, $6e, $6c, $6c, $66, $66, $3a, $3a, $00, $00, $00, $00
     db $66, $66, $66, $66, $66, $66, $66, $66, $66, $66, $66, $66, $00, $00, $00, $00

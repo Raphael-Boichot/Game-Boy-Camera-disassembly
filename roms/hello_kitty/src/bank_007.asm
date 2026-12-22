@@ -2154,7 +2154,7 @@ Leftover_07_4829::
 ; Address taken by: Mode12_State03
 ; ================================================================================================================
 ; C: $D927 = byte [$D907] of 07:48A5; slide show settings (mode $12 state $02); runs on its screen (12:02) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 SlideShow_SetInterval::
     ld a, [wMenu07_CursorUpdate_D907]             ; $4894
     ld c, a                                       ; $4897
@@ -2401,7 +2401,7 @@ jr_007_49c0:
 ; Listed in: Mode12_State02
 ; ================================================================================================================
 ; C: 00:1AC5 then B (sound $1A) leaves; frame callback set during the fade into the slide show; runs on its screen
-; (12:04) in the core replays (port/entry_modes_kitty.csv); code read
+; (12:04) in the core replays (trace/entry_modes_kitty.csv); code read
 SlideShow_FrameCallback::
     ; The objects and the scripts.
     ld b, $00                                     ; $49D1
@@ -4194,7 +4194,7 @@ Mode11_StateTable::
 ; Listed in: Mode11_State01, Mode11_State04, Mode11_State05
 ; ================================================================================================================
 ; C: 00:1AC5, then the keys unless $D8E0 or $D8D4 is set (A, ...); mode $11 state $02; runs on its screen (11:02) in
-; the core replays (port/entry_modes_kitty.csv); code read
+; the core replays (trace/entry_modes_kitty.csv); code read
 StrawberryCh_FrameCallbackA::
     ; The objects and the scripts.
     ld b, $00                                     ; $543D
@@ -4581,7 +4581,7 @@ Puzzle15_CellAddrPrev::
 ; Address taken by: Puzzle15_ObjDrawCell
 ; ================================================================================================================
 ; C: the piece of the cell at the cursor (value x 32 into 07:55FB) drawn into the map; runs on its screen (0F:05) in
-; the core replays (port/entry_modes_kitty.csv); code read
+; the core replays (trace/entry_modes_kitty.csv); code read
 Puzzle15_DrawCell::
     ; The piece in the cell, 32 bytes of pointers.
     ld b, BANK(Puzzle15_CellAddr)                 ; $55C1
@@ -4988,7 +4988,7 @@ jr_007_593f:
 ; Address taken by: Mode0F_State01
 ; ================================================================================================================
 ; C: the map address of the empty cell from 07:58B1 by $D970-$D971; runs on its screen (0F:01) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_EmptyCellMapAddr::
     ; The place of the empty cell on the map.
     ld a, [wPuzzleEmptyY]                         ; $596F
@@ -5118,7 +5118,7 @@ jr_007_5a03:
 ; Listed in: Puzzle15_DispatchB_JumpTbl5AC4
 ; ================================================================================================================
 ; C: FrameCorner_DrawSet with $D97A, then copies; mode $0F state $01; runs on its screen (0F:01) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_LoadPicture::
     ld a, [wPuzzlePicture]                        ; $5A10
     ld b, BANK(FrameCorner_DrawSet)               ; $5A13
@@ -5178,7 +5178,7 @@ Mode0F_State03::
 ; Listed in: Puzzle15_DispatchB_JumpTbl5AC4
 ; ================================================================================================================
 ; C: Lcd_SetupInline and the screen set-up of the 15 puzzle; runs on its screen (0F:01) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_InitScreen::
     call Lcd_SetupInline                          ; $5A5C
 
@@ -5245,7 +5245,7 @@ Mode0F_State04::
 ; Calls: JumpTable_Inline
 ; Reads: wPuzzleKind
 ; ================================================================================================================
-; C: jump by $D974 (inline table); runs on its screen (0F:00) in the core replays (port/entry_modes_kitty.csv); code
+; C: jump by $D974 (inline table); runs on its screen (0F:00) in the core replays (trace/entry_modes_kitty.csv); code
 ; read
 Puzzle15_DispatchA::
     ld a, [wPuzzleKind]                           ; $5AB2
@@ -5274,7 +5274,7 @@ Puzzle15_DispatchA_JumpTbl5AB8::
 ; Calls: JumpTable_Inline
 ; Reads: wPuzzleKind
 ; ================================================================================================================
-; C: jump by $D974 (inline table); runs on its screen (0F:01) in the core replays (port/entry_modes_kitty.csv); code
+; C: jump by $D974 (inline table); runs on its screen (0F:01) in the core replays (trace/entry_modes_kitty.csv); code
 ; read
 Puzzle15_DispatchB::
     ld a, [wPuzzleKind]                           ; $5ABE
@@ -5304,7 +5304,7 @@ Puzzle15_DispatchB_JumpTbl5AC4::
 ; Writes: wSndMusicReq
 ; ================================================================================================================
 ; C: Copy_FarInline of the puzzle graphics; runs on its screen (0F:00) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Puzzle15_LoadGfx::
     call Copy_FarInline                           ; $5ACA
 
@@ -5774,7 +5774,7 @@ Puzzle15_SetState0C::
 ; Listed in: Mode0F_State01, Mode0F_State08
 ; ================================================================================================================
 ; C: Object_RunAll, ScriptSlots_Run, 00:21BE, 00:03D5, then the keys unless $D8D4 is set; runs on its screen (0F:0A
-; 0F:0B) in the core replays (port/entry_modes_kitty.csv); code read
+; 0F:0B) in the core replays (trace/entry_modes_kitty.csv); code read
 Puzzle15_FrameCallback2::
     ; Objects and scripts run and drawn.
     ld b, $00                                     ; $5CCF
@@ -6140,7 +6140,7 @@ jr_007_5e71:
 ; Address taken by: Mode10_State00, Mode10_State01
 ; ================================================================================================================
 ; C: looks for a spot whose low nibble is 3; runs on its screen (10:02) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Scratch_HasPrize3::
     ld hl, wScratch_CursorUpdate_D952             ; $5E78
     ld c, $06                                     ; $5E7B
@@ -6175,7 +6175,7 @@ jr_007_5e8b:
 ; Address taken by: Mode10_State00
 ; ================================================================================================================
 ; C: counters loaded, a random prize from the table of 07:5F05 into $D959, then free spots by 07:5EF1; runs on its
-; screen (10:00) in the core replays (port/entry_modes_kitty.csv); code read
+; screen (10:00) in the core replays (trace/entry_modes_kitty.csv); code read
 Scratch_DealSpots::
     ; The counters loaded.
     ld b, BANK(Counters_Load)                     ; $5E8F
@@ -6496,7 +6496,7 @@ jr_007_6023:
 ; Address taken by: Mode10_State03
 ; ================================================================================================================
 ; C: for spot 5 down to 0: the prize (low nibble) into $D95F and its drawing; runs on its screen (10:03) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 Scratch_DrawSpots::
     ; The six spots, from the last.
     ld a, $05                                     ; $6034
@@ -7133,7 +7133,7 @@ KittHost_TextStep_Tbl6423::
 ;     wKittHost_TextStep_D947
 ; ================================================================================================================
 ; C: when hFF9D bit 0 is clear: the text of entry [$D946] of the pointer table [$D944]; runs on its screen (0E:03) in
-; the core replays (port/entry_modes_kitty.csv); code read
+; the core replays (trace/entry_modes_kitty.csv); code read
 KittHost_TextStep::
     ldh a, [hFrameCounter]                        ; $657B
     and $01                                       ; $657D
@@ -7442,7 +7442,7 @@ Mode0E_State00_Tbl668C::
 ;     wMode14_State01_D8F0, wMode14_State01_D8F1, wObjResult
 ; ================================================================================================================
 ; C: screen off, objects and slots cleared, $D8E0 / $D946 / $D947 = 0, ...; mode $0E state $01; runs on its screen
-; (0E:01) in the core replays (port/entry_modes_kitty.csv); code read
+; (0E:01) in the core replays (trace/entry_modes_kitty.csv); code read
 KittHost_InitScreen::
     ; Screen off, objects and scripts cleared.
     di                                            ; $6728

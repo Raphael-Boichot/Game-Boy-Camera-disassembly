@@ -207,7 +207,7 @@ Gfx_0E_5E00_MsgStrip::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: LinkPick_LoadMessageStrip_Gfx4F67
 ; ================================================================================================================
-; C: entry 14 of the {lo,hi,bank} table 07:4FAA, 640 bytes each (constant pitch); C: entry 14 of this build's table
+; C: entry 14 of the {lo,hi,bank} table 07:4F67, 640 bytes each (constant pitch); C: entry 14 of this build's table
 ; points here
 Gfx_0E_6080_MsgStrip::
     INCBIN "data/bank_0e/Gfx_0E_6080_MsgStrip.2bpp" ; $6080, 640 bytes

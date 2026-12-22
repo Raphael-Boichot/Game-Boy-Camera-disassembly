@@ -35,7 +35,7 @@ Gfx_27_4800_Mode1D_State01_LoadScreen::
 ; Listed in: Credits_NishimuraDanceFrameTbl
 ; ================================================================================================================
 ; C: frame 2 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
-; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5145 (4 records, 8
+; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5238 (4 records, 8
 ; frames each), 0x470 bytes copied to $9000 by Mode08_State17_CreditsDancingMan
 Gfx_27_4C00_CreditsNishimuraDanceFrame02::
     INCBIN "data/bank_27/Gfx_27_4C00_CreditsNishimuraDanceFrame02.2bpp" ; $4C00, 1136 bytes
@@ -172,7 +172,7 @@ Map_27_5490_Mode08_State13_CreditsPageA::
 ; Data: tile map, 94 bytes (94 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: eight blank rows ($FD) after the 22-row map copied from 27:44B2 and before the map copied from 27:4870; filler;
+; I: eight blank rows ($FD) after the 22-row map copied from 27:50B2 and before the map copied from 27:55D0; filler;
 ; L3 copy-descr: copied here by Mode08_State13_CreditsPageA; the descriptive name is kept; bytes equal to us_eu
 ; 27:54D2; evidence I: the name says it is unused / never loaded; non-use ...
 Map_27_54D2_BlankRows::
@@ -329,7 +329,7 @@ Map_27_6010_PhotoPicker_PageTransitionPrev::
 ; Address taken by: Img_AndMaskTiles_Bank27
 ; ================================================================================================================
 ; C: 448 bytes = 56 tile masks x 8 bytes (one mask byte per tile row, the same byte for both bit planes), 8 x 7 tiles
-; = 64 x 56 pixels; read by Img_AndMaskTiles_Bank27 (00:1569, ld hl,$5BB0) which ANDs it into one quadrant of the
+; = 64 x 56 pixels; read by Img_AndMaskTiles_Bank27 (00:166B, ld hl,$6210) which ANDs it into one quadrant of the
 ; image buffer ($C000 / $C080 / $C700 / $C780 chosen by $D7E4); drawn as 1 ...
 Mask_27_6210_Img_AndMaskTiles_Oval::
     INCBIN "data/bank_27/Mask_27_6210_Img_AndMaskTiles_Oval.bin" ; $6210, 448 bytes
@@ -381,7 +381,7 @@ Map_27_6590_MainMenu_LoadBackground::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 7 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 7 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 19 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 7 of the
 ; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6750_ViewMenu_AnimateBackground_7::
@@ -394,7 +394,7 @@ Src_27_6750_ViewMenu_AnimateBackground_7::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 6 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 6 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 19 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 6 of the
 ; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_68D0_ViewMenu_AnimateBackground_6::
@@ -407,7 +407,7 @@ Src_27_68D0_ViewMenu_AnimateBackground_6::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 1 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 1 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 35 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 1 of the
 ; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6A50_ViewMenu_AnimateBackground_1::
@@ -420,7 +420,7 @@ Src_27_6A50_ViewMenu_AnimateBackground_1::
 ; Shown on: mode $02 state $01
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 2 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 2 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 34 replay(s) of the organic corpus, modes 02 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 2 of the
 ; pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6BD0_ViewMenu_AnimateBackground_2::
@@ -434,7 +434,7 @@ Src_27_6BD0_ViewMenu_AnimateBackground_2::
 ; Address taken by: SpaceFever_DrawBestHud, SpaceFever_DrawGameOverHud
 ; Listed in: ViewMenu_AnimateBackground_Map5368
 ; ================================================================================================================
-; C: target 5 of the {lo,hi,bank} table 07:53A6; extent not known: runs to the next pointer or asset. L3 pass: read in
+; C: target 5 of the {lo,hi,bank} table 07:5368; extent not known: runs to the next pointer or asset. L3 pass: read in
 ; BGB in 31 replay(s) of the organic corpus, modes 02 07 (roms/jp_rev_a/experiments/l3_names/); L3 entry: entry 5 of
 ; the pointer table ViewMenu_AnimateBackground_Map5368 here; the earlier ...
 Src_27_6D50_ViewMenu_AnimateBackground_5::
@@ -484,7 +484,7 @@ Map_27_7270_Mode12_State17_ExitDialogOpen::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 36 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: not
+; C: target 36 of the {lo,hi,bank} table 04:5391; extent not known: runs to the next pointer or asset. L3 pass: not
 ; reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 11)
 Src_27_7390_Tbl539D_36::
@@ -522,7 +522,7 @@ Map_27_75D0_Stamp_ReloadTilemapIfDifferent::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 34 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: read
+; C: target 34 of the {lo,hi,bank} table 04:5391; extent not known: runs to the next pointer or asset. L3 pass: read
 ; in BGB in 2 replay(s) of the organic corpus, modes 11 (roms/jp_rev_a/experiments/l3_names/)
 Src_27_76F0_Tbl539D_34::
     INCBIN "data/bank_27/Src_27_76F0_Tbl539D_34.bin" ; $76F0, 288 bytes
@@ -534,9 +534,9 @@ Src_27_76F0_Tbl539D_34::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 37 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: no
+; C: target 37 of the {lo,hi,bank} table 04:5391; extent not known: runs to the next pointer or asset. L3 pass: no
 ; organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: target 37 of the stamp-
-; category table 04:539D (Stamp_CatMapSrcTbl)
+; category table 04:5391 (Stamp_CatMapSrcTbl)
 Src_27_7810_Tbl539D_37::
     INCBIN "data/bank_27/Src_27_7810_Tbl539D_37.bin" ; $7810, 288 bytes
 

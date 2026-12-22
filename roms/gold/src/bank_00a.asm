@@ -3239,7 +3239,7 @@ Cam_DispatchEffect::
 ; Shown on: mode $14 state $01, mode $14 state $08
 ; Address taken by: Cam_DispatchEffect
 ; ================================================================================================================
-; C: 96 entries; index = 06:60DB byte | D7EB (0/$20/$40)
+; C: 96 entries; index = 06:60DE byte | D7EB (0/$20/$40)
 Cam_EffectJumpTbl::
     dw Fx00_Copy
     dw Fx01_MirrorRtoL
@@ -3352,7 +3352,7 @@ Cam_EffectJumpTbl::
 ; ================================================================================================================
 ; C: plain copy of the photo; reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 00; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx00_CopyRows_A100toC000
+; selected by the game (06:60DE); was Fx00_CopyRows_A100toC000
 Fx00_Copy::
     ld hl, $a100                                  ; $54DA
     ld de, wPhotoImage                            ; $54DD
@@ -3376,7 +3376,7 @@ Fx00_Copy::
 ; ================================================================================================================
 ; C: left half of the picture = right half of the photo mirrored; reads x 64-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 01;22; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx01_MirrorCopy_A180toC080
+; selected by the game (06:60DE); was Fx01_MirrorCopy_A180toC080
 Fx01_MirrorRtoL::
     ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $54E6
@@ -3462,7 +3462,7 @@ jr_00a_5521:
 ; ================================================================================================================
 ; C: right half of the picture = left half of the photo mirrored; reads x 0-63, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 02;21; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx02_MirrorCopy_A100toC000
+; selected by the game (06:60DE); was Fx02_MirrorCopy_A100toC000
 Fx02_MirrorLtoR::
     ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a100                                  ; $552E
@@ -3549,7 +3549,7 @@ jr_00a_5569:
 ; ================================================================================================================
 ; C: top half of the picture = bottom half of the photo flipped upside down; reads x 0-127, y 56-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 03;44; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx03_Copy_A800toC60E
+; selected by the game (06:60DE); was Fx03_Copy_A800toC60E
 Fx03_MirrorBtoT::
     ; From the photo at $A800 (tile row 7, column 0, line 0) to `wPhotoImage` + $60E (tile row 6, column 0, line 7).
     ld hl, $a800                                  ; $5577
@@ -3628,7 +3628,7 @@ jr_00a_55ac:
 ; ================================================================================================================
 ; C: bottom half of the picture = top half of the photo flipped upside down; reads x 0-127, y 0-55; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 04;43; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx04_Copy_A100toC000
+; selected by the game (06:60DE); was Fx04_Copy_A100toC000
 Fx04_MirrorTtoB::
     ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a100                                  ; $55BA
@@ -3707,7 +3707,7 @@ jr_00a_55ef:
 ; ================================================================================================================
 ; C: the middle band of the photo stretched to double height; reads x 0-127, y 24-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 05; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx05_Copy_A400toC000
+; selected by the game (06:60DE); was Fx05_Copy_A400toC000
 Fx05_StretchV2x::
     ; From the photo at $A400 (tile row 3, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a400                                  ; $55FD
@@ -3803,7 +3803,7 @@ jr_00a_5648:
 ; ================================================================================================================
 ; C: the middle columns of the photo stretched to double width; reads x 32-95, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 06; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx06_Copy_A140toC000
+; selected by the game (06:60DE); was Fx06_Copy_A140toC000
 Fx06_StretchH2x::
     ; From the photo at $A140 (tile row 0, column 4, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a140                                  ; $5651
@@ -3881,7 +3881,7 @@ jr_00a_5689:
 ; ================================================================================================================
 ; C: the centre of the photo magnified x2 (both axes); reads x 32-95, y 24-79; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 07; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx07_Copy_A440toC000
+; selected by the game (06:60DE); was Fx07_Copy_A440toC000
 Fx07_Zoom2x::
     ld hl, $a440                                  ; $5695
     ld de, wPhotoImage                            ; $5698
@@ -4063,7 +4063,7 @@ jr_00a_572d:
 ; ================================================================================================================
 ; C: the photo reduced to half size (every second pixel and row) and tiled 2 x 2; reads x 0-126, y 0-110; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 08; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx08_Reduce79_A100toC000
+; selected by the game (06:60DE); was Fx08_Reduce79_A100toC000
 Fx08_Reduce2xTile2x2::
     ld hl, $a100                                  ; $573C
     ld de, wPhotoImage                            ; $573F
@@ -4401,7 +4401,7 @@ Fx0C_Reduce2xQuadBR::
 ; ================================================================================================================
 ; C: copy of part of the photo (LeftHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-63, y
 ; 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0D; scratch
-; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
+; FF8A-FF8D loops; never selected by the game (06:60DE does not produce ...
 Fx0D_CopyLeftHalf::
     ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $0 (tile row 0, column 0, line 0).
     ld hl, $a100                                  ; $5853
@@ -4460,7 +4460,7 @@ jr_00a_589a:
 ; ================================================================================================================
 ; C: copy of part of the photo (RightHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 64-127, y
 ; 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0E; scratch
-; FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx0E_CopyRightHalf::
     ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $58AA
@@ -4517,7 +4517,7 @@ jr_00a_58f1:
 ; ================================================================================================================
 ; C: copy of part of the photo (TopHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 0-55; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 0F; scratch
-; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
+; FF8A-FF8D loops; never selected by the game (06:60DE does not produce ...
 Fx0F_CopyTopHalf::
     ld hl, $a100                                  ; $5900
     ld de, wPhotoImage                            ; $5903
@@ -4542,7 +4542,7 @@ Fx0F_CopyTopHalf::
 ; ================================================================================================================
 ; C: copy of part of the photo (BottomHalf) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 56-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 10; scratch
-; FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx10_CopyBottomHalf::
     ld hl, $a800                                  ; $590C
     ld de, wEffRegionRow7                         ; $590F
@@ -4565,7 +4565,7 @@ Fx10_CopyBottomHalf::
 ; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL) (112 of 224 tiles; the rest of the buffer is left alone); reads x 0-127,
 ; y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 11;
-; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx11_CopyQuads_TR_BL::
     ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $5918
@@ -4631,7 +4631,7 @@ jr_00a_5964:
 ; ================================================================================================================
 ; C: copy of part of the photo (Quads TR BL BR) (168 of 224 tiles; the rest of the buffer is left alone); reads x
 ; 0-127, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 12;
-; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx12_CopyQuads_TR_BL_BR::
     ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $80 (tile row 0, column 8, line 0).
     ld hl, $a180                                  ; $59A1
@@ -4673,7 +4673,7 @@ jr_00a_59ab:
 ; ================================================================================================================
 ; C: copy of part of the photo (Top10Rows) (160 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 0-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 13; scratch
-; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
+; FF8A-FF8D loops; never selected by the game (06:60DE does not produce ...
 Fx13_CopyTop10Rows::
     ld hl, $a100                                  ; $59E9
     ld de, wPhotoImage                            ; $59EC
@@ -4697,7 +4697,7 @@ Fx13_CopyTop10Rows::
 ; ================================================================================================================
 ; C: copy of part of the photo (Bottom4Rows) (64 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 80-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 14; scratch
-; FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx14_CopyBottom4Rows::
     ld hl, $ab00                                  ; $59F5
     ld de, wEffRegionRow10                        ; $59F8
@@ -4721,7 +4721,7 @@ Fx14_CopyBottom4Rows::
 ; ================================================================================================================
 ; C: copy of part of the photo (Top4Rows) (64 of 224 tiles; the rest of the buffer is left alone); reads x 0-127, y
 ; 0-31; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 15; scratch
-; FF8A-FF8D loops; never selected by the game (06:60DB does not produce ...
+; FF8A-FF8D loops; never selected by the game (06:60DE does not produce ...
 Fx15_CopyTop4Rows::
     ld hl, $a100                                  ; $5A01
     ld de, wPhotoImage                            ; $5A04
@@ -4745,7 +4745,7 @@ Fx15_CopyTop4Rows::
 ; ================================================================================================================
 ; C: copy of part of the photo (Bottom10Rows) (160 of 224 tiles; the rest of the buffer is left alone); reads x 0-127,
 ; y 32-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 16;
-; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx16_CopyBottom10Rows::
     ld hl, $a500                                  ; $5A0D
     ld de, wEffRegionRow4                         ; $5A10
@@ -4770,7 +4770,7 @@ Fx16_CopyBottom10Rows::
 ; ================================================================================================================
 ; C: copy of part of the photo (Window) (80 of 224 tiles; the rest of the buffer is left alone); reads x 24-103, y
 ; 24-87; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 17; scratch
-; FF8A-FF8D loops; selected by the game (06:60DB); was Fx17_Copy_A430toC330
+; FF8A-FF8D loops; selected by the game (06:60DE); was Fx17_Copy_A430toC330
 Fx17_CopyWindow::
     ; From the photo at $A430 (tile row 3, column 3, line 0).
     ld hl, $a430                                  ; $5A19
@@ -4827,7 +4827,7 @@ jr_00a_5a60:
 ; ================================================================================================================
 ; C: copy of part of the photo (QuadBR) (56 of 224 tiles; the rest of the buffer is left alone); reads x 64-127, y
 ; 56-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 18; scratch
-; FF8A-FF8D loops; selected by the game (06:60DB); was Fx18_Copy_A880toC780
+; FF8A-FF8D loops; selected by the game (06:60DE); was Fx18_Copy_A880toC780
 Fx18_CopyQuadBR::
     ; From the photo at $A880 (tile row 7, column 8, line 0).
     ld hl, $a880                                  ; $5A70
@@ -4952,7 +4952,7 @@ Fx1F_Nop::
 ; ================================================================================================================
 ; C: the photo flipped left-right; reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 20; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx20_MirrorCopy_A100toC0F0
+; selected by the game (06:60DE); was Fx20_MirrorCopy_A100toC0F0
 Fx20_FlipH::
     ld hl, $a100                                  ; $5ABD
     ld de, wPhotoImage + $f0                      ; $5AC0
@@ -5295,7 +5295,7 @@ jr_00a_5bc7:
 ; ================================================================================================================
 ; C: the middle band of the photo stretched to double height; = slot 05 applied to the photo flipped left-right; reads
 ; x 0-127, y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s)
-; 25; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; 25; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx25_StretchV2x_OnFlipH::
     ; From the photo at $A400 (tile row 3, column 0, line 0) to `wPhotoImage` + $F0 (tile row 0, column 15, line 0).
     ld hl, $a400                                  ; $5BD5
@@ -7166,7 +7166,7 @@ Fx3F_Nop::
 ; ================================================================================================================
 ; C: the photo flipped upside down; reads x 0-127, y 0-111; BGB hook run
 ; (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 40; scratch FF8A-FF8D loops;
-; selected by the game (06:60DB); was Fx40_Copy_A100toCD0E
+; selected by the game (06:60DE); was Fx40_Copy_A100toCD0E
 Fx40_FlipV::
     ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $61B2
@@ -7287,7 +7287,7 @@ jr_00a_620d:
 ; ================================================================================================================
 ; C: left half of the picture = right half of the photo mirrored; = slot 01 applied to the photo flipped upside down;
 ; reads x 64-127, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
-; slot(s) 41; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; slot(s) 41; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx41_MirrorRtoL_OnFlipV::
     ; From the photo at $A180 (tile row 0, column 8, line 0) to `wPhotoImage` + $D8E (tile row 13, column 8, line 7).
     ld hl, $a180                                  ; $621B
@@ -7381,7 +7381,7 @@ jr_00a_625c:
 ; ================================================================================================================
 ; C: right half of the picture = left half of the photo mirrored; = slot 02 applied to the photo flipped upside down;
 ; reads x 0-63, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
-; slot(s) 42; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; slot(s) 42; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx42_MirrorLtoR_OnFlipV::
     ; From the photo at $A100 (tile row 0, column 0, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a100                                  ; $6269
@@ -7476,7 +7476,7 @@ jr_00a_62aa:
 ; ================================================================================================================
 ; C: the middle band of the photo stretched to double height; = slot 05 with its picture flipped upside down; reads x
 ; 0-127, y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 45;
-; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx45_StretchV2x_FlipV::
     ; From the photo at $A400 (tile row 3, column 0, line 0) to `wPhotoImage` + $D0C (tile row 13, column 0, line 6).
     ld hl, $a400                                  ; $62B8
@@ -7581,7 +7581,7 @@ jr_00a_630d:
 ; ================================================================================================================
 ; C: the middle columns of the photo stretched to double width; = slot 06 applied to the photo flipped upside down;
 ; reads x 32-95, y 0-111; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table
-; slot(s) 46; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; slot(s) 46; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx46_StretchH2x_OnFlipV::
     ; From the photo at $A140 (tile row 0, column 4, line 0) to `wPhotoImage` + $D0E (tile row 13, column 0, line 7).
     ld hl, $a140                                  ; $6318
@@ -7674,7 +7674,7 @@ jr_00a_635e:
 ; ================================================================================================================
 ; C: the centre of the photo magnified x2 (both axes); = slot 07 with its picture flipped upside down; reads x 32-95,
 ; y 24-79; BGB hook run (roms/jp_rev_a/experiments/effect_slots/effect_slots_bgb.csv); effect table slot(s) 47;
-; scratch FF8A-FF8D loops; selected by the game (06:60DB); was ...
+; scratch FF8A-FF8D loops; selected by the game (06:60DE); was ...
 Fx47_Zoom2x_FlipV::
     ld hl, $a440                                  ; $636A
     ld de, wPhotoImage + $d0c                     ; $636D
@@ -9961,8 +9961,9 @@ Cam_CalibSanityCheck_HexDigitWrite::
 ; -- cross-references, generated from the code --
 ; Called by: Cam_CalibSanityCheck_HexDigitWrite
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: writes the nibble in A at HL as a tile id with a plain write (LCD off); the tail of
+; Cam_CalibSanityCheck_HexDigitWrite. Renamed: was _hi, which named the writer, not the nibble. from the previous .sym
+; (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs ...
 Cam_CalibSanityCheck_NibbleToTileLcdOff::
     ld [hl+], a                                   ; $6B61
     ret                                           ; $6B62
@@ -9996,8 +9997,9 @@ Cam_CalibSanityCheck_ByteToTiles::
 ; Called by: Cam_CalibSanityCheck, Cam_CalibSanityCheck_ByteToTiles
 ; Calls: Vram_WriteByteSafe
 ; ================================================================================================================
-; C: from the previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the
-; organic runs of the core emulator (coverage/results/merged_state/cov.npz)
+; C: writes the nibble (or a sign tile) in A at HL with Vram_WriteByteSafe (LCD on). Renamed: was _lo. from the
+; previous .sym (camera / sensor code. L3 pass: not reached by the 206 BGB replays; executed in the organic runs of
+; the core emulator (coverage/results/merged_state/cov.npz)
 Cam_CalibSanityCheck_NibbleToTileSafe::
     call Vram_WriteByteSafe                       ; $6B6E
     inc hl                                        ; $6B71
@@ -10403,7 +10405,8 @@ Cam_DitherRamp_ParamsB::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: from the previous .sym (camera / sensor code; L3 unref: no routine of this build names it; bytes equal to us_eu
-; 0A:7CA0; evidence I: the Japanese label Cam_DitherRamp_ParamsUnused (0A:7CA0) is I; non-use cannot be proven
+; 0A:7CA0; evidence I: the Japanese label Cam_DitherRamp_ParamsUnused (0A:7CA0) is I; non-use cannot be proven, so the
+; tag stays I
 Cam_DitherRamp_ParamsUnused::
     db $87, $98, $b7, $ff, $88, $98, $b6, $ff, $89, $97, $b3, $ff, $8a, $97, $b0, $fa
     db $8b, $97, $ae, $f0, $8c, $96, $ab, $e6, $8d, $96, $aa, $dc, $8e, $96, $a4, $d4
@@ -10500,7 +10503,7 @@ Cam_FarStub_MainDispatch::
 ; Called by: Shoot_SetupCapture
 ; Calls: Cam_DispatchEffect
 ; ================================================================================================================
-; C: far call target of 06:781F
+; C: far call target of 06:7823
 Cam_FarStub_DispatchEffect::
     call Cam_DispatchEffect                       ; $7CFE
     jp Far_Call_Return                            ; $7D01

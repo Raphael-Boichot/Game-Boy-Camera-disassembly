@@ -24,9 +24,9 @@ Bank pictures of the unresolved data: `sym_unconclusive_banks/bank_BB.png` (ever
 | arrow drawing | 0 | 0 | which cursor / arrow each routine draws |
 | dead code | 0 | 0 | whether the code or data is unused, or for a TCRF graphic the check of the match |
 
-Not counted above: 95 rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C for the four ball-head frames) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.
+Not counted above: 102 rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C for the four ball-head frames) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.
 
-## settled as unused, final I (95)
+## settled as unused, final I (102)
 
 _Why not doubtful:_ the name and the kind are not in question and no reader can exist; nothing more can be learnt about them.
 
@@ -58,6 +58,9 @@ _Why not doubtful:_ the name and the kind are not in question and no reader can 
 | 00:0762 | `Unused_Vram_AndByteSafe` | 17 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 00:0773 | `Unused_Vram_ReadByteSafe` | 14 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 00:0781 | `Unused_Vram_CopyViaVBlank` | 107 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
+| 00:1C2F | `Unused_Prn_QueueBreak` | 13 | dead code | one of the 45 dead roots: only the dead routine Prn_SendBreak_Dead calls it; no organic run executes it (docs §13.6) |
+| 00:1C56 | `Unused_Prn_Ret` | 1 | dead code | one of the 45 dead roots: no call, jump or table word reaches it (0 unresolved indirect jumps in the trace); no organic run executes it (docs §13.6) |
+| 00:2E82 | `Unused_Delay_BC` | 6 | dead code | one of the 45 dead roots: no call, jump or table word reaches it (0 unresolved indirect jumps in the trace); no organic run executes it (docs §13.6) |
 | 00:2E88 | `Unused_Str_MainPass` | 10 | dead code | no load of its address in the trace, which has 0 unresolved indirect jumps (README 1.3, L2) |
 | 02:46E6 | `Unused_Photo_SaveReceived_Far_Stray46E6` | 3 | dead code | no pointer targets it, 0 unresolved indirect jumps; BGB link exchange with logging watchpoints: 0 reads and 0 executions while the jp before it ran twice |
 | 04:4D09 | `Unused_Mode0F_State09_EraseOne_Tbl4D09` | 18 | dead code | no instruction loads an address in 04:4D09-4D1A, 0 unresolved indirect jumps; BGB replay of erase-one-photo: 0 reads, control watchpoint 12 hits |
@@ -75,6 +78,8 @@ _Why not doubtful:_ the name and the kind are not in question and no reader can 
 | 07:4BE4 | `Unused_Link_WriteHexNibble` | 6 | dead code | part of the UNREFERENCED component 07:4BC3-4BE9 (roms/jp_rev_a/assets/reach_components_jp.csv); called only from it |
 | 07:4BEA | `Unused_Link_SumSlotBuffer` | 30 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv and the trace has 0 unresolved indirect jumps |
 | 07:503D | `Unused_LinkPick_LoadPhotoIndexB` | 3 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv and the trace has 0 unresolved indirect jumps |
+| 09:6D00 | `Unused_Run_Sub16` | 18 | dead code | one of the 45 dead roots: no call, jump or table word reaches it (0 unresolved indirect jumps in the trace); no organic run executes it (docs §13.6) |
+| 09:721D | `Unused_Run_LoadCharacterGraphicsD` | 34 | dead code | one of the 45 dead roots: no call, jump or table word reaches it (0 unresolved indirect jumps in the trace); no organic run executes it (docs §13.6) |
 | 0A:4C53 | `Unused_Cam_PixelTest_Bit3Count` | 25 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 0A:7CE6 | `Unused_Cam_FarStub_GainProbe` | 6 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 0A:7CEC | `Unused_Cam_FarStub_FactoryMeasure1` | 6 | dead code | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
@@ -82,9 +87,11 @@ _Why not doubtful:_ the name and the kind are not in question and no reader can 
 | 1F:46DD | `Unused_Sfx1_Init_46DD` | 8 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv; no sound-effect table lists it |
 | 1F:4A61 | `Unused_Sfx1_Step_4A61` | 8 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv; no sound-effect table lists it |
 | 1F:4FBC | `Unused_Snd_SetFreeze` | 6 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv and the trace has 0 unresolved indirect jumps |
+| 1F:524B | `Unused_Snd_Sfx_LoadNR2x` | 7 | dead code | one of the 45 dead roots: no call, jump or table word reaches it (0 unresolved indirect jumps in the trace); no organic run executes it (docs §13.6) |
 | 1F:53B9 | `Unused_Snd_SongPan_Load` | 46 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv and the trace has 0 unresolved indirect jumps |
 | 1F:53E7 | `Unused_Snd_Pan_Step` | 40 | dead code | UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv and the trace has 0 unresolved indirect jumps |
 | 1F:5743 | `Unused_Snd_Vib_Tail` | 46 | dead code | dead tail after an unconditional jr (UNREFERENCED in roms/jp_rev_a/assets/reach_components_jp.csv) |
+| 1F:7FF3 | `Unused_Snd_StopEntry` | 3 | dead code | one of the 45 dead roots: no call, jump or table word reaches it (0 unresolved indirect jumps in the trace); no organic run executes it (docs §13.6) |
 | 00:0367 | `Reti_Unused` | 30 | inferred | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 00:10AC | `Snd_UiEffect_Dead` | 36 | inferred | no call, jump or table word reaches it and the code before it does not fall into it (the trace has 0 unresolved indirect jumps); never executed in the L3 pass  (206 organic BGB replays, the BGB scenarios, the core organic runs): roms/jp_rev_a/experiments/l3_names/ |
 | 00:10D0 | `Snd_UiEffect_Table` | 48 | inferred | read only by Snd_UiEffect_Dead, which nothing calls; 0 reads in the L3 pass  (roms/jp_rev_a/experiments/l3_names/) |

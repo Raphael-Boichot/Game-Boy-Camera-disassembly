@@ -2404,7 +2404,7 @@ Mode08_State02_PlanetOpen_Tbl49D1::
 ; Takes the address of: hStatShadow
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
-; C: owner card (far 02:5054); C: the routine is executed in this build's coverage run and at most a quarter of its
+; C: owner card (far 02:50BA); C: the routine is executed in this build's coverage run and at most a quarter of its
 ; Japanese instructions are unpaired
 Mode08_State03_CardInit::
     ; Display, palettes, scroll.
@@ -2680,7 +2680,7 @@ Mode08_State0A_EditBloodType::
 ; Writes: hFarcallAArg
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
-; C: far 02:4BF4; then state 3
+; C: far 02:4C0B; then state 3
 Mode08_State0B_SaveOwner::
     screen_off                                    ; $4BC8
     ldh [hFarcallAArg], a                         ; $4BCE
@@ -2698,7 +2698,7 @@ Mode08_State0B_SaveOwner::
 ; Writes: hFarcallAArg, hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; Listed in: Mode08_StateTable
 ; ================================================================================================================
-; C: far 02:503F; draws the counters
+; C: far 02:50A5; draws the counters
 Mode08_State0C_RecordInit::
     ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_OBJ16 | LCDCF_OBJON | LCDCF_BGON ; $4BDE
@@ -3677,7 +3677,7 @@ jr_009_522b:
 ; Address taken by: Mode08_State18_CreditsDancingMan
 ; ================================================================================================================
 ; C: 4 records {lo,hi,bank,duration=8}: frames of the dance of Kentaro Nishimura (credited CORDINATOR (sic) and SOUND
-; COMPOSER; the 'Miyamoto' attribution found on the web is an error) of the short credits (22:4500, 22:4970, 27:4000,
+; COMPOSER; the 'Miyamoto' attribution found on the web is an error) of the short credits (22:4500, 22:4970, 27:4C00,
 ; 22:4970; 0x470 bytes each) used by Mode08_State17_CreditsDancingMan; ...
 Credits_NishimuraDanceFrameTbl::
     dwb Gfx_22_4500_CreditsNishimuraDanceFrame00
@@ -3740,7 +3740,7 @@ jr_009_5251:
 ; Shown on: mode $08 state $18
 ; Address taken by: Credits_NextDancingFrame
 ; ================================================================================================================
-; C: 5 records {lo,hi,bank}: BG maps of the Nishimura dance screen (26:5E80, 25:6860, 26:7500, 26:7740, 26:7980; 0x240
+; C: 5 records {lo,hi,bank}: BG maps of the Nishimura dance screen (26:5C40, 25:6620, 26:7080, 26:72C0, 26:7500; 0x240
 ; bytes each) cycled by Credits_NextDancingFrame; L3 same: the readers here (Credits_NextDancingFrame) are the readers
 ; of the same name in the Japanese listing; bytes equal to us_eu ...
 Credits_NishimuraDanceMapTbl::
@@ -3948,13 +3948,13 @@ UserMap_DecoLimitTbl::
 
 ; ================================================================================================================
 ; UserMap_DrawCursor
-; The planet map of the owner screens (mode $08): Sprite $6F/$71 at table 09:5293.
+; The planet map of the owner screens (mode $08): Sprite $6F/$71 at table 09:5386.
 ; -- cross-references, generated from the code --
 ; Called by: UserMap_DrawSprites
 ; Calls: Oam_AddMeta_B02_52D4
 ; Reads: hFrameCounter, wChoice4Cursor
 ; ================================================================================================================
-; C: sprite $6F/$71 at table 09:5293
+; C: sprite $6F/$71 at table 09:5386
 UserMap_DrawCursor::
     ; The place of the planet; two pictures, 4 frames each.
     ld a, [wChoice4Cursor]                        ; $5360
@@ -4299,7 +4299,7 @@ HiScore_DrawTallDigit::
 
 ; ================================================================================================================
 ; Kb_LoadGlyphSetA
-; On-screen keyboard of the owner card editor (mode $08): Loads glyph list A (09:53D3) to $8800 with
+; On-screen keyboard of the owner card editor (mode $08): Loads glyph list A (09:54C6) to $8800 with
 ; Kb_LoadGlyphList.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press_GlyphSetA, Kb_Page1_PressSex_ToPage0, Mode08_State06_EditorInit
@@ -4339,7 +4339,7 @@ Kb_GlyphListA::
 
 ; ================================================================================================================
 ; Kb_LoadGlyphSetB
-; On-screen keyboard of the owner card editor (mode $08): Loads glyph list B (09:53F5) to $8800 with
+; On-screen keyboard of the owner card editor (mode $08): Loads glyph list B (09:54DE) to $8800 with
 ; Kb_LoadGlyphList.
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press_GlyphSetB
@@ -4379,7 +4379,7 @@ Kb_GlyphListB::
 
 ; ================================================================================================================
 ; Unused_Kb_LoadGlyphSetC
-; On-screen keyboard of the owner card editor (mode $08): Loads glyph list C (09:5417) to $8800 with
+; On-screen keyboard of the owner card editor (mode $08): Loads glyph list C (09:54F6) to $8800 with
 ; Kb_LoadGlyphList.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -4420,13 +4420,13 @@ Kb_GlyphListC::
 ; Kb_LoadGlyphList
 ; On-screen keyboard of the owner card editor (mode $08): List in HL: entry n,g = n glyphs from slot g; entry
 ; $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from 2A:$4000 + 32 x slot copied to DE; lists A / B / C
-; at 09:53D3 / 53F5 / 5417.
+; at 09:54C6 / 54DE / 54F6.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Kb_LoadGlyphSetA, Kb_LoadGlyphSetB, Unused_Kb_LoadGlyphSetC
 ; Calls: Kb_GlyphOffset, Vram_CopyFromBank
 ; ================================================================================================================
 ; C: list in HL: entry n,g = n glyphs from slot g; entry $80+n,g = n copies of slot g; 0 ends; each glyph = 32 B from
-; 2A:$4000 + 32 x slot copied to DE; lists A / B / C at 09:53D3 / 53F5 / 5417
+; 2A:$4000 + 32 x slot copied to DE; lists A / B / C at 09:54C6 / 54DE / 54F6
 Kb_LoadGlyphList::
     ; 0 ends the list.
     ld a, [hl+]                                   ; $5503
@@ -4492,14 +4492,14 @@ Kb_GlyphOffset::
 ; Kb_FindCharInList
 ; On-screen keyboard of the owner card editor (mode $08): A = key index ($DA3C), HL = one of the three glyph lists
 ; Kb_GlyphListA/B/C (pairs {n, slot}, $80+n = n copies of the slot, 0 ends): returns the character code of the key
-; = slot + 1 (0 for the blank run, slot $FF); the only caller is Kb_Page0_Press (09:5BE9), which stores it in the
+; = slot + 1 (0 for the blank run, slot $FF); the only caller is Kb_Page0_Press (09:5CA0), which stores it in the
 ; name at $DA4D + $DA3B (C).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press
 ; ================================================================================================================
 ; C: A = key index ($DA3C), HL = one of the three glyph lists Kb_GlyphListA/B/C (pairs {n, slot}, $80+n = n copies of
 ; the slot, 0 ends): returns the character code of the key = slot + 1 (0 for the blank run, slot $FF); the only caller
-; is Kb_Page0_Press (09:5BE9), which stores it in the name at $DA4D + ...
+; is Kb_Page0_Press (09:5CA0), which stores it in the name at $DA4D + ...
 Kb_FindCharInList::
     ; C: the key, counted from 1.
     ld b, $00                                     ; $553E
@@ -4695,7 +4695,7 @@ jr_009_55bc:
 ; Calls: Vram_WriteByteSafe
 ; Reads: wOwnerGenderBlood
 ; ================================================================================================================
-; C: table 09:5509
+; C: table 09:55E8
 OwnerCard_DrawGender::
     ; The upper half of the sign.
     ld a, [wOwnerGenderBlood]                     ; $55CD
@@ -5068,7 +5068,7 @@ jr_009_56fb:
 ; Jumped to from: OwnerCard_DrawBirthNumber, OwnerCard_DrawDigits
 ; Calls: OwnerCard_DrawDigitPair
 ; ================================================================================================================
-; C: non-zero number, shared by OwnerCard_DrawDigits (54A0) and OwnerCard_DrawBirthNumber (5555): loops B bytes at HL
+; C: non-zero number, shared by OwnerCard_DrawDigits (557F) and OwnerCard_DrawBirthNumber (5634): loops B bytes at HL
 ; through OwnerCard_DrawDigitPair (branch target; code read)
 OwnerCard_DrawNumber_NonZero::
     ld a, [hl+]                                   ; $5711
@@ -5181,7 +5181,7 @@ Kb_Page0_Draw::
 ; Address taken by: Kb_Page0_Draw
 ; ================================================================================================================
 ; C: 80 key highlight positions {y, x} (y = 3C, 4C, 5C, 6C, 7C; x from 08 to 90, then 70 / 88 repeated for the wide
-; keys), entry n for the key index $DA3C = n; Kb_DrawKeyHighlight (09:58C2) loads C = y, B = x and draws the blinking
+; keys), entry n for the key index $DA3C = n; Kb_DrawKeyHighlight (09:5985) loads C = y, B = x and draws the blinking
 ; marker $A3 with Oam_AddMeta_B02_5272 when $FFC8 & $0F >= 4 (C). ...
 Kb_Page0_Draw_Tbl5764::
     db $3c, $08, $3c, $10, $3c, $18, $3c, $20, $3c, $28, $4c, $08, $4c, $10, $4c, $18
@@ -5431,8 +5431,8 @@ Kb_DrawCursor_Tbl5906::
 ; Address taken by: Kb_DrawCursor
 ; ================================================================================================================
 ; C: 8 x {y, x} cursor positions of page 4 (y = 29; x = 28, 30, 38, 40, 50, 58, 68, 70), indexed by $DA3B:
-; Kb_DrawCursor (09:57E1) uses it instead of Kb_DrawCursor_Tbl5827 when $DA3D = 4 (C); L3 owner: named after its
-; reader Kb_DrawCursor, which reads it here; bytes equal to us_eu 09:5912
+; Kb_DrawCursor (09:58C0) uses it instead of Kb_DrawCursor_Tbl5827 when $DA3D = 4 (C); L3 owner: named after its
+; reader Kb_DrawCursor, which reads it here; bytes equal to us_eu 09:59D5
 Kb_DrawCursor_Tbl5912::
     db $29, $38, $29, $40, $29, $50, $29, $58, $29, $68, $29, $70, $29, $78, $29, $80
 
@@ -5537,7 +5537,7 @@ jr_009_596f:
 ; Address taken by: Kb_TabAnimFrame
 ; ================================================================================================================
 ; C: 7 phases {frame 0/1, duration in frames}: 00/4, 00/4, 01/4, 00/3, 01/3, 00/2, 01/2 (accelerating blink);
-; Kb_TabAnimFrame (09:5881) advances the phase $DA41 + tab when its counter $DA3E + tab reaches the duration, 0 =
+; Kb_TabAnimFrame (09:5944) advances the phase $DA41 + tab when its counter $DA3E + tab reaches the duration, 0 =
 ; idle, wraps 7 -> 0, and returns the frame added to the tab meta id (C)
 Kb_TabAnimFrame_Tbl5977::
     db $00, $04, $00, $04, $01, $04, $00, $03, $01, $03, $00, $02, $01, $02
@@ -5576,12 +5576,12 @@ Kb_DrawKeyHighlight::
 
 ; ================================================================================================================
 ; Kb_Page0_Navigate
-; On-screen keyboard of the owner card editor (mode $08): Key map tables 09:58EA / 593B / 598B.
+; On-screen keyboard of the owner card editor (mode $08): Key map tables 09:59AD / 59FE / 5A4E.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State07_EditName
 ; Calls: Kb_NavigateGeneric
 ; ================================================================================================================
-; C: key map tables 09:58EA / 593B / 598B
+; C: key map tables 09:59AD / 59FE / 5A4E
 Kb_Page0_Navigate::
     ld bc, Kb_Page0_NavPosToIndexTbl              ; $59A0
     ld de, Kb_Page0_NavLimitsTbl                  ; $59A3
@@ -5973,7 +5973,7 @@ jr_009_5c5d:
 
 ; ================================================================================================================
 ; Kb_Page0_Press
-; On-screen keyboard of the owner card editor (mode $08): A on a key; handlers via table 09:5C0E.
+; On-screen keyboard of the owner card editor (mode $08): A on a key; handlers via table 09:5CC5.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State07_EditName
 ; Calls: Kb_FindCharInList, Kb_WriteNameChar
@@ -5981,7 +5981,7 @@ jr_009_5c5d:
 ; Writes: wKbCursor
 ; Takes the address of: wOwnerName
 ; ================================================================================================================
-; C: A on a key; handlers via table 09:5C0E; C: the routine is executed in this build's coverage run and at most a
+; C: A on a key; handlers via table 09:5CC5; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Kb_Page0_Press::
     ldh a, [hKeysNew]                             ; $5C68
@@ -6048,9 +6048,9 @@ Kb_Page0_Press::
 ; Shown on: mode $08 state $07
 ; Address taken by: Kb_Page0_Press
 ; ================================================================================================================
-; C: 3 pointers to Kb_GlyphListA / B / C (09:53D3, 53F5, 5417) indexed by the page $DA3D (0-2); Kb_Page0_Press passes
+; C: 3 pointers to Kb_GlyphListA / B / C (09:54C6, 54DE, 54F6) indexed by the page $DA3D (0-2); Kb_Page0_Press passes
 ; the selected list to Kb_FindCharInList (C); L3 owner: named after its reader Kb_Page0_Press, which reads it here;
-; bytes equal to us_eu 09:5CC5
+; bytes equal to us_eu 09:5D6F
 Kb_Page0_Press_PtrTbl5CC5::
     dw Kb_GlyphListA
     dw Kb_GlyphListB
@@ -6183,7 +6183,7 @@ Unused_Kb_Page0_Press_Dakuten::
 ; Address taken by: Unused_Kb_Page0_Press_Dakuten
 ; ================================================================================================================
 ; C: voiced-mark map of the key $30: records {first code, count, new first code} ended by $FF: 06/0F/33, 1A/05/42,
-; 58/01/86, 5B/0F/88, 6F/05/97. Kb_Page0_Press jumps to 09:5C77 for the key $30, loads this table and, for the
+; 58/01/86, 5B/0F/88, 6F/05/97. Kb_Page0_Press jumps to 09:5D21 for the key $30, loads this table and, for the
 ; character before the cursor, adds (code - first) to the new first code when the ...
 Kb_DakutenMapTbl::
     PUSHC kana
@@ -6220,7 +6220,7 @@ Unused_Kb_Page0_Press_Handakuten::
 ; ================================================================================================================
 ; C: semi-voiced-mark map of the key $31: records {first code, count, new first code} ended by $FF: 1A/05/47 and
 ; 6F/05/9C, i.e. the 5 h-row codes of hiragana (ha = 1A) and of katakana (ha = 6F) to the p row; same routine as
-; Kb_DakutenMapTbl (09:5C9A) (C; the kana reading is I)
+; Kb_DakutenMapTbl (09:5D44) (C; the kana reading is I)
 Kb_HandakutenMapTbl::
     PUSHC kana
     db "は", 5, "ぱ"
@@ -6943,9 +6943,9 @@ Mode21_RunRunRun::
 ; Data: 30 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: 15 states x 2 B (09:5FE7-6005); a false auto label at 6000 (from the "ld hl,$6000" of the owner-name glyph
-; loaders, which points into bank 2A) was removed; L3 dispatch: Mode_Table entry $21 points to 09:606D, whose ld
-; a,[wState] / rst $18 is followed by this table; bytes equal to us_eu 09:6071
+; C: 15 states x 2 B (09:6071-608F); a false auto label at 6000 (from the "ld hl,$6000" of the owner-name glyph
+; loaders, which points into bank 2A) was removed; L3 dispatch: Mode_Table entry $21 points to 09:60EC, whose ld
+; a,[wState] / rst $18 is followed by this table; bytes equal to us_eu 09:60FB
 Mode21_StateTable::
     dw Mode21_State00_Init
     dw Mode21_State01_PickCharacter
@@ -7871,14 +7871,14 @@ jr_009_65dd:
 
 ; ================================================================================================================
 ; Run_DrawPodiumPlayer
-; RUN! RUN! RUN! (mode $21): Tables 09:6596.
+; RUN! RUN! RUN! (mode $21): Tables 09:6619.
 ; -- cross-references, generated from the code --
 ; Called by: Run_PodiumSetup
 ; Reads: wRunState
 ; Writes: wRunPlayerAnimCounter, wRunPlayerJumpHeight, wRunPlayerPos, wRunPlayerPose, wRunPlayerTickStep,
 ;     wRunState
 ; ================================================================================================================
-; C: tables 09:6596
+; C: tables 09:6619
 Run_DrawPodiumPlayer::
     ; 4 bytes per place: X, height, pose, state.
     ld a, [wRunState + $d]                        ; $65EA
@@ -8233,12 +8233,12 @@ Mode21_State0E_Leave::
 
 ; ================================================================================================================
 ; Run_ClearRaceState
-; RUN! RUN! RUN! (mode $21): Copies 72 B from 09:66E1 to $D000.
+; RUN! RUN! RUN! (mode $21): Copies 72 B from 09:6764 to $D000.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State03_RaceSetup
 ; Takes the address of: wRunPlayerPos
 ; ================================================================================================================
-; C: copies 72 B from 09:66E1 to $D000
+; C: copies 72 B from 09:6764 to $D000
 Run_ClearRaceState::
     ld hl, Run_InitialStateTbl                    ; $6755
     ld de, wRunPlayerPos                          ; $6758
@@ -8519,7 +8519,7 @@ jr_009_68cd:
 ; Address taken by: Run_PlayerAirB
 ; ================================================================================================================
 ; C: 32 bytes indexed by $D007 (0-31): 12 12 12 12 11 11 10 10 0F 0F 0E 0E 0D 0D 0C 0C 0B 0B 0A 0A 09 09 08 08 07 06
-; 05 04 03 02 01 00; Run_PlayerAirB (09:6830, state >= $0C) adds the entry to $D007 while the jump button is held and
+; 05 04 03 02 01 00; Run_PlayerAirB (09:68B3, state >= $0C) adds the entry to $D007 while the jump button is held and
 ; subtracts 2 otherwise (C). The last 6 bytes (05 04 03 02 01 00) used to ...
 Run_PlayerAirB_Tbl68DD::
     db $12, $12, $12, $12, $11, $11, $10, $10, $0f, $0f, $0e, $0e, $0d, $0d, $0c, $0c
@@ -8750,13 +8750,13 @@ Run_PlayerLanding_Tbl69F1::
 
 ; ================================================================================================================
 ; Run_UpdateChick
-; RUN! RUN! RUN! (mode $21): Table 69AB (3 px/frame) or 69B7 (5 px/frame).
+; RUN! RUN! RUN! (mode $21): Table 6A2E (3 px/frame) or 6A3A (5 px/frame).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Reads: wRunChickState, wRunRaceCounter
 ; Writes: wRunChickSpeed
 ; ================================================================================================================
-; C: table 69AB (3 px/frame) or 69B7 (5 px/frame)
+; C: table 6A2E (3 px/frame) or 6A3A (5 px/frame)
 Run_UpdateChick::
     ; Every fourth race the chick is fast.
     ld hl, Run_ChickPathTblSlow                   ; $6A11
@@ -8806,13 +8806,13 @@ Run_ChickPathTblFast::
 
 ; ================================================================================================================
 ; Run_UpdateMole
-; RUN! RUN! RUN! (mode $21): Table 69DF (4 px) or 69E3 (5 px).
+; RUN! RUN! RUN! (mode $21): Table 6A62 (4 px) or 6A66 (5 px).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Reads: wRunMoleState, wRunPlayerLeads
 ; Writes: wRunMoleSpeed
 ; ================================================================================================================
-; C: table 69DF (4 px) or 69E3 (5 px)
+; C: table 6A62 (4 px) or 6A66 (5 px)
 Run_UpdateMole::
     ; The mole is fast once the player has led by enough.
     ld hl, Run_MolePathTblSlow                    ; $6A46
@@ -9516,13 +9516,13 @@ jr_009_6d1c:
 
 ; ================================================================================================================
 ; Run_Celebration
-; RUN! RUN! RUN! (mode $21): Requests $30 then $16; pose table 09:6CE1.
+; RUN! RUN! RUN! (mode $21): Requests $30 then $16; pose table 09:6D64.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Reads: wRunCelebrationStep, wRunPlayerPose
 ; Writes: wRunCelebrationStep, wRunCrownY
 ; ================================================================================================================
-; C: requests $30 then $16; pose table 09:6CE1
+; C: requests $30 then $16; pose table 09:6D64
 Run_Celebration::
     ld a, [wRunCelebrationStep]                   ; $6D24
     inc a                                         ; $6D27
@@ -9623,7 +9623,7 @@ jr_009_6d7e:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: 16-bit subtraction helper; evidence I: the name says it is unused / never loaded; non-use cannot be
-; proven
+; proven, so the tag stays I
 Unused_Run_Sub16::
     ; The low byte.
     ld a, [de]                                    ; $6D83
@@ -10048,13 +10048,13 @@ Run_DrawBackgroundScroll::
 
 ; ================================================================================================================
 ; Run_DrawHurdles
-; RUN! RUN! RUN! (mode $21): 12 hurdles from table 09:6F9B.
+; RUN! RUN! RUN! (mode $21): 12 hurdles from table 09:701E.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_DrawMeta, Run_OffscreenTest
 ; Takes the address of: wRunCameraPos, wRunState
 ; ================================================================================================================
-; C: 12 hurdles from table 09:6F9B
+; C: 12 hurdles from table 09:701E
 Run_DrawHurdles::
     ; 12 hurdles.
     ld hl, wRunState + $2c                        ; $6FE4
@@ -10317,7 +10317,7 @@ Run_DrawConfettiSprite::
 ; ================================================================================================================
 ; C: animation list {meta id, duration} (the pair 'FF, n' jumps to entry n): 49 04 4A 04 4B 04 4C 04 4D 04 4C 04 4B 04
 ; 4A 04 FF 00 / 4E 04 4F 04 50 04 51 04 52 04 51 04 50 04 4F 04 FF 09; passed in HL to Run_DrawMeta by
-; Run_DrawConfettiSprite (09:702E). It was named UserMap_AnimateDecoSprites_Gfx7049 ...
+; Run_DrawConfettiSprite (09:70B1). It was named UserMap_AnimateDecoSprites_Gfx7049 ...
 Run_DrawConfettiSprite_AnimTbl70CC::
     db $46, $04, $47, $04, $48, $04, $49, $04, $4a, $04, $49, $04, $48, $04, $47, $04
     db $ff, $00, $4b, $04, $4c, $04, $4d, $04, $4e, $04, $4f, $04, $4e, $04, $4d, $04
@@ -10779,14 +10779,14 @@ Run_LoadCharacterGraphicsC::
 
 ; ================================================================================================================
 ; Unused_Run_LoadCharacterGraphicsD
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206.
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7271.
 ; -- cross-references, generated from the code --
 ; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: UNREFERENCED: twin of 09:7206; L3 unref: no routine of this build names it; bytes equal to us_eu 09:7288;
-; evidence I: the name says it is unused / never loaded; non-use cannot be proven
+; I: UNREFERENCED: twin of 09:7271; L3 unref: no routine of this build names it; bytes equal to us_eu 09:72F3;
+; evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I
 Unused_Run_LoadCharacterGraphicsD::
     call Run_CharacterToGfxIndex                  ; $7288
     ldh [hFarcallAArg], a                         ; $728B
@@ -11130,7 +11130,7 @@ ResultScreen_Substate2_Exit::
 ; Calls: Mem_CopyFromBank
 ; Reads: wResultMsgId
 ; ================================================================================================================
-; C: message table 09:739E; 3 bytes per entry
+; C: message table 09:7407; 3 bytes per entry
 ResultScreen_LoadMessage::
     ; 3 bytes per message: address and bank.
     ld a, [wResultMsgId]                          ; $73E8

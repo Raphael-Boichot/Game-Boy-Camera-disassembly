@@ -19,7 +19,7 @@ Each line ends with `OK` when the build is byte-identical to the original (teste
 
 ## The ROMs, for everything else
 
-The ROM images are not in the repository and never will be. The analysis tools take them from your own copies, identified by their hashes; by default they look in `/root/work/roms/` under the short names below (`tools/setup_env.sh` puts them there), or in the file named by `GBCAM_ROM`.
+The ROM images are not in the repository and never will be. The analysis tools take them from your own copies, identified by their hashes; most take the path as an argument, and the others look in `/root/work/roms/` under the short names below (`tools/setup_env.sh` puts them there). The coverage core reads the file named by `GBCAM_ROM`.
 
 | Short name | ROM | MD5 | SHA-256 |
 |---|---|---|---|
@@ -86,7 +86,7 @@ A hit is fixed, or listed in `docs/prose_allow.csv` with its reason. A real limi
 * The project's emulator core draws the VIEW-screen band and one stamp slot wrongly (`docs/15_tcrf_and_unlocks.md`, §15.8): use BGB for every screenshot.
 * The core keeps one internal value across resets inside a process, so a batch of replays can differ from the same replays run one per process (docs §16.6, row 1).
 * BGB's camera sensor is a made-up picture that does not behave like a sensor (docs §18, "Where this comes from"): it reproduces the code path, not decisions that depend on the image.
-* The sensor recordings are in the repository as workbooks (`sensor/recordings/`); their raw logic-analyser captures (`.sal`) stay in the separate sensor repository.
+* The sensor recordings are in the repository as workbooks (`sensor/recordings/`); the raw logic-analyser captures (`.sal`) are beside them; the other files of that study stay in the separate sensor repository.
 * In this project's sandbox a linked BGB run (printer helper) needs `BGB_HF=-headless` and `PRN_SYNC3_PERIOD=0.002`, and no Xvfb or Wine process left over from an earlier run (docs §17.1).
 
 ## Where to read next

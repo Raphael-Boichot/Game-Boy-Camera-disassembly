@@ -322,7 +322,7 @@ jr_007_41c2:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: state := $12; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_Mode0E_GotoState12 (07:41C8) is I; non-use cannot be proven
+; Unused_Mode0E_GotoState12 (07:41C8) is I; non-use cannot be proven, so the tag stays I
 Unused_Mode0E_GotoState12::
     set_state STATE_0E_RESULT_PREPARE             ; $41C8
     ret                                           ; $41CD
@@ -689,7 +689,7 @@ jr_007_43b5:
 ; Writes: hFarcallAArg
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: far call 07:4C08 (photo choose dialog)
+; C: far call 07:4BC5 (photo choose dialog)
 Mode0E_State03_PickPhoto::
     ldh [hFarcallAArg], a                         ; $43CB
     farcall LinkPick_Far                          ; $43CD
@@ -892,7 +892,7 @@ jr_007_4574:
 ; ================================================================================================================
 ; C: progress bars; direction 1; ran only in mode 0E and state 07 on the initiator that receives (872 hits); FORCED
 ; run (tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with the link deadline
-; disabled (07:4ACE dec [hl] -> nop; without it every BGB-to-BGB run times ...
+; disabled (07:4A8B dec [hl] -> nop; without it every BGB-to-BGB run times ...
 Mode0E_State07_ExchangeBarsA::
     ; The bars move from right to left.
     ld a, $01                                     ; $4583
@@ -1306,7 +1306,7 @@ jr_007_4817:
 ; ================================================================================================================
 ; C: lnk_ready_tx := 1; ran only in mode 0E and state 0F (2 hits): wLnkReadyTx := 1 after the A of the confirmation
 ; dialog; FORCED run (tools/jp/bgb_link_rx.py): receiver-initiated link exchange between two BGB instances with the
-; link deadline disabled (07:4ACE dec [hl] -> nop; without it every ...
+; link deadline disabled (07:4A8B dec [hl] -> nop; without it every ...
 Mode0E_State0F_Ready::
     call Mode0E_State0A_ExchangeSetupB            ; $4835
     ld a, $01                                     ; $4838
@@ -1425,7 +1425,7 @@ Mode0E_State12_ResultPrepare::
 ; Writes: hFarcallAArg
 ; Listed in: Mode0E_StateTable
 ; ================================================================================================================
-; C: far call 09:7290
+; C: far call 09:72FB
 Mode0E_State13_ResultScreen::
     ldh [hFarcallAArg], a                         ; $48BD
     farcall ResultScreen_Far                      ; $48BF
@@ -1745,7 +1745,7 @@ jr_007_49fe:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label
-; Unused_Link_DrawPhotoNumber (07:4A4D) is I; non-use cannot be proven
+; Unused_Link_DrawPhotoNumber (07:4A4D) is I; non-use cannot be proven, so the tag stays I
 Unused_Link_DrawPhotoNumber::
     ; Tens in C, units in A.
     ld c, $00                                     ; $4A0A
@@ -1902,7 +1902,7 @@ Counters_IncTransferred::
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
 ; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
-; link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5340 (Mode0E paths jr_007_4622 / jr_007_48C6)
+; link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5100 (Mode0E paths jr_007_4622 / jr_007_48C6)
 Link_ShowScreenA::
     ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4AB6
@@ -1946,7 +1946,7 @@ jr_007_4b0e:
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
 ; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
-; link result screen B: the same tiles and map 26:6540 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
+; link result screen B: the same tiles and map 26:6300 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
 Link_ShowScreenB::
     ; Display, palettes, scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $4B1B
@@ -1989,7 +1989,7 @@ jr_007_4b73:
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 unref: no routine of this build names it; evidence I: the Japanese label Unused_Link_LoadTiles
-; (07:4BC3) is I; non-use cannot be proven
+; (07:4BC3) is I; non-use cannot be proven, so the tag stays I
 Unused_Link_LoadTiles::
     farcopy Mem_CopyFromBank, Gfx_24_57E0_Cam_CalibScreenTiles, $8ef0, $0100 ; $4B80
     ld hl, $9a30                                  ; $4B8E
@@ -2006,7 +2006,8 @@ Unused_Link_LoadTiles::
 ; Calls: Unused_Link_WriteHexNibble
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 same: the readers here (Unused_Link_LoadTiles) are the readers of the same name in the Japanese
-; listing; evidence I: the Japanese label Unused_Link_WriteHexByte (07:4BDD) is I; non-use cannot be proven
+; listing; evidence I: the Japanese label Unused_Link_WriteHexByte (07:4BDD) is I; non-use cannot be proven, so the
+; tag stays I
 Unused_Link_WriteHexByte::
     push af                                       ; $4B9A
     swap a                                        ; $4B9B
@@ -2021,7 +2022,8 @@ Unused_Link_WriteHexByte::
 ; Called by: Unused_Link_WriteHexByte
 ; ================================================================================================================
 ; I: UNREFERENCED; L3 same: the readers here (Unused_Link_WriteHexByte) are the readers of the same name in the
-; Japanese listing; evidence I: the Japanese label Unused_Link_WriteHexNibble (07:4BE4) is I; non-use cannot be proven
+; Japanese listing; evidence I: the Japanese label Unused_Link_WriteHexNibble (07:4BE4) is I; non-use cannot be
+; proven, so the tag stays I
 Unused_Link_WriteHexNibble::
     and $0f                                       ; $4BA1
     add $ef                                       ; $4BA3
@@ -2040,7 +2042,7 @@ Unused_Link_WriteHexNibble::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: UNREFERENCED: 8-bit sum and XOR of the $1000-byte buffer; L3 unref: no routine of this build names it; evidence
-; I: the Japanese label Unused_Link_SumSlotBuffer (07:4BEA) is I; non-use cannot be proven
+; I: the Japanese label Unused_Link_SumSlotBuffer (07:4BEA) is I; non-use cannot be proven, so the tag stays I
 Unused_Link_SumSlotBuffer::
     ld hl, wPhotoImage                            ; $4BA7
     ld bc, $1000                                  ; $4BAA
@@ -2896,7 +2898,7 @@ LinkPick_PageTilesRight::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; I: entry of arbitrary address (README 16.14); L3 unref: no routine of this build names it; evidence I: the Japanese
-; label Unused_LinkPick_LoadPhotoIndexB (07:503D) is I; non-use cannot be proven
+; label Unused_LinkPick_LoadPhotoIndexB (07:503D) is I; non-use cannot be proven, so the tag stays I
 Unused_LinkPick_LoadPhotoIndexB::
     ld a, [wPhotoIndex]                           ; $4FFA
 
@@ -3260,7 +3262,7 @@ Mode02_State01_Choose::
 ; Takes the address of: wState
 ; Listed in: Mode02_StateTable
 ; ================================================================================================================
-; C: mode := table 07:52E5 [choice]
+; C: mode := table 07:52A7 [choice]
 Mode02_State02_Leave::
     ; B: the main menu.
     ld a, [wAbResult]                             ; $5222
@@ -3524,7 +3526,7 @@ ViewMenu_DrawCursorOnce_Tbl5327::
 ; Writes: wBgAnimFrame
 ; Takes the address of: wBgAnimMask
 ; ================================================================================================================
-; C: speed set at 07:5304 from Up/Down (README 16.18)
+; C: speed set at 07:52C6 from Up/Down (README 16.18)
 ViewMenu_AnimateBackground::
     ; Not on every frame: the mask is the speed.
     ldh a, [hFrameCounter]                        ; $532B
@@ -4249,14 +4251,14 @@ Mode07_State07_GotoRun::
 
 ; ================================================================================================================
 ; SpaceFever_DrawChoiceCursor
-; Space Fever II (mode $07, the shooting game of PLAY): Sprite $60 with bob (5747/5749).
+; Space Fever II (mode $07, the shooting game of PLAY): Sprite $60 with bob (5709/570B).
 ; -- cross-references, generated from the code --
 ; Called by: Mode07_State03_GameOverMenu, Mode07_State04_PauseMenu
 ; Calls: Oam_AddMeta_B01_5D2B
 ; Reads: wShootChoice, wShootChoiceBob
 ; Writes: wShootChoiceBob
 ; ================================================================================================================
-; C: sprite $60 with bob (5747/5749)
+; C: sprite $60 with bob (5709/570B)
 SpaceFever_DrawChoiceCursor::
     ; The X of the choice.
     ld a, [wShootChoice]                          ; $56E2
@@ -6061,7 +6063,7 @@ SpaceFever_Wave3_Play_Tbl6083::
 
 ; ================================================================================================================
 ; SpaceFever_Boss_Init
-; Space Fever II (mode $07, the shooting game of PLAY): Boss graphics; speed table 07:6130; music.
+; Space Fever II (mode $07, the shooting game of PLAY): Boss graphics; speed table 07:60F2; music.
 ; -- cross-references, generated from the code --
 ; Calls: Sf2_BuildBossMasks, SpaceFever_Boss_ResetPass, SpaceFever_ClearBullets, SpaceFever_DecodePath,
 ;     SpaceFever_LoadBossTilesA, SpaceFever_LoadBossTilesB, SpaceFever_LoadBossTilesC
@@ -6071,7 +6073,7 @@ SpaceFever_Wave3_Play_Tbl6083::
 ; Takes the address of: wMotionPath, wShootWaveState
 ; Listed in: SpaceFever_WaveJumpTbl
 ; ================================================================================================================
-; C: boss graphics; speed table 07:6130; music
+; C: boss graphics; speed table 07:60F2; music
 SpaceFever_Boss_Init::
     ; The length of its path.
     xor a                                         ; $6093
@@ -7352,12 +7354,12 @@ jr_007_6642:
 
 ; ================================================================================================================
 ; SpaceFever_PlayerDieB
-; Space Fever II (mode $07, the shooting game of PLAY): Duplicate of 6644.
+; Space Fever II (mode $07, the shooting game of PLAY): Duplicate of 6606.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_BulletVsPlayer
 ; Writes: wShootPlayerDied, wSpriteAnimFrame, wSpriteAnimTick
 ; ================================================================================================================
-; C: duplicate of 6644
+; C: duplicate of 6606
 SpaceFever_PlayerDieB::
     ld a, $02                                     ; $6649
     ld [wSpriteAnimFrame], a                      ; $664B
@@ -9787,7 +9789,7 @@ Mode0D_State09_NoPhotosMessage::
 ; Writes: hFarcallAArg
 ; Listed in: Mode0D_StateTable
 ; ================================================================================================================
-; C: far call 09:7290
+; C: far call 09:72FB
 Mode0D_State0A_ResultScreen::
     ldh [hFarcallAArg], a                         ; $7125
     farcall ResultScreen_Far                      ; $7127
@@ -9820,8 +9822,8 @@ Mode0D_State0B_Restart::
 ; Writes: hFarcallAArg, wSlideshowIdx
 ; Takes the address of: wPhotoCount, wPlayDirection
 ; ================================================================================================================
-; C: random (Rng_Scaled) or next/previous; far calls 02:5110 and 02:4E5F; with the P.VOICE option ($D7D2 = 1) also
-; Snd_PlayTagDigits (07:7169-717E)
+; C: random (Rng_Scaled) or next/previous; far calls 02:515F and 02:4EAE; with the P.VOICE option ($D7D2 = 1) also
+; Snd_PlayTagDigits (07:7164-7179)
 SlidePlay_ShowNext::
     ld a, [wPlayOptB]                             ; $7133
     and a                                         ; $7136
@@ -11546,7 +11548,7 @@ MainMenu_IconCallback3::
 ; Listed in: MainMenu_LowerItem3_AnimTbl, MainMenu_LowerItem4_AnimTbl, MainMenu_LowerItem5_AnimTbl,
 ;     MainMenu_LowerItem6_AnimTbl
 ; ================================================================================================================
-; C: falls into the common body at 7B08
+; C: falls into the common body at 7ACB
 MainMenu_IconCallback4::
     ld de, $0004                                  ; $7AC8
 
@@ -11717,8 +11719,8 @@ MainMenu_SlideA_Step::
 ; Address taken by: Mode00_State01_Item0_Shoot
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6B80, 6D80, 6F80, 7180 (frames 1-4 of the 10-frame camera ball head animation 16:6980-7D7F,
-; forward sweep; the animation shown when Up / Down is pressed on the main camera menu); used by the callers 07:7297,
-; 72B6, 72D8
+; forward sweep; the animation shown when Up / Down is pressed on the main camera menu); used by the callers 07:72AE,
+; 72CD, 72EF
 MainMenu_SlideA_Tbl0::
     dwb Gfx_16_6B80_MainMenu_BallHeadAnim_F1
     dwb Gfx_16_6D80_MainMenu_BallHeadAnim_F2
@@ -11736,7 +11738,7 @@ MainMenu_SlideA_Tbl0::
 ; Address taken by: MainMenu_TransitionToUpperPage, Mode00_State02_Item1_View, Mode00_State03_Item2_Arcade
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:6F80, 6D80, 6B80, 6980 (the same frames backwards, frame 0 last); used by the callers
-; 07:7321, 73AD, 7782
+; 07:7338, 73C4, 7799
 MainMenu_SlideA_Tbl1::
     dwb Gfx_16_6F80_MainMenu_BallHeadAnim_F3
     dwb Gfx_16_6D80_MainMenu_BallHeadAnim_F2
@@ -11786,7 +11788,7 @@ MainMenu_SlideA_Tbl3::
 ; Writes: wMenuTransStamp
 ; ================================================================================================================
 ; C: page transition B, entry: same loop as MainMenu_SlideA_Begin (4 steps, 3-byte records {lo,hi,bank} from DE, draw
-; callback in HL); callers load Tbl0 (07:73F6), Tbl1 (07:776C), Tbl2 (07:7425) or Tbl3 (07:775C)
+; callback in HL); callers load Tbl0 (07:740D), Tbl1 (07:7783), Tbl2 (07:743C) or Tbl3 (07:7773)
 MainMenu_SlideB_Begin::
     ; The sprites of the page are hidden.
     push de                                       ; $7C0E
@@ -11865,7 +11867,7 @@ MainMenu_SlideB_Step::
 ; Address taken by: MainMenu_TransitionToLowerPage
 ; ================================================================================================================
 ; C: 4 x {lo,hi,bank} = 16:5A80, 5F80, 6480, 11:4000 (0x500 bytes each, frames 1-4 of the 7-frame strip 16:5580-697F +
-; 11:4000-4EFF, forward); used by the caller 07:73F6
+; 11:4000-4EFF, forward); used by the caller 07:740D
 MainMenu_SlideB_Tbl0::
     dwb Gfx_16_5A80_MainMenu_IconStripB_F1
     dwb Gfx_16_5F80_MainMenu_IconStripB_F2
@@ -11881,7 +11883,7 @@ MainMenu_SlideB_Tbl0::
 ;     state $06 (Main menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_TransitionToUpperPage
 ; ================================================================================================================
-; C: 4 x {lo,hi,bank} = 16:6480, 5F80, 5A80, 5580 (backward); used by the caller 07:776C
+; C: 4 x {lo,hi,bank} = 16:6480, 5F80, 5A80, 5580 (backward); used by the caller 07:7783
 MainMenu_SlideB_Tbl1::
     dwb Gfx_16_6480_MainMenu_IconStripB_F3
     dwb Gfx_16_5F80_MainMenu_IconStripB_F2
@@ -11897,7 +11899,7 @@ MainMenu_SlideB_Tbl1::
 ;     state $03 (Main menu - item2 arcade)
 ; Address taken by: MainMenu_TransitionToLowerPage
 ; ================================================================================================================
-; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4A00, 4A00 (each frame twice); used by the caller 07:7425
+; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4A00, 4A00 (each frame twice); used by the caller 07:743C
 MainMenu_SlideB_Tbl2::
     dwb Gfx_11_4500_MainMenu_IconStripB_F5
     dwb Gfx_11_4500_MainMenu_IconStripB_F5
@@ -11913,7 +11915,7 @@ MainMenu_SlideB_Tbl2::
 ;     state $06 (Main menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_TransitionToUpperPage
 ; ================================================================================================================
-; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4000, 4000 (each frame twice, backward); used by the caller 07:775C
+; C: 4 x {lo,hi,bank} = 11:4500, 4500, 4000, 4000 (each frame twice, backward); used by the caller 07:7773
 MainMenu_SlideB_Tbl3::
     dwb Gfx_11_4500_MainMenu_IconStripB_F5
     dwb Gfx_11_4500_MainMenu_IconStripB_F5
@@ -11930,8 +11932,8 @@ MainMenu_SlideB_Tbl3::
 ; Reads: hFrameCounter
 ; Writes: wMenuTransStamp
 ; ================================================================================================================
-; C: page transition C, entry: same loop (4 steps, records {lo,hi,bank}); callers load Tbl0 (07:742E) or Tbl1
-; (07:7753)
+; C: page transition C, entry: same loop (4 steps, records {lo,hi,bank}); callers load Tbl0 (07:7445) or Tbl1
+; (07:776A)
 MainMenu_SlideC_Begin::
     ; The sprites of the page are hidden.
     push de                                       ; $7C7D
@@ -12009,8 +12011,9 @@ MainMenu_SlideC_Step::
 ;     state $03 (Main menu - item2 arcade)
 ; Address taken by: MainMenu_TransitionToLowerPage
 ; ================================================================================================================
-; C: 4 x {lo,hi,bank} = 27:54B0, 5830, 5670, 5F30 (map strips of 0x1C0 bytes to $9860); used by the caller 07:742E; L3
-; same: the readers here (MainMenu_TransitionToLowerPage) are the readers of the same name in the Japanese listing
+; C: 4 x {lo,hi,bank} = 27:54B0, 5830, 5670, 5F30 (Japanese ROM) (map strips of 0x1C0 bytes to $9860); used by the
+; caller 07:7445; L3 same: the readers here (MainMenu_TransitionToLowerPage) are the readers of the same name in the
+; Japanese listing
 MainMenu_SlideC_Tbl0::
     dwb Map_20_7900_MainMenu_SlideC_Tbl0_0
     dwb Map_20_7C80_MainMenu_SlideC_Tbl0_1
@@ -12026,9 +12029,9 @@ MainMenu_SlideC_Tbl0::
 ;     state $06 (Main menu - item5 special), mode $00 state $07 (Main menu - item6 edit)
 ; Address taken by: MainMenu_TransitionToUpperPage
 ; ================================================================================================================
-; C: 4 x {lo,hi,bank} = 27:5670, 5830, 54B0, 26:5A60 (map strips of 0x1C0 bytes to $9860, backward); used by the
-; caller 07:7753; L3 same: the readers here (MainMenu_TransitionToUpperPage) are the readers of the same name in the
-; Japanese listing
+; C: 4 x {lo,hi,bank} = 27:5670, 5830, 54B0 (Japanese ROM), 26:5820 (map strips of 0x1C0 bytes to $9860, backward);
+; used by the caller 07:776A; L3 same: the readers here (MainMenu_TransitionToUpperPage) are the readers of the same
+; name in the Japanese listing
 MainMenu_SlideC_Tbl1::
     dwb Map_20_7AC0_MainMenu_SlideC_Tbl0_2
     dwb Map_20_7C80_MainMenu_SlideC_Tbl0_1

@@ -12,7 +12,7 @@ SECTION "ROM Bank $03e", ROMX[$4000], BANK[$3e]
 ; Shown on: mode $19 state $01, mode $19 state $02, mode $19 state $03
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 0 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 0 of this build's table
+; C: entry 0 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 0 of this build's table
 ; points here
 Gfx_3E_4000_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_4000_TitleScene.2bpp" ; $4000, 3584 bytes
@@ -24,7 +24,7 @@ Gfx_3E_4000_TitleScene::
 ; Shown on: mode $19 state $01, mode $19 state $02, mode $19 state $03
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 1 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 1 of this build's table
+; C: entry 1 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 1 of this build's table
 ; points here
 Gfx_3E_4E00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_4E00_TitleScene.2bpp" ; $4E00, 3584 bytes
@@ -36,7 +36,7 @@ Gfx_3E_4E00_TitleScene::
 ; Shown on: mode $19 state $01, mode $19 state $02, mode $19 state $03
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 2 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 2 of this build's table
+; C: entry 2 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 2 of this build's table
 ; points here
 Gfx_3E_5C00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_5C00_TitleScene.2bpp" ; $5C00, 3584 bytes
@@ -48,7 +48,7 @@ Gfx_3E_5C00_TitleScene::
 ; Shown on: mode $19 state $01, mode $19 state $02, mode $19 state $03
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 3 of the {lo,hi,bank} table 08:74DC, 3584 bytes each (constant pitch); C: entry 3 of this build's table
+; C: entry 3 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 3 of this build's table
 ; points here
 Gfx_3E_6A00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_6A00_TitleScene.2bpp" ; $6A00, 3584 bytes
@@ -61,17 +61,17 @@ Gfx_3E_6A00_TitleScene::
 ;     mode $13 state $03 (+ 5 more)
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 18 of Border_SrcTbl (08:511F); C: entry 18 of Border_SrcTbl points here
+; C: entry 18 of Border_SrcTbl (08:5169); C: entry 18 of Border_SrcTbl points here
 Border18_Tiles::
     INCBIN "data/bank_3e/Border18_Tiles.2bpp" ; $7800, 1536 bytes
 
 ; ================================================================================================================
 ; Border18_Map
-; Entry 18 of Border_SrcTbl (08:511F); C: entry 18 of Border_SrcTbl points here.
+; Entry 18 of Border_SrcTbl (08:5169); C: entry 18 of Border_SrcTbl points here.
 ; -- cross-references, generated from the code --
 ; Listed in: Border_SrcTbl
 ; ================================================================================================================
-; C: entry 18 of Border_SrcTbl (08:511F); C: entry 18 of Border_SrcTbl points here
+; C: entry 18 of Border_SrcTbl (08:5169); C: entry 18 of Border_SrcTbl points here
 Border18_Map::
     db $00, $01, $01, $01, $01, $02, $03, $04
     db $01, $05, $06, $07, $08, $09, $0a, $01

@@ -112,7 +112,7 @@ cd build/disasm && make          # rgbasm -> rgblink -> rgbfix
 md5sum game.gb                   # fdcfe686cf4df461e870b6e53b2b5a8b
 ```
 
-`sym_fix.py --const` writes the RAM names, the hardware, mode, state and sound constants and the character map into the listing (docs §1.1, §2.13, §2.14). After editing a table of `roms/jp_rev_a/disasm/`, rebuild the symbol file with `python3 tools/sym_build.py ROM` and run `python3 tools/check_repo_consistency.py --rom ROM --roundtrip` (0 failures, four byte-exact rebuilds plus the source tree), then `make source ROM=ROM`.
+`sym_fix.py --const` writes the RAM names, the hardware, mode, state and sound constants and the character map into the listing (docs §1.1, §2.13, §2.14). After editing a table of `roms/jp_rev_a/disasm/`, rebuild the symbol file with `python3 tools/sym_build.py ROM` and run the full command of `CONTRIBUTING.md`, "Before every commit" (0 failures; it includes four byte-exact rebuilds plus the source tree), then `make source ROM=ROM`.
 
 ## Details
 

@@ -1,0 +1,201 @@
+# Audit 1: numbers, addresses, data (copy /tmp/audit/a1, main 1fb9747)
+
+All paths are relative to the repository root. Every finding was checked on both sides unless it is marked otherwise. Confidence: H = both sides read or recomputed, M = both sides read, the scope wording leaves some room.
+
+## HIGH: wrong technical facts
+
+**H1. Comment layers of the international and Gold ROMs cite Japanese addresses (H).** 52 citations in each of `roms/us_eu/disasm/comments_us.csv` and `roms/gold/disasm/comments_gold.csv`, copied into both `src/` trees.
+- Test: the cited address is a symbol in the JP `.sym`; the same name sits at another address in the US / Gold `.sym`; nothing has a label at the cited address there.
+- Examples (US file line, quote -> right address in US):
+  - 5641 `Run_ClearRaceState` "Copies 72 B from 09:66E1" -> 09:6764 (`Run_InitialStateTbl`; the code is `ld hl, Run_InitialStateTbl`)
+  - 5409 / 5410 / 5411 / 5412 / 7074 glyph lists "09:53D3 / 53F5 / 5417" -> 09:54C6 / 54DE / 54F6. In `src/bank_009.asm:4301-4306` the header says 53D3 and the next comment says 54C6.
+  - 2733 "row table at 05:5A67" -> 05:5A1B
+  - 1293, 1549 "table 00:2FE5" -> 00:30E7
+  - 1150 "far 02:5110" -> 02:515F (Gold 02:5176); 1250, 3625 "02:517B" -> 02:51CA (Gold 02:51E1)
+  - 5380 "09:5293" -> 09:5386; 5480 "09:58EA" -> 09:59AD (its siblings 593B / 598B move too); 5615 "09:6596" -> 09:6619; 5722 "09:6CE1" -> 09:6D64; 5754 "09:6F9B" -> 09:701E; 5795 "09:7206" -> 09:7271
+  - 7017 "04:6F80" -> 04:6F2C; 7022-7027 "00:1615" -> 00:1717 and "05:60EE" -> 05:60A2; 7028 "01:5504" -> 01:54E4; 7031 "00:289C" -> 00:299E; 7051, 7052 "04:7436" -> 04:73E2; 7063 "08:4EBB / 08:5262" -> 08:4F05 / 08:52AC; 7068 "04:7D21" -> 04:7CCD; 7070 "09:739E" -> 09:7407; 7072, 7073 "09:5424 / 09:4802" -> 09:5503 / 09:4806
+- The list above stops at the 45th citation of 52. The same test also flags "Mode0E_State01_Handshake (07:4178)" -> 07:4108, "Border_SrcTbl (08:511F)" -> 08:5169 and "Kb_Page0_Press (09:5BE9)" -> routine at 09:5C68 (5BE9 is a JP call site inside the routine).
+- Fix: rewrite these addresses per build, or cite names only. Regenerate `src/` for both ROMs. Add a checker rule using the test above.
+
+**H2. `roms/jp_rev_a/disasm/comments_jp.csv:4052` (`Shoot_CallVariantHandler`) (H).** "Jumps through the table at 06:73EF by the shot variant".
+- 06:73EF is code, `Shoot_FxRegion00`, the first target. The table is `Shoot_FxHandlerTbl` at 06:73AF (`pocketcamera_jp.sym:2450`; the code loads that label).
+- Fix: 06:73AF in JP, 06:73B3 in US and Gold (US row 3975). The index is the effect number that `Shoot_CallVariantHandler_Tbl60DB` gives for variant x 4 + phase, not the variant itself.
+
+**H3. `docs/03_sram_map.md:176` and `docs/06_calibration.md:93` (H).** "`0xAFFC` / `0xAFFD` (… printed next to "GAINA" on the factory screen)".
+- `roms/jp_rev_a/src/bank_00a.asm`, 0A:6AB6-6AD7: `$AFF0` -> `$982F`, `$AFF1` -> `$984F` (top right), `$AFFC` -> `$9908`, `$AFFD` -> `$9968`. This is the sanity-check screen (`Map_25_5840_Cam_CalibSanityCheck`), not the factory screen. `docs/08:31` has it right.
+- Fix: "`0xAFFC` after GAIN8, `0xAFFD` after GAINA, on the sanity-check screen; `0xAFF0/1` at its top right". Correct the "GAIN8" position given for `0xAFF0/1` in docs/03:176 the same way.
+
+**H4. Tolerance bytes given a 16-byte range (H).** `docs/08:22`, `docs/08:31`, `sensor/calibration_saves/README.md:12`: "tolerance bytes `0xAFF0` and `0xAFF1` (flat `0x04FF0-0x04FFF`)".
+- Two bytes are `0x04FF0-0x04FF1`. `0x04FF0-0x04FFF` is the whole record (`docs/03:168`). The calibration README's own table shows that `0x04FF2` and up do not stay `AA`.
+- Fix: `0x04FF0-0x04FF1` in the three places.
+
+**H5. `docs/02_wram_hram_map.md:1439` (H).** "hot-spot sound list `03:7615` (64 entries, the picker offers 34)".
+- `docs/02:1356` says "offers all 64 entries". `const_tables_jp.csv:16` says "all of them in the picker … earlier read as 34". §16.29 gives picker values up to `0x3F`.
+- Fix: "64 entries, all offered by the picker".
+
+**H6. `docs/18_sensor_registers.md:69` (H).** "The wait at `09:5F4B` … no direct caller was found by byte pattern (?)".
+- `docs/16` §16.31: `00:0202` and `00:0295` far-call `Boot_EraseAllPrompt_Far` (09:5F4B). docs/03 §3.5-3.6 agrees.
+- Fix: name the two callers and drop the "(?)".
+
+**H7. `docs/18_sensor_registers.md:186` (H).** "on a switch the dither matrix is rebuilt".
+- `docs/10:80` says only on 1->2, 2->1, 2->3, 3->2. `bank_00a.asm:220` ($40EB) and `:313` ($4169) say "the matrix is kept" for 0<->1, and `:503` says the same for 4->3.
+- Fix: "rebuilt on the switches into and out of register set 2; 0<->1 and 3<->4 keep it".
+
+**H8. `docs/16:87` (H).** "7 pages instead of 6, `ld c,7` at `08:532A`; the Japanese `ld c,8` is at `08:52E0`".
+- ROM bytes: US `08:532A` = `FA 82 D5` (`ld a,[$D582]`), and `0E 07` is at `08:5331`. JP `08:52E0` = `FA 82 D5`, and `0E 08` is at `08:52E9`. `docs/unused_and_trivia.md:102` has 08:5331.
+- Fix: `08:5331` and `08:52E9`. Lines 86 and 251 cite the flag test: keep the addresses, but call them the test, not the `ld c`.
+
+**H9. `docs/13_coverage_run.md:175` and footnote (c), `:190` (H).** Bank `2B`: "sprite-like tile art at the start … rest unread / noise", and the SHOOT variant that uses it is "not established".
+- docs/15 §15.6 and docs/16 §16.24 identify the bank: CoroCoro stamps, category 3, from `2B:4000`, `0x1E0` bytes each.
+- Fix: state the identification. Keep "read only in forced runs of passes 1-9" as the coverage fact.
+
+**H10. `docs/14_link_cable_exchange.md:130` (H).** Thumbnail page: "a margin of 5 frames, so a slower real cable cycle would show this error; inferred, not tried on hardware".
+- §14.10 of the same file (`:149`) and `link_protocol/README.md:67`: real Game Boys completed it, 174.2-177.8 frames against 180. docs/13 §13.9: 178 in the core.
+- Fix: replace the inference with the measured result (margin 2 to 6 frames, C hardware).
+
+**H11. `docs/15_tcrf_and_unlocks.md:6` (H).** "11 rows C, 3 open (the unused pictures, the editor UI, the NEO logo and the arrow cursor are not located …)".
+- `tcrf_check/TCRF_CHECKLIST.csv:67-69` (D11-D13) gives ROM ranges and pixel matches. Group D is 13 C, 1 I, 0 open. `docs/15:29` itself says "0 with an open point".
+- Fix: "13 rows C, 1 I (D13), none open".
+
+**H12. `roms/hello_kitty/README.md:177` (H).** "2,272 bytes, forced-run" (untagged).
+- `trace/red_classes_kitty.csv`, column sums: forced-run 1,767; total 8,792 = 4,155 + 338 + 795 + 1,767 + 1,737. With 2,272 the list exceeds its own total by 505.
+- Fix: 1,767, and tag the figure.
+
+**H13. `roms/hello_kitty/README.md:185` (H).** "None is unexamined."
+- `trace/red_verdicts_kitty.csv:49-50`: `02:73B9-73BC` and `02:73C2-73C5`, class OPEN, "not examined yet" (8 B).
+- Fix: give the two pieces a verdict, or write "8 B in 2 pieces are not examined". The first is better: the ROM is declared L6 done.
+
+## MEDIUM: stale or contradictory statements
+
+**M1. docs/02 §2.12, points still written as unknown but settled elsewhere (H).** CLAUDE.md says §12 is closed. Correct each in place or delete it.
+
+| line | says | settled by |
+|---|---|---|
+| 1284, 1354 | half-size link transfer: which command is "?"; thumbnail page "not confirmed on screen" | §14.5, §14.10: command `0x80`, thumbnail page (core and hardware) |
+| 149, 1294 | bank 5 "looks like a sound/music or note-sheet screen (I)" | §2.3: mode `0x1F` music editor, `0x20` BALL (C) |
+| 1289 | consumer of the bank 8 print page "not traced here (?)" | §17.8 |
+| 1329 | `0xD800`: option "not identified (I)" | `ram_names_jp.csv:331` `wDoodleFromShutterbug` C (GAME FACE item) |
+| 1333 | mode `0x20` "not played", name inferred | §16.18: BALL played |
+| 1341 | `0xDA8E` "meaning is unknown" | `ram_names_jp.csv:579` `wTagCopyFlag` C; §16.19 copy badge |
+| 1343 | `0xDA1A-0xDA2E` "code that the tracer does not reach" | docs/02:29, `trace_jp.json` |
+| 1344 | time-out units "frames assumed" | docs/14:130, once per frame |
+| 1345 | `0xDAA6-7` "a time?" | `ram_names_jp.csv:594` `wBestRun` C, §16.4 |
+| 1365 | `00:030C-031B`, `00:02A0` "outside the proven set" | `trace_jp.json` has them |
+| 1366 | "did not find which screen runs 09:64C4" | `bank_009.asm:7713`, inside `Mode21_State0B_ResultSetup` (RUN! result) |
+
+**M2. docs/02 §2.0 coverage table (lines 36-46), columns C / I / U / ? are stale (H for the regions below).** Counting the first status letter of the object tables:
+- §2.5: 75 / 2 / 3 / 0, not 65 / 11 / 3 / 1
+- §2.6: 136 / 0 / 4 / 0, not 131 / 4 / 5 / 0
+- §2.7: 181 / 0 / 11 / 0, not 149 / 35 / 7 / 1
+
+The total line (687 / 56 / 54 / 6) is therefore wrong too. Fix: regenerate the table by script and tag it.
+
+**M3. docs/02:814 (H).** "These ranges never appear in the access summary", over rows `0xDA0D` / `0xDA0E` (818-819, "no proven access").
+- `wram_summary_jp.csv:767-768` lists both (07:4BC3, 07:4BEA); docs/02:26 counts them among the added addresses.
+- Fix: "accessed only by two routines without a caller".
+
+**M4. docs/02:1424 and CLAUDE.md:56, sound ids tagged I (H).** docs/02: "5 ids … `MUSIC_SPACE_FEVER_1F`"; CLAUDE.md: "5 tagged I".
+- `sound_names_jp.csv` has 4 I rows (music 48, sfx1 24, sfx3 04, sfx3 07). That name no longer exists: it is `MUSIC_HOTSPOT_SONG_16`, C.
+- Fix: 4, and remove the name.
+
+**M5. Mode 0x16 icons (H).** docs/02:117 and docs/16:1715: the icons of lenses 1-7 and the montage layouts "were not compared". docs/16:1852 (§16.36) compares all 16 in BGB. Fix: point to §16.36.
+
+**M6. SRAM `10A1` and `10B7-10B8` (H).** docs/03:82 "Which NOISE-editor control feeds `0xD9AD`: ?", and :86 "What the NOISE editor calls this toggle: ?". docs/03:295 and §16.35: the TIME box and the NOISE 1 / 2 switch. Fix: write the answers in the two rows.
+
+**M7. Name counts (H, recomputed from the CSVs).**
+- JP: `roms/jp_rev_a/README.md:12` "5,349 names, C 5,262 / I 87" -> 5,351, C 5,271 / I 80
+- US: `roms/us_eu/README.md:12, 28`, `docs/01:451, 519` "C 5,281 / I 130" -> C 5,294 / I 123
+- Gold: `roms/gold/README.md:12, 25`, `docs/01:451` "C 5,280 / I 130" -> C 5,293 / I 123
+- `docs/01:342` and `:369` give two more current-tense totals ("now stand at C 5,274 / I 137", "stand at C 5,305 / I 106"). Keep one, tagged.
+
+**M8. `skills/gb-rom-disassembly/SKILL.md:28` (H).** "1,066 operands" read as constants. docs/01:201 and docs/02:1453 say 1,069. Fix: 1,069. The SKILL line says every count is checked; this one is not.
+
+**M9. International and Gold status in docs/01 (H).**
+- :249 "no coverage run on this ROM yet" and :285 "no emulator run of this ROM exists": `roms/us_eu/trace/cov_us_runs.npz` exists and L2 is done.
+- :340 "Gold has no generated listing yet": `roms/gold/src/` exists.
+- Fix: update, or put the sentences in the past with their scope.
+
+**M10. ROM-operand counts in docs/01 (H).**
+- :233 "The 115 undecided … 48 byte pairs": :224 and `rom_operands_jp.csv` give 108 undecided, 41 of them `dw`.
+- :225 `rom_operands_manual_jp.csv` "(two rows)": 3 rows.
+- :278 US "383 pointers … 840 numbers, 109 undecided, 176 far pointers": `rom_operands_us.csv` has 359 pointers (105 table words), 842 numbers, 107 undecided, 212 record pointers.
+
+**M11. docs/01:201 (H).** "except the 11 excluded numbers": `ram_exclude_jp.csv` has 12 rows and docs/02 §2.13 says 12.
+
+**M12. docs/01:310 (M).** Port queue "down to the 24 bytes after the `jp`": docs/01:269 (step 7) says "0 data blocks (0 bytes)", and `hand_queue_us.csv` has no untyped-data row (kinds: new_code, lost_name, name_differs only). Fix: 0.
+
+**M13. Layout map, CLAUDE.md:40 (H).** "16 banks per row": docs/00:7 says 8, and the default in `tools/rom_layout_map.py:40` is `--bank-cols` 8. Same bullet: "`jp_rev_a/` (done to L4)", while ROADMAP says L6 done.
+
+**M14. docs/00 unused-by-bank table (H).** The unused-data rows sum to 21,785; the total line (:112) says 21,879. Bank `0x13` is missing: 94 B in `layout_by_bank_jp.csv` (`13:5CA0`). Fix: add the row.
+
+**M15. docs/00:76 (H).** Banks `0x27`-`0x3F` hold "904 B of identified data the v8 run never read". The table below it and the CSV give 264 + 538 + 349 = 1,151 B. Fix: 1,151.
+
+**M16. RUN! leftovers in docs/16 (H for the facts, M for the wording).** :634 "What is left of bank 9 (67 B)" lists `09:5CAF` as OPEN, `09:7273` as EDGE, and `09:6435`, `63FE`, `66BB`; :460 lists the last three among the UNREACHABLE components.
+- :957 and :962: all five ran under pokes. `reach_components_jp.csv` keeps only `09:721D` and `09:6D00` for bank 9 (52 B), and :444 says OPEN 0.
+- Fix: 52 B in 2 pieces, and say the other 15 B ran only when poked.
+
+**M17. Link facts in docs/16:111 and :148 (H).** "the sniffer of §14 stays the only record" of byte timing, and the male / female counter "was not seen to move in BGB".
+- §14.10 holds real captures. The §16.19 link table shows `10C3` = 01 and `10C4` = 01 in BGB (runs V1, V2).
+- Fix both clauses. On :148 add the hardware figures.
+
+**M18. Prototype README (H).**
+- :45 "`00:02B9` (… 50 calls in `copy_sites_proto.csv`": 41 rows for `02B9`, 9 for `2EF5`, 50 in total.
+- :45 `JumpTable_00_3822`: the sym has `ImageCopy_ModeTable` at 00:3822.
+- :150 "Hand names (88 …)": the file has 143 rows.
+- :207 cites `Leftover_2B_4400`, which is not in the sym.
+
+**M19. ROM short links (H).** SETUP.md:17 "(+ short links `jp.gb`, `intl.gb`, …)" against HOWTO_NEW_ROM.md:47 "no `jp.gb`, `intl.gb` links". `tools/setup_env.sh` creates none, and `/root/work/roms` has none. Fix: delete the clause in SETUP.md.
+
+**M20. Coverage-tool figures (H).**
+- `gbcov.c` "462 lines" (docs/13:18), "~460" (HOWTO:124, `coverage/README.md`): `wc -l` = 532.
+- "19" scripts (docs/13:218, `docs/tools_appendix.md:85`): 20, as `coverage/README.md` says; `rerun_rom.py` is missing from the lists.
+- docs/13:83 "bank 04 state 10 (130 instructions)": docs/13:109 says 143.
+
+**M21. Link logs (H).** docs/14:11 "Nine scenarios": `link_protocol/sniff_logs/` has 11 files. `docs/tools_appendix.md:12` says "seven". Fix: 11 in both.
+
+**M22. docs/15 (H).** :27 heading "The checklist (54 items)": :29 and the CSV say 69. :29 "Counting every TCRF section" lists 16 + 19 + 20 = 55 and omits group D (14).
+
+**M23. `docs/tools_appendix.md:137` (H).** `renamed_jp.csv` "470 rows": 2,061 rows, as docs/01 says.
+
+**M24. docs/11:129 (H).** "Which user action reaches `bank2:0x462F`" is listed as unknown. §16.19 and docs/03 §3.3: the tag update of a photo received by link. Fix: move it out of the unknowns.
+
+**M25. `saves/` described as present (M).** docs/13:220 lists "`saves/` the 14 real saves" as part of `coverage/`, and tools_appendix:85 describes the folder the same way. The folder does not exist, and CLAUDE.md and `coverage/README.md` say it is never committed. Fix: add "not in the repository".
+
+## LOW: pointers and cosmetics
+
+- **L1 (H)** Labels that no longer exist. docs/01 §1.3 says no `Call_` label is left.
+  - docs/08:82-105 `Bank004_State02 / 13 / 10`; state 10 is `Mode0F_State0A_EraseAll` (04:4D1B)
+  - docs/08:100 `Call_000_2a7c` -> `Snd_Sfx1`
+  - docs/06:14-55 `Call_00a_460f / 46cf / 46e1`; docs/05:13 `Call_00a_4000`; docs/04:8 `Call_000_0450 / 0586`
+  - docs/13:198 `Bank005_State12`; docs/02:153 `Bank007_State04/09/13/17`; docs/02:331 `Bank004_State05`
+  - hello_kitty README:152 `Leftover_02_7CAC` -> `Leftover_02_7CB5`
+  - `roms/us_eu/wram/INDEX.md:22, 43-45` and `roms/gold/wram/INDEX.md:22, 44-46` `Bank003_State*`, `Bank009_State19`
+- **L2 (H)** "ROADMAP item 14 / 16 / 22" in SETUP.md:45, `coverage/README.md:14, 16`, `coverage/save_conditions.md:8`, docs/13:225 (heading, also docs/index.md:75), docs/19:709, tools_appendix:8, 132, 133. ROADMAP.md no longer lists these items ("Open work: None"). Drop the pointers.
+- **L3 (H)** docs/17:84 `assets/bgb_printer/dj_score/` does not exist -> `roms/jp_rev_a/experiments/bgb_printer/dj_score/`.
+- **L4 (H)** docs/16:1122 "the map at the top of this README": the text is in docs/16 and the map is in docs/00.
+- **L5 (H)** `docs/unused_and_trivia.md:160` cites the heading "The bank 0 of the older builds"; the prototype README:209 heading is "The older builds".
+- **L6 (H)** `sensor/zero_popcount_test.txt:15` "$0CDD (51 ms)" -> 50.2 ms (docs/05, docs/21 §21.4).
+- **L7 (H)** `roms/gold/README.md:23` "The map above is drawn by `tools/status_maps.py`": the map just above is the reachability map, drawn by `tools/reach_map.py`. "grey-blue = not analysed yet" is also stale.
+- **L8 (M)** `docs/unused_and_trivia.md:83` "None of these 95 blocks was read in an organic run … The only organic reads are 8 small blocks": in `never_reached_us.csv` those 8 are among the 95. Write "none except 8 small blocks".
+- **L9 (H)** docs/02 §2.13 "TRIPPY-H": the screen and the rest of the docs say "TRIPY-H" for the Japanese ROM.
+
+## Checked and found clean
+
+- ROM sums: code groups, tile sets, 1,048,576 total; JP / US difference 44.47 % (466,317 B).
+- The 34-entry mode table; labels that carry an address, against the `.sym`; docs/02 object sizes against their ranges.
+- Calibration, register-set, exposure and contrast tables against the ROM.
+- docs/13 component, byte-class and per-pass sums; §16.14-16.15 tallies; §16.24 tiers (35 spans, 23,898 B); the §16.28 slot counts.
+- §17.7-17.11 print sizes and timing arithmetic; link capture counts; §16.20 picker ranges.
+- TCRF tag totals (60 C / 5 I / 4 mixed); prototype byte classes and verdicts.
+- `0xNNNN (decimal)` pairs in docs/, the ROM READMEs, HOWTO and research/: none wrong.
+- CSV scan for duplicate or ragged rows: only harmless ones.
+
+## Suspicions, not verified
+
+- Prototype README "398 never-run bytes" against 12,893 - 12,574 = 319.
+- Prototype README "101,786 bytes of leftover text" against a listed split that sums to 101,790.
+- Hello Kitty README:198 name-layer counts sum to 2,218 for 2,164 names (layers may overlap).
+- docs/01 macro list: `dwb` 259 against 404 uses in `src/` (the count may exclude record rows).
+- docs/20 "open" rows (link printing, transfer picture source) against "every open point settled".
+- Comment layers: I tested only addresses that are JP symbols. Addresses inside routines (for example "calls 05:610D / 05:611B" in US rows 7022-7027) are probably stale too.
+- Not read: the object tables of §2.5-2.7, 2.9 and 2.10 row by row, §16.21-16.22 and §16.25-16.27, and most comment rows. The comments had scripted tests only.

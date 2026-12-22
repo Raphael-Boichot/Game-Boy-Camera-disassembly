@@ -50,7 +50,7 @@ Gfx_0D_5000_Mode16_State00_Init::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: Mode16_PageTilesSrcTbl
 ; ================================================================================================================
-; C: entry 3 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 3 of this build's table
+; C: entry 3 of the {lo,hi,bank} table 06:4B06, 640 bytes each (constant pitch); C: entry 3 of this build's table
 ; points here
 Gfx_0D_5300_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5300_Strip06_4B06.2bpp" ; $5300, 640 bytes
@@ -61,7 +61,7 @@ Gfx_0D_5300_Strip06_4B06::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: Mode16_PageTilesSrcTbl
 ; ================================================================================================================
-; C: entry 2 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 2 of this build's table
+; C: entry 2 of the {lo,hi,bank} table 06:4B06, 640 bytes each (constant pitch); C: entry 2 of this build's table
 ; points here
 Gfx_0D_5580_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5580_Strip06_4B06.2bpp" ; $5580, 640 bytes
@@ -72,7 +72,7 @@ Gfx_0D_5580_Strip06_4B06::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: Mode16_PageTilesSrcTbl
 ; ================================================================================================================
-; C: entry 1 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 1 of this build's table
+; C: entry 1 of the {lo,hi,bank} table 06:4B06, 640 bytes each (constant pitch); C: entry 1 of this build's table
 ; points here
 Gfx_0D_5800_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5800_Strip06_4B06.2bpp" ; $5800, 640 bytes
@@ -83,7 +83,7 @@ Gfx_0D_5800_Strip06_4B06::
 ; Data: 2bpp tiles, 40 tiles (640 bytes, INCBIN)
 ; Listed in: Mode16_PageTilesSrcTbl
 ; ================================================================================================================
-; C: entry 0 of the {lo,hi,bank} table 06:4B17, 640 bytes each (constant pitch); C: entry 0 of this build's table
+; C: entry 0 of the {lo,hi,bank} table 06:4B06, 640 bytes each (constant pitch); C: entry 0 of this build's table
 ; points here
 Gfx_0D_5A80_Strip06_4B06::
     INCBIN "data/bank_0d/Gfx_0D_5A80_Strip06_4B06.2bpp" ; $5A80, 640 bytes
@@ -157,7 +157,7 @@ Gfx_0D_5D00_MsgStrip::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 0 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 0 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6000_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6000_Icon06_46E6.2bpp" ; $6000, 256 bytes
 
@@ -169,7 +169,7 @@ Gfx_0D_6000_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 1 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 1 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6100_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6100_Icon06_46E6.2bpp" ; $6100, 256 bytes
 
@@ -181,7 +181,7 @@ Gfx_0D_6100_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 3 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 3 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6200_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6200_Icon06_46E6.2bpp" ; $6200, 256 bytes
 
@@ -193,7 +193,7 @@ Gfx_0D_6200_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 2 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 2 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6300_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6300_Icon06_46E6.2bpp" ; $6300, 256 bytes
 
@@ -205,7 +205,7 @@ Gfx_0D_6300_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 4 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 4 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6400_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6400_Icon06_46E6.2bpp" ; $6400, 256 bytes
 
@@ -217,7 +217,7 @@ Gfx_0D_6400_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 5 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 5 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6500_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6500_Icon06_46E6.2bpp" ; $6500, 256 bytes
 
@@ -229,7 +229,7 @@ Gfx_0D_6500_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 6 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 6 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6600_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6600_Icon06_46E6.2bpp" ; $6600, 256 bytes
 
@@ -241,7 +241,7 @@ Gfx_0D_6600_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 7 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 7 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6700_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6700_Icon06_46E6.2bpp" ; $6700, 256 bytes
 
@@ -253,7 +253,7 @@ Gfx_0D_6700_Icon06_46E6::
 ;     state $03 (SHUTTERBUG menu - trick lenses menu)
 ; Listed in: Mode16_TrickLensIconSrcTbl
 ; ================================================================================================================
-; C: entry 8 of the {lo,hi,bank} table 06:46EF, 256 bytes each (constant pitch)
+; C: entry 8 of the {lo,hi,bank} table 06:46E6, 256 bytes each (constant pitch)
 Gfx_0D_6800_Icon06_46E6::
     INCBIN "data/bank_0d/Gfx_0D_6800_Icon06_46E6.2bpp" ; $6800, 256 bytes
 
@@ -265,7 +265,7 @@ Gfx_0D_6800_Icon06_46E6::
 ;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
-; C: entry 0 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
+; C: entry 0 of the {lo,hi,bank} table 06:4786, 256 bytes each (constant pitch)
 Gfx_0D_6900_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6900_Icon06_4786.2bpp" ; $6900, 256 bytes
 
@@ -277,7 +277,7 @@ Gfx_0D_6900_Icon06_4786::
 ;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
-; C: entry 1 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
+; C: entry 1 of the {lo,hi,bank} table 06:4786, 256 bytes each (constant pitch)
 Gfx_0D_6A00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6A00_Icon06_4786.2bpp" ; $6A00, 256 bytes
 
@@ -289,7 +289,7 @@ Gfx_0D_6A00_Icon06_4786::
 ;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
-; C: entry 2 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
+; C: entry 2 of the {lo,hi,bank} table 06:4786, 256 bytes each (constant pitch)
 Gfx_0D_6B00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6B00_Icon06_4786.2bpp" ; $6B00, 256 bytes
 
@@ -301,7 +301,7 @@ Gfx_0D_6B00_Icon06_4786::
 ;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
-; C: entry 3 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
+; C: entry 3 of the {lo,hi,bank} table 06:4786, 256 bytes each (constant pitch)
 Gfx_0D_6C00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6C00_Icon06_4786.2bpp" ; $6C00, 256 bytes
 
@@ -313,7 +313,7 @@ Gfx_0D_6C00_Icon06_4786::
 ;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
-; C: entry 4 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
+; C: entry 4 of the {lo,hi,bank} table 06:4786, 256 bytes each (constant pitch)
 Gfx_0D_6D00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6D00_Icon06_4786.2bpp" ; $6D00, 256 bytes
 
@@ -325,7 +325,7 @@ Gfx_0D_6D00_Icon06_4786::
 ;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
-; C: entry 5 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch); C: entry 5 of this build's table
+; C: entry 5 of the {lo,hi,bank} table 06:4786, 256 bytes each (constant pitch); C: entry 5 of this build's table
 ; points here
 Gfx_0D_6E00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6E00_Icon06_4786.2bpp" ; $6E00, 256 bytes
@@ -338,7 +338,7 @@ Gfx_0D_6E00_Icon06_4786::
 ;     state $04 (SHUTTERBUG menu - montage menu)
 ; Listed in: Mode16_MontageIconSrcTbl
 ; ================================================================================================================
-; C: entry 6 of the {lo,hi,bank} table 06:478F, 256 bytes each (constant pitch)
+; C: entry 6 of the {lo,hi,bank} table 06:4786, 256 bytes each (constant pitch)
 Gfx_0D_6F00_Icon06_4786::
     INCBIN "data/bank_0d/Gfx_0D_6F00_Icon06_4786.2bpp" ; $6F00, 256 bytes
 

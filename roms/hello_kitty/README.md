@@ -149,7 +149,7 @@ C, code; checked on six saves the game writes in the core (`tools/kitty_sram_sav
   * the bank heads: four sprite layouts `03:4000-4117`, the Japanese `Snd_NoiseNR43Tbl` / `Snd_LengthTbl` bytes at `0F:4000-4038`, an object script that jumps to itself at `02:4000`, tiles at `12:4000` / `16:4000-57FF`, 768 zero bytes in bank `0x01`;
   * the leftover maps of bank `0x14`;
   * `Leftover_04_49A0_Cam_DitherRamp_ParamsUnused` (the Japanese unused table, unused in both ROMs);
-  * 603 bytes of code nothing references (`Leftover_02_7CAC`, `02_6E95`, `07_4829`).
+  * 603 bytes of code nothing references (`Leftover_02_7CB5`, `02_6E95`, `07_4829`).
 
   <!--f:kitty.settled.unused-->17 more names are settled as unused: the entries of the ten modes nothing enters, camera state `0x0C`, the empty picture record 0, and the two blocks only mode `0x17` loads.
 * **`0xFF` is not fill here (the `0xFF` runs of the finished ROMs are map or tile data).** 17,597 never-read `0xFF` bytes are typed by hand (`disasm/layers/sym_types_kitty_hand.csv`, I from the bytes): 17,212 of tile maps (tile 255, in the rows the code never copies of 27 maps stored with 21 to 32 rows, and the leftover maps), 254 high bytes of the sine and cosine tables, 131 of black tile rows. Tile 255 (`0x8FF0`) is black at boot (`23:7530` copied to `0x8FE0`) but not on every screen.
@@ -174,7 +174,7 @@ C, code; checked on six saves the game writes in the core (`tools/kitty_sram_sav
   * <!--f:kitty.redcls.effect-->4,155 bytes, effect: the 85 picture effects of `04:5E8A` that the selection table `05:4C5F` never names (it names 0-8, `0x0E`, `0x10`, the frames and `0xFF`); all 96 run when forced (`tools/kitty_force_effects.py`, `trace/forced_effects_kitty.{csv,npz}`): they work, no menu reaches them.
   * <!--f:kitty.redcls.gate-->338 bytes, gate: one of the 21 gates of the sensor bank inverted (`tools/kitty_force_gates.py`); they test the sensor picture, which no emulator gives (§18.9).
   * <!--f:kitty.redcls.forced-mode-->795 bytes, forced-mode: the modes seen only by forcing.
-  * 2,272 bytes, forced-run: a request or state byte poked (`tools/kitty_forced_runs.py`, `trace/forced_runs_kitty.csv`): every sound id, the 65 (mode, state) pairs that own a never-run piece, a fake light (byte planes over the sensor buffer every frame) and the gain bands 0-11, the two boot routes of the Japanese ROM into the calibration under a byte plane over the 12 test pixels (`Cam_ThresholdConverge` both ways, the OK branch of the quick check), and the Japanese printer recipes (§16.16, §16.21).
+  * <!--f:kitty.redcls.forced-run-->1,767 bytes, forced-run: a request or state byte poked (`tools/kitty_forced_runs.py`, `trace/forced_runs_kitty.csv`): every sound id, the 65 (mode, state) pairs that own a never-run piece, a fake light (byte planes over the sensor buffer every frame) and the gain bands 0-11, the two boot routes of the Japanese ROM into the calibration under a byte plane over the 12 test pixels (`Cam_ThresholdConverge` both ways, the OK branch of the quick check), and the Japanese printer recipes (§16.16, §16.21).
   * <!--f:kitty.never_run-->1737 bytes, not-run: none of these runs them; most in banks `0x00`, `0x06`, `0x05` and `0x08` (33 bytes of mode `0x09` left).
 * **Cross-check against the Japanese ROM (`tools/kitty_jp_crosscheck.py`, [`trace/jp_crosscheck_kitty.csv`](trace/jp_crosscheck_kitty.csv)).** Each never-run piece is placed in the Japanese routine with the same code, and the Japanese fate of those bytes is read:
   * <!--f:kitty.jpx.NO_JP-->1463 B have no Japanese twin (the Kitt games, the exchange states, the ID card, the SGB packets, the stamps);
@@ -188,7 +188,7 @@ C, code; checked on six saves the game writes in the core (`tools/kitty_sram_sav
   * <!--f:kitty.verdict.PRINTER-->269 B PRINTER (another printer reply or print descriptor; 162 B the layout-print band flags);
   * <!--f:kitty.verdict.SENSOR-->95 B SENSOR;
   * <!--f:kitty.verdict.ARGS-->233 B ARGS (a helper argument no caller passed);
-  * <!--f:kitty.verdict.INPUT-->173 B INPUT (a menu value, card field or key sequence not used);
+  * <!--f:kitty.verdict.INPUT-->181 B INPUT (a menu value, card field or key sequence not used);
   * <!--f:kitty.verdict.GAME-->51 B GAME (a Kitt game outcome not produced);
   * <!--f:kitty.verdict.SGB-->212 B SGB;
   * <!--f:kitty.verdict.SOUND-->64 B SOUND (a track opcode not met in the first 300 frames of each id).

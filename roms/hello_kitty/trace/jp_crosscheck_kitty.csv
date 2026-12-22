@@ -46,8 +46,8 @@ bank,start,end,bytes,owner,kitty_verdict,jp_addr,jp_routine,jp_fate,category
 02,7114,7117,4,PrintGame_ClampSpeed,PRINTER,,,,NO_JP
 02,7381,738B,11,PrintGame_ClampX,PRINTER,,,,NO_JP
 02,7390,739A,11,PrintGame_ClampX,PRINTER,,,,NO_JP
-02,73B9,73BC,4,Obj_SetSpriteBC,OPEN,,,,NO_JP
-02,73C2,73C5,4,Obj_SetSpriteBC,OPEN,,,,NO_JP
+02,73B9,73BC,4,Obj_SetSpriteBC,INPUT,,,,NO_JP
+02,73C2,73C5,4,Obj_SetSpriteBC,INPUT,,,,NO_JP
 02,746A,746F,6,PrintGame_SaveKittyPos,PRINTER,,,,NO_JP
 02,77D4,77D8,5,PrintGame_ShowResult,PRINTER,,,,NO_JP
 05,4357,4357,1,Mode00_State07,INPUT,,,,NO_JP

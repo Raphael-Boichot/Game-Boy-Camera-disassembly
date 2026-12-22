@@ -20,7 +20,7 @@ Gfx_14_4000_Mode0E_ExchangeAlt_Tiles::
 ; ================================================================================================================
 ; Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr
 ; Tiles 85 (from its 5th byte) to 258 of the same unreferenced screen (tile set 14:4000, map 23:5CC0). Only reader
-; seen: the thumbnail reducer (nibble expander 00:289C) from the stray pointer 14:4554 (bytes 54 45 54 at 02:527B
+; seen: the thumbnail reducer (nibble expander 00:299E) from the stray pointer 14:4554 (bytes 54 45 54 at 02:52C6
 ; = AlbumB_SlotTbl[33], past its 30 entries; bank $54 = $14 on the 6-bit mapper), which is why the read starts 4
 ; bytes into a tile; the display tracker sees the bytes reach the screen only as that reducer's thumbnail. Re-
 ; checked: the visible 20 x 18 cells of map 23:5CC0 use 160 distinct ids from 85 to 244 (270 cells), all inside
@@ -30,7 +30,7 @@ Gfx_14_4000_Mode0E_ExchangeAlt_Tiles::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: tiles 85 (from its 5th byte) to 258 of the same unreferenced screen (tile set 14:4000, map 23:5CC0). Only reader
-; seen: the thumbnail reducer (nibble expander 00:289C) from the stray pointer 14:4554 (bytes 54 45 54 at 02:527B =
+; seen: the thumbnail reducer (nibble expander 00:299E) from the stray pointer 14:4554 (bytes 54 45 54 at 02:52C6 =
 ; AlbumB_SlotTbl[33], past its 30 entries; bank $54 = $14 on the 6-bit ...
 Gfx_14_4554_Mode0E_ExchangeAlt_StrayPtr::
     db $f3, $00, $f1, $00, $f9, $00, $fc, $00, $fc, $00, $fc, $00, $7f, $00, $f3, $00

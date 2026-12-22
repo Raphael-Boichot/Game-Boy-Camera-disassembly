@@ -275,7 +275,7 @@ Cam_BuildDitherMatrix_Far::
 ; Address taken by: Mode02_State01, Mode02_State0A, Mode0B_State04, Mode0F_State0C
 ; ================================================================================================================
 ; C: level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E; runs on its screen (02:00) in the core
-; replays (port/entry_modes_kitty.csv); code read
+; replays (trace/entry_modes_kitty.csv); code read
 Cam_PopcountLevelByIndex::
     ; A = the BRIGHTNESS index 1-16: the setpoint is entry A - 1 of the 16-byte table that follows (12, 24 ... 192),
     ; then the auto-exposure step.
@@ -402,7 +402,7 @@ Cam_LiveInit_Far::
 ; Writes: hScratchA, hScratchB, hSram_Format_FF8C, wCamExposureShadow
 ; ================================================================================================================
 ; C: Cam_PopcountSampleLoop over the picture at $A320 (SRAM bank 0), then how many steps of A fit in the count (hFFB3,
-; at most $9F); runs on its screen (02:00) in the core replays (port/entry_modes_kitty.csv); code read; the Japanese
+; at most $9F); runs on its screen (02:00) in the core replays (trace/entry_modes_kitty.csv); code read; the Japanese
 ; name (0A:4000, the same code); was Cam_PopcountLevel
 Cam_MainDispatch::
     push af                                       ; $4A3E  A = the BRIGHTNESS setpoint, from the index by `Cam_PopcountLevelByIndex`; kept on the stack while the frame is metered
@@ -2577,8 +2577,8 @@ jr_004_5623:
 ; ================================================================================================================
 ; Cam_ORegister_SAR_Tail
 ; Step 3 of `Cam_ORegister_SAR_Search`: six captures from O = 0 ($A0); after each, the next reg 0 is
-; `Cam_ORegSAR_Table_Above`[O] when the pixel test passed and `Cam_ORegSAR_Table_Below`[O] when it failed (0A:7BA0
-; / 0A:7BE0): steps of 16, 8, 4, 2, 1 LSB of 32 mV around zero. The table entry after the sixth capture is the
+; `Cam_ORegSAR_Table_Above`[O] when the pixel test passed and `Cam_ORegSAR_Table_Below`[O] when it failed (04:48A0
+; / 04:48E0): steps of 16, 8, 4, 2, 1 LSB of 32 mV around zero. The table entry after the sixth capture is the
 ; result. Every step of the real recordings is one of the two entries: 35/35 at boot, 60/60 in calibration (docs
 ; §18.3). Reached by jumps from `Cam_ORegister_SAR_Search`.
 ; -- cross-references, generated from the code --
@@ -9763,10 +9763,10 @@ jr_004_7469:
 
 ; ================================================================================================================
 ; FxShared_ReduceBody_G2_OuterLoopTail
-; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh
-; a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e
-; += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination
-; test is Cam_BootSelfTest_Entry (0A:6A52). Code read.
+; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA in the Japanese ROM), reached by the jr z at the end of its
+; inner loop: ldh a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A
+; := a, dec d, e += $A0, inc h, l := 0 and jp 0A:69B3 in the Japanese ROM. The old name Cam_BootHiddenCombo_Check
+; was wrong: the boot key-combination test is Cam_BootSelfTest_Entry (0A:6A52 in the Japanese ROM). Code read.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_GroupTop
 ; Reads: hScratchA

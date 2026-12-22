@@ -26,7 +26,7 @@ The page is **not** one structure. It is a stack of unrelated overlays that happ
 * Every claim cites `bank:address` of instructions that I read in a linear-sweep listing of the bank (mgbdis output; not kept) and that belong to the proven-code set (`trace_jp_v1.json` key `code`). "C" rows are code-traced; "I" rows name a role inferred from the data flow; "U" rows are dead/unused in the proven code; "?" rows are inconclusive.
 * The tracer's built-in mode table stops at mode `$1D`; the traces used here add the roots `8:4887`, `5:4000`, `5:74CC`, `9:5FE3` (roms/jp_rev_a/trace/extra_roots_jp.json). The access tables now contain exactly the same 274 addresses for this range as a separate re-trace with those roots (checked: no address on either side only), so the numbers below use these tables.
 * Unresolved data-driven callbacks of that trace (bank 3 `$5F68/$5F91`, bank 7 `$792C/$7BF3/$7C62/$7CD1`, `call $FF80`) could touch variables of this page without being visible in the access table; nothing in the code read here suggests they do.
-* Names in the "Name" column are mine; sweep labels such as `Call_000_1017` are not names.
+* Names in the "Name" column are mine; sweep labels such as `DjSnd_Tick` are not names.
 
 
 ### 1. `$D800-$D816` print job state (bank 8, modes `$1B-$1E`), extras-launch flag, title scene, sweep counter
@@ -307,7 +307,9 @@ So `$1061-$10BA` (90 bytes) is unpacked into the 150 bytes `$D93D-$D9D2`. The ba
 14. **The settings block has no 217-byte WRAM copy here.** `$D93D-$D9D2` holds the unpacked sound part: 90 SRAM bytes become 150 WRAM bytes (section 3.1). The 217 bytes are 215 data bytes and 2 checksum bytes (`2:4BB2-4BF1`, checksum `2:432F` over `$D7` bytes).
 15. **Modes `$1E-$21`** exist (`8:4887`, `5:4000`, `5:74CC`, `9:5FE3`); the tables include them.
 
-### Still inconclusive
+### Points this file leaves open
+
+This file is the detailed reading of the region. The current answer to these points, where there is one, is in `roms/jp_rev_a/disasm/ram_names_jp.csv` and docs §2.12.
 
 * **`$D861`** (`7:5A22`, `5B73`, `5D5C`, `5F46`, `6114`): written at every wave init with 3, 2, 2, 3, 1 and never read in proven code (`?`).
 * **`$D806` bit 0, second print job** (`8:46A3-4777`): it draws a page from banks `$1B/$09` (nine bank-9 layout routines `9:45B0 ... 9:4706`) and prints it with margin `$13`; that page is the 「Camera コメント」 card (printed in BGB with a printer helper, docs §17.4).

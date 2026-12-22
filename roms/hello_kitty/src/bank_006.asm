@@ -1233,7 +1233,7 @@ NameCardEdit_PhotoCursorCallback::
 ; Takes the address of: hScratch_CursorUpdate_FFD9, wMode06_State0A_D896
 ; ================================================================================================================
 ; C: object callback in the photo choice of the name card (mode $0B state $04): position from [$DC5E] and $D984, steps
-; by $D994; runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read
+; by $D994; runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCardEdit_PhotoCursorUpdate::
     ld a, [wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E] ; $47CB
     ld l, a                                       ; $47CE
@@ -1991,7 +1991,7 @@ IdCard_DigitGlyphAddr::
 ; Address taken by: Mode0A_State00, NameCardEdit_RedrawScreen
 ; ================================================================================================================
 ; C: the 4 BCD bytes at $DAE9 as digit glyphs of bank $33 into tiles $8F00 (0 drawn as glyph $0A); the birthday (I);
-; runs on its screen (0B:0F) in the core replays (port/entry_modes_kitty.csv); code read
+; runs on its screen (0B:0F) in the core replays (trace/entry_modes_kitty.csv); code read
 IdCard_DrawBirthday::
     ; 4 bytes, two digits each, 2 tiles per digit.
     ld hl, wIdCard + $e                           ; $4CB9
@@ -2061,7 +2061,7 @@ jr_006_4ce9:
 ; Address taken by: Mode06_State16
 ; ================================================================================================================
 ; C: the same into the print buffer $CF00; mode $06 state $16; runs on its screen (06:16) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 IdCard_DrawBirthdayToPrintBuf::
     ; Four bytes, eight digits.
     ld hl, wIdCard + $e                           ; $4D02
@@ -2133,7 +2133,7 @@ jr_006_4d32:
 ; Address taken by: Jump_006_4e9c
 ; ================================================================================================================
 ; C: the digit [$D97F] of $DAE9 while it is typed (mode $0B state $0C); runs on its screen (0B:0C) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 IdCard_DrawBirthdayDigit::
     ; Two digits a byte: an even place is the high one.
     ld a, [wNameCardEdit_PhotoCursorUpdate_D97F]  ; $4D4B
@@ -2219,7 +2219,7 @@ jr_006_4d8d:
 ; Address taken by: Mode06_State16
 ; ================================================================================================================
 ; C: the same into the print buffer $CB70; runs on its screen (06:16) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 IdCard_DrawBloodTypeToPrintBuf::
     ; The field; 0 is drawn as glyph 2.
     ld a, [wIdCard + $d]                          ; $4DA6
@@ -2294,7 +2294,7 @@ jr_006_4ddb:
 ; Address taken by: Mode06_State16
 ; ================================================================================================================
 ; C: the same into the print buffer $CB90; runs on its screen (06:16) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 IdCard_DrawSexToPrintBuf::
     ; The field; 0 is drawn as glyph 4.
     ld a, [wIdCard + $d]                          ; $4DF4
@@ -2331,7 +2331,7 @@ jr_006_4e04:
 ; Address taken by: Jump_006_491d
 ; ================================================================================================================
 ; C: dispatch on the field being edited [$D97E] (0-4) and the position [$D97F]; mode $0B state $05; runs on its screen
-; (0B:05) in the core replays (port/entry_modes_kitty.csv); code read
+; (0B:05) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCardEdit_FieldAction::
     push af                                       ; $4E1D
 
@@ -2772,7 +2772,7 @@ jr_006_4fba:
 ; Address taken by: Mode0B_State04
 ; ================================================================================================================
 ; C: reads SRAM bank 0 from $A030, packs pairs of pixels (2:1) into $C000 (7 x 2 x 5 tiles); the photo of the card
-; (mode $0B state $04); runs on its screen (0B:04) in the core replays (port/entry_modes_kitty.csv); code read
+; (mode $0B state $04); runs on its screen (0B:04) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCardEdit_ShrinkPhoto::
     ldh a, [hSram_Format_FF8C]                    ; $4FC5
     push af                                       ; $4FC7
@@ -2944,7 +2944,7 @@ jr_006_5019:
 ;     wNameCardEdit_RedrawScreen_D988, wNameCardEdit_RedrawScreen_D98A, wSndMusicReq
 ; ================================================================================================================
 ; C: screen off, clears the objects and script slots, loads the tiles and maps of the editor again; first run in mode
-; $0B state $0F; runs on its screen (0B:0F) in the core replays (port/entry_modes_kitty.csv); code read
+; $0B state $0F; runs on its screen (0B:0F) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCardEdit_RedrawScreen::
     di                                            ; $5077
 
@@ -3267,7 +3267,7 @@ Bank06_FrameUpdate::
 ; Listed in: Mode0B_State03, Mode0B_State05
 ; ================================================================================================================
 ; C: Bank06_FrameUpdate then a callback change when $D8E0 bit 0 is set; runs on its screen (0B:04) in the core replays
-; (port/entry_modes_kitty.csv); code read
+; (trace/entry_modes_kitty.csv); code read
 Bank06_FrameCallback::
     ld b, BANK(Bank06_FrameUpdate)                ; $5248
     ld hl, Bank06_FrameUpdate                     ; $524A
@@ -3991,7 +3991,7 @@ Mode0B_StateTable::
 ; Address taken by: Mode0A_State00, NameCard_ScriptStartLeft, NameCard_ScriptStartRight
 ; ================================================================================================================
 ; C: $680 bytes of tiles into $9000 from the 6-byte record A of 00:0BF9 (address, bank); mode $0A state $00; runs on
-; its screen (0A:00) in the core replays (port/entry_modes_kitty.csv); code read
+; its screen (0A:00) in the core replays (trace/entry_modes_kitty.csv); code read
 NameCard_LoadBackgroundTiles::
     ; The record, six bytes.
     ld c, $06                                     ; $55F3
@@ -4959,7 +4959,7 @@ Kitts_Add::
 ; Address taken by: KittHost_PayPuzzle, KittHost_PayScratch
 ; ================================================================================================================
 ; C: the Kitts - DE by 00:0CD3 (the BCD subtraction beside $0CB4), saved; carry returned; runs on its screen (0E:08
-; 0E:14) in the core replays (port/entry_modes_kitty.csv); code read
+; 0E:14) in the core replays (trace/entry_modes_kitty.csv); code read
 Kitts_Subtract::
     ; The counters from the save.
     push de                                       ; $5B3A
@@ -4994,7 +4994,7 @@ Kitts_Subtract::
 ; Address taken by: KittHost_PayPuzzle, KittHost_PayScratch, StrawberryCh_CheckAfford
 ; ================================================================================================================
 ; C: a copy of the Kitts in $D949 minus DE (00:0CD3), nothing saved: the carry says whether DE Kitts can be paid; runs
-; on its screen (0E:08 0E:14 11:02) in the core replays (port/entry_modes_kitty.csv); code read
+; on its screen (0E:08 0E:14 11:02) in the core replays (trace/entry_modes_kitty.csv); code read
 Kitts_CheckAfford::
     ; The counters from the save.
     push de                                       ; $5B59

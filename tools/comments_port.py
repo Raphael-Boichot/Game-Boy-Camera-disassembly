@@ -5,7 +5,8 @@
 
 us / gold: every row of roms/jp_rev_a/disasm/comments_jp.csv whose address the instruction map of the build
 (roms/<folder>/port/code_map_<tag>.csv: bank, jp, other, kind) carries to an instruction of the build; a header row also needs the
-label at the mapped address to exist in the build's symbol file (it takes that label). kitty: header rows only, through
+label at the mapped address to exist in the build's symbol file (it takes that label). The ROM addresses a text cites are translated
+to the build by tools/port_addr.py. kitty: header rows only, through
 roms/hello_kitty/disasm/jp_counterparts_kitty.csv (relation same / near: the Kitty routine is a copy or a near copy of the Japanese
 one; `near` rows say so in the text); the step and trailing rows too for a `same` routine whose instructions are the same (basis
 code exact, or code masked without the rows that quote a 4-digit address), and, for a close copy (basis code similar or near copy),
@@ -26,7 +27,21 @@ for l in open(os.path.join(D, SYM)):
     if m: at.setdefault((int(m.group(1), 16), int(m.group(2), 16)), m.group(3)); names.add(m.group(3))
 sys.path.insert(0, HERE); import source_comments
 names |= source_comments.known_names(os.path.join(D, 'src'))         # labels, RAM, constants and hardware names of the build's tree
-def fix(text):
+if tag in ('us', 'gold'):
+    import port_addr; ADDR = port_addr.Addr(tag)
+if tag == 'kitty':
+    _here = {n: k for k, n in at.items()}; _jpat = {}
+    for l in open(os.path.join(REPO, 'roms', 'jp_rev_a', 'pocketcamera_jp.sym')):
+        m = re.match(r'^([0-9a-fA-F]{2}):([0-9a-fA-F]{4}) ([A-Za-z]\S*)', l)
+        if m: _jpat[(int(m.group(1), 16), int(m.group(2), 16))] = m.group(3)
+    def _kitty_addr(m):
+        """a cited address of a Japanese label: the Kitty address of the same label, else marked as the Japanese ROM's"""
+        k = (int(m.group(1), 16), int(m.group(2), 16)); n = _jpat.get(k)
+        if n is None or at.get(k) == n: return m.group(0)
+        return '%02X:%04X' % _here[n] if n in _here else m.group(0) + ' in the Japanese ROM'
+def fix(text, bank=None):
+    if tag == 'kitty': text = re.sub(r'(?<![\w:])([0-9A-F]{2}):([0-9A-F]{4})(?![\w:-])', _kitty_addr, text)
+    if tag in ('us', 'gold'): text = ADDR.text(text, bank)              # the ROM addresses the text cites, at their place in this build
     return re.sub(r'`([A-Za-z_][\w.]*)`', lambda m: m.group(0) if (m.group(1) in names or m.group(1).islower()) else '%s (Japanese ROM)' % m.group(1), text)
 _REG = {'a', 'b', 'c', 'd', 'e', 'h', 'l', 'af', 'bc', 'de', 'hl', 'sp', 'hl+', 'hl-', 'z', 'nz', 'nc'}
 def _norm(ins):
@@ -87,7 +102,7 @@ if tag in ('us', 'gold'):
         else:
             lab = lab_of.get(r['label'])
             if not lab: continue
-        out.append(['%02X' % b, '%04X' % o, r['place'], lab, r['tag'], fix(r['text'])])
+        out.append(['%02X' % b, '%04X' % o, r['place'], lab, r['tag'], fix(r['text'], b or None)])
 else:
     hdr = {r['label']: r for r in jp if r['place'] == 'header'}
     body = {}

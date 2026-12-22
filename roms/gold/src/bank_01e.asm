@@ -11,7 +11,7 @@ SECTION "ROM Bank $01e", ROMX[$4000], BANK[$1e]
 ; Data: 2bpp tiles, 224 tiles (3584 bytes, INCBIN)
 ; Listed in: ResultScreen_PictureTbl
 ; ================================================================================================================
-; C: picture 2 of the shared result / error screen 09:7290 (table 09:7332, 0xE00 bytes: $9000 + $8800 + $8000 parts);
+; C: picture 2 of the shared result / error screen 09:72FB (table 09:739B, 0xE00 bytes: $9000 + $8800 + $8000 parts);
 ; played with tune n_Tune30; seen in BGB (SHOOT parlor RUN)
 Gfx_1E_4000_ResultPic2_RibbonWoman_Tune30::
     INCBIN "data/bank_1e/Gfx_1E_4000_ResultPic2_RibbonWoman_Tune30.2bpp" ; $4000, 3584 bytes
@@ -74,7 +74,7 @@ Gfx_1E_6480_Mode17_State00_Init::
 ;     mode $17 state $0A (+ 2 more)
 ; Address taken by: Compose_DrawPhotoNumber
 ; ================================================================================================================
-; C: 2 tiles, the letters A and B (rendered): Compose_DrawPhotoNumber (06:569E) copies 16 bytes from $64B0 + (album 0
+; C: 2 tiles, the letters A and B (rendered): Compose_DrawPhotoNumber (06:568D) copies 16 bytes from $64B0 + (album 0
 ; / 1) x 16 to VRAM $8030 (the album letter in front of the photo number)
 Gfx_1E_64B0_Compose_DrawPhotoNumber_AlbumLetter::
     INCBIN "data/bank_1e/Gfx_1E_64B0_Compose_DrawPhotoNumber_AlbumLetter.2bpp" ; $64B0, 32 bytes
@@ -123,8 +123,8 @@ Gfx_1E_6580_Mode17_State00_Init::
 ; Shown on: mode $17 state $00
 ; Address taken by: Mode17_State00_Init
 ; ================================================================================================================
-; C: 4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows
-; 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D45) advances HL and DE by 8 and the loop
+; C: 4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D29-4D51) reads only the second 8 bytes (rows
+; 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D34) advances HL and DE by 8 and the loop
 ; then adds 8 again; the four 8-byte pieces go to $93C8, $93D8, $93E8 and ...
 Gfx_1E_6590_Mode17_State00_Init_LowerHalves::
     INCBIN "data/bank_1e/Gfx_1E_6590_Mode17_State00_Init_LowerHalves.2bpp" ; $6590, 144 bytes

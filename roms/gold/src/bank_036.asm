@@ -14,7 +14,7 @@ SECTION "ROM Bank $036", ROMX[$4000], BANK[$36]
 ;     mode $0C state $04 (+ 57 more)
 ; Address taken by: Photo_GetSramAddress_Far
 ; ================================================================================================================
-; C: slot-sized (4096 B) blank picture: all zero; the slot table 02:5218 starts at 36:6000 so this slot is never
+; C: slot-sized (4096 B) blank picture: all zero; the slot table 02:527A starts at 36:6000 so this slot is never
 ; listed. L3 pass: not reached by the 206 BGB replays; read in the organic runs of the core emulator
 ; (coverage/results/merged_state/cov.npz, first read in mode 1D); C: an operand pointing here ...
 AlbumB_UnusedSlotA_Tiles::
@@ -39,7 +39,7 @@ AlbumB_UnusedSlotA_Thumb::
 ; ================================================================================================================
 ; I: footer with the 'Magic' signature and checksum bytes (README 3.3); L3 unref: no routine of this build names it;
 ; bytes equal to us_eu 36:4F00; evidence I: the Japanese label AlbumB_UnusedSlotA_Footer (36:4F00) is I; non-use
-; cannot be proven
+; cannot be proven, so the tag stays I
 AlbumB_UnusedSlotA_Footer::
     INCBIN "data/bank_36/AlbumB_UnusedSlotA_Footer.bin" ; $4F00, 256 bytes
 

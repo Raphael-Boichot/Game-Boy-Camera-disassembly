@@ -2,8 +2,8 @@
 
 AI slop, do not trust until human validation.
 
-The image sensor (Mitsubishi M64282FP) as the camera ROMs drive it: real data and the checks made on it, moved here from
-`tcrf_check/assets/sensor/`  (a topic folder like `link_protocol/`; nothing here is TCRF material). It serves every
+The image sensor (Mitsubishi M64282FP) as the camera ROMs drive it: real data and the checks made on it
+(a topic folder like `link_protocol/`; nothing here is TCRF material). It serves every
 camera ROM: the Hello Kitty forced runs use the same calibration routes. The docs are §5-§10 and §18, with the readable guide in
 [`docs/19_sensor_guide.md`](../docs/19_sensor_guide.md); the scripts are `tools/jp/sensor_*.py`, `calib_*.py`, `bgb_calib_sanity_check.py`.
 

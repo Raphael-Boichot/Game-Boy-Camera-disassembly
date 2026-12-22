@@ -202,7 +202,7 @@ Gfx_0C_5800_AnimEdMenuLabelsAlt::
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: entries 0 (5A40 -> $8D50) and 1 (5AC0 -> $8DD0) of AnimEd_LoadMenuTiles_Tbl5DF1: 0x80 bytes each from bank $0C
-; (AnimEd_LoadMenuTiles, 03:5DCE; copy site 03:5DED; index $D719); every byte is read in the organic runs (C); L3
+; (AnimEd_LoadMenuTiles, 03:5DFE; copy site 03:5E1D; index $D719); every byte is read in the organic runs (C); L3
 ; same: the readers here (AnimEd_LoadMenuTiles_Tbl5E21) are the readers of the ...
 Gfx_0C_5A40_AnimEd_LoadMenuTiles_Entries0to1::
     INCBIN "data/bank_0c/Gfx_0C_5A40_AnimEd_LoadMenuTiles_Entries0to1.2bpp" ; $5A40, 256 bytes
@@ -234,7 +234,7 @@ Gfx_0C_5B40_AnimEd_ShowEntryValue::
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_ShowEntryValue (ld a,BANK; ld hl,ADDR; call banked copy/far call) | also entries 3
-; (5B80 -> $8ED0) and 4 (5C00 -> $8F50), 0x80 bytes each, of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5DF1). L3 pass: read in
+; (5B80 -> $8ED0) and 4 (5C00 -> $8F50), 0x80 bytes each, of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5E21). L3 pass: read in
 ; BGB in 4 replay(s) of the organic corpus, modes 12 ...
 Gfx_0C_5B60_AnimEd_ShowEntryValue::
     INCBIN "data/bank_0c/Gfx_0C_5B60_AnimEd_ShowEntryValue.2bpp" ; $5B60, 288 bytes
@@ -395,7 +395,7 @@ Gfx_0C_6000_Mode12_State04_ToggleLoop::
 ; Listed in: AnimEd_LoadMenuTiles_Tbl5E21
 ; ================================================================================================================
 ; C: far pointer loaded by AnimEd_Ctx0_Decor (ld a,BANK; ld hl,ADDR; call banked copy/far call) | also entry 2 (6100
-; -> $8E50, 0x80 bytes) of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5DF1). L3 pass: read in BGB in 23 replay(s) of the organic
+; -> $8E50, 0x80 bytes) of AnimEd_LoadMenuTiles_Tbl5DF1 (03:5E21). L3 pass: read in BGB in 23 replay(s) of the organic
 ; corpus, modes 12 (roms/jp_rev_a/experiments/l3_names/); L3 same: the ...
 Gfx_0C_6020_AnimEd_Ctx0_Decor::
     INCBIN "data/bank_0c/Gfx_0C_6020_AnimEd_Ctx0_Decor.2bpp" ; $6020, 352 bytes
@@ -490,8 +490,8 @@ Gfx_0C_68D0_AnimEdLabelStrips::
 ; Data: 2bpp tiles, 3 tiles (48 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 3 tiles (48 B) in front of the block that Mode12_State1D_SortDialogOpen (03:503A, copy site 03:503F) copies from
-; 6C30 to $8C70; they would be the ids C4-C6 of that set, which the dialog map 27:6D30 does not use (it uses C7-FB);
+; I: 3 tiles (48 B) in front of the block that Mode12_State1D_SortDialogOpen (03:506A, copy site 03:506F) copies from
+; 6C30 to $8C70; they would be the ids C4-C6 of that set, which the dialog map 27:7150 does not use (it uses C7-FB);
 ; no copy site covers them; identical in the international ROM; no other ...
 Gfx_0C_6C00_AnimEd_LoadMenuTiles_Aux::
     INCBIN "data/bank_0c/Gfx_0C_6C00_AnimEd_LoadMenuTiles_Aux.2bpp" ; $6C00, 48 bytes
@@ -648,13 +648,13 @@ Gfx_0C_7C00_Album_LoadSliderScreen::
 
 ; ================================================================================================================
 ; Gfx_0C_7E00_Album_LoadNumeralTile
-; Numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32
+; Numeral table: Album_LoadNumeralTile (04:6F2C) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32
 ; (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries
 ; 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTile
 ; ================================================================================================================
-; C: numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap
+; C: numeral table: Album_LoadNumeralTile (04:6F2C) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap
 ; a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are
 ; not explained; the second half was ...
 Gfx_0C_7E00_Album_LoadNumeralTile::
