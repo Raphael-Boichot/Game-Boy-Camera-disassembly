@@ -334,7 +334,19 @@ static uint8_t record_ok(volatile const uint8_t *p) {
 
 Camera 1's vector: `7E 7D 7D 80 | 7D 7C 7D 7B 7C 7B 79 | 6A` (C, hardware; §18.13). The bytes differ by register set because each register set has its own dark level; bytes 10 and 11 (the two highest gains, labelled GAIN8 and GAINA on the sanity-check screen) are the ones the sanity check compares.
 
-**Temperature (C, hardware; §18.13).** One camera calibrated at four temperatures from −11.5 to +37.2 °C stored almost the same vector each time. Only byte 11 followed the temperature, from `6D` down to `68`. In the sensor model this moves the offset of register set 4 by two steps and the others by one at most.
+**Examples: one calibration at four temperatures (C, hardware for the vectors; core with the sensor model for the offsets; §18.13).** Each vector comes from a factory calibration started from a save filled with `0xAA`. The saves are in `sensor/calibration_saves/`. The last column is what the boot re-calibration (§19.7) finds with that vector, lens covered.
+
+| temperature | bytes 0-3 (H-edge, E = 0) | bytes 4-10 (H-edge, E = 2) | byte 11 (positive, G = 10) | boot offsets O, register sets 0-4 |
+|---|---|---|---|---|
+| −11.5 °C | `7D 7D 7D 7C` | `7A 78 76 75 74 71 67` | **`6D`** | `22 21 21 21 25` |
+| +7.0 °C | `7C 7E 7E 7E` | `79 78 77 76 72 70 67` | **`6C`** | `21 20 20 21 25` |
+| +16.9 °C | `7C 7E 7E 7D` | `79 78 76 76 74 73 68` | **`6B`** | `21 20 21 22 24` |
+| +37.2 °C | `7D 7D 7D 7C` | `7A 79 78 75 74 72 68` | **`68`** | `22 21 21 22 23` |
+
+* Only byte 11 clearly follows the temperature: about one unit less per 10 °C. The other bytes move by 3 units at most, without a clear trend.
+* Its offset is found with the longest exposure of the factory calibration (500 ms), where the dark current counts most (I).
+* The cost is small: the offset of register set 4 moves by two steps (64 mV) between the extremes, the others by one step at most.
+* Light during the calibration does far more harm: it separates neighbouring register sets by 61 to 89 units (§18.13).
 
 **So the reference thresholds change slowly, the offsets at every power-on (I):** the 12 bytes are written once, at the factory; the offsets are found again at each start against them.
 
