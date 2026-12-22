@@ -4,7 +4,7 @@ look here: github.com/Raphael-Boichot/Game-Boy-Printer-disassembly").
 
   tools/printer_timing_check.py KITTY.gb [--out roms/hello_kitty/trace/printer_timing_kitty.txt]
 
-The printer firmware (its Printer_protocol.md §3, §9) drops a packet when a gap between two bytes exceeds 5.12 ms (timer TC4, 20 x 2048
+The printer firmware (its Printer_protocol.md §3, §9) drops a packet when more than 5.12 ms pass from the end of one byte to the end of the next (timer TC4, 20 x 2048
 cycles of its 8 MHz crystal) and, while it is not printing, clears its job after 13 main-loop ticks of 10.24 ms with no byte (123-133 ms).
 This runs print jobs of the Hello Kitty ROM in the core (its printer driver is the Japanese one: every Prn_ routine "same" in
 disasm/jp_counterparts_kitty.csv) with the core's printer stand-in (the replies of the real traces) and logs the cycle of every byte the
@@ -34,7 +34,7 @@ NAME = {1: 'INIT', 2: 'PRINT', 4: 'DATA', 15: 'INQUIRY'}
 out = []
 def P(s=''): out.append(s); print(s)
 P('printer_timing_check: the camera\'s byte and packet timing in the core against the printer firmware\'s limits (docs §17.10)')
-P('limits (printer firmware, 8 MHz crystal): 5.12 ms between two bytes of a packet; 123-133 ms of silence while not printing clears the job')
+P('limits (printer firmware, 8 MHz crystal): 5.12 ms from the end of one byte of a packet to the end of the next; 123-133 ms of silence while not printing clears the job')
 for name, path, free in JOBS:
     G.load_rom(a.kitty); G.reset(SAVE); G.L.gb_printer_model(1); G.L.gb_attach_printer(1); G.L.gb_printer_inject_clear(); G.run(700)
     for k in taps('A A A A B') + taps(path) + [0] * free: G.keys(k); G.run(1)

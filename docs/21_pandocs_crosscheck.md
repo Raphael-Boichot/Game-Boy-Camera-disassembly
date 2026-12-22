@@ -36,7 +36,7 @@ Three outcomes: (A) the project agreed, (B) the project was wrong or imprecise b
 | 5 | MAME's capture-time constant "has no stated source (an outside source: closed)" | the Game Boy Camera timings give the same formula: `32,446 + (N ? 0 : 512) + 16 × exposure` M-cycles, from AntonioND's hardware measurements | §18.12 |
 | 6 | "the registers exist only with bank `0x10` (I)" | any RAM bank value with bit 4 set selects them, and they repeat every `0x80` bytes (`0xA080-0xA0B5` would be a mirror the ROM never uses) | §18.11 |
 | 7 | "AntonioND's documentation only says 128×126 or so" | the same source also says that the transfer is 128 × 128 with corrupted top and bottom rows, and that the controller ignores the first and last 8 rows; see 21.3 for what this ROM shows | §9 |
-| 8 | §17.10 "the length of one revolution is still open on the printer side" | (not Pan Docs: the project's own printer document gives about 1 s, a measured timing) | §17.10 |
+| 8 | §17.10 "the length of one revolution is still open on the printer side" | (not Pan Docs: the project's own printer document gives 1.13 s, 288 encoder pulses of 3.92 ms measured on a real printer) | §17.10 |
 | 9 | README: the SGB page "address not recorded" | the page is [Border Commands](https://gbdev.io/pandocs/SGB_Command_Border.html) | README |
 
 ### 21.3 Where Pan Docs is wrong (C, settled)

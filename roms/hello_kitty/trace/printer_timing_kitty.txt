@@ -1,5 +1,5 @@
 printer_timing_check: the camera's byte and packet timing in the core against the printer firmware's limits (docs §17.10)
-limits (printer firmware, 8 MHz crystal): 5.12 ms between two bytes of a packet; 123-133 ms of silence while not printing clears the job
+limits (printer firmware, 8 MHz crystal): 5.12 ms from the end of one byte of a packet to the end of the next; 123-133 ms of silence while not printing clears the job
 
 album print, frame 0: 7218 bytes, 81 packets (INIT 1, DATA 12, PRINT 2, INQUIRY 66)
    longest gap between two bytes of a packet: 1.344 ms (one byte on the link at 8,192 Hz: 0.977 ms)
