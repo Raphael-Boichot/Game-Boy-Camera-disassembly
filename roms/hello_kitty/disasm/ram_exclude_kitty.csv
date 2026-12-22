@@ -17,3 +17,5 @@ bank,pc,value,reason
 06,505C,ffb8,"C (code read): the 16-bit constant $FFB8 is added to a register pair (`add hl`) as the negative offset -$48; not an HRAM address"
 0F,4F76,fff3,"C (code read): the 16-bit constant $FFF3 is added to a register pair (`add hl`) as the negative offset -$D; not an HRAM address"
 0F,56AB,fffe,"C (code read): the 16-bit constant $FFFE is added to the frequency (`add hl, de`) as the negative offset -2; not an HRAM address"
+04,4B2C,ffcf,C (code read): the 16-bit constant $FFCF is added to HL to test C >= $0031 (carry); not an HRAM address
+04,4C37,d800,C (code read): the 16-bit constant $D800 is added to HL to test C >= $2800 (carry); not a WRAM address

@@ -35,8 +35,8 @@ LIMIT = 40
 BC_COPIERS = ('Vq_Push',)
 C_BANK_CALLEES = ('Glyph_LoadFromCharCode',)
 DOC_TABLES = []      # filled by apply() from the label notes
-LISTS = (('Parlor_PageTbl', 3, 7, (0,), 0xFF, 'Parlor_LoadPage (04:73EF): records {src lo, hi, bank, dst lo, hi, len lo, hi} ended by $FF, then {lo, hi, bank} of the page map kept in wMenuMapPtr for Map_SpiralWipeIn'),)
-STRUCT_READERS = (((0x00, 0x1EAA), 'Blit_SpriteToBg', 8, (2, 5), 'source A / source B {lo, hi, bank} of a Blit_SpriteToBg descriptor (8 bytes, 5 when width bit 7 is set), copied by 00:1EAA'),)    # HL = source, C = its bank    # A = bank, BC = data pointer (a VRAM-queue stream)
+LISTS = (('Parlor_PageTbl', 3, 7, (0,), 0xFF, 'Parlor_LoadPage: records {src lo, hi, bank, dst lo, hi, len lo, hi} ended by $FF, then {lo, hi, bank} of the page map kept in wMenuMapPtr for Map_SpiralWipeIn'),)
+STRUCT_READERS = (((0x00, 0x1EAA), 'Blit_SpriteToBg', 8, (2, 5), 'source A / source B {lo, hi, bank} of a Blit_SpriteToBg descriptor (8 bytes, 5 when width bit 7 is set), copied by Blit_SpriteToBg'),)    # HL = source, C = its bank    # A = bank, BC = data pointer (a VRAM-queue stream)
 PORTED_FAR = {}       # flat offset here -> (JP offset, JP target, target here): the {lo, hi, bank} records of the Japanese listing (set by apply)
 HAND_RECORDS = []    # (site, far, evidence, bank): pointer words of data records read by hand (rom_operands_manual_<tag>.csv rows with bank_site 'record' / 'far record'; set by apply)
 READER_SITES = {}     # (bank, JP pc) -> (bank, pc) of the STRUCT_READERS in another build (set by apply)

@@ -1863,7 +1863,7 @@ Unused_Photo_SaveReceived_Far_Stray46E6::
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveReceived_Far
 ; ================================================================================================================
-; C: zeroes C bytes at HL. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
+; C: zeroes C bytes at HL. L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from
 ; the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on its jr_002_4684 path)
 Sram_ZeroTagBytes::
     xor a                                         ; $46E9
@@ -3206,9 +3206,9 @@ jr_002_4c74:
 ; ================================================================================================================
 ; Photo_LoadImage_Far
 ; Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot.
-; A from the count to 29: the empty-picture placeholder `AlbumB_UnusedSlotB_Tiles`. A of 30 and up: Album B
+; A from the count to 29: the empty-picture placeholder `AlbumB_EmptyPicture_Tiles`. A of 30 and up: Album B
 ; picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-23 only when unlocked (`AlbumB_CheckGate`), else the
-; locked placeholder `AlbumB_UnusedSlotA_Tiles`.
+; locked placeholder `AlbumB_LockedPicture_Tiles`.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_LoadTargetPhoto, HotSpotFx_02_FadeThroughBlack, Mode0C_State02_Setup,
 ;     Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode0F_State0E_CopyDo, Photo_LoadToVram_Far
@@ -3251,7 +3251,7 @@ jr_002_4cab:
 
 
 jr_002_4cb6:
-    farcopy Mem_CopyFromBank, AlbumB_UnusedSlotB_Tiles, wPhotoImage, $0fb8 ; $4CB6
+    farcopy Mem_CopyFromBank, AlbumB_EmptyPicture_Tiles, wPhotoImage, $0fb8 ; $4CB6
     jp Far_Call_Return                            ; $4CC4
 
 
@@ -3267,7 +3267,7 @@ jr_002_4cc7:
     call AlbumB_CheckGate                         ; $4CD1
     jr nz, jr_002_4ce7                            ; $4CD4
 
-    farcopy Mem_CopyFromBank, AlbumB_UnusedSlotA_Tiles, wPhotoImage, $0fb8 ; $4CD6
+    farcopy Mem_CopyFromBank, AlbumB_LockedPicture_Tiles, wPhotoImage, $0fb8 ; $4CD6
     jp Far_Call_Return                            ; $4CE4
 
 
@@ -4435,8 +4435,8 @@ Photo_GetSramAddress_Far::
 
     ; A slot past the count: the empty placeholder.
 jr_002_519d:
-    ld bc, AlbumB_UnusedSlotB_Tiles               ; $519D
-    ld a, BANK(AlbumB_UnusedSlotB_Tiles)          ; $51A0
+    ld bc, AlbumB_EmptyPicture_Tiles              ; $519D
+    ld a, BANK(AlbumB_EmptyPicture_Tiles)         ; $51A0
     jp Far_Call_Return                            ; $51A2
 
 
@@ -4453,8 +4453,8 @@ jr_002_51a5:
     call AlbumB_CheckGate                         ; $51AF
     jr nz, jr_002_51bc                            ; $51B2
 
-    ld bc, AlbumB_UnusedSlotA_Tiles               ; $51B4
-    ld a, BANK(AlbumB_UnusedSlotA_Tiles)          ; $51B7
+    ld bc, AlbumB_LockedPicture_Tiles             ; $51B4
+    ld a, BANK(AlbumB_LockedPicture_Tiles)        ; $51B7
     jp Far_Call_Return                            ; $51B9
 
 

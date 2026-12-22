@@ -4866,7 +4866,7 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
 ; ================================================================================================================
 ; OwnerCard_LoadDigitPairTiles
 ; Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called
-; for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, nothing of the blood type).
+; for the birth date's digit tiles.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
 ; Calls: OwnerCard_LoadDigitTiles
@@ -6681,7 +6681,7 @@ Kb_BlinkBackground::
 
 ; ================================================================================================================
 ; Kb_WriteNameChar
-; On-screen keyboard of the owner card editor (mode $08): Owner_name[kb_cursor].
+; On-screen keyboard of the owner card editor (mode $08): wOwnerName[kb_cursor].
 ; -- cross-references, generated from the code --
 ; Called by: Kb_ApplyMarkTable, Kb_Page0_Press
 ; Calls: Glyph_LoadFromCharCode
@@ -8099,8 +8099,7 @@ jr_009_669a:
 ; and the celebration + crown when Z. BGB (race 1, A every 2nd frame,
 ; roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-
 ; zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158
-; hits, all in 21:0C. Was Run_FlagLanded (the reading 'flag at its lowest' was backwards: $D048 is a y coordinate,
-; $74 = foot, 2 = top).
+; hits, all in 21:0C. $D048 is a y coordinate, $74 = foot, 2 = top.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Reads: wRunFlagY
@@ -9547,7 +9546,7 @@ jr_009_6cfb:
 
 ; ================================================================================================================
 ; Unused_Run_Sub16
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper.
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -9889,14 +9888,14 @@ Run_DrawMoleAndScene_Tbl6EC4::
 ; ================================================================================================================
 ; Run_DrawRunner3
 ; RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position
-; $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C).
+; $D024/$D025 is on screen (Run_OffscreenTest returns NC) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Oam_AddMeta_B02_6E4B, Run_OffscreenTest
 ; Reads: wRunRunner3Pos
 ; ================================================================================================================
 ; C: draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen
-; (Run_ScaledPosition returns NC) (C)
+; (Run_OffscreenTest returns NC) (C)
 Run_DrawRunner3::
     ; Its place, at half scale; off screen: nothing.
     ld a, [wRunRunner3Pos]                        ; $6F0A
@@ -10680,7 +10679,7 @@ Run_LoadCharacterGraphicsC::
 
 ; ================================================================================================================
 ; Unused_Run_LoadCharacterGraphicsD
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206.
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Photo_FarGetAddress, Run_CharacterToGfxIndex, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg

@@ -36,7 +36,7 @@ The ROM images are not in the repository and never will be. The analysis tools t
 
 | Kind | Edit this | Never edit (generated from it) | Regenerate with |
 |---|---|---|---|
-| ROM byte types and routine / asset names | `roms/<rom>/disasm/sym_names_*.csv`, `sym_types_*.csv` (or their hand layers under `disasm/layers/`) | the `.sym` files, `roms/<rom>/src/` | `tools/sym_build.py`, `make source`, or `tools/regen.py` for the whole chain |
+| ROM byte types and routine / asset names | `roms/<rom>/disasm/sym_names_*.csv`, `sym_types_*.csv` (or their hand layers under `disasm/layers/`) | the `.sym` files, `roms/<rom>/src/` | `tools/sym_build.py`, `make source`, or `tools/regen.py` for the whole chain (`--tables` for the Japanese, international and Gold ROMs, `--kitty`, `--proto`, then `--maps`) |
 | RAM names, constants, sound ids | `roms/<rom>/disasm/ram_names_*.csv`, `const_names_*.csv`, `sound_names_*.csv` | `ram_*.inc`, `const_*.inc`, the `_ram.sym` | `tools/ram_names.py`, `tools/const_names.py` |
 | Figures quoted in the READMEs and the roadmap | nothing by hand: they carry a key, `<!--f:KEY-->figure` | | `tools/facts.py --fix` |
 | Findings | `docs/*.md` (one file per section, `docs/index.md` maps every `§N.M`) | | |
@@ -77,7 +77,7 @@ A hit is fixed, or listed in `docs/prose_allow.csv` with its reason. A real limi
 ## What stays out of the repository
 
 * ROM images (above), and the source material in `source/` stays as it is.
-* Save files: they hold photos (the exception: the photo-free calibration examples in `sensor/calibration_saves/`). Save files lent for one analysis are described in words, never stored.
+* Save files: they hold photos (the exceptions, which hold no photo: `sensor/calibration_saves/`, `sensor/recordings/camera1_2024/`, `research/Glitch_festival/ACE_SRAM_POC/`). Save files lent for one analysis are described in words, never stored.
 * Photos of people taken with real cameras, and anything derived from them that shows them (numbers derived from them are fine).
 * TCRF content: the repository links to the TCRF pages, it does not copy them (`tcrf_check/TCRF_SOURCES.md`).
 

@@ -47,3 +47,11 @@ Treated (by Claude, with the date; do not come back on these):
   * The checks of section 5 are in tools/check_repo_consistency.py.
   * Found while fixing: 36 links of docs/index.md led to headings that had been reworded (tools/doc_anchors.py now checks them).
   Slip of the audit: the Japanese "ld c,$08" of the wild-frame page count is at 08:52E7, not 08:52E9.
+- 2026-12-22_round2_Claude_3agents_Game-Boy-Camera-disassembly_audit_summary.pdf (the merged summary) and its three raw reports, 2026-12-22_round2_Claude_agent1_comments_against_code.txt, 2026-12-22_round2_Claude_agent2_prose.txt, 2026-12-22_round2_Claude_agent3_names_tables_tools.txt: a second audit by Claude itself, on commit b7ba5d17 (the first one corrected). 90 findings. Treated 2026-12-22. The reports are kept as they were written: their line numbers are those of b7ba5d17.
+  Fixed (errors or inconsistencies of the repository):
+  * International and Gold ROMs: 63 comments per ROM described the Japanese code; Japanese addresses remained in three tables; the list of Japanese leftovers came from an old run.
+  * Source of the Japanese, international, Gold and Hello Kitty ROMs: numbers written as labels, which would change if a bank moved.
+  * Used content called unused: the tiles of the Hello Kitty print game (18:5800), and, found while fixing, the two placeholder pictures of Album B (36:4000-5FFF, 8 KB).
+  * Wrong or contradictory statements of the documents (report 2). The points left outside the levels are listed in ROADMAP.md.
+  * New checks: CSV row width, labels cited in comments, notes about the runs, leftover tables, paths inside commands.
+  Not applied as proposed: the Japanese names of unused pictures keep C when a human or an exact TCRF match identified the picture (docs/01 states the rule); duplicate rows of the operand tables are not errors.

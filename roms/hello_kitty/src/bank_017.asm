@@ -25,8 +25,9 @@ Gfx_17_4000_Photos_LoadPage8::
 ; Shown on: mode $01 state $00, mode $01 state $03
 ; Listed in: Mode01_State00, Mode01_State03
 ; ================================================================================================================
-; C: read in the runs by Copy_DEtoHL; first read on the screen Mode01_MainMenu_State00
-; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
+; C: named by the code of Mode01_State00, Mode01_State03 (05:454E 05:46C5); read in the runs by Copy_DEtoHL; first
+; read on the screen Mode01_MainMenu_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
+; tools/kitty_layout_kinds.py
 Gfx_17_5800_Mode01_MainMenu_State00::
     INCBIN "data/bank_17/Gfx_17_5800_Mode01_MainMenu_State00.2bpp" ; $5800, 6144 bytes
 

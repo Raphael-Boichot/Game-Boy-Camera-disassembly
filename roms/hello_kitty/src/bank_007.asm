@@ -157,7 +157,7 @@ Mode1B_State00::
     ld [wObjResult], a                            ; $40A0
     call Copy_FarInline                           ; $40A3
 
-    dwb Gfx_18_5800_Unused_Mode18_State00
+    dwb Gfx_18_5800_Mode06_Printing_State23
     db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $40AD

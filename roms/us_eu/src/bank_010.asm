@@ -147,7 +147,7 @@ Gfx_10_7280_Mode1F_State00_TitleInit::
 ; ================================================================================================================
 ; Gfx_10_7400_DjTitle_LoadNumeralTile
 ; Numeral table: DjTitle_LoadNumeralTile (05:423A) copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540
-; (the next asset starts there); were Gfx_10_7420_..._Aux, TileGap_10_74A0 and Gfx_10_74A3_Unref.
+; (the next asset starts there).
 ; -- cross-references, generated from the code --
 ; Address taken by: DjTitle_LoadNumeralTile
 ; ================================================================================================================

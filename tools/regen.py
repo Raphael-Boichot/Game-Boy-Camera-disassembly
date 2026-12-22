@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Regenerate every derived file of a ROM, in dependency order, with one command ("something fishy with updating").
+"""Regenerate every derived file of a ROM, in dependency order, with one command.
 
   tools/regen.py --kitty KITTY.gb --jp JP.gb [--from STEP] [--dry]
   tools/regen.py --proto PROTO.gb
+  tools/regen.py --tables --jp JP.gb --us US.gb --gold GOLD.gb   (Japanese, international and Gold symbol files, L4 tables, comment layers and source
+      trees after an edit of a hand table; with --kitty KITTY.gb also its comment layer and tree. The port itself is tools/port_build.py, SETUP.md)
   tools/regen.py --trees
   tools/regen.py --maps --jp JP.gb [--us US.gb] [--gold GOLD.gb] [--kitty KITTY.gb] [--proto PROTO.gb]   (only the maps)
 
@@ -19,7 +21,7 @@ import sys, os, glob, subprocess, argparse, time
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--kitty'); ap.add_argument('--jp'); ap.add_argument('--proto'); ap.add_argument('--trees', action='store_true')
 ap.add_argument('--maps', action='store_true', help='redraw only the layout and reachability maps of every ROM given (one set of rules: tools/rom_layout_map.py, tools/reach_draw.py)')
-ap.add_argument('--us'); ap.add_argument('--gold')
+ap.add_argument('--us'); ap.add_argument('--gold'); ap.add_argument('--tables', action='store_true', help='the Japanese tables and what the other builds take from them')
 ap.add_argument('--from', dest='start', default=None, help='skip the steps before this one'); ap.add_argument('--dry', action='store_true')
 a = ap.parse_args()
 PY = sys.executable
@@ -103,17 +105,41 @@ def map_steps():
         if r: st += [(t + '.layout_map', lambda t=t, r=r: [PY, 'tools/status_maps.py', '--' + t, r]),
                      (t + '.reach_map', lambda t=t, f=f, r=r: [PY, 'tools/reach_map.py', '--tag', t, r, 'roms/%s/%s_rom_reachability_map.png' % (f, t)])]
     return st
+def table_steps():
+    """After an edit of a Japanese or a hand table: the Japanese symbol file, doubts and L4 tables, then the translated tables, the merged
+    names, the state names and the comment layers of the other builds, then the source trees."""
+    st = [('jp.sym', lambda: [PY, 'tools/sym_build.py', a.jp]), ('jp.doubts', lambda: [PY, 'tools/make_doubts.py']),
+          ('jp.const', lambda: [PY, 'tools/const_names.py']), ('jp.ram', lambda: [PY, 'tools/ram_names.py'])]
+    for t, d, g, R in (('us', 'us_eu', 'gbcam_us', a.us), ('gold', 'gold', 'gbcam_gold', a.gold)):
+        D = 'roms/%s/' % d
+        st += [(t + '.port_addr', lambda t=t: [PY, 'tools/port_addr.py', t]), (t + '.sounds', lambda t=t, R=R: [PY, 'tools/port_sounds.py', t, '--rom', R]),
+               (t + '.names', lambda t=t: [PY, 'tools/merge_name_layers.py', '--tag', t]),
+               (t + '.sym', lambda t=t, D=D, g=g, R=R: [PY, 'tools/sym_build.py', R, '--names', D + 'disasm/sym_names_%s.csv' % t, '--types', D + 'disasm/sym_types_%s.csv' % t,
+                                                        '--trace', D + 'trace/trace_%s.json' % t, '--out', D + g + '.sym']),
+               (t + '.states', lambda t=t, D=D, g=g, R=R: [PY, 'tools/state_names.py', '--rom', R, '--names', D + 'disasm/sym_names_%s.csv' % t, '--sym', D + g + '.sym',
+                                                           '--shared', D + 'disasm/state_shared_%s.csv' % t, '--out', D + 'disasm/state_names_%s.csv' % t]),
+               (t + '.settled', lambda t=t: [PY, 'tools/port_settled.py', '--tag', t]),
+               (t + '.never_reached', lambda t=t, R=R: [PY, 'tools/never_reached_port.py', t, '--jp', a.jp, '--rom', R])]
+    trees = [('us', 'us_eu', a.us), ('gold', 'gold', a.gold)] + ([('kitty', 'hello_kitty', a.kitty)] if a.kitty else [])
+    st += [(t + '.comments', lambda t=t: [PY, 'tools/comments_port.py', t]) for t, d, R in trees]
+    st += [('unused_table', lambda: [PY, 'tools/unused_table.py']), ('jp.source', lambda: [PY, 'tools/make_source.py', '--rom', a.jp, '--check'])]
+    return st + [(t + '.source', lambda d=d, R=R: [PY, 'tools/make_source.py', '--tree', d, '--rom', R, '--check']) for t, d, R in trees]
 steps = []
 if a.maps: steps = map_steps()
+elif a.tables:
+    if not (a.jp and a.us and a.gold): sys.exit('regen: --tables needs --jp, --us and --gold')
+    steps = table_steps()
 elif a.kitty:
     if not a.jp: sys.exit('regen: --kitty needs --jp (the Japanese ROM: the match tables and the names)')
     steps += [('kitty.' + n, f) for n, f in kitty_steps(a.kitty, a.jp)]
-if a.proto and not a.maps: steps += [('proto.' + n, f) for n, f in proto_steps(a.proto)]
+if a.proto and not (a.maps or a.tables): steps += [('proto.' + n, f) for n, f in proto_steps(a.proto)]
 if a.trees and not (a.kitty or a.proto): steps += [('trees', lambda: [PY, 'tools/make_screen_trees.py'])]
-if not steps: ap.error('nothing to do: give --kitty / --proto / --trees / --maps')
+if not steps: ap.error('nothing to do: give --kitty / --proto / --trees / --maps / --tables')
+if a.start and not any(a.start in (n, n.split('.', 1)[-1], n.split('.')[-1]) for n, _ in steps):
+    ap.error('--from %s: no such step; the steps are: %s' % (a.start, ' '.join(n for n, _ in steps)))
 on = a.start is None
 for name, cmd in steps:
-    if not on and name.split('.')[-1] != a.start and name != a.start: continue
+    if not on and a.start not in (name, name.split('.', 1)[-1], name.split('.')[-1]): continue
     on = True
     c = cmd(); print('regen: %-22s %s' % (name, ' '.join(c[1:])[:150]), flush=True)
     if a.dry: continue

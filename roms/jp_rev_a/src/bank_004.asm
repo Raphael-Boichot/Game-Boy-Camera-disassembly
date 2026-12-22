@@ -2807,9 +2807,9 @@ jr_004_5036:
 ; ================================================================================================================
 ; Mode0F_EraseJingleTiles
 ; Plays the erase jingle (`MUSIC_ERASE_JINGLE`) and replaces the tiles of the page's cell by the empty picture's
-; (`AlbumB_UnusedSlotB_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of `HotSpotFx_00_Checkerboard`:
-; the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row $C, then their neighbours
-; (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them.
+; (`AlbumB_EmptyPicture_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of
+; `HotSpotFx_00_Checkerboard`: the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row
+; $C, then their neighbours (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State07_ConfirmApply
 ; Calls: Mode0F_CopyPieceToVram
@@ -2938,7 +2938,7 @@ jr_004_50bb:
 jr_004_50c4:
     ld hl, $7700                                  ; $50C4
 
-    ; 16 x A, the same offset in the blank picture; one tile a frame.
+    ; 16 x A, the same offset in the empty picture (AlbumB_EmptyPicture_Tiles); one tile a frame.
 jr_004_50c7:
     swap a                                        ; $50C7
     push af                                       ; $50C9
@@ -2949,9 +2949,9 @@ jr_004_50c7:
     ld b, a                                       ; $50D0
     add hl, bc                                    ; $50D1
     push hl                                       ; $50D2
-    ld hl, AlbumB_UnusedSlotB_Tiles               ; $50D3
+    ld hl, AlbumB_EmptyPicture_Tiles              ; $50D3
     add hl, bc                                    ; $50D6
-    ld a, BANK(AlbumB_UnusedSlotB_Tiles)          ; $50D7
+    ld a, BANK(AlbumB_EmptyPicture_Tiles)         ; $50D7
     pop de                                        ; $50D9
     ld bc, $0010                                  ; $50DA
     call Vram_CopyFromBank                        ; $50DD

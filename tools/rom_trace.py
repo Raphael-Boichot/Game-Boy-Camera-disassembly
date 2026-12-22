@@ -57,7 +57,7 @@ RESOLVED_JPHL = {
     (7, 0x7CD1): 'callback HL of call $7CBA: 74A8,7794 (already code); continuation 7CD2 is a root',
     (7, 0x7CF8): 'tail jump to HL of the $7CBA helper (same values as 7CD1)',
     (7, 0x7D27): 'callback = HL pushed by $7BDC/$7C4B/$7CBA helpers (read from [sp+8]); same value sets as above',
-    (0x0A, 0x5419): '96-entry table at 541A indexed by A (0..95); all 92 distinct targets are roots in extra_roots.json',
+    (0x0A, 0x5419): '96-entry table at 541A indexed by A (0..95); all 92 distinct targets are roots in extra_roots_jp.json',
     (0x1F, 0x52E9): 'sound driver: table 42F2 (10 entries) roots in manual_roots',
     (0x1F, 0x52F7): 'sound driver: table 4306 (10 entries)',
     (0x1F, 0x5309): 'sound driver: table 41FA (62 entries)',

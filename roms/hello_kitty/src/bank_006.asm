@@ -12,7 +12,6 @@ SECTION "ROM Bank $006", ROMX[$4000], BANK[$6]
 ; -- cross-references, generated from the code --
 ; Calls: Fade_GoTo, Far_Call, Lcd_Off, Lcd_SetupInline, Oam_ClearShadow, Object_CreateWithParam,
 ;     Serial_SetFarCallback
-; Address taken by: IdCard_NameGlyphAddr
 ; Listed in: Mode15_StateTable
 ; ================================================================================================================
 ; C: handler of state $00 of mode $15 (word 0 of Mode15_StateTable)
@@ -1845,7 +1844,7 @@ jr_006_4c01:
 IdCard_NameGlyphAddr::
     ld c, $20                                     ; $4C35
     call Mul_8x8                                  ; $4C37
-    ld de, Mode15_State00                         ; $4C3A
+    ld de, Gfx_11_4000_Mode0B_NameCardEdit_State08 ; $4C3A
     add hl, de                                    ; $4C3D
     ld e, l                                       ; $4C3E
     ld d, h                                       ; $4C3F
@@ -3947,7 +3946,7 @@ jr_006_55c5:
 ; Reads: hState
 ; Listed in: ModeTable
 ; ================================================================================================================
-; C: ModeTable entry $0B: BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos
+; C: ModeTable entry $0B: BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos, name, blood type, birthday, boy or girl)
 Mode0B_NameCardEdit::
     ldh a, [hState]                               ; $55C6
     ld hl, Mode0B_StateTable                      ; $55C8
@@ -7932,7 +7931,7 @@ jr_006_6ce1:
 ; Reads: hState
 ; Listed in: ModeTable
 ; ================================================================================================================
-; C: ModeTable entry $09: BGB linked exchange (two units): giving states $01-$05
+; C: ModeTable entry $09: BGB linked exchange (two units): giving states $01-$05, receiving states $08-$0E
 Mode09_ExchangeCommunicating::
     ldh a, [hState]                               ; $6CEC
     ld hl, Mode09_StateTable                      ; $6CEE

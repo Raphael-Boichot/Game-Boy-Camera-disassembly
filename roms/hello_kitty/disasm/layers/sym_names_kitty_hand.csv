@@ -303,7 +303,7 @@ bank,addr,name,conf,note,source
 07,6AB4,KittHost_Text10,C,"$D943 = $10, state 2",hand
 07,6B25,KittHost_Text10_B,C,"$D943 = $10, state 2",hand
 07,6B2F,KittHost_StartScratch,C,fade to mode $10 state $01 (the scratch card),hand
-01,4705,Sram_WriteMagic,C,the 5 bytes of Data_01_4700 (the Magic string) at HL,hand
+01,4705,Sram_WriteMagic,C,the 5 bytes of Sram_WriteMagic_Tbl4700 (the Magic string) at HL,hand
 01,4711,Sram_Checksum,C,"HL = checksum of BC bytes at DE: L = sum, H = xor of the bytes",hand
 01,4721,Sram_WriteChecksum,C,"Sram_Checksum, stored at HL as (L + $4E, H xor $54)",hand
 01,4731,Sram_PhotoSlotAddr,C,"photo slot A: HL = $A000 or $B000 (A & 1), A = SRAM bank A / 2 + 1",hand
@@ -397,7 +397,7 @@ bank,addr,name,conf,note,source
 01,6991,Print_LoadItemPicture,C,the pointer [$D98B] of 01:69DD: $230 bytes into $CBB0; runs on its screen in the core replays (trace/entry_modes_kitty.csv),hand
 01,6A37,PrintScript_NextState,C,"B = 6 (printing), C = the next byte of the script [$D93B]: the next state",hand
 01,6A4C,PrintScript_SameState,C,"B = 6, C = the last byte read again",hand
-01,47CC,Sram_CompareMagic,C,"Z when the 5 bytes at HL equal the Magic string Data_01_4700 (code read; called by Sram_VerifyPhotoInfo, Sram_VerifyVector, Sram_VerifyIdCard and Sram_CheckCountersMagic)",hand
+01,47CC,Sram_CompareMagic,C,"Z when the 5 bytes at HL equal the Magic string Sram_WriteMagic_Tbl4700 (code read; called by Sram_VerifyPhotoInfo, Sram_VerifyVector, Sram_VerifyIdCard and Sram_CheckCountersMagic)",hand
 08,6A92,Sgb_SendPacketInline,C,"inline {address, bank}: Sgb_SendPacket of that packet",hand
 08,6AE4,Sgb_VramTransferInline,C,"SGB VRAM transfer: inline {address, bank}, BGP = $E4, $1000 bytes into $8800, the map $9800 numbered from $80, then the packet; code read (runs only on a Super Game Boy, not in the core)",hand
 08,6B45,Sgb_InitDataSnd,C,"when $D8E3 (SGB found): the DATA_SND packets 08:4030, 08:4040, 08:4050 ... with delays (the standard SGB start-up packets)",hand
@@ -1124,3 +1124,5 @@ bank,addr,name,conf,note,source
 04,4400,Cam_ZoomX2Mirror_HiTbl,C,"the 256-byte table at 04:4400, the same bytes as the Japanese Cam_ZoomX2Mirror_HiTbl (0A:7700; the 2 KB of 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move",hand
 04,4500,Cam_ZoomX2Mirror_LoTbl,C,"the 256-byte table at 04:4500, the same bytes as the Japanese Cam_ZoomX2Mirror_LoTbl (0A:7800; the 2 KB of 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move",hand
 04,4700,Cam_ReduceTbl_Hi,C,"the 256-byte table at 04:4700, the same bytes as the Japanese Cam_ReduceTbl_Hi (0A:7A00; the 2 KB of 04:4000-47FF equal 0A:7300-7AFF); read as a page with HIGH() by the effect routines, split so that bank $04 can move",hand
+18,5800,Gfx_18_5800_Mode06_Printing_State23,C,"tiles of the printing-apple game, copied to $8000 by Mode06_State23 (01:74A7) and by Mode1B_State00 (07:40A3), 6,144 bytes; read in the runs by Vram_CopyHBlank on the screen Mode06_Printing_State23 (trace/read_screens_kitty*.npz)",hand
+18,7001,Leftover_18_7001,I,leftover: 4095 bytes (18:7001-7FFF) that no run reads or executes and that no code names; 8 x 16 sprite text with the names of the image effects (README),data_left

@@ -1,7 +1,7 @@
 roms,pattern,page,section,what
 jp us gold,^Unused_TCRF_KanjiMiddleBeforeAfterHave_,https://tcrf.net/Game_Boy_Camera,Unused Graphics,"the four kanji 'Middle, Before, After, Have'"
 jp us gold,^Unused_TCRF_CannotCombineSamePicture_,https://tcrf.net/Game_Boy_Camera,Unused Graphics,"'Cannot combine same picture' message"
-jp us gold,^Unused_TCRF_JapaneseMenuTile_CircledX,https://tcrf.net/Game_Boy_Camera,Main Menu,an unknown tile found only in the Japanese main menu
+jp,^Unused_TCRF_JapaneseMenuTile_CircledX,https://tcrf.net/Game_Boy_Camera,Main Menu,an unknown tile found only in the Japanese main menu
 jp us gold,^Unused_TCRF_PhotoOption_BCancel_,https://tcrf.net/Game_Boy_Camera,Photo Option,"an early 'B CANCEL' button"
 jp us gold,^Unused_TCRF_AlbumHandGestures_,https://tcrf.net/Game_Boy_Camera,Album Bank,unused hand gestures along the album selection hands
 jp us gold,^Unused_TCRF_SoundPrintModulationIcon_,https://tcrf.net/Game_Boy_Camera,Game Boy Printer,unused SOUND print modulation icon

@@ -13,7 +13,7 @@ SECTION "ROM Bank $026", ROMX[$4000], BANK[$26]
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 6 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
-; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
+; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll
 Gfx_26_4000_CreditsGirlFrame06::
     INCBIN "data/bank_26/Gfx_26_4000_CreditsGirlFrame06.2bpp" ; $4000, 1280 bytes
 
@@ -73,8 +73,8 @@ Map_26_4EC0_Mode08_State00_Init::
 ; Copied by: Link_ShowScreenA (to $9800, $0240 bytes)
 ; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
-; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenA; C: the bytes
+; C: copied to VRAM/WRAM by Link_ShowScreenA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: reached in the organic
+; recipe runs of the core (trace/cov_gold_recipe.npz); C from the code: map loaded by Link_ShowScreenA; C: the bytes
 ; changed but Link_ShowScreenA reads them in this build (coverage call site ...
 Map_26_5100_Link_ShowScreenA::
     INCBIN "data/bank_26/Map_26_5100_Link_ShowScreenA.tilemap" ; $5100, 576 bytes
@@ -203,9 +203,9 @@ Map_26_60C0_Mode08_State0C_RecordInit::
 ; Copied by: Link_ShowScreenB (to $9800, $0240 bytes)
 ; Shown on: mode $0E state $09, mode $0E state $11
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
-; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenB (07:4B5B); C: the
-; bytes changed but Link_ShowScreenB reads them in this build (coverage ...
+; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: reached in the organic
+; recipe runs of the core (trace/cov_gold_recipe.npz); C from the code: map loaded by Link_ShowScreenB (07:4B5B); C:
+; the bytes changed but Link_ShowScreenB reads them in this build (coverage ...
 Map_26_6300_Link_ShowScreenB::
     INCBIN "data/bank_26/Map_26_6300_Link_ShowScreenB.tilemap" ; $6300, 576 bytes
 
@@ -347,9 +347,8 @@ Map_26_7980_Mode04_State00_Init::
 ; ================================================================================================================
 ; Gfx_26_7BC0_Album_LoadNumeralTileB
 ; Numeral table: Album_LoadNumeralTileB (04:7CCD) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
-; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here
-; is paired by the port with a Japanese operand pointing to the Japanese block; Gold: bytes equal to the
-; international block 26:7740 (L3).
+; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; C: an operand pointing here is paired by the port with
+; a Japanese operand pointing to the Japanese block; Gold: bytes equal to the international block 26:7740 (L3).
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTileB
 ; ================================================================================================================

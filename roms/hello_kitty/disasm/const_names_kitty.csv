@@ -8,9 +8,9 @@ mode,05,MODE_STAMP_WINDOW,C,forced BGB screen (stamp window); reached in the cor
 mode,06,MODE_PRINTING,C,"BGB screens with the printer helper on the link (06:1F please wait, 06:21, 06:24 the fruit game); forced alone it shows an empty frame"
 mode,07,MODE_EXCHANGE,C,BGB screen 07:02 (give / receive)
 mode,08,MODE_EXCHANGE_PHOTO_TRAIN,C,BGB linked exchange (two units): the giving unit chooses its photo on the photo train (states $00-$05)
-mode,09,MODE_EXCHANGE_COMMUNICATING,C,BGB linked exchange (two units): giving states $01-$05
+mode,09,MODE_EXCHANGE_COMMUNICATING,C,"BGB linked exchange (two units): giving states $01-$05, receiving states $08-$0E"
 mode,0A,MODE_NAME_CARD,C,BGB screens 0A:01 (the finished card) and 0A:02 (change / print / cancel)
-mode,0B,MODE_NAME_CARD_EDIT,C,BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos
+mode,0B,MODE_NAME_CARD_EDIT,C,"BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos, name, blood type, birthday, boy or girl)"
 mode,0C,MODE_RECORD_BOOK,C,BGB screen 0C:01 (photo counters and Kitts)
 mode,0D,MODE_FACTORY_CHECK,C,BGB screens 0D:01-02 (quick factory check) and 0D:04-05 (factory calibration); boot conditions
 mode,0E,MODE_KITT_GAMES_HOST,C,BGB screens 0E:03-16 (the host who asks for the Kitts of the scratch card and the 15 puzzle)

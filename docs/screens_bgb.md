@@ -16,7 +16,7 @@
 
 ### Game Boy Camera Gold (USA)
 
-**Screens reached in BGB**: no BGB screen capture of this ROM yet; its menus are the international ones.
+**Screens reached in BGB**: two captures, the Album B photos 06-08 (`roms/gold/screens/albumB_photos06_08_bgb.png`) and the Zelda stamps (`roms/gold/screens/stamps_zelda_bgb.png`); it has no screen tree of its own, as its menus are the international ones.
 
 ### Pocket Camera (Hello Kitty) (prototype)
 

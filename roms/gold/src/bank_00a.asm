@@ -23,7 +23,6 @@ SECTION "ROM Bank $00a", ROMX[$4000], BANK[$a]
 ; Reads: hScratchA, hScratchB, wCamA001Shadow, wCamBrightnessSetpoint, wCamExposureShadow, wCamGainAlt,
 ;     wCamGainSel
 ; Writes: hScratchA, hScratchB, wCamBrightnessSetpoint, wCamExposureShadow
-; Address taken by: Cam_MainDispatch_Band3
 ; ================================================================================================================
 ; C: from the previous .sym (camera / sensor code. L3 pass: executed in BGB in 71 replay(s) of the organic corpus,
 ; modes 14 (roms/jp_rev_a/experiments/l3_names/)
@@ -192,7 +191,7 @@ jr_00a_4076:
 ; Reads: wCamBootO, wCamBootV, wCamGainCommitted
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
-; C: band 0 -> band 1 ($D587 = $D588, reg 1 = $D588 | $E0, exposure e = $0048, reg 7 = $D5C2, dither matrix rebuilt);
+; C: band 0 -> band 1 ($D587 = $D588, reg 1 = $D588 | $E0, exposure e = $0048, reg 7 = $D5C2, dither matrix kept);
 ; README §10, e >= $0030 in band 0 (branch target; code read)
 Cam_MainDispatch_EnterBand1::
     ; Register set 1: the gain G of the boot probe in 2-D edge mode (reg 1 = G | $E0), to the shadow and the register.
@@ -424,7 +423,7 @@ Cam_MainDispatch_Band3::
     ; From $C000 (750 ms): on to register set 4; below, stay in register set 3.
     ld h, b                                       ; $41FF
     ld l, c                                       ; $4200
-    ld de, Cam_MainDispatch                       ; $4201  HL + $4000 carries when C >= $C000
+    ld de, $4000                                  ; $4201  HL + $4000 carries when C >= $C000
     add hl, de                                    ; $4204
     jp nc, Cam_MainDispatch_WriteExposure         ; $4205  C < $C000: stay in register set 3
 
@@ -2367,7 +2366,7 @@ jr_00a_4c4f:
 ; Unused_Cam_PixelTest_Bit3Count
 ; Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it
 ; always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs
-; §10 A.
+; §10 A. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -3206,9 +3205,9 @@ Cam_CopyTileRows::
 ; Cam_DispatchEffect
 ; Runs one of the 96 image effects of the SHOOT modes (docs §16.28): jumps to entry A of `Cam_EffectJumpTbl` with
 ; SRAM bank 0 selected (the photo). In: A = the slot 0-95 (the variant of `wShootVariant` and the phase
-; `wShootPhase`, through the table Shoot_CallVariantHandler_Tbl60DB (Japanese ROM); bit 5 adds the left-right
-; flip, bit 6 the upside-down flip of the Up option). Out: as the effect. Called by: `Cam_FarStub_DispatchEffect`
-; (far call from `Shoot_SetupCapture`).
+; `wShootPhase`, through the table `Shoot_CallVariantHandler_Tbl60DE`; bit 5 adds the left-right flip, bit 6 the
+; upside-down flip of the Up option). Out: as the effect. Called by: `Cam_FarStub_DispatchEffect` (far call from
+; `Shoot_SetupCapture`).
 ; -- cross-references, generated from the code --
 ; Called by: Cam_FarStub_DispatchEffect
 ; ================================================================================================================
@@ -9777,8 +9776,7 @@ jr_00a_69f9:
 ; FxShared_ReduceBody_G2_OuterLoopTail
 ; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh
 ; a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e
-; += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination
-; test is Cam_BootSelfTest_Entry (0A:6A52). Code read.
+; += $A0, inc h, l := 0 and jp 0A:69B3. Code read.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_GroupTop
 ; Reads: hScratchA
@@ -10433,7 +10431,7 @@ Cam_FarStub_CalibSanityCheck::
 ; ================================================================================================================
 ; Unused_Cam_FarStub_GainProbe
 ; Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
-; unused; docs §13.6).
+; unused; docs §13.6). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Cam_ExposureBandSelect
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -10450,7 +10448,7 @@ Unused_Cam_FarStub_GainProbe::
 ; ================================================================================================================
 ; Unused_Cam_FarStub_FactoryMeasure1
 ; Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
-; unused; docs §13.6).
+; unused; docs §13.6). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Cam_FactoryMeasure1
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).

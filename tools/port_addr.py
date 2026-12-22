@@ -7,6 +7,7 @@
 As a module: Addr(tag).text(text, bank) returns the text with its addresses in the other build. tools/comments_port.py uses it for the
 comments, tools/port_l4.py for the constant and RAM tables.
 
+A Japanese label that the build does not have (`Gfx_BB_AAAA_x`, `x_TblAAAA`, a renumbered state) becomes the build's label at the same place.
 An address goes to the build's place of the same name when both symbol files hold it, else through the instruction map
 (port/code_map_<tag>.csv), else through the byte map (port/map_segments_<tag>.csv). Read as addresses:
   * `BB:AAAA`, with the further addresses of a list or a range (`09:58EA / 593B`, `06:73EF-7477`, a range end is exclusive or not);
@@ -28,6 +29,7 @@ def symfile(p):
     return d
 class Addr:
     def __init__(self, tag):
+        self.changes = []
         self.tag = tag; self.dir = os.path.join(REPO, 'roms', FOLDER[tag])
         self.jp = symfile(os.path.join(REPO, 'roms', 'jp_rev_a', 'pocketcamera_jp.sym')); self.other = symfile(os.path.join(self.dir, SYM[tag]))
         where = {}
@@ -61,7 +63,6 @@ class Addr:
         """the text before position i says that the address is the Japanese one"""
         return bool(re.search(r'(?:Japanese|\bJP\b|\bJapan\b|international ROM|README|cov:org|§|older builds, printer library)[^.;)]{0,75}$', text[max(0, i - 95):i]))
     def text(self, text, bank):
-        out = []; pos = 0; self.changes = getattr(self, 'changes', [])
         rx = re.compile(r'(?<![0-9A-Za-z_@:+.])([0-9A-Fa-f]{2}):(' + A4 + r')(?![0-9A-Za-z_])((?:\s*(?:-|/|,| and | or )\s*' + A4 + r'(?![0-9A-Za-z_:]))*)'
                         r'|(?<![0-9A-Za-z_@:+.\-])(\$?)([0-7][0-9A-Fa-f]{3})(?![0-9A-Za-z_:])')
         def one(b, s, end=False):
@@ -90,7 +91,16 @@ class Addr:
                 except LookupError: r = m.group(0) + ' (Japanese ROM)'
             if r != m.group(0): self.changes.append((text[max(0, m.start() - 35):m.end() + 12], m.group(0), r, m.group(1) is None))
             return r
-        return rx.sub(sub, text)
+        return self.labels(rx.sub(sub, text))
+    def labels(self, text):
+        """a Japanese label that this build does not have: the label of the build at the same place, when there is one"""
+        if not hasattr(self, 'names'):
+            self.names = set(self.other.values()); self.renamed = {}
+            for (b, a), n in self.jp.items():
+                if n in self.names: continue
+                t = self.addr(b, a); m = None if t is None else self.other.get((b, t))
+                if m and not re.match(r'(Call|Jump|jr|Data)_', m): self.renamed[n] = m
+        return re.sub(r'(?<![\w.])[A-Z]\w*_\w+', lambda m: m[0] if m[0] not in self.renamed or self.japanese(text, m.start()) or text[m.end():m.end() + 16].startswith(' (Japanese') else self.renamed[m[0]], text)
 def dump(p, rows, fields):
     import io
     s = io.StringIO(); w = csv.DictWriter(s, fieldnames=fields, lineterminator='\n'); w.writeheader(); w.writerows(rows); return s.getvalue()
@@ -113,21 +123,24 @@ def tables(tag, A=None):
     out[p] = dump(p, rows, list(rows[0]))
     return out
 def scan(tag, A=None):
-    """addresses that hold a label in the Japanese ROM only, that label being elsewhere in this build: [(file, key, address, name, place here)]"""
+    """addresses that hold a label in the Japanese ROM only, that byte being elsewhere in this build: [(file, key, address, name, place here)]"""
     A = A or Addr(tag); D = os.path.join(A.dir, 'disasm'); res = []
     tables(tag, A)                                                     # fills A.changes: the addresses this build got by translation (one can equal a Japanese label's)
     for r in rd(os.path.join(JD, 'comments_jp.csv')): A.text(r['text'], int(r['bank'], 16) or None)
     made = {t.upper() for c in A.changes for t in re.findall(r'[0-9A-Fa-f]{2}:[0-9A-Fa-f]{4}', c[2]) if '(Japanese' not in c[2]}
-    for base, _, fs in os.walk(D):
+    here = set((b, a) for (b, _), a in A.code.items())
+    for base, _, fs in list(os.walk(D)) + [(os.path.join(A.dir, 'assets'), [], ['layout_kind_overrides_%s.csv' % tag])]:
         for f in sorted(fs):
-            if not f.endswith('.csv') or not re.match(r'(sym_names|comments|const_names|const_types|ram_names|state_names|state_shared|state_helpers|const_tables)', f): continue
+            if not f.endswith('.csv') or not re.match(r'(sym_names|sym_settled|comments|const_names|const_types|ram_names|state_names|state_shared|state_helpers|const_tables|layout_kind|rom_operands)', f): continue
             for r in rd(os.path.join(base, f)):
-                for c in ('note', 'text', 'desc', 'evidence'):
-                    for m in re.finditer(r'(?<![0-9A-Za-z_@])([0-9A-Fa-f]{2}):(' + A4 + r')(?![0-9A-Za-z_])', r.get(c) or ''):
-                        k = (int(m[1], 16), int(m[2], 16))
-                        if k in A.jp and k in A.named and A.named[k] != k[1] and k not in A.other and not A.japanese(r[c], m.start()) \
+                for c in ('note', 'text', 'desc', 'evidence', 'basis'):
+                    for m in re.finditer(r'(?<![0-9A-Za-z_@])(?<!dereferenced at )(?:([0-9A-Fa-f]{2}):|(?<!C )(?<!>= )(?<!< )\$)(' + A4 + r')(?![0-9A-Za-z_])(?! \+)', r.get(c) or ''):
+                        if not m[1] and not (r.get('bank') and int(m[2], 16) >= 0x4000): continue        # a bare $AAAA: in the bank of the row
+                        k = (int(m[1] or r['bank'], 16), int(m[2], 16))
+                        t = A.addr(*k) if k in A.jp else None
+                        if t is not None and t != k[1] and k not in A.other and not (k in here and k not in A.named) and not A.japanese(r[c], m.start()) \
                            and m.group(0).upper() not in made and '(Japanese ROM)' not in r[c][m.end():m.end() + 40]:
-                            res.append((os.path.relpath(os.path.join(base, f), REPO), r.get('label') or r.get('name') or r.get('variable') or r.get('routine') or '', m.group(0), A.jp[k], '%02X:%04X' % (k[0], A.named[k]), r[c][max(0, m.start() - 60):m.end() + 20]))
+                            res.append((os.path.relpath(os.path.join(base, f), REPO), r.get('label') or r.get('name') or r.get('variable') or r.get('routine') or '', m.group(0), A.jp[k], '%02X:%04X' % (k[0], t), r[c][max(0, m.start() - 60):m.end() + 20]))
     return res
 if __name__ == '__main__':
     tag = sys.argv[1]; A = Addr(tag)

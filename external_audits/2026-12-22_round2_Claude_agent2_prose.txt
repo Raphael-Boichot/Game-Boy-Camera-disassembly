@@ -1,0 +1,263 @@
+# Audit 2, report 2: the prose read as a critical human reader
+
+Commit `b7ba5d17`. Paths are relative to the repository. `D02` = `docs/02_wram_hram_map.md`, and so on for the numbered docs. Every finding was checked against a data file, the source tree or a ROM unless its confidence line says otherwise.
+
+## HIGH
+
+**1. "Every open point of the documents is settled" is false, and the largest open list is itself out of date.**
+- `ROADMAP.md:3`: "Every open point of the documents is settled ... what the ROMs cannot tell is listed at the end". `docs/12_open_questions.md:5`: "Closed: nothing is left on this list".
+- `D02:1279-1323` is a section titled "still inconclusive (flagged, not guessed)" with more than ten `?` statements in the present tense. `docs/index.md:33` repeats the title. `ROADMAP.md` "What the ROMs cannot tell" has two items and none of these.
+- Other open `?`: `docs/17_printing.md:144` ("was not analysed, ?") and `:145` ("Why is not established (?)"), although `:179` says "Closed"; `docs/19_sensor_guide.md:195` ("Why two squares (?)"); `docs/16_menus_international_rom_bgb.md:1568` ("Whether the pickers print the entries as 1-32 is ?"); `docs/03_sram_map.md:296` ("not established"); `roms/hello_kitty/README.md:96` ("?, not explained").
+- Several `D02` §2.12 entries are answered elsewhere, tagged C:
+
+| `D02` line, "open" | Settled in |
+|---|---|
+| 1290 "who re-arms [D72B] after 0xFF is ?" | `D02:486`: "reset to 0 whenever the cursor moves (03:5BC9)" (C) |
+| 1286 `00:27F4` "what is reduced ... is ?" | `sym_names_jp.csv:208` `Img_ReduceAlternateLinePairs` (C): "64 x 28 ... 6 callers in bank 06, the FUSION preview" |
+| 1302 `D5D9` encoding, `D5FB`, `D5FC` | `ram_names_jp.csv:156, 186, 187` (C): bits 0-5 photo index, bit 7 previous page; hot-spot viewer photo; slide-show index |
+| 1303 "bank-7 tables (07:4F8B, 07:4FD7) not decoded" | They are routines, not tables: `sym_names_jp.csv:2539, 2541` `LinkPick_LoadMessageStrip`, `LinkPick_LoadIcon` (C) |
+| 1320 "the in-game name ... unverified" | The next sentence of the same bullet: "Settled since ... SLIDE SHOW"; also `D02:108` |
+
+- Correction: rewrite §2.12. Turn the settled entries into facts, move the real unknowns to the end of `ROADMAP.md`, retitle the section, and soften `ROADMAP.md:3` until the list above is empty.
+- Confidence: high.
+
+**2. Hello Kitty and prototype READMEs list work left while the roadmap says "Open work: None" and L6 done.**
+- `roms/hello_kitty/README.md:211-213`, heading "Left": music data "still to compare", sound and song roles, object scripts and sprite layouts "not sorted", the record book at 100 photos. `:135`: "Open: the unplayed songs of bank 0x0F".
+- `roms/prototype_debagame/README.md:270`: "What the two arrays held; whether this build came before or after ... (`ROADMAP.md`, what the ROMs cannot tell)". `ROADMAP.md` lists the build order but not the arrays: the reference is dangling.
+- `HOWTO_NEW_ROM.md:24` says a level is `done` only when its test holds in full, otherwise `partial: <what is left, with a count>`.
+- Correction: do the Kitty comparison and sorting, or list them in `ROADMAP.md` as open work or as unknowns. Add the arrays to the roadmap list.
+- Confidence: high for the contradiction. Which status is right is a decision for the maintainers.
+
+**3. The calibration check does not return `0xFF` for the shifted record.**
+- `docs/11_sram_evidence_real_saves.md:160`: "`Cam_Calib_ValidityCheck` (bank 10 `0x45C9`) ... with `CE10550742` it returns `0xFF`".
+- `docs/08_boot_factory_calibration_and_sanity_check.md:14`: it returns `0xFF` "only when both SRAM copies of the calibration vector are twelve `0xAA`".
+- D08 is right. `roms/jp_rev_a/src/bank_00a.asm:1153-1167`: an `0xFF` from the first call, `Cam_Calib_ReadPrimaryCopy`, only loads the default vector; the routine then calls `Cam_Calib_Loader`, which returns `0xFF` only for two blank copies (`:1475-1508`) and otherwise jumps to `Cam_Calib_BootMeasureSeq` ("Out: A = 0", `:1519`). A real `0xFF` would send that camera to the factory calibration at every boot.
+- Cause: `tools/emu_calib_check.py:58` reads A at `0x45CC`, just after the inner call, not at the return.
+- Correction: "the read of the stored copies, `Cam_Calib_ReadPrimaryCopy`, called first by `Cam_Calib_ValidityCheck`, returns 0 / `0xFF`". Same wording in the tool.
+- Confidence: high.
+
+**4. The print capture has six jobs, not eight.**
+- "eight print jobs": `docs/17_printing.md:212`, `link_protocol/README.md:52`. "the eight jobs of the capture": `docs/17_printing.md:217`.
+- `docs/17_printing.md:214`: 6 INIT and 8 PRINT packets, "a long job sent in three PRINTs". `:215`: "the eight PRINTs above add 6, as the long job is one print sent in three". `print_sessions_packets.csv` also has 6 INIT.
+- Correction: "six print jobs (eight PRINT packets)" at `:212` and in the link README; "the eight PRINTs of the capture" at `:217`.
+- Confidence: high.
+
+**5. Wrong ROM address for the unused "cannot combine the same picture" graphic.**
+- `docs/15_tcrf_and_unlocks.md:31`: "(`0D:4000-425F`, 36 tiles never shown)", tag I.
+- `tcrf_check/TCRF_CHECKLIST.md:44` (B09) and `docs/16_menus_international_rom_bgb.md:1210`: `1E:6600-697F`, 56 of 56 tiles exact. `sym_names_jp.csv:3909`: `Unused_TCRF_CannotCombineSamePicture_Gfx`, C.
+- `0D:4000` is a graphic in use: `sym_names_jp.csv:3502` `Gfx_0D_4000_Mode16_State00_Init`, C, "read in BGB in 13 replay(s) of the organic corpus". Also, `4000-425F` is 38 tiles, not 36.
+- Correction: "`1E:6600-697F`, 56 tiles, C".
+- Confidence: high.
+
+**6. "About 130 frames" for the thumbnail page, with a source that does not exist.**
+- `docs/01_toolchain_and_status.md:81`: "The project's own core sends it in about 130 frames (`link_protocol/sniff_logs/flow2_*`)". No file of that name is in the repository.
+- `docs/13_coverage_run.md:242`, `docs/14_link_cable_exchange.md:149`, `docs/unused_and_trivia.md:65`: 178 frames. `docs/13:242` gives real cameras 174.2 to 177.8 frames.
+- 130 frames for 2,048 bytes needs about 1.06 ms per byte, below the fastest real byte (1.404 ms, `docs/13:242`).
+- Correction: "in 178 frames (`link_protocol/sniff_logs/receive.csv`)".
+- Confidence: high.
+
+**7. Maxed-out counters described as "default settings, never saved".**
+- `docs/11_sram_evidence_real_saves.md:149` and `:161`: "default settings (`99 99...`, never saved)".
+- The defaults are zero: `docs/03_sram_map.md:89` (`00 00` for `10BB-10BC`, the photos taken), and the ROM's own default block. `coverage/save_conditions.md:26` gives `10BB-10CC` = `0x99` as "the counters at their maximum", the content of the unlocking saves.
+- This also bears on the open question at `:161` (factory batch value or one injected save): counters at the maximum point to an injected save (I).
+- Correction: "counters at their maximum (`99 99...`), not the ROM defaults (`00 00`)"; remove "never saved".
+- Confidence: high that these are not the defaults; the injection stays I.
+
+**8. Boot seed `AA` read as "never booted".**
+- `docs/11_sram_evidence_real_saves.md:153`: `PC10201702`, "`AA` (0, never booted)", in the same row as owner ID `77013356` and one listed photo.
+- `:155`: the position is counted "modulo 8". `:165`: the first boot turns `AA` into `95`, and the ID depends on the key press that leaves the title.
+- A camera with an owner ID made that way and a photo has booted. `AA` means 0 modulo 8.
+- Correction: "`AA` (0: a multiple of 8 boots, or a rewritten save)".
+- Confidence: high.
+
+**9. Strawberry Channel: "open" and "cost" both contradict the code.**
+- `roms/hello_kitty/README.md:91` (tagged C, BGB): "Animation 1 and the credits are open; the others cost Kitts (prices `07:4F3A`: 50, 800, 100, 400, 200, 2,000 and one free channel)". Seven channels with one free entry cannot have two open ones. The same paragraph quotes "this channel can be watched with 50 Kitts".
+- `roms/hello_kitty/src/bank_007.asm:3164`: the first price is `$50,$00`; only the seventh is 0. `Mode11_State01` (`:3305-3318`) calls `StrawberryCh_CheckAfford` with no exception for the first channel.
+- Nothing is paid. The only callers of `Kitts_Subtract` are the 15 puzzle and the scratch card (`bank_007.asm:7771`, `:8311`). `Kitts_CheckAfford` is described as "nothing saved" (`sym_names_kitty.csv:1251`).
+- Correction: "Only the credits are open at 0 Kitts; the six animations need a balance of 50, 800, 100, 400, 200 and 2,000 Kitts, which is checked and not spent".
+- Confidence: high for the table and the missing subtraction. The order of the channels against the table was read from the code, not run.
+
+## MEDIUM
+
+**10. The prototype "is bank 0x00 alone; the other 63 banks are what the PC left".**
+- `roms/prototype_debagame/README.md:3` against `:266`: "Banks `0x00`-`0x04` hold every byte the code reads". `:265` names the title tiles and map in bank `0x01` and the bit tables in bank `0x04`.
+- Correction in `:3`: "The code is bank `0x00` alone, with its data in banks `0x01`-`0x04`; the other 59 banks are ...". Line 44 ("proven code") is right.
+- Confidence: high.
+
+**11. Definition of L6.**
+- `HOWTO_NEW_ROM.md:20`: "sibling ROMs sharing one source, validated names" with the test "answers file". The repository has five separate generated trees, `roms/<rom>/src/`, and every ROM is `done`.
+- `README.md:21` defines L6 as "comments, texts decoded, names validated", with no shared source and with a comment layer the how-to table does not require. `HOWTO_NEW_ROM.md:24` asks for the test "in full".
+- Correction: put the README definition in the how-to and in `skills/gb-rom-disassembly/SKILL.md:20`, with a test that can be run.
+- Confidence: high.
+
+**12. Two different rules for the BGB WAV clock.**
+- `HOWTO_NEW_ROM.md:196`: emulated clock "plus a constant offset (-0.47 s in all four runs ...)", "find the offset once per run".
+- `skills/gb-rom-disassembly/SKILL.md:60` and `docs/16_menus_international_rom_bgb.md:1483`: "not a constant offset" ("it varied by about a second between runs").
+- The how-to calls the skill its condensed copy, and the advice differs. Correction: "constant within a run, not always the same between runs: find it once per run by content" in the three places.
+- Confidence: high for the conflict; the merged wording is I.
+
+**13. The hidden boot screens: two origins for one picture.**
+- `docs/08_boot_factory_calibration_and_sanity_check.md:16-18`: "The two hidden boot screens (BGB)", "BGB screenshots", the check "OK with a blank record".
+- The picture itself (`experiments/secret/secret_calibration_screens.png`) shows core renders on the right, from a factory-fresh save (78 / 7C, 6A / 6A). Its caption, `docs/unused_and_trivia.md` (hidden boot screens), `docs/08:45` and `tools/jp/secret_screens_pair.py` say the same.
+- Correction: in `docs/08:16-18`, factory calibration = BGB, check = core with the sensor model. The BGB check screens are the separate `calib_sanity_check_*_bgb.bmp`.
+- Confidence: high (picture opened).
+
+**14. The hot-spot effect handlers did not run in the forced runs that §13 counts.**
+- `docs/13_coverage_run.md:163`: the handlers "were executed in forced runs (they are in the forced-only count)". `:213`: "run only in forced states here".
+- `docs/13_coverage_run.md:92-93`: never-executed components, forced-executed 0; `:106` lists handler `03:657F` (252 instructions), and `03:65B3`, `03:6901` and `03:6983` follow in the same table. Two lines above `:163`, the same list calls `03:657F` a slot "nobody selected".
+- Data: in `coverage/v8/merged_v8/cov.npz`, the execution array (forced and organic) is 0 at `03:657F`, `03:6901` and `03:6983`, and 1 at the hit path `03:6450`. `witness_jp.csv:7` credits the handlers to a separate test (hot spot armed by a WRAM poke).
+- Correction at `:163` and `:213`: "only the hit path ran in the forced runs of this count; the handlers ran later, with a hot spot armed by a poke (§15.5)". `docs/15_tcrf_and_unlocks.md:62`, "never executed organically", should read "never executed" for v8.
+- Confidence: high.
+
+**15. INQUIRY period: the first correction is incomplete.**
+- `docs/17_printing.md:199`: "polls it with INQUIRY every 90 ms".
+- `:217`: "every 100.5 ms: 89.2 ms of silence (the core: 90.2 ms, 17.10) and an INQUIRY packet of 11.35 ms". 90 ms is the silence, not the period.
+- Correction at `:199`: "with 90.2 ms of silence between two INQUIRY packets".
+- Confidence: high.
+
+**16. Hot-spot icons: the first correction is incomplete.**
+- `docs/17_printing.md:179`: "the 16 hot-spot effect icons stay effect 1-16 (§16.8)".
+- `docs/16_menus_international_rom_bgb.md:242`: "15 hot-spot icons (value 15 has none, §16.8)". `docs/15_tcrf_and_unlocks.md:78`: "15 icons, one per picker value 0-14".
+- Correction: "the 15 hot-spot effect icons keep their numbers 0-14".
+- Confidence: high.
+
+**17. International address corrected in one place only.**
+- `tcrf_check/TCRF_CHECKLIST.md:20` (A06): international "`08:532A` `ld c,7`". `docs/16` gives `08:5331` since the first audit.
+- International ROM bytes: `08:532A` = `FA 82 D5` (`ld a,[$D582]`), `08:5331` = `0E 07` (`ld c,7`).
+- Correction: `08:5331`, in the generator `tcrf_check/tools/tcrf_checklist.py`. `08:532A` stays right where the test, or its Game Genie code, is meant.
+- Confidence: high.
+
+**18. International Album B gate.**
+- `docs/15_tcrf_and_unlocks.md:25`: "tests 14 conditions at `02:4D0D`". `docs/16:82`: "`02:4D01-4DA0`". The international symbol file has `AlbumB_CheckGate` at `02:4D01`.
+- Correction: `02:4D01`.
+- Confidence: high.
+
+**19. Intermediate counts of the international pass in the present tense.**
+- `docs/01_toolchain_and_status.md:326`: "The international names stand at C 5095 / I 328, the Gold ones at C 5091 / I 331". `:449`: 5,294 / 123 and 5,293 / 123.
+- `:342` "leave 127 international names to the next passes", `:397` "Left to the next passes", `:423` "Left to the last pass": all done since. `CONTRIBUTING.md` asks for the current finding, not the history.
+- Correction: delete the intermediate counts and lists.
+- Confidence: high.
+
+**20. `MainMenu_DrawUpperItem0` / `1` and `Stamp_PaletteCursorFnTbl`: open, then settled.**
+- `docs/01_toolchain_and_status.md:392`: "the VIEW state calls item 0 and the SHOOT state item 1 ... is to decide". `:347` says the opposite (SHOOT item 1, VIEW item 0, "the reverse of Japan") as a fact to resolve. `:393` keeps `Stamp_PaletteCursorFnTbl` as "Still I".
+- `:414`: settled, SHOOT is item 0 and VIEW item 1. `:416`: the label was removed.
+- Correction: delete `:392-393` and the sentence at `:347`.
+- Confidence: high.
+
+**21. The international layout map "has no outline".**
+- `docs/01_toolchain_and_status.md:285` against `docs/rom_layout.md:5`: "*The outline of every layout map*: only the unused bytes ... the same for every ROM". `roms/us_eu/assets/unused_us.csv` exists for it.
+- `:285` also says the picture is "shown in the README after the Japanese one"; it is in `docs/rom_layout.md`.
+- Correction: "its outline is the unused bytes, as on every map; the differences from the Japanese ROM are not outlined"; fix the place.
+- Confidence: high.
+
+**22. TCRF graphics: "six ... keep their final `I`" and "seven ... are C".**
+- `docs/01_toolchain_and_status.md:65` against `:141`. The names are C today, so `:65` is stale.
+- `:142` "The other 80 `I` names": the Japanese table has 87 I names. 80 is 87 minus 7, but the seven are C and so are not among the 87.
+- Correction: at `:65`, "they are C (below)"; at `:142`, "The 87 `I` names".
+- Confidence: high for `:65` and the 87; medium for the origin of the 80.
+
+**23. "50 blocks" and "44 blocks" for the same set.**
+- `docs/00_overview.md:45`: "The 50 blocks named after the far pointer ... one evidence row each in `layout_kind_overrides_jp.csv`". `:54`: "The 44 `Src_*` / `Data_*` blocks".
+- The CSV has 44 rows and the symbol names have 44. Correction: 44 at `:45`.
+- Confidence: high.
+
+**24. "No BGB screen capture" of the Gold ROM.**
+- `docs/screens_bgb.md:19` against `roms/gold/screens/albumB_photos06_08_bgb.png` and `stamps_zelda_bgb.png`.
+- Correction: "two BGB captures (Album B photos 06-08, the Zelda stamps); no screen tree of its own".
+- Confidence: high.
+
+**25. Never-reached blocks: 131 = 95 + 11 leaves 25 unexplained.**
+- `docs/unused_and_trivia.md:81-84`: 90 at the same address, 5 moved, 11 absent.
+- `roms/us_eu/assets/never_reached_us.csv` `us_status`: 90, 5, 11, and 25 "small match elsewhere (coincidence possible)".
+- Correction: add "25 are too small to tell: a match elsewhere may be a coincidence".
+- Confidence: high.
+
+**26. Rule and practice for save files.**
+- `CONTRIBUTING.md:80`: the only exception is `sensor/calibration_saves/`. `SETUP.md:132`: "none in git". `coverage/README.md:19`: "`.sav` files are never committed". `sensor/calibration_saves/README.md:3`: "every other camera save stays out of git".
+- `git ls-files` has 15 `.sav`: 8 in `sensor/calibration_saves/`, 4 in `sensor/recordings/camera1_2024/`, 3 in `research/Glitch_festival/ACE_SRAM_POC/`.
+- Correction: name the three folders of photo-free saves in the four texts.
+- Confidence: high.
+
+**27. The save "on which no conclusion rests" carries a conclusion.**
+- `docs/11_sram_evidence_real_saves.md:175`: "no conclusion of this repository rests on" the 2005 save of `CE10550742`.
+- `:160` uses that camera's save as the test behind "The retail ROM ignores a shifted record (emulator check)", and `docs/03_sram_map.md:291` argues from the same record.
+- Correction: "it is used only as an example of a record at a wrong address (item 2); nothing is concluded about how it was written".
+- Confidence: medium-high.
+
+**28. Hello Kitty: 211 mode changes or 195?**
+- `roms/hello_kitty/README.md:138`: "Of the 211 mode changes of the code". `:147`: "of the 195 mode-change calls". `sym_unconclusive_kitty.md:17-26` uses both (195 on line 20).
+- Both support the claim "nothing leads to this mode", so the reader must know which set was searched. Correction: define the two sets, or recompute and quote one.
+- Confidence: high for the mismatch; which count is right was not established.
+
+**29. Hello Kitty leftovers: tag I in the prose, C in the table.**
+- `roms/hello_kitty/README.md:148`: "Leftovers (I, final)", 78 runs. `HOWTO_NEW_ROM.md:28`: a leftover is "tag I, final".
+- `sym_settled_unused_kitty.csv` has ten leftovers tagged C (`Leftover_01_4000_SinTable`, `01:4200`, `01:4400`, `02:4000`, `03:4000`, `03:4064`, `03:40C8`, `03:40F0`, `0F:4000`, `0F:4025`). C fits the content; "nothing reads it" is a claim of absence, I by the rules.
+- Correction: tag them I and keep the decoded content in the note.
+- Confidence: high.
+
+**30. The dither section contradicts itself.**
+- `docs/07_dithering.md:20-27`: for `0xD59C` = 2, "the normal-photo path", "same idea as `0xd59c==1`", "a second, distinct interleaving".
+- The next bullet: it "is not a second ramp order but four levels in 2x2 blocks of cells". The first bullet itself ends by saying that the ordinary live view uses variant 1.
+- Correction: reduce the first bullet to "else (2): four levels in 2 x 2 blocks, used by the SHOOT variants `0x0A`, `0x0B`, `0x15`".
+- Confidence: high.
+
+**31. "First 10 bytes not examined", though documented byte by byte.**
+- `D02:1334`: "its first 10 bytes (`0xDA96-0xDA9F`) were not examined". `D02:887-891` describes them (photos taken, erased, sent, printed, received), tag C.
+- Correction: delete the clause and refer to that table.
+- Confidence: high.
+
+**32. The how-to says the texts were left out.**
+- `HOWTO_NEW_ROM.md:249`: "done here for the name and comment fields only ... the other texts are **left out here**". `skills/gb-rom-disassembly/SKILL.md:56` is similar.
+- `ROADMAP.md:3` and `README.md:21`: the texts are decoded and checked (`tools/text_check.py`), and L6 depends on it.
+- Correction: state which texts have a charset, which are tile pictures read by eye, and that both were checked.
+- Confidence: medium-high.
+
+## LOW
+
+**33. Sentences broken by removed dates or words.**
+- `HOWTO_NEW_ROM.md:3` "the final clean-up, up to)."; `:270` "Lessons of the later stages (to)". `skills/gb-rom-disassembly/SKILL.md:89` "(to: Hello Kitty ..."; `:105` "(to: real captures ...".
+- `SETUP.md:18` "can be ignored Wine aborts" (missing full stop) and "the sandbox : every"; `:57` "Hello Kitty ."; `:116` "(the branch  is gone)"; `:118` "since this date" (no date).
+- `tcrf_check/TCRF_SOURCES.md:18` "removed  together ... before that date" (no date); `tcrf_check/README.md:6` "moved :".
+- `docs/13_coverage_run.md:194` "were decoded  ("; `:198` "not an register set selector"; `docs/16:255` "was walked :"; `docs/16:270` "rule  (the"; `docs/14_link_cable_exchange.md:136` "repository :".
+- `docs/15_tcrf_and_unlocks.md:29`: missing comma after "(19 rows)".
+- `link_protocol/README.md:52` "The link port of a camera was probed ... and kept the raw captures" (no subject for "kept").
+- `coverage/README.md`, "sensor model" row: "the default (`GBCAM_SENSOR=old`: the old synthetic picture; docs §13.9);" has no verb and can be read as making `old` the default.
+
+**34. First person and conversation traces** (`CONTRIBUTING.md:65`).
+- `docs/03_sram_map.md:276` "mine"; `docs/17_printing.md:39` "I printed"; `docs/16` lines 23 "as I read them", 126 "what I sampled", 684 "The bot is mine", 988 "that I did not try", 1568 "I did not read the numbers".
+- `HOWTO_NEW_ROM.md:3` "Written for the next Claude session"; `:282` "Work step by step (report, push, wait)".
+
+**35. "This README" inside the docs sections.** The text now lives in `docs/`: `docs/03:291`, `docs/11:137`, `docs/13:198`, `docs/16` lines 5, 647 and 1554, `docs/tools_appendix.md:52`. Write "these notes".
+
+**36. References to closed or changed places.**
+- `docs/13_coverage_run.md:194` "the list in §12": §12 is an empty, closed section.
+- `docs/13_coverage_run.md:195` "is left to L5": L5 is done, and the trees do not strip the dead code.
+- `docs/13_coverage_run.md:70` "(F: the bytes are `C9`)": F is not an evidence tag there (`docs/03_sram_map.md:35` uses F only for "factory-written"); write C.
+- `roms/jp_rev_a/experiments/BGB_TEST_SHEET.md:21` "Open points ... are listed in docs §16.10": that section is "The former open points (all settled)".
+- `tcrf_check/TCRF_CHECKLIST.md:5` cites `tcrf/t1-*.txt`, not in the repository and not marked as supplied from outside.
+
+**37. Two addresses for one piece of the printer engine.** `docs/16:453`: "`00:1B25` and `00:1B36` cannot be selected by any status". `docs/16:442`: "the printer-engine pieces `00:1B2D`, `1B36`". The first audit changed `:442` only. Use one start address, or explain both. Confidence: medium.
+
+**38. Two totals for the unread content bytes.** `docs/13_coverage_run.md:208` "10,020 B in the final merge"; `:209` "10,022 content bytes" in "the final merged coverage". Quote one, or give the reason for the difference.
+
+**39. Duration of `port_build.py`.** `SETUP.md:39` "about 5 minutes each"; `:44` "about 2 minutes", for the same international command.
+
+**40. Glitch 05: number of runs.** `research/Glitch_festival/README.md:36` "240 BGB runs". `05_animation_border.md:22` and `HOW_TO_TRIGGER.md:228`: 234, which is the 117 listed values on two screens. Confidence: medium (six other runs may exist outside the table).
+
+**41. Hello Kitty BGB credit.** `roms/hello_kitty/README.md:173`: the watchpoint runs are "crediting 1,912 bytes". The total without them is 8,922 and with them 8,792, so they remove 130 bytes today; the rest has since run in the core as well. Say "1,912 bytes, 130 of them reached by no other run".
+
+## Checked and found right
+
+- Sums and counts in `docs/00`, `03`, `11`, `13` (except items 14 and 38), `14`, `15` and `17`; the §16.14-16.15 tables; the settled-row and names-I counts of the Japanese ROM (102 rows, 87 I).
+- Hello Kitty verdict, class and cross-check sums, and the 8,792 never-run bytes; the prototype's 220 never-run bytes, its dither-pattern count and CONTRAST arithmetic, and the fill of banks `0x07`-`0x3F` (ROM bytes).
+- L3 and L4 as tests: no placeholder name in any `sym_names_*` table and no raw RAM operand in any of the five source trees.
+- Game Genie decodings, exposure conversions, calibration temperature figures, the register-slot map of `docs/06` / `18` / `19`, the die-geometry arithmetic.
+- `docs/03:127`: `56 56 53` is absent from the Hello Kitty ROM.
+- The counts in `coverage/README.md` (532 lines, 20 scripts).
+
+## Not read, or read in part
+
+- `docs/02` was searched and read around the cited lines, not from end to end. `docs/16` was read to line 456 and searched after it. `docs/18` was searched. `docs/19` was read to line 420.
+- `docs/index.md` and `docs/tools_appendix.md` were searched only. The checklist rows were read in their first 520 characters.
+- Not read: `roms/jp_rev_a/wram/wram_*_jp.md` (only the lines cited), `disasm/code_gaps.md`, the rest of `sym_unconclusive_*.md`, the coverage result reports and logs, Glitch festival entry 04 and the ACE package. Entry 05 was read in part.
+- No BGB run and no full checker run was made. Statements that rest on BGB or on hardware were compared with the committed files only.

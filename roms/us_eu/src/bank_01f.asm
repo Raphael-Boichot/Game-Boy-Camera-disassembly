@@ -5322,7 +5322,7 @@ Sfx3_Stop::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave5205
-; Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51FA (Japanese ROM) into wave RAM.
+; Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_5205` into wave RAM.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_01_MainMenuShoot, Sfx3_Init_02_MainMenuViewArcade
 ; Calls: Sfx3_Begin
@@ -5336,7 +5336,7 @@ Sfx3_Begin_Wave5205::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51C5
-; Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51BA (Japanese ROM) into wave RAM.
+; Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51C5` into wave RAM.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_06
 ; Calls: Sfx3_Begin
@@ -5350,7 +5350,7 @@ Sfx3_Begin_Wave51C5::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51D5
-; Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51CA (Japanese ROM) into wave RAM.
+; Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51D5` into wave RAM.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_03_SpaceFeverBossHit
 ; Calls: Sfx3_Begin
@@ -5364,7 +5364,7 @@ Sfx3_Begin_Wave51D5::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51E5
-; Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51DA (Japanese ROM) into wave RAM.
+; Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51E5` into wave RAM.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_04, Sfx3_Init_08_DeleteDialogFirst
 ; Calls: Sfx3_Begin
@@ -5378,7 +5378,7 @@ Sfx3_Begin_Wave51E5::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51F5
-; Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51EA (Japanese ROM) into wave RAM.
+; Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51F5` into wave RAM.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_05_0A, Sfx3_Init_09_DeleteDialogSecond
 ; Calls: Sfx3_Begin
@@ -5392,7 +5392,7 @@ Sfx3_Begin_Wave51F5::
 
 ; ================================================================================================================
 ; Sfx3_Begin_Wave51B5
-; Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51AA (Japanese ROM) into wave RAM.
+; Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51B5` into wave RAM.
 ; -- cross-references, generated from the code --
 ; Called by: Sfx3_Init_07
 ; Calls: Sfx3_Begin
@@ -5593,7 +5593,7 @@ Snd_Sfx_LoadNR1x::
 ; ================================================================================================================
 ; Unused_Snd_Sfx_LoadNR2x
 ; Never run (no caller in the code; kept as code, tagged unused): Copies 4 bytes from HL to NR21-NR24 (no caller:
-; channel 2 has no SFX).
+; channel 2 has no SFX). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -23230,7 +23230,7 @@ Snd_TickEntry::
 
 ; ================================================================================================================
 ; Unused_Snd_StopEntry
-; Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM.
+; Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

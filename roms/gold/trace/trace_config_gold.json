@@ -126,7 +126,7 @@
   [
    10,
    21529,
-   "JP 0A:5419: 96-entry table at 541A indexed by A (0..95); all 92 distinct targets are roots in extra_roots.json"
+   "JP 0A:5419: 96-entry table at 541A indexed by A (0..95); all 92 distinct targets are roots in extra_roots_jp.json"
   ],
   [
    31,

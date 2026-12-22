@@ -1988,7 +1988,7 @@ Mode0F_State06_ConfirmChoose::
 
 ; ================================================================================================================
 ; Mode0F_DrawYesNoJitter
-; The two sprites of the YES / NO screen ($C5 at Y $6B, X $50; $C9 at Y $30, X $4C), each moved by a random 0-1
+; The two sprites of the YES / NO screen ($C5 at X $58, Y $60; $C9 at X $4C, Y $30), each moved by a random 0-1
 ; pixel every second frame, in opposite directions.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State06_ConfirmChoose
@@ -2801,9 +2801,9 @@ jr_004_5036:
 ; ================================================================================================================
 ; Mode0F_EraseJingleTiles
 ; Plays the erase jingle (`MUSIC_ERASE_JINGLE`) and replaces the tiles of the page's cell by the empty picture's
-; (`AlbumB_UnusedSlotB_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of `HotSpotFx_00_Checkerboard`:
-; the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row $C, then their neighbours
-; (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them.
+; (`AlbumB_EmptyPicture_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of
+; `HotSpotFx_00_Checkerboard`: the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row
+; $C, then their neighbours (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0F_State07_ConfirmApply
 ; Calls: Mode0F_CopyPieceToVram
@@ -2932,7 +2932,7 @@ jr_004_50bb:
 jr_004_50c4:
     ld hl, $7700                                  ; $50C4
 
-    ; 16 x A, the same offset in the blank picture; one tile a frame.
+    ; 16 x A, the same offset in the empty picture (AlbumB_EmptyPicture_Tiles); one tile a frame.
 jr_004_50c7:
     swap a                                        ; $50C7
     push af                                       ; $50C9
@@ -2943,9 +2943,9 @@ jr_004_50c7:
     ld b, a                                       ; $50D0
     add hl, bc                                    ; $50D1
     push hl                                       ; $50D2
-    ld hl, AlbumB_UnusedSlotB_Tiles               ; $50D3
+    ld hl, AlbumB_EmptyPicture_Tiles              ; $50D3
     add hl, bc                                    ; $50D6
-    ld a, BANK(AlbumB_UnusedSlotB_Tiles)          ; $50D7
+    ld a, BANK(AlbumB_EmptyPicture_Tiles)         ; $50D7
     pop de                                        ; $50D9
     ld bc, $0010                                  ; $50DA
     call Vram_CopyFromBank                        ; $50DD
@@ -5124,10 +5124,10 @@ jr_004_5b10:
 ; ================================================================================================================
 ; Stamp_PaletteInput
 ; The palette keys. On the category column (`wStampPaletteFocus` 1), B or Left go back to the stamps. On the
-; stamps, a direction (with repeat) reads the category's move table (Stamp_PaletteInput_Tbl5584 (Japanese ROM), 4
-; entries per place on the page): low bits 1 = the previous page (if any), 2 = the next page (up to the category's
-; last, Stamp_PaletteInput_Tbl55FA (Japanese ROM), or `wStampPageLimitC2` for category 2), 3 = over to the
-; category column; the high bits move the stamp by that many places (signed); a page change reloads its tiles.
+; stamps, a direction (with repeat) reads the category's move table (`Stamp_PaletteInput_Tbl5546`, 4 entries per
+; place on the page): low bits 1 = the previous page (if any), 2 = the next page (up to the category's last,
+; `Stamp_PaletteInput_Tbl55B8`, or `wStampPageLimitC2` for category 2), 3 = over to the category column; the high
+; bits move the stamp by that many places (signed); a page change reloads its tiles.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State03_Palette
 ; Calls: Joy_DpadBitToIndex, Stamp_LoadPageGfx, Stamp_PageStrideCall
@@ -6082,8 +6082,8 @@ jr_004_5f86:
 ; ================================================================================================================
 ; Stamp_Commit
 ; A released: the stamp is blitted into the picture at the cursor (+16, +16) with the category's blit routine
-; (Stamp_Commit_Tbl569D (Japanese ROM), `Blit_SpriteToBg`), its sound, `wDirtyFlag` set, and the mirror timer
-; reset to 180 frames.
+; (`Stamp_Commit_Tbl564B`, `Blit_SpriteToBg`), its sound, `wDirtyFlag` set, and the mirror timer reset to 180
+; frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode11_State04_Place
 ; Calls: Blit_SpriteToBg
@@ -7006,11 +7006,11 @@ Pen_CursorSpriteTbl::
 ; Pen_Update
 ; The PAINT pen's motion: runs every frame, every 2nd or every 4th frame for pen speed 0, 1 or 2 (so 0 is the
 ; fastest). Each axis has a signed 8.8 velocity: a held direction adds or subtracts the acceleration of
-; Pen_Update_Tbl658C (Japanese ROM) [`wPenRampIndex`] (capped at just under +1 and at -1 pixel a step); with no
-; key on that axis it shrinks toward 0 by the table's deceleration. When the D-pad is let go, 3 more steps glide,
-; then both velocities are zeroed. The 8.8 position moves by the velocity, then is held inside the limits of the
-; pen size (Pen_Update_Tbl657C (Japanese ROM)); a stop at a limit leaves the pushed direction in `wEdgeDir` (10
-; pushes open the pen menu, `Mode10_State03_Draw`).
+; `Pen_Update_Tbl6538` [`wPenRampIndex`] (capped at just under +1 and at -1 pixel a step); with no key on that
+; axis it shrinks toward 0 by the table's deceleration. When the D-pad is let go, 3 more steps glide, then both
+; velocities are zeroed. The 8.8 position moves by the velocity, then is held inside the limits of the pen size
+; (`Pen_Update_Tbl6528`); a stop at a limit leaves the pushed direction in `wEdgeDir` (10 pushes open the pen
+; menu, `Mode10_State03_Draw`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Reads: hFrameCounter, hKeysHeld, hScratchA, wCursorVx, wCursorVy, wPenIdleTimer, wPenKeys, wPenRampIndex (+ 2
@@ -7303,9 +7303,9 @@ Pen_Update_Tbl6538::
 
 ; ================================================================================================================
 ; Pen_Draw
-; While A is held: blits the pen at the cursor (+ the size's offset from Pen_Draw_Tbl6648 (Japanese ROM), + 16)
-; with the pattern and size picked from Pen_Draw_Tbl6650 (Japanese ROM) (16 small pens from TileSet_27_4AB0
-; (Japanese ROM), 4 large masks); `wDirtyFlag` set; the A sound every 32 frames.
+; While A is held: blits the pen at the cursor (+ the size's offset from `Pen_Draw_Tbl65F4`, + 16) with the
+; pattern and size picked from `Pen_Draw_Tbl65FC` (16 small pens from `TileSet_27_5810`, 4 large masks);
+; `wDirtyFlag` set; the A sound every 32 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode10_State03_Draw
 ; Calls: Blit_SpriteToBg
@@ -8275,7 +8275,7 @@ jr_004_6b60:
     cp $02                                        ; $6B6A
     jr nz, jr_004_6b60                            ; $6B6C
 
-    ; The slide back, 16 frames (SCX, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM)).
+    ; The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl30B7`).
 jr_004_6b6e:
     call Oam_ClearShadow                          ; $6B6E
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $6B71
@@ -8376,7 +8376,7 @@ jr_004_6bd7:
     cp $02                                        ; $6BE1
     jr nz, jr_004_6bd7                            ; $6BE3
 
-    ; The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM)).
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`).
 jr_004_6be5:
     call Oam_ClearShadow                          ; $6BE5
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $6BE8
@@ -8484,7 +8484,7 @@ jr_004_6c76:
     cp $02                                        ; $6C80
     jr nz, jr_004_6c76                            ; $6C82
 
-    ; The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM)).
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`).
 jr_004_6c84:
     call Oam_ClearShadow                          ; $6C84
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $6C87
@@ -8845,8 +8845,8 @@ Slider_DrawBar::
 ; Slider_Input
 ; When the knob is at rest: Left / Right held (the sticky held keys, so every frame while held) set the target one
 ; photo back or on, wrapping over 0-29, and the knob is put on it at once, so `Slider_Update`'s step-by-step glide
-; never runs from here. Two tests of A are left without effect: `jr nz` to the next instruction ($6F09) and a
-; `bit` with no branch after it ($6F44); an A-held variant (jump at once, or glide) seems to have been removed
+; never runs from here. Two tests of A are left without effect: `jr nz` to the next instruction ($6EB7) and a
+; `bit` with no branch after it ($6EF0); an A-held variant (jump at once, or glide) seems to have been removed
 ; (I).
 ; -- cross-references, generated from the code --
 ; Called by: Mode09_State01_SliderBrowse
@@ -9112,7 +9112,7 @@ Mode01_State01_MenuPageA::
 ; ================================================================================================================
 ; C: 5 x {y; x} of the cursor sprite $DC of parlor page A, indexed by wMode1CursorA: Parlor_DrawCursor (04:7225) loads
 ; C = y, B = x for Oam_AddMeta_B01_4000; items 0-2 (SHOOT / ITEMS / MAGIC) at x = $09, items 3-4 (CHECK / RUN) at x =
-; $41 (read); L3 same: the readers here (Mode01_State01_MenuPageA) are ...
+; $42 (read); L3 same: the readers here (Mode01_State01_MenuPageA) are ...
 Parlor_PageA_CursorPosTbl::
     db $65, $09, $71, $09, $7d, $09, $65, $42, $71, $42
 
@@ -9405,7 +9405,7 @@ Mode01_State07_MenuPageC::
 ; Shown on: mode $01 state $07 (SHOOT parlor - menu page c)
 ; Address taken by: Mode01_State07_MenuPageC
 ; ================================================================================================================
-; C: 2 x {y; x} of the cursor sprite $DF of parlor page C (the ITEMS sub-menu, cursor $D5E1): y = $6A / $79, x = $09;
+; C: 2 x {y; x} of the cursor sprite $DF of parlor page C (the ITEMS sub-menu, cursor $D5E1): y = $6A / $78, x = $0A;
 ; read by Parlor_DrawCursor from Mode01_State07_MenuPageC (read); L3 same: the readers here (Mode01_State07_MenuPageC)
 ; are the readers of the same name in the Japanese listing
 Parlor_PageC_CursorPosTbl::
@@ -10892,7 +10892,7 @@ jr_004_7867:
     cp $02                                        ; $7871
     jr nz, jr_004_7867                            ; $7873
 
-    ; The slide back, 16 frames (SCX, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM)).
+    ; The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl30B7`).
 jr_004_7875:
     call Oam_ClearShadow                          ; $7875
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $7878
@@ -11113,7 +11113,7 @@ jr_004_7940:
     cp $02                                        ; $794A
     jr nz, jr_004_7940                            ; $794C
 
-    ; The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM)).
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`).
 jr_004_794e:
     call Oam_ClearShadow                          ; $794E
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $7951
@@ -11285,7 +11285,7 @@ jr_004_7a16:
     cp $02                                        ; $7A20
     jr nz, jr_004_7a16                            ; $7A22
 
-    ; The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM)).
+    ; The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`).
 jr_004_7a24:
     call Oam_ClearShadow                          ; $7A24
     ld hl, Mode09_State03_PageLeft_Tbl30B7        ; $7A27
@@ -11820,7 +11820,7 @@ jr_004_7cba:
 
 ; ================================================================================================================
 ; Album_LoadNumeralTileB
-; Copies numeral tile A (32 bytes) of Gfx_26_7E00_Album_LoadNumeralTileB (Japanese ROM) to DE.
+; Copies numeral tile A (32 bytes) of `Gfx_26_7BC0_Album_LoadNumeralTileB` to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Album_DrawSliderNumber
 ; Calls: Vram_CopyFromBank

@@ -17,7 +17,7 @@ Full version: `HOWTO_NEW_ROM.md` in the Game-Boy-Camera-disassembly repository (
 | L3 | every routine and asset named, tagged C / I / ?, doubts listed | names CSV + doubts CSV |
 | L4 | RAM variables and constants applied in the source (no raw `[$D5CE]`) | grep for raw RAM operands |
 | L5 | committed, buildable, editable tree: split files, assets as INCBIN, md5 check in `make` | tree in git |
-| L6 | understanding: charset table, sibling ROMs, validated names | answers file |
+| L6 | understanding: comment layer, texts decoded with the ROM's own table, names reviewed by a human | comments CSV, text check, answers file |
 
 Status words: `done` only when the test holds in full; else `partial: <what is left, with a count>` (L2 with a trace but no runs, L3 with placeholder data names) or `not started`. One folder layout for every ROM (tags, `disasm/` with the final names table and `layers/`, `trace/`, `port/` for ported builds only, `wram/`, `sram/`, `assets/`, `screens/`, the three maps): `HOWTO_NEW_ROM.md` section 0.1.
 
@@ -57,7 +57,7 @@ The five builds of the repository (Japanese, international, Gold, Hello Kitty, t
 
 ## Pitfalls (all hit once)
 
-- BGB refuses VRAM writes in PPU mode 3 (161 of 256 bytes landed); its logs are hex; its WAV time is not a constant offset (find a sound by content); it needs 3 more boot frames than the project's own core. Read register writes at the right pc, not the last write.
+- BGB refuses VRAM writes in PPU mode 3 (161 of 256 bytes landed); its logs are hex; its WAV offset is constant within a run and changes between runs (find it once per run by content); it needs 3 more boot frames than the project's own core. Read register writes at the right pc, not the last write.
 - A write watchpoint stops BEFORE the instruction: `%(ADDR)%` is then the old value and the new one is in `%a%` (for `ld [nn],a`). A watchpoint count of 0 without a control watchpoint proves nothing.
 - Screenshots and asset comparisons come from BGB, never from the project's own core (it draws some screens wrongly).
 - A hex parser that expected upper case found nothing in the lower-case `.sym` and produced a false "nothing is displayed" claim: test a parser on a known label.
@@ -86,7 +86,7 @@ The five builds of the repository (Japanese, international, Gold, Hello Kitty, t
 - Keep the `26:7080` fingerprint of the Pocket Camera (Japan) Rev A in mind for every other ROM (docs §16.25.2): a 576-byte full-screen tile map (20 visible columns, `0xA5` hidden columns, 245 distinct ids numbered by first use in a descending raster, a 4-column strip, a 16-column picture, two small blocks, one background id 63 times) that has no tile set, no loader and no look-alike in the two Pocket Camera ROMs. On a new ROM run `tools/jp/map_pattern_match2.py` (a copy scores near 1.000, unrelated windows 0.13-0.16) and then `tile_seam_offsets.py` at the match; a hit would give the missing tile set (HOWTO_NEW_ROM.md, Stage C item 6).
 - Recompute every number before quoting it; regenerate derived tables with the tool. Corrections made in this project: a variable declared "never written" (only its reader was dead), a description of a branch flip written backwards, a count taken from the wrong column.
 
-## Late-stage lessons (to: Hello Kitty, the prototype, the sensor model)
+## Late-stage lessons (Hello Kitty, the prototype, the sensor model)
 
 - **A model instead of hardware tests.** A sensor model in the core (the M64282FP and the MAC-GBD driven by the camera registers and a scene in lux; every lens value with its tag and source in one editable CSV) was checked against bus recordings of real cameras and then replaced every real-camera test. A recording that disagrees is a model bug to fix (the P/M negative rule applies only with N = 0), not a new open question.
 - **One coverage recipe per ROM, saves made by a tool.** A table of save conditions (which code needs which SRAM state, and the synthetic save that holds it) means no real save is asked for again. Budgets in frames, not wall time (CPU contention made unequal runs), the same seed everywhere. Keep the organic part (joypad, save, light) and the forced part (pokes, jumps) in separate arrays: forced reads corrupted classifications once. Keep opcode and operand bytes apart in the exec arrays (1 = opcode, 2 = operand; a merge lets the opcode win) or the trace sites become unresolvable. Publish new runs as a union with the old ones, the old kept as `_v1`.
@@ -102,7 +102,7 @@ The five builds of the repository (Japanese, international, Gold, Hello Kitty, t
 - **Clean before commenting.** Files referenced by no tracked text (basename, stem or folder), dead paths in backticks, broken `file.md#anchor` links (index rebuilt from the headings), imports that resolve to nothing; closed open points rewritten as settled statements (no strike-through history in live docs: the history is git). The checker passing is not enough: it checks figures, not relevance.
 - **The comment layer (L6):** a CSV per build (label or address, place, text, tag) merged by the source generator, carried to the other builds through the byte map; never comment generated `.asm` by hand.
 
-## Commenting-pass lessons (to: real captures, the comment layer)
+## Commenting-pass lessons (real captures, the comment layer)
 
 - **The full check needs its full flags.** A run of the consistency checker without `--roundtrip` skipped the freshness test of the master source tree, and a comment layer that stopped the source generator passed as "0 failed". Run the exact command the contributing guide gives, every time.
 - **A regeneration chain can redo evidence with a changed model.** After the core's capture timing changed, `regen.py --kitty` reran the forced runs and the puzzle with the new timing and rewrote committed evidence made with the old one. Pin the model version the evidence was made with (an environment switch, also used by the checker) and restore the files, rather than accepting the rewrite.

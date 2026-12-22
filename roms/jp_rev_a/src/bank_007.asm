@@ -1917,7 +1917,7 @@ Counters_IncTransferred::
 ; Reads: hKeysNew
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: loads the
 ; link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5340 (Mode0E paths jr_007_4622 / jr_007_48C6)
 Link_ShowScreenA::
     ; Display, palettes, scroll.
@@ -1961,7 +1961,7 @@ jr_007_4b51:
 ; Reads: hKeysNew
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: loads the
 ; link result screen B: the same tiles and map 26:6540 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
 Link_ShowScreenB::
     ; Display, palettes, scroll.
@@ -1998,7 +1998,7 @@ jr_007_4bb6:
 ; ================================================================================================================
 ; Unused_Link_LoadTiles
 ; Never run (no caller): loads the tile set `Gfx_24_57E0_Cam_CalibScreenTiles` and writes hex bytes with it (a
-; debug display of the link code).
+; debug display of the link code). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Unused_Link_WriteHexByte
 ; Reads: wUnusedLinkBufSum, wUnusedLinkBufXor
@@ -2015,7 +2015,7 @@ Unused_Link_LoadTiles::
 
 ; ================================================================================================================
 ; Unused_Link_WriteHexByte
-; Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
+; Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Link_LoadTiles
 ; Calls: Unused_Link_WriteHexNibble
@@ -2030,7 +2030,7 @@ Unused_Link_WriteHexByte::
 
 ; ================================================================================================================
 ; Unused_Link_WriteHexNibble
-; Never run: writes one hex digit.
+; Never run: writes one hex digit. (I)
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Link_WriteHexByte
 ; ================================================================================================================
@@ -2542,9 +2542,9 @@ jr_007_4e51:
 ; Data: 120 bytes
 ; Address taken by: LinkPick_Navigate
 ; ================================================================================================================
-; C: auto: 120 bytes, bytes; referenced by LinkPick_Navigate. L3 pass: no organic run reached it (BGB replays, BGB
-; scenarios, core organic runs); C from the code: the cursor graph of the link photo picker read by LinkPick_Navigate
-; (120 bytes)
+; C: auto: 120 bytes, bytes; referenced by LinkPick_Navigate. L3 pass: reached in the organic recipe runs of the core
+; (trace/cov_jp_recipe.npz); C from the code: the cursor graph of the link photo picker read by LinkPick_Navigate (120
+; bytes)
 LinkPick_Navigate_Tbl4E5D::
     db $ff, $01, $ff, $03, $00, $c8, $ff, $04, $ff, $03, $00, $05, $02, $04, $00, $06
     db $03, $ca, $01, $07, $ff, $06, $02, $ff, $05, $07, $03, $ff, $06, $cd, $04, $ff
@@ -2616,7 +2616,7 @@ jr_007_4f10:
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: copies the
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: copies the
 ; thumbnail of wPhotoIndex to its VRAM slot $9000 + (index & 7) x $100 (LinkPick_Navigate)
 LinkPick_LoadThumbOfCursor::
     ld a, [wPhotoIndex]                           ; $4F12
@@ -2838,8 +2838,8 @@ LinkPick_LoadIcon::
 ; Data: 21 bytes
 ; Address taken by: LinkPick_LoadIcon
 ; ================================================================================================================
-; C: auto: 21 bytes, tile data; referenced by LinkPick_LoadIcon. L3 pass: no organic run reached it (BGB replays, BGB
-; scenarios, core organic runs); C from the code: icon tiles copied by LinkPick_LoadIcon
+; C: auto: 21 bytes, tile data; referenced by LinkPick_LoadIcon. L3 pass: reached in the organic recipe runs of the
+; core (trace/cov_jp_recipe.npz); C from the code: icon tiles copied by LinkPick_LoadIcon
 LinkPick_LoadIcon_Gfx4FF6::
     dwb Gfx_13_6800_Icon04_44DC
     dwb Gfx_13_6900_Icon04_44DC
@@ -2922,8 +2922,8 @@ Unused_LinkPick_LoadPhotoIndexB::
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
-; two page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: loads the two
+; page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
 LinkPick_PageTilesLeft::
     ; The first tile.
     push af                                       ; $5040
@@ -8321,8 +8321,7 @@ jr_007_6a62:
 ; ================================================================================================================
 ; SaveDialog_Substate3_ExitInit
 ; Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`,
-; `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB). The old name said
-; album full: the window is the quit question, shown after every SAVE window too.
+; `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Writes: wSaveDialogScratch

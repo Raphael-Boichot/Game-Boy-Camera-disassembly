@@ -36,13 +36,13 @@
 | Region | Section | Objects (rows) | C | I | U | ? |
 |---|---|---:|---:|---:|---:|---:|
 | `0xC000-0xD4FF` and the stack `0xDE00-0xDFFF` | §2.4 | 69 | 66 | 0 | 3 | 0 |
-| `0xD500-0xD5FF` | §2.5 | 80 | 75 | 2 | 3 | 0 |
+| `0xD500-0xD5FF` | §2.5 | 80 | 77 | 0 | 3 | 0 |
 | `0xD600-0xD7FF` | §2.6 | 140 | 136 | 0 | 4 | 0 |
 | `0xD800-0xD9FF` | §2.7 | 192 | 181 | 0 | 11 | 0 |
 | `0xDA00-0xDBFF` | §2.8 | 103 | 95 | 0 | 8 | 0 |
 | `0xDC00-0xDDFF` | §2.9 | 95 | 73 | 0 | 22 | 0 |
 | HRAM `0xFF80-0xFFFE`, OAM `0xFE00-0xFE9F`, I/O registers `0xFF00-0xFF7F`, IE | §2.10 | 125 | 114 | 1 | 10 | 0 |
-| **total** | | **804** | **740** | **3** | **61** | **0** |
+| **total** | | **804** | **742** | **1** | **61** | **0** |
 
 ### 2.1 Whole-WRAM overview
 
@@ -259,9 +259,9 @@ Bank 5 is therefore a **mode bank** (`0x1F`, `0x20`).
 | Address | Size | Name | Type / format | Banks | Meaning | St |
 |---|---:|---|---|---|---|---|
 | `0xD500-0xD50E` | 15 | sprite_anim_frame[15] | u8[15]; slot n = 0xD500+n (slots 0-14) | 3,4,7,8 | Frame index of a table-driven sprite animation; the partner byte `0xD510+n` is the tick counter (see overlay notes) … | C |
-| `0xD50F` | 1 | arrow_anim_frame | u8 0,1,2 (2 = finished) | 4,6,7,8 | Frame index of a 2-frame pointer-arrow flash: table `04:7873` = (sprite group, duration) pairs `(0xBC,0x10) (0xBD,0x0B)`; at frame 2 the routine returns … | I |
+| `0xD50F` | 1 | arrow_anim_frame | u8 0,1,2 (2 = finished) | 4,6,7,8 | Frame index of a 2-frame pointer-arrow flash: table `04:7873` = (sprite group, duration) pairs `(0xBC,0x10) (0xBD,0x0B)`; at frame 2 the routine returns … | C |
 | `0xD510-0xD51E` | 15 | sprite_anim_tick[15] | u8[15]; partner of 0xD500+n | 3,4,7,8 | Tick counter: incremented once per call, compared with the frame duration read from the animation table; on equality the frame byte advances and the … | C |
-| `0xD51F` | 1 | arrow_anim_tick | u8 | 4,6,7,8 | Tick partner of `0xD50F` (compared with the duration byte of the current frame at 04:7857; written 0 on advance) [used by: same routines as `0xD50F`] | I |
+| `0xD51F` | 1 | arrow_anim_tick | u8 | 4,6,7,8 | Tick partner of `0xD50F` (compared with the duration byte of the current frame at 04:7857; written 0 on advance) [used by: same routines as `0xD50F`] | C |
 | `0xD520` | 1 | vq_write_idx | u8 (low byte of 0xD300+x) | 0 (+8 callers) | Write index of the VBlank VRAM-transfer queue `0xD300-0xD3FF`: `0x0A8A` stores a 4-byte record `[0xFF marker, C = descriptor lo, B = descriptor hi, A = … | C |
 | `0xD521` | 1 | vq_read_idx | u8 (low byte of 0xD300+x) | 0 | Read index … | C |
 | `0xD522` | 1 | unused_d522 | u8 | 0 | Only ever written (0) at boot, never read, no pointer load [used by: boot zeroings 00:01BC, 00:025C only] | U |
@@ -1276,35 +1276,21 @@ The next VBlank rewrites LCDC/SCX/SCY/LYC from the shadows, so every split lasts
 
 The 217-byte settings block has **no flat image in WRAM**: bank 2 moves it field by field (`02:4A19-4A3C`, `02:4A7D`, `02:5043`, `02:5054`).
 
-### 2.12 WRAM / HRAM — still inconclusive (flagged, not guessed)
+### 2.12 WRAM / HRAM — points settled apart, and what stays unknown
 
-**`0xC000-0xD4FF` and the stack `0xDE00-0xDFFF`**
+The first list gives facts that cross several of the tables above. The second gives what the code does not say.
 
-- **Maximum stack depth / stack content**: the stack starts at `0xDFFE` and nothing in proven code bounds it; `0xDE00` is the bottom of the area reserved here, not a measured limit. Not derivable statically without a call-graph depth analysis (**?**).
-- **Link buffer `0x0800` variant**: the serial handler sets `0xDC47 = 0x08` when the header byte has bit 7 set (`00:2C4B`, `00:2C73`), i.e. only `0x0800` bytes are exchanged: the thumbnail page of the photo picker, asked for by the commands `0x80` to `0x83` (8 thumbnails of 256 bytes, §14.5; seen in the core and on two real Game Boys, §14.10; **C**).
-- **Bank 9 scroll buffer `0xC018`**: tilemap-row layout and loop counts are traced; the exact extent actually used (the row says `0x3C0` bytes) and the meaning of several animation sub-states (scalars at `0xC000-0xC017`, states 18-23) are inferred, not stated by any instruction (**?** for the extent, **I** for the rest).
-- **`00:27F4` image reducer**: copy/loop structure and the `0xD000/0xD001` result pair are traced (7x8 blocks, `ld c,$07`/`0x08` at `00:2816-281B`); *what* is reduced (which screen's image, which scale) is **?**.
-- **Effect region shapes `0xC330`, `0xC400`, `0xCA00`** (banks 6 and 0A, 16 bytes each): copied/restored as units, but the block size/shape (tile (3,3), row 4, row 10 of the 16-tile-wide photo grid) is **I**, not derived from an instruction that states the geometry.
-- **Mirror cursors `BC=0xC60E` / `BC=0xCD0E`** (`0A:557A`, `0A:55C0`): the copy-and-mirror pattern is traced, the effect (vertical mirror halves) is **I**, and which camera "Trick" calls each routine is **?**.
-- **Bank 8 print page `0xC000-0xCEFF`**: read back from VRAM and consumed through `0xDB4D` by the printer packet builder in bank 0 (`00:3339`), where it is the info page, one of the layout sources of §17.8 (**C**).
-- **`[0xD72B]` delay counter in bank 3** (`03:5C2D-5C3D`): who re-arms it after `0xFF` is **?**.
-- **Motion-path table `0xCE00` (bank 7)**: format (x,y byte pairs) is traced; the number of steps per path and the screens (mode `0x0E` `07:4000`, mode `0x07` `07:54ED`?) that use it are **?**.
-- **Bank 7 collision masks `0xD000/0xD040/0xD080` (`[0xD866]` = 0..2)**: they are the hit maps of the three Space Fever II bosses (C, §16.18: the shot-vs-boss test `07:66E9` runs in wave state 9 only, and the boss fights were played with all three variants); the 56-byte size is traced (`ld de,$D080` at `00:169F`; `ld hl/de,$D000` at `00:1678` inside the routine at `00:1668`).
-- **`0xD500` is shared** by `08:4EBB` (modulo-5 animation index) and `08:7483` (script index) -- both are bank 8; they are never live together as far as traced, but the two meanings are not proven exclusive (**?**). (`0xD500` belongs to another region (see its table); mentioned here because row `0xD200` depends on it.)
-- **Bank 5 buffers** (**C**): the D.J. music editor (mode `0x1F`, `05:4000`) and BALL (mode `0x20`, `05:74CC`) use `0xC000-0xC5xx` as packed-preset staging, a 160x16-px plot/text band (`0xC200`, `0x0280` bytes = one Game Boy Printer band) and a BG-row buffer at `0xD000-0xD013` that mixes ROM glyphs with the hardware sound registers `0xFF26/0xFF12`.
-- **Tile staging/blit list size (`0xC800-0xCD9F`)** in bank 0 (`00:1EA4`, `00:213D`): the 5-byte patch record format is traced; the **maximum number of records** (and therefore the extent of the list) is **?**.
-- **Bank 3 later fade/flash steps (`0xC000-0xCDFF` effect sequences)**: the first steps are traced; the full set of step functions is not enumerated (**?**).
+**Settled**
 
-**`0xD500-0xD5FF`**
-
-- **Per-slot identity of `0xD500-0xD51F`** (which sprite each slot drives) and of `0xD50F/0xD51F` (which arrow); `0xD506` role (consts `0x75/0x76`, 3 accesses).
-- **`0xD5EA`** (second toggle of the bank-6 option screen, also read at `06:599A-5CE1`), the on-screen meaning of `D5E3-D5EB` choices, and `D5FF` (6/8-page screen of bank 8): known only mechanically.
-- **`0xD5D9`** page-flip encoding (low bits), **`0xD5FB`** (bank 3), **`0xD5FC`** which screen (bank 7 `07:7037/7138`).
-- **`0xD5D6` / `0xD5D7` bank-7 tables** (`07:4F8B`, `07:4FD7`) not decoded.
-- **`0xD5F5`**: docs §3.3 attributes states 9/17 to a link-cable receive path; the WRAM copy itself (`0xDC52`) is another region's.
-
-**`0xD600-0xD7FF`**
-
+* **Link buffer `0x0800` variant**: the serial handler sets `0xDC47 = 0x08` when the header byte has bit 7 set (`00:2C4B`, `00:2C73`), i.e. only `0x0800` bytes are exchanged: the thumbnail page of the photo picker, asked for by the commands `0x80` to `0x83` (8 thumbnails of 256 bytes, §14.5; seen in the core and on two real Game Boys, §14.10; **C**).
+* **`00:27F4`, the image reducer** (`Img_ReduceAlternateLinePairs`, C): it keeps every other pair of lines and reduces them to 64 x 28 pixels, for the preview of FUSION (six callers in bank 6).
+* **Bank 8 print page `0xC000-0xCEFF`**: read back from VRAM and consumed through `0xDB4D` by the printer packet builder in bank 0 (`00:3339`), where it is the info page, one of the layout sources of §17.8 (**C**).
+* **`0xD72B`, the preview delay** of the slide-show editor (C): it is reset to 0 whenever the cursor moves (`03:5BC9`), then counts up to 5, where the preview is drawn.
+* **Bank 7 collision masks `0xD000/0xD040/0xD080` (`[0xD866]` = 0..2)**: they are the hit maps of the three Space Fever II bosses (C, §16.18: the shot-vs-boss test `07:66E9` runs in wave state 9 only, and the boss fights were played with all three variants); the 56-byte size is traced (`ld de,$D080` at `00:169F`; `ld hl/de,$D000` at `00:1678` inside the routine at `00:1668`).
+* **Bank 5 buffers** (**C**): the D.J. music editor (mode `0x1F`, `05:4000`) and BALL (mode `0x20`, `05:74CC`) use `0xC000-0xC5xx` as packed-preset staging, a 160x16-px plot/text band (`0xC200`, `0x0280` bytes = one Game Boy Printer band) and a BG-row buffer at `0xD000-0xD013` that mixes ROM glyphs with the hardware sound registers `0xFF26/0xFF12`.
+* **`0xD500`-`0xD51F`** (C): 15 sprite animators and the arrow, a frame index each in `0xD500`-`0xD50F` and a tick each in `0xD510`-`0xD51F`. Bank 8 uses slot 0 in the same way (`08:4EBB`, `08:7483`).
+* **`0xD5D9`** (C): the photo the picker cursor goes to (bits 0-5), with bit 7 for "turn to the previous page first". **`0xD5FB`**: the photo shown by the hot-spot viewer. **`0xD5FC`**: the place in the slide show.
+* **`0xD5D6` / `0xD5D7`** (C): the message strip and the icon of the link picker, loaded by the routines `LinkPick_LoadMessageStrip` (`07:4F8B`) and `LinkPick_LoadIcon` (`07:4FD7`).
 * **Photographic / visual meaning of the SHOOT variants and options.** These bytes are code-traced as to dispatch and data flow:
   * `0xD7E3` values 3-`0x15`, and the `0xD7E4` phases (up to 3);
   * `0xD7E9` (6 five-byte vectors copied to `0xDA44-0xDA48`);
@@ -1317,46 +1303,28 @@ The 217-byte settings block has **no flat image in WRAM**: bank 2 moves it field
 * **`0xD7EE-0xD7F1`** (wBurstPhotos, the four photos of a panorama): set to `0xFF` by the start-up initialisation (`00:2EFD-2F08`, C). Mode `0x18` is reachable before any 4-shot sequence (tested, C, core, keys only: `tools/jp/panorama_print_cold.py`: power-on, A, SHOOT > MAGIC > PANORAMA, Down, A = `18:01` with the four bytes `FF`): `Mode18_LoadAllThumbs` (`06:5C9C`) skips every entry with bit 7 set, so the print page opens with no thumbnail.
 * **`0xD60D` brush patterns** (settled, C): with the size `0xD60C` they pick one of 16 blit descriptors (`Pen_Draw_Tbl6650`, `04:6650`): patterns 0-2 are solid round brushes in black, dark grey and light grey, pattern 3 is white through a 1bpp mask (the eraser, I); 4 sizes from 1 to about 7 pixels; the pictures are `27:4AB0-4BAF`, the masks `19:7FE0-7FFF` (`tools/jp/pen_brushes.py`, `roms/jp_rev_a/experiments/unidentified/pen_brushes.png`; §16.25). **`0xD642`** (settled, §15.1 and §16.6 row 4): `0xDAA5` is not an owner-profile byte but the hundreds byte of the BALL record (SRAM `10CA`); the Pokémon stamp category has `4 + min(0xDAA5, 5)` pages, two stamps a page; the Japanese stamp walk confirms it with the record written into the save (`tools/intl_stamp_walk.py --tag jp --cats 2 --ball 00 / 03 / 05 / 09`: 10, 16, 20 and 20 stamps).
 * **Bank 4 mode `0x09` Right sub-menu (`0xD675`)**: the two far-called sub-programs are named and run (C): `08:4DF2` = `BorderPicker_Far`, the frame chooser of a photo (3 substates), and `09:4281` = `CommentEditor_Far`, the comment / tag editor (4 substates); both run in the organic coverage runs (`roms/jp_rev_a/trace/cov_jp_runs.npz`).
-* **Bank 7 mode `0x0D`**: the in-game name and what the two wandering sprites are are unverified. Settled since (docs §16.27, BGB): this is the SLIDE SHOW; `0xD7D2` = 0 is the BGM, `0xD7D2` = 1 is the **P.VOICE** (the four nibbles `0xDD03-0xDD06` = the photo's checksum bytes `F34/F35`, spoken with sfx1 `0x10`); `0xD7D3` (random / in order) is by data flow only.
-* **`0xD6B1`, `0xD6E1`** (sentinel `0xFF` bytes around the timing array) are status I: consistent use, no instruction states the purpose. BGB wrote them (27 times, modes `0x0E`, `0x12`, `0x13`) and never read them: the two scan loops that would end on them did not run.
+* **Bank 7 mode `0x0D`** (docs §16.27, BGB) is the SLIDE SHOW; `0xD7D2` = 0 is the BGM, `0xD7D2` = 1 is the **P.VOICE** (the four nibbles `0xDD03-0xDD06` = the photo's checksum bytes `F34/F35`, spoken with sfx1 `0x10`); `0xD7D3` (random / in order) is by data flow only.
 * **Write-only / dead**: `0xD66F` (written 0 at dialog init, never read), `0xD6EF`-style padding of the context slots (never touched), `0xD7D7` (written once per SHOOT entry, never read), `0xD7D8` (three writes, no reader), mode `0x0A`'s test of `0xD67E` (nothing sets it), `0xD640` (always 4, so the `cp 3` branch at 04:5D5F is dead), `0xD60E` (constant `0x38`, the other 56 entries of table 04:658C are unused).
-* **Bank 8's use of `0xD7C1`** (border picker in the print screens, 08:4EF9-50F6) was only skimmed: reads / writes were located but the print border semantics (which values are printable) were not traced.
-
-**`0xD800-0xD9FF`**
-
 * **`0xD861`** (`7:5A22`, `5B73`, `5D5C`, `5F46`, `6114`): written at every wave init with 3, 2, 2, 3, 1 and never read in proven code; BGB saw 49 writes in mode `0x07` and no read (`U`).
 * **`0xD806` bit 0, second print job** (`8:46A3-4777`): it draws a page from banks `0x1B/0x09` (nine bank-9 layout routines `9:45B0 ... 9:4706`) and prints it with margin `0x13`; that page is the 「Camera コメント」 card (photo number, thumbnail, birthdate, blood type, gender, name, comment, reception counters; printed in BGB with a printer helper, §17.4).
 * **`0xD816:0xD817`**: position accumulator of the spark sprite of the LINK menu (`3:787A`, `LinkMenu_DrawSpark`; BGB: mode `0x06`, and `0x1B` / `0x0E` where the exit loop of the menu keeps drawing it; `C`); never reset after the boot clear.
-* **`0xD805`**: the load routine `0:2656` and the `2:517B` slot-pointer call were not read in depth; behaviour described from the callers.
-* **Mode `0x07` (`0xD818-0xD88F`)**: wave scripts of waves 1-4 (`7:5B38-6203`) were read only for the shared data layout, not wave by wave; the `+0x40` shift of the third menu target when the best score `DAA3:DAA1` is below `0x0020` (`7:59F9-5A0E`) is described as a probable unlock (`I`). `D818` (rapid fire) is unreachable in proven code; a bank-7 data-driven callback (`0x792C/0x7BF3/0x7C62/0x7CD1`) is the only way it could be set.
-* **Mode `0x20` (`0xD9D7-0xD9F9`)**, BALL (played in the runs, §16.18): `D9EB` is written but never read. The preview animation tables `5:7687`, `5:76D4`, `5:7713` were not matched to the tile graphics.
-* **Mode `0x0E` animators (`0xD9FA-0xD9FF`, `0xDA00-0xDA01`)**: the frame table `7:4354` is decoded (sprite pairs, durations, loop jumps) but not matched to the pictures; `DA00/DA01` belong to the next region.
-* **Hi-score block `0xDA96-0xDAAB`** (outside this page): shown here only because `2:4BB2` saves it into SRAM `0x10BB-0x10D0`; its first 10 bytes (`0xDA96-0xDA9F`) were not examined.
+* **`0xD9EB`** of BALL (played in the runs, §16.18) is written but never read.
 * **Sound editor leftovers**: the last inferred roles of section 3 (the performer bounce counter `0xD896`, the animator finished flags `0xD8AF`, `0xD8BA-0xD8BE`, `0xD8C1-0xD8C3`, `0xD905`, `0xD91B-0xD91D`, `0xD9D4`) are C from their code (§2.13; BGB never touched `0xD8BA` and `0xD8C3`, the others ran); the performer sprite sheet is shared with mode `0x20` (`5:7ABC` and `5:4F15` both add `00/48/90` to `0xFFBA`).
-
-**`0xDA00-0xDBFF`**
-
-* Why only `0xDB61` of the table `0xDB5D-0xDB6C` is ever written (the second source of the descriptor bit 5; the five layouts use bit 5 with source 1 only).
 * `0xDA5B-0xDA5E` (tag owner ID): no proven reader (BGB: 12 writes in modes `0x09`, `0x0A`, `0x1C`, no read).
-* `0xDA07/0xDA08`: mechanism fully decoded, but the visual effect on screen was not observed.
-* Exact meaning of `DA32`'s state 3 (edge-push exit target) in bank 4 pen/stamp.
-* Length of the table at `0xDBFE` (runs into `0xDC00`) and `0xDBEC` (18 is the distance to `0xDBFE`).
 
-**`0xDC00-0xDDFF`**
+**Unknown (not open work)**
 
-* `DC5D` (`lnk_flag_55`) and the `0x55` hello byte: `0x55` is accepted when received (it sets `DC5D`, which nothing reads) but no proven code sends it (immediate scan).
-* The variable-length/compressed print path (`DBFE...DC0C`, `DC21`, `DC2A`): present but dead (checked, C for the code, I for the conclusion). Its only gate is `wPrnCompEnable` (`0xDC0B`, read at `00:1A1B` and `00:1A7E`); no instruction of the trace stores to it (the access table has the two reads only), and of the 19 code sites that load a pointer into `0xDB00-0xDC0B` none starts a copy or fill that reaches `0xDC0B` (the longest, `Mode1D_CopyDescriptors` from `00:3136`, writes `0xDB70-0xDBBF`); the cold-boot and soft-reset clears set it to 0. So no data or callback can turn it on: every DATA packet is `0x0280` bytes with the compression flag 0.
-* A checksum-error status (bit 0) advances `DC1F:DC20` by `0x0280` without counting the packet (`00:1AA8-1ABD`): the printer's firmware reports a checksum error one packet late and has already dropped that band, so resending the same pointer could not recover it (§17.10, I for the effect on a real print).
-* Effect-specific bytes `+5..+7` of the SFX blocks, the role of track byte `+7`, the `DD0D` freeze flag (read-only, constant 0), the exact semantics of the `0xFE` request (I: only the channel-1 effect service runs).
-* Which sound id means what: every id is named by the moment that requests it (§2.14, `sound_names_jp.csv`); a name is a role and a caller, not what the sound is like (no ear review). Settled: the hot-spot picker offers all 64 entries of its list (32 effects, then 32 songs), so song `0x1F` is `MUSIC_HOTSPOT_SONG_16` (C: in the list at #48, played by the driver in the picker in an organic run of the v8 corpus), and 30 more songs gain that context. Four ids stay I and final: song `0x48`, effects `SFX1 0x24`, `SFX3 0x04`, `SFX3 0x07` (no request site, in none of the six lists, never played in an organic run). The interplay with the bank-0 music editor player (`0x1017-0x1560`) that writes the APU directly.
-* Whether music can be playing when `00:16F4` overwrites `DD03` (it would redirect the duration table to bank-0 ROM bytes until the next song start).
-
-**HRAM `0xFF80-0xFFFE`, OAM `0xFE00-0xFE9F`, I/O registers `0xFF00-0xFF7F`, IE**
-
-- **`?` Exact purpose of each STAT split:** the mechanism is traced (handlers 1-7), but why handler 1 flips the tile-data bit at line 84 (`0x54`) in nearly every screen, and what the bands of handlers 5/6 (`0x4F`, `0x67`, `SCY=0x30`) draw, was not traced to a picture; the likely reason (more than 192 distinct BG tiles on screen) is inferred only.
-- **`?` FF8C/FF8D in bank 5** (`05:5CE7-5DA1`) and the many bank-4 / bank-0A loop uses: only "scratch" is established; no single meaning.
-- **`I` FF8F, FF04:** role inferred (glyph/previous value, random source), no instruction states it; `FF92` (SAR scratch) is `C` since BGB ran its reader and writers in bank 0.
-- **`U` FFCA (write-only: BGB saw 792,993 writes in `Irq_Stat_Exit`, values 0 / 1, and no read), FFCB-FFD0 (dead copy request, only `00:0781` would set it and nothing calls it: BGB read `FFD0` 793,018 times at `00:07EC`, always 0, and nothing wrote it after the boot), FF9C/FFAA/FF93-FF99/FFC0-FFC2/FFEA-FFFD (never referenced), IE bit 4 / vector `0x60`.**
+* **Stack depth (?).** The stack starts at `0xDFFE`; `0xDE00` is the bottom of the area reserved here, not a measured limit.
+* **Extent of three buffers (?).** The bank 9 scroll buffer `0xC018` (`0x3C0` bytes reserved), the motion paths `0xCE00` of bank 7 (steps per path) and the patch list `0xC800` of bank 0 (records of 5 bytes): the formats are traced, the largest size used is not.
+* **Effect regions `0xC330`, `0xC400`, `0xCA00`** (banks 6 and 0A): copied and restored as units. That they are the tile (3,3), the row 4 and the row 10 of the photo is I: no instruction states the geometry.
+* **Mirror cursors `0xC60E` and `0xCD0E`** (`0A:557A`, `0A:55C0`): the copy-and-mirror pattern is traced, the effect (vertical mirror halves) is I. The pictures of the effect slots are in §16.28.
+* **Bank 3 fades and flashes**: the first steps are traced, the full set of step functions is not listed.
+* **`0xD5E3`-`0xD5EB`, `0xD5FF`**: the option values and the page number are traced, not matched one by one to what the screen shows.
+* **`0xD6B1`, `0xD6E1`** (sentinel `0xFF` bytes around the timing array) are status I: consistent use, no instruction states the purpose. BGB wrote them (27 times, modes `0x0E`, `0x12`, `0x13`) and never read them: the two scan loops that would end on them did not run.
+* **`0xD7C1`** (border number): which values the print screens accept was not traced (`08:4EF9-50F6`).
+* **`0xD818`** (rapid fire of the shooter): no proven code sets it. The `+0x40` shift of the third menu target when the best score is below `0x0020` (`7:59F9-5A0E`) is probably an unlock (I).
+* **Animation tables not matched to their pictures**: the previews of BALL (`5:7687`, `5:76D4`, `5:7713`) and the frame table `7:4354` of mode `0x0E` (decoded: sprite pairs, durations, loop jumps).
+* **`0xDB5D-0xDB6C`**: why only `0xDB61` of the table `0xDB5D-0xDB6C` is ever written (the second source of the descriptor bit 5; the five layouts use bit 5 with source 1 only).
 
 ### 2.13 RAM names in the source (L4)
 

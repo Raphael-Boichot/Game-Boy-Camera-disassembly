@@ -8,83 +8,14 @@ SECTION "ROM Bank $015", ROMX[$4000], BANK[$15]
 ; ================================================================================================================
 ; Gfx_15_4000_MainMenu_LoadBackground
 ; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 72 tiles (1152 bytes, INCBIN)
+; Data: 2bpp tiles, 96 tiles (1536 bytes, INCBIN)
 ; Copied by: MainMenu_LoadBackground (to $8800, $0600 bytes)
 ; Shown on: mode $00 state $00
 ; ================================================================================================================
 ; C: copied to VRAM/WRAM by MainMenu_LoadBackground (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: read in BGB in 203
 ; replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_15_4000_MainMenu_LoadBackground::
-    INCBIN "data/bank_15/Gfx_15_4000_MainMenu_LoadBackground.2bpp" ; $4000, 1152 bytes
-
-; ================================================================================================================
-; Unused_TCRF_JapaneseMenuTile_CircledX_Gfx
-; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; C: TCRF unused graphic: the circled X tile of the Japanese main-menu bank (copy 1 of 3, same tile at 15:4500 and
-; 15:4580); on screen only in forced runs (README 16.24). L3 pass: copied to VRAM with the block around it (read in
-; BGB in 203 replay(s) of the organic corpus, modes 00) but never displayed, ...
-Unused_TCRF_JapaneseMenuTile_CircledX_Gfx::
-    INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Gfx.2bpp" ; $4480, 16 bytes
-
-; ================================================================================================================
-; Gfx_15_4490_MainMenu_LoadBackground_Cont
-; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 7 tiles (112 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass: read
-; in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
-Gfx_15_4490_MainMenu_LoadBackground_Cont::
-    INCBIN "data/bank_15/Gfx_15_4490_MainMenu_LoadBackground_Cont.2bpp" ; $4490, 112 bytes
-
-; ================================================================================================================
-; Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx
-; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; C: TCRF unused graphic: circled X, copy 2 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
-; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; L3 unref:
-; no routine of this build names it; bytes equal to us_eu 15:4500; ...
-Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx::
-    INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Copy2_Gfx.2bpp" ; $4500, 16 bytes
-
-; ================================================================================================================
-; Gfx_15_4510_MainMenu_LoadBackground_Cont
-; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 7 tiles (112 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass: read
-; in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
-Gfx_15_4510_MainMenu_LoadBackground_Cont::
-    INCBIN "data/bank_15/Gfx_15_4510_MainMenu_LoadBackground_Cont.2bpp" ; $4510, 112 bytes
-
-; ================================================================================================================
-; Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx
-; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 1 tiles (16 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; C: TCRF unused graphic: circled X, copy 3 of 3. L3 pass: copied to VRAM with the block around it (read in BGB in 203
-; replay(s) of the organic corpus, modes 00) but never displayed, as TCRF says; the verdict stays final I; L3 unref:
-; no routine of this build names it; bytes equal to us_eu 15:4580; ...
-Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx::
-    INCBIN "data/bank_15/Unused_TCRF_JapaneseMenuTile_CircledX_Copy3_Gfx.2bpp" ; $4580, 16 bytes
-
-; ================================================================================================================
-; Gfx_15_4590_MainMenu_LoadBackground_Cont
-; -- cross-references, generated from the code --
-; Data: 2bpp tiles, 7 tiles (112 bytes, INCBIN)
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; C: continues the span of Gfx_15_4000_MainMenu_LoadBackground (the label before the TCRF-unused block). L3 pass: read
-; in BGB in 203 replay(s) of the organic corpus, modes 00 (roms/jp_rev_a/experiments/l3_names/)
-Gfx_15_4590_MainMenu_LoadBackground_Cont::
-    INCBIN "data/bank_15/Gfx_15_4590_MainMenu_LoadBackground_Cont.2bpp" ; $4590, 112 bytes
+    INCBIN "data/bank_15/Gfx_15_4000_MainMenu_LoadBackground.2bpp" ; $4000, 1536 bytes
 
 ; ================================================================================================================
 ; Gfx_15_4600_Mode00_State00_Init

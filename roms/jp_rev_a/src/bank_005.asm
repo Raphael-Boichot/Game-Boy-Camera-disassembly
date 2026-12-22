@@ -225,7 +225,7 @@ DjTitle_DrawMenu1::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite
-; D.J. start menu 1: the picture of the tune source at (x $6C, y $30): meta-sprite $58 + 2 x source, its second
+; D.J. start menu 1: the picture of the tune source at (x $30, y $6C): meta-sprite $58 + 2 x source, its second
 ; frame every 4 frames (a two-frame animation).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
@@ -327,7 +327,7 @@ jr_005_4154:
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformer
-; D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $8E, y $34): meta-sprite $63 +
+; D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $34, y $8E): meta-sprite $63 +
 ; set.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
@@ -445,7 +445,7 @@ DjTitle_DrawMenu2::
 
 ; ================================================================================================================
 ; DjTitle_DrawFrame2
-; D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $58, y $46 / $4E).
+; D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $46 / $4E, y $58).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6E4B
@@ -5315,7 +5315,6 @@ DjPerf_NR51MaskAll::
 ; Called by: DjPerf_Input, Mode1F_State07_QuitPanel
 ; Reads: wPerfChannelState
 ; Writes: wPerfNr51Mask
-; Address taken by: DjEd_DrawLengthDigit
 ; ================================================================================================================
 ; C
 DjPerf_NR51MaskFromChannels::
@@ -5545,9 +5544,9 @@ jr_005_58d8:
 ; ================================================================================================================
 ; C
 DjEd_DrawLengthDigit::
-    ; BC is a position (Y $2E, X $58), not the address of the routine it equals. 0 is shown as an empty place.
+    ; BC is a position (X $58, Y $2E). 0 is shown as an empty place.
     push af                                       ; $58DE
-    ld bc, DjPerf_NR51MaskFromChannels            ; $58DF
+    ld bc, $582E                                  ; $58DF
     and a                                         ; $58E2
     jr nz, jr_005_58e7                            ; $58E3
 
@@ -7584,13 +7583,13 @@ jr_005_6031:
     call DjPrint_OrC3                             ; $603A
     pop hl                                        ; $603D
 
-    ; 1 or more: 4 lines lower. The offset is $148, not the header byte it equals.
+    ; 1 or more: 4 lines lower. The offset is $148.
 jr_005_603e:
     cp $01                                        ; $603E
     jr c, jr_005_604b                             ; $6040
 
     push hl                                       ; $6042
-    ld de, HeaderROMSize                          ; $6043
+    ld de, $0148                                  ; $6043
     add hl, de                                    ; $6046
     call DjPrint_OrC3                             ; $6047
     pop hl                                        ; $604A
@@ -7610,13 +7609,13 @@ jr_005_604b:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4B::
-    ; 4 levels or more: the bar at the bottom of the cell. The offset is $148, not the header byte it equals.
+    ; 4 levels or more: the bar at the bottom of the cell. The offset is $148.
     push de                                       ; $604D
     cp $04                                        ; $604E
     jr c, jr_005_605b                             ; $6050
 
     push hl                                       ; $6052
-    ld de, HeaderROMSize                          ; $6053
+    ld de, $0148                                  ; $6053
     add hl, de                                    ; $6056
     call DjPrint_OrC3                             ; $6057
     pop hl                                        ; $605A
@@ -8082,7 +8081,7 @@ DjEd_LoadPerformerTiles8D80::
 ; ================================================================================================================
 ; Unused_DjEd_LoadPerformerTiles9100
 ; Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and
-; `DjEd_LoadPerformerTiles9480`.
+; `DjEd_LoadPerformerTiles9480`. (I)
 ; -- cross-references, generated from the code --
 ; Calls: DjTitle_PickGraphicsBank, Photo_FarGetAddress, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -15172,7 +15171,7 @@ Ball_LoadGfx8D80::
 
 ; ================================================================================================================
 ; Unused_Ball_LoadGfx9100
-; Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`.
+; Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Ball_PickGfxBank, Photo_FarGetAddress, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -15192,7 +15191,7 @@ Unused_Ball_LoadGfx9100::
 
 ; ================================================================================================================
 ; Unused_Ball_LoadGfx9480
-; Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`.
+; Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Ball_PickGfxBank, Photo_FarGetAddress, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg

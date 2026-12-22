@@ -21,7 +21,7 @@ _k=sorted((int(r['bank'],16),int(r['addr'],16)) for r in rows)
 for i,(b,a) in enumerate(_k):
     e=0x8000 if b else 0x4000
     if i+1<len(_k) and _k[i+1][0]==b: e=_k[i+1][1]
-    nxt[('%02X'%b,'%04X'%a)]=blk.get(('%02X'%b,'%04X'%a),e-a)
+    nxt[('%02X'%b,'%04X'%a)]=min(blk.get(('%02X'%b,'%04X'%a),e-a),e-a)          # a type row can run over the next label
 G=[ # group, regex on name, best guess, why doubtful, what settles it
  ('SFX tag','^Sfx\\d','sound-engine label of bank 1F that is not the handler of a named id (the handlers carry the caller name of their id, C)','no reader found','a BGB read watchpoint on the byte; sounds themselves are tagged by function / caller, never by ear'),
  ('dead code','^Unused_','code or data that no trace path and no table reaches (left over from earlier versions)','never executed in the static trace; purpose read from the instructions only','TCRF note, or a debugger test with a forced jump'),
@@ -111,7 +111,7 @@ L.append('| group | rows | bytes (of the block) | what would help |\n|---|---|--
 for gname in ORDER:
     L.append('| %s | %d | %d | %s |'%(gname,g.get(gname,0),sz.get(gname,0),ASK[gname]))
 L.append('')
-if settled: L.append('Not counted above: %d rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C for the four ball-head frames) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.\n' % len(settled))
+if settled: L.append('Not counted above: %d rows proven unused, whose tag is final (I for most: the verdict is that nothing uses them, so no run or screen can confirm it; C where the picture itself is identified by an exact TCRF match or by a human, `owner_answers_jp.csv`) (`doubts_overrides_jp.csv`, status `final`); they are listed with the proof in the last section and in `sym_settled_unused_jp.csv`.\n' % len(settled))
 for gname in ORDER:
     X=[x for x in out if x['group']==gname]
     if not X: continue

@@ -36,7 +36,7 @@ Gfx_27_4800_Mode1D_State01_LoadScreen::
 ; ================================================================================================================
 ; C: frame 2 of the dancing man (Kentaro Nishimura, credited CORDINATOR (sic) and SOUND COMPOSER; the "Miyamoto"
 ; attribution found on the web is an error) of the short credits: {lo,hi,bank,duration} table 09:5238 (4 records, 8
-; frames each), 0x470 bytes copied to $9000 by Mode08_State17_CreditsDancingMan
+; frames each), 0x470 bytes copied to $9000 by Mode08_State18_CreditsDancingMan
 Gfx_27_4C00_CreditsNishimuraDanceFrame02::
     INCBIN "data/bank_27/Gfx_27_4C00_CreditsNishimuraDanceFrame02.2bpp" ; $4C00, 1136 bytes
 
@@ -534,8 +534,8 @@ Src_27_76F0_Tbl539D_34::
 ; Shown on: mode $11 state $03, mode $11 state $04, mode $11 state $08
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 37 of the {lo,hi,bank} table 04:5391; extent not known: runs to the next pointer or asset. L3 pass: no
-; organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: target 37 of the stamp-
+; C: target 37 of the {lo,hi,bank} table 04:5391; extent not known: runs to the next pointer or asset. L3 pass:
+; reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: target 37 of the stamp-
 ; category table 04:5391 (Stamp_CatMapSrcTbl)
 Src_27_7810_Tbl539D_37::
     INCBIN "data/bank_27/Src_27_7810_Tbl539D_37.bin" ; $7810, 288 bytes

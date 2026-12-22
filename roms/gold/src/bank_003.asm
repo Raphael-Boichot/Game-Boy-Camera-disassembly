@@ -1306,8 +1306,8 @@ jr_003_4692:
 ; ================================================================================================================
 ; AnimEd_DrawRangeArrow
 ; Draws range arrow C: the sprite list of its current record (byte 3 of the 4-byte record,
-; AnimEd_DrawRangeArrow_Tbl4790 (Japanese ROM) is the same table 3 bytes on; $FF none) at `wRangeCursorXy` [C] (x)
-; and [C + 2] (y).
+; `AnimEd_DrawRangeArrow_Tbl4797` is the same table 3 bytes on; $FF none) at `wRangeCursorXy` [C] (x) and [C + 2]
+; (y).
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Calls: Oam_AddMeta_B01_4000
@@ -1355,10 +1355,9 @@ jr_003_4724:
 
 ; ================================================================================================================
 ; AnimEd_StepRangeAnim
-; One tick of range arrow C's script: records of 4 bytes from AnimEd_StepRangeAnim_Tbl478D (Japanese ROM) + DE
-; (ticks, dx, dy, sprite list). On its first tick a record moves the arrow (`wRangeCursorXy`) by dx, dy; after its
-; ticks, the next record. A record of 0 ticks ends the script: `wRangeAnimDone` [C] is set and the script starts
-; again.
+; One tick of range arrow C's script: records of 4 bytes from `AnimEd_StepRangeAnim_Tbl4794` + DE (ticks, dx, dy,
+; sprite list). On its first tick a record moves the arrow (`wRangeCursorXy`) by dx, dy; after its ticks, the next
+; record. A record of 0 ticks ends the script: `wRangeAnimDone` [C] is set and the script starts again.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_RangeConfirmAnim, Mode12_State0A_RangeAnim, Mode12_State0B_RangeSelect
 ; Takes the address of: wRangeAnimDone, wRangeCursorXy, wSpriteAnimFrame, wSpriteAnimTick
@@ -4474,7 +4473,7 @@ jr_003_56e3:
 ; C: row loop top (3 rows) of the grid built by context 0: two map cells per row from the table at DE, then 16 columns
 ; with a sprite sweep (branch target; code read)
 AnimEd_Ctx0_Decor_RowLoop::
-    ; The sprite's y; the right edge's two cells (AnimEd_Ctx0_Decor_Map57A6 (Japanese ROM)).
+    ; The sprite's y; the right edge's two cells (`AnimEd_Ctx0_Decor_Map57D6`).
     push af                                       ; $56EE
     swap a                                        ; $56EF
     add $48                                       ; $56F1
@@ -6444,9 +6443,8 @@ Mode13_StateTable::
 
 ; ================================================================================================================
 ; Mode13_State00_Init
-; Animation player state 0: the music screen (tiles of bank $17, map `Map_23_48C0_Mode13_State00_Init`, a STAT
-; split at line $60), the music number shown and played, fade in; the key repeat set to 22 / 8 frames for the
-; music choice; state 1.
+; Animation player state 0: the music screen (tiles of bank $17, map `Map_23_48C0_Mode13_State00_Init`), the music
+; number shown and played, fade in; the key repeat set to 22 / 8 frames for the music choice; state 1.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode13_State08_Restart
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Player_ShowMusicNumber, Snd_PlayFromList
@@ -6467,7 +6465,7 @@ Mode13_State00_Init::
     xor a                                         ; $5FF5
     ldh [hScxShadow], a                           ; $5FF6
 
-    ; The music screen, and the raster split line.
+    ; The music screen.
     ldh [hScyShadow], a                           ; $5FF8
     farcopy Mem_CopyFromBank, Gfx_17_6800_Mode13_State00_Init, $9000, $0800 ; $5FFA
     farcopy Mem_CopyFromBank, Gfx_17_7000_Mode13_State00_Init, $8800, $0800 ; $6008
@@ -6572,8 +6570,7 @@ jr_003_6095:
 
 ; ================================================================================================================
 ; Player_ShowMusicNumber
-; Shows music A + 1 (1-32) as two 2-tile digits at `$8100` (tens, then units), from
-; Src_17_7900_Player_CopyDigitTile (Japanese ROM).
+; Shows music A + 1 (1-32) as two digits of one tile each at `$8B90` (tens, then units).
 ; -- cross-references, generated from the code --
 ; Called by: Mode13_State00_Init, Mode13_State01_MusicSelect
 ; Calls: Player_CopyDigitTile
@@ -6602,7 +6599,7 @@ jr_003_60c8:
 
 ; ================================================================================================================
 ; Player_CopyDigitTile
-; Copies the 32 bytes (two tiles) of digit A from Src_17_7900_Player_CopyDigitTile (Japanese ROM) to DE.
+; Copies the 16 bytes (one tile) of digit A from `Gfx_17_7000_Mode13_State00_Init` + $400 (17:7400) to DE.
 ; -- cross-references, generated from the code --
 ; Called by: Player_ShowMusicNumber
 ; Calls: Vram_CopyFromBank
@@ -6625,9 +6622,8 @@ Player_CopyDigitTile::
 
 ; ================================================================================================================
 ; Mode13_State02_Start
-; Animation player state 2: B: screen off, back to the SHOW menu (mode $0B). A: a two-step start banner
-; (Map_23_4B00_Mode13_State02_Start (Japanese ROM) 29 frames, then Map_23_49E0_Mode13_State02_Start (Japanese ROM)
-; 30 frames), fade out, music off, LCD off: state 3.
+; Animation player state 2: B: screen off, back to the SHOW menu (mode $0B). A: fade out, music off, LCD off:
+; state 3.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_Off, Pal_FadeOut
 ; Reads: wAbResult
@@ -7297,8 +7293,8 @@ jr_003_6476:
 ; ================================================================================================================
 ; HotSpot_DrawPointer
 ; Draws the pointer hand of the viewer at cell (`wHsCursorX`, `wHsCursorY`), i.e. x = 8 cx + $18, y = 8 cy + $20,
-; with the meta-sprite of HotSpot_DrawPointer_Tbl64DE (Japanese ROM) [frame] (pairs {meta-sprite, frames to
-; hold}); the frame advances only while it is neither 0 (rest) nor 3 (held).
+; with the meta-sprite of `HotSpot_DrawPointer_Tbl64D1` [frame] (pairs {meta-sprite, frames to hold}); the frame
+; advances only while it is neither 0 (rest) nor 3 (held).
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_PointerAnimWait, Mode0C_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000
@@ -8389,8 +8385,8 @@ jr_003_689e:
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepLeft
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E
-; -= 1 (tile index = row x 16 + column). The old name said Up; the four steps of HotSpotFx_06_CentreWindow (left,
-; up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read.
+; -= 1 (tile index = row x 16 + column); the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with
+; the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -8434,7 +8430,7 @@ HotSpotFx_SpiralStepRight::
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepUp
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -=
-; $10 (one tile row up). The old name said Down. Code read.
+; $10 (one tile row up).. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -8458,7 +8454,7 @@ HotSpotFx_SpiralStepUp::
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepDown
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E
-; += $10 (one tile row down). The old name said Left. Code read.
+; += $10 (one tile row down).. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -8733,8 +8729,8 @@ jr_003_69cb:
 ; Address taken by: HotSpotFx_PageFlipRamp
 ; ================================================================================================================
 ; I: 8 zero bytes that nothing reads: HotSpotFx_PageFlipRamp loads HL with this address (03:699C) and never uses HL
-; again (its loop uses B, C, D, E only), and no other instruction of the ROM holds the address $69E7. Code read;
-; evidence I: the name says it is unused / never loaded; non-use cannot be ...
+; again (its loop uses B, C, D, E only), and no other instruction of the ROM holds the address of this table. Code
+; read; evidence I: the name says it is unused / never loaded; non-use cannot ...
 Unused_HotSpotFx_PageFlipTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00
 
@@ -9478,10 +9474,9 @@ jr_003_6deb:
 ; ================================================================================================================
 ; Mode1A_State09_ChangeOrDeleteDialog
 ; Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」
-; (delete) under a signpost and a bin (BGB; the old name said exit, but leaving goes through the save dialog of
-; state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count
-; as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up
-; (state $0A); B: back to state 3.
+; (delete) under a signpost and a bin (BGB). Left / Right choose; A on change: the picker window slides up on
+; SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい
+; / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceA, HotSpotEd_DialogSlideIn, HotSpotEd_DialogSlideOut, HotSpotEd_PickerSlideIn,
 ;     Vram_CopyFromBank
@@ -10055,8 +10050,7 @@ HotSpotEd_SlotAnimTbl::
 
 ; ================================================================================================================
 ; HotSpotEd_DrawPointer
-; The editor's pointer hand on the photo, as `HotSpot_DrawPointer` with the table HotSpotEd_DrawPointer_Tbl715A
-; (Japanese ROM).
+; The editor's pointer hand on the photo, as `HotSpot_DrawPointer` with the table `HotSpotEd_DrawPointer_Tbl7156`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1A_State03_Browse
 ; Calls: Oam_AddMeta_B01_4000

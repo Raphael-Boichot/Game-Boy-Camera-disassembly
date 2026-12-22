@@ -5552,7 +5552,7 @@ Snd_Sfx_LoadNR1x::
 ; ================================================================================================================
 ; Unused_Snd_Sfx_LoadNR2x
 ; Never run (no caller in the code; kept as code, tagged unused): Copies 4 bytes from HL to NR21-NR24 (no caller:
-; channel 2 has no SFX).
+; channel 2 has no SFX). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -13970,7 +13970,7 @@ Snd_TickEntry::
 
 ; ================================================================================================================
 ; Unused_Snd_StopEntry
-; Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM.
+; Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

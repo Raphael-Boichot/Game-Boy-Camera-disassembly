@@ -748,9 +748,9 @@ Src_1D_7EE0_Tbl539D_25::
 ; -- cross-references, generated from the code --
 ; Listed in: Stamp_CatIconSrcTbl2
 ; ================================================================================================================
-; C: target 20 of the {lo,hi,bank} table 04:5391. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core
-; organic runs); C from the code: target 20 of the stamp-category icon table 04:5391 (Stamp_CatIconSrcTbl2); L3 same:
-; the readers here (Stamp_CatIconSrcTbl2) are the readers of the same ...
+; C: target 20 of the {lo,hi,bank} table 04:5391. L3 pass: reached in the organic recipe runs of the core
+; (trace/cov_gold_recipe.npz); C from the code: target 20 of the stamp-category icon table 04:5391
+; (Stamp_CatIconSrcTbl2); L3 same: the readers here (Stamp_CatIconSrcTbl2) are the readers of the same ...
 Src_1D_7F40_Tbl539D_20::
     db $00, $00, $00, $00, $00, $00, $00, $00, $01, $01, $02, $02, $06, $05, $0f, $0f
     db $00, $00, $03, $03, $41, $40, $a3, $a3, $73, $13, $f8, $08, $04, $fc, $fe, $fe

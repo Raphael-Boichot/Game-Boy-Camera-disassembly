@@ -8383,8 +8383,8 @@ jr_003_68a9:
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepLeft
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E
-; -= 1 (tile index = row x 16 + column). The old name said Up; the four steps of HotSpotFx_06_CentreWindow (left,
-; up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read.
+; -= 1 (tile index = row x 16 + column); the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with
+; the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -8428,7 +8428,7 @@ HotSpotFx_SpiralStepRight::
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepUp
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -=
-; $10 (one tile row up). The old name said Down. Code read.
+; $10 (one tile row up).. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -8452,7 +8452,7 @@ HotSpotFx_SpiralStepUp::
 ; ================================================================================================================
 ; HotSpotFx_SpiralStepDown
 ; Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E
-; += $10 (one tile row down). The old name said Left. Code read.
+; += $10 (one tile row down).. Code read.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpotFx_06_CentreWindow
 ; Calls: HotSpot_CopyTile, HotSpotFx_Delay
@@ -8726,8 +8726,9 @@ jr_003_69d6:
 ; Data: 8 bytes
 ; Address taken by: HotSpotFx_PageFlipRamp
 ; ================================================================================================================
-; C: 8 zero bytes that nothing reads: HotSpotFx_PageFlipRamp loads HL with this address (03:69A7) and never uses HL
-; again (its loop uses B, C, D, E only), and no other instruction of the ROM holds the address $69E7. Code read
+; I: 8 zero bytes that nothing reads: HotSpotFx_PageFlipRamp loads HL with this address (03:69A7) and never uses HL
+; again (its loop uses B, C, D, E only), and no other instruction of the ROM holds the address of this table. Code
+; read
 Unused_HotSpotFx_PageFlipTbl::
     db $00, $00, $00, $00, $00, $00, $00, $00
 
@@ -9468,10 +9469,9 @@ jr_003_6def:
 ; ================================================================================================================
 ; Mode1A_State09_ChangeOrDeleteDialog
 ; Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」
-; (delete) under a signpost and a bin (BGB; the old name said exit, but leaving goes through the save dialog of
-; state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count
-; as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up
-; (state $0A); B: back to state 3.
+; (delete) under a signpost and a bin (BGB). Left / Right choose; A on change: the picker window slides up on
+; SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい
+; / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3.
 ; -- cross-references, generated from the code --
 ; Calls: HotSpotEd_DialogChoiceA, HotSpotEd_DialogSlideIn, HotSpotEd_DialogSlideOut, HotSpotEd_PickerSlideIn,
 ;     Vram_CopyFromBank

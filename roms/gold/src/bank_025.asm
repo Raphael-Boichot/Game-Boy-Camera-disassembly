@@ -13,7 +13,7 @@ SECTION "ROM Bank $025", ROMX[$4000], BANK[$25]
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 5 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
-; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
+; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll
 Gfx_25_4000_CreditsGirlFrame05::
     INCBIN "data/bank_25/Gfx_25_4000_CreditsGirlFrame05.2bpp" ; $4000, 1152 bytes
 
@@ -25,8 +25,8 @@ Gfx_25_4000_CreditsGirlFrame05::
 ; Shown on: mode $08 state $15, mode $08 state $16
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
-; C: far pointer loaded by Mode08_State14_CreditsPageB (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3 pass:
-; read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: far pointer loaded by Mode08_State15_CreditsSheriffBonus (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3
+; pass: read in BGB in 2 replay(s) of the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 Gfx_25_4480_Mode08_State14_CreditsPageB::
     INCBIN "data/bank_25/Gfx_25_4480_Mode08_State14_CreditsPageB.2bpp" ; $4480, 128 bytes
 
@@ -37,7 +37,7 @@ Gfx_25_4480_Mode08_State14_CreditsPageB::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: frame 0 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
-; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
+; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll
 Gfx_25_4480_CreditsGirlFrame00_Part4500::
     INCBIN "data/bank_25/Gfx_25_4480_CreditsGirlFrame00_Part4500.2bpp" ; $4500, 704 bytes
 
@@ -111,9 +111,9 @@ Map_25_4DC0_Mode11_State02_Setup::
 ; Shown on: mode $16 state $01, mode $16 state $02
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
-; I: rows 0-1 (ramp 00-27) of option page 1 (rows 2-17 = 25:50C0); never loaded; L3 module: read here by
-; Mode16_BuildOptionList (64), Mode1B_State00_Init (16), Mode14_State00_Init (1), of the module its name gives (read
-; sites, bytes per routine); bytes equal to us_eu 25:5080; evidence I: the name says ...
+; I: rows 0-1 of option page 1 (rows 2-17 = 25:50C0): the page is copied from row 1 (25:50A0, Mode16_OptionMapSrcTbl),
+; so only row 0 (32 bytes) is never loaded; bytes equal to us_eu 25:5080; evidence I: the name says it is unused /
+; never loaded; non-use cannot be proven, so the tag stays I
 Map_25_5080_Mode16_OptionPage1_HeadRows::
     INCBIN "data/bank_25/Map_25_5080_Mode16_OptionPage1_HeadRows.tilemap" ; $5080, 64 bytes
 
@@ -150,9 +150,9 @@ Map_25_52C0_Mode16_BuildList2::
 ; Shown on: mode $16 state $01, mode $16 state $02
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
-; I: rows 0-1 (ramp 00-27) of option page 3 (rows 2-17 = 25:5360); never loaded; L3 module: read here by
-; Mode16_BuildOptionList (55), Mode1D_State01_LoadScreen (12), Mode14_State00_Init (10), Mode1B_State00_Init (4), of
-; the module its name gives (read sites, bytes per routine); bytes equal to us_eu ...
+; I: rows 0-1 of option page 3 (rows 2-17 = 25:5360): the page is copied from row 1 (25:5340, Mode16_OptionMapSrcTbl),
+; so only row 0 (32 bytes) is never loaded; bytes equal to us_eu 25:5320; evidence I: the name says it is unused /
+; never loaded; non-use cannot be proven, so the tag stays I
 Map_25_5320_Mode16_OptionPage3_HeadRows::
     INCBIN "data/bank_25/Map_25_5320_Mode16_OptionPage3_HeadRows.tilemap" ; $5320, 64 bytes
 
@@ -386,9 +386,9 @@ Map_25_6CE0_Mode05_State00_Init::
 ; Shown on: mode $16 state $01, mode $16 state $02
 ; Listed in: Mode16_OptionMapSrcTbl
 ; ================================================================================================================
-; I: rows 0-1 (ramp 00-27) of option page 0 (rows 2-17 = 25:6F60); never loaded, as for every page; L3 module: read
-; here by Mode16_BuildOptionList (73), Mode16_State00_Init (8), Mode07_State00_Init (3), Mode11_State02_Setup (2), of
-; the module its name gives (read sites, bytes per routine); bytes equal ...
+; I: rows 0-1 of option page 0 (rows 2-17 = 25:6F60): the page is copied from row 1 (25:6F40, Mode16_OptionMapSrcTbl),
+; so only row 0 (32 bytes) is never loaded; bytes equal to us_eu 25:6F20; evidence I: the name says it is unused /
+; never loaded; non-use cannot be proven, so the tag stays I
 Map_25_6F20_Mode16_OptionPage0_HeadRows::
     INCBIN "data/bank_25/Map_25_6F20_Mode16_OptionPage0_HeadRows.tilemap" ; $6F20, 64 bytes
 
@@ -400,7 +400,7 @@ Map_25_6F20_Mode16_OptionPage0_HeadRows::
 ; ================================================================================================================
 ; C: option page 0 of mode $16: 16 rows of 32 copied to $9840 by Mode16_BuildOptionList (table 06:4B56 entry 0); its
 ; builder Mode16_BuildList0 is a bare ret; L3 module: read here by Mode16_BuildOptionList (1024), of the module its
-; name gives (read sites, bytes per routine); bytes equal to us_eu 25:6D20
+; name gives (read sites, bytes per routine); bytes equal to us_eu 25:6F60
 Map_25_6F60_Mode16_OptionPage0::
     INCBIN "data/bank_25/Map_25_6F60_Mode16_OptionPage0.tilemap" ; $6F60, 512 bytes
 

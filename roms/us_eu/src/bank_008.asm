@@ -1480,8 +1480,8 @@ Mode1C_State0E_AfterWildFrame::
 
 ; ================================================================================================================
 ; Mode1C_DrawPrintScreen
-; Back from the options (states 4, 5): the map Map_27_4472_Mode1C_DrawOptionScreen (Japanese ROM) to $9800, the
-; tiles at $8F00, and the frame again (the photo's border, or the wild frame).
+; Back from the options (states 4, 5): the map `Map_27_5072_Mode21_State00_Init` to $9800, the tiles at $8F00, and
+; the frame again (the photo's border, or the wild frame).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State04_OptionsMenu, Mode1C_State05_OptionDensity
 ; Calls: Border_LoadMap_Safe, Oam_ClearShadow, Photo_LoadBorder_Far, Vram_CopyFromBank,
@@ -1537,9 +1537,9 @@ jr_008_484e:
 
 ; ================================================================================================================
 ; Mode1C_DrawOptionScreen
-; Opening the options (state 3): the map Map_27_4472_Mode1C_DrawOptionScreen (Japanese ROM), the option tiles at
-; $8B00 and $87E0, then the print screen's map `Map_24_6BA0_Mode1C_State02_ShowPrintScreen` over the same $2C0
-; bytes at $9800 (the last copy is the one that stays).
+; Opening the options (state 3): the map `Map_27_5072_Mode21_State00_Init`, the option tiles at $8B00 and $87E0,
+; then the print screen's map `Map_24_6BA0_Mode1C_State02_ShowPrintScreen` over the same $2C0 bytes at $9800 (the
+; last copy is the one that stays).
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State03_PrintMain
 ; Calls: Oam_ClearShadow, Vram_CopyFromBank
@@ -4271,7 +4271,7 @@ jr_008_5480:
 ; ================================================================================================================
 ; WildFrame_LoadForPrintScreen
 ; The print screen's reduced view of the wild frame (LCD off): $440 + $C0 bytes from offset $3C0 of the frame to
-; $8900, the map Map_26_60C0_WildFrame_LoadForPrintScreen (Japanese ROM) at $9840.
+; $8900, the map `Map_26_5E80_WildFrame_LoadForPrintScreen` at $9840.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1C_State02_ShowPrintScreen
 ; Calls: Mem_CopyFromBank, Wild_MemCopyAdvance
@@ -4544,17 +4544,18 @@ Mode19_StateTable::
 ; ================================================================================================================
 ; Mode19_State00_CopyrightScreens
 ; Title state 0 (power-on): the title map `Map_3F_7280_Mode19_State00_CopyrightScreens` to VRAM, from which
-; `Title_BuildAnimScript` reads the title script, then the copyright screen over it (88 frames, fade to black); if
-; the CoroCoro tag is in SRAM (`Title_CheckCoroTag`), `wCoroFlag` = 1, 30 Album B pictures instead of 24, and a
-; second copyright screen (docs §16.5).
+; `Title_BuildAnimScript` reads the title script, then the copyright screen over it (88 frames, fade to black).
+; `Title_CheckCoroTag` is called and its result ignored: `wCoroFlag` = 1 and 30 Album B pictures at every start,
+; and no second copyright screen (docs §16.5).
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_On, Mem_CopyFromBank, Oam_ClearShadow, Pal_AllWhite, Pal_FadeIn, Sgb_MaskCancel,
 ;     Title_BgpFadeToBlack, Title_BuildAnimScript (+ 2 more)
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wCoroFlag, wPaletteTarget, wStockPictureCount
 ; Listed in: Mode19_StateTable
 ; ================================================================================================================
-; C: 2nd copyright screen if the CoroCoro tag matches; C: the routine is executed in this build's coverage run and at
-; most a quarter of its Japanese instructions are unpaired
+; C: the result of the CoroCoro tag check is ignored: wCoroFlag = 1 and 30 Album B pictures at every start, one
+; copyright screen; C: the routine is executed in this build's coverage run and at most a quarter of its Japanese
+; instructions are unpaired
 Mode19_State00_CopyrightScreens::
     ; Display and scroll.
     ld a, LCDCF_WIN9C00 | LCDCF_BGON              ; $7299

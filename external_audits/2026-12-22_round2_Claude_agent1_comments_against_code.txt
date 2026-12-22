@@ -1,0 +1,166 @@
+# Audit 2, report 1: the technical truth (prose and comments against ROM bytes and code)
+
+Copy audited: main at b7ba5d17. Paths are relative to the repository root. "US" = `roms/us_eu`, "Gold" = `roms/gold`.
+Line numbers of `comments_<tag>.csv` are the same in US and Gold; where two numbers are given they are US / Gold.
+The `.asm` files are generated: the correction goes into the layer files (`comments_*_own.csv`, `disasm/layers/*`, `rom_operands_manual_*.csv`), then regenerate.
+
+**The common cause of H1 and H3 to H10.** The first audit found Japanese *addresses* in the US and Gold comments, and `tools/port_addr.py` now translates them. It translates addresses only. The *statements* (thresholds, sprite ids, destinations, positions, byte lists, behaviour) were still copied from the Japanese ROM with tag C, although the code under them differs. Method used here: normalise the instruction stream of each routine that has the same name in the Japanese and US trees and compare them (132 blocks differ), then read the comments of the routines that differ. The Gold code was compared with the US code for the 25 routines most used below: the same, apart from relocated call targets and jump labels.
+
+## HIGH
+
+### H1. US and Gold: `AlbumB_CheckGate` is commented with the Japanese unlock rules, on 14 different tests
+* Where: header `comments_{us,gold}.csv:891`, steps `:893-898`; `src/bank_002.asm:3294` / `3316`, steps `3316-3447` / `3338-3469`.
+* Quote: "Whether Album B picture A (16-23) is unlocked ... bit 0 photos taken >= 60, bit 1 printed >= 30, bit 2 transferred >= 15, bit 3 / 4 the BALL best score's second byte >= $07 / $10, bit 5 / 6 Space Fever II >= 3,000 / 5,000, bit 7 RUN! RUN! RUN!'s second byte >= $82 ... one bit each"; "Bit 1: 30 printed."; "Bits 3 and 4: BALL."; "Bit 7: RUN! RUN! RUN!."
+* Proof (US code, 02:4D01 on). Two mask registers: E bit 0 `wCntTaken` >= 60, bit 1 `wCntErased` >= 60, bit 2 `wCntSent` >= 15, bit 3 `wCntRecvA` >= 5, bit 4 `wCntRecvB` >= 5, bit 5 `wCntPrinted` >= 30, bits 6 and 7 Space Fever `cp $30` / `cp $50`; D bit 0 Space Fever `cp $70`, bits 1-3 BALL `cp $05` / `$07` / `$10`, bits 4 and 5 RUN `cp $82` / `$83`. The table is read as two bytes per picture (`and e` ... `and d`, index `(A - $10) * 2`). Under "Bit 1: 30 printed" the code is `set 5, e`. The erased and received tests have no comment.
+* `docs/16_menus_international_rom_bgb.md:82` gives the 14 tests correctly, so the source contradicts the docs.
+* Same error at the callers: "pictures 16-23 only when unlocked" (`comments:889, 890, 965`; `bank_002.asm:3208, 3257, 4456` / `3230, 3279, 4497`). The Japanese upper bound `cp $18 / jr nc` is not in this build, so every picture from 16 up (16-29) is gated.
+* Correction: replace the header and six steps by the 14 tests above ("pictures 16-29, two mask bytes per picture"); "16-23" becomes "16-29" in the callers.
+* Confidence: very high.
+
+### H2. A number is written as a ROM label in four source trees: editing the bank silently changes the program
+* **US and Gold, `src/bank_00a.asm:427`:** `ld de, Cam_MainDispatch  ; $4201  HL + $4000 carries when C >= $C000`. The next instruction is `add hl, de`: this is the constant $4000 of the auto-exposure test "C >= $C000", not the routine at 0A:4000.
+  * The Japanese tree has this right, `ld de, $4000`, by a hand row in `roms/jp_rev_a/disasm/rom_operands_manual_jp.csv:4` ("a number; the listing had named it after the label at 0A:4000"). The row was never carried to `rom_operands_manual_us.csv` / `_gold.csv`.
+  * Proof by build: the unmodified US tree rebuilds to `42d2f65e...`. With 256 bytes inserted at the start of bank $0A (and taken from its end padding), the operand assembles as `11 00 41` instead of `11 00 40`: the register set 3 -> 4 switch moves from C >= $C000 to C >= $BF00.
+* **Hello Kitty, `src/bank_004.asm:802`:** `ld de, Cam_PopcountTable256`, the same constant. The comment on the line says "the number $4000, not an address: the label name is a wrong reading of the operand": the error is documented and left in the code. Lines 616 (`hCopyReqSrcDstCnt + $4` for $FFCF) and 795 (`wDoodleFromShutterbug` for $D800) are the same kind, with RAM names.
+* **Japanese, `src/bank_005.asm:5550`:** `ld bc, DjPerf_NR51MaskFromChannels  ; $58DF`. The step comment two lines above says "BC is a position (Y $2E, X $58), not the address of the routine it equals". US and Gold write `ld bc, $582e`. Any shift of that routine moves the sprite.
+* Why it matters: L5 is defined as "a source tree that can be built and edited" (`README.md`), and `docs/01_toolchain_and_status.md:520` reports the US and Gold relocation tests "all identical". The corpus does not detect this one.
+* Correction: hand rows for 0A:4201 = `$4000` (US, Gold), 04:4C3F = `$4000` (Hello Kitty) and 05:58DF = `$582E` (Japanese); 04:4B2C and 04:4C37 in the Hello Kitty RAM exclusions; remove "the label name is a wrong reading". A useful checker rule: `ld de, <label>` followed by `add hl, de` and a carry test.
+* Confidence: very high.
+
+### H3. US and Gold: `Link_DrawProgressBars`, palette stated the wrong way round, and a window write that does not exist
+* Where: `comments:4137`; `src/bank_007.asm:1618` (both).
+* Quote: "a 56-frame cycle, with BGP inverted and the window at Y $50 except for 8 frames of each cycle in direction 0."
+* Proof (07:4995-49B4): phase < 8 in direction 0 -> `ld a, DMGPAL_3210_INVERTED` / `ret`; otherwise -> `DMGPAL_0123_NORMAL`, then the bars. No write of `hWyShadow`. The Japanese routine is the opposite (normal for the 8 frames, inverted otherwise) and does write WY.
+* Same screen, `comments:4067` (`bank_007.asm:821`, `Mode0E_State06_ExchangeSetup`): "maps of bank $24, the window below the screen". This build copies one map and never sets WX / WY there.
+* Correction: "BGP normal, inverted and without bars for the first 8 frames of each cycle in direction 0; the window is not used"; drop "the window below the screen".
+* Confidence: very high.
+
+### H4. US and Gold: `DjEd_Tick` does not move the play steps
+* Where: `comments:2495, 2497`; `src/bank_005.asm:1944, 1971` (both).
+* Quote: "each time it reaches 900 ... the three channels' play steps move by `wPerfStepIncrement` ... each step wraps within its channel's loop length"; "Else 900 subtracted and the three play steps moved by the increment (+1 or -1)."
+* Proof: in this build the routine subtracts 900, then `ld hl, wTickFlag / inc [hl] / ret`. It has 26 instructions against 69 in the Japanese ROM. The steps are moved by `DjSnd_AdvancePlaySteps` (`bank_000.asm:4847` in US), which exists only here and is called from `DjSnd_Tick`.
+* Correction: "... 900 is subtracted and `wTickFlag` is set; the play steps are moved by `DjSnd_AdvancePlaySteps`". Also fix the note "advances the three playback steps".
+* Confidence: very high.
+
+### H5. US and Gold: RUN! character pick, four statements about code that is not there
+* `comments:5552`, `src/bank_009.asm:7033` / `7030`: "A or B start the runner's last pose; when it is over (pose $1A), A: the race". `comments:5553`, `:7044` / `7041`: "No key while the runner is still turning."
+  * Proof: the code is `call Mode21_PickCharacterKeys / call Run_DrawPickedCharacter / call PickCharacter_BlinkRows / ld a,[wAbResult] / bit 0,a`. The keys are read every frame without a condition and A acts at once. The Japanese `cp $10 / call nc` and `cp $1a / ret c` are absent.
+* `comments:5557`, `:7116` / `7114`: "A or B: kept, a sound, pose $15." and `comments:5558`, `:7134` / `7132`: "the character 0-2, a sound, its pose."
+  * Proof: 09:6190-61CC never writes `wRunPickPose` (the Japanese routine does, twice).
+* Correction: "the keys are read every frame; A: the race, B: the main menu, at once"; remove both poses.
+* Confidence: very high.
+
+### H6. US and Gold: animation player, a banner and a raster split that do not exist, and wrong digits
+* `Mode13_State02_Start` (`comments:1311`, `bank_003.asm:6652` / `6628`; note at `6661` / `6637`): "A: a two-step start banner (... 29 frames, then ... 30 frames)", "A shows the start banner and fades out". Proof: after the A test the code is `call Pal_FadeOut / play_music MUSIC_STOP / call Lcd_Off / next_state`. No banner copy, no wait.
+* `Mode13_State00_Init` (`comments:1304, 1306`, `bank_003.asm:6472, 6494` / `6448, 6470`): "a STAT split at line $60", "and the raster split line". Proof: no write to `hLycShadowSplit1`, `hStatShadow` or `rIE` in the routine.
+* `Player_ShowMusicNumber` (`comments:1309`, `:6599` / `6575`): "two 2-tile digits at `$8100`". Proof: `ld de, $8b90` (03:60C8).
+* `Player_CopyDigitTile` (`comments:1310`, `:6629` / `6605`): "Copies the 32 bytes (two tiles) of digit A from Src_17_7900_... (Japanese ROM)". Proof: `swap a` (x 16), `ld hl, Gfx_17_7000_Mode13_State00_Init + $400`, `ld bc, $0010`: 16 bytes, one tile, from 17:7400.
+* Correction: as the code says.
+* Confidence: very high.
+
+### H7. US and Gold: boot, the CoroCoro tag is described as a condition
+* Where: `comments:5087`, `Mode19_State00_CopyrightScreens`; note `sym_names_{us,gold}.csv:2921`; US `src/bank_008.asm:4546-4556`.
+* Quote: "if the CoroCoro tag is in SRAM (`Title_CheckCoroTag`), `wCoroFlag` = 1, 30 Album B pictures instead of 24, and a second copyright screen"; "2nd copyright screen if the CoroCoro tag matches" (C).
+* Proof: 08:72FC `CD 0E 73 3E 01 EA 82 D5 3E 1E EA 62 D5`: the result of the call is not tested (the Japanese `jr nc` is missing), so the flag is set at every boot. The second screen's copy and fades are absent. Another comment of the same file (`:3948`) says "wCoroFlag is set to 1 at every start in this build", and docs/16:88 agrees.
+* Correction: "the tag check is called and its result ignored: `wCoroFlag` = 1 and 30 pictures at every start; no second copyright screen".
+* Confidence: very high.
+
+### H8. US and Gold: `Shoot_DrawBrightnessMark` carries the formula of the other mark
+* Where: `comments:3764`; `src/bank_006.asm:6804` / `6798`.
+* Quote: "The CONTRAST mark (sprite list $35): X = ((row - 1) x 200 + 16) / 32 + $25, Y = $8A."
+* Proof (06:6257): `ld a,[wCamBrightnessSetpoint] / sub $0c / ld l,$dd / call Math_MulAL / ld bc,$0100 / add hl,bc / srl h / rr l / ld a,h / add $25 / ld c,a / ld b,$92 / ld a,$36`. This is the BRIGHTNESS mark, list $36, C = ((setpoint - 12) x 221 + 256) / 512 + $25, B = $92. The quoted sentence fits `Shoot_DrawContrastMark`, the next routine.
+* Correction: replace with the formula above.
+* Confidence: very high.
+
+### H9. US and Gold: 11 table notes tagged C quote bytes that are not in the ROM
+Files `disasm/sym_names_{us,gold}.csv` (same line in both) and the generated `src/`. The bytes were read at the same address in both ROMs and are equal.
+
+| line | label | the note says | the ROM holds |
+|---|---|---|---|
+| 3225 | 09:6E2B `Run_DrawPlayer_Tbl6E2B` | 13 04 14 04 15 04 16 04 ... 55 20 56 20 | 10 04 11 04 12 04 13 04 ... 52 20 53 20 |
+| 3233 | 09:6FB7 `Run_BannerSpriteTbl` | ids 26 27 28 2A 29 2B | 23 24 25 / 27 26 ... |
+| 3237 | 09:7036 `Run_DrawHurdles_Tbl7036` | 1B / 1C 1D 1E | 18 / 19 1A 1B |
+| 3239 | 09:7069 `Run_DrawFinishLine_Tbl7069` | 2D 2E 2F | 2A 2B 2C |
+| 3241 | 09:7083 `Run_FlagSpriteTbl` | 35 36 37 | 32 33 34 |
+| 3245 | 09:70CC `Run_DrawConfettiSprite_AnimTbl70CC` | 49 ... / 4E ... | 46 ... / 4B ... |
+| 3096 | 09:5912 `Kb_DrawCursor_Tbl5912` | x = 28 30 38 40 50 58 68 70 | x = 38 40 50 58 68 70 78 80 |
+| 1698 | 04:6FCF `Parlor_PageA_CursorPosTbl` | items 3-4 at x = $41 | $42 |
+| 1708 | 04:712E `Parlor_PageC_CursorPosTbl` | y = $6A / $79, x = $09 | y = $6A / $78, x = $0A |
+| 2256 | 06:46CE `Mode16_TrickLensRowPosTbl` | x = $37 | $36 |
+| 2266 | 06:4869 `Mode16_PanoramaRowPosTbl` | x = $37 | $36 |
+
+* The source column of the 09:6E2B row itself says "content differs: 19 of 52 bytes", yet the Japanese bytes were kept.
+* Correction: the bytes of the right column. The checker could verify every byte list quoted in a note against the ROM; the Japanese notes pass that test.
+* Confidence: very high.
+
+### H10. US and Gold: sprite ids, map addresses, positions and states of the Japanese ROM in C comments
+| comment (US / Gold line in src) | says | the code of the build |
+|---|---|---|
+| 14 D.J. start-menu routines (`comments:2381-2423`, `bank_005.asm:229-887`) | meta-sprites $58, $60, $5E, $63, $6E/$6F, $6A, $6C, $66, $62, $68, "through `Oam_AddMeta_B02_6E4B`" | each 3 lower: `add $55, $5d, $5b, $60`, `ld a,$6b/$6c`, `add $67, $69, $63, $5f, $65`; the callee is `Oam_AddMeta_B02_6F16` (US), `_6F2D` (Gold) |
+| `Run_DrawRunner3`, `bank_009.asm:9966` / `9958` | "meta $34" | `ld a,$31` |
+| `Run_DrawPlayer`, `:9735` / `9733` | "A from $53 / A from $13" | `cp $50`, `sub $50`, `sub $10` |
+| `OwnerCard_DrawBirthDate`, `:4762` (both) | "year at $9967, month at $996C, day at $996F" | `ld de,$996e` / `$9968` / `$996b`; the order on screen is month, day, year |
+| `Mode16_BuildList2` and `4`, `bank_006.asm:2285, 2361` / `2282, 2358` | "the bottom rows at $9980" | `farcopy ..., $9940, ...`, on the next line |
+| `Mode0F_DrawYesNoJitter`, `bank_004.asm:1991` / `1983` | "$C5 at Y $6B, X $50" | `add $58` (X), `add $60` (Y) |
+| `Mode16_DrawPanoramaToggles` (06:482A) | "meta-sprite $35 or $36" | `add $33`: $33 or $34 |
+| `ScrollEngine_ScanRowType`, `bank_009.asm:563` (both) | "$10 - the display row" | `cpl / add $14`: $13 - the row |
+| `Mode08_State18_CreditsDancingMan`, `:3586` / `3587`, and `Mode08_State12`, `:2861` (both) | "Owner screens state $17: the dancing man" | the label is State18, and `Mode08_State17` is `CreditsWaitA` |
+
+* Correction: the right column. Confidence: very high.
+
+## MEDIUM
+
+### M1. US and Gold: the slide show does not end on A
+`comments:4666, 4668`; `bank_007.asm:9706, 9727` / `9704, 9724`: "A or B: state 8", "The keys. A or B: out." The code is `and PADF_B` (07:70E9). The note of the same label says "only B ends the show here", so the two comments printed above the same routine contradict each other. Correction: "B: state 8". Confidence: very high.
+
+### M2. US and Gold: BALL demo, B does not start a game
+`comments:3246, 3249`; `bank_005.asm:13759, 13785` / `13755, 13781`: "any key starts a new game (state 3)", "A real key: a new game." The code has `bit 1, a / jr z / play_sfx1 SFX1_KEY_B / set_state STATE_20_LEAVE / ret` first. Correction: "B leaves; any other key starts a new game". Confidence: very high.
+
+### M3. US and Gold: a result message is set on the page time-out
+`comments:4235`; `bank_007.asm:3074` / `3076`, `LinkPick_RequestRemotePage`: "at the deadline, state $12 (result screen; no message is set here)". The code writes `ld a,$0c / ld [wResultMsgId],a` just before `set_state STATE_0E_RESULT_PREPARE`. Correction: "message $0C". Confidence: very high.
+
+### M4. US and Gold: "3693 bytes each (constant pitch)" for the seven title-scene blocks
+Notes of `Gfx_3E_4000 / 4E00 / 5C00 / 6A00_TitleScene` and `Gfx_3F_4000 / 4E00 / 5C00_TitleScene` (`sym_names_us.csv:5405-5408, 5411-5413`; `src/bank_03e.asm`, `bank_03f.asm`; also in the layer files). The table 08:750A is `00 40 3E 00 4E 3E 00 5C 3E 00 6A 3E 00 40 3F 00 4E 3F 00 5C 3F`: the pitch is $0E00 = 3,584. The Japanese notes say 3,584. Confidence: very high.
+
+### M5. The first audit's correction about the dither matrix is incomplete (Japanese, US, Gold)
+`roms/jp_rev_a/disasm/sym_names_jp.csv:3260` and `sym_names_{us,gold}.csv:3272` (0A:40BA `Cam_MainDispatch_EnterBand1`): "band 0 -> band 1 (... dither matrix rebuilt)", tag C, printed at `src/bank_00a.asm:194` (Japanese), `195` (US, Gold). The code 0A:40BA-40EB never calls `Cam_BuildDitherMatrix`, and the header six lines above says "The dither matrix is not rebuilt (same gain)". Only the docs had been corrected. Correction: "dither matrix kept". Confidence: very high.
+
+### M6. US and Gold: the "(Japanese ROM)" patch leaves the reader without the build's own label, and other dead labels are unmarked
+* 96 lines per tree cite a Japanese label followed by "(Japanese ROM)" where the build has its own. Example: `bank_009.asm:9735` names `Run_DrawPlayer_Tbl6DA4 (Japanese ROM)`; the code 10 lines below loads `Run_DrawPlayer_Tbl6E27`.
+* Labels defined nowhere in the tree are cited with no mark: `Mode08_State15_CreditsScroll` (15 lines; here it is State16), `Oam_AddMeta_B02_6E4B` (13), `Oam_AddMeta_B02_5272` (3), `Mode08_State17_CreditsDancingMan` (4; here State18), `Pen_Draw_Tbl6650` (3), `Run_CharacterToGfxIndex_Tbl725B` (2). A script finds 39 such names in US and 42 in Gold; a few are legitimate "earlier name" mentions.
+* Correction: translate by place as `port_addr.py` does for addresses. A checker rule "every label cited in a comment exists in the tree" would catch these. Confidence: high (the counts of the six named labels are exact).
+
+### M7. docs/19: the 1 -> 0 switch is not in the 14-31 % range
+`docs/19_sensor_guide.md:514`: "every downward switch lowers it by 14-31 % (§18.6)". Register sets 1 and 0 have the same gain, and the switch goes from C <= $0030 to C = $001F: 31 / 48 = 0.65, a fall of 35 %. `docs/18_sensor_registers.md:201`, the section cited, gives 14-31 % for the gain steps only. Correction: "the three downward gain switches lower it by 14-31 %, the switch 1 -> 0 by 35 %". Confidence: high.
+
+### M8. Hello Kitty README: number of camera frame types
+`roms/hello_kitty/README.md:125`: "31 frame types, 24-30 stubs into type 0". The jump table 07:449C has 32 words; entries 24-31 are 4503, 4505, ... 4511, eight `jr` stubs (`18 E6` ... `18 D8`), and the label `CameraFrame_Type31` exists. Correction: "32 frame types (0-31), 24-31 stubs". Confidence: very high.
+
+## LOW
+
+* **L1. US and Gold, `Slider_Input`** (`comments:2177`, `bank_004.asm:8848` / `8827`): "`jr nz` to the next instruction ($6F09) and a `bit` with no branch ($6F44)". In this build they are at 04:6EB5 and 04:6EF0. These are Japanese addresses that the first audit's address pass missed. Confidence: very high.
+* **L2. US and Gold, `DjEd_DrawLengthDigit`** (`comments:2702`, `bank_005.asm:5529` / `5526`): "not the address of the routine it equals". The operand $582E equals no routine here. Remove the clause. Confidence: high.
+* **L3. US and Gold, `Mode1D_State06_LoadWaitScreen`**: the header does not say that this build leaves through `Mode1D_Abort` when the printer status is $FF or has a bit of $F0 set while it waits (absent from the Japanese ROM). Confidence: high.
+* **L4. US and Gold, `Kb_NavigateVertical`**: "Up decrements unless the row is 0, Down increments unless the row is E" omits the second step of this build (`bit 7,d` / `bit 3,d`, then a second `dec a` / `inc a`). Confidence: high.
+* **L5. Prototype README:49** "101,786 bytes of leftover text in 49 blocks" against the table at 175-177: 32,758 + 67,769 + 1,263 = 101,790 for the same 5 + 39 + 5 = 49 blocks, the sum of `assets/text_sections_proto.csv` too. Give one number, or say what the 4 bytes are. Confidence: high for the mismatch; its cause was not found.
+* **L6. Prototype README:186 and `docs/18_sensor_registers.md:402`** "About 160 KB of the developers' build files" / "leftover text". The typed text is 101,790 bytes, 103,625 with the PC-memory strings. Correct it, or say what else is counted. Confidence: medium (copies might be meant).
+* **L7. Prototype `GAME_INIT`** (`src/bank_000.asm:1200, 1235`): "contrast $0A, the matrix built". The README's own quirk (line 264) says the matrix is not built with that contrast: `SET_DITH_MATRIX` is called at 00:03B5 without loading C. Add this to the comment. Confidence: high.
+* **L8. Japanese, US and Gold, `DjPrint_PlotBars4` / `PlotBars4B`**: `ld de, HeaderROMSize` followed by `add hl, de` is the offset $0148, not the header byte. Harmless as long as the header does not move, but it reads wrongly and adds a false cross-reference. Confidence: very high.
+* **L9. Hello Kitty `IdCard_NameGlyphAddr`** (`src/bank_006.asm:1848`): `ld de, Mode15_State00`. The header says "DE = $4000 + 32 x A: an 8x16 glyph of bank $11". The operand is the start of bank $11, not the routine at 06:4000. Write `$4000` or the bank $11 label. If bank 6 is shifted, the glyphs are wrong. Confidence: high.
+
+## Checked and found right
+* **Sensor (docs/19, docs/18).** Read against 0A:4000-4274, 0A:45C9-46FC, 0A:4B6A-4C2F and 0A:4E44 on: register-set thresholds, target exposures and matrix rules; metering and correction; the offset search and threshold scan in C against the assembly, limits included; the calibration checksum (+$0D, +$23), the copy and echo decision table, the default vector and the $AA gate; the temperature table's arithmetic.
+* **docs/02 and RAM names.** Every ROM site cited in the RAM name tables was tested against the access table: Japanese, US and prototype without a real miss; Hello Kitty 347 sites, 1 miss, which is explained in its own text. Object tables §2.4-2.10: the misses listed by the same test on the rows read are cited data tables, callees or callers, not wrong sites.
+* **Comments.** Japanese, Hello Kitty and prototype step comments: every hexadecimal constant, and the decimal ones by script, then a reading of the hits: no error found. Byte lists quoted in Japanese notes match the ROM.
+* **docs/21 and docs/22.** Header bytes, timer, OAM and serial arithmetic, link byte counts (by arithmetic).
+* **Hello Kitty.** Header, sine and cosine tables, prices, stamp total, puzzle and scratch-card costs, the one-in-eight second chance (07:6BB0), record-book flower counts, `never_reached_kitty.csv` counts.
+* **Prototype.** Byte-class sum, contrast row 256, field widths (sum 381), 62 key paths, never-run verdict sum (220).
+* **research/Glitch_festival entry 01.** Offset arithmetic (6n mod 256, $80, $92), table length 19.
+
+## Not checked
+* Anything that needs BGB, a real camera or a link: no BGB here.
+* docs/03, 05-11, 14 and 17 line by line; `roms/*/sram` map rows; `const_names` beyond the operands met.
+* docs/02 object tables: only sites and sizes by script and a partial reading, not every "meaning" cell.
+* research entries 02-05; the Hello Kitty README's mode-change totals (211 and 195), which come from two different counts that the text does not define.
+* US and Gold routines whose instruction stream is the same as the Japanese one but whose *data* differ were covered only where a comment quotes bytes or constants.
+* The relocation corpus was not replayed; H2 is proven by assembling a shifted bank, not by a run.

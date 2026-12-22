@@ -3,11 +3,11 @@ __pycache__/
 build/
 roms/*/port/*.npy
 
-# camera saves are never committed (owner 2026-11-02: they hold photos; tools/make_unlocked_saves.py and the BGB tools rebuild or take them from outside)
+# camera saves are never committed (they hold photos; tools/make_unlocked_saves.py and the BGB tools rebuild or take them from outside)
 *.sav
 *.srm
-# exception (owner 2026-11-02): the calibration example saves, which hold no photo (empty slots, bank 0 = sensor noise)
+# exception: the calibration example saves, which hold no photo (empty slots, bank 0 = sensor noise)
 !sensor/calibration_saves/*.sav
-# ROM images are never committed (owner 2026-11-03: no original Game Boy Camera ROM in the repository)
+# ROM images are never committed (no original Game Boy Camera ROM in the repository)
 *.gb
 *.gbc

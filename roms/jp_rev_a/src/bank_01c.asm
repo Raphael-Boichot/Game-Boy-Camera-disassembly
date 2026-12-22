@@ -610,9 +610,9 @@ Gfx_1C_5E20_Mode1A_State04_PlaceOrDelete::
 ; Shown on: mode $0E state $09 (Link-cable exchange - exchange done a), mode $0E state $11 (Link-cable exchange -
 ;     exchange done b)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenA, Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no
-; organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: tiles loaded by
-; Link_ShowScreenA and Link_ShowScreenB (07:4B0F / 4B74, $800 B to $9000)
+; C: copied to VRAM/WRAM by Link_ShowScreenA, Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: reached
+; in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: tiles loaded by Link_ShowScreenA
+; and Link_ShowScreenB (07:4B0F / 4B74, $800 B to $9000)
 Gfx_1C_5E60_Link_ShowScreenA::
     INCBIN "data/bank_1c/Gfx_1C_5E60_Link_ShowScreenA.2bpp" ; $5E60, 2048 bytes
 
@@ -624,9 +624,9 @@ Gfx_1C_5E60_Link_ShowScreenA::
 ; Shown on: mode $0E state $09 (Link-cable exchange - exchange done a), mode $0E state $11 (Link-cable exchange -
 ;     exchange done b)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenA, Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no
-; organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: tiles loaded by
-; Link_ShowScreenA and Link_ShowScreenB (07:4B1D / 4B82, $700 B to $8800)
+; C: copied to VRAM/WRAM by Link_ShowScreenA, Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: reached
+; in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: tiles loaded by Link_ShowScreenA
+; and Link_ShowScreenB (07:4B1D / 4B82, $700 B to $8800)
 Gfx_1C_6660_Link_ShowScreenA::
     INCBIN "data/bank_1c/Gfx_1C_6660_Link_ShowScreenA.2bpp" ; $6660, 1776 bytes
 
@@ -639,7 +639,7 @@ Gfx_1C_6660_Link_ShowScreenA::
 ;     exchange done b)
 ; ================================================================================================================
 ; C: far pointer loaded by Link_ShowScreenA, Link_ShowScreenB (ld a,BANK; ld hl,ADDR; call banked copy/far call). L3
-; pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: tile loaded by
+; pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: tile loaded by
 ; Link_ShowScreenA and Link_ShowScreenB (07:4B2B / 4B90, 16 B to $8FF0)
 Gfx_1C_6D50_Link_ShowScreenB::
     INCBIN "data/bank_1c/Gfx_1C_6D50_Link_ShowScreenB.2bpp" ; $6D50, 16 bytes

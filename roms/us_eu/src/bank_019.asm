@@ -1898,7 +1898,7 @@ Map_19_7FE0_ViewMenu_AnimateBackground::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl65FC
 ; ================================================================================================================
-; C: the 8 x 8 1-bit mask of the large pen, pattern 1: the large-pen record of Pen_Draw_Tbl6650 (04:65FC) for this
+; C: the 8 x 8 1-bit mask of the large pen, pattern 1: the large-pen record of Pen_Draw_Tbl65FC (04:65FC) for this
 ; pattern carries a second pointer, 19:7FE8, that Pen_Draw (04:65AA) passes to Blit_SpriteToBg as source B; read by
 ; Blit_MaskPass_SrcB (the coverage runs record 00:20DB as its reader). Code ...
 Pen_LargeMask1::
@@ -1912,7 +1912,7 @@ Pen_LargeMask1::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl65FC
 ; ================================================================================================================
-; C: the 8 x 8 1-bit mask of the large pen, pattern 2: the large-pen record of Pen_Draw_Tbl6650 (04:65FC) for this
+; C: the 8 x 8 1-bit mask of the large pen, pattern 2: the large-pen record of Pen_Draw_Tbl65FC (04:65FC) for this
 ; pattern carries a second pointer, 19:7FF0, that Pen_Draw (04:65AA) passes to Blit_SpriteToBg as source B; read by
 ; Blit_MaskPass_SrcB (the coverage runs record 00:20DB as its reader). Code ...
 Pen_LargeMask2::
@@ -1926,7 +1926,7 @@ Pen_LargeMask2::
 ; Shown on: mode $10 state $03 (PAINT tool - draw)
 ; Listed in: Pen_Draw_Tbl65FC
 ; ================================================================================================================
-; C: the 8 x 8 1-bit mask of the large pen, pattern 3: the large-pen record of Pen_Draw_Tbl6650 (04:65FC) for this
+; C: the 8 x 8 1-bit mask of the large pen, pattern 3: the large-pen record of Pen_Draw_Tbl65FC (04:65FC) for this
 ; pattern carries a second pointer, 19:7FF8, that Pen_Draw (04:65AA) passes to Blit_SpriteToBg as source B; read by
 ; Blit_MaskPass_SrcB (the coverage runs record 00:20DB as its reader). Code ...
 Pen_LargeMask3::

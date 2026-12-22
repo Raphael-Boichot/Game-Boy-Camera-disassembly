@@ -6948,8 +6948,7 @@ jr_006_632c:
 ; Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawSaveQuestionJitter`): A
 ; saves it through `Mode14_State02_SaveQuestion_JumpTbl6388` by variant (up to $12 `Shoot_SavePhoto`, a photo; $13
 ; / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it
-; (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from
-; Mode14_State02_Shutter).
+; (the self-timer is reset) and returns to the live view. The shutter itself is in state 1.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_DrawSaveQuestionJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant
@@ -9503,7 +9502,7 @@ Shoot_SetCaptureMode::
 
 ; ================================================================================================================
 ; Unused_Shoot_TimerKeys
-; Never run (no caller): keys of a timer screen of the shooting, with the shutter sound.
+; Never run (no caller): keys of a timer screen of the shooting, with the shutter sound. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Shoot_PlayShutterSound
 ; Reads: hKeysNewSticky, hVblankCounter, wShootPhase

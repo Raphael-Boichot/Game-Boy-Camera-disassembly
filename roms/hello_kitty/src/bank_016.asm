@@ -189,8 +189,8 @@ Leftover_16_4000_Tiles::
 ; Shown on: mode $04 state $00
 ; Listed in: Mode04_State00
 ; ================================================================================================================
-; C: read in the runs by Copy_DEtoHL; first read on the screen Mode04_PlayMenu_State00
-; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
+; C: named by the code of Mode04_State00 (07:6C1A); read in the runs by Copy_DEtoHL; first read on the screen
+; Mode04_PlayMenu_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
 Gfx_16_5800_Mode04_PlayMenu_State00::
     INCBIN "data/bank_16/Gfx_16_5800_Mode04_PlayMenu_State00.2bpp" ; $5800, 6144 bytes
 

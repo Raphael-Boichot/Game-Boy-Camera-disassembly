@@ -191,7 +191,7 @@ jr_00a_4076:
 ; Reads: wCamBootO, wCamBootV, wCamGainCommitted
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
 ; ================================================================================================================
-; C: band 0 -> band 1 ($D587 = $D588, reg 1 = $D588 | $E0, exposure e = $0048, reg 7 = $D5C2, dither matrix rebuilt);
+; C: band 0 -> band 1 ($D587 = $D588, reg 1 = $D588 | $E0, exposure e = $0048, reg 7 = $D5C2, dither matrix kept);
 ; README §10, e >= $0030 in band 0 (branch target; code read)
 Cam_MainDispatch_EnterBand1::
     ; Register set 1: the gain G of the boot probe in 2-D edge mode (reg 1 = G | $E0), to the shadow and the register.
@@ -2366,7 +2366,7 @@ jr_00a_4c4f:
 ; Unused_Cam_PixelTest_Bit3Count
 ; Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it
 ; always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs
-; §10 A.
+; §10 A. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -9781,8 +9781,7 @@ jr_00a_69f9:
 ; FxShared_ReduceBody_G2_OuterLoopTail
 ; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh
 ; a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e
-; += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination
-; test is Cam_BootSelfTest_Entry (0A:6A52). Code read.
+; += $A0, inc h, l := 0 and jp 0A:69B3. Code read.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_GroupTop
 ; Reads: hScratchA
@@ -10289,7 +10288,7 @@ Cam_FarStub_CalibSanityCheck::
 ; ================================================================================================================
 ; Unused_Cam_FarStub_GainProbe
 ; Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
-; unused; docs §13.6).
+; unused; docs §13.6). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Cam_ExposureBandSelect
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -10305,7 +10304,7 @@ Unused_Cam_FarStub_GainProbe::
 ; ================================================================================================================
 ; Unused_Cam_FarStub_FactoryMeasure1
 ; Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged
-; unused; docs §13.6).
+; unused; docs §13.6). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Cam_FactoryMeasure1
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).

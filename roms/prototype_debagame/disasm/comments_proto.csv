@@ -39,10 +39,10 @@ bank,addr,place,label,tag,text
 00,036A,step,SIO_INT,C,This one is the master.
 00,0371,step,SIO_INT,C,This one follows.
 00,037C,step,SIO_INT,C,"The byte is kept, and sent back plus 1."
-00,038C,header,GAME_INIT,C,"DEBAGAME prototype: Screen 0, the start: LCD off, the maps and OAM cleared, WRAM from `wMABIKI2` to $C0EF cleared; the DUMP address $A000 bank 0; dither 1, contrast $0A and the matrix built (`SET_DITH_MATRIX`); the movie variables (`wB_MODE` 4, counters), the settings' mode, brightness `wAKARUSA` $3A, the flags and the copy mode cleared, the settings' cursor $15; the title drawn (`TITL_GAMEN`), scroll and palettes set, the window at (4, $60); the title screen next (`SEQ_TITL`), LCD on ($C7). Developers' name: same code as GAME_INIT in the old build of table 2A at old 0392 and 35 at old 0658 (31 bytes, masked match)."
+00,038C,header,GAME_INIT,C,"DEBAGAME prototype: Screen 0, the start: LCD off, the maps and OAM cleared, WRAM from `wMABIKI2` to $C0EF cleared; the DUMP address $A000 bank 0; dither 1, contrast $0A, and `SET_DITH_MATRIX` called without loading the contrast into C, so the matrix is built from another row (README, ""A quirk""); the movie variables (`wB_MODE` 4, counters), the settings' mode, brightness `wAKARUSA` $3A, the flags and the copy mode cleared, the settings' cursor $15; the title drawn (`TITL_GAMEN`), scroll and palettes set, the window at (4, $60); the title screen next (`SEQ_TITL`), LCD on ($C7). Developers' name: same code as GAME_INIT in the old build of table 2A at old 0392 and 35 at old 0658 (31 bytes, masked match)."
 00,038C,step,GAME_INIT,C,"LCD off, VRAM and OAM cleared; WRAM cleared up to $C0EF."
 00,039F,step,GAME_INIT,C,"DUMP starts at SRAM $A000, bank 0."
-00,03AD,step,GAME_INIT,C,"Dither on, contrast $0A, the matrix built."
+00,03AD,step,GAME_INIT,C,"Dither on, contrast $0A; the matrix built with C = 0, not with this contrast (README, ""A quirk"")."
 00,03B9,step,GAME_INIT,C,The exposure settings' defaults.
 00,03DE,step,GAME_INIT,C,"The flags cleared, the settings cursor at $15."
 00,03F5,step,GAME_INIT,C,"The title, scroll, palettes and window; the title sequence; the LCD on."
@@ -393,7 +393,7 @@ bank,addr,place,label,tag,text
 00,1EC1,step,GALLERY_OBJ_SET,C,"Counted one by one: tens in B, units in A."
 00,1EDB,step,GALLERY_OBJ_SET,C,"The tens: Y, X, tile, attributes."
 00,1EE9,step,GALLERY_OBJ_SET,C,"The units, 8 pixels further."
-00,1EF6,header,OamDma_Run,C,DEBAGAME prototype: Call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret.
+00,1EF6,header,OamDma_Run,C,DEBAGAME prototype: Call $FFB6 (the OAM DMA stub DMADATA copied to HRAM); ret.
 00,1FF2,header,ImageCopy_Mode00,C,"DEBAGAME prototype: Copy mode 0 of MOVIE TEST (`wBUNKATU_MODE`): the picture copied as it is ($E00 bytes of SRAM $A100 to `wB_ADR`), as the retail effect slot 0 (Fx00_Copy in the Japanese ROM)."
 00,1FFE,header,ImageCopy_Mode01,C,"DEBAGAME prototype: Copy mode 1 of MOVIE TEST (`wBUNKATU_MODE`): the left half = the right half mirrored; the same source, destination and tables as the retail effect slot 1 (Fx01_MirrorRtoL in the Japanese ROM), here unrolled: the prototype's form of that effect."
 00,2004,step,ImageCopy_Mode01,C,"B: the bit-reverse table's page; 14 tile rows, 8 tiles each."

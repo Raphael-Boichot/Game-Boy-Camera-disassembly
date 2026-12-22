@@ -17,7 +17,7 @@ bank,addr,name,conf,note,source
 00,175D,Config_PutHexC0F9,C,writes the two nibbles of $C0F9 as tiles $80+n to BG $9946 / $9966,hand
 00,17E9,MODE0,C,"C: positional: in table $2A MODE0 (old 17BB) lies between DITH_P0 (old 1773 -> 17A1) and EDGE0 (old 1863 -> 1891), both matched by their bytes with the same shift +$2E, and 17BB + $2E = 17E9; PUT_MODE (00:163B) reads it as 5 entries of $18 bytes (two rows of 12 tiles), one per camera mode (its tile numbers $2E/$2F/$3E/$3F are BG tiles at $92E0-$93F0 under LCDC bit 4 = 0, not the arrow tiles of 02:42E1)",hand
 00,1DDD,Seq0D_GalleryMain,C,"GAME_SEQ $0D handler of MAIN_SUB; GALLERY in BGB (menu entry 5 -> GAME_SEQ $0D, trace/menu_paths_proto.csv)",hand
-00,1EF6,OamDma_Run,C,call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret,hand
+00,1EF6,OamDma_Run,C,call $FFB6 (the OAM DMA stub DMADATA copied to HRAM); ret,hand
 00,1FF2,ImageCopy_Mode00,C,entry 0 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF),hand
 00,1FFE,ImageCopy_Mode01,C,entry 1 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF),hand
 00,20DE,ImageCopy_Mode02,C,entry 2 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF),hand

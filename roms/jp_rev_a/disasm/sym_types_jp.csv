@@ -412,9 +412,9 @@ bank,start,end,type,width,note
 09,5269,526D,data,4,
 09,5293,529B,data,8,
 09,529B,529F,data,2,
-09,53D3,53EC,data,1,Kb_GlyphListA: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv; was width 2)
-09,53F5,540E,data,1,Kb_GlyphListB: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv; was width 2)
-09,5417,5424,data,1,Kb_GlyphListC: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv; was width 2)
+09,53D3,53EC,data,1,"Kb_GlyphListA: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
+09,53F5,540E,data,1,"Kb_GlyphListB: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
+09,5417,5424,data,1,"Kb_GlyphListC: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
 09,5509,550C,data,3,
 09,55CD,55D7,data,10,
 09,566A,5675,data,11,
@@ -1195,8 +1195,6 @@ bank,start,end,type,width,note
 27,44B2,4730,data,32,Map
 27,4730,4772,data,32,Map
 27,4772,4870,data,32,Map
-27,4870,4AB0,data,32,Map
-27,4AB0,4CB0,data,16,Gfx
 27,4CB0,4EB0,data,32,Map
 27,4EB0,50B0,data,32,Map
 27,50B0,52B0,data,32,Map
@@ -1401,7 +1399,6 @@ bank,start,end,type,width,note
 2B,51D0,5210,data,16,Gfx
 2B,5220,525C,data,16,Gfx
 2B,5280,529A,data,16,Data
-2B,5800,6160,data,16,Data
 2C,4000,4290,data,16,Data
 2C,4290,4721,data,16,Gfx
 2C,4750,476A,data,16,Data
@@ -1522,7 +1519,6 @@ bank,start,end,type,width,note
 2D,6C0A,6C30,data,16,Data
 2D,6C50,6C80,data,16,Gfx
 2D,6C90,6CE6,data,16,Gfx
-2D,7000,7FC0,data,16,Data
 2E,4000,49BC,data,16,Data
 2E,49FE,5555,data,16,Gfx
 2E,5555,5579,data,16,Data
@@ -1533,8 +1529,6 @@ bank,start,end,type,width,note
 2E,564C,5672,data,16,Data
 2E,5800,5810,data,16,Data
 2E,5810,6E8D,data,16,Gfx
-2E,7000,7FA0,data,16,Data
-2F,4000,5680,data,16,Data
 2F,57F5,5800,data,16,Gfx
 2F,5800,5D6B,data,16,Gfx
 2F,5D6B,5D70,data,16,Data

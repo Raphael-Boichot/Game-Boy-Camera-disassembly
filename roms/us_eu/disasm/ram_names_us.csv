@@ -102,7 +102,7 @@ d080,56,wCollisionMask2,07;00:176A,C,[7] collision mask 2
 d08e,1,wRunCrownY,09,C,"y offset of the crown sprite (Run_DrawCrown, meta $57): from Run_CelebrationPoseTbl during the celebration, then $0C / $0D by pose; $FC at the podium setup"
 d08f,1,wRunCelebrationStep,09,C,celebration step 0-$0C (Run_Celebration; step 1 requests SFX1_RUN_CELEBRATION); cleared by Run_PodiumSetup
 d090,1,wRunResultMusicOn,09,C,1 while MUSIC_RUN_RESULT plays on the result screen; when the flag is back at the foot the setup tune is requested again and it returns to 0 (Mode21_State0C_ResultScreen)
-d091,1,wRunPickPose,09,C,"pose of the character-pick sprite, {pose; counter} record of Run_DrawMeta (Run_DrawPickCharacterSprite); set from Mode21_PickCharacterTbl / Tbl3, $15 on B; the pick ends when pose & $7F >= $1A"
+d091,1,wRunPickPose,09,C,"pose of the character-pick sprite, {pose; counter} record of Run_DrawMeta (Run_DrawPickedCharacter); set from Mode21_PickCharacterTbl / Tbl3, $15 on B; the pick ends when pose & $7F >= $1A"
 d092,1,wRunPickAnimCounter,09,C,animation counter of the character-pick sprite (second byte of the record); cleared with each new pose
 d200,20,wPrintAnimPacket,08,C,Print-animation packet buffer
 d300,256,wVramQueue,*,C,VRAM write queue (ring buffer)
@@ -390,7 +390,7 @@ d892,1,wSndNoteBlinkCounter,*,C,note-cursor blink counter
 d893,1,wSndNoteBlinkPhase,*,C,note-cursor blink phase
 d894,1,wPerformerFrameGroup,*,C,performer animation: frame group
 d895,1,wPerformerBeatPhase,*,C,performer animation: beat phase (0..5)
-d896,1,wPerformerBounceCounter,*,C,"performer bounce height: set from DjPerf_StepBeatPhase_Tbl4EF5 by pose (1 / 4 / 1), -1 per beat step, added to the frame-group base by DjPerf_BounceOffset to give hScyBand1"
+d896,1,wPerformerBounceCounter,*,C,"performer bounce height: set from DjPerf_StepBeatPhase_Tbl4E9F by pose (1 / 4 / 1), -1 per beat step, added to the frame-group base by DjPerf_BounceOffset to give hScyBand1"
 d897,1,wPerformerScriptId,*,C,"performer animation script id (0 = idle, 1..8)"
 d898,1,wPerformerTilesTarget,*,C,"performer sprite tiles: D898 target, D899 target2, D89A shown, D89B shown2"
 d899,1,wPerformerTilesTarget2,*,C,"performer sprite tiles: D898 target, D899 target2, D89A shown, D89B shown2"

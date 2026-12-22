@@ -185,8 +185,8 @@ Gfx_21_5790_CommentCard_DrawCopyBadge_Far::
 ; Listed in: Parlor_PageTbl
 ; ================================================================================================================
 ; C: far pointer loaded by CommentCard_DrawCopyBadge_Far (ld a,BANK; ld hl,ADDR; call banked copy/far call); length
-; 224 from the nearby ld bc. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C
-; from the code: badge tiles loaded by CommentCard_DrawCopyBadge_Far (09:4759)
+; 224 from the nearby ld bc. L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from
+; the code: badge tiles loaded by CommentCard_DrawCopyBadge_Far (09:4759)
 Gfx_21_5870_CommentCard_DrawCopyBadge_Far::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
@@ -462,7 +462,7 @@ Src_21_7BB0_BorderPicker_AnimateIcon::
 ; Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame):
 ; BorderPicker_AnimateIcon (08:4F05) and WildFramePicker_AnimateIcon (08:52AC) copy 16 bytes with Mem_CopyFromBank
 ; (copy site 08:4F19) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is
-; Src_21_7BB0.
+; Src_21_7BB0_BorderPicker_AnimateIcon.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

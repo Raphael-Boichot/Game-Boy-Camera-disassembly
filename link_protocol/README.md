@@ -49,7 +49,7 @@ Two kinds of logs: `real_datalogs/`, **logic-analyser captures of real Game Boys
 
 ## real_datalogs — logic-analyser captures of real Game Boys
 
-The link port of a camera was probed (`SOUT`: its serial out, `SIN`: its serial in, `CLOCK`) with a Saleae logic analyser at 24 MHz and kept the raw captures, `Game_Boy_Camera_picture_exchange.sal` (two real cameras, 308 s of exchanges) and `Game_Boy_Camera_print_sessions.sal` (a camera and a Pocket Printer, 181 s, eight print jobs). `tools/sal_read.py` reads `.sal` files without the Saleae software (the format is not documented: reverse-engineered here and self-checked on every chunk), and `tools/real_link_logs.py` turns the two captures into byte logs and a report:
+The link port of a camera was probed (`SOUT`: its serial out, `SIN`: its serial in, `CLOCK`) with a Saleae logic analyser at 24 MHz. The raw captures are `Game_Boy_Camera_picture_exchange.sal` (two real cameras, 308 s of exchanges) and `Game_Boy_Camera_print_sessions.sal` (a camera and a Pocket Printer, 181 s, six print jobs, eight PRINT packets). `tools/sal_read.py` reads `.sal` files without the Saleae software (the format is not documented: reverse-engineered here and self-checked on every chunk), and `tools/real_link_logs.py` turns the two captures into byte logs and a report:
 
     python3 tools/real_link_logs.py        # -> real_datalogs/{picture_exchange_bytes,picture_exchange_bursts,print_sessions_packets}.csv, report.txt
 

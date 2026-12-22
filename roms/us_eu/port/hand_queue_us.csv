@@ -420,7 +420,7 @@ name_differs,06,5083,,Mode17_State08_Split_Build,routine differs: 1 of 45 JP ins
 name_differs,06,52e5,,Mode17_State0E_Fusion_Build,routine differs: 1 of 45 JP instructions not paired as same code
 name_differs,06,5981,,Mode18_StateTable,content differs: 4 of 8 bytes
 name_differs,06,5dd9,,Mode14_StateTable,content differs: 14 of 26 bytes
-name_differs,06,6257,,Shoot_DrawBrightnessMark,routine differs: 14 of 33 JP instructions not paired as same code
+name_differs,06,6257,,Shoot_DrawLevelMarks,routine differs: 14 of 33 JP instructions not paired as same code
 name_differs,06,638c,,Mode14_State02_SaveQuestion_JumpTbl638C,content differs: 4 of 8 bytes
 name_differs,06,676d,,Shoot_Options_ReadKeysA,routine differs: 2 of 25 JP instructions not paired as same code
 name_differs,06,67da,,Shoot_Options_DrawCursorA_Tbl67DA,content differs: 3 of 6 bytes
@@ -1181,11 +1181,11 @@ name_differs,28,5e00,,Gfx_28_5E00_MsgStripB,content differs: 297 of 640 bytes
 name_differs,28,7000,,Gfx_28_7000_CreditsEndingPlate_TilesA,content differs: 362 of 2048 bytes
 name_differs,28,7790,,Gfx_28_7790_CreditsEndingPlate_TilesB,content differs: 72 of 2048 bytes
 name_differs,29,5c00,,Credits_ScrollRowTbl,content differs: 7464 of 8192 bytes
-name_differs,29,6000,,Map_29_6000_Map05_6257,content differs: 61 of 89 bytes
-name_differs,29,6059,,Map_29_6059_Map05_6257,content differs: 84 of 89 bytes
-name_differs,29,60b2,,Map_29_60B2_Map05_6257,content differs: 67 of 89 bytes
-name_differs,29,610b,,Map_29_610B_Map05_6257,content differs: 85 of 89 bytes
-name_differs,29,6164,,Map_29_6164_Map05_6257,content differs: 3544 of 7836 bytes
+name_differs,29,6000,,DjTune_29_6000_Blank,content differs: 61 of 89 bytes
+name_differs,29,6059,,DjTune_29_6059_Song1,content differs: 84 of 89 bytes
+name_differs,29,60b2,,DjTune_29_60B2_Song4,content differs: 67 of 89 bytes
+name_differs,29,610b,,DjTune_29_610B_Song3,content differs: 85 of 89 bytes
+name_differs,29,6164,,DjTune_29_6164_Song2,content differs: 3544 of 7836 bytes
 name_differs,2a,4a6a,,Sheet_MiscellaneousStampsJpn_2A_4A6A,content differs: 1004 of 1782 bytes
 name_differs,2a,5160,,Font_2A_5160_Glyph8C,content differs: 18 of 32 bytes
 name_differs,2a,5180,,Font_2A_5180_Glyphs8Dto94,content differs: 170 of 256 bytes
@@ -1245,12 +1245,12 @@ name_differs,34,4c88,,Border01_Map,content differs: 131 of 136 bytes
 name_differs,34,6730,,Border06_Tiles,content differs: 346 of 1536 bytes
 name_differs,34,6d30,,Border06_Map,content differs: 106 of 136 bytes
 name_differs,34,7440,,Border08_Tiles,content differs: 38 of 1536 bytes
-name_differs,36,4000,,AlbumB_UnusedSlotA_Tiles,content differs: 1442 of 3584 bytes
-name_differs,36,4e00,,AlbumB_UnusedSlotA_Thumb,content differs: 167 of 256 bytes
-name_differs,36,4f00,,AlbumB_UnusedSlotA_Footer,content differs: 8 of 256 bytes
-name_differs,36,5000,,AlbumB_UnusedSlotB_Tiles,content differs: 707 of 3584 bytes
-name_differs,36,5e00,,AlbumB_UnusedSlotB_Thumb,content differs: 54 of 256 bytes
-name_differs,36,5f00,,AlbumB_UnusedSlotB_Footer,content differs: 8 of 256 bytes
+name_differs,36,4000,,AlbumB_LockedPicture_Tiles,content differs: 1442 of 3584 bytes
+name_differs,36,4e00,,AlbumB_LockedPicture_Thumb,content differs: 167 of 256 bytes
+name_differs,36,4f00,,AlbumB_LockedPicture_Footer,content differs: 8 of 256 bytes
+name_differs,36,5000,,AlbumB_EmptyPicture_Tiles,content differs: 707 of 3584 bytes
+name_differs,36,5e00,,AlbumB_EmptyPicture_Thumb,content differs: 54 of 256 bytes
+name_differs,36,5f00,,AlbumB_EmptyPicture_Footer,content differs: 8 of 256 bytes
 name_differs,36,6f00,,AlbumB_Photo01_Footer,content differs: 66 of 256 bytes
 name_differs,36,7f00,,AlbumB_Photo02_Footer,content differs: 66 of 256 bytes
 name_differs,37,4000,,AlbumB_Photo03_Tiles,content differs: 1904 of 3584 bytes

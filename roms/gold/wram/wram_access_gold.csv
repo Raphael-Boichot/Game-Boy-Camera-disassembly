@@ -8012,8 +8012,8 @@ ff8a,W,0a,690d,0a:6865,07
 ff8a,R,0a,6999,0a:6865,
 ff8a,W,0a,699d,0a:6865,
 ff8a,W,0a,69b1,0a:6865,07
-ff8a,R,0a,6a41,Cam_BootHiddenCombo_Check,
-ff8a,W,0a,6a45,Cam_BootHiddenCombo_Check,
+ff8a,R,0a,6a41,FxShared_ReduceBody_G2_OuterLoopTail,
+ff8a,W,0a,6a45,FxShared_ReduceBody_G2_OuterLoopTail,
 ff8b,W,02,4554,02:4541,
 ff8b,R,02,457b,02:4541,
 ff8b,R,02,4587,02:4541,

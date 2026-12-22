@@ -78,13 +78,12 @@ The codes are derived from the byte changes that were tested in BGB, not tried o
 
 **Unused assets** (from about 55 minutes of the international coverage run; table [`never_reached_us.csv`](../roms/us_eu/assets/never_reached_us.csv)).
 
-* Of the 131 never-reached assets of the Japanese ROM (27,156 bytes), 90 are in this ROM byte for byte at the same address, and 5 more elsewhere (in banks 0x25 and 0x26, which moved: the "DEBA GAME" menu map, the unused photo screen and picture, the option-page head rows).
+* Of the 131 never-reached assets of the Japanese ROM (27,156 bytes), 94 are in this ROM byte for byte: 90 at the same address and 4 that moved (the "DEBA GAME" menu map, the unused photo screen and picture, the oval mask of bank 0x27). 19 have their own version here, with other bytes under the same name. 16 are too small to tell: a match elsewhere may be a coincidence. 2 are not in this ROM.
 * The leftovers survive here: the unused exchange stand-by screen, the "DEBA GAME" menu, the hand-and-newspaper frames, the ball-head frames F5-F8, the other TCRF graphics.
-* 87 of these 95 blocks were read in no organic run of the international core. The 8 others are small blocks of 2 to 10 bytes, mostly the Space Fever II HUD bytes that the Japanese ROM also reads without showing them.
-* 11 are not in this ROM: six slots of the Japanese font, two tile sets of bank 0x15 and three small blocks.
+* No byte of 79 of these 94 blocks was read by key presses in the international core. The 15 others were read, in whole or in part, and not shown: a tile block read whole by a larger copy (`1C:5920`, 512 bytes; `18:5F90`, `18:5A50`, `13:5CA0`), or a few bytes such as the Space Fever II HUD.
 * **The sheet below** draws them from the international ROM's own bytes (each block checked against its Japanese source; the Gold ROM has the same bytes), with two Japanese blocks of the name font that the international keyboard cannot type. The unused exchange stand-by screen and the "DEBA GAME" menu are left out (they are in the Japanese section).
 * **International display replays** (`tools/intl_display_check.py`, [`display_check_us.csv`](../roms/us_eu/assets/display_check_us.csv); I: not observed is not cannot occur). The unlock-fuzz corpus of the Japanese ROM (2,864 key-action nodes), replayed in the display-tracking core on this ROM, reaches 181 mode / state signatures.
-  * Of the 95 blocks (25,949 bytes), only 47 bytes in 8 small spans are on screen in 15 frames or more: the same spans as on the Japanese ROM with the same corpus (the Space Fever II HUD bytes, `1B:6EA0`, two bytes of `24:6080`).
+  * Of the 93 blocks compared (the mask of bank 0x27 was not), only 47 bytes in 8 small spans are on screen in 15 frames or more: the same spans as on the Japanese ROM with the same corpus (the Space Fever II HUD bytes, `1B:6EA0`, two bytes of `24:6080`).
   * No frame shows the exchange stand-by screen, the "DEBA GAME" menu, the frames or any other leftover (`tools/retail_unused_sheet.py --tag us`).
 
 ![The unused assets of the international ROM](../roms/us_eu/assets/unused_sheet_us.png)
@@ -112,13 +111,13 @@ Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international a
 
 ### Game Boy Camera Gold (USA)
 
-**Unused assets** (from three one-hour coverage runs of the Gold ROM in the project's core: a fresh start, the unlocking saves and a third seed; `tools/never_reached_gold.py`).
+**Unused assets** (from three one-hour coverage runs of the Gold ROM in the project's core: a fresh start, the unlocking saves and a third seed; `tools/never_reached_port.py`, `tools/never_reached_gold.py`).
 
-* Of the 131 never-reached assets of the Japanese ROM, 95 are in the Gold ROM (90 at the same address, 5 moved), and no organic Gold run read 86 of them. They are the same leftovers as in the international ROM, with the same bytes ([`never_reached_gold.csv`](../roms/gold/assets/never_reached_gold.csv); sheet below, `tools/retail_unused_sheet.py --tag gold`).
-* 9 small blocks were read: the Space Fever II HUD bytes, as in the other builds, and the TCRF album hand gestures `13:5CA0`, which a larger tile copy of the album screen loads without showing them.
+* Of the 131 never-reached assets of the Japanese ROM, 94 are in the Gold ROM (90 at the same address, 4 moved), and no organic Gold run read any byte of 79 of them. They are the same leftovers as in the international ROM, with the same bytes ([`never_reached_gold.csv`](../roms/gold/assets/never_reached_gold.csv); sheet below, `tools/retail_unused_sheet.py --tag gold`).
+* The 15 others were read and not shown, as in the international ROM: for example the TCRF album hand gestures `13:5CA0`, which a larger tile copy of the album screen loads.
 * **The Gold edition's own content** is 18 blocks whose bytes differ from the international ROM: the Zelda stamps of banks 0x2B / 0x2C, the three Zelda pictures of album B with their thumbnails, the album B slot and gate tables, two icon sources.
   * It is a plain asset substitution: the same code loads it from the same places as the international stamps and album B pictures, so any player sees it.
-  * The automatic runs did not get there in normal play, in either build (the international run did not read the international stamps and album B pictures at these addresses either). They were read only by runs with forced states ([`gold_own_never_read.csv`](../roms/gold/assets/gold_own_never_read.csv)).
+  * The automatic runs read the stamps, the tables, the icons and picture 8 with the keys alone. They read pictures 6 and 7 and the three footers only with forced states ([`gold_own_never_read.csv`](../roms/gold/assets/gold_own_never_read.csv)).
   * This is a limit of the runs, not unused content. Targeted runs by key presses only (`tools/gold_own_assets_run.py`, [`gold_own_organic.csv`](../roms/gold/assets/gold_own_organic.csv); C, core and BGB) open album B pictures 6, 7 and 8: every byte of the three pictures and thumbnails is read, and 1,504 to 1,875 bytes of each picture are on screen.
   * They also place every stamp of the two Zelda categories (6 + 6, the palette's own limit). The bytes left unread in the four stamp blocks are all `0x00`, so every byte that holds a Zelda stamp is read.
   * The slot table is read whole, and the gate table 28 of its 32 bytes.
@@ -183,7 +182,7 @@ Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international a
 *The editor UI is a screen*: the picture TCRF shows is the unused tile map `BG_F_SCR` (`03:7481`) drawn with the editor tiles (`02:7581`, ids `0x80-0xFF`); and the settings font of bank `0x3A` is an older one, with 反転 where bank `0x03` has パレット (both in the sheet above).
 
 <!-- pcram_strings:begin -->
-*The development PC in the spare banks* (`tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, 61 labels), 64 distinct strings: 5 file names or paths, 18 environment variables, 30 symbol names, 11 other (the addresses are in [`assets/pcram_strings_proto.csv`](../roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\DEBAGAME\TOOL` and `C:\DEBAGAME\ISD`, Borland C++ (`D:\BC5\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed; what each program does is **?**.
+*The development PC in the spare banks* (`tools/proto_pcram_strings.py`; C for the bytes, I for "PC memory"): every ASCII string of the PC-memory leftovers (`Leftover_*_PcRam`, 61 labels), 64 distinct strings: 5 file names or paths, 18 environment variables, 30 symbol names, 11 other (the addresses are in [`assets/pcram_strings_proto.csv`](../roms/prototype_debagame/assets/pcram_strings_proto.csv)). A Japanese Windows 95 PC (`WINDOWS VMM 4.0`, `msime95.ini`, `NWLANGUAGE=NIHONGO`, `TZ=JST-9`) whose PATH names `C:\DEBAGAME\TOOL` and `C:\DEBAGAME\ISD`, Borland C++ (`D:\BC5\BIN`, C++Builder) and OrCAD. Symbol name: a name of the symbol tables of the older builds (`disasm/leftover_symtab_proto.csv`); the strings are only listed, no source says what each program is.
 
 | Category | Strings (separated by ·) |
 |---|---|

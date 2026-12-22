@@ -54,12 +54,12 @@ Sram_WriteMagic_Tbl4700::
 
 ; ================================================================================================================
 ; Sram_WriteMagic
-; The 5 bytes of Data_01_4700 (the Magic string) at HL.
+; The 5 bytes of Sram_WriteMagic_Tbl4700 (the Magic string) at HL.
 ; -- cross-references, generated from the code --
 ; Called by: Counters_Store, Photo_Store, Sram_FormatCounters, Sram_FormatIdCard, Sram_FormatVector,
 ;     Sram_StoreIdCard, Sram_StoreVector, Sram_WritePhotoInfo
 ; ================================================================================================================
-; C: the 5 bytes of Data_01_4700 (the Magic string) at HL
+; C: the 5 bytes of Sram_WriteMagic_Tbl4700 (the Magic string) at HL
 Sram_WriteMagic::
     ld de, Sram_WriteMagic_Tbl4700                ; $4705
     ld c, $05                                     ; $4708
@@ -330,8 +330,8 @@ jr_001_47a3:
 ; -- cross-references, generated from the code --
 ; Called by: Sram_CheckCountersMagic, Sram_VerifyIdCard, Sram_VerifyPhotoInfo, Sram_VerifyVector
 ; ================================================================================================================
-; C: Z when the 5 bytes at HL equal the Magic string Data_01_4700 (code read; called by Sram_VerifyPhotoInfo,
-; Sram_VerifyVector, Sram_VerifyIdCard and Sram_CheckCountersMagic)
+; C: Z when the 5 bytes at HL equal the Magic string Sram_WriteMagic_Tbl4700 (code read; called by
+; Sram_VerifyPhotoInfo, Sram_VerifyVector, Sram_VerifyIdCard and Sram_CheckCountersMagic)
 Sram_CompareMagic::
     ld de, Sram_WriteMagic_Tbl4700                ; $47CC
     ld c, $05                                     ; $47CF
@@ -7111,7 +7111,7 @@ jr_001_7486:
 
     db $83, $e4, $e4, $d0, $00, $00, $00, $00, $ff, $00
 
-    ld de, Gfx_18_5800_Unused_Mode18_State00      ; $74A7
+    ld de, Gfx_18_5800_Mode06_Printing_State23    ; $74A7
     ld a, $18                                     ; $74AA
     ld hl, $8000                                  ; $74AC
     ld bc, $1800                                  ; $74AF

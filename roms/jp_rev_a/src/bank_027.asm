@@ -472,8 +472,8 @@ Src_27_72D0_Tbl539D_34::
 ;     (STAMP tool - save result)
 ; Listed in: Stamp_CatMapSrcTbl
 ; ================================================================================================================
-; C: target 37 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass: no
-; organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: target 37 of the stamp-
+; C: target 37 of the {lo,hi,bank} table 04:539D; extent not known: runs to the next pointer or asset. L3 pass:
+; reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: target 37 of the stamp-
 ; category table 04:539D (Stamp_CatMapSrcTbl)
 Src_27_73F0_Tbl539D_37::
     INCBIN "data/bank_27/Src_27_73F0_Tbl539D_37.bin" ; $73F0, 288 bytes

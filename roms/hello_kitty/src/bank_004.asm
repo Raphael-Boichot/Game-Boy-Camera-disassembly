@@ -13,9 +13,7 @@ SECTION "ROM Bank $004", ROMX[$4000], BANK[$4]
 ; Mode02_TakePhotos_State01.
 ; -- cross-references, generated from the code --
 ; Data: binary (256 bytes, INCBIN)
-; Shown on: mode $02 state $01 (Take photos: camera view), mode $02 state $0A, mode $0B state $04 (Name card:
-;     choose a photo), mode $0F state $0C (15 puzzle: the live camera)
-; Address taken by: Cam_MainDispatch_Band3, Cam_PopcountSampleLoop_inner
+; Address taken by: Cam_PopcountSampleLoop_inner
 ; ================================================================================================================
 ; C: the same 256 bytes as the Japanese Cam_PopcountTable256 (0A:7300); named by the code of
 ; Cam_CalibVector_VerifyChecksum, Cam_Calib_BootMeasureSeq, Cam_CountBrightSamples (04:4A43 04:4AB6 04:4C3F); read in
@@ -254,7 +252,7 @@ Cam_CalibSanityCheck_Measure_Far::
 
 ; ================================================================================================================
 ; Cam_BuildDitherMatrix_Far
-; Far wrapper of 04:4CF8; renamed with 04:4CF8; was Cam_LoadRegisterSet_Far.
+; Far wrapper of `Cam_BuildDitherMatrix` (04:4CF8).
 ; -- cross-references, generated from the code --
 ; Calls: Cam_BuildDitherMatrix
 ; Address taken by: Mode02_State00, Mode02_State01, Mode02_State0A, Mode0B_State03, Mode0B_State04,
@@ -608,12 +606,11 @@ Cam_MainDispatch_EnterBand1::
 ; Calls: Cam_BuildDitherMatrix
 ; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainAlt, wCamGainSel
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
-; Takes the address of: hCopyReqSrcDstCnt
 ; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_Band1 (0A:40EE, 74 bytes, masked match)
 Cam_MainDispatch_Band1::
     ; HL + $FFCF carries when C >= $0031 (0.75 ms); below, back to register set 0.
-    ld de, hCopyReqSrcDstCnt + $4                 ; $4B2C  the number $FFCF, not an address: the label name is a wrong reading of the operand (C >= $0031)
+    ld de, $ffcf                                  ; $4b2c: $11 $cf $ff (a number, not a RAM address: ram_exclude)  the number $FFCF: C >= $0031
     add hl, de                                    ; $4B2F
     jp nc, Cam_MainDispatch_EnterBand0            ; $4B30  no carry: C < $0031
 
@@ -631,7 +628,7 @@ Cam_MainDispatch_Band1::
     or $e0                                        ; $4B42
     ld [wCamA001Shadow], a                        ; $4B44
     ld [$a001], a                                 ; $4B47
-    ld a, $0d                                     ; $4B4A  C = $0D80: only the shadow; Cam_MainDispatch_WriteExposure sends it
+    ld a, $0d                                     ; $4B4A  C = $0D80: only the shadow; the end of Cam_MainDispatch sends it
     ld [wCamExposureShadow], a                    ; $4B4C
     ld a, $80                                     ; $4B4F
     ld [wCamExposureShadow + $1], a               ; $4B51
@@ -785,21 +782,20 @@ jr_004_4bf7:
 ; Calls: Cam_BuildDitherMatrix
 ; Reads: wCamBootO, wCamBootV, wCamContrastRow, wCamGainAlt, wCamGainSel
 ; Writes: wCamA001Shadow, wCamA004Shadow, wCamA005Shadow, wCamExposureShadow, wCamGainSel
-; Takes the address of: wDoodleFromShutterbug
 ; ================================================================================================================
 ; C: same code as the Japanese Cam_MainDispatch_Band3 (0A:41F7, 125 bytes, masked match)
 Cam_MainDispatch_Band3::
     ; Keep C in BC. HL + $D800 carries when C >= $2800 (156 ms); below, back to register set 2.
     ld b, h                                       ; $4C35
     ld c, l                                       ; $4C36
-    ld de, wDoodleFromShutterbug                  ; $4C37  the number $D800, not an address: the label name is a wrong reading of the operand (HL + $D800 carries when C >= $2800)
+    ld de, $d800                                  ; $4c37: $11 $00 $d8 (a number, not a RAM address: ram_exclude)  the number $D800 (HL + $D800 carries when C >= $2800)
     add hl, de                                    ; $4C3A
     jr nc, jr_004_4c75                            ; $4C3B  no carry: C < $2800
 
     ; From $C000 (750 ms): on to register set 4; below, stay in register set 3.
     ld h, b                                       ; $4C3D
     ld l, c                                       ; $4C3E
-    ld de, Cam_PopcountTable256                   ; $4C3F  HL + $4000 carries when C >= $C000; the number $4000, not an address: the label name is a wrong reading of the operand
+    ld de, $4000                                  ; $4C3F  HL + $4000 carries when C >= $C000
     add hl, de                                    ; $4C42
     jp nc, Jump_004_4ceb                          ; $4C43  C < $C000: stay in register set 3
 
@@ -9765,8 +9761,7 @@ jr_004_7469:
 ; FxShared_ReduceBody_G2_OuterLoopTail
 ; Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA in the Japanese ROM), reached by the jr z at the end of its
 ; inner loop: ldh a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A
-; := a, dec d, e += $A0, inc h, l := 0 and jp 0A:69B3 in the Japanese ROM. The old name Cam_BootHiddenCombo_Check
-; was wrong: the boot key-combination test is Cam_BootSelfTest_Entry (0A:6A52 in the Japanese ROM). Code read.
+; := a, dec d, e += $A0, inc h, l := 0 and jp 0A:69B3 in the Japanese ROM. Code read.
 ; -- cross-references, generated from the code --
 ; Jumped to from: FxShared_ReduceBody_G2_GroupTop
 ; Reads: hScratchA

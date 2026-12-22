@@ -14,6 +14,5 @@ in `tcrf_check/tcrf_documented.csv`).
 | [Hello Kitty Pocket Camera](https://tcrf.net/Hello_Kitty_Pocket_Camera) | - (read) | the Pompompurin picture (mode `$18`), the only unused item of that page |
 
 The tools that compare a ROM with a TCRF picture (`tcrf_check/tools/tcrf_exact_match.py`, `tcrf_check/tools/tcrf_cell_rebuild.py`, `tcrf_check/tools/run_star_pair.py`)
-take the picture as an argument: save it from the page first. Their earlier comparison pictures, which embedded TCRF images, were
-removed  together with the copies of the pages (`source/Unused_graphics_TCRF/`, still in the git history before
-that date).
+take the picture as an argument: save it from the page first. No comparison picture that embeds a TCRF image, and no copy of the
+pages, is in the repository.

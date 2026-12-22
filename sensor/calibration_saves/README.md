@@ -1,6 +1,6 @@
 # Calibration example saves
 
-128 KB SRAM images of one camera (international ROM), each made by a **factory calibration** started from a save filled with `0xAA` (docs §8), then a power cycle (the camera formatted every slot). They hold **no photo**: the 30 slots are empty and RAM bank 0 holds only the last raw capture of the calibration (a binarized frame of sensor noise). Kept as examples; every other camera save stays out of git.
+128 KB SRAM images of one camera (international ROM), each made by a **factory calibration** started from a save filled with `0xAA` (docs §8), then a power cycle (the camera formatted every slot). They hold **no photo**: the 30 slots are empty and RAM bank 0 holds only the last raw capture of the calibration (a binarized frame of sensor noise). Kept as examples; the saves that hold photos stay out of git.
 
 | file | calibration | vector `0x04FF2-0x04FFD` | checksum | md5 |
 |---|---|---|---|---|

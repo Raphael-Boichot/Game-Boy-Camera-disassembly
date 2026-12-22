@@ -409,10 +409,10 @@ bank,start,end,type,width,note
 09,535c,5360,data,4,JP 09:5269
 09,5386,538e,data,8,JP 09:5293
 09,538e,5392,data,2,JP 09:529B
-09,54c6,54cb,data,1,JP 09:53D3 Kb_GlyphListA: {n
-09,54d4,54d5,data,1,JP 09:53F5 Kb_GlyphListB: {n
-09,54de,54ed,data,1,JP 09:53F5 Kb_GlyphListB: {n
-09,54f6,5503,data,1,JP 09:5417 Kb_GlyphListC: {n
+09,54c6,54cb,data,1,"JP 09:53D3 Kb_GlyphListA: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
+09,54d4,54d5,data,1,"JP 09:53F5 Kb_GlyphListB: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
+09,54de,54ed,data,1,"JP 09:53F5 Kb_GlyphListB: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
+09,54f6,5503,data,1,"JP 09:5417 Kb_GlyphListC: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
 09,55e8,55eb,data,3,JP 09:5509
 09,56ac,56b6,data,10,JP 09:55CD
 09,5749,5754,data,11,JP 09:566A
@@ -1223,8 +1223,6 @@ bank,start,end,type,width,note
 27,5263,5490,data,1,JP 27:44B2 Map
 27,5490,54d2,data,32,JP 27:4730 Map
 27,54d2,55d0,data,32,JP 27:4772 Map
-27,55d0,5810,data,32,JP 27:4870 Map
-27,5810,5a10,data,16,JP 27:4AB0 Gfx
 27,5a10,5c10,data,32,JP 27:4CB0 Map
 27,5c10,5e10,data,32,JP 27:4EB0 Map
 27,5e10,6010,data,32,JP 27:50B0 Map
@@ -1427,7 +1425,6 @@ bank,start,end,type,width,note
 2b,51d0,5210,data,16,JP 2B:51D0 Gfx
 2b,5220,525c,data,16,JP 2B:5220 Gfx
 2b,5280,529a,data,16,JP 2B:5280 Data
-2b,5800,6160,data,16,JP 2B:5800 Data
 2c,4000,4290,data,16,JP 2C:4000 Data
 2c,4290,4721,data,16,JP 2C:4290 Gfx
 2c,4750,476a,data,16,JP 2C:4750 Data
@@ -1538,7 +1535,6 @@ bank,start,end,type,width,note
 2d,6c0a,6c30,data,16,JP 2D:6C0A Data
 2d,6c50,6c80,data,16,JP 2D:6C50 Gfx
 2d,6c90,6ce6,data,16,JP 2D:6C90 Gfx
-2d,7000,7fc0,data,16,JP 2D:7000 Data
 2e,4800,51bc,data,16,JP 2E:4000 Data
 2e,51fe,5d55,data,16,JP 2E:49FE Gfx
 2e,5d55,5d79,data,16,JP 2E:5555 Data
@@ -1549,10 +1545,6 @@ bank,start,end,type,width,note
 2e,5e4c,5e72,data,16,JP 2E:564C Data
 2e,6000,6010,data,16,JP 2E:5800 Data
 2e,6010,768d,data,16,JP 2E:5810 Gfx
-2e,7800,7fa0,data,16,JP 2E:7000 Data
-2f,4680,4a88,data,1,JP 2F:4000 Data
-2f,4a88,4d80,data,1,JP 2F:4000 Data
-2f,4d80,5680,data,16,JP 2F:4000 Data
 2f,57f5,5800,data,16,JP 2F:57F5 Gfx
 2f,5800,5d6b,data,16,JP 2F:5800 Gfx
 2f,5d6b,5d70,data,16,JP 2F:5D6B Data
@@ -2038,8 +2030,8 @@ bank,start,end,type,width,note
 04,564b,56a3,data,1,"JP 04:569D, moved with its name, cut to $58 bytes at the code that follows it here"
 06,45fd,4601,data,4,"JP 06:4603, moved with its name"
 07,7972,7984,data,16,"JP 07:7985, moved with its name"
-09,54c6,54d5,data,1,"JP 09:53D3, moved with its name, cut to $F bytes at the code that follows it here Kb_GlyphListA: {n"
-09,54de,54ed,data,1,"JP 09:53F5, moved with its name, cut to $F bytes at the code that follows it here Kb_GlyphListB: {n"
+09,54c6,54d5,data,1,"JP 09:53D3, moved with its name, cut to $F bytes at the code that follows it here Kb_GlyphListA: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
+09,54de,54ed,data,1,"JP 09:53F5, moved with its name, cut to $F bytes at the code that follows it here Kb_GlyphListB: {n, slot} pairs ended by $00, written as text (text_tables_jp.csv)"
 09,7111,711f,data,1,"JP 09:707C, moved with its name, cut to $E bytes at the code that follows it here"
 00,311b,3133,data,2,"rst $18 table of this build (12 words, from its trace)"
 03,4004,404a,data,2,"rst $18 table of this build (35 words, from its trace)"

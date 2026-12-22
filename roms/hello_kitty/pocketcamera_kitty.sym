@@ -1929,7 +1929,7 @@
 15:5380 Gfx_15_5380_Mode03_ViewAlbum_State02
 15:5440 Gfx_15_5440_Album_LoadTilesBank15
 15:5500 Gfx_15_5500_Album_LoadTilesBank15
-15:5800 Gfx_15_5800_Mode00_BootAndTitle_State00
+15:5800 Gfx_15_5800_Mode00_BootAndTitle_State06
 15:7000 Map_15_7000_Mode03_ViewAlbum_State03
 15:7400 Map_15_7400_Mode03_ViewAlbum_State03
 15:7800 Map_15_7800_Mode03_ViewAlbum_State03
@@ -1946,7 +1946,7 @@
 17:7800 Gfx_17_7800_Mode08_ExchangePhotoTrain_State00
 18:4000 Frame_18_4000_Mode17_PrintError_State00
 18:5180 Frame_18_5180_WildFrameSides
-18:5800 Gfx_18_5800_Unused_Mode18_State00
+18:5800 Gfx_18_5800_Mode06_Printing_State23
 18:7001 Leftover_18_7001
 19:4000 Frame_19_4000_Mode06_Printing_State07
 19:5180 Frame_19_5180_WildFrameSides

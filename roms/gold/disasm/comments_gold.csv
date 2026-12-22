@@ -41,7 +41,7 @@ bank,addr,place,label,tag,text
 00,033B,header,Irq_Stat,C,The STAT interrupt: runs the handler `hStatHandlerIndex` selects (the mid-frame scroll and palette splits).
 00,033F,step,Irq_Stat,C,Jump to handler `hStatHandlerIndex` of the table below; the handlers end at `Irq_Stat_Exit`.
 00,034E,header,Irq_Stat_Exit,C,The end of the STAT handlers: sets the STAT-seen flag and returns from the interrupt.
-00,0367,header,Reti_Unused,C,A lone `reti` that nothing references.
+00,0367,header,Reti_Unused,I,A lone `reti` that nothing references.
 00,0368,header,Irq_Serial,C,The serial interrupt: runs the handler `hSerialHandlerIndex` selects (the printer or the camera link).
 00,036C,step,Irq_Serial,C,"Push the common exit, then 'return' into handler `hSerialHandlerIndex`: 0 the printer, 1 the camera link."
 00,0380,header,Irq_Serial_Exit,C,The end of the serial handlers.
@@ -54,8 +54,8 @@ bank,addr,place,label,tag,text
 00,03B1,trailing,Lcd_Off,C,already off
 00,03B2,step,Lcd_Off,C,"Mask VBlank and STAT while waiting (IE bits 0-1), wait for line $91 (inside VBlank: the LCD may only be turned off then), clear LCDC bit 7, restore IE."
 00,03CB,header,Lcd_On,C,Turns the LCD on from the LCDC shadow.
-00,03D4,header,Unused_Irq_DisableVBlank,C,"Clears the VBlank enable bit of IE. No caller (C, the trace); kept as code, tagged unused."
-00,03DB,header,Unused_Irq_EnableVBlank,C,"Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused."
+00,03D4,header,Unused_Irq_DisableVBlank,I,"Clears the VBlank enable bit of IE. No caller in the trace; kept as code, tagged unused."
+00,03DB,header,Unused_Irq_EnableVBlank,I,"Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused."
 00,03E2,header,OamDma_InstallRoutine,C,Copies the 10-byte OAM DMA routine to HRAM $FF80 (it must run from HRAM during the DMA).
 00,03E2,trailing,OamDma_InstallRoutine,C,to HRAM $FF80: the CPU may only run from HRAM during the DMA
 00,03F0,header,OamDma_RomImage,C,The OAM DMA routine as copied to HRAM: starts the DMA from the OAM shadow and waits for it.
@@ -84,7 +84,7 @@ bank,addr,place,label,tag,text
 00,052D,step,Border_CopyFrameAddTile_Safe,C,"Rows 0-1, then rows 16-17 (14 rows skipped): 20 tiles each, every tile number + C."
 00,0562,step,Border_CopyFrameAddTile_Safe,C,"Rows 2-15: columns 0-1 and 18-19 (`set 4, e` jumps from column 2 to column 18)."
 00,0599,step,Border_CopyFrameAddTile_Safe,C,The ROM bank back when one was mapped.
-00,05A2,header,Unused_Delay_Short,C,"A two-loop delay. No caller; kept as code, tagged unused."
+00,05A2,header,Unused_Delay_Short,I,"A two-loop delay. No caller; kept as code, tagged unused."
 00,061B,header,Vram_CopyFromBank_4,C,"The bank-aware VRAM copy during display, 4 bytes per HBlank window."
 00,061B,step,Vram_CopyFromBank_4,C,Map the source bank as `Mem_CopyFromBank` does (ROM: restore at the end; SRAM when HL >= $8000).
 00,0636,step,Vram_CopyFromBank_4,C,"One HBlank window: 4 bytes, then padding so the window is not overrun; BC counts down by 4."
@@ -94,7 +94,7 @@ bank,addr,place,label,tag,text
 00,06B1,step,Vram_CopyFromBank,C,"One HBlank window: the first two bytes are read before the wait (B, C), then 6 bytes written; BC counts down by 6."
 00,06D8,step,Vram_CopyFromBank,C,Loop while 6 or more bytes are left; a remainder of 4 or 2 gets one shorter window. Other remainders (odd lengths) are dropped: callers copy tiles and map rows.
 00,06E9,step,Vram_CopyFromBank,C,"Swap back, restore the ROM bank when one was mapped."
-00,0734,header,Unused_Vram_CopyFromBank_8,C,"An 8-bytes-per-HBlank variant of `Vram_CopyFromBank`, BC in bytes (divided by 8). No caller; kept as code, tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes."
+00,0734,header,Unused_Vram_CopyFromBank_8,I,"An 8-bytes-per-HBlank variant of `Vram_CopyFromBank`, BC in bytes (divided by 8). No caller; kept as code, tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes."
 00,0734,step,Unused_Vram_CopyFromBank_8,C,"A source in ROM: its bank, the old one kept."
 00,0747,step,Unused_Vram_CopyFromBank_8,C,In save RAM: its bank.
 00,074B,step,Unused_Vram_CopyFromBank_8,C,The count in groups of eight bytes.
@@ -111,10 +111,10 @@ bank,addr,place,label,tag,text
 00,07C2,step,Vram_FillFFSafe,C,"8 bytes of $FF, BC down by 8."
 00,07CC,trailing,Vram_FillFFSafe,C,8 bytes per window: BC must be a multiple of 8
 00,07D9,header,Vram_WriteByteSafe,C,Writes A to the VRAM byte at HL after an HBlank sync.
-00,07E6,header,Unused_Vram_OrByteSafe,C,"ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
-00,07F7,header,Unused_Vram_AndByteSafe,C,"ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
-00,0808,header,Unused_Vram_ReadByteSafe,C,"Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
-00,0816,header,Unused_Vram_CopyViaVBlank,C,"Copies BC bytes from HL (bank A) to DE through the VBlank copy request ($20 words per frame, fewer for the last chunk), waiting one frame per chunk. No caller; kept as code, tagged unused. The request it posts is the one `Irq_VBlank_CopyRequest` serves."
+00,07E6,header,Unused_Vram_OrByteSafe,I,"ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
+00,07F7,header,Unused_Vram_AndByteSafe,I,"ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
+00,0808,header,Unused_Vram_ReadByteSafe,I,"Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
+00,0816,header,Unused_Vram_CopyViaVBlank,I,"Copies BC bytes from HL (bank A) to DE through the VBlank copy request ($20 words per frame, fewer for the last chunk), waiting one frame per chunk. No caller; kept as code, tagged unused. The request it posts is the one `Irq_VBlank_CopyRequest` serves."
 00,082E,step,Unused_Vram_CopyViaVBlank,C,"Post the request: source, destination, word count ($20, or the rest / 2 when fewer than $40 bytes are left)."
 00,084B,step,Unused_Vram_CopyViaVBlank,C,"Raise the flag and wait for VBlank to serve it, then advance both pointers by the bytes copied."
 00,0881,header,Irq_VBlank_CopyRequest,C,In VBlank: runs the posted word-copy request ($FFCB-$FFCF).
@@ -260,7 +260,7 @@ bank,addr,place,label,tag,text
 00,12E7,step,DjSnd_StepSoundII,C,"NR34 control (a length of 0: no limit) and NR31 from `Snd_LengthTbl` (1F:4025, written here as a number)."
 00,1311,step,DjSnd_StepSoundII,C,"The step's note, shifted by the performance pitch; 0 or past $25 is a rest (counted, then the channel panned off)."
 00,134A,step,DjSnd_StepSoundII,C,"A note: modulation base (`Snd_ModBaseTbl`, 1F:41BE) and frequency (`Snd_FreqTbl` + $18, 1F:4051; both written as numbers here), the modulation restarted, the stereo code's NR51 bits (`DjSnd_StereoMaskII`), the rest count cleared."
-00,1399,header,DjSnd_StepNoise,C,"One step of NOISE (channel 4, NR41-NR44, NR51 bits 3 and 7): the gate (length) and the envelope minus `wNoiseVolAtten`; the note (0 a rest, counted and then panned off) gives NR43 from `Snd_NoiseNR43Tbl` (1F:4000), with the step's width flag (bit 4 of its stereo / width byte) as NR43 bit 3, the 7-bit noise; the stereo code from DjSnd_StepNoise_Tbl1350 (Japanese ROM)."
+00,1399,header,DjSnd_StepNoise,C,"One step of NOISE (channel 4, NR41-NR44, NR51 bits 3 and 7): the gate (length) and the envelope minus `wNoiseVolAtten`; the note (0 a rest, counted and then panned off) gives NR43 from `Snd_NoiseNR43Tbl` (1F:4000), with the step's width flag (bit 4 of its stereo / width byte) as NR43 bit 3, the 7-bit noise; the stereo code from `DjSnd_StepNoise_Tbl1452`."
 00,13A3,step,DjSnd_StepNoise,C,NR44 control (a gate of 0: no length limit) and NR41 from `Snd_LengthTbl` (written as a number).
 00,13BE,step,DjSnd_StepNoise,C,"NR42: the volume lowered by the fade, the direction (inverted), the period."
 00,1415,step,DjSnd_StepNoise,C,"A note: NR43 from `Snd_NoiseNR43Tbl`, the stereo code's NR51 bits, then the width flag into NR43 bit 3; the rest count cleared."
@@ -291,7 +291,7 @@ bank,addr,place,label,tag,text
 00,1650,step,DjSnd_ModulateSoundII,C,The new random value.
 00,165E,step,DjSnd_ModulateSoundII,C,The sine.
 00,1664,step,DjSnd_ModulateSoundII,C,"The square: full depth, up or down."
-00,166B,header,Img_AndMaskTiles_Bank27,C,"The Game Face's oval: ANDs a block of 8 x 7 tiles (64 x 56 pixels; the image rows are 16 tiles wide, so $80 bytes are skipped after each row of 8) with the oval mask Mask_27_5BB0_Img_AndMaskTiles_Oval (Japanese ROM), one mask byte for both planes of each pixel line, so everything outside the oval becomes white. The block is picked by `wShootPhase` from `Img_AndMaskTiles_Ptrs`. Bank $27 mapped during the work; called by the shooting (variant $15)."
+00,166B,header,Img_AndMaskTiles_Bank27,C,"The Game Face's oval: ANDs a block of 8 x 7 tiles (64 x 56 pixels; the image rows are 16 tiles wide, so $80 bytes are skipped after each row of 8) with the oval mask `Mask_27_6210_Img_AndMaskTiles_Oval`, one mask byte for both planes of each pixel line, so everything outside the oval becomes white. The block is picked by `wShootPhase` from `Img_AndMaskTiles_Ptrs`. Bank $27 mapped during the work; called by the shooting (variant $15)."
 00,1689,step,Img_AndMaskTiles_Bank27,C,"One tile row: 8 tiles of 8 lines, unrolled 8 lines a tile (each mask byte ANDs the low and the high plane)."
 00,16D6,step,Img_AndMaskTiles_Bank27,C,Skip the other 8 tiles of the image row.
 00,16EF,header,Vec_GetPhotoVectorByte,C,"A < $80: returns byte A of the photo vector in WRAM (the slot / photo number map, docs §3)."
@@ -313,7 +313,7 @@ bank,addr,place,label,tag,text
 00,17F6,header,Snd_PlayTagDigits,C,"Sound (bank 0, the requests to the driver of bank $1F): Splits the slot's image checksum (F34 = sum, F35 = xor of the 3,584 photo bytes, copied to $DA8F/$DA90) into four nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB: the four nibbles equal F34/F35 for the 21 copied stock pictures in the slide show (P.VOICE option) and for a photo just shot and saved (README 16.27)."
 00,17F6,step,Snd_PlayTagDigits,C,"The sum: high nibble, low nibble."
 00,180B,step,Snd_PlayTagDigits,C,"The XOR, the same way."
-00,1822,header,ScrollEngine_CopyRowRecords,C,"The scroll engine (the staff roll of the credits): A = bank, HL = source, DE = row buffer: copies 32-byte row records (1 + 3 + 28 bytes) until 18 rows are copied or a record pair closes (first byte non-zero toggles bit 7 of C); returns the row count in B; only caller 09:403E ScrollEngine_Sub1_FetchRow (credits text scroller, bank $29 script); was Prn_CopyBandRecords."
+00,1822,header,ScrollEngine_CopyRowRecords,C,"The scroll engine (the staff roll of the credits): A = bank, HL = source, DE = row buffer: copies 32-byte row records (1 + 3 + 28 bytes) until 18 rows are copied or a record pair closes (first byte non-zero toggles bit 7 of C); returns the row count in B; only caller 09:403E ScrollEngine_Sub1_FetchRow (credits text scroller, bank $29 script)."
 00,182E,step,ScrollEngine_CopyRowRecords,C,"B counts the rows, C the open record pairs."
 00,1838,step,ScrollEngine_CopyRowRecords,C,A non-zero first byte opens or closes a pair (bit 7 of C).
 00,1849,step,ScrollEngine_CopyRowRecords,C,The 28 text bytes of the row.
@@ -340,9 +340,9 @@ bank,addr,place,label,tag,text
 00,19E7,step,Prn_ReceiveStatus,C,"Bit 1, the printer is printing."
 00,19F0,step,Prn_ReceiveStatus,C,"Bit 4, packet error: state 0; else state 1."
 00,1A0C,header,Prn_ReceiveStatus_Ret,C,"The shared `ret` of the status tail, also taken by `Prn_SerialStep` when the abort flag is set."
-00,1A0D,header,Prn_StopSerial_Dead,C,Dead bytes inside the printer engine: nothing jumps here (kept as code).
+00,1A0D,header,Prn_StopSerial_Dead,I,Dead bytes inside the printer engine: nothing jumps here (kept as code).
 00,1A10,header,Prn_SerialStep_Exit,C,A shared `ret` of the sync-byte and packet-byte branches of `Prn_SerialStep`.
-00,1A11,header,Prn_StopSerial2_Dead,C,Dead bytes inside the printer engine: nothing jumps here (kept as code).
+00,1A11,header,Prn_StopSerial2_Dead,I,Dead bytes inside the printer engine: nothing jumps here (kept as code).
 00,1A16,header,Prn_EngineStop,C,"Stops the printer engine: serial port off, state 0, status and device byte $FF (no printer known), transmit flags and packet state cleared. SIOINITIALIZE in the prototype's library."
 00,1A29,header,Prn_ClearTxFlags,C,"Clears the transmit phase, `wPrnIrqSeen` and `wPrnTxBusy`, then the packet state (falls into `Prn_ResetPacketState`). SIOFLAGINIT in the prototype's library."
 00,1A33,header,Prn_ResetPacketState,C,"Clears the per-packet state: sync, header and payload done, checksum index and sum, trailer count, byte index, the abort flag and `wPrnBusySeen`. CLEARFLAGS in the prototype's library."
@@ -351,7 +351,7 @@ bank,addr,place,label,tag,text
 00,1A71,header,Prn_CheckTxDone,C,"Whether the last packet has ended and what the printer said. Phase not 2: A = $F0 (still sending), carry clear. Ended: poll counter and last type cleared, state 1; then status $FF: state 0, A = $FF; bit 0 (checksum error) or bit 1 (busy): carry set, the caller sends the packet again; bit 4 (packet error): state 0, A = status; else A = status. CHECKENDOFTRANS in the prototype's library."
 00,1A8A,step,Prn_CheckTxDone,C,Checksum error or busy: send again (carry).
 00,1A92,step,Prn_CheckTxDone,C,Packet error: back to state 0.
-00,1AA4,header,Prn_Unused1AA4,C,"Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0, then the $FF exit's state set); nothing jumps to $19A2."
+00,1AA4,header,Prn_Unused1AA4,I,"Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0); nothing jumps to its start. The live code resumes at its sixth byte, the target of two exits of the routine."
 00,1AB4,header,Prn_SendPrint,C,"Sends PRINT (sheets, margins, palette, exposure: `Prn_QueuePrint`) when the printer is ready (state 1 or 2) and not busy: A = $FF in state 0 (no printer), $F0 while busy or sending; a previous PRINT must have ended first. INSTRUCTPRN in the prototype's library."
 00,1AB4,step,Prn_SendPrint,C,Allowed in states 1 and 2 only.
 00,1ABF,step,Prn_SendPrint,C,"State 0, no printer: $FF."
@@ -370,7 +370,7 @@ bank,addr,place,label,tag,text
 00,1BC2,header,Prn_SendData_QueueFromPtr,C,"Reloads the source from the data pointer and queues: a retry sends the same chunk, otherwise the pointer has advanced by $0280."
 00,1BCD,header,Prn_SendData_Abort,C,Status bit 4 (packet error): sets `wPrnAbort`; then (also the normal end) clears `wPrnHasData` and `wPrnTxBusy` and returns the status.
 00,1BDD,header,Prn_SendData_RetBusy,C,Returns A = $F0: the printer engine is busy.
-00,1BED,header,Prn_SendBreak_Dead,C,"The BREAK sender (like `Prn_SendInquiry`, with a previous BREAK finished first); no caller in this ROM. BREAKPRN in the prototype's library."
+00,1BED,header,Prn_SendBreak_Dead,I,"The BREAK sender (like `Prn_SendInquiry`, with a previous BREAK finished first); no caller in this ROM. BREAKPRN in the prototype's library."
 00,1BED,step,Prn_SendBreak_Dead,C,Allowed in states 1 and 3 only.
 00,1BF8,step,Prn_SendBreak_Dead,C,State 0: $FF (no printer); any other: $F0 (try again).
 00,1BFF,step,Prn_SendBreak_Dead,C,A packet in flight must have ended.
@@ -397,7 +397,7 @@ bank,addr,place,label,tag,text
 00,1D31,header,Unused_Prn_QueueBreak,I,"Prepares BREAK (type 4, `Prn_PktBreak`); only the unused BREAK sender would call it."
 00,1D3E,header,Prn_QueueInquiry,C,"Prepares INQUIRY (type 5, `Prn_PktInquiry`). PREPAREPACKET5 in the prototype's library."
 00,1D4B,header,Prn_QueueDataEnd,C,"Prepares the empty DATA packet (type 6, `Prn_PktDataEnd`; flagged with payload, but `Prn_SendPacketByte` treats type 6 as a packet without one). PREPAREPACKET6 in the prototype's library."
-00,1D58,header,Unused_Prn_Ret,C,"Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
+00,1D58,header,Unused_Prn_Ret,I,"Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
 00,1D59,header,Prn_StartTransmit,C,"Starts the queued packet: in state 1 the state becomes the packet type (INIT refused: carry); in state 0 only INIT is sent (others: carry); then phase 0, `wPrnTxBusy` set, the first sync byte sent with the internal clock. Returns A = $F0. STARTSTRINGTRANS in the prototype's library."
 00,1D59,step,Prn_StartTransmit,C,State 0 accepts INIT only.
 00,1D6A,step,Prn_StartTransmit,C,Refused: carry.
@@ -473,16 +473,16 @@ bank,addr,place,label,tag,text
 00,224D,step,Blit_ApplyPatchList,C,"The mask (L) and the two plane bytes (C, B)."
 00,2255,step,Blit_ApplyPatchList,C,"Lines 32 to 135 only, and in HBlank."
 00,2265,step,Blit_ApplyPatchList,C,Both plane bytes in one HBlank.
-00,2566,header,Oam_AddMeta_B02_6F2D,C,"Adds sprite list A of the pointer table OamPtrTbl_B02_6E4B (Japanese ROM) (bank 2) to the OAM shadow at `hOamCursor`, C added to each Y and B to each X. Keeps BC, DE, HL."
+00,2566,header,Oam_AddMeta_B02_6F2D,C,"Adds sprite list A of the pointer table `OamPtrTbl_B02_6F2D` (bank 2) to the OAM shadow at `hOamCursor`, C added to each Y and B to each X. Keeps BC, DE, HL."
 00,2566,step,Oam_AddMeta_B02_6F2D,C,DE = 2 x the list number.
 00,2572,step,Oam_AddMeta_B02_6F2D,C,The bank and the pointer table of this entry point; the rest is shared.
-00,257F,header,Oam_AddMeta_B02_52D4,C,Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table OamPtrTbl_B02_5272 (Japanese ROM) (bank 2).
+00,257F,header,Oam_AddMeta_B02_52D4,C,Same as `Oam_AddMeta_B02_6F2D` with the table `OamPtrTbl_B02_52D4` (bank 2).
 00,257F,step,Oam_AddMeta_B02_52D4,C,DE = 2 x the list number.
 00,258B,step,Oam_AddMeta_B02_52D4,C,The bank and the pointer table of this entry point; the rest is shared.
-00,2598,header,Oam_AddMeta_B01_5D2B,C,"Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table OamPtrTbl_B01_5D47 (Japanese ROM) (bank 1, 246 lists)."
+00,2598,header,Oam_AddMeta_B01_5D2B,C,"Same as `Oam_AddMeta_B02_6F2D` with the table `OamPtrTbl_B01_5D2B` (bank 1, 246 lists)."
 00,2598,step,Oam_AddMeta_B01_5D2B,C,DE = 2 x the list number.
 00,25A4,step,Oam_AddMeta_B01_5D2B,C,The bank and the pointer table of this entry point; the rest is shared.
-00,25B1,header,Oam_AddMeta_B01_4000,C,"Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table `OamPtrTbl_B01_4000` (bank 1, 249 lists)."
+00,25B1,header,Oam_AddMeta_B01_4000,C,"Same as `Oam_AddMeta_B02_6F2D` with the table `OamPtrTbl_B01_4000` (bank 1, 249 lists)."
 00,25B1,step,Oam_AddMeta_B01_4000,C,DE = 2 x the list number.
 00,25BD,step,Oam_AddMeta_B01_4000,C,Bank 1 and its table; falls through to the shared tail.
 00,25C8,header,Oam_AddMeta_Common,C,"The shared tail of the four adders: a sprite list is 4-byte OAM records (Y, X, tile, attributes) ended by a Y of $80; each is copied to `wOamShadow` at `hOamCursor` with C added to Y and B to X, and the cursor moves on. There is no check against the 40-sprite limit. Restores the ROM bank and BC, DE, HL."
@@ -490,16 +490,16 @@ bank,addr,place,label,tag,text
 00,25D2,step,Oam_AddMeta_Common,C,A Y of $80 ends the list.
 00,25D7,step,Oam_AddMeta_Common,C,"Y + C, X + B, then tile and attributes as they are."
 00,25E6,step,Oam_AddMeta_Common,C,The cursor for the next list; the caller's bank back.
-00,25F3,header,Oam_AddMetaTile_B02_6F2D_Dead,C,"The adder with a tile offset (D added to each tile number, read back from the stack), table OamPtrTbl_B02_6E4B (Japanese ROM); unreferenced."
+00,25F3,header,Oam_AddMetaTile_B02_6F2D_Dead,I,"The adder with a tile offset (D added to each tile number, read back from the stack), table `OamPtrTbl_B02_6F2D`; unreferenced."
 00,25F3,step,Oam_AddMetaTile_B02_6F2D_Dead,C,DE = 2 x the list number.
 00,25FF,step,Oam_AddMetaTile_B02_6F2D_Dead,C,The bank and the pointer table of this entry point; the rest is shared.
-00,260C,header,Oam_AddMetaTile_B02_52D4,C,"The adder with a tile offset, table OamPtrTbl_B02_5272 (Japanese ROM): like `Oam_AddMeta_Common`, and D (the caller's, read back from the stack) is added to each tile number. One caller, the credits scroll."
+00,260C,header,Oam_AddMetaTile_B02_52D4,C,"The adder with a tile offset, table `OamPtrTbl_B02_52D4`: like `Oam_AddMeta_Common`, and D (the caller's, read back from the stack) is added to each tile number. One caller, the credits scroll."
 00,260C,step,Oam_AddMetaTile_B02_52D4,C,DE = 2 x the list number.
 00,2618,step,Oam_AddMetaTile_B02_52D4,C,The bank and the pointer table of this entry point; the rest is shared.
-00,2625,header,Oam_AddMetaTile_B01_5D2B_Dead,C,"The adder with a tile offset D, table OamPtrTbl_B01_5D47 (Japanese ROM); unreferenced."
+00,2625,header,Oam_AddMetaTile_B01_5D2B_Dead,I,"The adder with a tile offset D, table `OamPtrTbl_B01_5D2B`; unreferenced."
 00,2625,step,Oam_AddMetaTile_B01_5D2B_Dead,C,DE = 2 x the list number.
 00,2631,step,Oam_AddMetaTile_B01_5D2B_Dead,C,The bank and the pointer table of this entry point; the rest is shared.
-00,263E,header,Oam_AddMetaTile_B01_4000_Dead,C,"The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced."
+00,263E,header,Oam_AddMetaTile_B01_4000_Dead,I,"The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced."
 00,2652,step,Oam_AddMetaTile_B01_4000_Dead,C,The meta-sprite's pointer in bank 1.
 00,2660,step,Oam_AddMetaTile_B01_4000_Dead,C,"Each 4-byte entry until $80: Y + C, X + B, tile + the caller's D, attributes."
 00,266D,trailing,Oam_AddMetaTile_B01_4000_Dead,C,"the caller's D, pushed at the entry"
@@ -613,7 +613,7 @@ bank,addr,place,label,tag,text
 00,2F6A,header,Link_UpdateInfoByte,C,ORs the own photo count and the album-full bit ($40) into `wLnkInfoTx`; returns A = `wLnkConnected` with the flags set.
 00,2F6A,step,Link_UpdateInfoByte,C,Bit 6 for a full album.
 00,2F76,step,Link_UpdateInfoByte,C,The photo count and the bit are ORed into what is already there.
-00,2F84,header,Unused_Delay_BC,C,"Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
+00,2F84,header,Unused_Delay_BC,I,"Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
 00,2F94,header,Main_Entry,C,"The start of the game after the reset code: the camera's boot (`Cam_BootSelfTest_Entry`: calibration check, the hidden screens, the live-view registers), the key repeat, then the main loop."
 00,2F94,step,Main_Entry,C,"Key auto-repeat: first repeat after 11 frames, then every 4."
 00,2F9C,step,Main_Entry,C,"The camera boot, `Cam_BootSelfTest_Entry` (far call, A = 4)."
@@ -679,8 +679,6 @@ bank,addr,place,label,tag,text
 00,3462,step,Mode1D_State05_SendPrint,C,The feed after only on the last page.
 00,3469,step,Mode1D_State05_SendPrint,C,"PRINT; $FF is an error, $F0 means try again."
 00,347E,step,Mode1D_State05_SendPrint,C,Accepted: the printing music.
-00,348A,header,Mode1D_State06_LoadWaitScreen,C,"Print job state 6: after 12 frames and a fade out, waits for the VBlank poll counter to read 1 (a poll has just started), loads the printing screen with the LCD off (tiles of bank $1B, map of bank $26), sets the counter to 4 so the next poll comes 2 frames later, then the busy sprite and a fade in."
-00,3493,step,Mode1D_State06_LoadWaitScreen,C,One frame after a poll was sent.
 00,34A8,step,Mode1D_State06_LoadWaitScreen,C,The printing screen; the poll counter is set so that the next poll comes soon.
 00,34EB,header,Mode1D_State07_WaitPrinted,C,"Print job state 7: reads the status the VBlank poll keeps up to date: $FF or an error bit (4-7) -> `Mode1D_Abort`; busy (bit 1) -> wait. Done: another page goes back to state 1 with the first-page flag off; after the last page the printed-photo count (`Print_CountPrintedPhoto`), the engine stopped, state 8."
 00,34EB,step,Mode1D_State07_WaitPrinted,C,"No answer, or an error bit."
@@ -699,7 +697,7 @@ bank,addr,place,label,tag,text
 00,359C,header,Mode1D_State09_Cleanup,C,"Print job state 9, after an error: screen off, serial interrupt and status poll off, substate 0 for the result screen."
 00,35B4,header,Mode1D_State0A_ErrorScreen,C,"Print job state $0A: the shared result screen (`ResultScreen_Far`, bank 9) with the message of `wResultMsgId`."
 00,35BF,header,Mode1D_State0B_Return,C,Print job state $0B: back to the caller.
-00,35C2,header,Mode1D_DrawBusyIcon,C,"The printing screen's sprite: list $AA or $AB of OamPtrTbl_B02_5272 (Japanese ROM) at Y $64, X $26, alternating every 8 frames."
+00,35C2,header,Mode1D_DrawBusyIcon,C,"The printing screen's sprite: list $AA or $AB of `OamPtrTbl_B02_52D4` at Y $64, X $26, alternating every 8 frames."
 00,35D5,header,Mode1D_DrawTvAnimation,C,"The transfer screen's figures: 15 sprite lists at the positions of `Mode1D_TvAnimTbl` (Y, X); each shows list $F7 or $F8 of `OamPtrTbl_B01_4000`, switching every 16 frames, the 9th piece 4 frames out of step with the others."
 00,35D5,step,Mode1D_DrawTvAnimation,C,"Two pictures, $F7 and $F8, swapped every 16 frames: E for the odd piece (4 frames late), A for the others."
 00,35ED,step,Mode1D_DrawTvAnimation,C,The position of the next piece; the piece at count 7 takes the late picture.
@@ -886,16 +884,7 @@ bank,addr,place,label,tag,text
 02,4C4E,header,GameFace_Store_Far,C,Stores the $E00-byte Game Face picture at SRAM $B1FC and sets its flag ($B0D1).
 02,4C59,step,GameFace_Store_Far,C,$E00 bytes of the picture to SRAM bank 0 $B1FC.
 02,4C70,step,GameFace_Store_Far,C,"The flag in both copies of the settings block ($D9 bytes apart), each with its checksum."
-02,4C97,header,Photo_LoadImage_Far,C,"Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot. A from the count to 29: the empty-picture placeholder `AlbumB_UnusedSlotB_Tiles`. A of 30 and up: Album B picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-23 only when unlocked (`AlbumB_CheckGate`), else the locked placeholder `AlbumB_UnusedSlotA_Tiles`."
-02,4CDE,step,Photo_LoadImage_Far,C,Album B: pictures 16-23 are gated.
-02,4D18,header,AlbumB_CheckGate,C,"Whether Album B picture A (16-23) is unlocked: builds a mask from the statistics and best scores (BCD, docs §3): bit 0 photos taken >= 60, bit 1 printed >= 30, bit 2 transferred >= 15, bit 3 / 4 the BALL best score's second byte >= $07 / $10, bit 5 / 6 Space Fever II >= 3,000 / 5,000, bit 7 RUN! RUN! RUN!'s second byte >= $82; NZ when the bit of picture A (AlbumB_CheckGate_Tbl4D80 (Japanese ROM), one bit each) is set. A is kept."
 02,4D1C,step,AlbumB_CheckGate,C,The counters and best scores from the save; D collects the gates.
-02,4D27,step,AlbumB_CheckGate,C,Bit 0: 60 photos taken.
-02,4D66,step,AlbumB_CheckGate,C,Bit 1: 30 printed.
-02,4D75,step,AlbumB_CheckGate,C,"Bits 5 and 6: Space Fever II 3,000 and 5,000."
-02,4D93,step,AlbumB_CheckGate,C,Bits 3 and 4: BALL.
-02,4DA8,step,AlbumB_CheckGate,C,Bit 7: RUN! RUN! RUN!.
-02,4DC0,step,AlbumB_CheckGate,C,The bit of picture A - 16 tested against D.
 02,4DEE,header,Photo_LoadHotspots_Far,C,"The 30 hot-spot bytes (F36-F53) of picture A into `wHotspotBlock`: from its SRAM slot, or for A >= 30 from the Album B picture in ROM."
 02,4DEE,step,Photo_LoadHotspots_Far,C,"An own photo: its slot, whose SRAM bank is slot / 2 + 1 and whose half is the slot's low bit ($1000)."
 02,4E1B,step,Photo_LoadHotspots_Far,C,"An Album B picture: its 3-byte entry (address, bank), same layout as an SRAM slot."
@@ -962,7 +951,6 @@ bank,addr,place,label,tag,text
 02,5176,step,Photo_LoadToVram_Far,C,The LCD's state picks the copy routine.
 02,5187,step,Photo_LoadToVram_Far,C,LCD off: plain copies.
 02,51B4,step,Photo_LoadToVram_Far,C,LCD on: the same three copies in HBlank.
-02,51E1,header,Photo_GetSramAddress_Far,C,"Where picture A is: A = the bank, BC = the address, carry clear. A photo: its RAM bank (slot / 2 + 1) and $A000 or $B000. A from the count to 29: the empty placeholder in ROM. A >= 30: the Album B picture in ROM (the locked placeholder for pictures 16-23 still locked). Used by the print job and the thumbnail loaders."
 02,51E1,step,Photo_GetSramAddress_Far,C,A photo slot (0-29).
 02,51F5,step,Photo_GetSramAddress_Far,C,Bank = slot / 2 + 1; the odd slot at $B000 (B = $50 shifted into $A0 / $B0).
 02,5203,step,Photo_GetSramAddress_Far,C,A slot past the count: the empty placeholder.
@@ -1031,10 +1019,10 @@ bank,addr,place,label,tag,text
 03,4641,step,Mode12_State0A_RangeAnim,C,"Both arrows' scripts, until arrow 1's ends."
 03,467C,step,Mode12_State0A_RangeAnim,C,"The end, one entry a frame (+ 1 right, - 1 left): its mark $A8, arrow 1 and the end cursor on it, its thumbnail, value and number; until it reaches `wRangeMovingEnd`."
 03,46EA,step,Mode12_State0A_RangeAnim,C,The last frame; state $0B.
-03,46FD,header,AnimEd_DrawRangeArrow,C,"Draws range arrow C: the sprite list of its current record (byte 3 of the 4-byte record, AnimEd_DrawRangeArrow_Tbl4790 (Japanese ROM) is the same table 3 bytes on; $FF none) at `wRangeCursorXy` [C] (x) and [C + 2] (y)."
+03,46FD,header,AnimEd_DrawRangeArrow,C,"Draws range arrow C: the sprite list of its current record (byte 3 of the 4-byte record, `AnimEd_DrawRangeArrow_Tbl4797` is the same table 3 bytes on; $FF none) at `wRangeCursorXy` [C] (x) and [C + 2] (y)."
 03,46FD,step,AnimEd_DrawRangeArrow,C,The current record of this arrow's animation.
 03,4715,step,AnimEd_DrawRangeArrow,C,The arrow's position; $FF draws nothing.
-03,4727,header,AnimEd_StepRangeAnim,C,"One tick of range arrow C's script: records of 4 bytes from AnimEd_StepRangeAnim_Tbl478D (Japanese ROM) + DE (ticks, dx, dy, sprite list). On its first tick a record moves the arrow (`wRangeCursorXy`) by dx, dy; after its ticks, the next record. A record of 0 ticks ends the script: `wRangeAnimDone` [C] is set and the script starts again."
+03,4727,header,AnimEd_StepRangeAnim,C,"One tick of range arrow C's script: records of 4 bytes from `AnimEd_StepRangeAnim_Tbl4794` + DE (ticks, dx, dy, sprite list). On its first tick a record moves the arrow (`wRangeCursorXy`) by dx, dy; after its ticks, the next record. A record of 0 ticks ends the script: `wRangeAnimDone` [C] is set and the script starts again."
 03,4727,step,AnimEd_StepRangeAnim,C,The current record's tick count (record = frame x 4 + DE).
 03,474D,step,AnimEd_StepRangeAnim,C,"Its ticks over: the next record; 0 ticks there: done, back to the first record."
 03,4778,step,AnimEd_StepRangeAnim,C,"A record's first tick: the arrow moves by its dx, dy."
@@ -1198,7 +1186,7 @@ bank,addr,place,label,tag,text
 03,56C1,header,AnimEd_Ctx0_Decor,C,"Animation editor (mode $12), context 0 of its opening (three contexts take turns, `AnimEd_CoroYield`): the grid built cell by cell, from the bottom row and right to left, a sprite sweeping along; then the top-left corner's tiles. With the loop flag set, its tiles first ($97C0, $9770)."
 03,56C1,step,AnimEd_Ctx0_Decor,C,With the loop flag: its tiles.
 03,56EE,header,AnimEd_Ctx0_Decor_RowLoop,C,"One grid row of the opening (3 rows, bottom first; two tile rows each)."
-03,56EE,step,AnimEd_Ctx0_Decor_RowLoop,C,The sprite's y; the right edge's two cells (AnimEd_Ctx0_Decor_Map57A6 (Japanese ROM)).
+03,56EE,step,AnimEd_Ctx0_Decor_RowLoop,C,The sprite's y; the right edge's two cells (`AnimEd_Ctx0_Decor_Map57D6`).
 03,570C,step,AnimEd_Ctx0_Decor_RowLoop,C,"16 cells, right to left, one a frame: $85 for an entry holding a photo, $7E for a blank one ($FE, $FF), over $5C; the sweeping sprite (list $77 or $78, changing every two cells) on it. The entries are read from 46 down."
 03,5753,step,AnimEd_Ctx0_Decor_RowLoop,C,The left edge's two cells; up to the next grid row.
 03,5777,step,AnimEd_Ctx0_Decor_RowLoop,C,"The top-left corner's tiles (rows 12-15, columns 0-2) and the tiles at $9500."
@@ -1301,14 +1289,9 @@ bank,addr,place,label,tag,text
 03,5FBF,step,AnimEd_WindowSlideOut,C,The caller's routine (DE) runs once per step and returns to the resume point pushed above.
 03,5FC2,header,AnimEd_WindowSlideOut_Resume,C,Animation editor: resumes the window slide out after a frame.
 03,5FD0,header,Mode13_AnimationPlayer,C,"Mode $13, the animation player (SHOW > ANIMATION): Select cycles the music (32 choices, each previewed), A starts, B leaves to the SHOW menu; the play shows the saved animation's photos one per (speed + 1) frames with its loops and border; Start pauses, B ends; an empty animation gives result message 6. Dispatches on `wState`."
-03,5FE6,header,Mode13_State00_Init,C,"Animation player state 0: the music screen (tiles of bank $17, map `Map_23_48C0_Mode13_State00_Init`, a STAT split at line $60), the music number shown and played, fade in; the key repeat set to 22 / 8 frames for the music choice; state 1."
 03,5FE6,step,Mode13_State00_Init,C,Display and palettes.
-03,5FF8,step,Mode13_State00_Init,C,"The music screen, and the raster split line."
 03,603E,step,Mode13_State00_Init,C,"The chosen music, shown and played."
 03,6053,step,Mode13_State00_Init,C,A slower key repeat for this screen.
-03,60BC,header,Player_ShowMusicNumber,C,"Shows music A + 1 (1-32) as two 2-tile digits at `$8100` (tens, then units), from Src_17_7900_Player_CopyDigitTile (Japanese ROM)."
-03,60D1,header,Player_CopyDigitTile,C,Copies the 32 bytes (two tiles) of digit A from Src_17_7900_Player_CopyDigitTile (Japanese ROM) to DE.
-03,60E3,header,Mode13_State02_Start,C,"Animation player state 2: B: screen off, back to the SHOW menu (mode $0B). A: a two-step start banner (Map_23_4B00_Mode13_State02_Start (Japanese ROM) 29 frames, then Map_23_49E0_Mode13_State02_Start (Japanese ROM) 30 frames), fade out, music off, LCD off: state 3."
 03,60E3,step,Mode13_State02_Start,C,B: back to the SHOW menu.
 03,6105,step,Mode13_State02_Start,C,The LCD stays off for the next state.
 03,610D,header,Mode13_State03_PlayPrepare,C,"Animation player state 3: loads the saved animation (`Settings_LoadAnimTranslated_Far`: list, timing, speed, loop flag, border); the first entry below $FE (a photo) is the start; none: the end message (state 6). A loop-start marker (bit 7 of its timing byte) on that entry arms the loop at once. Then the play screen (`Map_24_7C20_Mode12_State11_TestStart`), the photo tiles blanked, the border, a STAT split at line $54; fade in, 80 frames, the chosen music, 10 frames, the first photo: state 4."
@@ -1334,7 +1317,7 @@ bank,addr,place,label,tag,text
 03,6475,header,HotSpot_PointerAnimWait,C,"Draws the pointer hand frame after frame (one VBlank each) until its animation frame `wSpriteAnimFrame` reaches E, then resets it to 0: the press (E = 3) or the spring back (E = 2). Keeps BC."
 03,6476,step,HotSpot_PointerAnimWait,C,One frame.
 03,6485,step,HotSpot_PointerAnimWait,C,The resting picture again.
-03,648E,header,HotSpot_DrawPointer,C,"Draws the pointer hand of the viewer at cell (`wHsCursorX`, `wHsCursorY`), i.e. x = 8 cx + $18, y = 8 cy + $20, with the meta-sprite of HotSpot_DrawPointer_Tbl64DE (Japanese ROM) [frame] (pairs {meta-sprite, frames to hold}); the frame advances only while it is neither 0 (rest) nor 3 (held)."
+03,648E,header,HotSpot_DrawPointer,C,"Draws the pointer hand of the viewer at cell (`wHsCursorX`, `wHsCursorY`), i.e. x = 8 cx + $18, y = 8 cy + $20, with the meta-sprite of `HotSpot_DrawPointer_Tbl64D1` [frame] (pairs {meta-sprite, frames to hold}); the frame advances only while it is neither 0 (rest) nor 3 (held)."
 03,648E,step,HotSpot_DrawPointer,C,Cell to pixels.
 03,64AE,step,HotSpot_DrawPointer,C,"The picture of this frame, held for the number of ticks after it."
 03,64C4,step,HotSpot_DrawPointer,C,Frames 0 and 3 are the ends of the movement: they hold until the caller changes the frame.
@@ -1396,10 +1379,10 @@ bank,addr,place,label,tag,text
 03,689E,step,HotSpotFx_06_CentreWindow,C,"Left, up, right; each run is one longer than the last of its kind."
 03,68AC,step,HotSpotFx_06_CentreWindow,C,A run of 17 has covered the picture.
 03,68B1,step,HotSpotFx_06_CentreWindow,C,"Down, and round again."
-03,68B8,header,HotSpotFx_SpiralStepLeft,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E -= 1 (tile index = row x 16 + column). The old name said Up; the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read."
+03,68B8,header,HotSpotFx_SpiralStepLeft,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E -= 1 (tile index = row x 16 + column); the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read."
 03,68C4,header,HotSpotFx_SpiralStepRight,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking right: HotSpot_CopyTile(E), delay, E += 1. Code read."
-03,68D0,header,HotSpotFx_SpiralStepUp,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -= $10 (one tile row up). The old name said Down. Code read."
-03,68DF,header,HotSpotFx_SpiralStepDown,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E += $10 (one tile row down). The old name said Left. Code read."
+03,68D0,header,HotSpotFx_SpiralStepUp,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -= $10 (one tile row up).. Code read."
+03,68DF,header,HotSpotFx_SpiralStepDown,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E += $10 (one tile row down).. Code read."
 03,68EE,header,HotSpotFx_Delay,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait: 255 passes of dec b / jr nz (about 1,000 cycles) between two tiles of the spiral. Code read."
 03,68F6,header,HotSpotFx_07_Wave,C,"Effect 7 (the editor's picker cannot reach it: it offers OFF and 0-6, docs §16.8): from LY $48, two bands of 16 lines move apart two lines a frame for 36 frames, each displaced by `HotSpotFx_WaveTbl` through SCY written in HBlank on every line; then the new photo is copied."
 03,68F6,step,HotSpotFx_07_Wave,C,Both bands start at line $48; each frame waits for line 0.
@@ -1464,7 +1447,7 @@ bank,addr,place,label,tag,text
 03,6DBB,step,Mode1A_State08_PickConfirm,C,"A: the button blinks for 12 frames,"
 03,6DE2,step,Mode1A_State08_PickConfirm,C,then the window slides out.
 03,6DEB,step,Mode1A_State08_PickConfirm,C,"B or Left: the button goes dark, back to the jump."
-03,6E00,header,Mode1A_State09_ChangeOrDeleteDialog,C,"Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」 (delete) under a signpost and a bin (BGB; the old name said exit, but leaving goes through the save dialog of state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3."
+03,6E00,header,Mode1A_State09_ChangeOrDeleteDialog,C,"Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」 (delete) under a signpost and a bin (BGB). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3."
 03,6E00,step,Mode1A_State09_ChangeOrDeleteDialog,C,"Left / Right; without A, the routine after this one looks at B."
 03,6E10,step,Mode1A_State09_ChangeOrDeleteDialog,C,"Change: the dialog leaves, the picker's graphics come, and the picker starts on the sound."
 03,6E4E,step,Mode1A_State09_ChangeOrDeleteDialog,C,Noted as a change even if no value is touched.
@@ -1504,7 +1487,7 @@ bank,addr,place,label,tag,text
 03,705E,header,HotSpotEd_SlotXY,C,"B, C = sprite x, y of hot spot C: its cell (8 x + $18, 8 y + $18) when in use, else its place on the slot row (24 C + $20, $88)."
 03,7066,step,HotSpotEd_SlotXY,C,A spot on the photo: its cell in pixels.
 03,7083,step,HotSpotEd_SlotXY,C,A free one: its place in the row under the photo.
-03,7113,header,HotSpotEd_DrawPointer,C,"The editor's pointer hand on the photo, as `HotSpot_DrawPointer` with the table HotSpotEd_DrawPointer_Tbl715A (Japanese ROM)."
+03,7113,header,HotSpotEd_DrawPointer,C,"The editor's pointer hand on the photo, as `HotSpot_DrawPointer` with the table `HotSpotEd_DrawPointer_Tbl7156`."
 03,7113,step,HotSpotEd_DrawPointer,C,Cell to pixels.
 03,7133,step,HotSpotEd_DrawPointer,C,"The picture of this frame, held for the number of ticks after it."
 03,7149,step,HotSpotEd_DrawPointer,C,Frames 0 and 3 are the ends of the movement: they hold until the caller changes the frame.
@@ -1836,7 +1819,6 @@ bank,addr,place,label,tag,text
 04,4BA8,header,Mode0F_State06_ConfirmChoose,C,"Delete state 6: A (YES) or B (NO), with their sounds; `wAbResult` = the key."
 04,4BA8,step,Mode0F_State06_ConfirmChoose,C,Until A or B.
 04,4BB0,step,Mode0F_State06_ConfirmChoose,C,Each key with its sound; the answer is the key itself.
-04,4BCA,header,Mode0F_DrawYesNoJitter,C,"The two sprites of the YES / NO screen ($C5 at Y $6B, X $50; $C9 at Y $30, X $4C), each moved by a random 0-1 pixel every second frame, in opposite directions."
 04,4BCA,step,Mode0F_DrawYesNoJitter,C,A new random shift every second frame.
 04,4BDC,step,Mode0F_DrawYesNoJitter,C,"The first sprite moves with the shift,"
 04,4BF1,step,Mode0F_DrawYesNoJitter,C,the second one against it.
@@ -1888,7 +1870,7 @@ bank,addr,place,label,tag,text
 04,5019,step,Mode0F_DrawCopiedMarker,C,Counted down once a frame.
 04,501E,step,Mode0F_DrawCopiedMarker,C,"It rises by 5 pixels in all, in its first frames."
 04,5036,step,Mode0F_DrawCopiedMarker,C,Drawn at its place.
-04,5044,header,Mode0F_EraseJingleTiles,C,"Plays the erase jingle (`MUSIC_ERASE_JINGLE`) and replaces the tiles of the page's cell by the empty picture's (`AlbumB_UnusedSlotB_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of `HotSpotFx_00_Checkerboard`: the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row $C, then their neighbours (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them."
+04,5044,header,Mode0F_EraseJingleTiles,C,"Plays the erase jingle (`MUSIC_ERASE_JINGLE`) and replaces the tiles of the page's cell by the empty picture's (`AlbumB_EmptyPicture_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of `HotSpotFx_00_Checkerboard`: the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row $C, then their neighbours (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them."
 04,504E,step,Mode0F_EraseJingleTiles,C,Passes 1-2: the cells at E.
 04,5064,step,Mode0F_EraseJingleTiles,C,Passes 3-7: the cells at E and their neighbours at D.
 04,5086,step,Mode0F_EraseJingleTiles,C,Passes 8-9: the neighbours at D only.
@@ -1896,7 +1878,7 @@ bank,addr,place,label,tag,text
 04,50AF,step,Mode0F_CopyPieceToVram,C,Tiles $00-$7F: $9000.
 04,50BB,step,Mode0F_CopyPieceToVram,C,"$80-$8F: $8000 + 16 x A, i.e. from $8800."
 04,50C4,step,Mode0F_CopyPieceToVram,C,"$90 and above: $7700 + 16 x A, i.e. from $8000."
-04,50C7,step,Mode0F_CopyPieceToVram,C,"16 x A, the same offset in the blank picture; one tile a frame."
+04,50C7,step,Mode0F_CopyPieceToVram,C,"16 x A, the same offset in the empty picture (AlbumB_EmptyPicture_Tiles); one tile a frame."
 04,50E5,header,Counters_IncErased,C,"The owner statistics: photos erased + 1 (BCD, 2 bytes, saturating), saved."
 04,5104,header,Mode0F_EraseOneAnimated,C,"Erase all: from position `wPhotoIndex` (0 when called) to 7, each photo of page 1 shatters in turn (positions without a photo skipped) (`EraseAnim_Run` with C = 1: no spiral, straight to the fall; the second sound)."
 04,5104,step,Mode0F_EraseOneAnimated,C,An empty place is skipped.
@@ -1975,7 +1957,7 @@ bank,addr,place,label,tag,text
 04,5AF7,header,Stamp_DrawPaletteCursor,C,STAMP tool (mode $11): Blinking cursor on the category or on the stamp.
 04,5AF7,step,Stamp_DrawPaletteCursor,C,"Focus on the categories: the cursor blinking every 8 frames at (X $85, Y $63)."
 04,5B18,step,Stamp_DrawPaletteCursor,C,"Otherwise the stamp's position from its category's table (the item minus the page's first), the cursor's shape by category, blinking."
-04,5B4B,header,Stamp_PaletteInput,C,"The palette keys. On the category column (`wStampPaletteFocus` 1), B or Left go back to the stamps. On the stamps, a direction (with repeat) reads the category's move table (Stamp_PaletteInput_Tbl5584 (Japanese ROM), 4 entries per place on the page): low bits 1 = the previous page (if any), 2 = the next page (up to the category's last, Stamp_PaletteInput_Tbl55FA (Japanese ROM), or `wStampPageLimitC2` for category 2), 3 = over to the category column; the high bits move the stamp by that many places (signed); a page change reloads its tiles."
+04,5B4B,header,Stamp_PaletteInput,C,"The palette keys. On the category column (`wStampPaletteFocus` 1), B or Left go back to the stamps. On the stamps, a direction (with repeat) reads the category's move table (`Stamp_PaletteInput_Tbl5546`, 4 entries per place on the page): low bits 1 = the previous page (if any), 2 = the next page (up to the category's last, `Stamp_PaletteInput_Tbl55B8`, or `wStampPageLimitC2` for category 2), 3 = over to the category column; the high bits move the stamp by that many places (signed); a page change reloads its tiles."
 04,5B62,step,Stamp_PaletteInput,C,The place on the page and the direction give the table entry.
 04,5BCC,step,Stamp_PaletteInput,C,Move the stamp by the entry's step.
 04,5BD7,header,Stamp_PageStrideCall,C,STAMP tool (mode $11): Jumps through the 17-entry table at 55C7.
@@ -2018,7 +2000,7 @@ bank,addr,place,label,tag,text
 04,5F15,step,Stamp_MirrorMaskBuffer,C,w; DE = the row's last tile; the row length w x 8; (w + 1) / 2 swaps.
 04,5F3D,step,Stamp_MirrorMaskBuffer,C,"Each tile row: tile i swapped with tile w - 1 - i, bytes bit-reversed."
 04,5F77,step,Stamp_MirrorMaskBuffer,C,The next tile row.
-04,5F8C,header,Stamp_Commit,C,"A released: the stamp is blitted into the picture at the cursor (+16, +16) with the category's blit routine (Stamp_Commit_Tbl569D (Japanese ROM), `Blit_SpriteToBg`), its sound, `wDirtyFlag` set, and the mirror timer reset to 180 frames."
+04,5F8C,header,Stamp_Commit,C,"A released: the stamp is blitted into the picture at the cursor (+16, +16) with the category's blit routine (`Stamp_Commit_Tbl564B`, `Blit_SpriteToBg`), its sound, `wDirtyFlag` set, and the mirror timer reset to 180 frames."
 04,5F8C,step,Stamp_Commit,C,On the release of A.
 04,5F9D,step,Stamp_Commit,C,"The drawing has changed. The stamp's top left corner, then the blit routine of the category."
 04,5FBF,header,Stamp_PaletteSlideIn,C,STAMP tool (mode $11): Sound $12 and window slide with Slide_WyDeltaTbl.
@@ -2078,7 +2060,7 @@ bank,addr,place,label,tag,text
 04,63BC,header,Unused_LoadTilemap25_4B00,I,"Never run (no caller in the code; kept as code, tagged unused): Dead code: copies the tilemap 25:4B00 to $9800 (UNREFERENCED, README 16.15)."
 04,63CB,header,Pen_DrawCursor,C,"PAINT tool: the pen cursor sprite by pen size, blinking every 16 frames."
 04,63CB,step,Pen_DrawCursor,C,"Two pictures per pen size, 8 frames each, at the pen's place."
-04,63FE,header,Pen_Update,C,"The PAINT pen's motion: runs every frame, every 2nd or every 4th frame for pen speed 0, 1 or 2 (so 0 is the fastest). Each axis has a signed 8.8 velocity: a held direction adds or subtracts the acceleration of Pen_Update_Tbl658C (Japanese ROM) [`wPenRampIndex`] (capped at just under +1 and at -1 pixel a step); with no key on that axis it shrinks toward 0 by the table's deceleration. When the D-pad is let go, 3 more steps glide, then both velocities are zeroed. The 8.8 position moves by the velocity, then is held inside the limits of the pen size (Pen_Update_Tbl657C (Japanese ROM)); a stop at a limit leaves the pushed direction in `wEdgeDir` (10 pushes open the pen menu, `Mode10_State03_Draw`)."
+04,63FE,header,Pen_Update,C,"The PAINT pen's motion: runs every frame, every 2nd or every 4th frame for pen speed 0, 1 or 2 (so 0 is the fastest). Each axis has a signed 8.8 velocity: a held direction adds or subtracts the acceleration of `Pen_Update_Tbl6538` [`wPenRampIndex`] (capped at just under +1 and at -1 pixel a step); with no key on that axis it shrinks toward 0 by the table's deceleration. When the D-pad is let go, 3 more steps glide, then both velocities are zeroed. The 8.8 position moves by the velocity, then is held inside the limits of the pen size (`Pen_Update_Tbl6528`); a stop at a limit leaves the pushed direction in `wEdgeDir` (10 pushes open the pen menu, `Mode10_State03_Draw`)."
 04,63FE,step,Pen_Update,C,Speed 2: every 4th frame; speed 1: every 2nd; speed 0: every frame.
 04,6415,step,Pen_Update,C,"B = acceleration, C = deceleration from the ramp table; the held keys."
 04,6439,step,Pen_Update,C,"One axis (X with Left / Right, then Y with Up / Down): Left or Up subtracts (floor -1.0), Right or Down adds (ceiling $00FF), no key decays the speed toward 0 by C, keeping its sign."
@@ -2086,7 +2068,7 @@ bank,addr,place,label,tag,text
 04,64A0,step,Pen_Update,C,"A direction held: the glide counter is set to 3; none: it counts down, then both velocities are cleared."
 04,64C1,step,Pen_Update,C,"Position (8.8) += velocity, X then Y."
 04,64E2,step,Pen_Update,C,"Clamp X and Y between the size's limits (a value from $C0 up is below the minimum, wrapped); a clamp records Left / Up or Right / Down in `wEdgeDir`."
-04,65AA,header,Pen_Draw,C,"While A is held: blits the pen at the cursor (+ the size's offset from Pen_Draw_Tbl6648 (Japanese ROM), + 16) with the pattern and size picked from Pen_Draw_Tbl6650 (Japanese ROM) (16 small pens from TileSet_27_4AB0 (Japanese ROM), 4 large masks); `wDirtyFlag` set; the A sound every 32 frames."
+04,65AA,header,Pen_Draw,C,"While A is held: blits the pen at the cursor (+ the size's offset from `Pen_Draw_Tbl65F4`, + 16) with the pattern and size picked from `Pen_Draw_Tbl65FC` (16 small pens from `TileSet_27_5810`, 4 large masks); `wDirtyFlag` set; the A sound every 32 frames."
 04,65AA,step,Pen_Draw,C,Only while A is held; its sound every 32 frames.
 04,65BC,step,Pen_Draw,C,The drawing has changed. The pen's corner depends on its size; its pixels on size and pattern.
 04,6668,header,PenMenu_SlideOpen,C,PAINT pen menu (mode $10): Sound $12 and window slide.
@@ -2143,19 +2125,19 @@ bank,addr,place,label,tag,text
 04,6B1E,header,Mode09_State04_PageRight,C,"Album edit state 4, the right page: Up / Down choose FRAME or COMMENT; A marks it and goes to the frame edit (state 8) or the comment edit (state $0B); B or Left slide back."
 04,6B24,step,Mode09_State04_PageRight,C,"A, B or the way back, each with its sound."
 04,6B43,step,Mode09_State04_PageRight,C,A: the arrow animation to frame 2 with the marker on FRAME ($9896) or COMMENT ($9996).
-04,6B6E,step,Mode09_State04_PageRight,C,"The slide back, 16 frames (SCX, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM))."
+04,6B6E,step,Mode09_State04_PageRight,C,"The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl30B7`)."
 04,6B84,step,Mode09_State04_PageRight,C,B or the way back: the photo's arrows (state 2).
 04,6B8F,step,Mode09_State04_PageRight,C,"A: the frame edit, or the comment edit when the cursor is on COMMENT."
 04,6BA1,header,Mode09_State05_PageUp,C,"Album edit state 5, the up page: A marks PRINT and opens the print screen of mode $1C for this photo (caller 1, no wild frame, no comment card); B or Down slide back."
 04,6BA4,step,Mode09_State05_PageUp,C,"A, B or the way back, each with its sound."
 04,6BC5,step,Mode09_State05_PageUp,C,A: the arrow animation to frame 2 with the marker at $9808 on PRINT.
-04,6BE5,step,Mode09_State05_PageUp,C,"The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM))."
+04,6BE5,step,Mode09_State05_PageUp,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`)."
 04,6C00,step,Mode09_State05_PageUp,C,B or the way back: the photo's arrows (state 2).
 04,6C0B,step,Mode09_State05_PageUp,C,"A: screen off, the selected photo, caller 1, no layout, frame or extra; the print screen of mode $1C."
 04,6C40,header,Mode09_State06_PageDown,C,"Album edit state 6, the down page: A marks DELETE and opens the YES / NO screen of mode $0F for this photo (caller 1); B or Up slide back."
 04,6C43,step,Mode09_State06_PageDown,C,"A, B or the way back, each with its sound."
 04,6C62,step,Mode09_State06_PageDown,C,A: the arrow animation to frame 2 with the marker on DELETE.
-04,6C84,step,Mode09_State06_PageDown,C,"The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM))."
+04,6C84,step,Mode09_State06_PageDown,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`)."
 04,6C9F,step,Mode09_State06_PageDown,C,B or the way back: the photo's arrows (state 2).
 04,6CAA,step,Mode09_State06_PageDown,C,"A: screen off, the selected photo, caller 1, the message strip 2 and icon 0; the YES / NO screen of mode $0F."
 04,6CDF,header,Mode09_State07_LeaveToShoot,C,"Album edit state 7: screen off, back to the SHOOT parlor (mode $01)."
@@ -2174,7 +2156,6 @@ bank,addr,place,label,tag,text
 04,6E55,step,Slider_Update,C,Timer out: the animated pointer above the photo's place on the bar.
 04,6E80,step,Slider_Update,C,Timer running: the still knob on the bar (photo 30: list $08).
 04,6EA0,header,Slider_DrawBar,C,"The slider bar: sprite list $0D at Y 0, X 8."
-04,6EA9,header,Slider_Input,C,"When the knob is at rest: Left / Right held (the sticky held keys, so every frame while held) set the target one photo back or on, wrapping over 0-29, and the knob is put on it at once, so `Slider_Update`'s step-by-step glide never runs from here. Two tests of A are left without effect: `jr nz` to the next instruction ($6F09) and a `bit` with no branch after it ($6F44); an A-held variant (jump at once, or glide) seems to have been removed (I)."
 04,6EB1,step,Slider_Input,C,A test with no effect: the jump lands on the next instruction.
 04,6EEE,step,Slider_Input,C,A second A test with no branch: the knob always jumps to the target.
 04,6F08,header,Album_DrawPhotoNumber,C,The photo number + 1 as two numeral tiles at $8FA0 (Album B pictures count from 1 again).
@@ -2295,7 +2276,7 @@ bank,addr,place,label,tag,text
 04,7825,header,Mode0A_State06_PageRight,C,"VIEW album state 6, the right page: the same as `Mode09_State04_PageRight` (Up / Down choose FRAME or COMMENT; A marks it and goes to the frame edit or the comment edit; B or Left slide back)."
 04,782B,step,Mode0A_State06_PageRight,C,"A, B or the way back, each with its sound."
 04,784A,step,Mode0A_State06_PageRight,C,A: the arrow animation to frame 2 with the marker on FRAME ($9896) or COMMENT ($9996).
-04,7875,step,Mode0A_State06_PageRight,C,"The slide back, 16 frames (SCX, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM))."
+04,7875,step,Mode0A_State06_PageRight,C,"The slide back, 16 frames (SCX, `Mode09_State03_PageLeft_Tbl30B7`)."
 04,788B,step,Mode0A_State06_PageRight,C,B or the way back: the photo's arrows (state 4).
 04,7896,step,Mode0A_State06_PageRight,C,"A: the frame edit, or the comment edit when the cursor is on COMMENT."
 04,78A8,header,AlbumPage_ReadChoiceB,C,Album edit pages: the keys of the right page (Frame / Comment).
@@ -2309,7 +2290,7 @@ bank,addr,place,label,tag,text
 04,790A,header,Mode0A_State07_PageUp,C,"VIEW album state 7, the up page: A marks PRINT and opens the print screen of mode $1C for this photo (caller 2, no wild frame, no comment card); B or Down slide back. The same as `Mode09_State05_PageUp` but for the caller."
 04,790D,step,Mode0A_State07_PageUp,C,"A, B or the way back, each with its sound."
 04,792C,step,Mode0A_State07_PageUp,C,A: the arrow animation to frame 2 with the marker at $9808 on PRINT.
-04,794E,step,Mode0A_State07_PageUp,C,"The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM))."
+04,794E,step,Mode0A_State07_PageUp,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`)."
 04,7969,step,Mode0A_State07_PageUp,C,B or the way back: the photo's arrows (state 4).
 04,7974,step,Mode0A_State07_PageUp,C,"A: screen off, the photo (`wCopyPhotoIdxA`), caller 2, no layout, frame or extra; the print screen of mode $1C."
 04,79A9,header,AlbumPage_DrawUp,C,"The album's edit pages (modes $09, $0A): Single item page (Print)."
@@ -2320,7 +2301,7 @@ bank,addr,place,label,tag,text
 04,79E0,header,Mode0A_State08_PageDown,C,"VIEW album state 8, the down page: A marks DELETE and opens the YES / NO screen of mode $0F for this photo (caller 2); B or Up slide back. The same as `Mode09_State06_PageDown` but for the caller."
 04,79E3,step,Mode0A_State08_PageDown,C,"A, B or the way back, each with its sound."
 04,7A02,step,Mode0A_State08_PageDown,C,A: the arrow animation to frame 2 with the marker on DELETE.
-04,7A24,step,Mode0A_State08_PageDown,C,"The slide back, 16 frames (SCY and the split line following it, Mode09_State03_PageLeft_Tbl2FB5 (Japanese ROM))."
+04,7A24,step,Mode0A_State08_PageDown,C,"The slide back, 16 frames (SCY and the split line following it, `Mode09_State03_PageLeft_Tbl30B7`)."
 04,7A3F,step,Mode0A_State08_PageDown,C,B or the way back: the photo's arrows (state 4).
 04,7A4A,step,Mode0A_State08_PageDown,C,"A: screen off, the photo, caller 2, the message strip 2 and icon 0; the YES / NO screen of mode $0F."
 04,7A7F,header,AlbumPage_DrawDown,C,"The album's edit pages (modes $09, $0A): Single item page (Delete)."
@@ -2361,7 +2342,7 @@ bank,addr,place,label,tag,text
 04,7CBA,step,Album_DrawSliderNumber,C,"The mark of the album,"
 04,7CC3,step,Album_DrawSliderNumber,C,"the tens,"
 04,7CCA,step,Album_DrawSliderNumber,C,then the units; tiles 2 to 11 are the digits.
-04,7CCD,header,Album_LoadNumeralTileB,C,Copies numeral tile A (32 bytes) of Gfx_26_7E00_Album_LoadNumeralTileB (Japanese ROM) to DE.
+04,7CCD,header,Album_LoadNumeralTileB,C,Copies numeral tile A (32 bytes) of `Gfx_26_7BC0_Album_LoadNumeralTileB` to DE.
 05,4000,header,Mode1F_DjEditor,C,"Mode $1F, D.J. (TRIPY-H), the music editor (PLAY, through Space Fever II's D.J. target): three start menus (source: factory songs, blank or the saved tune; the factory song; the performer, the third the Game Face), the performance screen (live controls of the tune), the three edit pages SOUND I, SOUND II and NOISE (Select cycles them, B goes back to the performance; Start held + A prints the score sheet), and on leaving the save and quit panels. Dispatches on `wState`."
 05,401E,header,Mode1F_State00_TitleInit,C,"D.J. state 0, the title: the Game Face tiles (with a Game Face the performer starts on set 2, the Game Face), the saved tune loaded (with one the source starts on 2, the saved tune), the title music; fade in."
 05,401E,step,Mode1F_State00_TitleInit,C,"Display, palettes, scroll."
@@ -2378,16 +2359,12 @@ bank,addr,place,label,tag,text
 05,40F5,step,DjTitle_ReadSourceKeys,C,"Right: one up, not over the last choice."
 05,40FC,step,DjTitle_ReadSourceKeys,C,"Stored, with the key's sound."
 05,4107,header,DjTitle_DrawMenu1,C,D.J. start menu 1: draws it with its arrows.
-05,4114,header,DjTitle_DrawSourceSprite,C,"D.J. start menu 1: the picture of the tune source at (x $6C, y $30): meta-sprite $58 + 2 x source, its second frame every 4 frames (a two-frame animation)."
-05,412A,header,DjTitle_DrawArrowLeft,C,"D.J. editor (mode $1F), the start menus: Left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1 blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,412A,step,DjTitle_DrawArrowLeft,C,Nothing to the left of choice 0.
 05,4130,step,DjTitle_DrawArrowLeft,C,Beside the choice.
 05,4137,step,DjTitle_DrawArrowLeft,C,"Two pictures, 4 frames each."
-05,4145,header,DjTitle_DrawArrowRight,C,"D.J. editor (mode $1F), the start menus: Right arrow of the tune-source selector: drawn when $D9D5 < 2 at x = $2D (value 0) or $45 (value 1), y = $59, meta $5E + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,4145,step,DjTitle_DrawArrowRight,C,Nothing to the right of choice 2.
 05,414B,step,DjTitle_DrawArrowRight,C,Beside the choice.
 05,4154,step,DjTitle_DrawArrowRight,C,"Two pictures, 4 frames each."
-05,4162,header,DjTitle_DrawPerformer,C,"D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $8E, y $34): meta-sprite $63 + set."
 05,416E,header,Mode1F_State02_MenuSong,C,"D.J. state 2, start menu 2, the factory song (Left / Right, 1-4 shown): A: the performer (state 3); B: back to the source (state 1)."
 05,417A,step,Mode1F_State02_MenuSong,C,A: the performer.
 05,4186,step,Mode1F_State02_MenuSong,C,B: back to the source.
@@ -2396,11 +2373,6 @@ bank,addr,place,label,tag,text
 05,41A4,step,DjTitle_ReadSongKeys,C,"Right: one up, not over 3."
 05,41AB,step,DjTitle_ReadSongKeys,C,"Stored, heard, shown."
 05,41B9,header,DjTitle_DrawMenu2,C,D.J. start menu 2: draws it.
-05,41C9,header,DjTitle_DrawFrame2,C,"D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $58, y $46 / $4E)."
-05,41DA,header,DjTitle_DrawArrowUp2,C,"D.J. editor (mode $1F), the start menus: Up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6 >= 1 at x = $3E, y = $54, meta $6A + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
-05,41F1,header,DjTitle_DrawArrowDown2,C,"D.J. editor (mode $1F), the start menus: Down arrow of the factory-song selector: drawn when $D9D6 < 3 at x = $4E, y = $54, meta $6C + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
-05,4208,header,DjTitle_DrawSourceSprite2,C,"D.J. start menu 2: the source picture, still (meta-sprite $58 + 2 x source)."
-05,4216,header,DjTitle_DrawPerformer2,C,"D.J. start menu 2: the performer of the current set (meta-sprite $63 + set), as on menu 1."
 05,4222,header,DjTitle_DrawSongNumber,C,"D.J. editor (mode $1F), the start menus: Song number as two numeral tiles at $8800."
 05,4222,step,DjTitle_DrawSongNumber,C,Shown from 1.
 05,4228,step,DjTitle_DrawSongNumber,C,"Tens in C, units in A."
@@ -2416,11 +2388,6 @@ bank,addr,place,label,tag,text
 05,42DA,step,DjTitle_ReadPerformerKeys,C,"Right: one up, not over the last choice."
 05,42E1,step,DjTitle_ReadPerformerKeys,C,"Stored, with the key's sound."
 05,42EC,header,DjTitle_DrawMenu3,C,D.J. start menu 3: draws it.
-05,42FC,header,DjTitle_DrawSourceSprite3,C,"D.J. start menu 3: the source picture, still (meta-sprite $58 + 2 x source)."
-05,430A,header,DjTitle_DrawPerformerBlink,I,"D.J. start menu 3: the performer being chosen, blinking: meta-sprite $63 + set and $62 (the empty frame) every other 4 frames."
-05,4321,header,DjTitle_DrawArrowLeft3,C,"D.J. editor (mode $1F), the start menus: Left arrow of the performer-set selector ($D9D3 = 0-2): drawn when $D9D3 >= 1 at x = $1E, y = $8D, meta $66 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
-05,4338,header,DjTitle_DrawArrowRight3,C,"D.J. editor (mode $1F), the start menus: Right arrow of the performer-set selector: drawn when $D9D3 < 2 at x = $42, y = $8D, meta $68 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
-05,434F,header,DjTitle_DrawFrame3,C,"D.J. start menu 3: the song-number frame (meta-sprites $6E, $6F), only when the source is the factory songs (source 0)."
 05,4365,header,Mode1F_State04_PerformanceSetup,C,"D.J. state 4: the performance screen, the three channel indicators, the tempo and level digits."
 05,4365,step,Mode1F_State04_PerformanceSetup,C,"The screen: palettes, the scroll bands, the window at (7, $9C)."
 05,438D,step,Mode1F_State04_PerformanceSetup,C,"Tiles, the window map, the main map, the Game Face, the performer, the performance's variables."
@@ -2492,9 +2459,7 @@ bank,addr,place,label,tag,text
 05,49EB,header,DjEd_StepDownUp,C,D.J. editor (mode $1F): Down / Up step with auto repeat.
 05,49EB,step,DjEd_StepDownUp,C,"Down, down to B."
 05,49FD,step,DjEd_StepDownUp,C,"Up, up to C."
-05,4A0B,header,DjEd_Tick,C,"The tune's clock (nothing while paused): `wTempo` is added to the 16-bit `wTempoAcc` every frame; each time it reaches 900 ($384, subtracted) the three channels' play steps move by `wPerfStepIncrement` (+1, or -1 backwards) and `wTickFlag` is set; each step wraps within its channel's loop length (both ways)."
 05,4A0B,step,DjEd_Tick,C,No tick while paused; tempo added to the 16-bit accumulator.
-05,4A1F,step,DjEd_Tick,C,Below 900: no step. Else 900 subtracted and the three play steps moved by the increment (+1 or -1).
 05,4A35,header,DjEd_ResetCursors,C,D.J. editor (mode $1F): Field cursors to their first fields and steps to 0.
 05,4A35,step,DjEd_ResetCursors,C,"$FF: the previous field, so that each page draws its cursor afresh."
 05,4A40,step,DjEd_ResetCursors,C,The first field of each page.
@@ -2513,7 +2478,7 @@ bank,addr,place,label,tag,text
 05,4AE0,header,DjEd_DrawNoteCursorBlink,C,D.J. editor (mode $1F): Blinking cursor on the note grid (blink table at 4B2E).
 05,4AE0,step,DjEd_DrawNoteCursorBlink,C,"The note's record: Y, then X after the scroll."
 05,4AF6,step,DjEd_DrawNoteCursorBlink,C,D = 0 and E = $25: the two notes with their own picture.
-05,4AF9,header,DjEd_DrawNoteCursor_BlinkTail,C,"D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B2E by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893."
+05,4AF9,header,DjEd_DrawNoteCursor_BlinkTail,C,"D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B2E by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D2B, then advances the blink counter $D892 / phase $D893."
 05,4AF9,step,DjEd_DrawNoteCursor_BlinkTail,C,"4 phases, 2 bytes each: picture and duration. The note itself is compared with D and E."
 05,4B19,step,DjEd_DrawNoteCursor_BlinkTail,C,The duration is over: the next phase.
 05,4B36,header,DjEd_DrawNoteColumn,C,D.J. editor: a column of the note grid.
@@ -2544,19 +2509,19 @@ bank,addr,place,label,tag,text
 05,4D80,step,DjPerf_AnimateControlCursor,C,The control's own animation; controls 1 to 3 are the channels.
 05,4DA0,step,DjPerf_AnimateControlCursor,C,"A muted channel uses the second half of its record, 5 bytes further."
 05,4DBF,step,DjPerf_AnimateControlCursor,C,Animation slot 2.
-05,4DF7,header,DjPerf_UpdatePose,I,"The performer's pose: while the tiles shown (`wPerformerTilesShown`) are below $E9, pose 1, or pose 2 for $DF-$E2; from $E9 the beat accumulator (+ `wTickFlag`, modulo 8) picks the pose from DjPerf_UpdatePose_Tbl4E80 (Japanese ROM) [accumulator / 2]."
+05,4DF7,header,DjPerf_UpdatePose,I,"The performer's pose: while the tiles shown (`wPerformerTilesShown`) are below $E9, pose 1, or pose 2 for $DF-$E2; from $E9 the beat accumulator (+ `wTickFlag`, modulo 8) picks the pose from `DjPerf_UpdatePose_Tbl4E2A` [accumulator / 2]."
 05,4DF7,step,DjPerf_UpdatePose,C,Tiles from $E9 on (a body in two parts): the pose follows the beat.
 05,4E06,step,DjPerf_UpdatePose,C,Tiles $DF-$E2: pose 2.
 05,4E0C,step,DjPerf_UpdatePose,C,Any other: pose 1.
 05,4E12,step,DjPerf_UpdatePose,C,"The beat, modulo 8, two ticks per pose."
-05,4E2E,header,DjPerf_ScrollPerformer,C,Scrolls the performer's bands by pose: `hScxBand1` and `hScyBand2` from DjPerf_ScrollPerformer_Tbl4E97 (Japanese ROM) [pose].
-05,4E47,header,DjPerf_StepBeatPhase,I,"The bounce of the performer: the bounce counter from the pose; script 8 forces frame group 2; else, while the NOISE channel plays, the noise note of the current step (modulo 6, 0 keeping the last) sets the beat phase, and the frame group comes from DjPerf_StepBeatPhase_Tbl4EF8 (Japanese ROM) [2 phase + pose parity]."
+05,4E2E,header,DjPerf_ScrollPerformer,C,Scrolls the performer's bands by pose: `hScxBand1` and `hScyBand2` from `DjPerf_ScrollPerformer_Tbl4E41` [pose].
+05,4E47,header,DjPerf_StepBeatPhase,I,"The bounce of the performer: the bounce counter from the pose; script 8 forces frame group 2; else, while the NOISE channel plays, the noise note of the current step (modulo 6, 0 keeping the last) sets the beat phase, and the frame group comes from `DjPerf_StepBeatPhase_Tbl4EA2` [2 phase + pose parity]."
 05,4E4D,step,DjPerf_StepBeatPhase,C,The bounce counter from the pose.
 05,4E58,step,DjPerf_StepBeatPhase,C,Script 8: frame group 2.
 05,4E67,step,DjPerf_StepBeatPhase,C,"NOISE playing: its note at this step, modulo 6, sets the beat phase (0 keeps the last)."
 05,4E80,step,DjPerf_StepBeatPhase,C,The frame group from the phase and the pose's parity.
-05,4EAE,header,DjPerf_BounceOffset,C,The performer's vertical bounce: `hScyBand1` = bounce counter + DjPerf_BounceOffset_Tbl4F15 (Japanese ROM) [frame group].
-05,4EC2,header,DjPerf_PerformerScript,C,"The performer's animation: a script running (`wPerformerScriptId` 1-8, set by the controls) goes to its case; with none, the performer follows the music: the note of SOUND II's step, or of SOUND I's when SOUND II rests or is off, taken modulo 12 (its place in the octave; a rest gives 12) and with the pose picks from DjPerf_PerformerScript_Tbl4F9E (Japanese ROM) the two tile targets ($E9 + n, $EA + n) that `DjPerf_UpdatePerformerTiles` moves toward."
+05,4EAE,header,DjPerf_BounceOffset,C,The performer's vertical bounce: `hScyBand1` = bounce counter + `DjPerf_BounceOffset_Tbl4EBF` [frame group].
+05,4EC2,header,DjPerf_PerformerScript,C,"The performer's animation: a script running (`wPerformerScriptId` 1-8, set by the controls) goes to its case; with none, the performer follows the music: the note of SOUND II's step, or of SOUND I's when SOUND II rests or is off, taken modulo 12 (its place in the octave; a rest gives 12) and with the pose picks from `DjPerf_PerformerScript_Tbl4F48` the two tile targets ($E9 + n, $EA + n) that `DjPerf_UpdatePerformerTiles` moves toward."
 05,4EC2,step,DjPerf_PerformerScript,C,The speaking icon cleared; a running script goes to its case.
 05,4EF5,step,DjPerf_PerformerScript,C,"No script: the note of SOUND II at its step; when SOUND II is off or rests, SOUND I's; when both rest, 12."
 05,4F21,step,DjPerf_PerformerScript,C,"Note - 1 (notes count from 1), modulo 12."
@@ -2585,7 +2550,7 @@ bank,addr,place,label,tag,text
 05,50DF,step,DjPerf_UpdatePerformerTiles,C,taken after 4 frames at least.
 05,50F4,step,DjPerf_UpdatePerformerTiles,C,Under $E9: one sprite list for the whole body.
 05,510B,step,DjPerf_UpdatePerformerTiles,C,"From $E9: two lists. The performer moves with the background, hence x = $50 - scroll."
-05,5121,header,DjPerf_AnimateSpeakerBlink,C,"The speaker animation of the performance screen: while sound is on and channel 1's volume (NR12) is not 0, the animation of DjPerf_AnimateSpeakerBlink_Tbl51B5 (Japanese ROM), else that of DjPerf_AnimateSpeakerBlink_Tbl51BF (Japanese ROM); switching mirrors the frame (frame = $35 - frame) to keep its phase."
+05,5121,header,DjPerf_AnimateSpeakerBlink,C,"The speaker animation of the performance screen: while sound is on and channel 1's volume (NR12) is not 0, the animation of `DjPerf_AnimateSpeakerBlink_Tbl515F`, else that of `DjPerf_AnimateSpeakerBlink_Tbl5169`; switching mirrors the frame (frame = $35 - frame) to keep its phase."
 05,5121,step,DjPerf_AnimateSpeakerBlink,C,Channel 1 sounds.
 05,512D,step,DjPerf_AnimateSpeakerBlink,C,"It did not before: the frame is mirrored into the other list, so the movement goes on from the same place."
 05,513A,step,DjPerf_AnimateSpeakerBlink,C,The list with sound.
@@ -2616,7 +2581,7 @@ bank,addr,place,label,tag,text
 05,52DC,step,DjPerf_AnimatorDraw,C,"The slot's frame in its animation table (2 bytes: picture, ticks)."
 05,52F6,step,DjPerf_AnimatorDraw,C,A picture below $DD is a meta-sprite at the slot's position; $DD and above asks for performer tiles.
 05,5302,step,DjPerf_AnimatorDraw,C,"Ticks run out: the next frame; at $FF, the loop target and the slot marked done."
-05,5399,header,DjPerf_Input,I,"The performance controls. The control cursor (`wPerfControlCursor` 0-4) moves with Left / Right. With the cursor on 0, Left held plays the tune backwards (step -1). On 4, with Right held, Up / Down shift the pitch (`wPerfPitchShift`, -12 to +12), and a new Right press rewinds the three channels; when Right is let go the shift drifts back to 0 one step a frame. A: a voice from DjPerf_Input_Tbl554D (Japanese ROM) [level], the speaking icon and the performer's script 6. Start: pauses (all channels muted); released after a tap (under 30 frames) while playing, it rewinds and stays stopped; after a hold, or when it was already stopped, it plays again. B: the performer's script 8 (it leads to state 6, the leave). Then the keys of the current control (`DjPerf_Input_Channel1Keys`-`3`, `DjPerf_Input_LevelKeys`)."
+05,5399,header,DjPerf_Input,I,"The performance controls. The control cursor (`wPerfControlCursor` 0-4) moves with Left / Right. With the cursor on 0, Left held plays the tune backwards (step -1). On 4, with Right held, Up / Down shift the pitch (`wPerfPitchShift`, -12 to +12), and a new Right press rewinds the three channels; when Right is let go the shift drifts back to 0 one step a frame. A: a voice from `DjPerf_Input_Tbl54F7` [level], the speaking icon and the performer's script 6. Start: pauses (all channels muted); released after a tap (under 30 frames) while playing, it rewinds and stays stopped; after a hold, or when it was already stopped, it plays again. B: the performer's script 8 (it leads to state 6, the leave). Then the keys of the current control (`DjPerf_Input_Channel1Keys`-`3`, `DjPerf_Input_LevelKeys`)."
 05,5399,step,DjPerf_Input,C,"Step +1, unless control 0 with Left held (backwards); Right let go: the pitch drifts back to 0."
 05,53CD,step,DjPerf_Input,C,"Control 4 with Right held: Up / Down shift the pitch (-12 to +12), a new Right rewinds; else Left / Right move the control cursor."
 05,5421,step,DjPerf_Input,C,"A: the voice of the level, the speaking icon, the performer's script 6."
@@ -2636,7 +2601,7 @@ bank,addr,place,label,tag,text
 05,5598,step,DjPerf_Input_Channel3Keys,C,Up or Down only.
 05,55A8,step,DjPerf_Input_Channel3Keys,C,The new state is shown.
 05,55B1,step,DjPerf_Input_Channel3Keys,C,The performer plays the channel's script if it is free.
-05,55C0,header,DjPerf_Input_LevelKeys,C,"Control 4, the level: Up / Down (with repeat) step `wPerfLevel` 0-8 (`DjEd_StepDownUp`), the digit redrawn; when the key is let go with a new level, the performer plays script 5. The level picks the voice of A (DjPerf_Input_Tbl554D (Japanese ROM))."
+05,55C0,header,DjPerf_Input_LevelKeys,C,"Control 4, the level: Up / Down (with repeat) step `wPerfLevel` 0-8 (`DjEd_StepDownUp`), the digit redrawn; when the key is let go with a new level, the performer plays script 5. The level picks the voice of A (`DjPerf_Input_Tbl54F7`)."
 05,55C0,step,DjPerf_Input_LevelKeys,C,"Up or Down held: the level, 0 to 8."
 05,55D9,step,DjPerf_Input_LevelKeys,C,"Released with a new level: the slider moves,"
 05,55E6,step,DjPerf_Input_LevelKeys,C,and the performer plays script 5 if it is free.
@@ -2658,7 +2623,7 @@ bank,addr,place,label,tag,text
 05,569E,header,DjPerf_DrawTempo,C,"D.J. editor (mode $1F), the performance screen: Tempo digits to VRAM."
 05,56A4,step,DjPerf_DrawTempo,C,"Hundreds in B, tens in C, units in A."
 05,56C2,step,DjPerf_DrawTempo,C,"The three digit tiles: units at $8720, tens at $8710, hundreds at $8700."
-05,56F6,header,DjPerf_ToggleBlink,C,"For an indicator value A: 0-1 as they are; 2 and more blink (the flag at HL flipped each call, showing A or 4); DE = DjPerf_ToggleBlink_Tbl576B (Japanese ROM) + 3 x the shown value."
+05,56F6,header,DjPerf_ToggleBlink,C,"For an indicator value A: 0-1 as they are; 2 and more blink (the flag at HL flipped each call, showing A or 4); DE = `DjPerf_ToggleBlink_Tbl5715` + 3 x the shown value."
 05,56F6,step,DjPerf_ToggleBlink,C,0 and 1: shown as they are.
 05,56FC,step,DjPerf_ToggleBlink,C,A fade: one call in two shows 4 instead.
 05,5709,step,DjPerf_ToggleBlink,C,3 tiles per value.
@@ -2699,7 +2664,6 @@ bank,addr,place,label,tag,text
 05,5870,step,DjEd_DrawVolumeDigits,C,The units.
 05,587A,header,DjEd_DrawEnvPeriodDigit,C,D.J. editor: the envelope period digit.
 05,5888,header,DjEd_DrawLengthDigit,C,D.J. editor: the length digit.
-05,5888,step,DjEd_DrawLengthDigit,C,"BC is a position (Y $2E, X $58), not the address of the routine it equals. 0 is shown as an empty place."
 05,5891,step,DjEd_DrawLengthDigit,C,"The figure, then the mark on the scale, one pixel higher per unit."
 05,58A3,header,DjEd_DrawModDepthDigits,C,D.J. editor: the modulation depth digits.
 05,58A3,step,DjEd_DrawModDepthDigits,C,"The tens, only when there are any."
@@ -2751,7 +2715,7 @@ bank,addr,place,label,tag,text
 05,5B9C,header,DjPrintRow_NsNotes1,C,Score-sheet row: NOISE notes 4-7.
 05,5BA7,header,DjPrintRow_NsNotes2,C,Score-sheet row: NOISE notes 8-11.
 05,5BB2,header,DjPrintRow_NsNotes3,C,Score-sheet row: NOISE notes 12-15; falls into the shared note-row builder.
-05,5BBD,header,DjPrintRow_NsNotes_Build,C,"Shared tail of the score-sheet note rows. In: HL = four notes, DE = their four stereo bytes, C = 0 (SOUND I, SOUND II) or $10 (NOISE). The 20-glyph row template (DjPrintRow_NsNotes3_Tbl5C7E (Japanese ROM)) is copied to `wTextLineSrc` ($C480), then each note fills five glyphs: a rest is glyph $8A; note n gets its name (two glyphs of DjPrintRow_NsNotes3_Tbl5C92 (Japanese ROM) by (n - 1) mod 12) and its octave digit ($23 + (n - 1) / 12). Each note's stereo glyph is $F0 + the byte's bits 0-1 + its bits 4-5 (one more for NOISE) in bits 2-3. Then the row is rendered (`DjPrint_RenderTextRow`)."
+05,5BBD,header,DjPrintRow_NsNotes_Build,C,"Shared tail of the score-sheet note rows. In: HL = four notes, DE = their four stereo bytes, C = 0 (SOUND I, SOUND II) or $10 (NOISE). The 20-glyph row template (`DjPrintRow_NsNotes3_Tbl5C32`) is copied to `wTextLineSrc` ($C480), then each note fills five glyphs: a rest is glyph $8A; note n gets its name (two glyphs of `DjPrintRow_NsNotes3_Tbl5C46` by (n - 1) mod 12) and its octave digit ($23 + (n - 1) / 12). Each note's stereo glyph is $F0 + the byte's bits 0-1 + its bits 4-5 (one more for NOISE) in bits 2-3. Then the row is rendered (`DjPrint_RenderTextRow`)."
 05,5BBD,step,DjPrintRow_NsNotes_Build,C,"The row template, 20 glyphs."
 05,5BCE,step,DjPrintRow_NsNotes_Build,C,"Four notes, 5 glyphs apart: a rest is glyph $8A; a note, its name and octave."
 05,5C08,step,DjPrintRow_NsNotes_Build,C,The stereo glyphs: $F0 OR (byte AND 3) OR ((C + byte) / 4 AND $0C).
@@ -2827,9 +2791,9 @@ bank,addr,place,label,tag,text
 05,5FCE,step,DjPrint_PlotBars4,C,4 levels or more: the bar at the top of the cell.
 05,5FD8,step,DjPrint_PlotBars4,C,3 or more: 4 lines lower.
 05,5FE5,step,DjPrint_PlotBars4,C,"2 or more: the tile below ($140 bytes further, one row of 20 tiles)."
-05,5FF2,step,DjPrint_PlotBars4,C,"1 or more: 4 lines lower. The offset is $148, not the header byte it equals."
+05,5FF2,step,DjPrint_PlotBars4,C,1 or more: 4 lines lower. The offset is $148.
 05,6001,header,DjPrint_PlotBars4B,C,Plots four bars of the wave graph (lower bands).
-05,6001,step,DjPrint_PlotBars4B,C,"4 levels or more: the bar at the bottom of the cell. The offset is $148, not the header byte it equals."
+05,6001,step,DjPrint_PlotBars4B,C,4 levels or more: the bar at the bottom of the cell. The offset is $148.
 05,600F,step,DjPrint_PlotBars4B,C,3 or more: 4 lines higher.
 05,601C,step,DjPrint_PlotBars4B,C,2 or more: the tile above.
 05,6029,step,DjPrint_PlotBars4B,C,1 or more: the top.
@@ -2847,19 +2811,19 @@ bank,addr,place,label,tag,text
 05,6088,step,DjPrint_PutTempo,C,"With hundreds, the tens are always written;"
 05,6094,step,DjPrint_PutTempo,C,"without, only when there are any."
 05,609C,step,DjPrint_PutTempo,C,The units.
-05,60A2,header,DjPrint_RenderTextRow,C,"Expands a 20-character row of print glyph codes (HL) into the band at $C200 (`wBandBuffer`). Each character is two tiles tall, copied from the font (`Gfx_Copy16FromBank10`, tile A): its top tile in the first band row, its bottom tile $140 bytes later in the second. Usually the top is the code and the bottom is code + $10. Exceptions: $20 (space) has bottom $9F; $30 and $5F have top $9F and the code at the bottom; $4F and $9F use the code in both; $F0-$FF take a pair from DjPrint_PutTempo_Tbl61A6 (Japanese ROM) [code AND $0F]. The last step of every row builder."
+05,60A2,header,DjPrint_RenderTextRow,C,"Expands a 20-character row of print glyph codes (HL) into the band at $C200 (`wBandBuffer`). Each character is two tiles tall, copied from the font (`Gfx_Copy16FromBank10`, tile A): its top tile in the first band row, its bottom tile $140 bytes later in the second. Usually the top is the code and the bottom is code + $10. Exceptions: $20 (space) has bottom $9F; $30 and $5F have top $9F and the code at the bottom; $4F and $9F use the code in both; $F0-$FF take a pair from `DjPrint_PutTempo_Tbl615A` [code AND $0F]. The last step of every row builder."
 05,60A7,header,DjPrint_RenderTextRow_CharLoop,C,The per-character loop of `DjPrint_RenderTextRow` (B counts the 20 characters).
 05,60A7,step,DjPrint_RenderTextRow_CharLoop,C,Which case for the character.
 05,60C0,step,DjPrint_RenderTextRow_CharLoop,C,"Usual: the code on top, code + $10 below; back to the next column."
 05,60DC,step,DjPrint_RenderTextRow_CharLoop,C,"Space: $20 on top, $9F below."
 05,60F6,step,DjPrint_RenderTextRow_CharLoop,C,"$30, $5F: $9F on top, the code below."
 05,6112,step,DjPrint_RenderTextRow_CharLoop,C,"$4F, $9F: the code in both."
-05,612C,step,DjPrint_RenderTextRow_CharLoop,C,$F0-$FF: the two tiles of DjPrint_PutTempo_Tbl61A6 (Japanese ROM) [code AND $0F].
+05,612C,step,DjPrint_RenderTextRow_CharLoop,C,$F0-$FF: the two tiles of `DjPrint_PutTempo_Tbl615A` [code AND $0F].
 05,617A,header,DjTitle_LoadPerformerGfx,C,"D.J. editor (mode $1F), the start menus: Toggles the double buffer and loads the performer tiles."
 05,617A,step,DjTitle_LoadPerformerGfx,C,The other of two sets each time.
 05,6183,step,DjTitle_LoadPerformerGfx,C,"Three pictures of the performer, $380 bytes each, taken from a table of far addresses."
 05,61CA,header,DjEd_LoadPerformerTiles8D80,C,D.J. editor: the performer's tiles to $8D80.
-05,61E1,header,Unused_DjEd_LoadPerformerTiles9100,C,"Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and `DjEd_LoadPerformerTiles9480`."
+05,61E1,header,Unused_DjEd_LoadPerformerTiles9100,I,"Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and `DjEd_LoadPerformerTiles9480`."
 05,61F8,header,DjEd_LoadPerformerTiles9480,C,D.J. editor: the performer's tiles to $9480.
 05,620F,header,DjTitle_PickGraphicsBank,C,"D.J. editor (mode $1F), the start menus: Bank for the performer set (hidden Game Face set when present)."
 05,620F,step,DjTitle_PickGraphicsBank,C,Choice 2 is the Game Face;
@@ -3213,7 +3177,7 @@ bank,addr,place,label,tag,text
 05,75B4,step,Ball_MenuInput,C,The value of the row; the last one is row + 1.
 05,75CC,step,Ball_MenuInput,C,"Left was one down, Right is one up."
 05,75D2,step,Ball_MenuInput,C,Stored and heard.
-05,75DB,header,Ball_MenuDrawCursor,C,"The menu cursor (meta-sprite $8E) at the place of row r, choice v from Ball_MenuDrawCursor_Tbl762B (Japanese ROM) [3 r + v], shown 8 frames of 16."
+05,75DB,header,Ball_MenuDrawCursor,C,"The menu cursor (meta-sprite $8E) at the place of row r, choice v from `Ball_MenuDrawCursor_Tbl7602` [3 r + v], shown 8 frames of 16."
 05,75DB,step,Ball_MenuDrawCursor,C,Three places per row; shown 8 frames in 16.
 05,760E,header,Ball_MenuAnimate,C,BALL menu: the animations.
 05,7615,header,Ball_MenuAnimB,C,BALL menu: animation B.
@@ -3239,14 +3203,12 @@ bank,addr,place,label,tag,text
 05,776F,step,Mode20_State02_GameSetup,C,"The best score, the tiles, the two maps, the juggler."
 05,77AB,step,Mode20_State02_GameSetup,C,The raster split at line $27.
 05,77C2,step,Mode20_State02_GameSetup,C,"The LCD on, the scores."
-05,77D3,header,Mode20_State03_GameStart,C,"BALL state 3, a new game: the chosen music (Mode20_State03_GameStart_Tbl781B (Japanese ROM)), the game reset, score 0, the face's first pose; fade in; state 4."
+05,77D3,header,Mode20_State03_GameStart,C,"BALL state 3, a new game: the chosen music (`Mode20_State03_GameStart_Tbl77F2`), the game reset, score 0, the face's first pose; fade in; state 4."
 05,77F6,header,Mode20_State04_Play,C,"BALL state 4, one frame of the game: the balls step (`Ball_StepObjects`), the juggler moves (`Ball_PlayerInput`), animation, scroll bands, the balls drawn, the catches (`Ball_Collide`). Start: 10 frames, music off, the pause (state 7)."
 05,77F6,step,Mode20_State04_Play,C,"One frame: balls first, then the juggler, then the catches."
 05,7811,step,Mode20_State04_Play,C,Start: the pause.
-05,7830,header,Mode20_State05_PlayDemo,C,"BALL state 5, the demo after a game over: the same frame with the autopilot's keys (`Ball_DemoInput`); any key starts a new game (state 3)."
 05,7830,step,Mode20_State05_PlayDemo,C,The real keys are kept aside: the demo writes its own.
 05,7836,step,Mode20_State05_PlayDemo,C,One frame of the game.
-05,7851,step,Mode20_State05_PlayDemo,C,A real key: a new game.
 05,786E,header,Mode20_State06_GameOver,C,"BALL state 6, game over: the palettes blink (6 flips), then the game-over music and the face's last pose; after a 120-frame time-out any key goes to the result screen (state 9); left alone, 8 x 256 frames later, the demo (state 5) with a fresh game."
 05,786E,step,Mode20_State06_GameOver,C,The game goes on being drawn.
 05,7877,step,Mode20_State06_GameOver,C,Each count that ends inverts the palettes.
@@ -3283,7 +3245,7 @@ bank,addr,place,label,tag,text
 05,7A86,header,Ball_PoseScroll,C,BALL: scrolls the pose band.
 05,7A86,step,Ball_PoseScroll,C,"The background map holds the juggler in each place and pose: scroll X picks the place,"
 05,7A93,step,Ball_PoseScroll,C,scroll Y the pose.
-05,7AA7,header,Ball_StepObjects,C,"The balls' clock: a 16-bit speed from the score is added to `wBallSpeedAcc`; on a carry one ball moves (round robin `wBallNextIndex`, its tick sound $20 + ball). The speed: score 0-4 the first entry of Ball_StepObjects_Tbl7B6D (Japanese ROM), then Ball_StepObjects_Tbl7B6F (Japanese ROM) [10 x hundreds + tens] up to entry 39 (score 399), and from 400 on, entry 40 + tens digit, so the speed comes back each hundred. The ball steps by its direction; reaching -1 or the end of its arc (8, 10, 12, Ball_StepObjects_Tbl7BD3 (Japanese ROM)) is a fall: game over (best score stored, blink and time-outs set)."
+05,7AA7,header,Ball_StepObjects,C,"The balls' clock: a 16-bit speed from the score is added to `wBallSpeedAcc`; on a carry one ball moves (round robin `wBallNextIndex`, its tick sound $20 + ball). The speed: score 0-4 the first entry of `Ball_StepObjects_Tbl7B55`, then `Ball_StepObjects_Tbl7B57` [10 x hundreds + tens] up to entry 39 (score 399), and from 400 on, entry 40 + tens digit, so the speed comes back each hundred. The ball steps by its direction; reaching -1 or the end of its arc (8, 10, 12, `Ball_StepObjects_Tbl7BBB`) is a fall: game over (best score stored, blink and time-outs set)."
 05,7AA7,step,Ball_StepObjects,C,"The speed word: from the score (BCD), see the header."
 05,7ADF,step,Ball_StepObjects,C,"Add it to the accumulator; no carry, no step this frame."
 05,7AEF,step,Ball_StepObjects,C,A step: the tick sound of the ball that moves; a fallen ball (step -1 or the end of its arc) does not move.
@@ -3325,8 +3287,8 @@ bank,addr,place,label,tag,text
 05,7E9D,step,Ball_LoadCharacterGfx,C,The other of two sets each time.
 05,7EA6,step,Ball_LoadCharacterGfx,C,"Three pictures of the performer, $380 bytes each, taken from a table of far addresses."
 05,7EED,header,Ball_LoadGfx8D80,C,BALL: graphics to $8D80.
-05,7F04,header,Unused_Ball_LoadGfx9100,C,"Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`."
-05,7F1B,header,Unused_Ball_LoadGfx9480,C,"Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`."
+05,7F04,header,Unused_Ball_LoadGfx9100,I,"Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`."
+05,7F1B,header,Unused_Ball_LoadGfx9480,I,"Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`."
 05,7F32,header,Ball_PickGfxBank,C,BALL: the bank of the character's graphics.
 05,7F32,step,Ball_PickGfxBank,C,Choice 2 is the Game Face;
 05,7F41,step,Ball_PickGfxBank,C,"without one, the choice alternates between the two others."
@@ -3432,7 +3394,6 @@ bank,addr,place,label,tag,text
 06,4802,header,Mode16_DrawPanoramaHint,C,"The two blinking hint sprites of the PANORAMA page at (x $68, y $60 / $68): meta-sprites $47 or $48 by bit 3 of `hFrameCounter`."
 06,4802,step,Mode16_DrawPanoramaHint,C,"First picture for 8 frames, on both rows,"
 06,4819,step,Mode16_DrawPanoramaHint,C,then the second.
-06,482A,header,Mode16_DrawPanoramaToggles,C,"The two toggles of the PANORAMA page (meta-sprite $35 or $36 each), and every other 8 frames the arrow of the current row's toggle, at the right ($44, x $80) when it is set, at the left ($43, x $38) when clear."
 06,482A,step,Mode16_DrawPanoramaToggles,C,One sign per row.
 06,4844,step,Mode16_DrawPanoramaToggles,C,"8 frames in 16: the arrow of the current row,"
 06,4857,step,Mode16_DrawPanoramaToggles,C,"to the right,"
@@ -3469,10 +3430,8 @@ bank,addr,place,label,tag,text
 06,4B6A,header,Mode16_BuildList0,C,Option list builder: nothing to build.
 06,4B6B,header,Mode16_BuildList2,C,Option list builder: two rows.
 06,4B6E,step,Mode16_BuildList2,C,2 steps 2 frames apart: the same rows of 8 tiles from the page's map drawn one map row higher each time (the block slides up).
-06,4BB0,step,Mode16_BuildList2,C,Then the bottom rows at $9980.
 06,4BBF,header,Mode16_BuildList4,C,Option list builder: four rows.
 06,4BC2,step,Mode16_BuildList4,C,4 steps 2 frames apart: the same rows of 8 tiles from the page's map drawn one map row higher each time (the block slides up).
-06,4C04,step,Mode16_BuildList4,C,Then the bottom rows at $9980.
 06,4C13,header,Mode16_BuildList6,C,Option list builder: six rows.
 06,4C16,step,Mode16_BuildList6,C,6 steps 2 frames apart: the same rows of 8 tiles from the page's map drawn one map row higher each time (the block slides up).
 06,4C76,header,Mode16_DrawCaptionBlink,C,The blinking caption sprite.
@@ -3496,7 +3455,7 @@ bank,addr,place,label,tag,text
 06,4E2F,header,Compose_DrawLayoutBlink,C,COMPOSE: the blinking layout.
 06,4E34,header,Compose_DrawLayoutCursor,C,COMPOSE: the layout cursor.
 06,4E34,step,Compose_DrawLayoutCursor,C,"3-byte records: Y, X, picture."
-06,4E51,header,Mode17_State02_Split_Cursor,C,"Compose state 2, SPLIT: the D-pad moves over the 2 x 2 quarters (`wCompose4Cursor`: bit 0 bottom, bit 1 right); Down from a bottom quarter goes to the MAKE button (state 7), Up from a top one back to the layout choice; A: the picker of that quarter (states 3-6, Mode17_State02_Split_Cursor_Tbl4ED9 (Japanese ROM)); B: leave."
+06,4E51,header,Mode17_State02_Split_Cursor,C,"Compose state 2, SPLIT: the D-pad moves over the 2 x 2 quarters (`wCompose4Cursor`: bit 0 bottom, bit 1 right); Down from a bottom quarter goes to the MAKE button (state 7), Up from a top one back to the layout choice; A: the picker of that quarter (states 3-6, `Mode17_State02_Split_Cursor_Tbl4EC8`); B: leave."
 06,4E51,step,Mode17_State02_Split_Cursor,C,DOWN from a lower quarter: MAKE.
 06,4E6E,step,Mode17_State02_Split_Cursor,C,UP from an upper quarter: the choice of the layout.
 06,4E88,step,Mode17_State02_Split_Cursor,C,The cursor on the four quarters.
@@ -3630,7 +3589,7 @@ bank,addr,place,label,tag,text
 06,574E,step,Compose_StepPhoto,C,"Up: the next one; past the last, 0."
 06,575D,step,Compose_StepPhoto,C,"Down: the one before; below 0, the last."
 06,576B,header,Compose_DrawPhotoCursor,C,COMPOSE: the photo cursor.
-06,577C,header,Compose_BuildFusion,C,"FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionLoadRows`) averaged pixel by pixel (`Compose_FusionMerge`) and copied to its VRAM row (Compose_BuildFusion_Tbl57B5 (Japanese ROM))."
+06,577C,header,Compose_BuildFusion,C,"FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionLoadRows`) averaged pixel by pixel (`Compose_FusionMerge`) and copied to its VRAM row (`Compose_BuildFusion_Tbl57A4`)."
 06,577C,step,Compose_BuildFusion,C,14 rows of tiles.
 06,577F,step,Compose_BuildFusion,C,The same row of both pictures.
 06,5786,step,Compose_BuildFusion,C,"Averaged, then sent to its row in VRAM."
@@ -3718,10 +3677,10 @@ bank,addr,place,label,tag,text
 06,5C7A,header,Mode18_DrawArrows,C,"The two arrow sprites: list $5A at Y $34, X $70 and $5B at Y $6C, X $70."
 06,5C8B,header,Mode18_LoadAllThumbs,C,"The thumbnails of the four slots (`Mode18_LoadThumb`), skipping those with bit 7 set."
 06,5C90,step,Mode18_LoadAllThumbs,C,An empty slot ($FF) is skipped.
-06,5CA1,header,Mode18_LoadThumb,C,"The thumbnail of slot C (0-3), photo [HL], into its tile area. The destination comes from Mode18_LoadThumb_Tbl5D44 (Japanese ROM) (orientation `wOpt3ToggleB` x 4 + slot). The source is the photo's thumbnail in SRAM (offset $E00 of its slot, `Photo_GetSramAddress_Far`) or, for an empty slot ($FF), a placeholder from Mode18_LoadThumb_Tbl5D54 (Japanese ROM) (address and bank, 3 bytes per orientation and slot). The thumbnail is 32 x 28 pixels, so the copy is $C8 bytes (12 tiles and the top half of the 13th), then the top halves of the last three tiles: the bottom four lines of the last tile row are never copied."
-06,5CA1,step,Mode18_LoadThumb,C,The destination: entry orientation x 4 + slot of Mode18_LoadThumb_Tbl5D44 (Japanese ROM).
+06,5CA1,header,Mode18_LoadThumb,C,"The thumbnail of slot C (0-3), photo [HL], into its tile area. The destination comes from `Mode18_LoadThumb_Tbl5D33` (orientation `wOpt3ToggleB` x 4 + slot). The source is the photo's thumbnail in SRAM (offset $E00 of its slot, `Photo_GetSramAddress_Far`) or, for an empty slot ($FF), a placeholder from `Mode18_LoadThumb_Tbl5D43` (address and bank, 3 bytes per orientation and slot). The thumbnail is 32 x 28 pixels, so the copy is $C8 bytes (12 tiles and the top half of the 13th), then the top halves of the last three tiles: the bottom four lines of the last tile row are never copied."
+06,5CA1,step,Mode18_LoadThumb,C,The destination: entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D33`.
 06,5CBB,step,Mode18_LoadThumb,C,"A photo: its SRAM bank and address, + $E00 (the thumbnail)."
-06,5CD0,step,Mode18_LoadThumb,C,"An empty slot: the placeholder's address and bank, entry orientation x 4 + slot of Mode18_LoadThumb_Tbl5D54 (Japanese ROM)."
+06,5CD0,step,Mode18_LoadThumb,C,"An empty slot: the placeholder's address and bank, entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D43`."
 06,5CEA,step,Mode18_LoadThumb,C,"$C8 bytes, then three times: skip 8 bytes on both sides (the bottom half of a tile), copy 8 (the top half of the next)."
 06,5D5B,header,Mode18_DrawSlotNumber,C,"The photo number of the slot (A): a stock picture mark (photos 30 and up, counted from 1 again) at $8C20, tens at $8C50, units at $8C60; for an empty slot ($FF) the three tiles blank."
 06,5D5B,step,Mode18_DrawSlotNumber,C,An empty slot: three blank tiles.
@@ -3761,7 +3720,6 @@ bank,addr,place,label,tag,text
 06,61C1,step,Shoot_DrawShotsLeft,C,The digit of the tens.
 06,61DA,header,Shoot_DrawOptionPanel,C,Live view: draws the option panel.
 06,6217,header,Shoot_RestoreViewScreen,C,Puts the live-view tile map (24:7960) back on the background after the options.
-06,6257,step,Shoot_DrawBrightnessMark,C,"The CONTRAST mark (sprite list $35): X = ((row - 1) x 200 + 16) / 32 + $25, Y = $8A."
 06,629A,header,Shoot_DrawVariantIcon,C,"Live view: the icon of the effect, for the variants >= 11."
 06,629A,step,Shoot_DrawVariantIcon,C,Variants below 11 have no icon.
 06,62A0,step,Shoot_DrawVariantIcon,C,"6 bytes per variant: a mask, then up to three places."
@@ -3774,7 +3732,7 @@ bank,addr,place,label,tag,text
 06,631B,step,Shoot_DrawBurstIcon,C,Only the two panoramas have one.
 06,6327,step,Shoot_DrawBurstIcon,C,Variant $13.
 06,6330,step,Shoot_DrawBurstIcon,C,Variant $14.
-06,6339,header,Mode14_State02_SaveQuestion,C,"Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawSaveQuestionJitter`): A saves it through Mode14_State02_SaveQuestion_JumpTbl6388 (Japanese ROM) by variant (up to $12 `Shoot_SavePhoto`, a photo; $13 / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from Mode14_State02_Shutter)."
+06,6339,header,Mode14_State02_SaveQuestion,C,"Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawSaveQuestionJitter`): A saves it through `Mode14_State02_SaveQuestion_JumpTbl638C` by variant (up to $12 `Shoot_SavePhoto`, a photo; $13 / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it (the self-timer is reset) and returns to the live view. The shutter itself is in state 1."
 06,6342,step,Mode14_State02_SaveQuestion,C,A: keep the shot.
 06,634D,step,Mode14_State02_SaveQuestion,C,"The table entry: $12 and below, $13, $14."
 06,6369,step,Mode14_State02_SaveQuestion,C,B: drop it.
@@ -3899,7 +3857,7 @@ bank,addr,place,label,tag,text
 06,6AC6,step,Shoot_Options_DrawCursorD,C,The picture of this step.
 06,6AD6,step,Shoot_Options_DrawCursorD,C,Its time is over: the next step.
 06,6AE5,step,Shoot_Options_DrawCursorD,C,At rest (step 0) the clock does not run.
-06,6B29,header,Mode14_State09_LeaveByVariant,C,"Shooting state 9: leaves by Mode14_State09_LeaveByVariant_Tbl6B4A (Japanese ROM) [variant]: plain to the parlor (mode $01), self-timer and interval back to their settings (mode $15 states 1 / 5), every MAGIC variant to the MAGIC menu (mode $16 state 1)."
+06,6B29,header,Mode14_State09_LeaveByVariant,C,"Shooting state 9: leaves by `Mode14_State09_LeaveByVariant_Tbl6B4E` [variant]: plain to the parlor (mode $01), self-timer and interval back to their settings (mode $15 states 1 / 5), every MAGIC variant to the MAGIC menu (mode $16 state 1)."
 06,6B29,step,Mode14_State09_LeaveByVariant,C,"Two bytes per variant: the mode, then the state."
 06,6B7A,header,Shoot_LoadBurstIcons,C,Loads the burst icon tiles.
 06,6B7A,step,Shoot_LoadBurstIcons,C,No shot yet: four empty boxes.
@@ -3955,7 +3913,7 @@ bank,addr,place,label,tag,text
 06,71A2,header,Shoot_SetCaptureMode,C,Sets the capture mode of the live view for the variant.
 06,71A2,step,Shoot_SetCaptureMode,C,"C: the last phase of the variant (1, 2 or 3)."
 06,71CF,step,Shoot_SetCaptureMode,C,The plain variants have a single phase.
-06,71D0,header,Unused_Shoot_TimerKeys,C,"Never run (no caller): keys of a timer screen of the shooting, with the shutter sound."
+06,71D0,header,Unused_Shoot_TimerKeys,I,"Never run (no caller): keys of a timer screen of the shooting, with the shutter sound."
 06,71D0,step,Unused_Shoot_TimerKeys,C,"Every 15 vertical blanks,"
 06,71DE,step,Unused_Shoot_TimerKeys,C,the next of four phases.
 06,71E8,step,Unused_Shoot_TimerKeys,C,"The multi-shot keys, used from here on by `Shoot_SetCaptureMode`: B, one phase back."
@@ -3972,7 +3930,7 @@ bank,addr,place,label,tag,text
 06,72A1,step,Mode14_State0C_Reinit,C,The picture buffer and its VRAM tiles cleared.
 06,72C5,step,Mode14_State0C_Reinit,C,The live view's tiles and map.
 06,735C,step,Mode14_State0C_Reinit,C,"The burst icons, the effect's tiles; the split at line $54, screen on, fade in, the live view."
-06,7393,header,Shoot_CallVariantHandler,C,"Shot variant x 4 + phase gives an effect number (Shoot_CallVariantHandler_Tbl60DB (Japanese ROM)), then jumps through the table at 06:73B3 by that number: the effect regions of the live picture."
+06,7393,header,Shoot_CallVariantHandler,C,"Shot variant x 4 + phase gives an effect number (`Shoot_CallVariantHandler_Tbl60DE`), then jumps through the table at 06:73B3 by that number: the effect regions of the live picture."
 06,7393,step,Shoot_CallVariantHandler,C,"Four phases per variant: the effect number, then its routine."
 06,73F3,header,Shoot_FxRegion00,C,"Effect region entry $00 of the live picture: sets HL and A, then runs the region routine."
 06,73FB,header,Shoot_FxRegion01,C,"Effect region entry $01: sets HL and A, then runs the region routine."
@@ -4048,7 +4006,7 @@ bank,addr,place,label,tag,text
 07,42D8,step,Link_DrawAnimators,C,"Animator 1 at (X $33, Y $53), its frame and tick kept."
 07,42EE,step,Link_DrawAnimators,C,"Animator 2 at ($6D, $52)."
 07,42FC,step,Link_DrawAnimators,C,Animators 3 and 4 at the same two places.
-07,4329,header,Link_DrawAnimatorSlot,C,"One animator: E = frame, D = tick. Frame record (3 bytes of `Link_DrawAnimatorSlot_Tbl4354`): up to two sprite lists of OamPtrTbl_B01_5D47 (Japanese ROM) (0 = none) and the frame's duration; then the next record, or after a $FF byte the frame it names (a loop)."
+07,4329,header,Link_DrawAnimatorSlot,C,"One animator: E = frame, D = tick. Frame record (3 bytes of `Link_DrawAnimatorSlot_Tbl4354`): up to two sprite lists of `OamPtrTbl_B01_5D2B` (0 = none) and the frame's duration; then the next record, or after a $FF byte the frame it names (a loop)."
 07,4329,step,Link_DrawAnimatorSlot,C,Up to two sprite lists for this frame.
 07,433F,step,Link_DrawAnimatorSlot,C,Has the frame lasted long enough?
 07,4344,step,Link_DrawAnimatorSlot,C,"The next record, or the one named after an $FF."
@@ -4064,7 +4022,6 @@ bank,addr,place,label,tag,text
 07,44BD,header,Mode0E_State05_InitiatorConfirmSend,C,Exchange state 5 (initiator that sends): the dialog; A: on to the transfer (state 6); B: back to the picker (state 2).
 07,44C6,step,Mode0E_State05_InitiatorConfirmSend,C,A: on to the transfer.
 07,44DE,step,Mode0E_State05_InitiatorConfirmSend,C,B: another photo.
-07,44F4,header,Mode0E_State06_ExchangeSetup,C,"Exchange state 6 (initiator): the transfer screen (tiles of bank $15, maps of bank $24, the window below the screen), its music, the deadline `wLinkTimeout` = 512 frames; the command for photo `wPhotoIndex` (`Link_QueueCommand`). Sender: ready at once, state 8. Receiver: state 7."
 07,44F4,step,Mode0E_State06_ExchangeSetup,C,Display; bars and lamps at their start.
 07,4505,step,Mode0E_State06_ExchangeSetup,C,Tiles and maps.
 07,4546,step,Mode0E_State06_ExchangeSetup,C,Music; the deadline is $0200 = 512 frames.
@@ -4134,9 +4091,7 @@ bank,addr,place,label,tag,text
 07,491D,step,Unused_Link_FlickerLamp3,C,The level rises by 9 (capped at $FF).
 07,4932,step,Unused_Link_FlickerLamp3,C,"Past the threshold: the level drops by $23, the threshold by 10-13 at random, and the lamp is drawn."
 07,4956,step,Unused_Link_FlickerLamp3,C,Not drawn: the threshold rises by 8 (capped at $80).
-07,4988,header,Link_DrawProgressBars,C,"The two bars of the transfer screen: X moves 1 pixel a frame (left to right, or back for `wLinkBarDir` 1), two sprite lists ($A8 / $A9) at Y $24 and $54, the second mirrored; a 56-frame cycle, with BGP inverted and the window at Y $50 except for 8 frames of each cycle in direction 0."
 07,4988,step,Link_DrawProgressBars,C,"X one pixel a frame, right or back by the direction."
-07,4995,step,Link_DrawProgressBars,C,"A 56-frame cycle; its first 8 frames in direction 0: normal palette, window hidden, no bars."
 07,49D4,header,Counters_IncReceivedBySender,C,"The owner statistics (SRAM, docs §3): + 1 (BCD, stops at 99) to the photos received from a male owner if bit 0 of the sender's sex and blood byte `wLinkPeerGenderBlood` is set, to those from a female owner if bit 1 is set."
 07,49D4,step,Counters_IncReceivedBySender,C,The first counter: bit 0 of the sender's byte.
 07,49EA,step,Counters_IncReceivedBySender,C,It stops at 99.
@@ -4152,17 +4107,17 @@ bank,addr,place,label,tag,text
 07,4A72,step,Link_DrawAbortJitter,C,The lower half.
 07,4A88,header,Link_TimeoutTick,C,"The deadline of the waiting states (docs §14.7: a deadline, not re-armed by progress): `wLinkTimeout` - 1, Z when it reaches 0; returns through `Far_Call_Return`."
 07,4A97,header,Counters_IncTransferred,C,"The owner statistics (SRAM, docs §3): photos transferred + 1 (BCD, 2 bytes, saturating); both the sender and the receiver count."
-07,4AB6,header,Link_ShowScreenA,C,"The sender's end screen after a photo has gone (tiles of bank $1C, map Map_26_5340_Link_ShowScreenA (Japanese ROM)), until a key is pressed."
+07,4AB6,header,Link_ShowScreenA,C,"The sender's end screen after a photo has gone (tiles of bank $1C, map `Map_26_5100_Link_ShowScreenA`), until a key is pressed."
 07,4AB6,step,Link_ShowScreenA,C,"Display, palettes, scroll."
 07,4ACA,step,Link_ShowScreenA,C,Tiles and map.
 07,4B0E,step,Link_ShowScreenA,C,Any key.
-07,4B1B,header,Link_ShowScreenB,C,"The receiver's end screen after a photo has arrived (the same tiles, map Map_26_6540_Link_ShowScreenB (Japanese ROM)), until a key is pressed."
+07,4B1B,header,Link_ShowScreenB,C,"The receiver's end screen after a photo has arrived (the same tiles, map `Map_26_6300_Link_ShowScreenB`), until a key is pressed."
 07,4B1B,step,Link_ShowScreenB,C,"Display, palettes, scroll."
 07,4B2F,step,Link_ShowScreenB,C,Tiles and map.
 07,4B73,step,Link_ShowScreenB,C,Any key.
-07,4B80,header,Unused_Link_LoadTiles,C,Never run (no caller): loads the tile set `Gfx_24_57E0_Cam_CalibScreenTiles` and writes hex bytes with it (a debug display of the link code).
-07,4B9A,header,Unused_Link_WriteHexByte,C,Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
-07,4BA1,header,Unused_Link_WriteHexNibble,C,Never run: writes one hex digit.
+07,4B80,header,Unused_Link_LoadTiles,I,Never run (no caller): loads the tile set `Gfx_24_57E0_Cam_CalibScreenTiles` and writes hex bytes with it (a debug display of the link code).
+07,4B9A,header,Unused_Link_WriteHexByte,I,Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
+07,4BA1,header,Unused_Link_WriteHexNibble,I,Never run: writes one hex digit.
 07,4BA7,header,Unused_Link_SumSlotBuffer,I,"Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and `wUnusedLinkBufXor` (shown by `Unused_Link_LoadTiles`): a check of a transferred photo, left from development."
 07,4BB0,step,Unused_Link_SumSlotBuffer,C,D: the sum. E: the XOR.
 07,4BBC,step,Unused_Link_SumSlotBuffer,C,Kept for the debug screen.
@@ -4186,9 +4141,9 @@ bank,addr,place,label,tag,text
 07,4D22,step,LinkPick_Substate2_Exit,C,B: out at once.
 07,4D2F,step,LinkPick_Substate2_Exit,C,"A: the cursor closes on the photo, 4 pictures of 9 frames."
 07,4D46,step,LinkPick_Substate2_Exit,C,Then out.
-07,4D53,header,LinkPick_DrawCursor,C,The cursor: sprite list $0F + `wCursorSpriteVar` of `OamPtrTbl_B01_4000` at the position of `wPhotoIndex` AND 7 in LinkPick_DrawCursor_Tbl4DB0 (Japanese ROM).
+07,4D53,header,LinkPick_DrawCursor,C,The cursor: sprite list $0F + `wCursorSpriteVar` of `OamPtrTbl_B01_4000` at the position of `wPhotoIndex` AND 7 in `LinkPick_DrawCursor_Tbl4D6D`.
 07,4D53,step,LinkPick_DrawCursor,C,One of the 8 places of the page.
-07,4D7D,header,LinkPick_Navigate,C,"D-pad in the picker: the next position from LinkPick_Navigate_Tbl4E5D (Japanese ROM) (row `wPhotoIndex`, column Left / Right / Up / Down); $FF: no move. Bit 7 set: a page turn, bit 6 forward (`LinkPick_PageTurnNext`) or back (`LinkPick_PageTurnPrev`), the new page asked for first on a receiver. The thumbnail under the old position is put back, the one under the new position flashed enlarged (4 frames), unless there is no photo there."
+07,4D7D,header,LinkPick_Navigate,C,"D-pad in the picker: the next position from `LinkPick_Navigate_Tbl4E1A` (row `wPhotoIndex`, column Left / Right / Up / Down); $FF: no move. Bit 7 set: a page turn, bit 6 forward (`LinkPick_PageTurnNext`) or back (`LinkPick_PageTurnPrev`), the new page asked for first on a receiver. The thumbnail under the old position is put back, the one under the new position flashed enlarged (4 frames), unless there is no photo there."
 07,4D7D,step,LinkPick_Navigate,C,The direction's entry for the current place in the neighbour table (4 per place); $FF: no move.
 07,4D9B,step,LinkPick_Navigate,C,Leaving a photo: the cursor's flash frame and its small thumbnail put back.
 07,4DBE,step,LinkPick_Navigate,C,"Bit 7 of the target: a page turn, forward with bit 6, else back."
@@ -4208,9 +4163,9 @@ bank,addr,place,label,tag,text
 07,4F1F,step,LinkPick_LoadPageThumbs,C,No (30 and 31): blank.
 07,4F2A,step,LinkPick_LoadPageThumbs,C,Yes: the empty frame.
 07,4F37,step,LinkPick_LoadPageThumbs,C,"A photo: its thumbnail, from the buffer."
-07,4F48,header,LinkPick_LoadMessageStrip,C,"The message strip `wMsgStripSel` (entry of LinkPick_LoadMessageStrip_Gfx4FAA (Japanese ROM)) to $8800, $280 bytes."
+07,4F48,header,LinkPick_LoadMessageStrip,C,"The message strip `wMsgStripSel` (entry of `LinkPick_LoadMessageStrip_Gfx4F67`) to $8800, $280 bytes."
 07,4F48,step,LinkPick_LoadMessageStrip,C,"3-byte records: address, bank."
-07,4F94,header,LinkPick_LoadIcon,C,"The icon `wIconSel` (entry of LinkPick_LoadIcon_Gfx4FF6 (Japanese ROM)) to $8B00, $100 bytes."
+07,4F94,header,LinkPick_LoadIcon,C,"The icon `wIconSel` (entry of `LinkPick_LoadIcon_Gfx4FB3`) to $8B00, $100 bytes."
 07,4F94,step,LinkPick_LoadIcon,C,"3-byte records: address, bank."
 07,4FC8,header,LinkPick_LoadPhotoIndex,C,"A = `wPhotoIndex`, then `LinkPick_PageTilesRight`: the page tabs for the current page."
 07,4FCB,header,LinkPick_PageTilesRight,C,"Page tab tiles for the page of A at $8DE0-$8DFF: one from `Gfx_13_5830_PhotoPicker_LoadPageTabsFor` by A AND $18, one from `Gfx_13_5800_Mode0F_State00_Init` by A AND $20."
@@ -4232,7 +4187,6 @@ bank,addr,place,label,tag,text
 07,5104,step,LinkPick_PageTurnPrev,C,The flat page again.
 07,5114,header,LinkPick_NoPhotoHere,C,Carry when `wPhotoIndex` >= `wLinkPickCount` (no photo at the cursor).
 07,511D,header,LinkPick_ThumbBufferAddress,C,"HL = $C000 + (A AND 7) x $100, A = 0 (WRAM): the thumbnail of A in the buffer of the current page, which the link fills on a receiver."
-07,5126,header,LinkPick_RequestRemotePage,C,"The page of photo A: a sender loads it from its own album (`Album_LoadThumbPage_Far`); a receiver asks the peer ($80 + A / 8, `Link_QueuePageRequest`) and waits frame by frame for `wLnkHalfDone` with a deadline of 180 frames (docs §14.10: real cameras answer 2.2-5.8 frames before it); at the deadline, state $12 (result screen; no message is set here)."
 07,512D,step,LinkPick_RequestRemotePage,C,This camera sends: the page is in its own album.
 07,5139,step,LinkPick_RequestRemotePage,C,It receives: the page number is A / 8.
 07,5143,step,LinkPick_RequestRemotePage,C,"The request, with a deadline of 180 frames."
@@ -4255,7 +4209,7 @@ bank,addr,place,label,tag,text
 07,52A9,step,ViewMenu_ReadChoice,C,Left: choice 0. Right: choice 1.
 07,52B8,step,ViewMenu_ReadChoice,C,A sound only on a change.
 07,52C6,step,ViewMenu_ReadChoice,C,The speed of the face: a mask on the frame counter.
-07,52DD,header,ViewMenu_DrawCursor,C,"The cursor at the choice's position (ViewMenu_DrawCursor_Tbl5340 (Japanese ROM)), one of 4 frames every 8 frames."
+07,52DD,header,ViewMenu_DrawCursor,C,"The cursor at the choice's position (`ViewMenu_DrawCursor_Tbl5302`), one of 4 frames every 8 frames."
 07,52DD,step,ViewMenu_DrawCursor,C,The place of the choice; one picture every 8 frames.
 07,530A,header,ViewMenu_DrawCursorOnce,C,"VIEW menu: the cursor, once, when leaving."
 07,530A,step,ViewMenu_DrawCursorOnce,C,The chosen cursor.
@@ -4472,7 +4426,7 @@ bank,addr,place,label,tag,text
 07,6349,step,SpaceFever_MoveEnemies,C,The wave has not started yet.
 07,6352,step,SpaceFever_MoveEnemies,C,Twice the speed is added to the place on the path.
 07,636A,step,SpaceFever_MoveEnemies,C,The enemy goes there; the next one.
-07,6374,header,SpaceFever_MoveEnemy,C,"Enemy DE on its path (points from BC, 2 bytes each): at or past its path end its bit (SpaceFever_MoveEnemy_Tbl641C (Japanese ROM)) is set in `wShootFinishedMask`; while alive (state 0) its x, y = the path point at its position + its base x, y, x mirrored ($50 - x) when `wShootPathMirror` has bit 7."
+07,6374,header,SpaceFever_MoveEnemy,C,"Enemy DE on its path (points from BC, 2 bytes each): at or past its path end its bit (`SpaceFever_MoveEnemy_Tbl63DE`) is set in `wShootFinishedMask`; while alive (state 0) its x, y = the path point at its position + its base x, y, x mirrored ($50 - x) when `wShootPathMirror` has bit 7."
 07,6374,step,SpaceFever_MoveEnemy,C,At or past the path's end: the enemy's bit into `wShootFinishedMask`.
 07,638C,step,SpaceFever_MoveEnemy,C,Alive only: the path point at its position (2 bytes from BC).
 07,63A9,step,SpaceFever_MoveEnemy,C,"x, y = point + base."
@@ -4582,7 +4536,7 @@ bank,addr,place,label,tag,text
 07,693E,step,SpaceFever_CopyBossTiles,C,The last 8 tiles are alone: a cleared tile takes the other place.
 07,6951,header,SpaceFever_ClearVramBlock,C,Space Fever II: clears a block of VRAM.
 07,695E,header,SaveDialog_Far,C,"The save dialog (bank 7), a far call from the editors (PAINT, STAMP, hot spots): the target in `wSaveTargetPhoto`, what to store in `wSaveDialogWhat` (bit 0 the picture, bit 1 the hot spots). Two windows (BGB): SAVE, 「セーブしますか？」 (save? A yes, B no: A stores), then EXIT, 「おわりますか？」 (quit?), whose answer goes to `wSaveDialogResult` (A: 0, the caller leaves; B: $FF, back to editing). A target of $1E or more skips the SAVE window. Substates in `wSubstate`."
-07,696E,header,SaveDialog_Substate0_Init,C,"Save dialog substate 0: a target of $1E or more goes straight to the EXIT window (substate 3); otherwise the SAVE window (`Gfx_21_65C0_SaveDialog_Substate0_Init`, Map_27_7090_SaveDialog_Substate0_Init (Japanese ROM): 「セーブしますか？」, A yes / B no) slides in (substate 1)."
+07,696E,header,SaveDialog_Substate0_Init,C,"Save dialog substate 0: a target of $1E or more goes straight to the EXIT window (substate 3); otherwise the SAVE window (`Gfx_21_65C0_SaveDialog_Substate0_Init`, `Map_27_74B0_SaveDialog_Substate0_Init`: 「セーブしますか？」, A yes / B no) slides in (substate 1)."
 07,6975,step,SaveDialog_Substate0_Init,C,A stock picture cannot be saved over: only EXIT.
 07,697D,step,SaveDialog_Substate0_Init,C,"Tiles and map of the SAVE window, then it slides in."
 07,69AA,header,SaveDialog_Substate1_WaitKey,C,The save dialog: waits for A or B.
@@ -4592,7 +4546,7 @@ bank,addr,place,label,tag,text
 07,6A1D,step,SaveDialog_StoreEditedPhoto,C,Into the photo it came from.
 07,6A2C,step,SaveDialog_StoreEditedPhoto,C,From SHUTTERBUG: into the Game Face.
 07,6A36,step,SaveDialog_StoreEditedPhoto,C,The hotspots have changed too.
-07,6A4A,header,SaveDialog_Substate3_ExitInit,C,"Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`, `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB). The old name said album full: the window is the quit question, shown after every SAVE window too."
+07,6A4A,header,SaveDialog_Substate3_ExitInit,C,"Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`, `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB)."
 07,6A77,header,SaveDialog_Substate4_WaitKey,C,Save dialog substate 4: waits for A or B on the EXIT window.
 07,6A9A,header,SaveDialog_Substate5_Finish,C,"Save dialog substate 5: the EXIT window slides out; `wSaveDialogResult` = 0 for A (quit), $FF for B (go on editing); the caller's next state."
 07,6AB3,header,SaveDialog_SlideOut,C,The save dialog (bank 7): Window moves down with the WY delta table; sound $12.
@@ -4602,7 +4556,7 @@ bank,addr,place,label,tag,text
 07,6ACE,step,SaveDialog_SlideIn,C,"36 steps from the table, one a frame."
 07,6ADA,step,SaveDialog_SlideIn,C,One step taken from the window's Y.
 07,6AE9,header,Mode0D_SlideShow,C,"Mode $0D, the slide show (SHOW > SLIDE SHOW): a hub screen with two wandering figures; Select opens the options (Up: BGM or P.VOICE, Down: random or in order), A plays, B leaves to the SHOW menu. The play shows a photo every `wPlayInterval` frames (60 at the start; Up held shortens it, Down held lengthens it, 1-250), Left / Right turn the direction in order mode, A or B ends it; with no photo, a result-screen message. Dispatches on `wState`."
-07,6B05,header,Mode0D_State00_Init,C,"Slide show state 0: the hub: SCY $10, the two figures' animation state cleared and their start positions from Mode0D_State00_Init_Gfx6BB3 (Japanese ROM) (x, y pairs; not graphics), tiles from bank $14, the map `Map_24_4840_Mode0D_State00_Init`, the hub music; fade in; state 1."
+07,6B05,header,Mode0D_State00_Init,C,"Slide show state 0: the hub: SCY $10, the two figures' animation state cleared and their start positions from `Mode0D_State00_Init_Gfx6B99` (x, y pairs; not graphics), tiles from bank $14, the map `Map_24_4840_Mode0D_State00_Init`, the hub music; fade in; state 1."
 07,6B05,step,Mode0D_State00_Init,C,"The palettes for the fade, the scroll."
 07,6B1D,step,Mode0D_State00_Init,C,The animation of both figures from the start.
 07,6B26,step,Mode0D_State00_Init,C,Their places.
@@ -4661,11 +4615,9 @@ bank,addr,place,label,tag,text
 07,6FDD,header,SlideOptB_DrawValue,C,Slide-show option B: the value.
 07,6FDD,step,SlideOptB_DrawValue,C,The place by the value; the pictures alternate with the frame counter.
 07,7000,header,Mode0D_State05_FadeOutHub,C,Slide show state 5: screen off; B: back to the SHOW menu (mode $0B); A: on to the play (state 6).
-07,701D,header,Mode0D_State06_PlayInit,C,"Slide show state 6: no photo: the message state (9). Else the photo screen (map Map_27_4470_Mode0D_State06_PlayInit (Japanese ROM)), the first photo (0 in order, a random one otherwise), interval and countdown 60, direction +1, the STAT split at line $54, the play music for BGM or none for P.VOICE, fade in."
+07,701D,header,Mode0D_State06_PlayInit,C,"Slide show state 6: no photo: the message state (9). Else the photo screen (map `Map_27_5070_Mode21_State00_Init`), the first photo (0 in order, a random one otherwise), interval and countdown 60, direction +1, the STAT split at line $54, the play music for BGM or none for P.VOICE, fade in."
 07,706D,step,Mode0D_State06_PlayInit,C,"The interval, the direction and the first photo."
-07,70D7,header,Mode0D_State07_Play,C,"Slide show state 7: when the countdown runs out, the next photo (`SlidePlay_ShowNext`) and a new countdown of `wPlayInterval`; the keys (`SlidePlay_ReadKeys`); A or B: state 8."
 07,70D7,step,Mode0D_State07_Play,C,Is it time for the next photo?
-07,70E4,step,Mode0D_State07_Play,C,The keys. A or B: out.
 07,70F4,header,Mode0D_State08_PlayExit,C,"Slide show state 8: screen off, the STAT split off, back to the hub (state 0): A and B lead to the same state, so the test of A has no effect."
 07,7117,header,Mode0D_State09_NoPhotosMessage,C,"Slide show state 9, no photo in the album: result message 5, then the result screen."
 07,7125,header,Mode0D_State0A_ResultScreen,C,Slide show state $0A: the shared result screen (far call to bank 9).
@@ -4682,7 +4634,7 @@ bank,addr,place,label,tag,text
 07,718E,step,SlidePlay_ReadKeys,C,"Up: faster, down to 1 frame."
 07,719E,step,SlidePlay_ReadKeys,C,"Down: slower, up to 250 frames."
 07,71AA,header,Mode00_MainMenu,C,"Mode $00, the main menu, two pages. Upper: VIEW (left), SHOOT (right), PLAY (below). Lower, in a diamond: LINK (top), DOODLE (left), SPECIAL (right), EDIT (bottom). Select turns the page; A opens the item (`MainMenu_ItemModeTbl`); on the upper page B goes to the title scenes and Start to the owner screens. Dispatches on `wState`."
-07,71C0,header,Mode00_State00_Init,C,"Main menu state 0: a new owner ID if there is none (`Owner_GenerateId_Far`), the icon and base tiles and the background of the page of `wMenuItem`, LCD on, fade in, the menu music; then the state of the item last chosen (Mode00_State00_Init_Tbl7259 (Japanese ROM))."
+07,71C0,header,Mode00_State00_Init,C,"Main menu state 0: a new owner ID if there is none (`Owner_GenerateId_Far`), the icon and base tiles and the background of the page of `wMenuItem`, LCD on, fade in, the menu music; then the state of the item last chosen (`Mode00_State00_Init_Tbl7270`)."
 07,71C0,step,Mode00_State00_Init,C,"Display, palettes, scroll."
 07,71DB,step,Mode00_State00_Init,C,A new camera has no owner ID yet: it gets one here.
 07,71E9,step,Mode00_State00_Init,C,Tiles and map.
@@ -4897,13 +4849,13 @@ bank,addr,place,label,tag,text
 08,47BC,header,Mode1C_State0C_FadeToWildPicker,C,"Print-one state $0C: screen off, STAT split off, substate 0; the wild-frame picker next."
 08,47D5,header,Mode1C_State0D_WildFramePicker,C,Print-one state $0D: the wild-frame picker (`WildFramePicker_Far`).
 08,47E0,header,Mode1C_State0E_AfterWildFrame,C,"Print-one state $0E: wild frame on (`wPrintLayoutFlag`), the print screen again."
-08,47ED,header,Mode1C_DrawPrintScreen,C,"Back from the options (states 4, 5): the map Map_27_4472_Mode1C_DrawOptionScreen (Japanese ROM) to $9800, the tiles at $8F00, and the frame again (the photo's border, or the wild frame)."
+08,47ED,header,Mode1C_DrawPrintScreen,C,"Back from the options (states 4, 5): the map `Map_27_5072_Mode21_State00_Init` to $9800, the tiles at $8F00, and the frame again (the photo's border, or the wild frame)."
 08,47ED,step,Mode1C_DrawPrintScreen,C,The map and its tiles.
 08,4820,step,Mode1C_DrawPrintScreen,C,A border: which one is it?
 08,4826,step,Mode1C_DrawPrintScreen,C,"The first time, the photo's own. 18, no border, becomes border 0."
 08,4843,step,Mode1C_DrawPrintScreen,C,Its map.
 08,484E,step,Mode1C_DrawPrintScreen,C,A wild frame.
-08,4859,header,Mode1C_DrawOptionScreen,C,"Opening the options (state 3): the map Map_27_4472_Mode1C_DrawOptionScreen (Japanese ROM), the option tiles at $8B00 and $87E0, then the print screen's map `Map_24_6BA0_Mode1C_State02_ShowPrintScreen` over the same $2C0 bytes at $9800 (the last copy is the one that stays)."
+08,4859,header,Mode1C_DrawOptionScreen,C,"Opening the options (state 3): the map `Map_27_5072_Mode21_State00_Init`, the option tiles at $8B00 and $87E0, then the print screen's map `Map_24_6BA0_Mode1C_State02_ShowPrintScreen` over the same $2C0 bytes at $9800 (the last copy is the one that stays)."
 08,48D1,header,Mode1E_PrintOption,C,"Mode $1E, the multi-photo print of the PRINT menu (docs §17): page 1 the margin, page 2 the selection of photos (a 30-photo bitmap), page 3 the confirmation, then one print job per selected photo. Dispatches on `wState`."
 08,48E1,header,Mode1E_State00_Init,C,"Multi-print state 0: cursor on photo 0, the counters loaded, the screen (tiles of bank $18, map of bank $26), its music; the thumbnail and number of the photo under the cursor, the margin digit, the selected count, the 15 selection cells, the page sprites; fade in."
 08,48E1,step,Mode1E_State00_Init,C,"Display, palettes, scroll, photo 0."
@@ -5075,7 +5027,7 @@ bank,addr,place,label,tag,text
 08,5457,step,WildFrame_LoadForPrintJob,C,"The frame's own data, 3 bytes per entry."
 08,546F,step,WildFrame_LoadForPrintJob,C,One entry: address and bank; the next is 2 KB further.
 08,547B,step,WildFrame_LoadForPrintJob,C,Past the end of the bank: the start of the next one.
-08,5486,header,WildFrame_LoadForPrintScreen,C,"The print screen's reduced view of the wild frame (LCD off): $440 + $C0 bytes from offset $3C0 of the frame to $8900, the map Map_26_60C0_WildFrame_LoadForPrintScreen (Japanese ROM) at $9840."
+08,5486,header,WildFrame_LoadForPrintScreen,C,"The print screen's reduced view of the wild frame (LCD off): $440 + $C0 bytes from offset $3C0 of the frame to $8900, the map `Map_26_5E80_WildFrame_LoadForPrintScreen` at $9840."
 08,5486,step,WildFrame_LoadForPrintScreen,C,"The frame's own data, from its line of 60 tiles on."
 08,54A6,step,WildFrame_LoadForPrintScreen,C,"The rest, then the map."
 08,54BD,header,Wild_MemCopyAdvance,C,"`Mem_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank."
@@ -5084,7 +5036,6 @@ bank,addr,place,label,tag,text
 08,54EB,step,WildFrame_LoadForOptionScreen,C,"The rest, then the map."
 08,5502,header,Wild_VramCopyAdvance,C,"`Vram_CopyFromBank`, then if the source passed $7FFF: back to $4000 of the next bank."
 08,7288,header,Mode19_TitleScreens,C,"Mode $19, the copyright screens and the title animation (at power-on, and from the main menu with B). Draws a random number every frame (`Rng_Next`) before dispatching on `wState`."
-08,7299,header,Mode19_State00_CopyrightScreens,C,"Title state 0 (power-on): the title map `Map_3F_7280_Mode19_State00_CopyrightScreens` to VRAM, from which `Title_BuildAnimScript` reads the title script, then the copyright screen over it (88 frames, fade to black); if the CoroCoro tag is in SRAM (`Title_CheckCoroTag`), `wCoroFlag` = 1, 30 Album B pictures instead of 24, and a second copyright screen (docs §16.5)."
 08,7299,step,Mode19_State00_CopyrightScreens,C,Display and scroll.
 08,72A7,step,Mode19_State00_CopyrightScreens,C,No CoroCoro unlock yet: 24 stock pictures.
 08,72B0,step,Mode19_State00_CopyrightScreens,C,The title map goes to VRAM only to read the script from it.
@@ -5174,7 +5125,6 @@ bank,addr,place,label,tag,text
 09,41AB,step,ScrollEngine_SubA_ScanRowTypes,C,The display row + 1; at 16 the write row set and substate 1.
 09,41BF,header,ScrollEngine_ScanRowType,C,Scroll engine: the type of one row.
 09,41C0,step,ScrollEngine_ScanRowType,C,Type 1 and 2 rows mark their place on screen with tile $FF; other rows count in D.
-09,41ED,step,ScrollEngine_ScanRowType,C,Type 1: counted from the bottom ($10 - the display row).
 09,41FF,header,ScrollEngine_DrawRowUp1,C,The scroll engine (the staff roll of the credits): BG row $9800 + 32 * ((C012-1) and $1F).
 09,41FF,step,ScrollEngine_DrawRowUp1,C,One row higher.
 09,4206,step,ScrollEngine_DrawRowUp1,C,"Its place in the map, and its text."
@@ -5216,7 +5166,7 @@ bank,addr,place,label,tag,text
 09,4478,header,CommentEditor_DrawCaret,C,"Draws the caret under character `wCmtCursor` of the comment (9 to a line: x = 8 column + $48, y from line), shown 12 frames of 16."
 09,4478,step,CommentEditor_DrawCaret,C,9 characters per line.
 09,4486,step,CommentEditor_DrawCaret,C,8 pixels per column; hidden 4 frames out of 16.
-09,449E,header,CommentEditor_DrawGridCursor,C,"Draws the grid cursor, blinking every 8 frames: on a control (`wCmtCtrl` 1-3) or on the grid cell (5 columns, two rows shown: the row on screen comes from `wCmtGridRow`), its position from CommentEditor_DrawGridCursor_Tbl44DB (Japanese ROM)."
+09,449E,header,CommentEditor_DrawGridCursor,C,"Draws the grid cursor, blinking every 8 frames: on a control (`wCmtCtrl` 1-3) or on the grid cell (5 columns, two rows shown: the row on screen comes from `wCmtGridRow`), its position from `CommentEditor_DrawGridCursor_Tbl44DF`."
 09,449E,step,CommentEditor_DrawGridCursor,C,On a button.
 09,44A7,step,CommentEditor_DrawGridCursor,C,"On the grid: column in A, row in C."
 09,44B5,step,CommentEditor_DrawGridCursor,C,On the lower of the two rows shown.
@@ -5290,7 +5240,7 @@ bank,addr,place,label,tag,text
 09,4953,header,Mode08_State01_PlanetMap,C,"Owner screens state 1: Left / Right over the four planets (`UserMap_ReadKeys`), their sprites; A, B or Start: state 2."
 09,4953,step,Mode08_State01_PlanetMap,C,The keys and the sprites.
 09,495E,step,Mode08_State01_PlanetMap,C,"A, B or Start, kept for the next state."
-09,4978,header,Mode08_State02_PlanetOpen,C,"Owner screens state 2: B or Start: the map scrolls out and the main menu follows. A: the planet's state from Mode08_State02_PlanetOpen_Tbl49CB (Japanese ROM): the owner card (3; the editor, state 6, when the owner name is still empty), the record (state $0C), the high scores (state $0F), the credits (state $12)."
+09,4978,header,Mode08_State02_PlanetOpen,C,"Owner screens state 2: B or Start: the map scrolls out and the main menu follows. A: the planet's state from `Mode08_State02_PlanetOpen_Tbl49D1`: the owner card (3; the editor, state 6, when the owner name is still empty), the record (state $0C), the high scores (state $0F), the credits (state $12)."
 09,497F,step,Mode08_State02_PlanetOpen,C,B or Start: the map scrolls out.
 09,4989,step,Mode08_State02_PlanetOpen,C,B was pressed meanwhile: the map again.
 09,498F,step,Mode08_State02_PlanetOpen,C,The main menu.
@@ -5333,7 +5283,6 @@ bank,addr,place,label,tag,text
 09,4CD4,header,Mode08_State10_HiScoreWait,C,Owner screens state $10: A or B: state $11.
 09,4CDE,header,Mode08_State11_HiScoreLeave,C,"Owner screens state $11: screen off, the map (state 0)."
 09,4CEA,header,Mode08_CreditsAbort,C,"Fades out, back to state 0."
-09,4CF2,header,Mode08_State12_CreditsEntry,C,"Owner screens state $12, the credits planet: with the RUN! RUN! RUN! record `wBestRun` at $7799 or more (displayed 22:00 or better, docs §15.2), the staff credits (`Mode08_CreditsReal`); else only the dancing man with a jingle (state $17)."
 09,4CF2,step,Mode08_State12_CreditsEntry,C,The record of the race opens the real credits.
 09,4D0E,step,Mode08_State12_CreditsEntry,C,Too slow: the dancing man alone.
 09,4D1D,step,Mode08_State12_CreditsEntry,C,His animation from the start.
@@ -5354,7 +5303,6 @@ bank,addr,place,label,tag,text
 09,50D2,step,Mode08_State16_CreditsScroll,C,"The figure's frame timer; on a new frame, its tiles into the free buffer."
 09,5126,step,Mode08_State16_CreditsScroll,C,"The figure from the buffer just filled; at the roll's end, fade and the next state."
 09,51C3,header,Mode08_State17_CreditsWaitA,C,Owner screens state $16: A goes on.
-09,51D3,header,Mode08_State18_CreditsDancingMan,C,Owner screens state $17: the dancing man.
 09,51DD,step,Mode08_State18_CreditsDancingMan,C,Each of the 4 frames lasts its own count of frames (byte 3 of its record).
 09,5202,step,Mode08_State18_CreditsDancingMan,C,A new frame: its $470 bytes of tiles to $9000; each full cycle counted.
 09,5223,step,Mode08_State18_CreditsDancingMan,C,After 10 cycles the next dance.
@@ -5430,12 +5378,11 @@ bank,addr,place,label,tag,text
 09,559B,step,OwnerCard_LoadNameGlyphs,C,9 characters.
 09,55B4,header,OwnerCard_LoadNameGlyphsB,C,"The 9 characters of `wOwnerName` as glyph tiles at `$9580`, from the sheet `Sheet_MiscellaneousStampsJpn_2A_4000`."
 09,55B4,step,OwnerCard_LoadNameGlyphsB,C,9 characters.
-09,55CD,header,OwnerCard_DrawGender,C,"The sex field of the card: cell pair `$9911` / `$9931` gets tile n and n + 1, n from OwnerCard_DrawGender_Map5509 (Japanese ROM) [bits 0-1 of `wOwnerGenderBlood`] ($AA the unset placeholder, $A6, $A8)."
+09,55CD,header,OwnerCard_DrawGender,C,"The sex field of the card: cell pair `$9911` / `$9931` gets tile n and n + 1, n from `OwnerCard_DrawGender_Map55E8` [bits 0-1 of `wOwnerGenderBlood`] ($AA the unset placeholder, $A6, $A8)."
 09,55CD,step,OwnerCard_DrawGender,C,The upper half of the sign.
 09,55E0,step,OwnerCard_DrawGender,C,The lower half.
 09,55EB,header,OwnerCard_LoadGenderTiles,C,The 2 tiles of the sex (bits 0-1 of `wOwnerGenderBlood`) from `Gfx_20_64C0_OwnerCard_LoadGenderTiles` to `$96A0`.
 09,55EB,step,OwnerCard_LoadGenderTiles,C,2 tiles per value.
-09,5607,header,OwnerCard_DrawBirthDate,C,"The birth date on the card: year (2 bytes, 4 digits) at `$9967`, month at `$996C`, day at `$996F`, each as tall digits or the placeholder (`OwnerCard_DrawBirthNumber`)."
 09,5607,step,OwnerCard_DrawBirthDate,C,The year.
 09,5612,step,OwnerCard_DrawBirthDate,C,The month.
 09,561D,step,OwnerCard_DrawBirthDate,C,The day.
@@ -5446,19 +5393,19 @@ bank,addr,place,label,tag,text
 09,566C,header,OwnerCard_LoadBirthNumberTiles,C,"Loads the tiles of B bytes at HL (two digits a byte, 32 bytes a digit) to DE; all 0: 2 B copies of the placeholder `Src_20_6660_OwnerCard_LoadBirthNumberTiles`."
 09,566C,step,OwnerCard_LoadBirthNumberTiles,C,Is every byte 0?
 09,567A,step,OwnerCard_LoadBirthNumberTiles,C,"Yes: a dash for each digit, two per byte."
-09,568D,header,Unused_OwnerCard_DrawBloodType,C,"The blood-type field: cells `$9972` / `$9992` get the pair of OwnerCard_DrawBloodType_Map55CD (Japanese ROM) [bits 2-4 of `wOwnerGenderBlood`] (one letter tile under a blank, or two letters for the last type)."
+09,568D,header,Unused_OwnerCard_DrawBloodType,C,"The blood-type field: cells `$9972` / `$9992` get the pair of `OwnerCard_DrawBloodType_Map56AC` [bits 2-4 of `wOwnerGenderBlood`] (one letter tile under a blank, or two letters for the last type)."
 09,568D,step,Unused_OwnerCard_DrawBloodType,C,The upper cell.
 09,56A3,step,Unused_OwnerCard_DrawBloodType,C,The lower one.
 09,56B6,header,OwnerCard_LoadBloodTiles,C,The 4 tiles (64 bytes) of the blood type (bits 2-4 of `wOwnerGenderBlood`) from `Gfx_20_6680_OwnerCard_LoadBloodTiles` to `$97C0`.
 09,56B6,step,OwnerCard_LoadBloodTiles,C,4 tiles per value.
 09,56DC,header,OwnerCard_LoadBirthNumberTiles_NonZero,C,"Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_LoadDigitPairTiles`)."
-09,56E4,header,OwnerCard_LoadDigitPairTiles,C,"Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, nothing of the blood type)."
+09,56E4,header,OwnerCard_LoadDigitPairTiles,C,"Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called for the birth date's digit tiles."
 09,56F7,header,OwnerCard_LoadDigitTiles,C,Copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both give the first glyph) from `Src_20_6520_OwnerCard_LoadDigitTiles` to DE.
 09,56F7,step,OwnerCard_LoadDigitTiles,C,"The digit is stored plus 1; 0 means ""not set""."
 09,56FB,step,OwnerCard_LoadDigitTiles,C,2 tiles per digit.
 09,5711,header,OwnerCard_DrawNumber_NonZero,C,"Draws the B bytes at HL as tall digits at DE, two a byte (`OwnerCard_DrawDigitPair`); shared by `OwnerCard_DrawDigits` and `OwnerCard_DrawBirthNumber`."
 09,5719,header,OwnerCard_DrawDigitPair,C,"Draws the two digit nibbles of A (high, then low) on the map at DE through `OwnerCard_DrawDigit`."
-09,572C,header,OwnerCard_DrawDigit,C,"Writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE + 32, tile n and n + 1 with n from OwnerCard_DrawDigit_Tbl566A (Japanese ROM) ($92-$A4, then $AA the placeholder); DE + 1."
+09,572C,header,OwnerCard_DrawDigit,C,"Writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE + 32, tile n and n + 1 with n from `OwnerCard_DrawDigit_Tbl5749` ($92-$A4, then $AA the placeholder); DE + 1."
 09,572C,step,OwnerCard_DrawDigit,C,"The digit is stored plus 1; 0 means ""not set""."
 09,5732,step,OwnerCard_DrawDigit,C,The upper half.
 09,573F,step,OwnerCard_DrawDigit,C,The lower half.
@@ -5485,9 +5432,6 @@ bank,addr,place,label,tag,text
 09,5BFC,step,Kb_NavigateGeneric,C,The key's place in the grid: row and column in one byte.
 09,5C14,step,Kb_NavigateGeneric,C,"The column first, then the row."
 09,5C1D,step,Kb_NavigateGeneric,C,Which key is there? A sound only if it is another one.
-09,5C32,header,Kb_NavigateVertical,C,"On-screen keyboard of the owner card editor (mode $08): Grid step up / down: A = row, E = last row; $FFA3 bit 6 (Up newly pressed) decrements unless the row is 0, bit 7 (Down) increments unless the row is E; returns the new row in A (C)."
-09,5C39,step,Kb_NavigateVertical,C,Up: stops at the first row.
-09,5C44,step,Kb_NavigateVertical,C,Down: stops at the last row.
 09,5C4C,header,Kb_NavigateHorizontal,C,"On-screen keyboard of the owner card editor (mode $08): Grid step left / right: A = column, D = step limits of the row (high nibble = left step, low nibble = right step); $FFA3 bit 5 (Left) subtracts the high nibble, bit 4 (Right) adds the low nibble; returns A (C)."
 09,5C53,step,Kb_NavigateHorizontal,C,"Left: some keys are wider, the step comes from the table."
 09,5C60,step,Kb_NavigateHorizontal,C,Right: the same.
@@ -5498,8 +5442,8 @@ bank,addr,place,label,tag,text
 09,5CDF,header,Kb_Page0_Press_CursorLeft,C,"On-screen keyboard of the owner card editor (mode $08): Keys $41-$43 of the name page: name cursor $DA3B - 1 (sfx 4), nothing at 0."
 09,5CF0,header,Kb_Page0_Press_GlyphSetA,C,"On-screen keyboard of the owner card editor (mode $08): Keys $44-$46: glyph set A ($DA41 = 1, $DA3D = 0, Kb_LoadGlyphSetA, sfx $38)."
 09,5D04,header,Kb_Page0_Press_GlyphSetB,C,"On-screen keyboard of the owner card editor (mode $08): Keys $47-$49: glyph set B ($DA42 = 1, $DA3D = 1, Kb_LoadGlyphSetB, sfx $38)."
-09,5D21,header,Unused_Kb_Page0_Press_Dakuten,C,"On-screen keyboard of the owner card editor (mode $08): Key $30 with a kana set: HL = Kb_DakutenMapTbl, then Kb_ApplyMarkTable."
-09,5D37,header,Unused_Kb_Page0_Press_Handakuten,C,"On-screen keyboard of the owner card editor (mode $08): Key $31 with a kana set: HL = Kb_HandakutenMapTbl, then Kb_ApplyMarkTable."
+09,5D21,header,Unused_Kb_Page0_Press_Dakuten,C,"On-screen keyboard of the owner card editor (mode $08): Key $30 with a kana set: HL = Kb_DakutenMapTbl, then Unused_Kb_ApplyMarkTable."
+09,5D37,header,Unused_Kb_Page0_Press_Handakuten,C,"On-screen keyboard of the owner card editor (mode $08): Key $31 with a kana set: HL = Kb_HandakutenMapTbl, then Unused_Kb_ApplyMarkTable."
 09,5D44,header,Unused_Kb_ApplyMarkTable,C,"On-screen keyboard of the owner card editor (mode $08): HL = dakuten or handakuten map: looks for the last typed character (this place or the previous one) in the map ranges, replaces it, writes it with Kb_WriteNameChar and advances the cursor."
 09,5D45,step,Unused_Kb_ApplyMarkTable,C,"The character at the cursor, or the one before it when this place is empty."
 09,5D60,step,Unused_Kb_ApplyMarkTable,C,"The map's ranges {first, count, replacement}: a character inside one becomes its marked form."
@@ -5535,7 +5479,7 @@ bank,addr,place,label,tag,text
 09,5F7B,header,Kb_Page3_PressBloodType_Confirm,C,"On-screen keyboard of the owner card editor (mode $08): Keys $0C and up: sfx $16, 10-frame wait, state + 1 (the owner form is done)."
 09,5F8D,header,Kb_BackspaceOnB,C,"On-screen keyboard of the owner card editor (mode $08): B (newly pressed, $FFA2 bit 1) moves the name cursor $DA3B back by one unless it is 0: backspace without erasing (C)."
 09,5F9C,header,Kb_BlinkBackground,C,On-screen keyboard of the owner card editor (mode $08): Every 4th frame ($FFC8 & 3 = 0) xor $3C into the BGP shadow $FFB0: the blinking palette of the keyboard background (C).
-09,5FA8,header,Kb_WriteNameChar,C,On-screen keyboard of the owner card editor (mode $08): Owner_name[kb_cursor].
+09,5FA8,header,Kb_WriteNameChar,C,On-screen keyboard of the owner card editor (mode $08): wOwnerName[kb_cursor].
 09,5FA8,step,Kb_WriteNameChar,C,The character; 32 bytes of tiles per place.
 09,5FD5,header,Boot_EraseAllPrompt_Far,C,Start+Select at power-on: A erases; B boots (README 16.18).
 09,5FD5,step,Boot_EraseAllPrompt_Far,C,The sensor's registers: a capture may still be running.
@@ -5549,13 +5493,9 @@ bank,addr,place,label,tag,text
 09,608F,header,Mode21_State00_Init,C,RUN! state 0: loads the character pick screen.
 09,608F,step,Mode21_State00_Init,C,"Display, palettes, scroll."
 09,60AD,step,Mode21_State00_Init,C,There is a Game Face: the cursor goes to it.
-09,6124,header,Mode21_State01_PickCharacter,C,"RUN! state 1, the face pick: Left / Right (with repeat) choose 0-2 (`wPickCharacter21`), the runner's pose shows it; A or B start the runner's last pose; when it is over (pose $1A), A: the race (state 2), B: the main menu (mode $00)."
-09,6124,step,Mode21_State01_PickCharacter,C,No key while the runner is still turning.
 09,6134,step,Mode21_State01_PickCharacter,C,A: the race.
 09,614C,step,Mode21_State01_PickCharacter,C,B: the main menu.
 09,6190,header,Mode21_PickCharacterKeys,C,The keys of the character pick.
-09,6192,step,Mode21_PickCharacterKeys,C,"A or B: kept, a sound, pose $15."
-09,61AC,step,Mode21_PickCharacterKeys,C,"Left / Right (with repeat): the character 0-2, a sound, its pose."
 09,61CD,header,Mode21_State02_RaceSceneInit,C,"RUN! state 2: the race screen: three scroll bands (STAT splits at lines 8 and $5B, handler 7), the counters (the record) loaded, the Game Face tiles, the runner's graphics; the race-scene music; fade in."
 09,61CD,step,Mode21_State02_RaceSceneInit,C,The palettes for the fade.
 09,61D9,step,Mode21_State02_RaceSceneInit,C,"The three parts of the screen, each with its scroll."
@@ -5633,7 +5573,7 @@ bank,addr,place,label,tag,text
 09,66ED,step,Mode21_State0C_ResultScreen,C,The flag is at the bottom: the quiet music.
 09,670B,step,Mode21_State0C_ResultScreen,C,It has left the bottom: the loud one.
 09,671D,step,Mode21_State0C_ResultScreen,C,B or Start: out.
-09,6728,header,Run_FlagUpConfettiDone,C,"RUN! RUN! RUN! (mode $21): Returns Z when the flag is at the top of the pole (wRunFlagY = 2, where Run_FlagHeight pins it with noise request $11 once A presses have hoisted it) and the y byte of all 10 confetti records ($D054, step 6) is 0: once the flag is up, Run_ConfettiRespawn retires each piece that falls off the screen (y = dy = 0) instead of respawning it at the top; Mode21_State0C_ResultScreen draws the confetti while NZ and the celebration + crown when Z. BGB (race 1, A every 2nd frame, roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158 hits, all in 21:0C. Was Run_FlagLanded (the reading 'flag at its lowest' was backwards: $D048 is a y coordinate, $74 = foot, 2 = top)."
+09,6728,header,Run_FlagUpConfettiDone,C,"RUN! RUN! RUN! (mode $21): Returns Z when the flag is at the top of the pole (wRunFlagY = 2, where Run_FlagHeight pins it with noise request $11 once A presses have hoisted it) and the y byte of all 10 confetti records ($D054, step 6) is 0: once the flag is up, Run_ConfettiRespawn retires each piece that falls off the screen (y = dy = 0) instead of respawning it at the top; Mode21_State0C_ResultScreen draws the confetti while NZ and the celebration + crown when Z. BGB (race 1, A every 2nd frame, roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158 hits, all in 21:0C. $D048 is a y coordinate, $74 = foot, 2 = top."
 09,6728,step,Run_FlagUpConfettiDone,C,The flag is not up.
 09,672E,step,Run_FlagUpConfettiDone,C,Is the Y of all 10 confetti 0?
 09,673E,header,Mode21_State0D_Unused,C,RUN! state $0D: a lone `ret`.
@@ -5641,18 +5581,18 @@ bank,addr,place,label,tag,text
 09,6755,header,Run_ClearRaceState,C,RUN! RUN! RUN! (mode $21): Copies 72 B from 09:6764 to $D000.
 09,67AC,header,Run_UpdatePlayer,C,"RUN!: the player's runner: speed, jumps, frames."
 09,67C2,header,Run_StumbleTick,C,"After a hurdle hit: the stumble counter counts down, holding the run counter at its value and ignoring A."
-09,67D4,header,Run_PlayerRun,C,On the ground: each A press raises the run counter by `Run_SpeedStepTbl` [counter] (smaller steps as it grows) and sets the step size from the speed level (Run_PlayerRun_Tbl67BE (Japanese ROM)); without A (and without Up) the counter falls by one a frame.
+09,67D4,header,Run_PlayerRun,C,On the ground: each A press raises the run counter by `Run_SpeedStepTbl` [counter] (smaller steps as it grows) and sets the step size from the speed level (`Run_PlayerRun_Tbl6841`); without A (and without Up) the counter falls by one a frame.
 09,67D4,step,Run_PlayerRun,C,In the air: nothing.
 09,67E2,step,Run_PlayerRun,C,Up is for the jump.
 09,67E5,step,Run_PlayerRun,C,"No A: slower, by 1 a frame."
 09,67EF,step,Run_PlayerRun,C,"A: faster, by a step that shrinks with the speed."
 09,67FE,step,Run_PlayerRun,C,The length of the stride.
-09,6848,header,Run_PlayerJump,C,"On the ground, Up jumps: sound, the height from Run_PlayerJump_Tbl67FC (Japanese ROM) [run counter], the air index from half the counter, pose $0C."
+09,6848,header,Run_PlayerJump,C,"On the ground, Up jumps: sound, the height from `Run_PlayerJump_Tbl687F` [run counter], the air index from half the counter, pose $0C."
 09,6848,step,Run_PlayerJump,C,In the air already.
 09,6855,step,Run_PlayerJump,C,"The faster the run, the higher"
 09,686A,step,Run_PlayerJump,C,and the longer the jump.
 09,6872,step,Run_PlayerJump,C,The jump begins.
-09,68B3,header,Run_PlayerAirB,C,In the air: each B press raises the air index by Run_PlayerAirB_Tbl685A (Japanese ROM) [index] (a longer jump); without B it falls by 2 a frame.
+09,68B3,header,Run_PlayerAirB,C,In the air: each B press raises the air index by `Run_PlayerAirB_Tbl68DD` [index] (a longer jump); without B it falls by 2 a frame.
 09,68B3,step,Run_PlayerAirB,C,Only in the air.
 09,68C1,step,Run_PlayerAirB,C,"No B: shorter, by 2 a frame."
 09,68CD,step,Run_PlayerAirB,C,"B: longer, by a step from the table."
@@ -5665,7 +5605,7 @@ bank,addr,place,label,tag,text
 09,697D,header,Run_PlayerFrameFromSpeed,C,"RUN! RUN! RUN! (mode $21): Swaps the run frame of $D00B with the counter $D003: below $2F a frame 9 becomes 6, from $2F a frame 4 becomes $0B (C)."
 09,697D,step,Run_PlayerFrameFromSpeed,C,Slow: frame 9 is replaced by 6.
 09,6990,step,Run_PlayerFrameFromSpeed,C,Fast: frame 4 is replaced by $0B.
-09,6999,header,Run_PlayerLanding,C,"RUN! RUN! RUN! (mode $21): Landing logic of the jump, for the state $D009 (bit 7 ignored) >= $0C (it sets the tick step $D004 := 1): in state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl696E[$D007] from the height $D005 (floor 0) and when the height is below $10 clears $D00A and sets the state $10; in state $12 it clears the height and takes $20 off the run counter $D003 (floor 0) (C)."
+09,6999,header,Run_PlayerLanding,C,"RUN! RUN! RUN! (mode $21): Landing logic of the jump, for the state $D009 (bit 7 ignored) >= $0C (it sets the tick step $D004 := 1): in state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl69F1[$D007] from the height $D005 (floor 0) and when the height is below $10 clears $D00A and sets the state $10; in state $12 it clears the height and takes $20 off the run counter $D003 (floor 0) (C)."
 09,6999,step,Run_PlayerLanding,C,Only from pose $0C on; the tick step 1.
 09,69B3,step,Run_PlayerLanding,C,Pose $0C: the height falls by the table's step; below $10 the landing pose $10.
 09,69D9,step,Run_PlayerLanding,C,"Pose $12: on the ground, the run counter minus $20."
@@ -5728,16 +5668,14 @@ bank,addr,place,label,tag,text
 09,6D71,step,Run_Add16,C,The low byte.
 09,6D79,step,Run_Add16,C,A positive step.
 09,6D7E,step,Run_Add16,C,A negative one.
-09,6D83,header,Unused_Run_Sub16,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper."
+09,6D83,header,Unused_Run_Sub16,I,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper."
 09,6D83,step,Unused_Run_Sub16,C,The low byte.
 09,6D8B,step,Unused_Run_Sub16,C,A positive step.
 09,6D90,step,Unused_Run_Sub16,C,A negative one.
-09,6D95,header,Run_DrawPlayer,I,"The player's runner: screen x from (position - camera) / 2 (off screen: the band scroll parked at $A0), y from the jump height / 2; its meta-sprite list by pose (Run_DrawPlayer_Tbl6DA8 (Japanese ROM), `Run_DrawMeta`); at top speed (pose $8A, speed level 4 or more) the speed-lines sprite ($2C) for 5 frames; then the STAT split lines for its band from the pose's height (`Run_SplitScreenLine`)."
 09,6D95,step,Run_DrawPlayer,C,"The offset from the camera, halved; off screen, $A0."
 09,6DB0,step,Run_DrawPlayer,C,"The sprite at X $78 - offset, Y $70 - jump height / 2; the offset is the band's scroll."
 09,6DC3,step,Run_DrawPlayer,C,The pose's meta-sprite list.
 09,6DD1,step,Run_DrawPlayer,C,Pose $8A at speed level 4 or more: the speed lines for 5 frames.
-09,6DF3,step,Run_DrawPlayer,C,The band's split line: jump height / 2 + an entry of Run_DrawPlayer_Tbl6DA4 (Japanese ROM) (A from $53) or Run_DrawPlayer_Tbl6D9C (Japanese ROM) (A from $13).
 09,6E89,header,Run_DrawChick,C,RUN!: draws the chick.
 09,6E89,step,Run_DrawChick,C,"Its place on the screen, at half scale."
 09,6E9F,step,Run_DrawChick,C,"Off screen: far away, but the animation goes on."
@@ -5746,7 +5684,6 @@ bank,addr,place,label,tag,text
 09,6F19,step,Run_DrawMoleAndScene,C,"Its place on the screen, at half scale."
 09,6F2F,step,Run_DrawMoleAndScene,C,"Off screen: far away, but the animation goes on."
 09,6F31,step,Run_DrawMoleAndScene,C,The world runs from right to left: X is turned around.
-09,6F8D,header,Run_DrawRunner3,C,"RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C)."
 09,6F8D,step,Run_DrawRunner3,C,"Its place, at half scale; off screen: nothing."
 09,6F9C,step,Run_DrawRunner3,C,X is turned around.
 09,6FA8,header,Run_DrawPodiumBanner,C,"RUN! RUN! RUN! (mode $21): Draws the podium banner at x = $36, y = $40 with Run_BannerSpriteTbl and the state $D02A (Run_DrawMeta, tick step 1) (C)."
@@ -5755,14 +5692,14 @@ bank,addr,place,label,tag,text
 09,6FE4,step,Run_DrawHurdles,C,12 hurdles.
 09,6FEC,step,Run_DrawHurdles,C,"The place on the screen, at half scale."
 09,7002,step,Run_DrawHurdles,C,"Standing or fallen, by its state."
-09,7042,header,Run_DrawFinishLine,C,"RUN! RUN! RUN! (mode $21): Draws the finish line at the world position $1400: x = $78 - (($1400 - camera) / 2) (low byte) when on screen, y = $70, animation Run_DrawFinishLine_Tbl6FE6 with the state $D045 (C)."
+09,7042,header,Run_DrawFinishLine,C,"RUN! RUN! RUN! (mode $21): Draws the finish line at the world position $1400: x = $78 - (($1400 - camera) / 2) (low byte) when on screen, y = $70, animation Run_DrawFinishLine_Tbl7069 with the state $D045 (C)."
 09,7042,step,Run_DrawFinishLine,C,"$1400 less the camera, at half scale."
 09,7056,step,Run_DrawFinishLine,C,X is turned around.
 09,7071,header,Run_DrawFlag,C,RUN!: the flag.
 09,708B,header,Run_DrawCrown,C,RUN!: the crown of the winner.
 09,7097,header,Run_DrawConfetti,C,RUN!: the confetti.
 09,709C,step,Run_DrawConfetti,C,Half of them on each frame.
-09,70B1,header,Run_DrawConfettiSprite,C,"RUN! RUN! RUN! (mode $21): Draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation Run_DrawConfettiSprite_AnimTbl7049 with the frame and tick bytes of the record (Run_DrawMeta) (C)."
+09,70B1,header,Run_DrawConfettiSprite,C,"RUN! RUN! RUN! (mode $21): Draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation Run_DrawConfettiSprite_AnimTbl70CC with the frame and tick bytes of the record (Run_DrawMeta) (C)."
 09,70B1,step,Run_DrawConfettiSprite,C,X and Y at half scale.
 09,711F,header,Run_DrawMeta,C,RUN! RUN! RUN! (mode $21): Sprite list with flip: bc = origin; hl = list.
 09,711F,step,Run_DrawMeta,C,"The frame's entry: sprite list, duration, next."
@@ -5792,8 +5729,8 @@ bank,addr,place,label,tag,text
 09,724F,step,Run_LoadCharacterGraphicsA,C,"The rest, in the next block."
 09,725A,header,Run_LoadCharacterGraphicsB,C,"RUN!: the character's graphics, set B."
 09,7271,header,Run_LoadCharacterGraphicsC,C,"RUN!: the character's graphics, set C."
-09,7288,header,Unused_Run_LoadCharacterGraphicsD,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7271."
-09,72AA,header,Run_CharacterToGfxIndex,C,"RUN! RUN! RUN! (mode $21): Graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)."
+09,7288,header,Unused_Run_LoadCharacterGraphicsD,I,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7271."
+09,72AA,header,Run_CharacterToGfxIndex,C,"RUN! RUN! RUN! (mode $21): Graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl72C6[A] (C)."
 09,72AA,step,Run_CharacterToGfxIndex,C,Choice 2 is the Game Face;
 09,72B9,step,Run_CharacterToGfxIndex,C,"without one, the choice alternates between the two others."
 09,72BC,step,Run_CharacterToGfxIndex,C,The set number.
@@ -5802,7 +5739,7 @@ bank,addr,place,label,tag,text
 09,72DF,step,Run_CompareRecord,C,A new record.
 09,72F0,step,Run_CompareRecord,C,Saved with the counters.
 09,72FB,header,ResultScreen_Far,C,"The shared result / message screen (bank 9), a far call from many modes: a picture with its own music and the message `wResultMsgId` in the strip; A or B closes it and the caller goes to its next state. Substates in `wSubstate`: 0 build, 1 wait, 2 close."
-09,7305,header,ResultScreen_Substate0_Init,C,"Result screen substate 0: picture k from `ResultScreen_PictureTbl` (tiles for `$9000`, `$8800`, `$8000`), the map Map_26_4EC0_ResultScreen_Substate0_Init (Japanese ROM), the message tiles at `$8900`, a STAT split at line $54, then picture k's music from ResultScreen_Substate0_Init_Tbl733E (Japanese ROM); fade in."
+09,7305,header,ResultScreen_Substate0_Init,C,"Result screen substate 0: picture k from `ResultScreen_PictureTbl` (tiles for `$9000`, `$8800`, `$8000`), the map `Map_26_4C80_ResultScreen_Substate0_Init`, the message tiles at `$8900`, a STAT split at line $54, then picture k's music from `ResultScreen_Substate0_Init_Tbl73A7`; fade in."
 09,731B,step,ResultScreen_Substate0_Init,C,The picture k and its 3-byte record.
 09,7331,step,ResultScreen_Substate0_Init,C,"Its tiles: $800 to $9000, $100 to $8800, $500 to $8000."
 09,736A,step,ResultScreen_Substate0_Init,C,"The message strip and map, the message."
@@ -6012,7 +5949,7 @@ bank,addr,place,label,tag,text
 0A,4C45,trailing,Cam_PixelTestHelper,C,column 2
 0A,4C4A,trailing,Cam_PixelTestHelper,C,column 3
 0A,4C51,trailing,Cam_PixelTestHelper,C,"bit 3 is tested but always jumped over: 3 pixels per byte, not 4"
-0A,4C53,header,Unused_Cam_PixelTest_Bit3Count,C,"Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs §10 A."
+0A,4C53,header,Unused_Cam_PixelTest_Bit3Count,I,"Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs §10 A."
 0A,4C54,step,Unused_Cam_PixelTest_Bit3Count,C,Next pixel row: two bytes on (plane 0 of the next row).
 0A,4C59,step,Unused_Cam_PixelTest_Bit3Count,C,"Pass when the count >= H: A = 1, else A = 0; RAM bank $10 again either way."
 0A,4C5A,trailing,Unused_Cam_PixelTest_Bit3Count,C,carry: fewer than H black pixels
@@ -6052,7 +5989,7 @@ bank,addr,place,label,tag,text
 0A,50E0,trailing,Cam_LiveInit,C,Z = 10: zero-point calibration for a positive signal
 0A,50E8,step,Cam_LiveInit,C,"The live-view defaults: setpoint 84, dither variant 1, CONTRAST row 8; then the matrix for register set 2."
 0A,5100,header,Cam_CopyTileRows,C,"Copies B pages of 256 bytes from HL to DE (an unrolled loop of 256 byte copies per page; E wraps, D steps). In: HL = source, DE = destination (page-aligned), B = pages (16 tiles each). Used by the plain and partial copies of the effect slots: `Fx00_Copy` copies the 14 pages of the photo."
-0A,5406,header,Cam_DispatchEffect,C,"Runs one of the 96 image effects of the SHOOT modes (docs §16.28): jumps to entry A of `Cam_EffectJumpTbl` with SRAM bank 0 selected (the photo). In: A = the slot 0-95 (the variant of `wShootVariant` and the phase `wShootPhase`, through the table Shoot_CallVariantHandler_Tbl60DB (Japanese ROM); bit 5 adds the left-right flip, bit 6 the upside-down flip of the Up option). Out: as the effect. Called by: `Cam_FarStub_DispatchEffect` (far call from `Shoot_SetupCapture`)."
+0A,5406,header,Cam_DispatchEffect,C,"Runs one of the 96 image effects of the SHOOT modes (docs §16.28): jumps to entry A of `Cam_EffectJumpTbl` with SRAM bank 0 selected (the photo). In: A = the slot 0-95 (the variant of `wShootVariant` and the phase `wShootPhase`, through the table `Shoot_CallVariantHandler_Tbl60DE`; bit 5 adds the left-right flip, bit 6 the upside-down flip of the Up option). Out: as the effect. Called by: `Cam_FarStub_DispatchEffect` (far call from `Shoot_SetupCapture`)."
 0A,5406,step,Cam_DispatchEffect,C,The effect's routine; the photo in bank 0 of the save RAM.
 0A,54DA,header,Fx00_Copy,C,"Effect slot $00 (docs §16.28): plain copy of the photo. Selected by `wShootVariant` / phase: $00-$02 (shot, self-timer, interval) and $13, $14 (panorama), every phase; the first photo of each montage layout. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
 0A,54E6,header,Fx01_MirrorRtoL,C,"Effect slot $01 (docs §16.28): left half of the picture = right half of the photo mirrored. Selected by `wShootVariant` / phase: $03 (lens 1), all. // In: the photo, 128 x 112 pixels (16 x 14 tiles, 2bpp, 3,584 bytes) at SRAM bank 0 $A100, selected by `Cam_DispatchEffect`. Out: the work buffer `wPhotoImage` ($C000), the whole picture."
@@ -6476,7 +6413,7 @@ bank,addr,place,label,tag,text
 0A,69B7,step,FxShared_ReduceBody_G2_GroupTop,C,"Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up."
 0A,69F5,step,FxShared_ReduceBody_G2_GroupTop,C,Output lines 4-7 from the two tiles below (the next source tile row).
 0A,6A2E,step,FxShared_ReduceBody_G2_GroupTop,C,The next pair of source tiles (8 output tiles in a row).
-0A,6A41,header,FxShared_ReduceBody_G2_OuterLoopTail,C,"Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination test is Cam_BootSelfTest_Entry (0A:6A52). Code read."
+0A,6A41,header,FxShared_ReduceBody_G2_OuterLoopTail,C,"Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e += $A0, inc h, l := 0 and jp 0A:69B3. Code read."
 0A,6A52,header,Cam_BootSelfTest_Entry,C,"The camera part of the boot (docs §8, §18.4), far-called from `Main_Entry`. Keys held at power-on choose a hidden screen: all but B -> the fast calibration sanity check (`Cam_CalibSanityCheck`), all eight -> the factory calibration (`Cam_FactoryCalibration`); both end in an endless loop. Otherwise the calibration vector is loaded and checked (`Cam_FarStub_ValidityCheck`, which also runs the boot measurement); A = $FF there (both SRAM copies twelve $AA, never calibrated) also leads to the factory calibration. Then the live-view registers (`Cam_FarStub_LiveInit`). // Reached by a far call; returns through `Far_Call_Return`."
 0A,6A52,step,Cam_BootSelfTest_Entry,C,The keys held at power-on pick a hidden screen.
 0A,6A54,trailing,Cam_BootSelfTest_Entry,C,all keys but B
@@ -6512,8 +6449,8 @@ bank,addr,place,label,tag,text
 0A,6BC6,step,Cam_FactoryCalibration,C,"The end row and its tune, then the endless loop."
 0A,6BDB,header,Cam_FactoryCalibration_EndLoop,C,The end of the factory calibration: an endless loop; the camera has to be switched off.
 0A,7CE0,header,Cam_FarStub_CalibSanityCheck,C,"Far-call entry: calls `Cam_CalibSanityCheck_Measure`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Cam_CalibSanityCheck`."
-0A,7CE6,header,Unused_Cam_FarStub_GainProbe,C,"Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
-0A,7CEC,header,Unused_Cam_FarStub_FactoryMeasure1,C,"Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
+0A,7CE6,header,Unused_Cam_FarStub_GainProbe,I,"Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
+0A,7CEC,header,Unused_Cam_FarStub_FactoryMeasure1,I,"Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
 0A,7CF2,header,Cam_FarStub_BuildDitherMatrix,C,"Far-call entry: calls `Cam_BuildDitherMatrix`, then returns to the caller's bank through `Far_Call_Return`. Far-called from bank 6: `Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`."
 0A,7CF8,header,Cam_FarStub_MainDispatch,C,"Far-call entry: calls `Cam_MainDispatch`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Mode14_State01_LiveView`."
 0A,7CFE,header,Cam_FarStub_DispatchEffect,C,"Far-call entry: calls `Cam_DispatchEffect`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Shoot_SetupCapture`."
@@ -6774,12 +6711,12 @@ bank,addr,place,label,tag,text
 1F,5143,step,Sfx3_Step_06,C,"Down by 4 a frame,"
 1F,514B,step,Sfx3_Step_06,C,or up by 7.
 1F,5156,header,Sfx3_Stop,C,Channel-3 effect ends: running id 0; NR30=0; busy flag off; reloads the track-3 wave.
-1F,516B,header,Sfx3_Begin_Wave5205,C,Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51FA (Japanese ROM) into wave RAM.
-1F,5173,header,Sfx3_Begin_Wave51C5,C,Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51BA (Japanese ROM) into wave RAM.
-1F,517B,header,Sfx3_Begin_Wave51D5,C,Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51CA (Japanese ROM) into wave RAM.
-1F,5183,header,Sfx3_Begin_Wave51E5,C,Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51DA (Japanese ROM) into wave RAM.
-1F,518B,header,Sfx3_Begin_Wave51F5,C,Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51EA (Japanese ROM) into wave RAM.
-1F,5193,header,Sfx3_Begin_Wave51B5,C,Sfx3_Begin then loads the wave pattern at Sfx3_Wave_51AA (Japanese ROM) into wave RAM.
+1F,516B,header,Sfx3_Begin_Wave5205,C,Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_5205` into wave RAM.
+1F,5173,header,Sfx3_Begin_Wave51C5,C,Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51C5` into wave RAM.
+1F,517B,header,Sfx3_Begin_Wave51D5,C,Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51D5` into wave RAM.
+1F,5183,header,Sfx3_Begin_Wave51E5,C,Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51E5` into wave RAM.
+1F,518B,header,Sfx3_Begin_Wave51F5,C,Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51F5` into wave RAM.
+1F,5193,header,Sfx3_Begin_Wave51B5,C,Sfx3_Begin then loads the wave pattern at `Sfx3_Wave_51B5` into wave RAM.
 1F,519C,header,Sfx3_Begin,C,Channel-3 SFX start: running id; busy flag on track 3; counters cleared; NR30=0 (DAC off); callers then load a wave and register block.
 1F,5215,header,Snd_Sfx_Start,C,Starts an SFX: stores the running id (`wSndTmp`); counters = 0; sets the busy flag of the channel; loads the register block at HL.
 1F,5215,step,Snd_Sfx_Start,C,"The number of the sound, its speed."
@@ -6787,7 +6724,7 @@ bank,addr,place,label,tag,text
 1F,5225,step,Snd_Sfx_Start,C,Which channel? The block's address tells.
 1F,5237,step,Snd_Sfx_Start,C,The music leaves this channel to the effect; its registers are loaded.
 1F,524F,header,Snd_Sfx_LoadNR1x,C,Copies 5 bytes from HL to NR10-NR14.
-1F,5256,header,Unused_Snd_Sfx_LoadNR2x,C,"Never run (no caller in the code; kept as code, tagged unused): Copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX)."
+1F,5256,header,Unused_Snd_Sfx_LoadNR2x,I,"Never run (no caller in the code; kept as code, tagged unused): Copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX)."
 1F,525D,header,Snd_Sfx_LoadNR3x,C,Copies 5 bytes from HL to NR30-NR34.
 1F,5264,header,Snd_Sfx_LoadNR4x,C,Copies 4 bytes from HL to NR41-NR44.
 1F,5269,header,Snd_Sfx_LoadRegs,C,Loop: B bytes from [HL+] to $FF00+C; C++.
@@ -6904,7 +6841,7 @@ bank,addr,place,label,tag,text
 1F,5757,step,Unused_Snd_Vib_Tail,C,"Used again from here: the depth of this frame, 4 bits with a sign."
 1F,5773,step,Unused_Snd_Vib_Tail,C,"Added to the frequency, and out."
 1F,7FF0,header,Snd_TickEntry,C,Stub jp Snd_Tick; the only per-frame entry (bank 0 Snd_Tick_Tramp calls $7FF0).
-1F,7FF3,header,Unused_Snd_StopEntry,C,"Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM."
+1F,7FF3,header,Unused_Snd_StopEntry,I,"Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM."
 1F,7FF6,header,Snd_InitEntry,C,Stub jp Snd_Init; called by bank 0 Snd_Init_Tramp.
 00,0406,step,Vram_WaitHBlankLine,C,In the band already.
 00,0410,step,Vram_WaitHBlankLine,C,The band of the next frame.
@@ -6936,23 +6873,58 @@ bank,addr,place,label,tag,text
 00,2902,step,Img_ReduceAlternateLinePairs,C,"In ROM: its bank, the old one kept."
 00,2911,step,Img_ReduceAlternateLinePairs,C,In the save RAM. The carry remembers which it was.
 00,2915,step,Img_ReduceAlternateLinePairs,C,7 rows of tiles.
+00,348A,header,Mode1D_State06_LoadWaitScreen,C,"Print job state 6: after 12 frames and a fade out, waits for the VBlank poll counter to read 1 (a poll has just started), leaving through `Mode1D_Abort` when `wPrnStatus` is $FF or has one of bits 4-7 set; then loads the printing screen with the LCD off (tiles of bank $1B, map of bank $26), sets the counter to 4 so the next poll comes 2 frames later, then the busy sprite and a fade in."
+00,3493,step,Mode1D_State06_LoadWaitScreen,C,One frame after a poll was sent; a printer error or no printer aborts.
+02,4C97,header,Photo_LoadImage_Far,C,"Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot. A from the count to 29: the empty-picture placeholder `AlbumB_EmptyPicture_Tiles`. A of 30 and up: Album B picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-29 only when unlocked (`AlbumB_CheckGate`), else the locked placeholder `AlbumB_LockedPicture_Tiles`."
+02,4CDE,step,Photo_LoadImage_Far,C,Album B: pictures 16-29 are gated.
+02,4D18,header,AlbumB_CheckGate,C,"Whether Album B picture A (16-29) is unlocked: builds a mask of 14 tests in E and D from the statistics and best scores (BCD, docs §3), then tests it against the two bytes of picture A in AlbumB_CheckGate_Tbl4DCE; NZ when the picture is open. E: bit 0 photos taken >= 60, bit 1 erased >= 60, bit 2 sent >= 15, bits 3 / 4 received A / B >= 5, bit 5 printed >= 30, bits 6 / 7 Space Fever II >= 3,000 / 5,000. D: bit 0 Space Fever II >= 7,000, bits 1-3 the BALL best score's second byte >= $05 / $07 / $10, bits 4 / 5 RUN! RUN! RUN!'s second byte >= $82 / $83. A is kept."
+02,4D27,step,AlbumB_CheckGate,C,"Bits 0-4 of E: 60 photos taken, 60 erased, 15 sent, 5 received A, 5 received B."
+02,4D66,step,AlbumB_CheckGate,C,Bit 5 of E: 30 printed.
+02,4D75,step,AlbumB_CheckGate,C,"Bits 6 and 7 of E and bit 0 of D: Space Fever II 3,000, 5,000 and 7,000."
+02,4D93,step,AlbumB_CheckGate,C,Bits 1 to 3 of D: BALL.
+02,4DA8,step,AlbumB_CheckGate,C,Bits 4 and 5 of D: RUN! RUN! RUN!.
+02,4DC0,step,AlbumB_CheckGate,C,"The two mask bytes of picture A, at (A - 16) x 2: the first against E, the second against D."
+02,51E1,header,Photo_GetSramAddress_Far,C,"Where picture A is: A = the bank, BC = the address, carry clear. A photo: its RAM bank (slot / 2 + 1) and $A000 or $B000. A from the count to 29: the empty placeholder in ROM. A >= 30: the Album B picture in ROM (the locked placeholder for pictures 16-29 still locked). Used by the print job and the thumbnail loaders."
 02,79E0,header,OamList_B02_6F2D_77,C,OAM list 77 of the table 6F2D; C: entry of the same word table as the Japanese name (structure).
 03,4F1B,step,Mode12_State15_SaveDialogWait,C,"A or B, kept for the next state."
 03,4F23,step,Mode12_State15_SaveDialogWait,C,Each has its sound.
 03,4FA3,step,Mode12_State18_ExitDialogWait,C,"A or B, kept for the next state."
 03,4FAB,step,Mode12_State18_ExitDialogWait,C,Each has its sound.
+03,5FE6,header,Mode13_State00_Init,C,"Animation player state 0: the music screen (tiles of bank $17, map `Map_23_48C0_Mode13_State00_Init`), the music number shown and played, fade in; the key repeat set to 22 / 8 frames for the music choice; state 1."
+03,5FF8,step,Mode13_State00_Init,C,The music screen.
 03,605B,header,Mode13_State01_MusicSelect,C,"Animation player state 1 (the music screen): Up / Down (with repeat) choose the next or the previous music, 0-31 wrapping, shown and played from `Mode13_State00_Init_Tbl61F0`; a sprite (list $77 of bank 2, X $76, Y $68) is drawn every frame. The Japanese build changes the music with Select, forward only, and draws no sprite (both checked in BGB, docs §16.38). A or B (kept in `wAbResult`, with their sounds) restores the key repeat to 11 / 4 frames: state 2. I: the jofamo article calls the 4th entry, song $13, 'BGM 04'; only the international ROM requests song $13 outside this screen and the hot-spot picker (RUN title, BGB, docs §16.27)."
 03,605B,step,Mode13_State01_MusicSelect,C,"The sprite, every frame."
 03,6063,step,Mode13_State01_MusicSelect,C,"Up: the next music, Down: the previous, each with its sound; 0-31 wrapping, shown and played."
 03,6095,step,Mode13_State01_MusicSelect,C,"A or B: kept in `wAbResult`, with its sound; the key repeat back to 11 / 4 frames; state 2."
+03,60BC,header,Player_ShowMusicNumber,C,"Shows music A + 1 (1-32) as two digits of one tile each at `$8B90` (tens, then units)."
+03,60D1,header,Player_CopyDigitTile,C,Copies the 16 bytes (one tile) of digit A from `Gfx_17_7000_Mode13_State00_Init` + $400 (17:7400) to DE.
+03,60E3,header,Mode13_State02_Start,C,"Animation player state 2: B: screen off, back to the SHOW menu (mode $0B). A: fade out, music off, LCD off: state 3."
 03,7467,header,HotSpotEd_ShowSoundTile,C,Draws the sound tile of the selected hot spot at VRAM $8D30 (special case for sound $1F and the picker scroll phase); new code inside HotSpotEd_ShowSound in this build.
 03,7467,step,HotSpotEd_ShowSoundTile,C,The sound of this hotspot.
 03,7479,step,HotSpotEd_ShowSoundTile,C,$1F: shown only in the first phase of the list.
 03,747F,step,HotSpotEd_ShowSoundTile,C,No sound: nothing.
 03,7484,step,HotSpotEd_ShowSoundTile,C,From $20 on the numbers start again.
+04,4BCA,header,Mode0F_DrawYesNoJitter,C,"The two sprites of the YES / NO screen ($C5 at X $58, Y $60; $C9 at X $4C, Y $30), each moved by a random 0-1 pixel every second frame, in opposite directions."
+04,6EA9,header,Slider_Input,C,"When the knob is at rest: Left / Right held (the sticky held keys, so every frame while held) set the target one photo back or on, wrapping over 0-29, and the knob is put on it at once, so `Slider_Update`'s step-by-step glide never runs from here. Two tests of A are left without effect: `jr nz` to the next instruction ($6EB7) and a `bit` with no branch after it ($6EF0); an A-held variant (jump at once, or glide) seems to have been removed (I)."
 04,7CE3,header,StockFace_GetGfxPart_Far,C,"A = face set (0-8), C = part (0-2): returns A = bank, HL = address of that part from StockFace_GfxTbl; far-called by the Ball and Run! graphics loaders (Ball_LoadCharacterGfx, Run_LoadCharacterGraphicsA..)."
 04,7CE3,step,StockFace_GetGfxPart_Far,C,"The table starts with one offset per face, each relative to its own place; the face's own list has 3-byte entries (address, bank), entry C."
 04,7D00,header,StockFace_GfxTbl,C,"9 offsets, then per face set 3 x {lo,hi,bank}: the three expressions ($380 bytes each) of the 8 stock faces in ROM, and set 8 = the Game Face in WRAM ($C000/$C380/$C700)."
+05,4114,header,DjTitle_DrawSourceSprite,C,"D.J. start menu 1: the picture of the tune source at (x $30, y $6C): meta-sprite $55 + 2 x source, its second frame every 4 frames (a two-frame animation)."
+05,412A,header,DjTitle_DrawArrowLeft,C,"D.J. editor (mode $1F), the start menus: Left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1 blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $5D + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F2D."
+05,4145,header,DjTitle_DrawArrowRight,C,"D.J. editor (mode $1F), the start menus: Right arrow of the tune-source selector: drawn when $D9D5 < 2 at x = $2D (value 0) or $45 (value 1), y = $59, meta $5B + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F2D."
+05,4162,header,DjTitle_DrawPerformer,C,"D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $34, y $8E): meta-sprite $60 + set."
+05,41C9,header,DjTitle_DrawFrame2,C,"D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6B, $6C at x $46 / $4E, y $58)."
+05,41DA,header,DjTitle_DrawArrowUp2,C,"D.J. editor (mode $1F), the start menus: Up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6 >= 1 at x = $3E, y = $54, meta $67 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F2D."
+05,41F1,header,DjTitle_DrawArrowDown2,C,"D.J. editor (mode $1F), the start menus: Down arrow of the factory-song selector: drawn when $D9D6 < 3 at x = $4E, y = $54, meta $69 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F2D."
+05,4208,header,DjTitle_DrawSourceSprite2,C,"D.J. start menu 2: the source picture, still (meta-sprite $55 + 2 x source)."
+05,4216,header,DjTitle_DrawPerformer2,C,"D.J. start menu 2: the performer of the current set (meta-sprite $60 + set), as on menu 1."
+05,42FC,header,DjTitle_DrawSourceSprite3,C,"D.J. start menu 3: the source picture, still (meta-sprite $55 + 2 x source)."
+05,430A,header,DjTitle_DrawPerformerBlink,I,"D.J. start menu 3: the performer being chosen, blinking: meta-sprite $60 + set and $5F (the empty frame) every other 4 frames."
+05,4321,header,DjTitle_DrawArrowLeft3,C,"D.J. editor (mode $1F), the start menus: Left arrow of the performer-set selector ($D9D3 = 0-2): drawn when $D9D3 >= 1 at x = $1E, y = $8D, meta $63 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F2D."
+05,4338,header,DjTitle_DrawArrowRight3,C,"D.J. editor (mode $1F), the start menus: Right arrow of the performer-set selector: drawn when $D9D3 < 2 at x = $42, y = $8D, meta $65 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F2D."
+05,434F,header,DjTitle_DrawFrame3,C,"D.J. start menu 3: the song-number frame (meta-sprites $6B, $6C), only when the source is the factory songs (source 0)."
+05,4A0B,header,DjEd_Tick,C,"The tune's clock (nothing while paused): `wTempo` is added to the 16-bit `wTempoAcc` every frame; each time it reaches 900 ($384, subtracted) `wTickFlag` is set. The three channels' play steps are moved by `DjSnd_AdvancePlaySteps`."
+05,4A1F,step,DjEd_Tick,C,Below 900: no step. Else 900 subtracted and `wTickFlag` set.
 05,4A64,header,DjEd_StepAndDrawPlayCursor,C,"Calls DjEd_ApplyStepIncrement, then falls into DjEd_DrawPlayCursor; new in this build (3 callers)."
 05,4D42,step,DjPerf_Animate,C,The performer.
 05,4D54,step,DjPerf_Animate,C,The speakers and the bars.
@@ -6962,6 +6934,7 @@ bank,addr,place,label,tag,text
 05,5518,step,DjPerf_Input_Tbl54F7,C,"Drawn, and marked as changed, only if it moved."
 05,5526,step,DjPerf_Input_Tbl54F7,C,The key is released:
 05,5533,step,DjPerf_Input_Tbl54F7,C,"the performer reacts to the new tempo, unless it is busy."
+05,5888,step,DjEd_DrawLengthDigit,C,"BC is a position (X $58, Y $2E). 0 is shown as an empty place."
 05,597F,step,DjPrint_SendInitWait,C,Busy: once more in the next frame.
 05,5989,step,DjPrint_SendInitWait,C,"No printer, or not a printer: carry."
 05,6266,header,DjEd_ApplyStepIncrement,C,"A = step: unless wTickFlag, subtracts wPerfStepIncrement, wrapping below 0 to C; new in this build."
@@ -6974,9 +6947,15 @@ bank,addr,place,label,tag,text
 05,6F2C,step,DjS2_WaveRedrawTick,C,These three fields take the place of the bar.
 05,7486,step,DjNs_DrawPlayCursor,C,The cursor on the step that plays.
 05,7490,step,DjNs_DrawPlayCursor,C,These three fields take the place of the bars.
+05,7830,header,Mode20_State05_PlayDemo,C,"BALL state 5, the demo after a game over: the same frame with the autopilot's keys (`Ball_DemoInput`); B leaves the game, any other key starts a new one (state 3)."
+05,7851,step,Mode20_State05_PlayDemo,C,"A real key: B leaves, any other key is a new game."
 05,7F4E,header,Ball_PickGfxBank_Tbl7F4E,C,"3 bytes, $00 $07 $08: the value `Ball_PickGfxBank` returns for index 0, 1 or 2 (the index is `wPickCharacter`, or `wPickGfxToggle` for character 2 when no Game Face is stored)."
+06,482A,header,Mode16_DrawPanoramaToggles,C,"The two toggles of the PANORAMA page (meta-sprite $33 or $34 each), and every other 8 frames the arrow of the current row's toggle, at the right ($44, x $80) when it is set, at the left ($43, x $38) when clear."
+06,4BB0,step,Mode16_BuildList2,C,Then the bottom rows at $9940.
+06,4C04,step,Mode16_BuildList4,C,Then the bottom rows at $9940.
 06,5FDE,step,Mode14_State01_LiveView,C,"International build: during a panorama ($13 / $14) once its first shot is taken (`wBurstCount` nonzero), the BRIGHTNESS keys and mark are skipped; CONTRAST stays adjustable. The Japanese build reads both key pairs and draws both marks on every frame. Checked in BGB on both ROMs (docs §16.38)."
 06,6257,header,Shoot_DrawBrightnessMark,C,"Live view: the BRIGHTNESS mark only, sprite list $36 at X $92, Y = ((setpoint - 12) x 221 + 256) / 512 + $25 (setpoint = `wCamBrightnessSetpoint`): the second half of the Japanese Shoot_DrawLevelMarks; the CONTRAST half is `Shoot_DrawContrastMark` (docs §16.38)."
+06,6257,step,Shoot_DrawBrightnessMark,C,"The BRIGHTNESS mark (sprite list $36): X = $92, Y = ((setpoint - 12) x 221 + 256) / 512 + $25."
 06,6275,header,Shoot_DrawContrastMark,C,"Live view: draws the CONTRAST mark, sprite list $35 at X = ((row - 1) x 200 + 16) / 32 + $25, Y $8A (row = `wCamContrastRow`, 1-16). It is the first half of the Japanese Shoot_DrawLevelMarks, which draws both marks; this build split it off so that `Mode14_State01_LiveView` can skip the BRIGHTNESS half (`Shoot_DrawBrightnessMark` here) during a panorama while the CONTRAST mark stays (docs §16.38). 18 of its 19 instructions are the Japanese ones (code_map same / operand)."
 06,6275,step,Shoot_DrawContrastMark,C,200 per step of contrast.
 06,627E,step,Shoot_DrawContrastMark,C,"Rounded, divided by 32."
@@ -6986,10 +6965,19 @@ bank,addr,place,label,tag,text
 07,4197,step,Mode0E_AbortReasonMsgTbl,C,One frame with the chosen side lit.
 07,419E,step,Mode0E_AbortReasonMsgTbl,C,"40 frames of the ""go"" animation."
 07,41AF,step,Mode0E_AbortReasonMsgTbl,C,The initiator picks a photo first; the responder waits for a command.
+07,44F4,header,Mode0E_State06_ExchangeSetup,C,"Exchange state 6 (initiator): the transfer screen (tiles of bank $15, map of bank $24), its music, the deadline `wLinkTimeout` = 512 frames; the command for photo `wPhotoIndex` (`Link_QueueCommand`). Sender: ready at once, state 8. Receiver: state 7."
+07,4988,header,Link_DrawProgressBars,C,"The two bars of the transfer screen: X moves 1 pixel a frame (left to right, or back for `wLinkBarDir` 1), two sprite lists ($A8 / $A9) at Y $24 and $54, the second mirrored; a 56-frame cycle with BGP normal, except its first 8 frames in direction 0: BGP inverted and no bars."
+07,4995,step,Link_DrawProgressBars,C,"A 56-frame cycle; its first 8 frames in direction 0: inverted palette, no bars."
+07,5126,header,LinkPick_RequestRemotePage,C,"The page of photo A: a sender loads it from its own album (`Album_LoadThumbPage_Far`); a receiver asks the peer ($80 + A / 8, `Link_QueuePageRequest`) and waits frame by frame for `wLnkHalfDone` with a deadline of 180 frames (docs §14.10: real cameras answer 2.2-5.8 frames before it); at the deadline, state $12 (result screen) with message $0C."
 07,69AA,step,SaveDialog_Substate1_WaitKey,C,"A or B, kept for the next substate."
 07,69B4,step,SaveDialog_Substate1_WaitKey,C,Each has its sound.
 07,6A77,step,SaveDialog_Substate4_WaitKey,C,"A or B, kept for the next substate."
 07,6A81,step,SaveDialog_Substate4_WaitKey,C,Each has its sound.
+07,70D7,header,Mode0D_State07_Play,C,"Slide show state 7: when the countdown runs out, the next photo (`SlidePlay_ShowNext`) and a new countdown of `wPlayInterval`; the keys (`SlidePlay_ReadKeys`); B: state 8."
+07,70E4,step,Mode0D_State07_Play,C,The keys. B: out.
+08,7299,header,Mode19_State00_CopyrightScreens,C,"Title state 0 (power-on): the title map `Map_3F_7280_Mode19_State00_CopyrightScreens` to VRAM, from which `Title_BuildAnimScript` reads the title script, then the copyright screen over it (88 frames, fade to black). `Title_CheckCoroTag` is called and its result ignored: `wCoroFlag` = 1 and 30 Album B pictures at every start, and no second copyright screen (docs §16.5)."
+09,41ED,step,ScrollEngine_ScanRowType,C,Type 1: counted from the bottom ($13 - the display row).
+09,4CF2,header,Mode08_State12_CreditsEntry,C,"Owner screens state $12, the credits planet: with the RUN! RUN! RUN! record `wBestRun` at $7799 or more (displayed 22:00 or better, docs §15.2), the staff credits (`Mode08_CreditsReal`); else only the dancing man with a jingle (state $18)."
 09,4E6D,header,Credits_PageA_FadeOut,C,"BGP DMGPAL_1233_DARKER1, 2 frames, DMGPAL_2333_DARKER2, 2 frames, DMGPAL_3333_BLACK: fade to black between credit pages; new in this build."
 09,4E86,header,Credits_PageA_FadeIn,C,"BGP DARKER2, 2 frames, DARKER1, 2 frames, NORMAL: fade in from black; new in this build."
 09,4E9F,header,Mode08_State14_CreditsSheriffHelp,C,"Credits state $14, new in this build (the Japanese table has 25 states, this one 26): the first scene of Nintendo's arcade game Sheriff, ""HELP!"" (the cowboy on his horse, the captive and the bandit), maps 27:5370-5730; BGB. TCRF Regional Differences: the credits intro was changed to scenes from Sheriff; Gold: bytes equal to the international block 09:4E9F (L3)."
@@ -7002,23 +6990,35 @@ bank,addr,place,label,tag,text
 09,509D,header,Credits_PageB_RowValue,C,"Row r = 9 - B / 8 (B from the caller): copies row r + 1 of the map at 27:55D0 (`Map_27_55D0_Credits_PageB_RowValue`) to the screen's row r + 2 ($9840 + 32 r), so each 8 more in B draws the row above; called by Mode08_State15_CreditsSheriffBonus (the Japanese state $14 routine at its new place)."
 09,509D,step,Credits_PageB_RowValue,C,"The row, from the bottom."
 09,50AE,step,Credits_PageB_RowValue,C,The same row on the screen and in the map.
-09,5922,header,Kb_DrawPageTabSprite,C,"Draws the animated page-tab sprite of the keyboard (Kb_TabAnimFrame, Oam_AddMeta_B02_52BD at $6884, another frame base when wKbPage != 0); new in this build."
+09,51D3,header,Mode08_State18_CreditsDancingMan,C,Owner screens state $18: the dancing man.
+09,5607,header,OwnerCard_DrawBirthDate,C,"The birth date on the card: year (2 bytes, 4 digits) at `$996E`, month at `$9968`, day at `$996B`, each as tall digits or the placeholder (`OwnerCard_DrawBirthNumber`)."
+09,5922,header,Kb_DrawPageTabSprite,C,"Draws the animated page-tab sprite of the keyboard (Kb_TabAnimFrame, Oam_AddMeta_B02_52D4 at $6884, another frame base when wKbPage != 0); new in this build."
 09,5928,step,Kb_DrawPageTabSprite,C,On page 0.
 09,5936,step,Kb_DrawPageTabSprite,C,On the other pages: the other pair of pictures.
+09,5C32,header,Kb_NavigateVertical,C,"On-screen keyboard of the owner card editor (mode $08): Grid step up / down: A = row, E = last row; $FFA3 bit 6 (Up newly pressed) decrements unless the row is 0, bit 7 (Down) increments unless the row is E; a tall key takes a second step (bit 7 of D for Up, bit 3 for Down); returns the new row in A (C)."
+09,5C39,step,Kb_NavigateVertical,C,Up: stops at the first row; a second step over a tall key.
+09,5C44,step,Kb_NavigateVertical,C,Down: stops at the last row; a second step over a tall key.
 09,5D19,header,Kb_Page0_Press_GlyphSetSelect,C,"`wKbPage` = 0 -> Kb_Page0_Press_GlyphSetB, else Kb_Page0_Press_GlyphSetA; new in this build."
 09,5F0C,header,Kb_Page2_PressBirthDate_ToSave,C,"Keys $10 and up on the birth-date page (`cp $10 / jp nc` at 09:5E5F): SFX1_OPTION_CHANGE, waits 10 frames, then state $0B (STATE_08_SAVE_OWNER): in this build the birth date is followed by saving the owner card, where the Japanese build loads the blood-type page (Kb_Page2_PressBirthDate_ToPage3)."
+09,6124,header,Mode21_State01_PickCharacter,C,"RUN! state 1, the face pick: Left / Right (with repeat) choose 0-2 (`wPickCharacter21`), the runner shows it; A: the race (state 2), B: the main menu (mode $00), both at once."
+09,6124,step,Mode21_State01_PickCharacter,C,The keys are read every frame; the runner and the blinking rows drawn.
 09,6167,header,PickCharacter_BlinkRows,C,Every 32 frames copies one of two 2-row strips of bank $27 (27:5130 / 27:52B0) to $98C0: the blinking line of the RUN! RUN! RUN! character picker (mode $21); new in this build.
+09,6192,step,Mode21_PickCharacterKeys,C,"A or B: kept, a sound."
+09,61AC,step,Mode21_PickCharacterKeys,C,"Left / Right (with repeat): the character 0-2, a sound."
+09,6D95,header,Run_DrawPlayer,I,"The player's runner: screen x from (position - camera) / 2 (off screen: the band scroll parked at $A0), y from the jump height / 2; its meta-sprite list by pose (`Run_DrawPlayer_Tbl6E2B`, `Run_DrawMeta`); at top speed (pose $8A, speed level 4 or more) the speed-lines sprite ($29) for 5 frames; then the STAT split lines for its band from the pose's height (`Run_SplitScreenLine`)."
+09,6DF3,step,Run_DrawPlayer,C,The band's split line: jump height / 2 + an entry of `Run_DrawPlayer_Tbl6E27` (A from $50) or `Run_DrawPlayer_Tbl6E1F` (A from $10).
+09,6F8D,header,Run_DrawRunner3,C,"RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $31 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen (`Run_OffscreenTest` returns NC) (C)."
 09,70F0,header,Run_DrawPickedCharacter,C,"`wPickCharacter21` x 2 indexes the word table 09:710B (position), then Run_DrawMeta with `Run_DrawPickedCharacter_Tbl7111` and wRunPickPose; new in this build."
 09,70F0,step,Run_DrawPickedCharacter,C,"The place of this runner, then its animation."
 09,7407,header,ResultScreen_MessageTbl,C,C: the 45 bytes of the Japanese type row are equal here (the change is after the block).
 0B,6A66,header,Sgb_MaskEnPackets,C,MASK_EN freeze $B9 $01 (6A66) and cancel $B9 $00 (6A76).
 0C,68D0,header,Gfx_0C_68D0_AnimEdLabelStrips,C,Animation-editor label strips: read by Mode12_State17_ExitDialogOpen (960 bytes; mode $12 is the animation editor) and AnimEd_LoadMenuTiles (198).
 0C,6FA0,header,Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen,C,"Tiles of the animation editor's SORT popup (mode $12 state $1D): 656 bytes to $8570 (`Mode12_State1D_SortDialogOpen`); drawn from the bytes, the words CANCEL, Normal and Shuffle. The bytes differ from the Japanese ones."
-0C,7E00,header,Gfx_0C_7E00_Album_LoadNumeralTile,C,"Numeral table: Album_LoadNumeralTile (04:6F2C) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux."
+0C,7E00,header,Gfx_0C_7E00_Album_LoadNumeralTile,C,"Numeral table: Album_LoadNumeralTile (04:6F2C) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained."
 0D,5D00,header,Gfx_0D_5D00_MsgStrip,C,"Entry 13 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch); C: entry 13 of this build's table points here."
 0F,5C0F,header,Gfx_0F_5C0F_UserMap_LoadPlanetTiles,C,"Part of the planet tiles of the USER map (`UserMap_LoadPlanetTiles`): no copy starts here, but its first 16 bytes were seen in VRAM in BGB (menu walk node U02, `tools/jp/guide_nodes.py`)."
 0F,5C80,header,Gfx_0F_5C80_UserMap_LoadPlanetTiles,C,Tiles of the USER planet map: 640 bytes to $8500 (`UserMap_LoadPlanetTiles`). The bytes differ from the Japanese ones.
-10,7400,header,Gfx_10_7400_DjTitle_LoadNumeralTile,C,"Numeral table: DjTitle_LoadNumeralTile (05:423A) copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540 (the next asset starts there); were Gfx_10_7420_..._Aux, TileGap_10_74A0 and Gfx_10_74A3_Unref."
+10,7400,header,Gfx_10_7400_DjTitle_LoadNumeralTile,C,Numeral table: DjTitle_LoadNumeralTile (05:423A) copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540 (the next asset starts there).
 10,78B8,header,Gfx_10_78B8_DjPrintFont_Tiles2Bto2C,C,"Tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
 10,7908,header,Gfx_10_7908_DjPrintFont_Tiles30to3F,C,"Tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
 10,7AA0,header,Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C,C,"Tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1717) which the D.J. score print renderer (05:60A2, calls 05:60C1 / 05:60CF) feeds with the character codes of the 20-code row tables (05:5A6F-5E72) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
@@ -7060,12 +7060,12 @@ bank,addr,place,label,tag,text
 21,5870,header,Gfx_21_5870_CommentCard_DrawCopyBadge_Far,C,"224 bytes to $92B0 (`CommentCard_DrawCopyBadge_Far`, 09:4755: the copy badge of the comment card); `Parlor_PageTbl` points into it too (+ $190)."
 21,65C0,header,Gfx_21_65C0_SaveDialog_Substate0_Init,C,"Tiles of the SAVE? dialog: 1,264 bytes to $8B00 (`SaveDialog_Substate0_Init`); drawn from the bytes, SAVE? with circled-A YES and circled-B NO. Also inside record 2 of page 2 of `Parlor_PageTbl` (21:6200 + $0800 -> $8800). The bytes differ from the Japanese ones."
 21,6AC7,header,Gfx_21_6AC7_Unref,I,"Tile data that no code points to directly. Evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
-21,7BC0,header,Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4,C,Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4F05) and WildFramePicker_AnimateIcon (08:52AC) copy 16 bytes with Mem_CopyFromBank (copy site 08:4F19) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0.
+21,7BC0,header,Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4,C,Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4F05) and WildFramePicker_AnimateIcon (08:52AC) copy 16 bytes with Mem_CopyFromBank (copy site 08:4F19) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0_BorderPicker_AnimateIcon.
 22,6AB0,header,Gfx_22_6AB0_Mode11_State02_Setup,C,One tile (16 bytes) to $8500 for STAMP (`Mode11_State02_Setup`).
 23,4B00,header,Map_23_4B00_FillRows_Unref,I,"448 bytes = 14 map rows of $BF and $00, right after the map 23:48C0 that mode $13 copies to $9800; in this build no code copies 23:4B00 (the Japanese Mode13_State02_Start did, to $9920); nothing in the code points to it (no instruction operand with its address after a load of its bank, no table word, no copy whose range covers it); was Map_23_4B00_Mode13_State02_Start; evidence I: the name says it is unused / never loaded; non-use cannot be proven, so the tag stays I."
 23,5350,header,Gfx_23_5350_Mode16_State08_StartShoot,C,Tiles for SHUTTERBUG's start of a shot (mode $16 state 8): 320 bytes to $8600 (`Mode16_State08_StartShoot`); the same reader as the Japanese block of this name.
 23,60C0,header,Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog,C,"Tiles of the hot-spot editor's change-or-delete dialog (mode $1A state 9): 1,024 bytes to $8B00 (`Mode1A_State09_ChangeOrDeleteDialog`); drawn from the bytes, DELETE, YES and NO among them."
-26,7BC0,header,Gfx_26_7BC0_Album_LoadNumeralTileB,C,Numeral table: Album_LoadNumeralTileB (04:7CCD) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux; C: an operand pointing here is paired by the port with a Japanese operand pointing to the Japanese block; Gold: bytes equal to the international block 26:7740 (L3).
+26,7BC0,header,Gfx_26_7BC0_Album_LoadNumeralTileB,C,Numeral table: Album_LoadNumeralTileB (04:7CCD) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; C: an operand pointing here is paired by the port with a Japanese operand pointing to the Japanese block; Gold: bytes equal to the international block 26:7740 (L3).
 27,7DB0,header,Map_27_7DB0_Mode1F_State08_EditPagesSetup,C,The page tabs of the D.J. edit pages: 192 bytes (6 map rows) to the window map $9C00 (`Mode1F_State08_EditPagesSetup`). The 192 bytes are the Japanese ones (the change is after the block).
 28,6080,header,Gfx_28_6080_MsgStripB,C,"Entry 14 of the {lo,hi,bank} table 09:7407, 640 bytes each (constant pitch)."
 29,7D64,header,DjPresetTune2_29_7D64,C,"Entry 2 of Dj_PresetTuneTbl (05:6257): an 89-byte D.J. tune record copied to wSettingsPreset and played through Dj_LoadTune_FromDE_Far; in the Japanese build these records sit at 29:6000 (DjTune_29_6000_Blank ...), here they moved to the end of the bank, after the stock faces."

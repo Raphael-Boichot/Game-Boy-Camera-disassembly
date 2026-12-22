@@ -1238,7 +1238,7 @@ jr_006_46ac:
 ; Shown on: mode $16 state $03
 ; Address taken by: Mode16_State03_TrickLensesMenu
 ; ================================================================================================================
-; C: 3 x {y; x} of the row cursor of the TRICK LENSES sub-screen (y = $60 / $68 / $70, x = $37); only entry 0 is read
+; C: 3 x {y; x} of the row cursor of the TRICK LENSES sub-screen (y = $60 / $68 / $70, x = $36); only entry 0 is read
 ; because the row wOpt1Row never leaves 0 (Mode16_StepRow with C = 0) (read); L3 same: the readers here
 ; (Mode16_State03_TrickLensesMenu) are the readers of the same name in the Japanese ...
 Mode16_TrickLensRowPosTbl::
@@ -1254,7 +1254,7 @@ Mode16_TrickLensRowPosTbl::
 ; ================================================================================================================
 ; C: 9 x {OAM list id; OAM list id or $FF} drawn at (x, y) = ($60, $60) by Mode16_DrawIcon (06:4A92) for wOpt1Value
 ; 0-8, $FF = no second list (read); L3 same: the readers here (Mode16_State03_TrickLensesMenu) are the readers of the
-; same name in the Japanese listing; bytes equal to us_eu 06:46CB
+; same name in the Japanese listing; bytes equal to us_eu 06:46D4
 Mode16_TrickLensIconTbl::
     db $35, $ff, $36, $ff, $37, $ff, $38, $ff, $39, $ff, $3a, $ff, $3b, $ff, $3c, $ff
     db $3d, $ff
@@ -1507,7 +1507,7 @@ jr_006_4819:
 
 ; ================================================================================================================
 ; Mode16_DrawPanoramaToggles
-; The two toggles of the PANORAMA page (meta-sprite $35 or $36 each), and every other 8 frames the arrow of the
+; The two toggles of the PANORAMA page (meta-sprite $33 or $34 each), and every other 8 frames the arrow of the
 ; current row's toggle, at the right ($44, x $80) when it is set, at the left ($43, x $38) when clear.
 ; -- cross-references, generated from the code --
 ; Called by: Mode16_State05_PanoramaMenu
@@ -1568,7 +1568,7 @@ jr_006_4860:
 ; Shown on: mode $16 state $05
 ; Address taken by: Mode16_State05_PanoramaMenu
 ; ================================================================================================================
-; C: 4 x {y; x} of the row cursor of the PANORAMA sub-screen (y = $60 / $68 / $70 / $78, x = $37);
+; C: 4 x {y; x} of the row cursor of the PANORAMA sub-screen (y = $60 / $68 / $70 / $78, x = $36);
 ; Mode16_State05_PanoramaMenu (06:47B8) limits the row $D5E8 to 0-1, so entries 2-3 are not read by it (read); L3
 ; same: the readers here (Mode16_State05_PanoramaMenu) are the readers of the same name in the ...
 Mode16_PanoramaRowPosTbl::
@@ -1677,7 +1677,7 @@ jr_006_48eb:
 ; ================================================================================================================
 ; C: 3 x {y; x} of the row cursor of the GAME FACE page; row 2 (the hidden third choice) is reachable only while
 ; Select is held (06:4871, README 16.15) (read); L3 same: the readers here (Mode16_State06_GameFaceMenu) are the
-; readers of the same name in the Japanese listing; bytes equal to us_eu 06:48FC
+; readers of the same name in the Japanese listing; bytes equal to us_eu 06:490D
 Mode16_GameFaceRowPosTbl::
     db $60, $36, $68, $36, $70, $36
 
@@ -2076,8 +2076,8 @@ Unused_Mode16_LoadPageTiles::
 ; Data: 12 bytes
 ; Address taken by: Unused_Mode16_LoadPageTiles
 ; ================================================================================================================
-; C: 4 x {lo; hi; bank} = 0D:5A80 5800 5580 5300 (the Gfx_0D_*_Strip06_4B17 rows): Mode16_LoadPageTiles (06:4AE7)
-; copies $280 B of the entry wOptMenuCursor to $9000 (read)
+; C: 4 x {lo; hi; bank} = 0D:5A80 5800 5580 5300 (the Gfx_0D_*_Strip06_4B17 rows): Unused_Mode16_LoadPageTiles
+; (06:4AE7) copies $280 B of the entry wOptMenuCursor to $9000 (read)
 Mode16_PageTilesSrcTbl::
     dwb Gfx_0D_5A80_Strip06_4B06
     dwb Gfx_0D_5800_Strip06_4B06
@@ -2279,7 +2279,7 @@ jr_006_4bad:
     dec b                                         ; $4BAD
     jr nz, jr_006_4b79                            ; $4BAE
 
-    ; Then the bottom rows at $9980.
+    ; Then the bottom rows at $9940.
     farcopy Vram_CopyFromBank, Map_25_52C0_Mode16_BuildList2, $9940, $0060 ; $4BB0
     ret                                           ; $4BBE
 
@@ -2355,7 +2355,7 @@ jr_006_4c01:
     dec b                                         ; $4C01
     jr nz, jr_006_4bcd                            ; $4C02
 
-    ; Then the bottom rows at $9980.
+    ; Then the bottom rows at $9940.
     farcopy Vram_CopyFromBank, Map_24_65A0_Mode16_BuildList4, $9940, $0080 ; $4C04
     ret                                           ; $4C12
 
@@ -2807,7 +2807,7 @@ Compose_DrawLayoutCursor_Tbl4E4B::
 ; Mode17_State02_Split_Cursor
 ; Compose state 2, SPLIT: the D-pad moves over the 2 x 2 quarters (`wCompose4Cursor`: bit 0 bottom, bit 1 right);
 ; Down from a bottom quarter goes to the MAKE button (state 7), Up from a top one back to the layout choice; A:
-; the picker of that quarter (states 3-6, Mode17_State02_Split_Cursor_Tbl4ED9 (Japanese ROM)); B: leave.
+; the picker of that quarter (states 3-6, `Mode17_State02_Split_Cursor_Tbl4EC8`); B: leave.
 ; -- cross-references, generated from the code --
 ; Calls: Compose_DrawLayoutCursor, Compose_DrawPhotoNumber, Compose_Split_DrawCursor, Compose_Split_ReadKeys
 ; Reads: hKeysNew, wCompose4Cursor
@@ -4629,7 +4629,7 @@ Compose_DrawPhotoCursor::
 ; ================================================================================================================
 ; Compose_BuildFusion
 ; FUSION: for each of the 14 tile rows, the row of both pictures (`Compose_FusionLoadRows`) averaged pixel by
-; pixel (`Compose_FusionMerge`) and copied to its VRAM row (Compose_BuildFusion_Tbl57B5 (Japanese ROM)).
+; pixel (`Compose_FusionMerge`) and copied to its VRAM row (`Compose_BuildFusion_Tbl57A4`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode17_State0E_Fusion_Build
 ; Calls: Compose_FusionLoadRows, Compose_FusionMerge, Vram_CopyFromBank
@@ -5874,11 +5874,11 @@ jr_006_5c90:
 ; ================================================================================================================
 ; Mode18_LoadThumb
 ; The thumbnail of slot C (0-3), photo [HL], into its tile area. The destination comes from
-; Mode18_LoadThumb_Tbl5D44 (Japanese ROM) (orientation `wOpt3ToggleB` x 4 + slot). The source is the photo's
-; thumbnail in SRAM (offset $E00 of its slot, `Photo_GetSramAddress_Far`) or, for an empty slot ($FF), a
-; placeholder from Mode18_LoadThumb_Tbl5D54 (Japanese ROM) (address and bank, 3 bytes per orientation and slot).
-; The thumbnail is 32 x 28 pixels, so the copy is $C8 bytes (12 tiles and the top half of the 13th), then the top
-; halves of the last three tiles: the bottom four lines of the last tile row are never copied.
+; `Mode18_LoadThumb_Tbl5D33` (orientation `wOpt3ToggleB` x 4 + slot). The source is the photo's thumbnail in SRAM
+; (offset $E00 of its slot, `Photo_GetSramAddress_Far`) or, for an empty slot ($FF), a placeholder from
+; `Mode18_LoadThumb_Tbl5D43` (address and bank, 3 bytes per orientation and slot). The thumbnail is 32 x 28
+; pixels, so the copy is $C8 bytes (12 tiles and the top half of the 13th), then the top halves of the last three
+; tiles: the bottom four lines of the last tile row are never copied.
 ; -- cross-references, generated from the code --
 ; Called by: Mode18_LoadAllThumbs, Mode18_Pick1_Input, Mode18_Pick2_Input
 ; Calls: Photo_GetSramAddress_Far, Vram_CopyFromBank
@@ -5887,7 +5887,7 @@ jr_006_5c90:
 ; ================================================================================================================
 ; C
 Mode18_LoadThumb::
-    ; The destination: entry orientation x 4 + slot of Mode18_LoadThumb_Tbl5D44 (Japanese ROM).
+    ; The destination: entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D33`.
     push bc                                       ; $5CA1
     push hl                                       ; $5CA2
     ld a, [wOpt3ToggleB]                          ; $5CA3
@@ -5917,8 +5917,7 @@ Mode18_LoadThumb::
     add hl, bc                                    ; $5CCD
     jr jr_006_5cea                                ; $5CCE
 
-    ; An empty slot: the placeholder's address and bank, entry orientation x 4 + slot of Mode18_LoadThumb_Tbl5D54
-    ; (Japanese ROM).
+    ; An empty slot: the placeholder's address and bank, entry orientation x 4 + slot of `Mode18_LoadThumb_Tbl5D43`.
 jr_006_5cd0:
     ld a, [wOpt3ToggleB]                          ; $5CD0
     sla a                                         ; $5CD3
@@ -6016,7 +6015,7 @@ jr_006_5d2b:
 ; Address taken by: Mode18_LoadThumb
 ; ================================================================================================================
 ; C: 2 sets x 4 words ([$D5EA] x 8 + 2 x thumbnail): the VRAM destination of each thumbnail, $9200 $9300 $9400 $9500 /
-; $9500 $8D00 $9600 $8E00; the sources are the records of Mode18_LoadThumb_Tbl5D54 (read)
+; $9500 $8D00 $9600 $8E00; the sources are the records of Mode18_LoadThumb_Tbl5D43 (read)
 Mode18_LoadThumb_Tbl5D33::
     dw $9200
     dw $9300
@@ -6036,7 +6035,7 @@ Mode18_LoadThumb_Tbl5D33::
 ; Address taken by: Mode18_LoadThumb
 ; ================================================================================================================
 ; C: 2 sets x 4 records {lo; hi; bank} (index [$D5EA] x 4 + thumbnail): $C8 B copied to the matching word of
-; Mode18_LoadThumb_Tbl5D44: 11:7200 7300 7400 7500 / 11:7500 7D00 7600 7E00 (the Gfx_11_*_Icon06_5D54 rows)
+; Mode18_LoadThumb_Tbl5D33: 11:7200 7300 7400 7500 / 11:7500 7D00 7600 7E00 (the Gfx_11_*_Icon06_5D54 rows)
 Mode18_LoadThumb_Tbl5D43::
     dwb Gfx_11_7200_Icon06_5D43
     dwb Gfx_11_7300_Icon06_5D43
@@ -6795,7 +6794,7 @@ Shoot_RestoreViewScreen::
 ; C: L3 same: the readers here (Mode14_State01_LiveView) are the readers of the same name in the Japanese listing;
 ; bytes equal to us_eu 06:6257
 Shoot_DrawBrightnessMark::
-    ; The CONTRAST mark (sprite list $35): X = ((row - 1) x 200 + 16) / 32 + $25, Y = $8A.
+    ; The BRIGHTNESS mark (sprite list $36): X = $92, Y = ((setpoint - 12) x 221 + 256) / 512 + $25.
     ld a, [wCamBrightnessSetpoint]                ; $6257
     sub $0c                                       ; $625A
     ld l, $dd                                     ; $625C
@@ -6988,10 +6987,9 @@ jr_006_6330:
 ; ================================================================================================================
 ; Mode14_State02_SaveQuestion
 ; Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawSaveQuestionJitter`): A
-; saves it through Mode14_State02_SaveQuestion_JumpTbl6388 (Japanese ROM) by variant (up to $12 `Shoot_SavePhoto`,
-; a photo; $13 / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B
-; drops it (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from
-; Mode14_State02_Shutter).
+; saves it through `Mode14_State02_SaveQuestion_JumpTbl638C` by variant (up to $12 `Shoot_SavePhoto`, a photo; $13
+; / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it
+; (the self-timer is reset) and returns to the live view. The shutter itself is in state 1.
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, Shoot_DrawSaveQuestionJitter, Shoot_LoadVariantScreen, Shoot_ResetTimer
 ; Reads: hKeysNew, hVblankCounter, wShootVariant
@@ -8659,9 +8657,9 @@ Shoot_Options_DrawCursorD_Tbl6B23::
 
 ; ================================================================================================================
 ; Mode14_State09_LeaveByVariant
-; Shooting state 9: leaves by Mode14_State09_LeaveByVariant_Tbl6B4A (Japanese ROM) [variant]: plain to the parlor
-; (mode $01), self-timer and interval back to their settings (mode $15 states 1 / 5), every MAGIC variant to the
-; MAGIC menu (mode $16 state 1).
+; Shooting state 9: leaves by `Mode14_State09_LeaveByVariant_Tbl6B4E` [variant]: plain to the parlor (mode $01),
+; self-timer and interval back to their settings (mode $15 states 1 / 5), every MAGIC variant to the MAGIC menu
+; (mode $16 state 1).
 ; -- cross-references, generated from the code --
 ; Reads: wShootVariant
 ; Writes: wMode, wState
@@ -9545,7 +9543,7 @@ Shoot_SetCaptureMode::
 
 ; ================================================================================================================
 ; Unused_Shoot_TimerKeys
-; Never run (no caller): keys of a timer screen of the shooting, with the shutter sound.
+; Never run (no caller): keys of a timer screen of the shooting, with the shutter sound. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Shoot_PlayShutterSound
 ; Reads: hKeysNewSticky, hVblankCounter, wShootPhase
@@ -9802,8 +9800,8 @@ Mode14_State0C_Reinit::
 
 ; ================================================================================================================
 ; Shoot_CallVariantHandler
-; Shot variant x 4 + phase gives an effect number (Shoot_CallVariantHandler_Tbl60DB (Japanese ROM)), then jumps
-; through the table at 06:73B3 by that number: the effect regions of the live picture.
+; Shot variant x 4 + phase gives an effect number (`Shoot_CallVariantHandler_Tbl60DE`), then jumps through the
+; table at 06:73B3 by that number: the effect regions of the live picture.
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
 ;     Shoot_Options_ReadKeysD

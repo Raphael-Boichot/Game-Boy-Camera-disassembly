@@ -50,7 +50,7 @@ Gfx_17_4180_Mode14_State00_Init::
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: 18 pieces of 0x40 bytes (two 32-byte halves, to $8900 and $8A00): the clock frames of the self-timer screen.
-; Shoot_LoadTimerScreen (06:6E0A) indexes Shoot_LoadTimerScreen_Tbl6E32 (22 lists of 7-byte records {src
+; Shoot_LoadTimerScreen (06:6E0A) indexes Shoot_LoadTimerScreen_Tbl6E36 (22 lists of 7-byte records {src
 ; lo,hi,bank,dst lo,hi,len lo,hi} ended by $FF) with $D7E3 and copies each record with ...
 Gfx_17_4200_Shoot_LoadTimerScreen_Frames::
     INCBIN "data/bank_17/Gfx_17_4200_Shoot_LoadTimerScreen_Frames.2bpp" ; $4200, 1152 bytes
@@ -508,6 +508,6 @@ Gfx_17_7940_AnimTitleTickTiles::
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 4 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
-; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
+; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll
 Gfx_17_7B00_CreditsGirlFrame04::
     INCBIN "data/bank_17/Gfx_17_7B00_CreditsGirlFrame04.2bpp" ; $7B00, 1280 bytes

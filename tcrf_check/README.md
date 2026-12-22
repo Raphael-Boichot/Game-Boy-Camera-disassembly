@@ -3,10 +3,10 @@
 AI slop, do not trust until human validation.
 
 Only TCRF material is kept here: the checklist of what the TCRF pages document, the pictures that answer each of
-its rows, and the tools that compare a ROM with a TCRF picture. Everything else that used to sit here moved :
-the Japanese-ROM experiments to [`roms/jp_rev_a/experiments/`](../roms/jp_rev_a/experiments/), their scripts to
-[`tools/jp/`](../tools/jp/), the two map tools (`rom_layout_map.py`, `rom_reach_map.py`, `rom_reach_classes.py`) to [`tools/`](../tools/),
-and the sensor material (the real calibration saves, the BGB sensor recordings) to [`sensor/`](../sensor/).
+its rows, and the tools that compare a ROM with a TCRF picture. The rest is elsewhere:
+the Japanese-ROM experiments in [`roms/jp_rev_a/experiments/`](../roms/jp_rev_a/experiments/), their scripts in
+[`tools/jp/`](../tools/jp/), the two map tools (`rom_layout_map.py`, `rom_reach_map.py`, `rom_reach_classes.py`) in [`tools/`](../tools/),
+and the sensor material (the real calibration saves, the BGB sensor recordings) in [`sensor/`](../sensor/).
 
 **No TCRF content is kept here**: the TCRF pages and their revisions are linked in [`TCRF_SOURCES.md`](TCRF_SOURCES.md).
 

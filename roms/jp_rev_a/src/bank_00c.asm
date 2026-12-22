@@ -705,7 +705,7 @@ Gfx_0C_7C00_Album_LoadSliderScreen::
 ; Gfx_0C_7E00_Album_LoadNumeralTile
 ; Numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32
 ; (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries
-; 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux.
+; 10-11 are not explained.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTile
 ; ================================================================================================================

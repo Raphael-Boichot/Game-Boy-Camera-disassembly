@@ -46,7 +46,7 @@ bank,addr,place,label,tag,text
 00,033F,step,Irq_Stat,C,Jump to handler `hStatHandlerIndex` of the table below; the handlers end at `Irq_Stat_Exit`.
 00,034E,header,Irq_Stat_Exit,C,The end of the STAT handlers: sets the STAT-seen flag and returns from the interrupt.
 00,0357,header,Irq_Stat_HandlerTable,C,"The eight STAT handlers, selected by `hStatHandlerIndex`: none, the tile-data toggle of a split screen, one or two scroll bands, the window off, three bands. The screens set the index for their layout."
-00,0367,header,Reti_Unused,C,A lone `reti` that nothing references.
+00,0367,header,Reti_Unused,I,A lone `reti` that nothing references.
 00,0368,header,Irq_Serial,C,The serial interrupt: runs the handler `hSerialHandlerIndex` selects (the printer or the camera link).
 00,036C,step,Irq_Serial,C,"Push the common exit, then 'return' into handler `hSerialHandlerIndex`: 0 the printer, 1 the camera link."
 00,0380,header,Irq_Serial_Exit,C,The end of the serial handlers.
@@ -60,8 +60,8 @@ bank,addr,place,label,tag,text
 00,03B1,trailing,Lcd_Off,C,already off
 00,03B2,step,Lcd_Off,C,"Mask VBlank and STAT while waiting (IE bits 0-1), wait for line $91 (inside VBlank: the LCD may only be turned off then), clear LCDC bit 7, restore IE."
 00,03CB,header,Lcd_On,C,Turns the LCD on from the LCDC shadow.
-00,03D4,header,Unused_Irq_DisableVBlank,C,"Clears the VBlank enable bit of IE. No caller (C, the trace); kept as code, tagged unused."
-00,03DB,header,Unused_Irq_EnableVBlank,C,"Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused."
+00,03D4,header,Unused_Irq_DisableVBlank,I,"Clears the VBlank enable bit of IE. No caller in the trace; kept as code, tagged unused."
+00,03DB,header,Unused_Irq_EnableVBlank,I,"Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused."
 00,03E2,header,OamDma_InstallRoutine,C,Copies the 10-byte OAM DMA routine to HRAM $FF80 (it must run from HRAM during the DMA).
 00,03E2,trailing,OamDma_InstallRoutine,C,to HRAM $FF80: the CPU may only run from HRAM during the DMA
 00,03F0,header,OamDma_RomImage,C,The OAM DMA routine as copied to HRAM: starts the DMA from the OAM shadow and waits for it.
@@ -91,7 +91,7 @@ bank,addr,place,label,tag,text
 00,050A,step,Border_CopyFrameAddTile_Safe,C,"Rows 0-1, then rows 16-17 (14 rows skipped): 20 tiles each, every tile number + C."
 00,053F,step,Border_CopyFrameAddTile_Safe,C,"Rows 2-15: columns 0-1 and 18-19 (`set 4, e` jumps from column 2 to column 18)."
 00,0576,step,Border_CopyFrameAddTile_Safe,C,The ROM bank back when one was mapped.
-00,057F,header,Unused_Delay_Short,C,"A two-loop delay. No caller; kept as code, tagged unused."
+00,057F,header,Unused_Delay_Short,I,"A two-loop delay. No caller; kept as code, tagged unused."
 00,0586,header,Vram_CopyFromBank_4,C,"The bank-aware VRAM copy during display, 4 bytes per HBlank window."
 00,0586,step,Vram_CopyFromBank_4,C,Map the source bank as `Mem_CopyFromBank` does (ROM: restore at the end; SRAM when HL >= $8000).
 00,05A1,step,Vram_CopyFromBank_4,C,"One HBlank window: 4 bytes, then padding so the window is not overrun; BC counts down by 4."
@@ -101,7 +101,7 @@ bank,addr,place,label,tag,text
 00,061C,step,Vram_CopyFromBank,C,"One HBlank window: the first two bytes are read before the wait (B, C), then 6 bytes written; BC counts down by 6."
 00,0643,step,Vram_CopyFromBank,C,Loop while 6 or more bytes are left; a remainder of 4 or 2 gets one shorter window. Other remainders (odd lengths) are dropped: callers copy tiles and map rows.
 00,0654,step,Vram_CopyFromBank,C,"Swap back, restore the ROM bank when one was mapped."
-00,069F,header,Unused_Vram_CopyFromBank_8,C,"An 8-bytes-per-HBlank variant of `Vram_CopyFromBank`, BC in bytes (divided by 8). No caller; kept as code, tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes."
+00,069F,header,Unused_Vram_CopyFromBank_8,I,"An 8-bytes-per-HBlank variant of `Vram_CopyFromBank`, BC in bytes (divided by 8). No caller; kept as code, tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes."
 00,069F,step,Unused_Vram_CopyFromBank_8,C,"A source in ROM: its bank, the old one kept."
 00,06B2,step,Unused_Vram_CopyFromBank_8,C,In save RAM: its bank.
 00,06B6,step,Unused_Vram_CopyFromBank_8,C,The count in groups of eight bytes.
@@ -118,10 +118,10 @@ bank,addr,place,label,tag,text
 00,072D,step,Vram_FillFFSafe,C,"8 bytes of $FF, BC down by 8."
 00,0737,trailing,Vram_FillFFSafe,C,8 bytes per window: BC must be a multiple of 8
 00,0744,header,Vram_WriteByteSafe,C,Writes A to the VRAM byte at HL after an HBlank sync.
-00,0751,header,Unused_Vram_OrByteSafe,C,"ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
-00,0762,header,Unused_Vram_AndByteSafe,C,"ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
-00,0773,header,Unused_Vram_ReadByteSafe,C,"Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
-00,0781,header,Unused_Vram_CopyViaVBlank,C,"Copies BC bytes from HL (bank A) to DE through the VBlank copy request ($20 words per frame, fewer for the last chunk), waiting one frame per chunk. No caller; kept as code, tagged unused. The request it posts is the one `Irq_VBlank_CopyRequest` serves."
+00,0751,header,Unused_Vram_OrByteSafe,I,"ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
+00,0762,header,Unused_Vram_AndByteSafe,I,"ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
+00,0773,header,Unused_Vram_ReadByteSafe,I,"Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused."
+00,0781,header,Unused_Vram_CopyViaVBlank,I,"Copies BC bytes from HL (bank A) to DE through the VBlank copy request ($20 words per frame, fewer for the last chunk), waiting one frame per chunk. No caller; kept as code, tagged unused. The request it posts is the one `Irq_VBlank_CopyRequest` serves."
 00,0799,step,Unused_Vram_CopyViaVBlank,C,"Post the request: source, destination, word count ($20, or the rest / 2 when fewer than $40 bytes are left)."
 00,07B6,step,Unused_Vram_CopyViaVBlank,C,"Raise the flag and wait for VBlank to serve it, then advance both pointers by the bytes copied."
 00,07EC,header,Irq_VBlank_CopyRequest,C,In VBlank: runs the posted word-copy request ($FFCB-$FFCF).
@@ -323,7 +323,7 @@ bank,addr,place,label,tag,text
 00,16F4,header,Snd_PlayTagDigits,C,"Sound (bank 0, the requests to the driver of bank $1F): Splits the slot's image checksum (F34 = sum, F35 = xor of the 3,584 photo bytes, copied to $DA8F/$DA90) into four nibbles $DD03-$DD06 and requests sfx1 $10 = the P.VOICE; BGB: the four nibbles equal F34/F35 for the 21 copied stock pictures in the slide show (P.VOICE option) and for a photo just shot and saved (README 16.27)."
 00,16F4,step,Snd_PlayTagDigits,C,"The sum: high nibble, low nibble."
 00,1709,step,Snd_PlayTagDigits,C,"The XOR, the same way."
-00,1720,header,ScrollEngine_CopyRowRecords,C,"The scroll engine (the staff roll of the credits): A = bank, HL = source, DE = row buffer: copies 32-byte row records (1 + 3 + 28 bytes) until 18 rows are copied or a record pair closes (first byte non-zero toggles bit 7 of C); returns the row count in B; only caller 09:403E ScrollEngine_Sub1_FetchRow (credits text scroller, bank $29 script); was Prn_CopyBandRecords."
+00,1720,header,ScrollEngine_CopyRowRecords,C,"The scroll engine (the staff roll of the credits): A = bank, HL = source, DE = row buffer: copies 32-byte row records (1 + 3 + 28 bytes) until 18 rows are copied or a record pair closes (first byte non-zero toggles bit 7 of C); returns the row count in B; only caller 09:403E ScrollEngine_Sub1_FetchRow (credits text scroller, bank $29 script)."
 00,172C,step,ScrollEngine_CopyRowRecords,C,"B counts the rows, C the open record pairs."
 00,1736,step,ScrollEngine_CopyRowRecords,C,A non-zero first byte opens or closes a pair (bit 7 of C).
 00,1747,step,ScrollEngine_CopyRowRecords,C,The 28 text bytes of the row.
@@ -350,9 +350,9 @@ bank,addr,place,label,tag,text
 00,18E5,step,Prn_ReceiveStatus,C,"Bit 1, the printer is printing."
 00,18EE,step,Prn_ReceiveStatus,C,"Bit 4, packet error: state 0; else state 1."
 00,190A,header,Prn_ReceiveStatus_Ret,C,"The shared `ret` of the status tail, also taken by `Prn_SerialStep` when the abort flag is set."
-00,190B,header,Prn_StopSerial_Dead,C,Dead bytes inside the printer engine: nothing jumps here (kept as code).
+00,190B,header,Prn_StopSerial_Dead,I,Dead bytes inside the printer engine: nothing jumps here (kept as code).
 00,190E,header,Prn_SerialStep_Exit,C,A shared `ret` of the sync-byte and packet-byte branches of `Prn_SerialStep`.
-00,190F,header,Prn_StopSerial2_Dead,C,Dead bytes inside the printer engine: nothing jumps here (kept as code).
+00,190F,header,Prn_StopSerial2_Dead,I,Dead bytes inside the printer engine: nothing jumps here (kept as code).
 00,1914,header,Prn_EngineStop,C,"Stops the printer engine: serial port off, state 0, status and device byte $FF (no printer known), transmit flags and packet state cleared. SIOINITIALIZE in the prototype's library."
 00,1927,header,Prn_ClearTxFlags,C,"Clears the transmit phase, `wPrnIrqSeen` and `wPrnTxBusy`, then the packet state (falls into `Prn_ResetPacketState`). SIOFLAGINIT in the prototype's library."
 00,1931,header,Prn_ResetPacketState,C,"Clears the per-packet state: sync, header and payload done, checksum index and sum, trailer count, byte index, the abort flag and `wPrnBusySeen`. CLEARFLAGS in the prototype's library."
@@ -361,7 +361,7 @@ bank,addr,place,label,tag,text
 00,196F,header,Prn_CheckTxDone,C,"Whether the last packet has ended and what the printer said. Phase not 2: A = $F0 (still sending), carry clear. Ended: poll counter and last type cleared, state 1; then status $FF: state 0, A = $FF; bit 0 (checksum error) or bit 1 (busy): carry set, the caller sends the packet again; bit 4 (packet error): state 0, A = status; else A = status. CHECKENDOFTRANS in the prototype's library."
 00,1988,step,Prn_CheckTxDone,C,Checksum error or busy: send again (carry).
 00,1990,step,Prn_CheckTxDone,C,Packet error: back to state 0.
-00,19A2,header,Prn_Unused19A2,C,"Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0, then the $FF exit's state set); nothing jumps to $19A2."
+00,19A2,header,Prn_Unused19A2,I,"Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0); nothing jumps to its start. The live code resumes at its sixth byte, the target of two exits of the routine."
 00,19B2,header,Prn_SendPrint,C,"Sends PRINT (sheets, margins, palette, exposure: `Prn_QueuePrint`) when the printer is ready (state 1 or 2) and not busy: A = $FF in state 0 (no printer), $F0 while busy or sending; a previous PRINT must have ended first. INSTRUCTPRN in the prototype's library."
 00,19B2,step,Prn_SendPrint,C,Allowed in states 1 and 2 only.
 00,19BD,step,Prn_SendPrint,C,"State 0, no printer: $FF."
@@ -380,7 +380,7 @@ bank,addr,place,label,tag,text
 00,1AC0,header,Prn_SendData_QueueFromPtr,C,"Reloads the source from the data pointer and queues: a retry sends the same chunk, otherwise the pointer has advanced by $0280."
 00,1ACB,header,Prn_SendData_Abort,C,Status bit 4 (packet error): sets `wPrnAbort`; then (also the normal end) clears `wPrnHasData` and `wPrnTxBusy` and returns the status.
 00,1ADB,header,Prn_SendData_RetBusy,C,Returns A = $F0: the printer engine is busy.
-00,1AEB,header,Prn_SendBreak_Dead,C,"The BREAK sender (like `Prn_SendInquiry`, with a previous BREAK finished first); no caller in this ROM. BREAKPRN in the prototype's library."
+00,1AEB,header,Prn_SendBreak_Dead,I,"The BREAK sender (like `Prn_SendInquiry`, with a previous BREAK finished first); no caller in this ROM. BREAKPRN in the prototype's library."
 00,1AEB,step,Prn_SendBreak_Dead,C,Allowed in states 1 and 3 only.
 00,1AF6,step,Prn_SendBreak_Dead,C,State 0: $FF (no printer); any other: $F0 (try again).
 00,1AFD,step,Prn_SendBreak_Dead,C,A packet in flight must have ended.
@@ -413,7 +413,7 @@ bank,addr,place,label,tag,text
 00,1C2F,header,Unused_Prn_QueueBreak,I,"Prepares BREAK (type 4, `Prn_PktBreak`); only the unused BREAK sender would call it."
 00,1C3C,header,Prn_QueueInquiry,C,"Prepares INQUIRY (type 5, `Prn_PktInquiry`). PREPAREPACKET5 in the prototype's library."
 00,1C49,header,Prn_QueueDataEnd,C,"Prepares the empty DATA packet (type 6, `Prn_PktDataEnd`; flagged with payload, but `Prn_SendPacketByte` treats type 6 as a packet without one). PREPAREPACKET6 in the prototype's library."
-00,1C56,header,Unused_Prn_Ret,C,"Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
+00,1C56,header,Unused_Prn_Ret,I,"Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
 00,1C57,header,Prn_StartTransmit,C,"Starts the queued packet: in state 1 the state becomes the packet type (INIT refused: carry); in state 0 only INIT is sent (others: carry); then phase 0, `wPrnTxBusy` set, the first sync byte sent with the internal clock. Returns A = $F0. STARTSTRINGTRANS in the prototype's library."
 00,1C57,step,Prn_StartTransmit,C,State 0 accepts INIT only.
 00,1C68,step,Prn_StartTransmit,C,Refused: carry.
@@ -511,16 +511,16 @@ bank,addr,place,label,tag,text
 00,24D0,step,Oam_AddMeta_Common,C,A Y of $80 ends the list.
 00,24D5,step,Oam_AddMeta_Common,C,"Y + C, X + B, then tile and attributes as they are."
 00,24E4,step,Oam_AddMeta_Common,C,The cursor for the next list; the caller's bank back.
-00,24F1,header,Oam_AddMetaTile_B02_6E4B_Dead,C,"The adder with a tile offset (D added to each tile number, read back from the stack), table `OamPtrTbl_B02_6E4B`; unreferenced."
+00,24F1,header,Oam_AddMetaTile_B02_6E4B_Dead,I,"The adder with a tile offset (D added to each tile number, read back from the stack), table `OamPtrTbl_B02_6E4B`; unreferenced."
 00,24F1,step,Oam_AddMetaTile_B02_6E4B_Dead,C,DE = 2 x the list number.
 00,24FD,step,Oam_AddMetaTile_B02_6E4B_Dead,C,The bank and the pointer table of this entry point; the rest is shared.
 00,250A,header,Oam_AddMetaTile_B02_5272,C,"The adder with a tile offset, table `OamPtrTbl_B02_5272`: like `Oam_AddMeta_Common`, and D (the caller's, read back from the stack) is added to each tile number. One caller, the credits scroll."
 00,250A,step,Oam_AddMetaTile_B02_5272,C,DE = 2 x the list number.
 00,2516,step,Oam_AddMetaTile_B02_5272,C,The bank and the pointer table of this entry point; the rest is shared.
-00,2523,header,Oam_AddMetaTile_B01_5D47_Dead,C,"The adder with a tile offset D, table `OamPtrTbl_B01_5D47`; unreferenced."
+00,2523,header,Oam_AddMetaTile_B01_5D47_Dead,I,"The adder with a tile offset D, table `OamPtrTbl_B01_5D47`; unreferenced."
 00,2523,step,Oam_AddMetaTile_B01_5D47_Dead,C,DE = 2 x the list number.
 00,252F,step,Oam_AddMetaTile_B01_5D47_Dead,C,The bank and the pointer table of this entry point; the rest is shared.
-00,253C,header,Oam_AddMetaTile_B01_4000_Dead,C,"The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced."
+00,253C,header,Oam_AddMetaTile_B01_4000_Dead,I,"The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced."
 00,2550,step,Oam_AddMetaTile_B01_4000_Dead,C,The meta-sprite's pointer in bank 1.
 00,255E,step,Oam_AddMetaTile_B01_4000_Dead,C,"Each 4-byte entry until $80: Y + C, X + B, tile + the caller's D, attributes."
 00,256B,trailing,Oam_AddMetaTile_B01_4000_Dead,C,"the caller's D, pushed at the entry"
@@ -646,7 +646,7 @@ bank,addr,place,label,tag,text
 00,2E68,header,Link_UpdateInfoByte,C,ORs the own photo count and the album-full bit ($40) into `wLnkInfoTx`; returns A = `wLnkConnected` with the flags set.
 00,2E68,step,Link_UpdateInfoByte,C,Bit 6 for a full album.
 00,2E74,step,Link_UpdateInfoByte,C,The photo count and the bit are ORed into what is already there.
-00,2E82,header,Unused_Delay_BC,C,"Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
+00,2E82,header,Unused_Delay_BC,I,"Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls it; assembled as code tagged unused (README 13.6)."
 00,2E92,header,Main_Entry,C,"The start of the game after the reset code: the camera's boot (`Cam_BootSelfTest_Entry`: calibration check, the hidden screens, the live-view registers), the key repeat, then the main loop."
 00,2E92,step,Main_Entry,C,"Key auto-repeat: first repeat after 11 frames, then every 4."
 00,2E9A,step,Main_Entry,C,"The camera boot, `Cam_BootSelfTest_Entry` (far call, A = 4)."
@@ -924,7 +924,7 @@ bank,addr,place,label,tag,text
 02,4C37,header,GameFace_Store_Far,C,Stores the $E00-byte Game Face picture at SRAM $B1FC and sets its flag ($B0D1).
 02,4C42,step,GameFace_Store_Far,C,$E00 bytes of the picture to SRAM bank 0 $B1FC.
 02,4C59,step,GameFace_Store_Far,C,"The flag in both copies of the settings block ($D9 bytes apart), each with its checksum."
-02,4C80,header,Photo_LoadImage_Far,C,"Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot. A from the count to 29: the empty-picture placeholder `AlbumB_UnusedSlotB_Tiles`. A of 30 and up: Album B picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-23 only when unlocked (`AlbumB_CheckGate`), else the locked placeholder `AlbumB_UnusedSlotA_Tiles`."
+02,4C80,header,Photo_LoadImage_Far,C,"Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot. A from the count to 29: the empty-picture placeholder `AlbumB_EmptyPicture_Tiles`. A of 30 and up: Album B picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-23 only when unlocked (`AlbumB_CheckGate`), else the locked placeholder `AlbumB_LockedPicture_Tiles`."
 02,4CC7,step,Photo_LoadImage_Far,C,Album B: pictures 16-23 are gated.
 02,4D05,header,AlbumB_CheckGate,C,"Whether Album B picture A (16-23) is unlocked: builds a mask from the statistics and best scores (BCD, docs §3): bit 0 photos taken >= 60, bit 1 printed >= 30, bit 2 transferred >= 15, bit 3 / 4 the BALL best score's second byte >= $07 / $10, bit 5 / 6 Space Fever II >= 3,000 / 5,000, bit 7 RUN! RUN! RUN!'s second byte >= $82; NZ when the bit of picture A (`AlbumB_CheckGate_Tbl4D80`, one bit each) is set. A is kept."
 02,4D09,step,AlbumB_CheckGate,C,The counters and best scores from the save; D collects the gates.
@@ -1445,10 +1445,10 @@ bank,addr,place,label,tag,text
 03,68A9,step,HotSpotFx_06_CentreWindow,C,"Left, up, right; each run is one longer than the last of its kind."
 03,68B7,step,HotSpotFx_06_CentreWindow,C,A run of 17 has covered the picture.
 03,68BC,step,HotSpotFx_06_CentreWindow,C,"Down, and round again."
-03,68C3,header,HotSpotFx_SpiralStepLeft,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E -= 1 (tile index = row x 16 + column). The old name said Up; the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read."
+03,68C3,header,HotSpotFx_SpiralStepLeft,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking left: HotSpot_CopyTile(E), delay, E -= 1 (tile index = row x 16 + column); the four steps of HotSpotFx_06_CentreWindow (left, up, right, down with the lengths 3, 1, 4, 2, ...) draw a clockwise spiral out of tile $79. Code read."
 03,68CF,header,HotSpotFx_SpiralStepRight,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking right: HotSpot_CopyTile(E), delay, E += 1. Code read."
-03,68DB,header,HotSpotFx_SpiralStepUp,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -= $10 (one tile row up). The old name said Down. Code read."
-03,68EA,header,HotSpotFx_SpiralStepDown,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E += $10 (one tile row down). The old name said Left. Code read."
+03,68DB,header,HotSpotFx_SpiralStepUp,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking up: HotSpot_CopyTile(E), delay, E -= $10 (one tile row up).. Code read."
+03,68EA,header,HotSpotFx_SpiralStepDown,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Copies D tiles walking down: HotSpot_CopyTile(E), delay, E += $10 (one tile row down).. Code read."
 03,68F9,header,HotSpotFx_Delay,C,"Hot-spot effect helper (bank 3, docs §16.8, §16.28): Busy wait: 255 passes of dec b / jr nz (about 1,000 cycles) between two tiles of the spiral. Code read."
 03,6901,header,HotSpotFx_07_Wave,C,"Effect 7 (the editor's picker cannot reach it: it offers OFF and 0-6, docs §16.8): from LY $48, two bands of 16 lines move apart two lines a frame for 36 frames, each displaced by `HotSpotFx_WaveTbl` through SCY written in HBlank on every line; then the new photo is copied."
 03,6901,step,HotSpotFx_07_Wave,C,Both bands start at line $48; each frame waits for line 0.
@@ -1513,7 +1513,7 @@ bank,addr,place,label,tag,text
 03,6DBF,step,Mode1A_State08_PickConfirm,C,"A: the button blinks for 12 frames,"
 03,6DE6,step,Mode1A_State08_PickConfirm,C,then the window slides out.
 03,6DEF,step,Mode1A_State08_PickConfirm,C,"B or Left: the button goes dark, back to the jump."
-03,6E04,header,Mode1A_State09_ChangeOrDeleteDialog,C,"Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」 (delete) under a signpost and a bin (BGB; the old name said exit, but leaving goes through the save dialog of state $0D). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3."
+03,6E04,header,Mode1A_State09_ChangeOrDeleteDialog,C,"Hot-spot editor state 9: the dialog of the selected spot (opened by A in state 3), 「へんこう」 (change) / 「さくじょ」 (delete) under a signpost and a bin (BGB). Left / Right choose; A on change: the picker window slides up on SOUND (state 5) and the spots count as changed; A on delete: the window is reloaded with 「さくじょしますか？」 (delete? はい / いいえ, choice 1 = no) and slides up (state $0A); B: back to state 3."
 03,6E04,step,Mode1A_State09_ChangeOrDeleteDialog,C,"Left / Right; without A, the routine after this one looks at B."
 03,6E14,step,Mode1A_State09_ChangeOrDeleteDialog,C,"Change: the dialog leaves, the picker's graphics come, and the picker starts on the sound."
 03,6E52,step,Mode1A_State09_ChangeOrDeleteDialog,C,Noted as a change even if no value is touched.
@@ -1947,7 +1947,7 @@ bank,addr,place,label,tag,text
 04,5019,step,Mode0F_DrawCopiedMarker,C,Counted down once a frame.
 04,501E,step,Mode0F_DrawCopiedMarker,C,"It rises by 5 pixels in all, in its first frames."
 04,5036,step,Mode0F_DrawCopiedMarker,C,Drawn at its place.
-04,5044,header,Mode0F_EraseJingleTiles,C,"Plays the erase jingle (`MUSIC_ERASE_JINGLE`) and replaces the tiles of the page's cell by the empty picture's (`AlbumB_UnusedSlotB_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of `HotSpotFx_00_Checkerboard`: the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row $C, then their neighbours (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them."
+04,5044,header,Mode0F_EraseJingleTiles,C,"Plays the erase jingle (`MUSIC_ERASE_JINGLE`) and replaces the tiles of the page's cell by the empty picture's (`AlbumB_EmptyPicture_Tiles`, `Mode0F_CopyPieceToVram`) in the checkerboard order of `HotSpotFx_00_Checkerboard`: the 16 cells of `Mode0F_EraseTileTbl` at E moving up two tile rows a pass from row $C, then their neighbours (offset XOR 1) at D two passes behind; nine passes, with no frame wait between them."
 04,504E,step,Mode0F_EraseJingleTiles,C,Passes 1-2: the cells at E.
 04,5064,step,Mode0F_EraseJingleTiles,C,Passes 3-7: the cells at E and their neighbours at D.
 04,5086,step,Mode0F_EraseJingleTiles,C,Passes 8-9: the neighbours at D only.
@@ -1955,7 +1955,7 @@ bank,addr,place,label,tag,text
 04,50AF,step,Mode0F_CopyPieceToVram,C,Tiles $00-$7F: $9000.
 04,50BB,step,Mode0F_CopyPieceToVram,C,"$80-$8F: $8000 + 16 x A, i.e. from $8800."
 04,50C4,step,Mode0F_CopyPieceToVram,C,"$90 and above: $7700 + 16 x A, i.e. from $8000."
-04,50C7,step,Mode0F_CopyPieceToVram,C,"16 x A, the same offset in the blank picture; one tile a frame."
+04,50C7,step,Mode0F_CopyPieceToVram,C,"16 x A, the same offset in the empty picture (AlbumB_EmptyPicture_Tiles); one tile a frame."
 04,50E5,header,Counters_IncErased,C,"The owner statistics: photos erased + 1 (BCD, 2 bytes, saturating), saved."
 04,5104,header,Mode0F_EraseOneAnimated,C,"Erase all: from position `wPhotoIndex` (0 when called) to 7, each photo of page 1 shatters in turn (positions without a photo skipped) (`EraseAnim_Run` with C = 1: no spiral, straight to the fall; the second sound)."
 04,5104,step,Mode0F_EraseOneAnimated,C,An empty place is skipped.
@@ -2439,7 +2439,7 @@ bank,addr,place,label,tag,text
 05,40F5,step,DjTitle_ReadSourceKeys,C,"Right: one up, not over the last choice."
 05,40FC,step,DjTitle_ReadSourceKeys,C,"Stored, with the key's sound."
 05,4107,header,DjTitle_DrawMenu1,C,D.J. start menu 1: draws it with its arrows.
-05,4114,header,DjTitle_DrawSourceSprite,C,"D.J. start menu 1: the picture of the tune source at (x $6C, y $30): meta-sprite $58 + 2 x source, its second frame every 4 frames (a two-frame animation)."
+05,4114,header,DjTitle_DrawSourceSprite,C,"D.J. start menu 1: the picture of the tune source at (x $30, y $6C): meta-sprite $58 + 2 x source, its second frame every 4 frames (a two-frame animation)."
 05,412A,header,DjTitle_DrawArrowLeft,C,"D.J. editor (mode $1F), the start menus: Left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1 blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,412A,step,DjTitle_DrawArrowLeft,C,Nothing to the left of choice 0.
 05,4130,step,DjTitle_DrawArrowLeft,C,Beside the choice.
@@ -2448,7 +2448,7 @@ bank,addr,place,label,tag,text
 05,4145,step,DjTitle_DrawArrowRight,C,Nothing to the right of choice 2.
 05,414B,step,DjTitle_DrawArrowRight,C,Beside the choice.
 05,4154,step,DjTitle_DrawArrowRight,C,"Two pictures, 4 frames each."
-05,4162,header,DjTitle_DrawPerformer,C,"D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $8E, y $34): meta-sprite $63 + set."
+05,4162,header,DjTitle_DrawPerformer,C,"D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $34, y $8E): meta-sprite $63 + set."
 05,416E,header,Mode1F_State02_MenuSong,C,"D.J. state 2, start menu 2, the factory song (Left / Right, 1-4 shown): A: the performer (state 3); B: back to the source (state 1)."
 05,417A,step,Mode1F_State02_MenuSong,C,A: the performer.
 05,4186,step,Mode1F_State02_MenuSong,C,B: back to the source.
@@ -2457,7 +2457,7 @@ bank,addr,place,label,tag,text
 05,41A4,step,DjTitle_ReadSongKeys,C,"Right: one up, not over 3."
 05,41AB,step,DjTitle_ReadSongKeys,C,"Stored, heard, shown."
 05,41B9,header,DjTitle_DrawMenu2,C,D.J. start menu 2: draws it.
-05,41C9,header,DjTitle_DrawFrame2,C,"D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $58, y $46 / $4E)."
+05,41C9,header,DjTitle_DrawFrame2,C,"D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $46 / $4E, y $58)."
 05,41DA,header,DjTitle_DrawArrowUp2,C,"D.J. editor (mode $1F), the start menus: Up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6 >= 1 at x = $3E, y = $54, meta $6A + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,41F1,header,DjTitle_DrawArrowDown2,C,"D.J. editor (mode $1F), the start menus: Down arrow of the factory-song selector: drawn when $D9D6 < 3 at x = $4E, y = $54, meta $6C + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B."
 05,4208,header,DjTitle_DrawSourceSprite2,C,"D.J. start menu 2: the source picture, still (meta-sprite $58 + 2 x source)."
@@ -2768,7 +2768,7 @@ bank,addr,place,label,tag,text
 05,58C6,step,DjEd_DrawVolumeDigits,C,The units.
 05,58D0,header,DjEd_DrawEnvPeriodDigit,C,D.J. editor: the envelope period digit.
 05,58DE,header,DjEd_DrawLengthDigit,C,D.J. editor: the length digit.
-05,58DE,step,DjEd_DrawLengthDigit,C,"BC is a position (Y $2E, X $58), not the address of the routine it equals. 0 is shown as an empty place."
+05,58DE,step,DjEd_DrawLengthDigit,C,"BC is a position (X $58, Y $2E). 0 is shown as an empty place."
 05,58E7,step,DjEd_DrawLengthDigit,C,"The figure, then the mark on the scale, one pixel higher per unit."
 05,58F9,header,DjEd_DrawModDepthDigits,C,D.J. editor: the modulation depth digits.
 05,58F9,step,DjEd_DrawModDepthDigits,C,"The tens, only when there are any."
@@ -2896,9 +2896,9 @@ bank,addr,place,label,tag,text
 05,601A,step,DjPrint_PlotBars4,C,4 levels or more: the bar at the top of the cell.
 05,6024,step,DjPrint_PlotBars4,C,3 or more: 4 lines lower.
 05,6031,step,DjPrint_PlotBars4,C,"2 or more: the tile below ($140 bytes further, one row of 20 tiles)."
-05,603E,step,DjPrint_PlotBars4,C,"1 or more: 4 lines lower. The offset is $148, not the header byte it equals."
+05,603E,step,DjPrint_PlotBars4,C,1 or more: 4 lines lower. The offset is $148.
 05,604D,header,DjPrint_PlotBars4B,C,Plots four bars of the wave graph (lower bands).
-05,604D,step,DjPrint_PlotBars4B,C,"4 levels or more: the bar at the bottom of the cell. The offset is $148, not the header byte it equals."
+05,604D,step,DjPrint_PlotBars4B,C,4 levels or more: the bar at the bottom of the cell. The offset is $148.
 05,605B,step,DjPrint_PlotBars4B,C,3 or more: 4 lines higher.
 05,6068,step,DjPrint_PlotBars4B,C,2 or more: the tile above.
 05,6075,step,DjPrint_PlotBars4B,C,1 or more: the top.
@@ -2928,7 +2928,7 @@ bank,addr,place,label,tag,text
 05,61C6,step,DjTitle_LoadPerformerGfx,C,The other of two sets each time.
 05,61CF,step,DjTitle_LoadPerformerGfx,C,"Three pictures of the performer, $380 bytes each, taken from a table of far addresses."
 05,6216,header,DjEd_LoadPerformerTiles8D80,C,D.J. editor: the performer's tiles to $8D80.
-05,622D,header,Unused_DjEd_LoadPerformerTiles9100,C,"Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and `DjEd_LoadPerformerTiles9480`."
+05,622D,header,Unused_DjEd_LoadPerformerTiles9100,I,"Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and `DjEd_LoadPerformerTiles9480`."
 05,6244,header,DjEd_LoadPerformerTiles9480,C,D.J. editor: the performer's tiles to $9480.
 05,625B,header,DjTitle_PickGraphicsBank,C,"D.J. editor (mode $1F), the start menus: Bank for the performer set (hidden Game Face set when present)."
 05,625B,step,DjTitle_PickGraphicsBank,C,Choice 2 is the Game Face;
@@ -3394,8 +3394,8 @@ bank,addr,place,label,tag,text
 05,7EB5,step,Ball_LoadCharacterGfx,C,The other of two sets each time.
 05,7EBE,step,Ball_LoadCharacterGfx,C,"Three pictures of the performer, $380 bytes each, taken from a table of far addresses."
 05,7F05,header,Ball_LoadGfx8D80,C,BALL: graphics to $8D80.
-05,7F1C,header,Unused_Ball_LoadGfx9100,C,"Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`."
-05,7F33,header,Unused_Ball_LoadGfx9480,C,"Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`."
+05,7F1C,header,Unused_Ball_LoadGfx9100,I,"Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`."
+05,7F33,header,Unused_Ball_LoadGfx9480,I,"Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`."
 05,7F4A,header,Ball_PickGfxBank,C,BALL: the bank of the character's graphics.
 05,7F4A,step,Ball_PickGfxBank,C,Choice 2 is the Game Face;
 05,7F59,step,Ball_PickGfxBank,C,"without one, the choice alternates between the two others."
@@ -3851,7 +3851,7 @@ bank,addr,place,label,tag,text
 06,6317,step,Shoot_DrawBurstIcon,C,Only the two panoramas have one.
 06,6323,step,Shoot_DrawBurstIcon,C,Variant $13.
 06,632C,step,Shoot_DrawBurstIcon,C,Variant $14.
-06,6335,header,Mode14_State02_SaveQuestion,C,"Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawSaveQuestionJitter`): A saves it through `Mode14_State02_SaveQuestion_JumpTbl6388` by variant (up to $12 `Shoot_SavePhoto`, a photo; $13 / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it (the self-timer is reset) and returns to the live view. The shutter itself is in state 1 (renamed from Mode14_State02_Shutter)."
+06,6335,header,Mode14_State02_SaveQuestion,C,"Shooting state 2, the frozen shot and its question (the jittering sprites of `Shoot_DrawSaveQuestionJitter`): A saves it through `Mode14_State02_SaveQuestion_JumpTbl6388` by variant (up to $12 `Shoot_SavePhoto`, a photo; $13 / $14 `Shoot_SavePanoramaShotA` / `2`, a panorama shot; $15 `Shoot_SaveGameFace`, the Game Face); B drops it (the self-timer is reset) and returns to the live view. The shutter itself is in state 1."
 06,633E,step,Mode14_State02_SaveQuestion,C,A: keep the shot.
 06,6349,step,Mode14_State02_SaveQuestion,C,"The table entry: $12 and below, $13, $14."
 06,6365,step,Mode14_State02_SaveQuestion,C,B: drop it.
@@ -4032,7 +4032,7 @@ bank,addr,place,label,tag,text
 06,719E,header,Shoot_SetCaptureMode,C,Sets the capture mode of the live view for the variant.
 06,719E,step,Shoot_SetCaptureMode,C,"C: the last phase of the variant (1, 2 or 3)."
 06,71CB,step,Shoot_SetCaptureMode,C,The plain variants have a single phase.
-06,71CC,header,Unused_Shoot_TimerKeys,C,"Never run (no caller): keys of a timer screen of the shooting, with the shutter sound."
+06,71CC,header,Unused_Shoot_TimerKeys,I,"Never run (no caller): keys of a timer screen of the shooting, with the shutter sound."
 06,71CC,step,Unused_Shoot_TimerKeys,C,"Every 15 vertical blanks,"
 06,71DA,step,Unused_Shoot_TimerKeys,C,the next of four phases.
 06,71E4,step,Unused_Shoot_TimerKeys,C,"The multi-shot keys, used from here on by `Shoot_SetCaptureMode`: B, one phase back."
@@ -4247,9 +4247,9 @@ bank,addr,place,label,tag,text
 07,4B5E,step,Link_ShowScreenB,C,"Display, palettes, scroll."
 07,4B72,step,Link_ShowScreenB,C,Tiles and map.
 07,4BB6,step,Link_ShowScreenB,C,Any key.
-07,4BC3,header,Unused_Link_LoadTiles,C,Never run (no caller): loads the tile set `Gfx_24_57E0_Cam_CalibScreenTiles` and writes hex bytes with it (a debug display of the link code).
-07,4BDD,header,Unused_Link_WriteHexByte,C,Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
-07,4BE4,header,Unused_Link_WriteHexNibble,C,Never run: writes one hex digit.
+07,4BC3,header,Unused_Link_LoadTiles,I,Never run (no caller): loads the tile set `Gfx_24_57E0_Cam_CalibScreenTiles` and writes hex bytes with it (a debug display of the link code).
+07,4BDD,header,Unused_Link_WriteHexByte,I,Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
+07,4BE4,header,Unused_Link_WriteHexNibble,I,Never run: writes one hex digit.
 07,4BEA,header,Unused_Link_SumSlotBuffer,I,"Never called: an 8-bit sum and an 8-bit XOR of the $1000 bytes of `wPhotoImage`, into `wUnusedLinkBufSum` and `wUnusedLinkBufXor` (shown by `Unused_Link_LoadTiles`): a check of a transferred photo, left from development."
 07,4BF3,step,Unused_Link_SumSlotBuffer,C,D: the sum. E: the XOR.
 07,4BFF,step,Unused_Link_SumSlotBuffer,C,Kept for the debug screen.
@@ -4685,7 +4685,7 @@ bank,addr,place,label,tag,text
 07,6A49,step,SaveDialog_StoreEditedPhoto,C,Into the photo it came from.
 07,6A58,step,SaveDialog_StoreEditedPhoto,C,From SHUTTERBUG: into the Game Face.
 07,6A62,step,SaveDialog_StoreEditedPhoto,C,The hotspots have changed too.
-07,6A76,header,SaveDialog_Substate3_ExitInit,C,"Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`, `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB). The old name said album full: the window is the quit question, shown after every SAVE window too."
+07,6A76,header,SaveDialog_Substate3_ExitInit,C,"Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`, `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB)."
 07,6AA3,header,SaveDialog_Substate4_WaitKey,C,Save dialog substate 4: waits for A or B on the EXIT window.
 07,6AB4,header,SaveDialog_Substate5_Finish,C,"Save dialog substate 5: the EXIT window slides out; `wSaveDialogResult` = 0 for A (quit), $FF for B (go on editing); the caller's next state."
 07,6ACD,header,SaveDialog_SlideOut,C,The save dialog (bank 7): Window moves down with the WY delta table; sound $12.
@@ -5568,7 +5568,7 @@ bank,addr,place,label,tag,text
 09,55D7,header,OwnerCard_LoadBloodTiles,C,The 4 tiles (64 bytes) of the blood type (bits 2-4 of `wOwnerGenderBlood`) from `Gfx_20_6680_OwnerCard_LoadBloodTiles` to `$97C0`.
 09,55D7,step,OwnerCard_LoadBloodTiles,C,4 tiles per value.
 09,55FD,header,OwnerCard_LoadBirthNumberTiles_NonZero,C,"Loads the digit tiles of the B bytes at HL to DE, two digits a byte (`OwnerCard_LoadDigitPairTiles`)."
-09,5605,header,OwnerCard_LoadDigitPairTiles,C,"Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, nothing of the blood type)."
+09,5605,header,OwnerCard_LoadDigitPairTiles,C,"Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called for the birth date's digit tiles."
 09,5618,header,OwnerCard_LoadDigitTiles,C,Copies the 32 bytes (two tiles) of digit nibble A (stored as digit + 1; 0 and 1 both give the first glyph) from `Src_20_6520_OwnerCard_LoadDigitTiles` to DE.
 09,5618,step,OwnerCard_LoadDigitTiles,C,"The digit is stored plus 1; 0 means ""not set""."
 09,561C,step,OwnerCard_LoadDigitTiles,C,2 tiles per digit.
@@ -5659,7 +5659,7 @@ bank,addr,place,label,tag,text
 09,5EF1,header,Kb_Page3_PressBloodType_Confirm,C,"On-screen keyboard of the owner card editor (mode $08): Keys $0C and up: sfx $16, 10-frame wait, state + 1 (the owner form is done)."
 09,5F03,header,Kb_BackspaceOnB,C,"On-screen keyboard of the owner card editor (mode $08): B (newly pressed, $FFA2 bit 1) moves the name cursor $DA3B back by one unless it is 0: backspace without erasing (C)."
 09,5F12,header,Kb_BlinkBackground,C,On-screen keyboard of the owner card editor (mode $08): Every 4th frame ($FFC8 & 3 = 0) xor $3C into the BGP shadow $FFB0: the blinking palette of the keyboard background (C).
-09,5F1E,header,Kb_WriteNameChar,C,On-screen keyboard of the owner card editor (mode $08): Owner_name[kb_cursor].
+09,5F1E,header,Kb_WriteNameChar,C,On-screen keyboard of the owner card editor (mode $08): wOwnerName[kb_cursor].
 09,5F1E,step,Kb_WriteNameChar,C,The character; 32 bytes of tiles per place.
 09,5F4B,header,Boot_EraseAllPrompt_Far,C,Start+Select at power-on: A erases; B boots (README 16.18).
 09,5F4B,step,Boot_EraseAllPrompt_Far,C,The sensor's registers: a capture may still be running.
@@ -5764,7 +5764,7 @@ bank,addr,place,label,tag,text
 09,666A,step,Mode21_State0C_ResultScreen,C,The flag is at the bottom: the quiet music.
 09,6688,step,Mode21_State0C_ResultScreen,C,It has left the bottom: the loud one.
 09,669A,step,Mode21_State0C_ResultScreen,C,B or Start: out.
-09,66A5,header,Run_FlagUpConfettiDone,C,"RUN! RUN! RUN! (mode $21): Returns Z when the flag is at the top of the pole (wRunFlagY = 2, where Run_FlagHeight pins it with noise request $11 once A presses have hoisted it) and the y byte of all 10 confetti records ($D054, step 6) is 0: once the flag is up, Run_ConfettiRespawn retires each piece that falls off the screen (y = dy = 0) instead of respawning it at the top; Mode21_State0C_ResultScreen draws the confetti while NZ and the celebration + crown when Z. BGB (race 1, A every 2nd frame, roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158 hits, all in 21:0C. Was Run_FlagLanded (the reading 'flag at its lowest' was backwards: $D048 is a y coordinate, $74 = foot, 2 = top)."
+09,66A5,header,Run_FlagUpConfettiDone,C,"RUN! RUN! RUN! (mode $21): Returns Z when the flag is at the top of the pole (wRunFlagY = 2, where Run_FlagHeight pins it with noise request $11 once A presses have hoisted it) and the y byte of all 10 confetti records ($D054, step 6) is 0: once the flag is up, Run_ConfettiRespawn retires each piece that falls off the screen (y = dy = 0) instead of respawning it at the top; Mode21_State0C_ResultScreen draws the confetti while NZ and the celebration + crown when Z. BGB (race 1, A every 2nd frame, roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158 hits, all in 21:0C. $D048 is a y coordinate, $74 = foot, 2 = top."
 09,66A5,step,Run_FlagUpConfettiDone,C,The flag is not up.
 09,66AB,step,Run_FlagUpConfettiDone,C,Is the Y of all 10 confetti 0?
 09,66BB,header,Mode21_State0D_Unused,C,RUN! state $0D: a lone `ret`.
@@ -5860,7 +5860,7 @@ bank,addr,place,label,tag,text
 09,6CEE,step,Run_Add16,C,The low byte.
 09,6CF6,step,Run_Add16,C,A positive step.
 09,6CFB,step,Run_Add16,C,A negative one.
-09,6D00,header,Unused_Run_Sub16,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper."
+09,6D00,header,Unused_Run_Sub16,I,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper."
 09,6D00,step,Unused_Run_Sub16,C,The low byte.
 09,6D08,step,Unused_Run_Sub16,C,A positive step.
 09,6D0D,step,Unused_Run_Sub16,C,A negative one.
@@ -5878,7 +5878,7 @@ bank,addr,place,label,tag,text
 09,6E96,step,Run_DrawMoleAndScene,C,"Its place on the screen, at half scale."
 09,6EAC,step,Run_DrawMoleAndScene,C,"Off screen: far away, but the animation goes on."
 09,6EAE,step,Run_DrawMoleAndScene,C,The world runs from right to left: X is turned around.
-09,6F0A,header,Run_DrawRunner3,C,"RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C)."
+09,6F0A,header,Run_DrawRunner3,C,"RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen (Run_OffscreenTest returns NC) (C)."
 09,6F0A,step,Run_DrawRunner3,C,"Its place, at half scale; off screen: nothing."
 09,6F19,step,Run_DrawRunner3,C,X is turned around.
 09,6F25,header,Run_DrawPodiumBanner,C,"RUN! RUN! RUN! (mode $21): Draws the podium banner at x = $36, y = $40 with Run_BannerSpriteTbl and the state $D02A (Run_DrawMeta, tick step 1) (C)."
@@ -5925,7 +5925,7 @@ bank,addr,place,label,tag,text
 09,71E4,step,Run_LoadCharacterGraphicsA,C,"The rest, in the next block."
 09,71EF,header,Run_LoadCharacterGraphicsB,C,"RUN!: the character's graphics, set B."
 09,7206,header,Run_LoadCharacterGraphicsC,C,"RUN!: the character's graphics, set C."
-09,721D,header,Unused_Run_LoadCharacterGraphicsD,C,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206."
+09,721D,header,Unused_Run_LoadCharacterGraphicsD,I,"Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7206."
 09,723F,header,Run_CharacterToGfxIndex,C,"RUN! RUN! RUN! (mode $21): Graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)."
 09,723F,step,Run_CharacterToGfxIndex,C,Choice 2 is the Game Face;
 09,724E,step,Run_CharacterToGfxIndex,C,"without one, the choice alternates between the two others."
@@ -6146,7 +6146,7 @@ bank,addr,place,label,tag,text
 0A,4C45,trailing,Cam_PixelTestHelper,C,column 2
 0A,4C4A,trailing,Cam_PixelTestHelper,C,column 3
 0A,4C51,trailing,Cam_PixelTestHelper,C,"bit 3 is tested but always jumped over: 3 pixels per byte, not 4"
-0A,4C53,header,Unused_Cam_PixelTest_Bit3Count,C,"Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs §10 A."
+0A,4C53,header,Unused_Cam_PixelTest_Bit3Count,I,"Not a routine: the `inc b` that would count bit 3 in `Cam_PixelTestHelper`, never run because the `jr` before it always jumps (the test reads 12 pixels, not 16). Nothing calls or jumps here; kept as code tagged unused. Docs §10 A."
 0A,4C54,step,Unused_Cam_PixelTest_Bit3Count,C,Next pixel row: two bytes on (plane 0 of the next row).
 0A,4C59,step,Unused_Cam_PixelTest_Bit3Count,C,"Pass when the count >= H: A = 1, else A = 0; RAM bank $10 again either way."
 0A,4C5A,trailing,Unused_Cam_PixelTest_Bit3Count,C,carry: fewer than H black pixels
@@ -6611,7 +6611,7 @@ bank,addr,place,label,tag,text
 0A,69B7,step,FxShared_ReduceBody_G2_GroupTop,C,"Output lines 0-3 from two source tiles side by side: every other source line, each byte halved through the table (8 pixels to 4), the left tile's into the high nibble, the right tile's into the low, the lines going up."
 0A,69F5,step,FxShared_ReduceBody_G2_GroupTop,C,Output lines 4-7 from the two tiles below (the next source tile row).
 0A,6A2E,step,FxShared_ReduceBody_G2_GroupTop,C,The next pair of source tiles (8 output tiles in a row).
-0A,6A41,header,FxShared_ReduceBody_G2_OuterLoopTail,C,"Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e += $A0, inc h, l := 0 and jp 0A:69B3. The old name Cam_BootHiddenCombo_Check was wrong: the boot key-combination test is Cam_BootSelfTest_Entry (0A:6A52). Code read."
+0A,6A41,header,FxShared_ReduceBody_G2_OuterLoopTail,C,"Outer-loop tail of FxShared_ReduceBody_G2 (0A:69AA), reached by the jr z at the end of its inner loop: ldh a,[$ff8a]; dec a; ret z (the reduction ends when the outer counter $FF8A reaches 0), else $FF8A := a, dec d, e += $A0, inc h, l := 0 and jp 0A:69B3. Code read."
 0A,6A52,header,Cam_BootSelfTest_Entry,C,"The camera part of the boot (docs §8, §18.4), far-called from `Main_Entry`. Keys held at power-on choose a hidden screen: all but B -> the fast calibration sanity check (`Cam_CalibSanityCheck`), all eight -> the factory calibration (`Cam_FactoryCalibration`); both end in an endless loop. Otherwise the calibration vector is loaded and checked (`Cam_FarStub_ValidityCheck`, which also runs the boot measurement); A = $FF there (both SRAM copies twelve $AA, never calibrated) also leads to the factory calibration. Then the live-view registers (`Cam_FarStub_LiveInit`). // Reached by a far call; returns through `Far_Call_Return`."
 0A,6A52,step,Cam_BootSelfTest_Entry,C,The keys held at power-on pick a hidden screen.
 0A,6A54,trailing,Cam_BootSelfTest_Entry,C,all keys but B
@@ -6647,8 +6647,8 @@ bank,addr,place,label,tag,text
 0A,6BC6,step,Cam_FactoryCalibration,C,"The end row and its tune, then the endless loop."
 0A,6BDB,header,Cam_FactoryCalibration_EndLoop,C,The end of the factory calibration: an endless loop; the camera has to be switched off.
 0A,7CE0,header,Cam_FarStub_CalibSanityCheck,C,"Far-call entry: calls `Cam_CalibSanityCheck_Measure`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Cam_CalibSanityCheck`."
-0A,7CE6,header,Unused_Cam_FarStub_GainProbe,C,"Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
-0A,7CEC,header,Unused_Cam_FarStub_FactoryMeasure1,C,"Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
+0A,7CE6,header,Unused_Cam_FarStub_GainProbe,I,"Far-call entry for `Cam_ExposureBandSelect`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
+0A,7CEC,header,Unused_Cam_FarStub_FactoryMeasure1,I,"Far-call entry for `Cam_FactoryMeasure1`, then `Far_Call_Return`; no caller: dead code (kept as code, tagged unused; docs §13.6)."
 0A,7CF2,header,Cam_FarStub_BuildDitherMatrix,C,"Far-call entry: calls `Cam_BuildDitherMatrix`, then returns to the caller's bank through `Far_Call_Return`. Far-called from bank 6: `Cam_SetGainContrast`, `Shoot_ContrastKeys`, `Shoot_Options_RedrawArrowA`."
 0A,7CF8,header,Cam_FarStub_MainDispatch,C,"Far-call entry: calls `Cam_MainDispatch`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Mode14_State01_LiveView`."
 0A,7CFE,header,Cam_FarStub_DispatchEffect,C,"Far-call entry: calls `Cam_DispatchEffect`, then returns to the caller's bank through `Far_Call_Return`. Far-called from `Shoot_SetupCapture`."
@@ -6659,11 +6659,11 @@ bank,addr,place,label,tag,text
 0C,68D0,header,Gfx_0C_68D0_AnimEdKanaStrips,C,"Kana strips of the Animation-editor dialogs (by eye); 68D0-6AB0 is inside the 0x380 bytes that Mode12_State17_ExitDialogOpen copies from 6730 (copy site 03:4F62), so the tiles are loaded."
 0C,6C30,header,Gfx_0C_6C30_Mode12_State1D_SortDialogOpen,C,"Far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 880 from the nearby ld bc."
 0C,6FA0,header,Gfx_0C_6FA0_Mode12_State1D_SortDialogOpen,C,"Far pointer loaded by Mode12_State1D_SortDialogOpen (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 656 from the nearby ld bc."
-0C,7E00,header,Gfx_0C_7E00_Album_LoadNumeralTile,C,"Numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained; the second half was Gfx_0C_7E20_Album_LoadNumeralTile_Aux."
+0C,7E00,header,Gfx_0C_7E00_Album_LoadNumeralTile,C,"Numeral table: Album_LoadNumeralTile (04:6F80) copies 32 bytes (2 tiles, 8 x 16 pixels) from $7E00 + A x 32 (swap a / sla c / rl b); entries 0-9 are the digits (rendered); the types extent to 7F80 is 12 entries, entries 10-11 are not explained."
 0D,5D00,header,Gfx_0D_5D00_MsgStrip,C,"Entry 13 of the {lo,hi,bank} table 04:4493, 640 bytes each (constant pitch)."
 0F,5A00,header,Gfx_0F_5A00_UserMap_LoadPlanetTiles,C,"Far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640 from the nearby ld bc."
 0F,5C80,header,Gfx_0F_5C80_UserMap_LoadPlanetTiles,C,"Far pointer loaded by UserMap_LoadPlanetTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 640 from the nearby ld bc."
-10,7400,header,Gfx_10_7400_DjTitle_LoadNumeralTile,C,"Numeral table: DjTitle_LoadNumeralTile (05:423A) copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540 (the next asset starts there); were Gfx_10_7420_..._Aux, TileGap_10_74A0 and Gfx_10_74A3_Unref."
+10,7400,header,Gfx_10_7400_DjTitle_LoadNumeralTile,C,"Numeral table: DjTitle_LoadNumeralTile (05:423A) copies 32 bytes from $7400 + A x 32; 10 entries = 7400-7540 (the next asset starts there)."
 10,78B8,header,Gfx_10_78B8_DjPrintFont_Tiles2Bto2C,C,"Tiles 2B-2C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
 10,7908,header,Gfx_10_7908_DjPrintFont_Tiles30to3F,C,"Tiles 30-3F of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
 10,7AA0,header,Gfx_10_7AA0_DjPrintFont_Tiles4Ato4C,C,"Tiles 4A-4C of the printer text font: slot k = 16 bytes at $7600 + 16 k, read by Gfx_Copy16FromBank10 (00:1615) which the D.J. score print renderer (05:60EE, calls 05:610D / 05:611B) feeds with the character codes of the 20-code row tables (05:5ABB-5EBE) and the computed codes; read in the forced runs only (the rows are printed only to a Game Boy Printer), never in an organic run."
@@ -6697,7 +6697,7 @@ bank,addr,place,label,tag,text
 1D,6D11,header,Gfx_1D_6D11_Parlor_Page0,C,"Inside record 1 of page 0 (1D:6B00 +$0800 -> $9000, VRAM $9211 onward) of Parlor_PageTbl (04:7436), loaded by Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile data by its look (I)."
 1D,7631,header,Gfx_1D_7631_Parlor_Page0,C,"Inside record 2 of page 0 (1D:7300 +$0800 -> $8800, VRAM $8B31 onward) of Parlor_PageTbl (04:7436), loaded by Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile data by its look (I)."
 1D,7F40,header,Src_1D_7F40_Tbl539D_20,C,"Target 20 of the {lo,hi,bank} table 04:539D.; C from the code: target 20 of the stamp-category icon table 04:539D (Stamp_CatIconSrcTbl2)."
-1E,6590,header,Gfx_1E_6590_Mode17_State00_Init_LowerHalves,C,"4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D45) advances HL and DE by 8 and the loop then adds 8 again; the four 8-byte pieces go to $93C8, $93D8, $93E8 and $93F8 (the second halves of 4 consecutive VRAM tiles) and the whole loop runs 4 times, +$100 each time; the first halves are not read (C); was Gfx_1E_6590_Mode16_DrawCaptionBlink_Aux."
+1E,6590,header,Gfx_1E_6590_Mode17_State00_Init_LowerHalves,C,"4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D45) advances HL and DE by 8 and the loop then adds 8 again; the four 8-byte pieces go to $93C8, $93D8, $93E8 and $93F8 (the second halves of 4 consecutive VRAM tiles) and the whole loop runs 4 times, +$100 each time; the first halves are not read (C)."
 1E,6620,header,Unused_TCRF_CannotCombineSamePicture_Gfx,C,"Never run (no caller in the code; kept as code, tagged unused): TCRF unused graphic ""cannot combine the same picture"" (prohibition sign + the two lines of Japanese text): exact match of the TCRF image, 56 of 56 tiles (the first two are blank, 1E:6600 / 6610), laid out 8 tiles wide; never on screen in any replay and never read in an organic run (README 16.24)."
 1E,7800,header,Gfx_1E_7800_SaveDialog_Substate3_ExitInit,C,"Far pointer loaded by SaveDialog_Substate3_ExitInit (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld bc."
 1E,7D00,header,Gfx_1E_7D00_Unref,C,"Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive. Review page: graphic, by eye."
@@ -6969,7 +6969,7 @@ bank,addr,place,label,tag,text
 1F,521A,step,Snd_Sfx_Start,C,Which channel? The block's address tells.
 1F,522C,step,Snd_Sfx_Start,C,The music leaves this channel to the effect; its registers are loaded.
 1F,5244,header,Snd_Sfx_LoadNR1x,C,Copies 5 bytes from HL to NR10-NR14.
-1F,524B,header,Unused_Snd_Sfx_LoadNR2x,C,"Never run (no caller in the code; kept as code, tagged unused): Copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX)."
+1F,524B,header,Unused_Snd_Sfx_LoadNR2x,I,"Never run (no caller in the code; kept as code, tagged unused): Copies 4 bytes from HL to NR21-NR24 (no caller: channel 2 has no SFX)."
 1F,5252,header,Snd_Sfx_LoadNR3x,C,Copies 5 bytes from HL to NR30-NR34.
 1F,5259,header,Snd_Sfx_LoadNR4x,C,Copies 4 bytes from HL to NR41-NR44.
 1F,525E,header,Snd_Sfx_LoadRegs,C,Loop: B bytes from [HL+] to $FF00+C; C++.
@@ -7086,7 +7086,7 @@ bank,addr,place,label,tag,text
 1F,574C,step,Unused_Snd_Vib_Tail,C,"Used again from here: the depth of this frame, 4 bits with a sign."
 1F,5768,step,Unused_Snd_Vib_Tail,C,"Added to the frequency, and out."
 1F,7FF0,header,Snd_TickEntry,C,Stub jp Snd_Tick; the only per-frame entry (bank 0 Snd_Tick_Tramp calls $7FF0).
-1F,7FF3,header,Unused_Snd_StopEntry,C,"Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM."
+1F,7FF3,header,Unused_Snd_StopEntry,I,"Never run (no caller in the code; kept as code, tagged unused): Stub jp Snd_StopSong; no caller in the ROM."
 1F,7FF6,header,Snd_InitEntry,C,Stub jp Snd_Init; called by bank 0 Snd_Init_Tramp.
 20,6680,header,Gfx_20_6680_OwnerCard_LoadBloodTiles,C,"Far pointer loaded by OwnerCard_LoadBloodTiles (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 64 from the nearby ld bc."
 20,67C0,header,Gfx_20_67C0_Mode08_State06_EditorInit,C,Copied to VRAM/WRAM by Mode08_State06_EditorInit.
@@ -7096,12 +7096,12 @@ bank,addr,place,label,tag,text
 21,6566,header,Gfx_21_6566_Parlor_Page2,C,"Inside record 2 of page 2 (21:6200 +$0800 -> $8800, VRAM $8B66 onward) and record 3 of page 2 (21:6560 +$0010 -> $8DF0, VRAM $8DF6 onward) of Parlor_PageTbl (04:7436), loaded by Parlor_LoadPage; load extent from the code and the coverage log (every byte of the record is read), content = tile data by its look (I)."
 21,65C0,header,Gfx_21_65C0_SaveDialog_Substate0_Init,C,"Far pointer loaded by SaveDialog_Substate0_Init (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1264 from the nearby ld bc | also inside record 2 of page 2 of Parlor_PageTbl (21:6200 +$0800 -> $8800, C)."
 21,6AC7,header,Gfx_21_6AC7_Unref,C,"Tile data with no direct pointer in the code (unreferenced); classified from its content - see sym_unconclusive. Review page: graphic, by eye."
-21,7BC0,header,Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4,C,Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4EBB) and WildFramePicker_AnimateIcon (08:5262) copy 16 bytes with Mem_CopyFromBank (copy site 08:4ECF) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0.
+21,7BC0,header,Gfx_21_7BC0_BorderPicker_AnimateIcon_Frames1to4,C,Frames 1-4 of the 5-frame icon animation (1 tile = 16 bytes each at $7BB0 + 16 x frame): BorderPicker_AnimateIcon (08:4EBB) and WildFramePicker_AnimateIcon (08:5262) copy 16 bytes with Mem_CopyFromBank (copy site 08:4ECF) to a Vq_Push packet for VRAM $8FE0 and wrap the frame counter $D500 at 5 (C); frame 0 is Src_21_7BB0_BorderPicker_AnimateIcon.
 22,6AB0,header,Gfx_22_6AB0_Mode11_State02_Setup,C,Copied to VRAM/WRAM by Mode11_State02_Setup.
 23,4B00,header,Map_23_4B00_Mode13_State02_Start,C,"Far pointer loaded by Mode13_State02_Start (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 96 from the nearby ld bc."
 23,5350,header,Gfx_23_5350_Mode16_State08_StartShoot,C,Copied to VRAM/WRAM by Mode16_State08_StartShoot .
 23,60C0,header,Gfx_23_60C0_Mode1A_State09_ChangeOrDeleteDialog,C,"Far pointer loaded by Mode1A_State09_ChangeOrDeleteDialog (ld a,BANK; ld hl,ADDR; call banked copy/far call); length 1024 from the nearby ld bc."
-26,7E00,header,Gfx_26_7E00_Album_LoadNumeralTileB,C,Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux.
+26,7E00,header,Gfx_26_7E00_Album_LoadNumeralTileB,C,Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile.
 27,7990,header,Map_27_7990_Mode1F_State08_EditPagesSetup,C,Copied to VRAM/WRAM by Mode1F_State08_EditPagesSetup .
 28,6080,header,Gfx_28_6080_MsgStripB,C,"Entry 14 of the {lo,hi,bank} table 09:739E, 640 bytes each (constant pitch)."
 29,4000,header,Credits_ScrollRowTbl,C,"234 records of 32 bytes (5-byte header + tile numbers, $FF/$FE = blank): ScrollEngine_Sub1_FetchRow loads bank $29 and addresses $4000 + row*32 (ScrollEngine_RowToOffset)."

@@ -573,8 +573,8 @@ Link_DrawAnimators::
 ; ================================================================================================================
 ; Link_DrawAnimatorSlot
 ; One animator: E = frame, D = tick. Frame record (3 bytes of `Link_DrawAnimatorSlot_Tbl4354`): up to two sprite
-; lists of OamPtrTbl_B01_5D47 (Japanese ROM) (0 = none) and the frame's duration; then the next record, or after a
-; $FF byte the frame it names (a loop).
+; lists of `OamPtrTbl_B01_5D2B` (0 = none) and the frame's duration; then the next record, or after a $FF byte the
+; frame it names (a loop).
 ; -- cross-references, generated from the code --
 ; Called by: Link_DrawAnimators
 ; Calls: Oam_AddMeta_B01_5D2B
@@ -818,9 +818,9 @@ jr_007_44db:
 
 ; ================================================================================================================
 ; Mode0E_State06_ExchangeSetup
-; Exchange state 6 (initiator): the transfer screen (tiles of bank $15, maps of bank $24, the window below the
-; screen), its music, the deadline `wLinkTimeout` = 512 frames; the command for photo `wPhotoIndex`
-; (`Link_QueueCommand`). Sender: ready at once, state 8. Receiver: state 7.
+; Exchange state 6 (initiator): the transfer screen (tiles of bank $15, map of bank $24), its music, the deadline
+; `wLinkTimeout` = 512 frames; the command for photo `wPhotoIndex` (`Link_QueueCommand`). Sender: ready at once,
+; state 8. Receiver: state 7.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0E_State04_PickDone
 ; Calls: Link_QueueCommand, Mem_CopyFromBank, Pal_FadeIn
@@ -1614,8 +1614,8 @@ Link_LampScriptTbl::
 ; ================================================================================================================
 ; Link_DrawProgressBars
 ; The two bars of the transfer screen: X moves 1 pixel a frame (left to right, or back for `wLinkBarDir` 1), two
-; sprite lists ($A8 / $A9) at Y $24 and $54, the second mirrored; a 56-frame cycle, with BGP inverted and the
-; window at Y $50 except for 8 frames of each cycle in direction 0.
+; sprite lists ($A8 / $A9) at Y $24 and $54, the second mirrored; a 56-frame cycle with BGP normal, except its
+; first 8 frames in direction 0: BGP inverted and no bars.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State07_ExchangeBarsA, Mode0E_State08_ExchangeWaitA, Mode0E_State0B_ExchangeBarsB,
 ;     Mode0E_State0C_ExchangeWaitB, Mode0E_State10_ExchangeWaitC
@@ -1639,7 +1639,7 @@ Link_DrawProgressBars::
 jr_007_4994:
     dec [hl]                                      ; $4994
 
-    ; A 56-frame cycle; its first 8 frames in direction 0: normal palette, window hidden, no bars.
+    ; A 56-frame cycle; its first 8 frames in direction 0: inverted palette, no bars.
 jr_007_4995:
     ld a, [wLinkBarPhase]                         ; $4995
     inc a                                         ; $4998
@@ -1893,15 +1893,15 @@ Counters_IncTransferred::
 
 ; ================================================================================================================
 ; Link_ShowScreenA
-; The sender's end screen after a photo has gone (tiles of bank $1C, map Map_26_5340_Link_ShowScreenA (Japanese
-; ROM)), until a key is pressed.
+; The sender's end screen after a photo has gone (tiles of bank $1C, map `Map_26_5100_Link_ShowScreenA`), until a
+; key is pressed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
 ; Reads: hKeysNew
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: loads the
 ; link result screen A: tiles 1C:5E60 / 6660 / 6D50 and map 26:5100 (Mode0E paths jr_007_4622 / jr_007_48C6)
 Link_ShowScreenA::
     ; Display, palettes, scroll.
@@ -1937,15 +1937,15 @@ jr_007_4b0e:
 
 ; ================================================================================================================
 ; Link_ShowScreenB
-; The receiver's end screen after a photo has arrived (the same tiles, map Map_26_6540_Link_ShowScreenB (Japanese
-; ROM)), until a key is pressed.
+; The receiver's end screen after a photo has arrived (the same tiles, map `Map_26_6300_Link_ShowScreenB`), until
+; a key is pressed.
 ; -- cross-references, generated from the code --
 ; Called by: Mode0E_State09_ExchangeDoneA, Mode0E_State11_ExchangeDoneB
 ; Calls: Mem_CopyFromBank, Pal_FadeIn
 ; Reads: hKeysNew
 ; Writes: hLcdcShadow, hScxShadow, hScyShadow, wPaletteTarget
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: loads the
 ; link result screen B: the same tiles and map 26:6300 (Mode0E_State09_ExchangeDoneA, State11_ExchangeDoneB)
 Link_ShowScreenB::
     ; Display, palettes, scroll.
@@ -1982,7 +1982,7 @@ jr_007_4b73:
 ; ================================================================================================================
 ; Unused_Link_LoadTiles
 ; Never run (no caller): loads the tile set `Gfx_24_57E0_Cam_CalibScreenTiles` and writes hex bytes with it (a
-; debug display of the link code).
+; debug display of the link code). (I)
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Unused_Link_WriteHexByte
 ; Reads: wUnusedLinkBufSum, wUnusedLinkBufXor
@@ -2000,7 +2000,7 @@ Unused_Link_LoadTiles::
 
 ; ================================================================================================================
 ; Unused_Link_WriteHexByte
-; Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`).
+; Never run: writes A as two hex digits (with `Unused_Link_LoadTiles`). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Link_LoadTiles
 ; Calls: Unused_Link_WriteHexNibble
@@ -2017,7 +2017,7 @@ Unused_Link_WriteHexByte::
 
 ; ================================================================================================================
 ; Unused_Link_WriteHexNibble
-; Never run: writes one hex digit.
+; Never run: writes one hex digit. (I)
 ; -- cross-references, generated from the code --
 ; Called by: Unused_Link_WriteHexByte
 ; ================================================================================================================
@@ -2377,7 +2377,7 @@ jr_007_4d33:
 ; ================================================================================================================
 ; LinkPick_DrawCursor
 ; The cursor: sprite list $0F + `wCursorSpriteVar` of `OamPtrTbl_B01_4000` at the position of `wPhotoIndex` AND 7
-; in LinkPick_DrawCursor_Tbl4DB0 (Japanese ROM).
+; in `LinkPick_DrawCursor_Tbl4D6D`.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Navigate, LinkPick_Substate0_Init, LinkPick_Substate1_Browse, LinkPick_Substate2_Exit
 ; Calls: Oam_AddMeta_B01_4000
@@ -2417,8 +2417,8 @@ LinkPick_DrawCursor_Tbl4D6D::
 
 ; ================================================================================================================
 ; LinkPick_Navigate
-; D-pad in the picker: the next position from LinkPick_Navigate_Tbl4E5D (Japanese ROM) (row `wPhotoIndex`, column
-; Left / Right / Up / Down); $FF: no move. Bit 7 set: a page turn, bit 6 forward (`LinkPick_PageTurnNext`) or back
+; D-pad in the picker: the next position from `LinkPick_Navigate_Tbl4E1A` (row `wPhotoIndex`, column Left / Right
+; / Up / Down); $FF: no move. Bit 7 set: a page turn, bit 6 forward (`LinkPick_PageTurnNext`) or back
 ; (`LinkPick_PageTurnPrev`), the new page asked for first on a receiver. The thumbnail under the old position is
 ; put back, the one under the new position flashed enlarged (4 frames), unless there is no photo there.
 ; -- cross-references, generated from the code --
@@ -2530,9 +2530,9 @@ jr_007_4e0e:
 ; Data: 120 bytes
 ; Address taken by: LinkPick_Navigate
 ; ================================================================================================================
-; C: auto: 120 bytes, bytes; referenced by LinkPick_Navigate. L3 pass: no organic run reached it (BGB replays, BGB
-; scenarios, core organic runs); C from the code: the cursor graph of the link photo picker read by LinkPick_Navigate
-; (120 bytes)
+; C: auto: 120 bytes, bytes; referenced by LinkPick_Navigate. L3 pass: reached in the organic recipe runs of the core
+; (trace/cov_jp_recipe.npz); C from the code: the cursor graph of the link photo picker read by LinkPick_Navigate (120
+; bytes)
 LinkPick_Navigate_Tbl4E1A::
     db $ff, $01, $ff, $03, $00, $c8, $ff, $04, $ff, $03, $00, $05, $02, $04, $00, $06
     db $03, $ca, $01, $07, $ff, $06, $02, $ff, $05, $07, $03, $ff, $06, $cd, $04, $ff
@@ -2604,7 +2604,7 @@ jr_007_4ecd:
 ; Calls: LinkPick_ThumbBufferAddress, Vram_CopyFromBank
 ; Reads: wPhotoIndex
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: copies the
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: copies the
 ; thumbnail of wPhotoIndex to its VRAM slot $9000 + (index & 7) x $100 (LinkPick_Navigate)
 LinkPick_LoadThumbOfCursor::
     ld a, [wPhotoIndex]                           ; $4ECF
@@ -2728,8 +2728,7 @@ jr_007_4f40:
 
 ; ================================================================================================================
 ; LinkPick_LoadMessageStrip
-; The message strip `wMsgStripSel` (entry of LinkPick_LoadMessageStrip_Gfx4FAA (Japanese ROM)) to $8800, $280
-; bytes.
+; The message strip `wMsgStripSel` (entry of `LinkPick_LoadMessageStrip_Gfx4F67`) to $8800, $280 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Calls: Vram_CopyFromBank
@@ -2788,7 +2787,7 @@ LinkPick_LoadMessageStrip_Gfx4F67::
 
 ; ================================================================================================================
 ; LinkPick_LoadIcon
-; The icon `wIconSel` (entry of LinkPick_LoadIcon_Gfx4FF6 (Japanese ROM)) to $8B00, $100 bytes.
+; The icon `wIconSel` (entry of `LinkPick_LoadIcon_Gfx4FB3`) to $8B00, $100 bytes.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_Substate0_Init
 ; Calls: Vram_CopyFromBank
@@ -2825,8 +2824,8 @@ LinkPick_LoadIcon::
 ; Data: 21 bytes
 ; Address taken by: LinkPick_LoadIcon
 ; ================================================================================================================
-; C: auto: 21 bytes, tile data; referenced by LinkPick_LoadIcon. L3 pass: no organic run reached it (BGB replays, BGB
-; scenarios, core organic runs); C from the code: icon tiles copied by LinkPick_LoadIcon
+; C: auto: 21 bytes, tile data; referenced by LinkPick_LoadIcon. L3 pass: reached in the organic recipe runs of the
+; core (trace/cov_jp_recipe.npz); C from the code: icon tiles copied by LinkPick_LoadIcon
 LinkPick_LoadIcon_Gfx4FB3::
     dwb Gfx_13_6800_Icon04_44DC
     dwb Gfx_13_6900_Icon04_44DC
@@ -2910,8 +2909,8 @@ Unused_LinkPick_LoadPhotoIndexB::
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev
 ; Calls: Vram_CopyFromBank
 ; ================================================================================================================
-; C: L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from the code: loads the
-; two page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
+; C: L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: loads the two
+; page-tab tiles of the left page from 13:5800 / 13:5830 (LinkPick_PageTurnNext / Prev)
 LinkPick_PageTilesLeft::
     ; The first tile.
     push af                                       ; $4FFD
@@ -3070,8 +3069,8 @@ LinkPick_ThumbBufferAddress::
 ; LinkPick_RequestRemotePage
 ; The page of photo A: a sender loads it from its own album (`Album_LoadThumbPage_Far`); a receiver asks the peer
 ; ($80 + A / 8, `Link_QueuePageRequest`) and waits frame by frame for `wLnkHalfDone` with a deadline of 180 frames
-; (docs §14.10: real cameras answer 2.2-5.8 frames before it); at the deadline, state $12 (result screen; no
-; message is set here).
+; (docs §14.10: real cameras answer 2.2-5.8 frames before it); at the deadline, state $12 (result screen) with
+; message $0C.
 ; -- cross-references, generated from the code --
 ; Called by: LinkPick_PageTurnNext, LinkPick_PageTurnPrev, LinkPick_Substate0_Init
 ; Calls: Album_LoadThumbPage_Far, Link_QueuePageRequest, Link_TimeoutTick
@@ -3409,8 +3408,7 @@ jr_007_52d9:
 
 ; ================================================================================================================
 ; ViewMenu_DrawCursor
-; The cursor at the choice's position (ViewMenu_DrawCursor_Tbl5340 (Japanese ROM)), one of 4 frames every 8
-; frames.
+; The cursor at the choice's position (`ViewMenu_DrawCursor_Tbl5302`), one of 4 frames every 8 frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode02_State01_Choose
 ; Calls: Oam_AddMeta_B02_52BD
@@ -6561,8 +6559,8 @@ jr_007_6352:
 ; ================================================================================================================
 ; SpaceFever_MoveEnemy
 ; Enemy DE on its path (points from BC, 2 bytes each): at or past its path end its bit
-; (SpaceFever_MoveEnemy_Tbl641C (Japanese ROM)) is set in `wShootFinishedMask`; while alive (state 0) its x, y =
-; the path point at its position + its base x, y, x mirrored ($50 - x) when `wShootPathMirror` has bit 7.
+; (`SpaceFever_MoveEnemy_Tbl63DE`) is set in `wShootFinishedMask`; while alive (state 0) its x, y = the path point
+; at its position + its base x, y, x mirrored ($50 - x) when `wShootPathMirror` has bit 7.
 ; -- cross-references, generated from the code --
 ; Called by: SpaceFever_MoveEnemies
 ; Takes the address of: wShootEnemyBaseX, wShootEnemyBaseY, wShootEnemyState, wShootEnemyX, wShootEnemyY,
@@ -8171,8 +8169,8 @@ SaveDialog_SubstateTbl::
 ; ================================================================================================================
 ; SaveDialog_Substate0_Init
 ; Save dialog substate 0: a target of $1E or more goes straight to the EXIT window (substate 3); otherwise the
-; SAVE window (`Gfx_21_65C0_SaveDialog_Substate0_Init`, Map_27_7090_SaveDialog_Substate0_Init (Japanese ROM):
-; 「セーブしますか？」, A yes / B no) slides in (substate 1).
+; SAVE window (`Gfx_21_65C0_SaveDialog_Substate0_Init`, `Map_27_74B0_SaveDialog_Substate0_Init`: 「セーブしますか？」, A yes
+; / B no) slides in (substate 1).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Reads: wSaveTargetPhoto
@@ -8335,8 +8333,7 @@ jr_007_6a36:
 ; ================================================================================================================
 ; SaveDialog_Substate3_ExitInit
 ; Save dialog substate 3: the EXIT window slides in (`Gfx_1E_7800_SaveDialog_Substate3_ExitInit`,
-; `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB). The old name said
-; album full: the window is the quit question, shown after every SAVE window too.
+; `Map_24_7C20_SaveDialog_Substate3_ExitInit_Part7EE0`: 「おわりますか？」, quit? A yes / B no; BGB).
 ; -- cross-references, generated from the code --
 ; Calls: Oam_ClearShadow, SaveDialog_SlideIn, Vram_CopyFromBank
 ; Writes: wSaveDialogScratch
@@ -8531,7 +8528,7 @@ Mode0D_StateTable::
 ; ================================================================================================================
 ; Mode0D_State00_Init
 ; Slide show state 0: the hub: SCY $10, the two figures' animation state cleared and their start positions from
-; Mode0D_State00_Init_Gfx6BB3 (Japanese ROM) (x, y pairs; not graphics), tiles from bank $14, the map
+; `Mode0D_State00_Init_Gfx6B99` (x, y pairs; not graphics), tiles from bank $14, the map
 ; `Map_24_4840_Mode0D_State00_Init`, the hub music; fade in; state 1.
 ; -- cross-references, generated from the code --
 ; Jumped to from: Mode0D_State0B_Restart
@@ -9194,7 +9191,7 @@ jr_007_6e71:
 ; Takes the address of: wArrowAnimFrame, wArrowAnimTick
 ; ================================================================================================================
 ; C: draws the arrow of option A: position = SlideOptA_ArrowPosTbl[$D674] ({y,x} in C,B); animation phase $D50F (2 =
-; finished, nothing drawn), tick $D51F: meta and duration come from SlideOptA_DrawArrow_Tbl6EDA[phase]; the phase
+; finished, nothing drawn), tick $D51F: meta and duration come from SlideOptA_DrawArrow_Tbl6EC0[phase]; the phase
 ; advances when the tick equals the duration and the tick counts only while ...
 SlideOptA_DrawArrow::
     ; The place of the line. On picture 2 the arrow is gone.
@@ -9461,7 +9458,7 @@ jr_007_6f88:
 ; Takes the address of: wArrowAnimFrame, wArrowAnimTick
 ; ================================================================================================================
 ; C: draws the arrow of option B: same routine as SlideOptA_DrawArrow with $D675, SlideOptB_ArrowPosTbl and
-; SlideOptB_DrawArrow_Tbl6FF1 (C)
+; SlideOptB_DrawArrow_Tbl6FD7 (C)
 SlideOptB_DrawArrow::
     ; The place of the line. On picture 2 the arrow is gone.
     ld a, [wChoiceCursorB]                        ; $6F96
@@ -9609,9 +9606,8 @@ jr_007_7018:
 ; ================================================================================================================
 ; Mode0D_State06_PlayInit
 ; Slide show state 6: no photo: the message state (9). Else the photo screen (map
-; Map_27_4470_Mode0D_State06_PlayInit (Japanese ROM)), the first photo (0 in order, a random one otherwise),
-; interval and countdown 60, direction +1, the STAT split at line $54, the play music for BGM or none for P.VOICE,
-; fade in.
+; `Map_27_5070_Mode21_State00_Init`), the first photo (0 in order, a random one otherwise), interval and countdown
+; 60, direction +1, the STAT split at line $54, the play music for BGM or none for P.VOICE, fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Pal_FadeIn, Photo_LoadTagFields_Far, Photo_LoadToVram_Far, Rng_Scaled,
 ;     Snd_PlayTagDigits
@@ -9703,7 +9699,7 @@ jr_007_70ba:
 ; ================================================================================================================
 ; Mode0D_State07_Play
 ; Slide show state 7: when the countdown runs out, the next photo (`SlidePlay_ShowNext`) and a new countdown of
-; `wPlayInterval`; the keys (`SlidePlay_ReadKeys`); A or B: state 8.
+; `wPlayInterval`; the keys (`SlidePlay_ReadKeys`); B: state 8.
 ; -- cross-references, generated from the code --
 ; Calls: SlidePlay_ReadKeys, SlidePlay_ShowNext
 ; Reads: hKeysNewSticky, wPlayInterval
@@ -9724,7 +9720,7 @@ Mode0D_State07_Play::
     ld [hl], a                                    ; $70E0
     call SlidePlay_ShowNext                       ; $70E1
 
-    ; The keys. A or B: out.
+    ; The keys. B: out.
 jr_007_70e4:
     call SlidePlay_ReadKeys                       ; $70E4
     ldh a, [hKeysNewSticky]                       ; $70E7
@@ -9974,7 +9970,7 @@ Mode00_StateTable::
 ; Mode00_State00_Init
 ; Main menu state 0: a new owner ID if there is none (`Owner_GenerateId_Far`), the icon and base tiles and the
 ; background of the page of `wMenuItem`, LCD on, fade in, the menu music; then the state of the item last chosen
-; (Mode00_State00_Init_Tbl7259 (Japanese ROM)).
+; (`Mode00_State00_Init_Tbl7270`).
 ; -- cross-references, generated from the code --
 ; Calls: MainMenu_LoadBackground, MainMenu_LoadBaseTiles, MainMenu_LoadIconTilesA, MainMenu_LoadIconTilesB,
 ;     Mem_CopyFromBank, Mem_FillBc1, Owner_GenerateId_Far, Pal_FadeIn

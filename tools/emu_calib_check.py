@@ -60,7 +60,7 @@ def main():
         pb.tick()
     final = bytes(pb.memory[0xD5B5:0xD5B5 + 12]).hex()
     print(f'patched wait loops: {n}')
-    print(f"validity check: A={res.get('A')!s} (0 = record accepted, 255 = default vector), FF8A={res.get('FF8A')}")
+    print(f"validity check, after its first call Cam_Calib_ReadPrimaryCopy: A={res.get('A')!s} (0 = record accepted, 255 = default vector), FF8A={res.get('FF8A')}")
     print('WRAM vector D5B5 right after the check:', res.get('vec'), '(the default vector, if used, is written just after this point)')
     print('WRAM vector D5B5 after', frames, 'frames:', final)
     pb.stop(save=False)

@@ -12,7 +12,7 @@ SECTION "ROM Bank $011", ROMX[$4000], BANK[$11]
 ; $FD selects $12:6000; `Mode14_State01` copies a glyph inverted with `Copy_FarInverted` into the next tile slot
 ; at $8B00).
 ; -- cross-references, generated from the code --
-; Address taken by: Jump_007_65c2, KittHost_InitScreen, Mode14_State00, Mode14_State01
+; Address taken by: IdCard_NameGlyphAddr, Jump_007_65c2, KittHost_InitScreen, Mode14_State00, Mode14_State01
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Copy_FarInverted; first read on the screen Mode0B_NameCardEdit_State08
 ; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py

@@ -13,7 +13,7 @@ SECTION "ROM Bank $03e", ROMX[$4000], BANK[$3e]
 ;     - title from menu), mode $19 state $03 (Copyright; title scene - title wait)
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 0 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 0 of this build's table
+; C: entry 0 of the {lo,hi,bank} table 08:750A, 3,584 bytes each (constant pitch); C: entry 0 of this build's table
 ; points here
 Gfx_3E_4000_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_4000_TitleScene.2bpp" ; $4000, 3584 bytes
@@ -26,7 +26,7 @@ Gfx_3E_4000_TitleScene::
 ;     - title from menu), mode $19 state $03 (Copyright; title scene - title wait)
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 1 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 1 of this build's table
+; C: entry 1 of the {lo,hi,bank} table 08:750A, 3,584 bytes each (constant pitch); C: entry 1 of this build's table
 ; points here
 Gfx_3E_4E00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_4E00_TitleScene.2bpp" ; $4E00, 3584 bytes
@@ -39,7 +39,7 @@ Gfx_3E_4E00_TitleScene::
 ;     - title from menu), mode $19 state $03 (Copyright; title scene - title wait)
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 2 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 2 of this build's table
+; C: entry 2 of the {lo,hi,bank} table 08:750A, 3,584 bytes each (constant pitch); C: entry 2 of this build's table
 ; points here
 Gfx_3E_5C00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_5C00_TitleScene.2bpp" ; $5C00, 3584 bytes
@@ -52,7 +52,7 @@ Gfx_3E_5C00_TitleScene::
 ;     - title from menu), mode $19 state $03 (Copyright; title scene - title wait)
 ; Listed in: Title_SceneTbl
 ; ================================================================================================================
-; C: entry 3 of the {lo,hi,bank} table 08:750A, 3693 bytes each (constant pitch); C: entry 3 of this build's table
+; C: entry 3 of the {lo,hi,bank} table 08:750A, 3,584 bytes each (constant pitch); C: entry 3 of this build's table
 ; points here
 Gfx_3E_6A00_TitleScene::
     INCBIN "data/bank_3e/Gfx_3E_6A00_TitleScene.2bpp" ; $6A00, 3584 bytes

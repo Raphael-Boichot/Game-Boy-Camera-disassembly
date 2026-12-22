@@ -2060,3 +2060,9 @@ bank,addr,old_name,new_name,old_conf,new_conf,reason
 06,568F,Compose_WriteTilePairB,Compose_WriteLineSkipLineB,C,C,"commenting pass: the same code as Compose_WriteLineSkipLine, for picture 2"
 06,6254,Shoot_DrawBrightnessMark,Shoot_DrawLevelMarks,C,C,"commenting pass: draws both marks of the live view, CONTRAST then BRIGHTNESS; the international build splits it"
 0D,7000,Gfx_0D_7000_FillPatternTiles,Unused_TCRF_MagicBankTile_Gfx,I,C,"names review, group 4: the TCRF Magic Bank tile, pixel-exact; the span split: cross tiles 0D:7500 (I), second run 0D:7800 (C)"
+36,4000,AlbumB_UnusedSlotA_Tiles,AlbumB_LockedPicture_Tiles,C,C,the picture is shown: the locked picture (秘) or the empty place (空き) of the album
+36,4E00,AlbumB_UnusedSlotA_Thumb,AlbumB_LockedPicture_Thumb,C,C,the picture is shown: the locked picture (秘) or the empty place (空き) of the album
+36,4F00,AlbumB_UnusedSlotA_Footer,AlbumB_LockedPicture_Footer,I,C,the picture is shown: the locked picture (秘) or the empty place (空き) of the album
+36,5000,AlbumB_UnusedSlotB_Tiles,AlbumB_EmptyPicture_Tiles,C,C,the picture is shown: the locked picture (秘) or the empty place (空き) of the album
+36,5E00,AlbumB_UnusedSlotB_Thumb,AlbumB_EmptyPicture_Thumb,C,C,the picture is shown: the locked picture (秘) or the empty place (空き) of the album
+36,5F00,AlbumB_UnusedSlotB_Footer,AlbumB_EmptyPicture_Footer,C,C,the picture is shown: the locked picture (秘) or the empty place (空き) of the album

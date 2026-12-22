@@ -371,7 +371,7 @@ bank,addr,place,label,tag,text
 00,2C27,step,Jump_000_2bd4,C,"The two shifted bytes ORed into the row with the left mask, and the spill into the next tile with the right mask."
 00,2C46,step,Jump_000_2bd4,C,The row's end masked; after 8 rows the source moves on by the stride.
 00,2E00,header,Src_00_2E00_Mode05_StampWindow_State06,C,"$8F1 bytes of $00 ($00:2E00-$36F0), read as a blank source by `Copy_DEtoHL` on the stamp window; the last 15 bytes ($36F1-$36FF) are three rows of tile numbers, 01 01 02 / 10 11 11 12 / 20 21 21 22. No code names the address directly (it is computed)."
-01,4705,header,Sram_WriteMagic,C,The 5 bytes of Data_01_4700 (the Magic string) at HL.
+01,4705,header,Sram_WriteMagic,C,The 5 bytes of Sram_WriteMagic_Tbl4700 (the Magic string) at HL.
 01,4711,header,Sram_Checksum,C,"HL = checksum of BC bytes at DE: L = sum, H = xor of the bytes."
 01,4714,step,Sram_Checksum,C,L: the sum. H: the XOR.
 01,4721,header,Sram_WriteChecksum,C,"Sram_Checksum, stored at HL as (L + $4E, H xor $54)."
@@ -1210,7 +1210,7 @@ bank,addr,place,label,tag,text
 03,7418,header,OamList_03_7418_Mode06_Printing_State0A,C,"Meta-sprite lists of the objects: entries of 4 bytes {y, x, tile, attributes}, added to the object's position and written to OAM by `Obj_DrawSprite`; a list ends at the entry whose attribute byte has bit 0 set. $BE8 bytes of them (the runs read the first on the printing screen, mode $06 state $0A)."
 04,4000,header,Cam_PopcountTable256,C,"The same 1536 bytes as the Japanese Cam_PopcountTable256 (0A:7300); named by the code of Cam_CalibVector_VerifyChecksum, Cam_Calib_BootMeasureSeq, Cam_CountBrightSamples (04:4A43 04:4AB6 04:4C3F); read in the runs by Fx06_StretchH2x, Cam_PopcountSampleLoop_inner, Fx02_MirrorLtoR; first read on the screen Mode02_TakePhotos_State01."
 04,49E0,header,Cam_CalibSanityCheck_Measure_Far,C,Far wrapper of Cam_CalibSanityCheck_Measure.
-04,49F2,header,Cam_BuildDitherMatrix_Far,C,Far wrapper of 04:4CF8; renamed with 04:4CF8; was Cam_LoadRegisterSet_Far.
+04,49F2,header,Cam_BuildDitherMatrix_Far,C,Far wrapper of `Cam_BuildDitherMatrix` (04:4CF8).
 04,49F8,header,Cam_PopcountLevelByIndex,C,"Level A - 1 of the table 04:4A07 ($0C, $18 ... $48) passed to 04:4A3E."
 04,49F8,step,Cam_PopcountLevelByIndex,C,"A = the BRIGHTNESS index 1-16: the setpoint is entry A - 1 of the 16-byte table that follows (12, 24 ... 192), then the auto-exposure step."
 04,4A17,header,Cam_ApplyEffectOrFrame,C,"A bit 7 set: CameraFrame_RunType (bank 7, the camera frames); else Cam_DispatchEffect (the image effects)."
@@ -1228,12 +1228,12 @@ bank,addr,place,label,tag,text
 04,4AF0,trailing,Cam_MainDispatch,C,"C < $0010 here, so its high byte is already 0"
 04,4B06,step,Cam_MainDispatch_EnterBand1,C,"C = $0048 (1.10 ms), 1.5 times the $0030 at which register set 0 was left."
 04,4B2C,step,Cam_MainDispatch_Band1,C,"HL + $FFCF carries when C >= $0031 (0.75 ms); below, back to register set 0."
-04,4B2C,trailing,Cam_MainDispatch_Band1,C,"the number $FFCF, not an address: the label name is a wrong reading of the operand (C >= $0031)"
+04,4B2C,trailing,Cam_MainDispatch_Band1,C,the number $FFCF: C >= $0031
 04,4B30,trailing,Cam_MainDispatch_Band1,C,no carry: C < $0031
 04,4B33,step,Cam_MainDispatch_Band1,C,"HL + $EE00 carries when C >= $1200 (70.3 ms): on to register set 2; below, stay in register set 1."
 04,4B39,trailing,Cam_MainDispatch_Band1,C,"no carry: C < $1200, stay in register set 1"
 04,4B3C,step,Cam_MainDispatch_Band1,C,"Register set 2: gain G2 (`wCamGainAlt`, 4 or 5) in 2-D edge mode, C = $0D80 (52.7 ms), V and O of register set 2 from its boot search."
-04,4B4A,trailing,Cam_MainDispatch_Band1,C,C = $0D80: only the shadow; Cam_MainDispatch_WriteExposure sends it
+04,4B4A,trailing,Cam_MainDispatch_Band1,C,C = $0D80: only the shadow; the end of Cam_MainDispatch sends it
 04,4B84,step,Cam_MainDispatch_EnterBand0,C,C = $001F (0.47 ms).
 04,4BAA,step,Cam_MainDispatch_Band2,C,"Keep C in BC. HL + $F800 carries when C >= $0800 (31.3 ms); below, back to register set 1."
 04,4BB0,trailing,Cam_MainDispatch_Band2,C,no carry: C < $0800
@@ -1242,10 +1242,10 @@ bank,addr,place,label,tag,text
 04,4BBB,step,Cam_MainDispatch_Band2,C,"To register set 3: gain code 8, reg 1 = $E8, C = $3500, V / O of register set 3."
 04,4BF7,step,Cam_MainDispatch_Band2,C,"To register set 1: the boot's gain, reg 1 = gain | $E0, C = $0B00, V / O of register set 1."
 04,4C35,step,Cam_MainDispatch_Band3,C,"Keep C in BC. HL + $D800 carries when C >= $2800 (156 ms); below, back to register set 2."
-04,4C37,trailing,Cam_MainDispatch_Band3,C,"the number $D800, not an address: the label name is a wrong reading of the operand (HL + $D800 carries when C >= $2800)"
+04,4C37,trailing,Cam_MainDispatch_Band3,C,the number $D800 (HL + $D800 carries when C >= $2800)
 04,4C3B,trailing,Cam_MainDispatch_Band3,C,no carry: C < $2800
 04,4C3D,step,Cam_MainDispatch_Band3,C,"From $C000 (750 ms): on to register set 4; below, stay in register set 3."
-04,4C3F,trailing,Cam_MainDispatch_Band3,C,"HL + $4000 carries when C >= $C000; the number $4000, not an address: the label name is a wrong reading of the operand"
+04,4C3F,trailing,Cam_MainDispatch_Band3,C,HL + $4000 carries when C >= $C000
 04,4C43,trailing,Cam_MainDispatch_Band3,C,C < $C000: stay in register set 3
 04,4C46,step,Cam_MainDispatch_Band3,C,"To register set 4: gain code and reg 1 = $0A, C = $8500, V / O of register set 4; the matrix is kept."
 04,4C75,step,Cam_MainDispatch_Band3,C,"To register set 2: gain code `wCamGainAlt`, reg 1 = it | $E0, C = $4500, V / O of register set 2, matrix rebuilt."
@@ -1516,7 +1516,7 @@ bank,addr,place,label,tag,text
 05,4CF4,header,Mode02_State0A,C,One exposure step with no capture: the exposure from the brightness (`Cam_PopcountLevelByIndex`) and the dither matrix from the contrast.
 05,4CF4,step,Mode02_State0A,C,"The exposure step without a capture (`Cam_PopcountLevelByIndex`, A = the BRIGHTNESS index), then the dither matrix."
 05,4D07,trailing,Mode02_State0A,C,B (the gain code) is replaced by the bank $04: the matrix takes anchor table B whenever G2 = 4 (docs §19.9)
-05,4D10,header,Unused_Mode02_State0C,C,"Camera state $0C, which nothing sets: the plane masks set from `wUnused_Mode02_State0C_D930` (`Unused_TakePhotos_SetPlaneMasks`), then state 1."
+05,4D10,header,Unused_Mode02_State0C,I,"Camera state $0C, which nothing sets: the plane masks set from `wUnused_Mode02_State0C_D930` (`Unused_TakePhotos_SetPlaneMasks`), then state 1."
 05,4DC1,header,TakePhotos_LoadFrameTiles,C,"The tiles of frame [$D8FD] (record 05:4D21 + 8 x index: source, bank, length) into $8800, then a cursor object by A; first run in mode $02 state $01 (camera view)."
 05,4DD4,step,TakePhotos_LoadFrameTiles,C,"The frame's record (8 bytes): source, bank, length; the tiles to $8800."
 05,4DEA,step,TakePhotos_LoadFrameTiles,C,"The record's last byte picks the object: 1 and 2 have their own, any other the default."

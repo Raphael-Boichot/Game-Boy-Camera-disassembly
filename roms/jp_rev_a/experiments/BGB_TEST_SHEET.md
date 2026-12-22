@@ -18,4 +18,4 @@ Addresses are `bank:address` of the Japanese ROM (md5 fdcfe686cf4df461e870b6e53b
 | 7 | Link exchange: sender entry → `FF`, receiver slot filled, `F14` +1 (§14) | two BGB instances (`-listen` / `-connect`), both ROMs | as predicted; same bytes on both ROMs; sender `10BF-10C0` `00 00` → `01 00`; receiver counters were at the cap 99; end screens あげました / もらいました + よろしい (Japanese), sent / received + GOOD (international) | `link_run1.txt`, `link_intl_run1.txt`, `link_counters.txt` |
 | 8 | `$DA56` bit 0 = male, bit 1 = female (§16.7) | owner registration on an unregistered save | "?" → `00`, first symbol → `01`, second symbol → `02` | `gender_bits.txt` |
 
-Open points that need BGB's debugger (breakpoints, watch of `$FF01/$FF02`) are listed in docs §16.10; the link byte timing seen in BGB is the emulator's own.
+The points that needed BGB's debugger (breakpoints, watch of `$FF01/$FF02`) are settled in docs §16.10; the link byte timing seen in BGB is the emulator's own.

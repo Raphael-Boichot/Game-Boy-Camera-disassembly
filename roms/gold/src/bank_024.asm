@@ -13,7 +13,7 @@ SECTION "ROM Bank $024", ROMX[$4000], BANK[$24]
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 1 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
-; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
+; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll
 Gfx_24_4000_CreditsGirlFrame01::
     INCBIN "data/bank_24/Gfx_24_4000_CreditsGirlFrame01.2bpp" ; $4000, 1152 bytes
 
@@ -193,7 +193,7 @@ Map_24_4D80_PenMenuSizePanel3::
 ; Data: tile map, 1 rows of 32 (32 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: 7th row of the pen-menu panel 24:4D80: the page builder copies 192 bytes = 6 rows (table 04:67A5) and stops right
+; I: 7th row of the pen-menu panel 24:4D80: the page builder copies 192 bytes = 6 rows (table 04:6751) and stops right
 ; before it (the bottom border row); bytes equal to the Japanese ones; nothing in the code points to it (no
 ; instruction operand with its address after a load of its bank, no table word, ...
 Map_24_4E40_PenMenuSizePanel3_ExtraRow::
@@ -464,7 +464,7 @@ Map_24_60A0_Parlor_Page0::
 ; Shown on: mode $01 state $01
 ; Listed in: Parlor_AnimQueenTiles_Tbl7276
 ; ================================================================================================================
-; C: rows 5-6 of the page 0 map (0x40 bytes): first entry of Parlor_AnimQueenTiles_Tbl72CA, copied from bank $24 to
+; C: rows 5-6 of the page 0 map (0x40 bytes): first entry of Parlor_AnimQueenTiles_Tbl7276, copied from bank $24 to
 ; $98A0 by Parlor_AnimQueenTiles (04:7238) every few frames; the neutral face of the queen (frame B is 24:62E0)
 Map_24_6140_Parlor_Page0_QueenFrameA::
     INCBIN "data/bank_24/Map_24_6140_Parlor_Page0_QueenFrameA.tilemap" ; $6140, 128 bytes
@@ -488,7 +488,7 @@ Map_24_61C0_Mode01_State02_ApplyPageA::
 ; Data: tile map, 2 rows of 32 (64 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: 0x40 bytes: second entry of Parlor_AnimQueenTiles_Tbl72CA, copied from bank $24 to $98A0 (rows 5-6 of the BG map)
+; C: 0x40 bytes: second entry of Parlor_AnimQueenTiles_Tbl7276, copied from bank $24 to $98A0 (rows 5-6 of the BG map)
 ; by Parlor_AnimQueenTiles (04:7238); the changed tiles ($CB-$CE, row 5) are the blink / mouth frame of the queen
 Map_24_62E0_Parlor_Page0_QueenFrameB::
     INCBIN "data/bank_24/Map_24_62E0_Parlor_Page0_QueenFrameB.tilemap" ; $62E0, 64 bytes

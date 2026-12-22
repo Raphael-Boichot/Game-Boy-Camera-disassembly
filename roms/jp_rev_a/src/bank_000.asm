@@ -324,7 +324,7 @@ HeaderCartridgeType::
 ; HeaderROMSize
 ; -- cross-references, generated from the code --
 ; Data: 1 bytes
-; Address taken by: DjPrint_PlotBars4, DjPrint_PlotBars4B
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 HeaderROMSize::
     db $05
@@ -812,7 +812,7 @@ Irq_Stat_HandlerTable::
 
 ; ================================================================================================================
 ; Reti_Unused
-; A lone `reti` that nothing references.
+; A lone `reti` that nothing references. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1009,7 +1009,7 @@ Lcd_On::
 
 ; ================================================================================================================
 ; Unused_Irq_DisableVBlank
-; Clears the VBlank enable bit of IE. No caller (C, the trace); kept as code, tagged unused.
+; Clears the VBlank enable bit of IE. No caller in the trace; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1024,7 +1024,7 @@ Unused_Irq_DisableVBlank::
 
 ; ================================================================================================================
 ; Unused_Irq_EnableVBlank
-; Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused.
+; Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1587,7 +1587,7 @@ jr_000_0570:
 
 ; ================================================================================================================
 ; Unused_Delay_Short
-; A two-loop delay. No caller; kept as code, tagged unused.
+; A two-loop delay. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1908,7 +1908,7 @@ jr_000_0686:
 ; ================================================================================================================
 ; Unused_Vram_CopyFromBank_8
 ; An 8-bytes-per-HBlank variant of `Vram_CopyFromBank`, BC in bytes (divided by 8). No caller; kept as code,
-; tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes.
+; tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; Reads: hBankTmp, hRomBankShadow
@@ -2129,7 +2129,7 @@ jr_000_0748:
 
 ; ================================================================================================================
 ; Unused_Vram_OrByteSafe
-; ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
+; ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2154,7 +2154,7 @@ jr_000_0758:
 
 ; ================================================================================================================
 ; Unused_Vram_AndByteSafe
-; ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
+; ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2179,7 +2179,7 @@ jr_000_0769:
 
 ; ================================================================================================================
 ; Unused_Vram_ReadByteSafe
-; Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
+; Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2203,7 +2203,7 @@ jr_000_0779:
 ; Unused_Vram_CopyViaVBlank
 ; Copies BC bytes from HL (bank A) to DE through the VBlank copy request ($20 words per frame, fewer for the last
 ; chunk), waiting one frame per chunk. No caller; kept as code, tagged unused. The request it posts is the one
-; `Irq_VBlank_CopyRequest` serves.
+; `Irq_VBlank_CopyRequest` serves. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
 ; Writes: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
@@ -6081,7 +6081,7 @@ Snd_PlayTagDigits::
 ; The scroll engine (the staff roll of the credits): A = bank, HL = source, DE = row buffer: copies 32-byte row
 ; records (1 + 3 + 28 bytes) until 18 rows are copied or a record pair closes (first byte non-zero toggles bit 7
 ; of C); returns the row count in B; only caller 09:403E ScrollEngine_Sub1_FetchRow (credits text scroller, bank
-; $29 script); was Prn_CopyBandRecords.
+; $29 script).
 ; -- cross-references, generated from the code --
 ; Called by: ScrollEngine_Sub1_FetchRow
 ; Reads: hBankTmp, hRomBankShadow
@@ -6571,7 +6571,7 @@ Prn_ReceiveStatus_Ret::
 
 ; ================================================================================================================
 ; Prn_StopSerial_Dead
-; Dead bytes inside the printer engine: nothing jumps here (kept as code).
+; Dead bytes inside the printer engine: nothing jumps here (kept as code). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -6596,7 +6596,7 @@ Prn_SerialStep_Exit::
 
 ; ================================================================================================================
 ; Prn_StopSerial2_Dead
-; Dead bytes inside the printer engine: nothing jumps here (kept as code).
+; Dead bytes inside the printer engine: nothing jumps here (kept as code). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -6764,8 +6764,8 @@ jr_000_19a0:
 
 ; ================================================================================================================
 ; Prn_Unused19A2
-; Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0, then the $FF exit's state set); nothing
-; jumps to $19A2.
+; Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0); nothing jumps to its start. The live code
+; resumes at its sixth byte, the target of two exits of the routine. (I)
 ; -- cross-references, generated from the code --
 ; Writes: wPrnLastType, wPrnState
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7118,7 +7118,7 @@ jr_000_1adc:
 ; ================================================================================================================
 ; Prn_SendBreak_Dead
 ; The BREAK sender (like `Prn_SendInquiry`, with a previous BREAK finished first); no caller in this ROM. BREAKPRN
-; in the prototype's library.
+; in the prototype's library. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Prn_CheckTxDone, Unused_Prn_QueueBreak
 ; Reads: wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
@@ -7535,7 +7535,7 @@ Prn_QueueDataEnd::
 ; ================================================================================================================
 ; Unused_Prn_Ret
 ; Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as
-; code tagged unused (README 13.6).
+; code tagged unused (README 13.6). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -9026,7 +9026,7 @@ jr_000_24e4:
 ; ================================================================================================================
 ; Oam_AddMetaTile_B02_6E4B_Dead
 ; The adder with a tile offset (D added to each tile number, read back from the stack), table
-; `OamPtrTbl_B02_6E4B`; unreferenced.
+; `OamPtrTbl_B02_6E4B`; unreferenced. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
@@ -9085,7 +9085,7 @@ Oam_AddMetaTile_B02_5272::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B01_5D47_Dead
-; The adder with a tile offset D, table `OamPtrTbl_B01_5D47`; unreferenced.
+; The adder with a tile offset D, table `OamPtrTbl_B01_5D47`; unreferenced. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
@@ -9114,7 +9114,7 @@ Oam_AddMetaTile_B01_5D47_Dead::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B01_4000_Dead
-; The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced.
+; The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hOamCursor, hRomBankShadow
 ; Writes: hOamCursor, hRomBankShadow
@@ -11426,7 +11426,7 @@ jr_000_2e74:
 ; ================================================================================================================
 ; Unused_Delay_BC
 ; Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls
-; it; assembled as code tagged unused (README 13.6).
+; it; assembled as code tagged unused (README 13.6). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================

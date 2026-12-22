@@ -84,7 +84,13 @@ for r in rows:
     out.append(r2); c['carried'] += 1
 if a.fresh_access:
     have = {(r['bank'], r['pc']) for r in out}; nf = 0
+    final = {(int(r['bank'], 16), int(r['addr'], 16)): r['name'] for r in rd(os.path.join(a.outdir, 'disasm', 'sym_names_%s.csv' % S))}      # the tracer's first-pass labels (Bank009_State19) -> this build's names
+    first = {}
+    for l in open(os.path.join(a.outdir, 'trace', 'rom_trace_labels_%s.sym' % S)):
+        m = re.match(r'([0-9a-f]+):([0-9a-f]{4}) (\S+)$', l.strip())
+        if m: first.setdefault(m[3], final.get((int(m[1], 16), int(m[2], 16))))
     for r in csv.DictReader(open(a.fresh_access, encoding='utf-8')):
+        if re.match(r'Bank0', r['function']): r['function'] = first.get(r['function']) or r['function']
         if (r['bank'], r['pc']) not in have: out.append(r); nf += 1
     c['added from the fresh table (new code)'] = nf
     out.sort(key=lambda r: (int(r['addr'], 16), r['bank'], r['pc'], r['kind']))

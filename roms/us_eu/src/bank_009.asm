@@ -560,7 +560,7 @@ jr_009_41e3:
     call ScrollEngine_RowToOffset                 ; $41E7
     ld a, [wScrollDispRow]                        ; $41EA
 
-    ; Type 1: counted from the bottom ($10 - the display row).
+    ; Type 1: counted from the bottom ($13 - the display row).
     cpl                                           ; $41ED
     add $14                                       ; $41EE
     add c                                         ; $41F0
@@ -1135,7 +1135,7 @@ jr_009_4486:
 ; CommentEditor_DrawGridCursor
 ; Draws the grid cursor, blinking every 8 frames: on a control (`wCmtCtrl` 1-3) or on the grid cell (5 columns,
 ; two rows shown: the row on screen comes from `wCmtGridRow`), its position from
-; CommentEditor_DrawGridCursor_Tbl44DB (Japanese ROM).
+; `CommentEditor_DrawGridCursor_Tbl44DF`.
 ; -- cross-references, generated from the code --
 ; Called by: CommentEditor_Sub2_Edit
 ; Calls: Oam_AddMeta_B02_52BD
@@ -2308,8 +2308,8 @@ Mode08_State01_PlanetMap::
 ; ================================================================================================================
 ; Mode08_State02_PlanetOpen
 ; Owner screens state 2: B or Start: the map scrolls out and the main menu follows. A: the planet's state from
-; Mode08_State02_PlanetOpen_Tbl49CB (Japanese ROM): the owner card (3; the editor, state 6, when the owner name is
-; still empty), the record (state $0C), the high scores (state $0F), the credits (state $12).
+; `Mode08_State02_PlanetOpen_Tbl49D1`: the owner card (3; the editor, state 6, when the owner name is still
+; empty), the record (state $0C), the high scores (state $0F), the credits (state $12).
 ; -- cross-references, generated from the code --
 ; Calls: Owner_Load_Far, UserMap_ScrollOut
 ; Reads: wAbResult, wChoice4Cursor, wState
@@ -2858,7 +2858,7 @@ Mode08_CreditsAbort::
 ; Mode08_State12_CreditsEntry
 ; Owner screens state $12, the credits planet: with the RUN! RUN! RUN! record `wBestRun` at $7799 or more
 ; (displayed 22:00 or better, docs §15.2), the staff credits (`Mode08_CreditsReal`); else only the dancing man
-; with a jingle (state $17).
+; with a jingle (state $18).
 ; -- cross-references, generated from the code --
 ; Calls: Counters_Load_Far, Mem_CopyFromBank, Mem_FillBc1, Mem_FillWords, Pal_FadeIn
 ; Reads: wBestRun
@@ -3526,7 +3526,7 @@ Credits_ScrollSpriteTileTbl::
 ; Address taken by: Mode08_State16_CreditsScroll
 ; ================================================================================================================
 ; C: 13 records {lo,hi,bank,duration}: the staff-roll dancer frames (a dancing girl, not identified) (0x500 bytes
-; each, 12 frames per record); copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll; checked by running
+; each, 12 frames per record); copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll; checked by running
 ; the real credits (core and BGB)
 Credits_ScrollFrameTbl::
     dwb Gfx_25_4480_Mode08_State14_CreditsPageB
@@ -3583,7 +3583,7 @@ Mode08_State17_CreditsWaitA::
 
 ; ================================================================================================================
 ; Mode08_State18_CreditsDancingMan
-; Owner screens state $17: the dancing man.
+; Owner screens state $18: the dancing man.
 ; -- cross-references, generated from the code --
 ; Calls: Credits_NextDancingFrame, Vram_CopyFromBank
 ; Reads: hKeysNew, wCredAnimPhase, wCredFrameTimer, wCredSubDivider
@@ -4688,8 +4688,7 @@ jr_009_55bc:
 ; ================================================================================================================
 ; OwnerCard_DrawGender
 ; The sex field of the card: cell pair `$9911` / `$9931` gets tile n and n + 1, n from
-; OwnerCard_DrawGender_Map5509 (Japanese ROM) [bits 0-1 of `wOwnerGenderBlood`] ($AA the unset placeholder, $A6,
-; $A8).
+; `OwnerCard_DrawGender_Map55E8` [bits 0-1 of `wOwnerGenderBlood`] ($AA the unset placeholder, $A6, $A8).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
 ; Calls: Vram_WriteByteSafe
@@ -4759,7 +4758,7 @@ OwnerCard_LoadGenderTiles::
 
 ; ================================================================================================================
 ; OwnerCard_DrawBirthDate
-; The birth date on the card: year (2 bytes, 4 digits) at `$9967`, month at `$996C`, day at `$996F`, each as tall
+; The birth date on the card: year (2 bytes, 4 digits) at `$996E`, month at `$9968`, day at `$996B`, each as tall
 ; digits or the placeholder (`OwnerCard_DrawBirthNumber`).
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State03_CardInit
@@ -4906,8 +4905,8 @@ jr_009_567c:
 
 ; ================================================================================================================
 ; Unused_OwnerCard_DrawBloodType
-; The blood-type field: cells `$9972` / `$9992` get the pair of OwnerCard_DrawBloodType_Map55CD (Japanese ROM)
-; [bits 2-4 of `wOwnerGenderBlood`] (one letter tile under a blank, or two letters for the last type).
+; The blood-type field: cells `$9972` / `$9992` get the pair of `OwnerCard_DrawBloodType_Map56AC` [bits 2-4 of
+; `wOwnerGenderBlood`] (one letter tile under a blank, or two letters for the last type).
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WriteByteSafe
 ; Reads: wOwnerGenderBlood
@@ -4945,8 +4944,8 @@ Unused_OwnerCard_DrawBloodType::
 ; Data: 10 bytes
 ; Address taken by: Unused_OwnerCard_DrawBloodType
 ; ================================================================================================================
-; C: auto: 10 bytes, tile map; referenced by OwnerCard_DrawBloodType. L3 pass: read in BGB in 1 replay(s) of the
-; organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
+; C: auto: 10 bytes, tile map; referenced by Unused_OwnerCard_DrawBloodType. L3 pass: read in BGB in 1 replay(s) of
+; the organic corpus, modes 08 (roms/jp_rev_a/experiments/l3_names/)
 OwnerCard_DrawBloodType_Map56AC::
     db $ff, $af, $ff, $ac, $ff, $ad, $ff, $ae, $ac, $ad
 
@@ -5006,7 +5005,7 @@ OwnerCard_LoadBirthNumberTiles_NonZero::
 ; ================================================================================================================
 ; OwnerCard_LoadDigitPairTiles
 ; Loads the tiles of the two digit nibbles of A (high, then low) to DE through `OwnerCard_LoadDigitTiles`. Called
-; for the birth date's digit tiles (renamed from OwnerCard_DrawBloodHigh, nothing of the blood type).
+; for the birth date's digit tiles.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_LoadBirthNumberTiles_NonZero
 ; Calls: OwnerCard_LoadDigitTiles
@@ -5107,7 +5106,7 @@ OwnerCard_DrawDigitPair::
 ; ================================================================================================================
 ; OwnerCard_DrawDigit
 ; Writes the tall digit of nibble A (digit + 1; 0 and 1 give the first) at DE and DE + 32, tile n and n + 1 with n
-; from OwnerCard_DrawDigit_Tbl566A (Japanese ROM) ($92-$A4, then $AA the placeholder); DE + 1.
+; from `OwnerCard_DrawDigit_Tbl5749` ($92-$A4, then $AA the placeholder); DE + 1.
 ; -- cross-references, generated from the code --
 ; Called by: OwnerCard_DrawDigitPair
 ; Calls: Vram_WriteByteSafe
@@ -5333,7 +5332,7 @@ Kb_DrawTabs::
 ; Address taken by: Kb_DrawTabs
 ; ================================================================================================================
 ; C: base meta-sprite id of the page marker, indexed by the page $DA3D (0-5): 97 97 97 9A 9D A0; Kb_DrawTabs adds
-; Tbl57DD[($FFC8 >> 3) & 3] and draws it at x = $1D, y = $1B (Oam_AddMeta_B02_5272) (C)
+; Tbl57DD[($FFC8 >> 3) & 3] and draws it at x = $1D, y = $1B (Oam_AddMeta_B02_52BD) (C)
 Kb_DrawTabs_Tbl58B6::
     db $97, $97, $97, $9a, $9d, $a0
 
@@ -5434,7 +5433,7 @@ Kb_DrawCursor_Tbl5906::
 ;     - edit birth date), mode $08 state $0A (USER - edit blood type)
 ; Address taken by: Kb_DrawCursor
 ; ================================================================================================================
-; C: 8 x {y, x} cursor positions of page 4 (y = 29; x = 28, 30, 38, 40, 50, 58, 68, 70), indexed by $DA3B:
+; C: 8 x {y, x} cursor positions of page 4 (y = 29; x = 38, 40, 50, 58, 68, 70, 78, 80), indexed by $DA3B:
 ; Kb_DrawCursor (09:58C0) uses it instead of Kb_DrawCursor_Tbl5827 when $DA3D = 4 (C); L3 owner: named after its
 ; reader Kb_DrawCursor, which reads it here
 Kb_DrawCursor_Tbl5912::
@@ -5889,8 +5888,8 @@ Kb_NavigateGeneric::
 ; ================================================================================================================
 ; Kb_NavigateVertical
 ; On-screen keyboard of the owner card editor (mode $08): Grid step up / down: A = row, E = last row; $FFA3 bit 6
-; (Up newly pressed) decrements unless the row is 0, bit 7 (Down) increments unless the row is E; returns the new
-; row in A (C).
+; (Up newly pressed) decrements unless the row is 0, bit 7 (Down) increments unless the row is E; a tall key takes
+; a second step (bit 7 of D for Up, bit 3 for Down); returns the new row in A (C).
 ; -- cross-references, generated from the code --
 ; Called by: Kb_NavigateGeneric
 ; Takes the address of: hKeysNewRepeat
@@ -5903,7 +5902,7 @@ Kb_NavigateVertical::
     bit 6, [hl]                                   ; $5C35
     jr z, jr_009_5c41                             ; $5C37
 
-    ; Up: stops at the first row.
+    ; Up: stops at the first row; a second step over a tall key.
     and a                                         ; $5C39
     ret z                                         ; $5C3A
 
@@ -5919,7 +5918,7 @@ jr_009_5c41:
     bit 7, [hl]                                   ; $5C41
     ret z                                         ; $5C43
 
-    ; Down: stops at the last row.
+    ; Down: stops at the last row; a second step over a tall key.
     cp e                                          ; $5C44
     ret z                                         ; $5C45
 
@@ -6166,7 +6165,7 @@ Kb_Page0_Press_GlyphSetSelect::
 ; ================================================================================================================
 ; Unused_Kb_Page0_Press_Dakuten
 ; On-screen keyboard of the owner card editor (mode $08): Key $30 with a kana set: HL = Kb_DakutenMapTbl, then
-; Kb_ApplyMarkTable.
+; Unused_Kb_ApplyMarkTable.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -6202,7 +6201,7 @@ Kb_DakutenMapTbl::
 ; ================================================================================================================
 ; Unused_Kb_Page0_Press_Handakuten
 ; On-screen keyboard of the owner card editor (mode $08): Key $31 with a kana set: HL = Kb_HandakutenMapTbl, then
-; Kb_ApplyMarkTable.
+; Unused_Kb_ApplyMarkTable.
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -6791,7 +6790,7 @@ Kb_BlinkBackground::
 
 ; ================================================================================================================
 ; Kb_WriteNameChar
-; On-screen keyboard of the owner card editor (mode $08): Owner_name[kb_cursor].
+; On-screen keyboard of the owner card editor (mode $08): wOwnerName[kb_cursor].
 ; -- cross-references, generated from the code --
 ; Called by: Kb_Page0_Press, Unused_Kb_ApplyMarkTable
 ; Calls: Glyph_LoadFromCharCode
@@ -7029,9 +7028,8 @@ jr_009_60c0:
 
 ; ================================================================================================================
 ; Mode21_State01_PickCharacter
-; RUN! state 1, the face pick: Left / Right (with repeat) choose 0-2 (`wPickCharacter21`), the runner's pose shows
-; it; A or B start the runner's last pose; when it is over (pose $1A), A: the race (state 2), B: the main menu
-; (mode $00).
+; RUN! state 1, the face pick: Left / Right (with repeat) choose 0-2 (`wPickCharacter21`), the runner shows it; A:
+; the race (state 2), B: the main menu (mode $00), both at once.
 ; -- cross-references, generated from the code --
 ; Calls: Mode21_PickCharacterKeys, PickCharacter_BlinkRows, Run_DrawPickedCharacter
 ; Reads: wAbResult
@@ -7041,7 +7039,7 @@ jr_009_60c0:
 ; C: Left/Right = D9F8; A confirms; B back; C: the routine is executed in this build's coverage run and at most a
 ; quarter of its Japanese instructions are unpaired
 Mode21_State01_PickCharacter::
-    ; No key while the runner is still turning.
+    ; The keys are read every frame; the runner and the blinking rows drawn.
     call Mode21_PickCharacterKeys                 ; $6124
     call Run_DrawPickedCharacter                  ; $6127
     call PickCharacter_BlinkRows                  ; $612A
@@ -7113,7 +7111,7 @@ jr_009_6181:
 Mode21_PickCharacterKeys::
     ldh a, [hKeysNew]                             ; $6190
 
-    ; A or B: kept, a sound, pose $15.
+    ; A or B: kept, a sound.
     and PADF_A | PADF_B                           ; $6192
     ld [wAbResult], a                             ; $6194
     jr z, jr_009_61ac                             ; $6197
@@ -7131,7 +7129,7 @@ Mode21_PickCharacterKeys::
     ret                                           ; $61AB
 
 
-    ; Left / Right (with repeat): the character 0-2, a sound, its pose.
+    ; Left / Right (with repeat): the character 0-2, a sound.
 jr_009_61ac:
     ldh a, [hKeysNewRepeat]                       ; $61AC
     ld b, a                                       ; $61AE
@@ -8173,8 +8171,7 @@ jr_009_671d:
 ; and the celebration + crown when Z. BGB (race 1, A every 2nd frame,
 ; roms/jp_rev_a/experiments/run_race/flag_up_confetti_bgb.txt): after the clamp to 2 it returned shrinking non-
 ; zero ORs of the y bytes, then 0 every frame (2,316 times) with Run_DrawCrown 2,316 and Run_Celebration 1,158
-; hits, all in 21:0C. Was Run_FlagLanded (the reading 'flag at its lowest' was backwards: $D048 is a y coordinate,
-; $74 = foot, 2 = top).
+; hits, all in 21:0C. $D048 is a y coordinate, $74 = foot, 2 = top.
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State0C_ResultScreen
 ; Reads: wRunFlagY
@@ -8320,8 +8317,8 @@ Run_StumbleTick::
 ; ================================================================================================================
 ; Run_PlayerRun
 ; On the ground: each A press raises the run counter by `Run_SpeedStepTbl` [counter] (smaller steps as it grows)
-; and sets the step size from the speed level (Run_PlayerRun_Tbl67BE (Japanese ROM)); without A (and without Up)
-; the counter falls by one a frame.
+; and sets the step size from the speed level (`Run_PlayerRun_Tbl6841`); without A (and without Up) the counter
+; falls by one a frame.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerSpeedLevel
@@ -8406,8 +8403,8 @@ Run_PlayerRun_Tbl6841::
 
 ; ================================================================================================================
 ; Run_PlayerJump
-; On the ground, Up jumps: sound, the height from Run_PlayerJump_Tbl67FC (Japanese ROM) [run counter], the air
-; index from half the counter, pose $0C.
+; On the ground, Up jumps: sound, the height from `Run_PlayerJump_Tbl687F` [run counter], the air index from half
+; the counter, pose $0C.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerPose, wRunPlayerRunCounter
@@ -8468,8 +8465,8 @@ Run_PlayerJump_Tbl687F::
 
 ; ================================================================================================================
 ; Run_PlayerAirB
-; In the air: each B press raises the air index by Run_PlayerAirB_Tbl685A (Japanese ROM) [index] (a longer jump);
-; without B it falls by 2 a frame.
+; In the air: each B press raises the air index by `Run_PlayerAirB_Tbl68DD` [index] (a longer jump); without B it
+; falls by 2 a frame.
 ; -- cross-references, generated from the code --
 ; Called by: Run_UpdatePlayer
 ; Reads: hKeysNew, wRunPlayerAirIndex, wRunPlayerPose
@@ -8660,7 +8657,7 @@ jr_009_6990:
 ; ================================================================================================================
 ; Run_PlayerLanding
 ; RUN! RUN! RUN! (mode $21): Landing logic of the jump, for the state $D009 (bit 7 ignored) >= $0C (it sets the
-; tick step $D004 := 1): in state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl696E[$D007] from the
+; tick step $D004 := 1): in state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl69F1[$D007] from the
 ; height $D005 (floor 0) and when the height is below $10 clears $D00A and sets the state $10; in state $12 it
 ; clears the height and takes $20 off the run counter $D003 (floor 0) (C).
 ; -- cross-references, generated from the code --
@@ -8669,7 +8666,7 @@ jr_009_6990:
 ; Writes: wRunPlayerAnimCounter, wRunPlayerJumpHeight, wRunPlayerPose, wRunPlayerRunCounter, wRunPlayerTickStep
 ; ================================================================================================================
 ; C: landing logic of the jump, for the state $D009 (bit 7 ignored) >= $0C (it sets the tick step $D004 := 1): in
-; state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl696E[$D007] from the height $D005 (floor 0) and when
+; state $0C, when $D00A = 1, it subtracts Run_PlayerLanding_Tbl69F1[$D007] from the height $D005 (floor 0) and when
 ; the height is below $10 clears $D00A and sets the state $10; in state $12 it ...
 Run_PlayerLanding::
     ; Only from pose $0C on; the tick step 1.
@@ -9620,7 +9617,7 @@ jr_009_6d7e:
 
 ; ================================================================================================================
 ; Unused_Run_Sub16
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper.
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: 16-bit subtraction helper. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -9654,9 +9651,9 @@ jr_009_6d90:
 ; ================================================================================================================
 ; Run_DrawPlayer
 ; The player's runner: screen x from (position - camera) / 2 (off screen: the band scroll parked at $A0), y from
-; the jump height / 2; its meta-sprite list by pose (Run_DrawPlayer_Tbl6DA8 (Japanese ROM), `Run_DrawMeta`); at
-; top speed (pose $8A, speed level 4 or more) the speed-lines sprite ($2C) for 5 frames; then the STAT split lines
-; for its band from the pose's height (`Run_SplitScreenLine`). (I)
+; the jump height / 2; its meta-sprite list by pose (`Run_DrawPlayer_Tbl6E2B`, `Run_DrawMeta`); at top speed (pose
+; $8A, speed level 4 or more) the speed-lines sprite ($29) for 5 frames; then the STAT split lines for its band
+; from the pose's height (`Run_SplitScreenLine`). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State03_RaceSetup, Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo,
 ;     Mode21_State06_RaceLoop, Mode21_State07_RaceEnd, Mode21_State0B_ResultSetup, Mode21_State0C_ResultScreen
@@ -9732,8 +9729,8 @@ jr_009_6de4:
     ld a, $29                                     ; $6DEE
     call Oam_AddMeta_B02_6F16                     ; $6DF0
 
-    ; The band's split line: jump height / 2 + an entry of Run_DrawPlayer_Tbl6DA4 (Japanese ROM) (A from $53) or
-    ; Run_DrawPlayer_Tbl6D9C (Japanese ROM) (A from $13).
+    ; The band's split line: jump height / 2 + an entry of `Run_DrawPlayer_Tbl6E27` (A from $50) or
+    ; `Run_DrawPlayer_Tbl6E1F` (A from $10).
 jr_009_6df3:
     pop af                                        ; $6DF3
     cp $50                                        ; $6DF4
@@ -9803,9 +9800,9 @@ Run_DrawPlayer_Tbl6E27::
 ;     $21 state $07 (RUN! RUN! RUN! - race end), mode $21 state $0B (RUN! RUN! RUN! - result setup) (+ 1 more)
 ; Address taken by: Run_DrawPlayer
 ; ================================================================================================================
-; C: player animation list ($D009 = pose, step $D004): 13 04 14 04 15 04 16 04 FF 00 (run cycle, loops to 0) / 13 80
-; FF 05 / 13 80 14 80 15 80 16 80 FF 07 / 1A 04 17 04 18 04 FF 0C / 19 04 16 03 16 00 FF 07 / 53 0C 54 0C FF 14 / 55
-; 20 56 20 FF 17: animation list read by Run_DrawMeta / ...
+; C: player animation list ($D009 = pose, step $D004): 10 04 11 04 12 04 13 04 FF 00 (run cycle, loops to 0) / 10 80
+; FF 05 / 10 80 11 80 12 80 13 80 FF 07 / 17 04 14 04 15 04 FF 0C / 16 04 13 03 13 00 FF 07 / 50 0C 51 0C FF 14 / 52
+; 20 53 20 FF 17: animation list read by Run_DrawMeta / ...
 Run_DrawPlayer_Tbl6E2B::
     db $10, $04, $11, $04, $12, $04, $13, $04, $ff, $00, $10, $80, $ff, $05, $10, $80
     db $11, $80, $12, $80, $13, $80, $ff, $07, $17, $04, $14, $04, $15, $04, $ff, $0c
@@ -9963,16 +9960,16 @@ Run_DrawMoleAndScene_Tbl6F47::
 
 ; ================================================================================================================
 ; Run_DrawRunner3
-; RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position
-; $D024/$D025 is on screen (Run_ScaledPosition returns NC) (C).
+; RUN! RUN! RUN! (mode $21): Draws the fourth runner (meta $31 at x = -(position / 2), y = 0) when its position
+; $D024/$D025 is on screen (`Run_OffscreenTest` returns NC) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State04_LineUp, Mode21_State05_ReadySteadyGo, Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Oam_AddMeta_B02_6F16, Run_OffscreenTest
 ; Reads: wRunRunner3Pos
 ; ================================================================================================================
-; C: draws the fourth runner (meta $34 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen
-; (Run_ScaledPosition returns NC) (C); C: the routine is executed in this build's coverage run and at most a quarter
-; of its Japanese instructions are unpaired
+; C: draws the fourth runner (meta $31 at x = -(position / 2), y = 0) when its position $D024/$D025 is on screen
+; (Run_OffscreenTest returns NC) (C); C: the routine is executed in this build's coverage run and at most a quarter of
+; its Japanese instructions are unpaired
 Run_DrawRunner3::
     ; Its place, at half scale; off screen: nothing.
     ld a, [wRunRunner3Pos]                        ; $6F8D
@@ -10023,7 +10020,7 @@ Run_DrawPodiumBanner::
 ; Shown on: mode $21 state $05 (RUN! RUN! RUN! - ready steady go)
 ; Address taken by: Run_DrawPodiumBanner
 ; ================================================================================================================
-; C: banner animation list: 00 50 26 03 27 03 28 20 27 03 26 03 00 30 2A 01 29 01 2A 02 2B 10 00 02 00 80 FF 0C (meta
+; C: banner animation list: 00 50 23 03 24 03 25 20 24 03 23 03 00 30 27 01 26 01 27 02 28 10 00 02 00 80 FF 0C (meta
 ; 0 = nothing): animation list read by Run_DrawMeta / Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n
 ; jumps to entry n (Run_DrawMeta adds the tick step it receives in A to ...
 Run_BannerSpriteTbl::
@@ -10134,7 +10131,7 @@ Run_HurdleXTbl::
 ; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_DrawHurdles
 ; ================================================================================================================
-; C: hurdle animation list: 1B 04 FF 00 (still) / 1C 02 1D 02 1E 02 FF 04 (knocked over): animation list read by
+; C: hurdle animation list: 18 04 FF 00 (still) / 19 02 1A 02 1B 02 FF 04 (knocked over): animation list read by
 ; Run_DrawMeta / Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n jumps to entry n (Run_DrawMeta adds
 ; the tick step it receives in A to the tick byte each call; the next entry is ...
 Run_DrawHurdles_Tbl7036::
@@ -10144,14 +10141,14 @@ Run_DrawHurdles_Tbl7036::
 ; ================================================================================================================
 ; Run_DrawFinishLine
 ; RUN! RUN! RUN! (mode $21): Draws the finish line at the world position $1400: x = $78 - (($1400 - camera) / 2)
-; (low byte) when on screen, y = $70, animation Run_DrawFinishLine_Tbl6FE6 with the state $D045 (C).
+; (low byte) when on screen, y = $70, animation Run_DrawFinishLine_Tbl7069 with the state $D045 (C).
 ; -- cross-references, generated from the code --
 ; Called by: Mode21_State06_RaceLoop, Mode21_State07_RaceEnd
 ; Calls: Run_DrawMeta, Run_OffscreenTest
 ; Takes the address of: wRunCameraPos, wRunFinishLineState
 ; ================================================================================================================
 ; C: draws the finish line at the world position $1400: x = $78 - (($1400 - camera) / 2) (low byte) when on screen, y
-; = $70, animation Run_DrawFinishLine_Tbl6FE6 with the state $D045 (C)
+; = $70, animation Run_DrawFinishLine_Tbl7069 with the state $D045 (C)
 Run_DrawFinishLine::
     ; $1400 less the camera, at half scale.
     ld hl, wRunCameraPos                          ; $7042
@@ -10188,7 +10185,7 @@ Run_DrawFinishLine::
 ; Shown on: mode $21 state $06 (RUN! RUN! RUN! - race loop), mode $21 state $07 (RUN! RUN! RUN! - race end)
 ; Address taken by: Run_DrawFinishLine
 ; ================================================================================================================
-; C: finish line animation list: 2D 06 2E 06 2F 06 FF 00 (loop): animation list read by Run_DrawMeta /
+; C: finish line animation list: 2A 06 2B 06 2C 06 FF 00 (loop): animation list read by Run_DrawMeta /
 ; Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n jumps to entry n (Run_DrawMeta adds the tick step it
 ; receives in A to the tick byte each call; the next entry is taken when the tick ...
 Run_DrawFinishLine_Tbl7069::
@@ -10225,7 +10222,7 @@ Run_DrawFlag::
 ;     screen)
 ; Address taken by: Run_DrawFlag
 ; ================================================================================================================
-; C: flag animation list: 35 08 36 08 37 08 FF 00 (loop; Run_DrawFlag draws it at x = $96, y = height $D048 with the
+; C: flag animation list: 32 08 33 08 34 08 FF 00 (loop; Run_DrawFlag draws it at x = $96, y = height $D048 with the
 ; state $D04B): animation list read by Run_DrawMeta / Run_SplitScreenLine: pairs {meta id, duration}, the pair $FF,n
 ; jumps to entry n (Run_DrawMeta adds the tick step it receives in A to ...
 Run_FlagSpriteTbl::
@@ -10286,12 +10283,12 @@ jr_009_709c:
 ; ================================================================================================================
 ; Run_DrawConfettiSprite
 ; RUN! RUN! RUN! (mode $21): Draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation
-; Run_DrawConfettiSprite_AnimTbl7049 with the frame and tick bytes of the record (Run_DrawMeta) (C).
+; Run_DrawConfettiSprite_AnimTbl70CC with the frame and tick bytes of the record (Run_DrawMeta) (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_DrawConfetti
 ; Calls: Run_DrawMeta
 ; ================================================================================================================
-; C: draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation Run_DrawConfettiSprite_AnimTbl7049
+; C: draws one confetti piece: x = record x / 2, y = record y / 2 - $10, animation Run_DrawConfettiSprite_AnimTbl70CC
 ; with the frame and tick bytes of the record (Run_DrawMeta) (C)
 Run_DrawConfettiSprite::
     ; X and Y at half scale.
@@ -10325,8 +10322,8 @@ Run_DrawConfettiSprite::
 ;     screen)
 ; Address taken by: Run_DrawConfettiSprite
 ; ================================================================================================================
-; C: animation list {meta id, duration} (the pair 'FF, n' jumps to entry n): 49 04 4A 04 4B 04 4C 04 4D 04 4C 04 4B 04
-; 4A 04 FF 00 / 4E 04 4F 04 50 04 51 04 52 04 51 04 50 04 4F 04 FF 09; passed in HL to Run_DrawMeta by
+; C: animation list {meta id, duration} (the pair 'FF, n' jumps to entry n): 46 04 47 04 48 04 49 04 4A 04 49 04 48 04
+; 47 04 FF 00 / 4B 04 4C 04 4D 04 4E 04 4F 04 4E 04 4D 04 4C 04 FF 09; passed in HL to Run_DrawMeta by
 ; Run_DrawConfettiSprite (09:70B1). It was named UserMap_AnimateDecoSprites_Gfx7049 ...
 Run_DrawConfettiSprite_AnimTbl70CC::
     db $46, $04, $47, $04, $48, $04, $49, $04, $4a, $04, $49, $04, $48, $04, $47, $04
@@ -10788,7 +10785,7 @@ Run_LoadCharacterGraphicsC::
 
 ; ================================================================================================================
 ; Unused_Run_LoadCharacterGraphicsD
-; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7271.
+; Never run (no caller in the code; kept as code, tagged unused): UNREFERENCED: twin of 09:7271. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Run_CharacterToGfxIndex, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -10815,7 +10812,7 @@ Unused_Run_LoadCharacterGraphicsD::
 ; ================================================================================================================
 ; Run_CharacterToGfxIndex
 ; RUN! RUN! RUN! (mode $21): Graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of
-; $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C).
+; $D581 (Game Face) is clear, $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl72C6[A] (C).
 ; -- cross-references, generated from the code --
 ; Called by: Run_LoadCharacterGraphicsA, Run_LoadCharacterGraphicsB, Run_LoadCharacterGraphicsC,
 ;     Unused_Run_LoadCharacterGraphicsD
@@ -10823,7 +10820,7 @@ Unused_Run_LoadCharacterGraphicsD::
 ; Takes the address of: wGamefacePresent
 ; ================================================================================================================
 ; C: graphics index of the selected character: A = $D9F8 (0-2); when it is 2 and bit 0 of $D581 (Game Face) is clear,
-; $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl725B[A] (C)
+; $D9F9 is used instead; the index is Run_CharacterToGfxIndex_Tbl72C6[A] (C)
 Run_CharacterToGfxIndex::
     ; Choice 2 is the Game Face;
     push bc                                       ; $72AA
@@ -10953,8 +10950,8 @@ ResultScreen_SubstateTbl::
 ; ================================================================================================================
 ; ResultScreen_Substate0_Init
 ; Result screen substate 0: picture k from `ResultScreen_PictureTbl` (tiles for `$9000`, `$8800`, `$8000`), the
-; map Map_26_4EC0_ResultScreen_Substate0_Init (Japanese ROM), the message tiles at `$8900`, a STAT split at line
-; $54, then picture k's music from ResultScreen_Substate0_Init_Tbl733E (Japanese ROM); fade in.
+; map `Map_26_4C80_ResultScreen_Substate0_Init`, the message tiles at `$8900`, a STAT split at line $54, then
+; picture k's music from `ResultScreen_Substate0_Init_Tbl73A7`; fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Mem_CopyFromBank, Mem_FillWords, Pal_FadeIn, ResultScreen_ChoosePicture, ResultScreen_LoadMessage,
 ;     Snd_PlayFromList

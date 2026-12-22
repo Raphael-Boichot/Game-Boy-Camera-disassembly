@@ -103,7 +103,7 @@ DEF wCollisionMask2            EQU $d080 ; C 56  [7] collision mask 2
 DEF wRunCrownY                 EQU $d08e ; C 1  y offset of the crown sprite (Run_DrawCrown, meta $57): from Run_CelebrationPoseTbl during
 DEF wRunCelebrationStep        EQU $d08f ; C 1  celebration step 0-$0C (Run_Celebration; step 1 requests SFX1_RUN_CELEBRATION); cleared by
 DEF wRunResultMusicOn          EQU $d090 ; C 1  1 while MUSIC_RUN_RESULT plays on the result screen; when the flag is back at the foot the
-DEF wRunPickPose               EQU $d091 ; C 1  pose of the character-pick sprite, {pose; counter} record of Run_DrawMeta (Run_DrawPickCha
+DEF wRunPickPose               EQU $d091 ; C 1  pose of the character-pick sprite, {pose; counter} record of Run_DrawMeta (Run_DrawPickedC
 DEF wRunPickAnimCounter        EQU $d092 ; C 1  animation counter of the character-pick sprite (second byte of the record); cleared with e
 DEF wPrintAnimPacket           EQU $d200 ; C 20  Print-animation packet buffer
 DEF wVramQueue                 EQU $d300 ; C 256  VRAM write queue (ring buffer)
@@ -391,7 +391,7 @@ DEF wSndNoteBlinkCounter       EQU $d892 ; C 1  note-cursor blink counter
 DEF wSndNoteBlinkPhase         EQU $d893 ; C 1  note-cursor blink phase
 DEF wPerformerFrameGroup       EQU $d894 ; C 1  performer animation: frame group
 DEF wPerformerBeatPhase        EQU $d895 ; C 1  performer animation: beat phase (0..5)
-DEF wPerformerBounceCounter    EQU $d896 ; C 1  performer bounce height: set from DjPerf_StepBeatPhase_Tbl4EF5 by pose (1 / 4 / 1), -1 per
+DEF wPerformerBounceCounter    EQU $d896 ; C 1  performer bounce height: set from DjPerf_StepBeatPhase_Tbl4E9F by pose (1 / 4 / 1), -1 per
 DEF wPerformerScriptId         EQU $d897 ; C 1  performer animation script id (0 = idle, 1..8)
 DEF wPerformerTilesTarget      EQU $d898 ; C 1  performer sprite tiles: D898 target, D899 target2, D89A shown, D89B shown2
 DEF wPerformerTilesTarget2     EQU $d899 ; C 1  performer sprite tiles: D898 target, D899 target2, D89A shown, D89B shown2

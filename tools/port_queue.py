@@ -46,7 +46,7 @@ for b, a, n in blocks:
     m = re.match(r'\.data:([0-9a-f]+)$', n)
     if m: rows.append(['default_data', '%02x' % b, '%04x' % a, '%04x' % (a + int(m[1], 16)), before(b, a), '%d bytes' % int(m[1], 16)])
 with open(sys.argv[6], 'w', newline='', encoding='utf-8') as f:
-    w = csv.writer(f); w.writerow(['kind', 'bank', 'start', 'end', 'label_before', 'detail']); w.writerows(rows)
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['kind', 'bank', 'start', 'end', 'label_before', 'detail']); w.writerows(rows)
 c = collections.Counter(r[0] for r in rows)
 nb = sum(int(r[5].split()[0]) for r in rows if r[0] == 'default_data')
 ni = sum(int(r[5].split()[0]) for r in rows if r[0] == 'new_code')

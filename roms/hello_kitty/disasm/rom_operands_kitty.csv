@@ -155,7 +155,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 01,01:72A6,ptr,record,$6A70,2F:6A70,Map_2F_6A70_Mode06_Printing_State18,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",no
 01,01:72B2,ptr,record,$6970,2F:6970,Gfx_2F_6970_Mode06_Printing_State18,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 01,01:7344,ptr,hl,$67D0,01:67D0,Mode1D_CopyDescriptors_Tbl6050 + $780,C: dereferenced at 01:7348 (bank 01 mapped); that instruction read the target block in the runs,yes
-01,01:74A7,ptr,de,$5800,18:5800,Gfx_18_5800_Unused_Mode18_State00,C: dereferenced at 00:066F (bank 18 mapped),no
+01,01:74A7,ptr,de,$5800,18:5800,Gfx_18_5800_Mode06_Printing_State23,C: dereferenced at 00:066F (bank 18 mapped),no
 01,01:74AF,?,bc,$1800,,,the walk ends without a use,
 01,01:74BD,ptr,de,$7800,32:7800,Map_32_7800_Mode1B_PrintingAppleGame_State00,C: dereferenced at 00:066F (bank 32 mapped),no
 01,01:74C5,?,bc,$0240,,,the walk ends without a use,
@@ -2901,6 +2901,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 02,ObjScript_02_7FBA_Puzzle15_ObjWaitMove,ptr,record,$1F09,00:1F09,ObjCmd_Halt,"C: C (decoded, the object-script walk from the code's Object_Create / script-switch sites): a command or callback of bank $00; written as a label so that the bank can move; the word was read by a hand reading",yes
 02,ObjScript_02_7FBA_Puzzle15_ObjWaitMove,ptr,record,$1F02,00:1F02,ObjCmd_End,"C: C (decoded, the object-script walk from the code's Object_Create / script-switch sites): a command or callback of bank $00; written as a label so that the bank can move; the word was read by a hand reading",yes
 04,04:49FC,ptr,hl,$4A07,04:4A07,Cam_PopcountLevelByIndex + $F,C: dereferenced at 04:4A00 (bank 04 mapped); that instruction read the target block in the runs,no
+04,04:4C3F,num,expr,Cam_PopcountTable256,,$4000,"C (code read): `ld de, $4000` then `add hl, de`: the register set 3 to 4 test C >= $C000 (carry out of HL + $4000), a number, not the label at $4000 of the bank",
 04,04:5011,num,lo/hi,$7F7E,,,I: two bytes stored to wCamCalibVector; no label at that address (data),
 04,04:5AFC,ptr,h,$40,04:4000,HIGH(Cam_PopcountTable256),"C: page of a 256-byte table in H, dereferenced with the low byte as index",yes
 04,04:5B07,ptr,h,$40,04:4000,HIGH(Cam_PopcountTable256),"C: page of a 256-byte table in H, dereferenced with the low byte as index",yes
@@ -2971,7 +2972,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 05,05:40EC,ptr,record,$7830,31:7830,Gfx_31_7830_Mode00_BootAndTitle_State01,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 05,05:420D,ptr,record,$7800,1E:7800,Gfx_1E_7800_Mode00_BootAndTitle_State04,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 05,05:4217,ptr,record,$6770,31:6770,Gfx_31_6770_Mode00_BootAndTitle_State04,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
-05,05:427C,ptr,record,$5800,15:5800,Gfx_15_5800_Mode00_BootAndTitle_State00,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
+05,05:427C,ptr,record,$5800,15:5800,Gfx_15_5800_Mode00_BootAndTitle_State06,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 05,05:4286,ptr,record,$7C00,2E:7C00,Map_2E_7C00_Mode00_BootAndTitle_State06,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 05,05:4290,ptr,record,$7E40,2E:7E40,Map_2E_7E40_Mode00_BootAndTitle_State06,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 05,05:42CD,ptr,hl,$6900,1B:6900,Gfx_1B_6900_Mode00_BootAndTitle_State08,C: dereferenced at 00:066F (bank 1B mapped); that instruction read the target block in the runs,yes
@@ -3301,6 +3302,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 06,06:4B5E,ptr,de,$7FC0,02:7FC0,ObjScript_02_7FBA_Puzzle15_ObjWaitMove + $6,"C (code read): the object script handed to Call_000_2205 (the object's script replaced), read with bank 2 mapped",yes
 06,06:4BCC,?,de,$7C40,,,the walk ends without a use,
 06,06:4BE7,ptr,de,$7CE0,0C:7CE0,Gfx_0C_7CE0_Mode0C_RecordBook_State01,C: dereferenced at 00:066F (bank 0C mapped),no
+06,06:4C3A,ptr,expr,Mode15_State00,11:4000,Gfx_11_4000_Mode0B_NameCardEdit_State08,"C (code read): IdCard_NameGlyphAddr adds 32 x A to $4000, the 8x16 glyphs that IdCard_DrawName copies from bank $11; the listing had Mode15_State00 (bank 06), the wrong bank",
 06,06:4CB2,?,de,$6E50,,,the walk ends without a use,
 06,06:4D92,ptr,de,$7FA0,30:7FA0,Gfx_30_7FA0_Mode02_TakePhotos_State08,C: dereferenced at 00:066F (bank 30 mapped); that instruction read the target block in the runs,yes
 06,06:4DB7,ptr,de,$7FA0,30:7FA0,Gfx_30_7FA0_Mode02_TakePhotos_State08,C: dereferenced at 00:021C (bank 30 mapped),yes
@@ -3461,7 +3463,7 @@ bank,site,kind,operand,value,target,expression,evidence,read
 07,07:401A,ptr,record,$7350,23:7350,Gfx_23_7350_Mode02_TakePhotos_State00,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 07,07:4024,ptr,record,$75F0,31:75F0,Gfx_31_75F0_Mode02_TakePhotos_State00,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 07,07:402E,num,bc,$3800,,,"C: read as bytes (arithmetic, comparison) before any dereference",
-07,07:40A6,ptr,record,$5800,18:5800,Gfx_18_5800_Unused_Mode18_State00,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",no
+07,07:40A6,ptr,record,$5800,18:5800,Gfx_18_5800_Mode06_Printing_State23,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",no
 07,07:40B0,ptr,record,$7800,32:7800,Map_32_7800_Mode1B_PrintingAppleGame_State00,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",no
 07,07:4160,ptr,record,$7350,23:7350,Gfx_23_7350_Mode02_TakePhotos_State00,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes
 07,07:416A,ptr,record,$75F0,31:75F0,Gfx_31_75F0_Mode02_TakePhotos_State00,"C: C (code read): the source {address, bank} of the 7 bytes after a `call Copy_FarInline` (source, bank, destination, length); written as a label so that the source bank can move; the inline arguments of Copy_FarInline",yes

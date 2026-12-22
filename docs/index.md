@@ -30,7 +30,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 2.9 | &nbsp;&nbsp;[`0xDC00-0xDDFF`: printer driver, link protocol, sound-driver state](02_wram_hram_map.md#29-0xdc00-0xddff-printer-driver-link-protocol-sound-driver-state) | `02_wram_hram_map.md` |
 | 2.10 | &nbsp;&nbsp;[HRAM `0xFF80-0xFFFE`, OAM `0xFE00-0xFE9F`, I/O registers `0xFF00-0xFF7F`, IE](02_wram_hram_map.md#210-hram-0xff80-0xfffe-oam-0xfe00-0xfe9f-io-registers-0xff00-0xff7f-ie) | `02_wram_hram_map.md` |
 | 2.11 | &nbsp;&nbsp;[WRAM images of SRAM data (what is a copy of what)](02_wram_hram_map.md#211-wram-images-of-sram-data-what-is-a-copy-of-what) | `02_wram_hram_map.md` |
-| 2.12 | &nbsp;&nbsp;[WRAM / HRAM — still inconclusive (flagged, not guessed)](02_wram_hram_map.md#212-wram--hram--still-inconclusive-flagged-not-guessed) | `02_wram_hram_map.md` |
+| 2.12 | &nbsp;&nbsp;[WRAM / HRAM — points settled apart, and what stays unknown](02_wram_hram_map.md#212-wram--hram--points-settled-apart-and-what-stays-unknown) | `02_wram_hram_map.md` |
 | 2.13 | &nbsp;&nbsp;[RAM names in the source (L4)](02_wram_hram_map.md#213-ram-names-in-the-source-l4) | `02_wram_hram_map.md` |
 | 2.14 | &nbsp;&nbsp;[Constants in the source (L4)](02_wram_hram_map.md#214-constants-in-the-source-l4) | `02_wram_hram_map.md` |
 | 3 | [SRAM structure (128 KB) — the consolidated, byte-level map](03_sram_map.md#3-sram-structure-128-kb--the-consolidated-byte-level-map) | `03_sram_map.md` |

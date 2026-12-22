@@ -38,11 +38,11 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 03,73C4,7418,84,Leftover_03_73C4,data,not_tcrf,,,
 04,49A0,49E0,64,Leftover_04_49A0_Cam_DitherRamp_ParamsUnused,data,not_tcrf,,,
 05,47E5,498E,425,Unused_TakePhotos_SetPlaneMasks,code,not_tcrf,,,
-05,4D10,4D21,17,Unused_Mode02_State0C,data,not_tcrf,,,
+05,4D10,4D21,17,Unused_Mode02_State0C,code,not_tcrf,,,
 05,6A7D,6AAD,48,Leftover_05_6A7D,data,not_tcrf,,,
 06,411C,4167,75,Unused_Mode18_State00,code,tcrf,https://tcrf.net/Hello_Kitty_Pocket_Camera,Pompompurin Picture,an apparently unused picture of Pompompurin (Game Genie 183-63B-E6E)
-06,4167,4176,15,Unused_Mode18_State01,data,tcrf,https://tcrf.net/Hello_Kitty_Pocket_Camera,Pompompurin Picture,an apparently unused picture of Pompompurin (Game Genie 183-63B-E6E)
-06,4176,4181,11,Unused_Mode18_PompompurinPicture,data,tcrf,https://tcrf.net/Hello_Kitty_Pocket_Camera,Pompompurin Picture,an apparently unused picture of Pompompurin (Game Genie 183-63B-E6E)
+06,4167,4176,15,Unused_Mode18_State01,code,tcrf,https://tcrf.net/Hello_Kitty_Pocket_Camera,Pompompurin Picture,an apparently unused picture of Pompompurin (Game Genie 183-63B-E6E)
+06,4176,4181,11,Unused_Mode18_PompompurinPicture,code,tcrf,https://tcrf.net/Hello_Kitty_Pocket_Camera,Pompompurin Picture,an apparently unused picture of Pompompurin (Game Genie 183-63B-E6E)
 07,4829,4894,107,Leftover_07_4829,data,not_tcrf,,,
 07,57DB,57FB,32,Leftover_07_57DB,data,not_tcrf,,,
 07,59BE,59EF,49,Leftover_07_59BE,data,not_tcrf,,,
@@ -66,7 +66,6 @@ bank,addr,end,bytes,name,kind,category,tcrf_page,tcrf_section,tcrf_what
 14,7800,7C00,1024,Leftover_14_7800_Map,data,not_tcrf,,,
 14,7C00,8000,1024,Leftover_14_7C00_Map,data,not_tcrf,,,
 16,4000,5800,6144,Leftover_16_4000_Tiles,data,not_tcrf,,,
-18,5800,7001,6145,Gfx_18_5800_Unused_Mode18_State00,data,not_tcrf,,,
 18,7001,8000,4095,Leftover_18_7001,data,not_tcrf,,,
 1B,69A2,6A00,94,Leftover_1B_69A2,data,not_tcrf,,,
 1B,6AA2,6B00,94,Leftover_1B_6AA2,data,not_tcrf,,,

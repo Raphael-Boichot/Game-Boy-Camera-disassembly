@@ -80,5 +80,5 @@ with open(a.out, 'w', newline='') as f:
     w = csv.writer(f, lineterminator='\n')
     w.writerow(['kind', 'name', 'c1', 'c2', 'c3', 'c4', 'c5'])
     w.writerow(['columns', 'title: build, version', 'size: B1D B20 T2A T35 THIS', 'address: table $2A, this build, table $35, bank-$11 records', '', '', ''])
-    w.writerows(rows)
+    w.writerows([list(r) + [''] * (7 - len(r)) for r in rows])
 print('proto_build_history: %d rows -> %s; titles: %s' % (len(rows), a.out, ', '.join('%s %s' % (t[0], t[4]) for t in TT)))

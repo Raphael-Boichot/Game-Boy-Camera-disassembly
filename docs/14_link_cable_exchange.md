@@ -133,7 +133,7 @@ Not exchanged, therefore never in a received tag: the receiver's own owner ID, t
 
 ### 14.8 SRAM of the two cameras after the first example (reproduce)
 
-`link_protocol/saves/flow1_*` and `flow2_*` (not in the repository : save files hold photos and are supplied from outside): before/after images written by the emulator for the sender-initiates and the receiver-initiates scenarios (**emulator-generated, not real cameras**; each also carries the ~3.5 KB of normal boot-time changes, so diff them against the *unlinked* run or look only at the regions of 14.6). The log format is described in `link_protocol/README.md`.
+`link_protocol/saves/flow1_*` and `flow2_*` (not in the repository: save files hold photos and are supplied from outside): before/after images written by the emulator for the sender-initiates and the receiver-initiates scenarios (**emulator-generated, not real cameras**; each also carries the ~3.5 KB of normal boot-time changes, so diff them against the *unlinked* run or look only at the regions of 14.6). The log format is described in `link_protocol/README.md`.
 
 ### 14.9 The former open points (all settled)
 

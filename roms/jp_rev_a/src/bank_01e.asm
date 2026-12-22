@@ -120,8 +120,7 @@ Gfx_1E_6580_Mode17_State00_Init::
 ; 4 tiles (6590, 65A0, 65B0, 65C0) of which Mode17_State00_Init (06:4D3A-4D62) reads only the second 8 bytes (rows
 ; 4-7): 6598, 65A8, 65B8 and 65C8, because Mem_CopyFromBank (copy site 06:4D45) advances HL and DE by 8 and the
 ; loop then adds 8 again; the four 8-byte pieces go to $93C8, $93D8, $93E8 and $93F8 (the second halves of 4
-; consecutive VRAM tiles) and the whole loop runs 4 times, +$100 each time; the first halves are not read (C); was
-; Gfx_1E_6590_Mode16_DrawCaptionBlink_Aux.
+; consecutive VRAM tiles) and the whole loop runs 4 times, +$100 each time; the first halves are not read (C).
 ; -- cross-references, generated from the code --
 ; Address taken by: Mode17_State00_Init
 ; ================================================================================================================

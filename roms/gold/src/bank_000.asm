@@ -330,7 +330,7 @@ HeaderCartridgeType::
 ; HeaderROMSize
 ; -- cross-references, generated from the code --
 ; Data: 1 bytes
-; Address taken by: DjPrint_PlotBars4, DjPrint_PlotBars4B
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 HeaderROMSize::
     db $05
@@ -817,7 +817,7 @@ Irq_Stat_HandlerTable::
 
 ; ================================================================================================================
 ; Reti_Unused
-; A lone `reti` that nothing references.
+; A lone `reti` that nothing references. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1014,7 +1014,7 @@ Lcd_On::
 
 ; ================================================================================================================
 ; Unused_Irq_DisableVBlank
-; Clears the VBlank enable bit of IE. No caller (C, the trace); kept as code, tagged unused.
+; Clears the VBlank enable bit of IE. No caller in the trace; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1031,7 +1031,7 @@ Unused_Irq_DisableVBlank::
 
 ; ================================================================================================================
 ; Unused_Irq_EnableVBlank
-; Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused.
+; Sets the VBlank enable bit of IE. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -1649,7 +1649,7 @@ jr_000_0593:
 
 ; ================================================================================================================
 ; Unused_Delay_Short
-; A two-loop delay. No caller; kept as code, tagged unused.
+; A two-loop delay. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -2101,7 +2101,7 @@ jr_000_071b:
 ; ================================================================================================================
 ; Unused_Vram_CopyFromBank_8
 ; An 8-bytes-per-HBlank variant of `Vram_CopyFromBank`, BC in bytes (divided by 8). No caller; kept as code,
-; tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes.
+; tagged unused. It steps the source with `inc e` inside each group of 8, so it needs a source aligned on 8 bytes. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; Reads: hBankTmp, hRomBankShadow
@@ -2323,7 +2323,7 @@ jr_000_07dd:
 
 ; ================================================================================================================
 ; Unused_Vram_OrByteSafe
-; ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
+; ORs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2350,7 +2350,7 @@ jr_000_07ed:
 
 ; ================================================================================================================
 ; Unused_Vram_AndByteSafe
-; ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
+; ANDs A into the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2377,7 +2377,7 @@ jr_000_07fe:
 
 ; ================================================================================================================
 ; Unused_Vram_ReadByteSafe
-; Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused.
+; Reads the VRAM byte at HL during an HBlank. No caller; kept as code, tagged unused. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Vram_WaitHBlank, Vram_WaitHBlankLine
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -2403,7 +2403,7 @@ jr_000_080e:
 ; Unused_Vram_CopyViaVBlank
 ; Copies BC bytes from HL (bank A) to DE through the VBlank copy request ($20 words per frame, fewer for the last
 ; chunk), waiting one frame per chunk. No caller; kept as code, tagged unused. The request it posts is the one
-; `Irq_VBlank_CopyRequest` serves.
+; `Irq_VBlank_CopyRequest` serves. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
 ; Writes: hBankTmp, hCopyReqFlag, hCopyReqSrcDstCnt, hRomBankShadow
@@ -5293,7 +5293,7 @@ DjSnd_StereoMaskII::
 ; One step of NOISE (channel 4, NR41-NR44, NR51 bits 3 and 7): the gate (length) and the envelope minus
 ; `wNoiseVolAtten`; the note (0 a rest, counted and then panned off) gives NR43 from `Snd_NoiseNR43Tbl` (1F:4000),
 ; with the step's width flag (bit 4 of its stereo / width byte) as NR43 bit 3, the 7-bit noise; the stereo code
-; from DjSnd_StepNoise_Tbl1350 (Japanese ROM).
+; from `DjSnd_StepNoise_Tbl1452`.
 ; -- cross-references, generated from the code --
 ; Called by: DjSnd_Tick
 ; Reads: hRomBankShadow, wNoiseEnvelope, wNoiseGateLoop, wNoisePlayStep, wNoiseVolAtten, wNr51PanShadow,
@@ -5932,9 +5932,9 @@ jr_000_1664:
 ; ================================================================================================================
 ; Img_AndMaskTiles_Bank27
 ; The Game Face's oval: ANDs a block of 8 x 7 tiles (64 x 56 pixels; the image rows are 16 tiles wide, so $80
-; bytes are skipped after each row of 8) with the oval mask Mask_27_5BB0_Img_AndMaskTiles_Oval (Japanese ROM), one
-; mask byte for both planes of each pixel line, so everything outside the oval becomes white. The block is picked
-; by `wShootPhase` from `Img_AndMaskTiles_Ptrs`. Bank $27 mapped during the work; called by the shooting (variant
+; bytes are skipped after each row of 8) with the oval mask `Mask_27_6210_Img_AndMaskTiles_Oval`, one mask byte
+; for both planes of each pixel line, so everything outside the oval becomes white. The block is picked by
+; `wShootPhase` from `Img_AndMaskTiles_Ptrs`. Bank $27 mapped during the work; called by the shooting (variant
 ; $15).
 ; -- cross-references, generated from the code --
 ; Called by: Mode14_State01_LiveView, Mode14_State08_OptionPalette, Shoot_Options_ReadKeysC,
@@ -6364,7 +6364,7 @@ Snd_PlayTagDigits::
 ; The scroll engine (the staff roll of the credits): A = bank, HL = source, DE = row buffer: copies 32-byte row
 ; records (1 + 3 + 28 bytes) until 18 rows are copied or a record pair closes (first byte non-zero toggles bit 7
 ; of C); returns the row count in B; only caller 09:403E ScrollEngine_Sub1_FetchRow (credits text scroller, bank
-; $29 script); was Prn_CopyBandRecords.
+; $29 script).
 ; -- cross-references, generated from the code --
 ; Called by: ScrollEngine_Sub1_FetchRow
 ; Reads: hBankTmp, hRomBankShadow
@@ -6854,7 +6854,7 @@ Prn_ReceiveStatus_Ret::
 
 ; ================================================================================================================
 ; Prn_StopSerial_Dead
-; Dead bytes inside the printer engine: nothing jumps here (kept as code).
+; Dead bytes inside the printer engine: nothing jumps here (kept as code). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -6880,7 +6880,7 @@ Prn_SerialStep_Exit::
 
 ; ================================================================================================================
 ; Prn_StopSerial2_Dead
-; Dead bytes inside the printer engine: nothing jumps here (kept as code).
+; Dead bytes inside the printer engine: nothing jumps here (kept as code). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -7049,8 +7049,8 @@ jr_000_1aa2:
 
 ; ================================================================================================================
 ; Prn_Unused1AA4
-; Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0, then the $FF exit's state set); nothing
-; jumps to $19A2.
+; Bytes of `Prn_CheckTxDone` with no entry from the code (last type 0); nothing jumps to its start. The live code
+; resumes at its sixth byte, the target of two exits of the routine. (I)
 ; -- cross-references, generated from the code --
 ; Writes: wPrnLastType, wPrnState
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
@@ -7404,7 +7404,7 @@ jr_000_1bde:
 ; ================================================================================================================
 ; Prn_SendBreak_Dead
 ; The BREAK sender (like `Prn_SendInquiry`, with a previous BREAK finished first); no caller in this ROM. BREAKPRN
-; in the prototype's library.
+; in the prototype's library. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Prn_CheckTxDone, Unused_Prn_QueueBreak
 ; Reads: wPrnLastType, wPrnState, wPrnStatus, wPrnTxBusy
@@ -7812,7 +7812,7 @@ Prn_QueueDataEnd::
 ; ================================================================================================================
 ; Unused_Prn_Ret
 ; Never run (no caller in the code; kept as code, tagged unused): Dead-code root: nothing calls it; assembled as
-; code tagged unused (README 13.6).
+; code tagged unused (README 13.6). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -9117,8 +9117,8 @@ Blit_TileAddrTbl::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B02_6F2D
-; Adds sprite list A of the pointer table OamPtrTbl_B02_6E4B (Japanese ROM) (bank 2) to the OAM shadow at
-; `hOamCursor`, C added to each Y and B to each X. Keeps BC, DE, HL.
+; Adds sprite list A of the pointer table `OamPtrTbl_B02_6F2D` (bank 2) to the OAM shadow at `hOamCursor`, C added
+; to each Y and B to each X. Keeps BC, DE, HL.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawArrowDown2, DjTitle_DrawArrowLeft, DjTitle_DrawArrowLeft3, DjTitle_DrawArrowRight,
 ;     DjTitle_DrawArrowRight3, DjTitle_DrawArrowUp2, DjTitle_DrawFrame2, DjTitle_DrawFrame3 (+ 16 more)
@@ -9148,7 +9148,7 @@ Oam_AddMeta_B02_6F2D::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B02_52D4
-; Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table OamPtrTbl_B02_5272 (Japanese ROM) (bank 2).
+; Same as `Oam_AddMeta_B02_6F2D` with the table `OamPtrTbl_B02_52D4` (bank 2).
 ; -- cross-references, generated from the code --
 ; Called by: Ball_DrawMenuBall, Ball_MenuAnimA, Ball_MenuAnimB, Ball_MenuAnimC, Ball_MenuDrawCursor,
 ;     CommentEditor_DrawCaret, CommentEditor_DrawGridCursor, CommentEditor_DrawTextCursor (+ 44 more)
@@ -9178,8 +9178,7 @@ Oam_AddMeta_B02_52D4::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B01_5D2B
-; Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table OamPtrTbl_B01_5D47 (Japanese ROM) (bank 1, 246
-; lists).
+; Same as `Oam_AddMeta_B02_6F2D` with the table `OamPtrTbl_B01_5D2B` (bank 1, 246 lists).
 ; -- cross-references, generated from the code --
 ; Called by: Ball_DrawHud, Ball_DrawObject, Ball_DrawPauseText, Ball_DrawPlayer, BorderPicker_DrawNumber,
 ;     Compose_DrawJitter, DjEd_DrawEnvPeriodDigit, DjEd_DrawFieldCursor (+ 70 more)
@@ -9210,7 +9209,7 @@ Oam_AddMeta_B01_5D2B::
 
 ; ================================================================================================================
 ; Oam_AddMeta_B01_4000
-; Same as Oam_AddMeta_B02_6E4B (Japanese ROM) with the table `OamPtrTbl_B01_4000` (bank 1, 249 lists).
+; Same as `Oam_AddMeta_B02_6F2D` with the table `OamPtrTbl_B01_4000` (bank 1, 249 lists).
 ; -- cross-references, generated from the code --
 ; Called by: AlbumPage_DrawChoiceA, AlbumPage_DrawChoiceB, AlbumPage_DrawDown, AlbumPage_DrawUp,
 ;     AnimEd_Ctx0_Decor_RowLoop, AnimEd_Ctx1_BorderSprite, AnimEd_Ctx1_Decor, AnimEd_Ctx2_BorderSprite (+ 59 more)
@@ -9298,8 +9297,8 @@ jr_000_25e6:
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B02_6F2D_Dead
-; The adder with a tile offset (D added to each tile number, read back from the stack), table OamPtrTbl_B02_6E4B
-; (Japanese ROM); unreferenced.
+; The adder with a tile offset (D added to each tile number, read back from the stack), table
+; `OamPtrTbl_B02_6F2D`; unreferenced. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
@@ -9330,8 +9329,8 @@ Oam_AddMetaTile_B02_6F2D_Dead::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B02_52D4
-; The adder with a tile offset, table OamPtrTbl_B02_5272 (Japanese ROM): like `Oam_AddMeta_Common`, and D (the
-; caller's, read back from the stack) is added to each tile number. One caller, the credits scroll.
+; The adder with a tile offset, table `OamPtrTbl_B02_52D4`: like `Oam_AddMeta_Common`, and D (the caller's, read
+; back from the stack) is added to each tile number. One caller, the credits scroll.
 ; -- cross-references, generated from the code --
 ; Called by: Mode08_State16_CreditsScroll
 ; Reads: hRomBankShadow
@@ -9360,7 +9359,7 @@ Oam_AddMetaTile_B02_52D4::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B01_5D2B_Dead
-; The adder with a tile offset D, table OamPtrTbl_B01_5D47 (Japanese ROM); unreferenced.
+; The adder with a tile offset D, table `OamPtrTbl_B01_5D2B`; unreferenced. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
@@ -9391,7 +9390,7 @@ Oam_AddMetaTile_B01_5D2B_Dead::
 
 ; ================================================================================================================
 ; Oam_AddMetaTile_B01_4000_Dead
-; The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced.
+; The adder with a tile offset D, table `OamPtrTbl_B01_4000`; unreferenced. (I)
 ; -- cross-references, generated from the code --
 ; Reads: hOamCursor, hRomBankShadow
 ; Writes: hOamCursor, hRomBankShadow
@@ -11706,7 +11705,7 @@ jr_000_2f76:
 ; ================================================================================================================
 ; Unused_Delay_BC
 ; Never run (no caller in the code; kept as code, tagged unused): Dec bc until zero. Dead-code root: nothing calls
-; it; assembled as code tagged unused (README 13.6).
+; it; assembled as code tagged unused (README 13.6). (I)
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
@@ -12807,8 +12806,9 @@ jr_000_3469:
 ; ================================================================================================================
 ; Mode1D_State06_LoadWaitScreen
 ; Print job state 6: after 12 frames and a fade out, waits for the VBlank poll counter to read 1 (a poll has just
-; started), loads the printing screen with the LCD off (tiles of bank $1B, map of bank $26), sets the counter to 4
-; so the next poll comes 2 frames later, then the busy sprite and a fade in.
+; started), leaving through `Mode1D_Abort` when `wPrnStatus` is $FF or has one of bits 4-7 set; then loads the
+; printing screen with the LCD off (tiles of bank $1B, map of bank $26), sets the counter to 4 so the next poll
+; comes 2 frames later, then the busy sprite and a fade in.
 ; -- cross-references, generated from the code --
 ; Calls: Lcd_Off, Lcd_On, Mem_CopyFromBank, Mode1D_DrawBusyIcon, Oam_ClearShadow, Pal_FadeIn, Pal_FadeOut,
 ;     Wait_Frames
@@ -12822,7 +12822,7 @@ Mode1D_State06_LoadWaitScreen::
     call Wait_Frames                              ; $348D
     call Pal_FadeOut                              ; $3490
 
-    ; One frame after a poll was sent.
+    ; One frame after a poll was sent; a printer error or no printer aborts.
 jr_000_3493:
     rst Rst08_WaitVBlank                          ; $3493
     ld a, [wPrnStatus]                            ; $3494
@@ -13091,8 +13091,8 @@ Mode1D_State0B_Return::
 
 ; ================================================================================================================
 ; Mode1D_DrawBusyIcon
-; The printing screen's sprite: list $AA or $AB of OamPtrTbl_B02_5272 (Japanese ROM) at Y $64, X $26, alternating
-; every 8 frames.
+; The printing screen's sprite: list $AA or $AB of `OamPtrTbl_B02_52D4` at Y $64, X $26, alternating every 8
+; frames.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1D_State06_LoadWaitScreen, Mode1D_State07_WaitPrinted
 ; Calls: Oam_AddMeta_B02_52D4

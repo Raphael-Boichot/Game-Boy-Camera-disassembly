@@ -102,16 +102,17 @@ Gfx_15_5500_Album_LoadTilesBank15::
     INCBIN "data/bank_15/Gfx_15_5500_Album_LoadTilesBank15.2bpp" ; $5500, 768 bytes
 
 ; ================================================================================================================
-; Gfx_15_5800_Mode00_BootAndTitle_State00
+; Gfx_15_5800_Mode00_BootAndTitle_State06
 ; -- cross-references, generated from the code --
 ; Data: 2bpp tiles, 384 tiles (6144 bytes, INCBIN)
 ; Shown on: mode $00 state $06
 ; Listed in: Mode00_State06
 ; ================================================================================================================
-; C: read in the runs by Copy_DEtoHL; first read on the screen Mode00_BootAndTitle_State00
-; (trace/read_screens_kitty*.npz); kind T_UI from the evidence of tools/kitty_layout_kinds.py
-Gfx_15_5800_Mode00_BootAndTitle_State00::
-    INCBIN "data/bank_15/Gfx_15_5800_Mode00_BootAndTitle_State00.2bpp" ; $5800, 6144 bytes
+; C: named by the code of Mode00_State06 (05:4279); read in the runs by Copy_DEtoHL; first read on the screen
+; Mode00_BootAndTitle_State00 (trace/read_screens_kitty*.npz); kind T_UI from the evidence of
+; tools/kitty_layout_kinds.py
+Gfx_15_5800_Mode00_BootAndTitle_State06::
+    INCBIN "data/bank_15/Gfx_15_5800_Mode00_BootAndTitle_State06.2bpp" ; $5800, 6144 bytes
 
 ; ================================================================================================================
 ; Map_15_7000_Mode03_ViewAlbum_State03

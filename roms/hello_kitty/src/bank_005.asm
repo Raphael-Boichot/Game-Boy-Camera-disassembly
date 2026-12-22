@@ -517,7 +517,7 @@ Mode00_State06::
     ; Tiles and map.
     call Copy_FarInline                           ; $4279
 
-    dwb Gfx_15_5800_Mode00_BootAndTitle_State00
+    dwb Gfx_15_5800_Mode00_BootAndTitle_State06
     db $00, $80, $00, $18
 
     call Copy_FarInline                           ; $4283
@@ -2306,7 +2306,7 @@ Mode02_State0A::
 ; ================================================================================================================
 ; Unused_Mode02_State0C
 ; Camera state $0C, which nothing sets: the plane masks set from `wUnused_Mode02_State0C_D930`
-; (`Unused_TakePhotos_SetPlaneMasks`), then state 1.
+; (`Unused_TakePhotos_SetPlaneMasks`), then state 1. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Serial_SetFarCallback, Unused_TakePhotos_SetPlaneMasks
 ; Reads: wUnused_Mode02_State0C_D930

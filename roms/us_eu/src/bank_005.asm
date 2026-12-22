@@ -226,7 +226,7 @@ DjTitle_DrawMenu1::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite
-; D.J. start menu 1: the picture of the tune source at (x $6C, y $30): meta-sprite $58 + 2 x source, its second
+; D.J. start menu 1: the picture of the tune source at (x $30, y $6C): meta-sprite $55 + 2 x source, its second
 ; frame every 4 frames (a two-frame animation).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
@@ -255,8 +255,8 @@ DjTitle_DrawSourceSprite::
 ; ================================================================================================================
 ; DjTitle_DrawArrowLeft
 ; D.J. editor (mode $1F), the start menus: Left arrow of the tune-source selector ($D9D5 = 0 factory songs / 1
-; blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $60 + frame; the
-; sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B.
+; blank / 2 saved): drawn when $D9D5 >= 1 at x = $13 (value 1) or $2B (value 2), y = $59, meta $5D + frame; the
+; sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F16.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F16
@@ -292,8 +292,8 @@ jr_005_4137:
 ; ================================================================================================================
 ; DjTitle_DrawArrowRight
 ; D.J. editor (mode $1F), the start menus: Right arrow of the tune-source selector: drawn when $D9D5 < 2 at x =
-; $2D (value 0) or $45 (value 1), y = $59, meta $5E + frame; the sprite alternates between two frames every 4
-; frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6E4B.
+; $2D (value 0) or $45 (value 1), y = $59, meta $5B + frame; the sprite alternates between two frames every 4
+; frames ($FFC8 >> 2 & 1) through Oam_AddMeta_B02_6F16.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
 ; Calls: Oam_AddMeta_B02_6F16
@@ -329,7 +329,7 @@ jr_005_4154:
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformer
-; D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $8E, y $34): meta-sprite $63 +
+; D.J. start menu 1: the performer of the current set (`wStartPerformerSet`) at (x $34, y $8E): meta-sprite $60 +
 ; set.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu1
@@ -448,7 +448,7 @@ DjTitle_DrawMenu2::
 
 ; ================================================================================================================
 ; DjTitle_DrawFrame2
-; D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6E, $6F at x $58, y $46 / $4E).
+; D.J. start menu 2: the two halves of the song-number frame (meta-sprites $6B, $6C at x $46 / $4E, y $58).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -470,8 +470,8 @@ DjTitle_DrawFrame2::
 ; ================================================================================================================
 ; DjTitle_DrawArrowUp2
 ; D.J. editor (mode $1F), the start menus: Up arrow of the factory-song selector ($D9D6 = 0-3): drawn when $D9D6
-; >= 1 at x = $3E, y = $54, meta $6A + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2
-; & 1) through Oam_AddMeta_B02_6E4B.
+; >= 1 at x = $3E, y = $54, meta $67 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2
+; & 1) through Oam_AddMeta_B02_6F16.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -499,8 +499,8 @@ DjTitle_DrawArrowUp2::
 ; ================================================================================================================
 ; DjTitle_DrawArrowDown2
 ; D.J. editor (mode $1F), the start menus: Down arrow of the factory-song selector: drawn when $D9D6 < 3 at x =
-; $4E, y = $54, meta $6C + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
-; Oam_AddMeta_B02_6E4B.
+; $4E, y = $54, meta $69 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
+; Oam_AddMeta_B02_6F16.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -527,7 +527,7 @@ DjTitle_DrawArrowDown2::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite2
-; D.J. start menu 2: the source picture, still (meta-sprite $58 + 2 x source).
+; D.J. start menu 2: the source picture, still (meta-sprite $55 + 2 x source).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -548,7 +548,7 @@ DjTitle_DrawSourceSprite2::
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformer2
-; D.J. start menu 2: the performer of the current set (meta-sprite $63 + set), as on menu 1.
+; D.J. start menu 2: the performer of the current set (meta-sprite $60 + set), as on menu 1.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu2
 ; Calls: Oam_AddMeta_B02_6F16
@@ -774,7 +774,7 @@ DjTitle_DrawMenu3::
 
 ; ================================================================================================================
 ; DjTitle_DrawSourceSprite3
-; D.J. start menu 3: the source picture, still (meta-sprite $58 + 2 x source).
+; D.J. start menu 3: the source picture, still (meta-sprite $55 + 2 x source).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F16
@@ -795,7 +795,7 @@ DjTitle_DrawSourceSprite3::
 
 ; ================================================================================================================
 ; DjTitle_DrawPerformerBlink
-; D.J. start menu 3: the performer being chosen, blinking: meta-sprite $63 + set and $62 (the empty frame) every
+; D.J. start menu 3: the performer being chosen, blinking: meta-sprite $60 + set and $5F (the empty frame) every
 ; other 4 frames. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
@@ -827,8 +827,8 @@ jr_005_4318:
 ; ================================================================================================================
 ; DjTitle_DrawArrowLeft3
 ; D.J. editor (mode $1F), the start menus: Left arrow of the performer-set selector ($D9D3 = 0-2): drawn when
-; $D9D3 >= 1 at x = $1E, y = $8D, meta $66 + frame; the sprite alternates between two frames every 4 frames ($FFC8
-; >> 2 & 1) through Oam_AddMeta_B02_6E4B.
+; $D9D3 >= 1 at x = $1E, y = $8D, meta $63 + frame; the sprite alternates between two frames every 4 frames ($FFC8
+; >> 2 & 1) through Oam_AddMeta_B02_6F16.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F16
@@ -856,8 +856,8 @@ DjTitle_DrawArrowLeft3::
 ; ================================================================================================================
 ; DjTitle_DrawArrowRight3
 ; D.J. editor (mode $1F), the start menus: Right arrow of the performer-set selector: drawn when $D9D3 < 2 at x =
-; $42, y = $8D, meta $68 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
-; Oam_AddMeta_B02_6E4B.
+; $42, y = $8D, meta $65 + frame; the sprite alternates between two frames every 4 frames ($FFC8 >> 2 & 1) through
+; Oam_AddMeta_B02_6F16.
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
 ; Calls: Oam_AddMeta_B02_6F16
@@ -884,7 +884,7 @@ DjTitle_DrawArrowRight3::
 
 ; ================================================================================================================
 ; DjTitle_DrawFrame3
-; D.J. start menu 3: the song-number frame (meta-sprites $6E, $6F), only when the source is the factory songs
+; D.J. start menu 3: the song-number frame (meta-sprites $6B, $6C), only when the source is the factory songs
 ; (source 0).
 ; -- cross-references, generated from the code --
 ; Called by: DjTitle_DrawMenu3
@@ -1941,8 +1941,8 @@ jr_005_49fd:
 ; ================================================================================================================
 ; DjEd_Tick
 ; The tune's clock (nothing while paused): `wTempo` is added to the 16-bit `wTempoAcc` every frame; each time it
-; reaches 900 ($384, subtracted) the three channels' play steps move by `wPerfStepIncrement` (+1, or -1 backwards)
-; and `wTickFlag` is set; each step wraps within its channel's loop length (both ways).
+; reaches 900 ($384, subtracted) `wTickFlag` is set. The three channels' play steps are moved by
+; `DjSnd_AdvancePlaySteps`.
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance, Mode1F_State09_PageSound1, Mode1F_State0A_PageSound2,
 ;     Mode1F_State0B_PageNoise
@@ -1968,7 +1968,7 @@ DjEd_Tick::
 
     inc [hl]                                      ; $4A1E
 
-    ; Below 900: no step. Else 900 subtracted and the three play steps moved by the increment (+1 or -1).
+    ; Below 900: no step. Else 900 subtracted and `wTickFlag` set.
 jr_005_4a1f:
     ld a, [hl-]                                   ; $4A1F
     cp $03                                        ; $4A20
@@ -2231,7 +2231,7 @@ DjEd_DrawNoteCursorBlink::
 ; ================================================================================================================
 ; DjEd_DrawNoteCursor_BlinkTail
 ; D.J. editor (mode $1F): Shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink
-; table 4B2E by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter
+; table 4B2E by the phase $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D2B, then advances the blink counter
 ; $D892 / phase $D893.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjEd_DrawNoteMarker
@@ -2241,7 +2241,7 @@ DjEd_DrawNoteCursorBlink::
 ; Takes the address of: wSndNoteBlinkPhase
 ; ================================================================================================================
 ; C: shared tail of DjEd_DrawNoteMarker and DjEd_DrawNoteCursorBlink: frame from the blink table 4B2E by the phase
-; $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D47, then advances the blink counter $D892 / phase $D893 (branch
+; $D893, +4 / +2 when A = D / E, Oam_AddMeta_B01_5D2B, then advances the blink counter $D892 / phase $D893 (branch
 ; target; code read)
 DjEd_DrawNoteCursor_BlinkTail::
     ; 4 phases, 2 bytes each: picture and duration. The note itself is compared with D and E.
@@ -2805,8 +2805,8 @@ DjPerf_AnimateControlCursor_Tbl4DCA::
 ; ================================================================================================================
 ; DjPerf_UpdatePose
 ; The performer's pose: while the tiles shown (`wPerformerTilesShown`) are below $E9, pose 1, or pose 2 for
-; $DF-$E2; from $E9 the beat accumulator (+ `wTickFlag`, modulo 8) picks the pose from DjPerf_UpdatePose_Tbl4E80
-; (Japanese ROM) [accumulator / 2]. (I)
+; $DF-$E2; from $E9 the beat accumulator (+ `wTickFlag`, modulo 8) picks the pose from `DjPerf_UpdatePose_Tbl4E2A`
+; [accumulator / 2]. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerTilesShown, wTickFlag
@@ -2873,8 +2873,7 @@ DjPerf_UpdatePose_Tbl4E2A::
 
 ; ================================================================================================================
 ; DjPerf_ScrollPerformer
-; Scrolls the performer's bands by pose: `hScxBand1` and `hScyBand2` from DjPerf_ScrollPerformer_Tbl4E97 (Japanese
-; ROM) [pose].
+; Scrolls the performer's bands by pose: `hScxBand1` and `hScyBand2` from `DjPerf_ScrollPerformer_Tbl4E41` [pose].
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerPose
@@ -2914,7 +2913,7 @@ DjPerf_ScrollPerformer_Tbl4E41::
 ; DjPerf_StepBeatPhase
 ; The bounce of the performer: the bounce counter from the pose; script 8 forces frame group 2; else, while the
 ; NOISE channel plays, the noise note of the current step (modulo 6, 0 keeping the last) sets the beat phase, and
-; the frame group comes from DjPerf_StepBeatPhase_Tbl4EF8 (Japanese ROM) [2 phase + pose parity]. (I)
+; the frame group comes from `DjPerf_StepBeatPhase_Tbl4EA2` [2 phase + pose parity]. (I)
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wNoisePlayStep, wPerfChannelState, wPerformerBeatPhase, wPerformerBounceCounter, wPerformerPose,
@@ -3019,8 +3018,7 @@ DjPerf_StepBeatPhase_Tbl4EA2::
 
 ; ================================================================================================================
 ; DjPerf_BounceOffset
-; The performer's vertical bounce: `hScyBand1` = bounce counter + DjPerf_BounceOffset_Tbl4F15 (Japanese ROM)
-; [frame group].
+; The performer's vertical bounce: `hScyBand1` = bounce counter + `DjPerf_BounceOffset_Tbl4EBF` [frame group].
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerformerBounceCounter, wPerformerFrameGroup
@@ -3059,8 +3057,8 @@ DjPerf_BounceOffset_Tbl4EBF::
 ; The performer's animation: a script running (`wPerformerScriptId` 1-8, set by the controls) goes to its case;
 ; with none, the performer follows the music: the note of SOUND II's step, or of SOUND I's when SOUND II rests or
 ; is off, taken modulo 12 (its place in the octave; a rest gives 12) and with the pose picks from
-; DjPerf_PerformerScript_Tbl4F9E (Japanese ROM) the two tile targets ($E9 + n, $EA + n) that
-; `DjPerf_UpdatePerformerTiles` moves toward.
+; `DjPerf_PerformerScript_Tbl4F48` the two tile targets ($E9 + n, $EA + n) that `DjPerf_UpdatePerformerTiles`
+; moves toward.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate
 ; Reads: wPerfChannelState, wPerformerScriptId, wSound1PlayStep, wSound2PlayStep
@@ -3677,8 +3675,8 @@ jr_005_510b:
 ; ================================================================================================================
 ; DjPerf_AnimateSpeakerBlink
 ; The speaker animation of the performance screen: while sound is on and channel 1's volume (NR12) is not 0, the
-; animation of DjPerf_AnimateSpeakerBlink_Tbl51B5 (Japanese ROM), else that of DjPerf_AnimateSpeakerBlink_Tbl51BF
-; (Japanese ROM); switching mirrors the frame (frame = $35 - frame) to keep its phase.
+; animation of `DjPerf_AnimateSpeakerBlink_Tbl515F`, else that of `DjPerf_AnimateSpeakerBlink_Tbl5169`; switching
+; mirrors the frame (frame = $35 - frame) to keep its phase.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_Animate, DjPerf_AnimateSprites
 ; Calls: DjPerf_Animator
@@ -4263,10 +4261,10 @@ DjPerf_AnimatorDraw_Tbl532B::
 ; The performance controls. The control cursor (`wPerfControlCursor` 0-4) moves with Left / Right. With the cursor
 ; on 0, Left held plays the tune backwards (step -1). On 4, with Right held, Up / Down shift the pitch
 ; (`wPerfPitchShift`, -12 to +12), and a new Right press rewinds the three channels; when Right is let go the
-; shift drifts back to 0 one step a frame. A: a voice from DjPerf_Input_Tbl554D (Japanese ROM) [level], the
-; speaking icon and the performer's script 6. Start: pauses (all channels muted); released after a tap (under 30
-; frames) while playing, it rewinds and stays stopped; after a hold, or when it was already stopped, it plays
-; again. B: the performer's script 8 (it leads to state 6, the leave). Then the keys of the current control
+; shift drifts back to 0 one step a frame. A: a voice from `DjPerf_Input_Tbl54F7` [level], the speaking icon and
+; the performer's script 6. Start: pauses (all channels muted); released after a tap (under 30 frames) while
+; playing, it rewinds and stays stopped; after a hold, or when it was already stopped, it plays again. B: the
+; performer's script 8 (it leads to state 6, the leave). Then the keys of the current control
 ; (`DjPerf_Input_Channel1Keys`-`3`, `DjPerf_Input_LevelKeys`). (I)
 ; -- cross-references, generated from the code --
 ; Called by: Mode1F_State05_Performance
@@ -4724,7 +4722,7 @@ DjPerf_Input_Channel3Keys::
 ; DjPerf_Input_LevelKeys
 ; Control 4, the level: Up / Down (with repeat) step `wPerfLevel` 0-8 (`DjEd_StepDownUp`), the digit redrawn; when
 ; the key is let go with a new level, the performer plays script 5. The level picks the voice of A
-; (DjPerf_Input_Tbl554D (Japanese ROM)).
+; (`DjPerf_Input_Tbl54F7`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPerf_Input
 ; Calls: DjEd_StepDownUp, DjPerf_DrawLevelDigit
@@ -5036,7 +5034,7 @@ jr_005_56b6:
 ; ================================================================================================================
 ; DjPerf_ToggleBlink
 ; For an indicator value A: 0-1 as they are; 2 and more blink (the flag at HL flipped each call, showing A or 4);
-; DE = DjPerf_ToggleBlink_Tbl576B (Japanese ROM) + 3 x the shown value.
+; DE = `DjPerf_ToggleBlink_Tbl5715` + 3 x the shown value.
 ; -- cross-references, generated from the code --
 ; Called by: DjPerf_DrawChannel1State, DjPerf_DrawChannel2State, DjPerf_DrawChannel3State
 ; Reads: hScratchA
@@ -5526,7 +5524,7 @@ jr_005_5882:
 ; ================================================================================================================
 ; C
 DjEd_DrawLengthDigit::
-    ; BC is a position (Y $2E, X $58), not the address of the routine it equals. 0 is shown as an empty place.
+    ; BC is a position (X $58, Y $2E). 0 is shown as an empty place.
     push af                                       ; $5888
     ld bc, $582e                                  ; $5889
     and a                                         ; $588C
@@ -6441,11 +6439,11 @@ DjPrintRow_NsNotes3::
 ; ================================================================================================================
 ; DjPrintRow_NsNotes_Build
 ; Shared tail of the score-sheet note rows. In: HL = four notes, DE = their four stereo bytes, C = 0 (SOUND I,
-; SOUND II) or $10 (NOISE). The 20-glyph row template (DjPrintRow_NsNotes3_Tbl5C7E (Japanese ROM)) is copied to
-; `wTextLineSrc` ($C480), then each note fills five glyphs: a rest is glyph $8A; note n gets its name (two glyphs
-; of DjPrintRow_NsNotes3_Tbl5C92 (Japanese ROM) by (n - 1) mod 12) and its octave digit ($23 + (n - 1) / 12). Each
-; note's stereo glyph is $F0 + the byte's bits 0-1 + its bits 4-5 (one more for NOISE) in bits 2-3. Then the row
-; is rendered (`DjPrint_RenderTextRow`).
+; SOUND II) or $10 (NOISE). The 20-glyph row template (`DjPrintRow_NsNotes3_Tbl5C32`) is copied to `wTextLineSrc`
+; ($C480), then each note fills five glyphs: a rest is glyph $8A; note n gets its name (two glyphs of
+; `DjPrintRow_NsNotes3_Tbl5C46` by (n - 1) mod 12) and its octave digit ($23 + (n - 1) / 12). Each note's stereo
+; glyph is $F0 + the byte's bits 0-1 + its bits 4-5 (one more for NOISE) in bits 2-3. Then the row is rendered
+; (`DjPrint_RenderTextRow`).
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsNotes0, DjPrintRow_NsNotes1, DjPrintRow_NsNotes2, DjPrintRow_NsNotes3,
 ;     DjPrintRow_S1Notes0, DjPrintRow_S1Notes1, DjPrintRow_S1Notes2, DjPrintRow_S1Notes3 (+ 4 more)
@@ -7576,13 +7574,13 @@ jr_005_5fe5:
     call DjPrint_OrC3                             ; $5FEE
     pop hl                                        ; $5FF1
 
-    ; 1 or more: 4 lines lower. The offset is $148, not the header byte it equals.
+    ; 1 or more: 4 lines lower. The offset is $148.
 jr_005_5ff2:
     cp $01                                        ; $5FF2
     jr c, jr_005_5fff                             ; $5FF4
 
     push hl                                       ; $5FF6
-    ld de, HeaderROMSize                          ; $5FF7
+    ld de, $0148                                  ; $5FF7
     add hl, de                                    ; $5FFA
     call DjPrint_OrC3                             ; $5FFB
     pop hl                                        ; $5FFE
@@ -7602,13 +7600,13 @@ jr_005_5fff:
 ; ================================================================================================================
 ; C: L3 pass: executed in BGB in the scenarios dj_print 1F:09 (roms/jp_rev_a/experiments/l3_names/scen_hits*.csv)
 DjPrint_PlotBars4B::
-    ; 4 levels or more: the bar at the bottom of the cell. The offset is $148, not the header byte it equals.
+    ; 4 levels or more: the bar at the bottom of the cell. The offset is $148.
     push de                                       ; $6001
     cp $04                                        ; $6002
     jr c, jr_005_600f                             ; $6004
 
     push hl                                       ; $6006
-    ld de, HeaderROMSize                          ; $6007
+    ld de, $0148                                  ; $6007
     add hl, de                                    ; $600A
     call DjPrint_OrC3                             ; $600B
     pop hl                                        ; $600E
@@ -7830,8 +7828,8 @@ jr_005_609c:
 ; two tiles tall, copied from the font (`Gfx_Copy16FromBank10`, tile A): its top tile in the first band row, its
 ; bottom tile $140 bytes later in the second. Usually the top is the code and the bottom is code + $10.
 ; Exceptions: $20 (space) has bottom $9F; $30 and $5F have top $9F and the code at the bottom; $4F and $9F use the
-; code in both; $F0-$FF take a pair from DjPrint_PutTempo_Tbl61A6 (Japanese ROM) [code AND $0F]. The last step of
-; every row builder.
+; code in both; $F0-$FF take a pair from `DjPrint_PutTempo_Tbl615A` [code AND $0F]. The last step of every row
+; builder.
 ; -- cross-references, generated from the code --
 ; Jumped to from: DjPrintRow_NsEnvelope_Build, DjPrintRow_NsLoop_Build, DjPrintRow_NsNotes_Build,
 ;     DjPrintRow_S1Duty, DjPrintRow_S2Modulation_Build, DjPrintRow_S2WavePattern, DjPrintRow_S2WaveTitle,
@@ -7954,7 +7952,7 @@ jr_005_6112:
     ld d, a                                       ; $6129
     jr jr_005_6155                                ; $612A
 
-    ; $F0-$FF: the two tiles of DjPrint_PutTempo_Tbl61A6 (Japanese ROM) [code AND $0F].
+    ; $F0-$FF: the two tiles of `DjPrint_PutTempo_Tbl615A` [code AND $0F].
 jr_005_612c:
     push bc                                       ; $612C
     push hl                                       ; $612D
@@ -8076,7 +8074,7 @@ DjEd_LoadPerformerTiles8D80::
 ; ================================================================================================================
 ; Unused_DjEd_LoadPerformerTiles9100
 ; Never run (no caller): the D.J. performer's tiles to $9100, a sibling of `DjEd_LoadPerformerTiles8D80` and
-; `DjEd_LoadPerformerTiles9480`.
+; `DjEd_LoadPerformerTiles9480`. (I)
 ; -- cross-references, generated from the code --
 ; Calls: DjTitle_PickGraphicsBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -13196,8 +13194,8 @@ jr_005_75d2:
 
 ; ================================================================================================================
 ; Ball_MenuDrawCursor
-; The menu cursor (meta-sprite $8E) at the place of row r, choice v from Ball_MenuDrawCursor_Tbl762B (Japanese
-; ROM) [3 r + v], shown 8 frames of 16.
+; The menu cursor (meta-sprite $8E) at the place of row r, choice v from `Ball_MenuDrawCursor_Tbl7602` [3 r + v],
+; shown 8 frames of 16.
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State01_Menu
 ; Calls: Oam_AddMeta_B02_52BD
@@ -13679,8 +13677,8 @@ Mode20_State02_GameSetup::
 
 ; ================================================================================================================
 ; Mode20_State03_GameStart
-; BALL state 3, a new game: the chosen music (Mode20_State03_GameStart_Tbl781B (Japanese ROM)), the game reset,
-; score 0, the face's first pose; fade in; state 4.
+; BALL state 3, a new game: the chosen music (`Mode20_State03_GameStart_Tbl77F2`), the game reset, score 0, the
+; face's first pose; fade in; state 4.
 ; -- cross-references, generated from the code --
 ; Calls: Ball_DrawHud, Ball_DrawScore, Ball_LoadGfx8D80, Ball_ResetGame, Pal_FadeIn, Snd_PlayFromList
 ; Reads: wPickMusic
@@ -13756,8 +13754,8 @@ Mode20_State04_Play::
 
 ; ================================================================================================================
 ; Mode20_State05_PlayDemo
-; BALL state 5, the demo after a game over: the same frame with the autopilot's keys (`Ball_DemoInput`); any key
-; starts a new game (state 3).
+; BALL state 5, the demo after a game over: the same frame with the autopilot's keys (`Ball_DemoInput`); B leaves
+; the game, any other key starts a new one (state 3).
 ; -- cross-references, generated from the code --
 ; Calls: Ball_Animate, Ball_Collide, Ball_DemoInput, Ball_DrawHud, Ball_DrawObjects, Ball_DrawPlayer,
 ;     Ball_PlayerInput, Ball_PoseScroll (+ 3 more)
@@ -13782,7 +13780,7 @@ Mode20_State05_PlayDemo::
     call Ball_DrawObjects                         ; $784B
     call Ball_Collide                             ; $784E
 
-    ; A real key: a new game.
+    ; A real key: B leaves, any other key is a new game.
     pop af                                        ; $7851
     bit 1, a                                      ; $7852
     jr z, jr_005_7863                             ; $7854
@@ -14310,10 +14308,10 @@ Ball_PoseScroll_Tbl7AA4::
 ; Ball_StepObjects
 ; The balls' clock: a 16-bit speed from the score is added to `wBallSpeedAcc`; on a carry one ball moves (round
 ; robin `wBallNextIndex`, its tick sound $20 + ball). The speed: score 0-4 the first entry of
-; Ball_StepObjects_Tbl7B6D (Japanese ROM), then Ball_StepObjects_Tbl7B6F (Japanese ROM) [10 x hundreds + tens] up
-; to entry 39 (score 399), and from 400 on, entry 40 + tens digit, so the speed comes back each hundred. The ball
-; steps by its direction; reaching -1 or the end of its arc (8, 10, 12, Ball_StepObjects_Tbl7BD3 (Japanese ROM))
-; is a fall: game over (best score stored, blink and time-outs set).
+; `Ball_StepObjects_Tbl7B55`, then `Ball_StepObjects_Tbl7B57` [10 x hundreds + tens] up to entry 39 (score 399),
+; and from 400 on, entry 40 + tens digit, so the speed comes back each hundred. The ball steps by its direction;
+; reaching -1 or the end of its arc (8, 10, 12, `Ball_StepObjects_Tbl7BBB`) is a fall: game over (best score
+; stored, blink and time-outs set).
 ; -- cross-references, generated from the code --
 ; Called by: Mode20_State04_Play, Mode20_State05_PlayDemo
 ; Calls: Ball_StoreBest, Snd_Sfx1
@@ -15237,7 +15235,7 @@ Ball_LoadGfx8D80::
 
 ; ================================================================================================================
 ; Unused_Ball_LoadGfx9100
-; Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`.
+; Never run (no caller): BALL graphics to $9100, a sibling of `Ball_LoadGfx8D80`. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg
@@ -15258,7 +15256,7 @@ Unused_Ball_LoadGfx9100::
 
 ; ================================================================================================================
 ; Unused_Ball_LoadGfx9480
-; Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`.
+; Never run (no caller): BALL graphics to $9480, a sibling of `Ball_LoadGfx8D80`. (I)
 ; -- cross-references, generated from the code --
 ; Calls: Ball_PickGfxBank, StockFace_GetGfxPart_Far, Vram_CopyFromBank_4
 ; Writes: hFarcallAArg

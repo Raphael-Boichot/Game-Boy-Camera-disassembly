@@ -135,7 +135,7 @@ bank,addr,name,conf,note,source
 00,1E5D,PUT_PICTURE,C,"developers' name: same code as PUT_PICTURE in the old build of table 2A at old 1E32 and 35 at old 2A2E (15 bytes, masked match); code read: while wVRAM_ADD_H is below $96 calls H_BLANK_TX2 (the H-blank picture transfer), then clears wPP_FLAG: puts the picture into VRAM",port_old
 00,1E6D,H_BLANK_TX2,C,"developers' name: same code as H_BLANK_TX2 in the old build of table 2A at old 1E42 and 35 at old 2A3E (84 bytes, masked match)",port_old
 00,1EC1,GALLERY_OBJ_SET,C,"developers' name: same code as GALLERY_OBJ_SET in the old build of table 2A at old 1E96 and 35 at old 2A92 (53 bytes, exact match)",port_old
-00,1EF6,OamDma_Run,C,call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret,hand
+00,1EF6,OamDma_Run,C,call $FFB6 (the OAM DMA stub DMADATA copied to HRAM); ret,hand
 00,1EFA,Leftover_00_1EFA_VB_GALLERY_Part4996,I,"leftover: an exact copy of 248 bytes of VB_GALLERY (from 1D:4996, under the label Leftover_1D_4992_VB_GALLERY), a part of the block; step 4b-4: a run of 248 bytes, 100 % equal at that shift; nothing in this build reads, runs or explains it (never read nor run in the L2 runs); code that this build never runs (typed data)",copy
 00,1FF2,ImageCopy_Mode00,C,entry 0 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF),hand
 00,1FFE,ImageCopy_Mode01,C,entry 1 of ImageCopy_ModeTable: copies a slice of the picture from SRAM ($A000-$BFFF) to WRAM ($D000-$DFFF),hand

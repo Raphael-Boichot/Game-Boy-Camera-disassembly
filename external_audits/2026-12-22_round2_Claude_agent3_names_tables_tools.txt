@@ -1,0 +1,191 @@
+# Audit 3: data tables, generated files, checker blind spots, documented commands
+
+State audited: `main` at `b7ba5d17`. Every command was run in a private copy with the five ROMs. "Organic" means the `ex` / `dr` layers of `trace/cov_<tag>_recipe.npz`: joypad, a save and the light only (docs/13:245). "Read" means read by the CPU, not shown on screen. `flat(b,a) = b*0x4000 + a - 0x4000`.
+
+## HIGH
+
+### H1. Hello Kitty: tiles the game uses are named and counted as unused
+- **Where:** `roms/hello_kitty/disasm/sym_names_kitty.csv:1950` `Gfx_18_5800_Unused_Mode18_State00` (tag C); `assets/unused_kitty.csv:69` (6,145 bytes, `not_tcrf`); `src/bank_018.asm:94-105`, `src/bank_001.asm:7114`, `src/bank_007.asm:160`; `disasm/rom_operands_kitty.csv:158,3464`.
+- **Proof:**
+  - The note says the block is "named by the code of Unused_Mode18_State00 ... (06:4133 ...)". The code at `06:4133` (`src/bank_006.asm`, "Tiles and map") loads `Gfx_14_5800_PompompurinPicture` (14:5800), a different block.
+  - The real users are `Mode06_State23` (`01:74A7`) and `Mode1B_State00` (`07:40A3`). `comments_kitty.csv:1574` says "its tiles (18:5800)" for the print game, and the generated header says "Shown on: mode $06 state $23, mode $1B state $00".
+  - Organic reads: 6,144 of 6,145 bytes. It is the only row of `unused_kitty.csv` read organically.
+- **Effect:** `tools/unused_table.py` classes any `*_Unused*` name as unused, so the table (46,910 bytes) is 13 % too high and the layout map outlines used tiles as unused.
+- **Correction:** rename to `Gfx_18_5800_Mode06_PrintingAppleGame`, or another name taken from its two loaders. Remove `Unused_Mode18_State00` / `06:4133` from the note. Regenerate names, `.sym`, source, `unused_kitty.csv` and the map. Add a check: no row of `unused_*.csv` whose bytes are mostly read organically, unless listed with a reason.
+- **Confidence:** very high.
+
+### H2. "No organic run reached it" is false for 15 names in each of the Japanese, international and Gold ROMs
+- **Where:** the phrase "L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs)" stands in 57 / 56 / 57 notes of `sym_names_{jp,us,gold}.csv`, and is copied into the source comments. False rows in `sym_names_jp.csv`: 832, 2518, 2519, 2533, 2535, 2542, 2546, 3853-3855, 3897, 4857, 5039, 5049, 5095. In `sym_names_us.csv`: 840, 2528, 2529, 2543, 2545, 2552, 2556, 3882, 3883, 3885, 3928, 4897, 5081, 5091, 5147.
+- **Proof:** organic `ex | dr` over each label's span (Japanese ROM):
+
+| Label | Bytes reached |
+|---|---|
+| `Link_ShowScreenA` 07:4AF9 | 101 / 101 |
+| `Link_ShowScreenB` 07:4B5E | 94 / 101 |
+| `LinkPick_PageTilesLeft` 07:5040 | 47 / 47 |
+| `LinkPick_LoadThumbOfCursor` 07:4F12 | 25 / 25 |
+| `Sram_ZeroTagBytes` 02:46E9 | 7 / 7 |
+| `Gfx_1C_5E60` | 2,048 / 2,048 |
+| `Gfx_1C_6660` | 1,776 / 1,776 |
+| `Gfx_1C_6D50` | 16 / 16 |
+| `Map_26_5340` | 576 / 576 |
+| `Map_26_6540` | 576 / 576 |
+| `Src_27_73F0` | 288 / 288 |
+| `Src_1D_7F40` | 96 / 128 |
+| `LinkPick_Navigate_Tbl4E5D` | 8 / 120 |
+| `LinkPick_LoadIcon_Gfx4FF6` | 3 / 21 |
+| `Gfx_21_5870_CommentCard...` | 16 / 416 |
+
+  The same 15 objects are reached in the other two ROMs.
+- **Cause:** the sentence was typed into the hand notes; the later recipe layer was merged without revisiting it.
+- **Correction:** delete the sentence from those 15 rows (say "reached in the organic recipe runs") and regenerate. Add a check that compares the phrase with the recipe layer. The other 42 / 41 / 42 rows hold.
+- **Confidence:** very high.
+
+### H3. International and Gold never-reached tables are stale, and the last audit's correction of the prose was counted from them
+- **Where:** `roms/us_eu/assets/never_reached_us.csv`, `roms/gold/assets/never_reached_gold.csv` (131 rows each); `docs/unused_and_trivia.md` ("87 of these 95 blocks were read in no organic run ... The 8 others are small blocks of 2 to 10 bytes"; Gold: "no organic Gold run read 86 of them", "9 small blocks were read").
+- **Proof:** I compared the organic column with today's `cov_<tag>_recipe.npz`. Blocks marked 0 and now read whole, at the same address in both ROMs:
+  - `1C:5920` hot-spot effect icons, 512 bytes
+  - `18:5F90` outlined margin text, 192 bytes
+  - `18:5A50` B film roll, 96 bytes
+  - `24:7780`, 32 bytes
+  - `1B:6EA0`, 10 bytes
+  - international only: `13:5CA0` album hand gestures, 96 bytes (the Gold table already has it)
+
+  So at least 14 of the 95 blocks are read, not 8 (international) or 9 (Gold), and they reach 512 bytes, not "2 to 10".
+- **Also wrong in the tables:**
+  - The rows for the Japanese `Map_24_6360...HeadRows` and `Map_25_7160...HeadRows` are "moved" to `25:6AA0`, which is `Map_25_6AA0_WildFramePicker_Substate0_Init`. It is a first-match byte search; the build's own head rows are at `24:6360` and `25:6F20`.
+  - 57 of the 131 `jp_name` values no longer exist in the names tables. Example: line 2 `Gfx_0D_7000_FillPatternTiles`, now `Unused_TCRF_MagicBankTile_Gfx`.
+- **Cause:** `tools/jp/never_reached_port.py` reads a hard-coded `/root/work/port/covus/long_a/cov.npz` that is not in the repository. No checker line compares either table with a fresh run.
+- **Correction:** make the generators read `trace/cov_<tag>_recipe.npz` and the current names, locate moved blocks through the port map, regenerate, rewrite the bullets (state "read, not shown" separately), and add a freshness check. The display result (nothing shown) is not contradicted.
+- **Confidence:** very high on the counts and the wrong address.
+
+### H4. International and Gold option-page head rows: "rows 0-1 never loaded" is false, row 1 is loaded
+- **Where:** `sym_names_us.csv` and `sym_names_gold.csv`, lines 5044 (`25:5080`), 5047 (`25:5320`), 5066 (`25:6F20`); their hand layers and source comments; `sym_settled_unused_{us,gold}.csv:110,113-115` (size 64).
+- **Proof:**
+  - `Mode16_OptionMapSrcTbl` (US `06:4B56`) holds `40 6F 25 / A0 50 25 / 80 63 24 / 40 53 25`, so the sources are `25:6F40`, `25:50A0`, `24:6380`, `25:5340` = label + 0x20. The Japanese table uses label + 0x40, and the sentence was carried from there.
+  - Organic reads: 32 of the 64 bytes (row 1) of all four blocks, in both ROMs.
+  - Line 5014 (`24:6360`) already says it correctly. Lines 5044, 5047 and 5066 also contradict themselves: "never loaded; ... read here by Mode16_BuildOptionList (64)".
+- **Correction:** "row 0 (32 bytes) never loaded; the page is copied from row 1 (25:50A0 / 25:5340 / 25:6F40)". Give 32 unused bytes per block in the settled lists.
+- **Confidence:** very high.
+
+### H5. Japanese addresses remain in the international and Gold tables and sources
+
+| File | Rows | Says | Should say |
+|---|---|---|---|
+| `assets/layout_kind_overrides_{us,gold}.csv` | 22 each | `Stamp_LoadCategoryIcons (04:5922)` | `04:58CC` |
+| same | same rows | icon tables `04:539D / 04:53D0` | `04:5391 / 04:53BE` (table bytes found there) |
+| same | background rows | `ViewMenu_AnimateBackground (07:5369)`, table `07:53A6` | `07:532B`, `07:5368` |
+| `disasm/rom_operands_{us,gold}.csv` | 10 each | `Parlor_LoadPage (04:73EF)` | `04:739B` |
+| same | 20 each | "copied by 00:1EAA" | `00:1FAC` (the same rows say "read by 00:1FAC") |
+| `disasm/comments_{us,gold}.csv:354`, `src/bank_000.asm` | 1 each | `Prn_Unused1AA4`: "nothing jumps to $19A2" | `$1AA4` |
+| `src/bank_004.asm:8848-8849` (US), `:8827-8828` (Gold) | 1 each | `$6F09`, `$6F44` | `$6EB7`, `$6EF0` |
+| `sym_names_{us,gold}.csv:4989` (24:4E40) | 1 each | table `04:67A5` | `04:6751` |
+| `sym_names_{us,gold}.csv:4959` (23:7040) | 1 each | `04:73FA` list | `04:73A6` (12-byte pattern found there) |
+
+- **Cause:** `tools/port_layout_kinds.py` copies the evidence text untranslated, and `tools/rom_operands.py:38-39` holds the two Japanese addresses as literal strings used for every build.
+- **Correction:** the values above. In `rom_operands.py`, write the reader's name and take its address from the build's symbol table.
+- **Confidence:** very high for the rows shown.
+
+### H6. `tools/port_addr.py --scan` (checker line `portaddr`) cannot see most of what it is meant to catch
+- **Proof (planted errors):** I put four Japanese addresses in `comments_us_own.csv`. Only the control (`Name (BB:AAAA)` of a label with the same name in both builds) was reported. Missed: `table 04:67A5`, `04:73FA`, and a bare `$5D9F`. This is why the H5 rows pass.
+- **Extent:** 1,352 of 3,608 moved labels (US) and 1,354 of 3,640 (Gold) are invisible, because the scan needs a label of the same name in the other build. Every address-bearing name (`Tbl6751`) falls out. It never reads `layout_kind_overrides_*`, `rom_operands_*` or `sym_settled_unused_*`.
+- **Correction:** test every `BB:AAAA` / `$AAAA` token of a ported row through `map_<tag>.npy`: report it when the Japanese address maps elsewhere and the token is not a label or operand of this build. Add the three table families.
+- **Confidence:** very high.
+
+### H7. The port layers are stale: the previous correction did not reach them, and the documented rebuild undoes fixes
+- **Proof:** I ran the two `port_build.py` commands of `SETUP.md:39` (both end with the right md5) and diffed against HEAD, ignoring CR:
+  - `disasm/layers/sym_names_us_port.csv` (17 rows) and `sym_names_gold_port.csv` (16 committed rows, 18 fresh): `Unused_Prn_QueueBreak`, `Unused_Prn_Ret`, `Unused_Delay_BC` and others are still C (the Japanese tag is now I). `0D:7000` is still `Gfx_0D_7000_FillPatternTiles`. `0D:7500` and `0D:7800` are missing.
+  - `port/hand_queue_*.csv` and `port_report_*.csv` hold old names (`Shoot_DrawBrightnessMark`, `Map_29_6000_Map05_6257`).
+  - `wram/wram_access_{us,gold}.csv`: 6 rows each would go back to placeholder names (`Bank009_State19`, `Bank003_State21`...). The committed files were fixed by hand; the source, `trace/rom_trace_labels_{us,gold}.sym`, was not.
+  - The tool writes CRLF where the repository has LF, so git shows thousands of changed lines (US: 2,069 + 1,343 + 5,352).
+- **Consequences:** `docs/01_toolchain_and_status.md:260` quotes 5,305 port-layer names (C 4,041 / I 1,264); a fresh run gives 5,307 (4,041 / 1,266). `SETUP.md:39` says a re-run changes only the npz files and the picture: false.
+- **Correction:** rename the placeholders in `rom_trace_labels_*.sym`, write LF, rerun both builds, commit, update docs/01:260, and check the port layers against the current Japanese names.
+- **Confidence:** very high.
+
+## MEDIUM
+
+### M1. "Unused" spans that contain running code
+- **Where:** `assets/unused_jp.csv:11,26,40,80` (US / Gold: lines 12, 28, 49, 75).
+- **Proof:** organically executed bytes inside the listed span (Japanese ROM):
+  - `Prn_Unused19A2`: 11 of 16
+  - `Unused_Shoot_TimerKeys`: 42 of 66
+  - `Unused_Cam_PixelTest_Bit3Count`: 24 of 25
+  - `Unused_Snd_Vib_Tail`: 37 of 46
+
+  The third is a single dead `inc b` at `0A:4C53`; the live loop resumes at `0A:4C54`. In total 114 live bytes are listed as unused. The span runs to the next label, although a live jump target lies inside.
+- **Correction:** end each block at the first live byte (add a label there, or an end column), then recompute the totals.
+- **Confidence:** very high.
+
+### M2. Dead routines are typed `data` in the unused tables
+- **Where:** `assets/unused_{jp,us,gold}.csv`, column `kind`.
+- **Proof:** the docstring of `tools/unused_table.py` says "code: proven instructions, else data". `unused_jp.csv` has no `code` row at all, although it lists dead routines such as `Unused_Vram_CopyFromBank_8` (line 6). `docs/00_overview.md:37` gives 1,452 bytes of unused code for the same ROM and cites this table. US and Gold mark only 5 rows (94 bytes) as code.
+- **Correction:** take the kind from the symbol types (`.code`) or the dead-root list as well as from the trace.
+- **Confidence:** high.
+
+### M3. Unquoted commas cut evidence text, and the cut text is in the published files
+- **Where and proof** (CSV rows with more fields than their header):
+  - `hello_kitty/disasm/mode_names_kitty.csv:11,13`. Line 11 loses "receiving states $08-$0E"; the cut text is in the names, constants, comments and source.
+  - `doubts_groups_kitty.csv` (9 rows): `sym_unconclusive_kitty.md:17-24` stops at "(... 4 items in a closed loop)" and loses the rest of the proof.
+  - `layout_groups_kitty.csv:10,76`; `never_reached_kitty.csv:20`; `screen_names_kitty.csv:22,60,65`.
+  - `jp_rev_a/disasm/sym_types_jp.csv:415-417`; `experiments/unidentified/unused_manual.csv:10`.
+  - `owner_answers_jp.csv:106`: the text is spread over later fields, so the last columns are shifted.
+- **Correction:** quote the fields and regenerate. Add a check that every tracked CSV row has the width of its header; none exists.
+- **Confidence:** very high.
+
+### M4. Hello Kitty still has an open `?` item although the roadmap says nothing is open
+- **Where:** `roms/hello_kitty/assets/never_reached_kitty.csv:20` (`0F:5A11-7E88`, verdict `open`, tag `?`); its README line 130 quotes "1 open". `ROADMAP.md:3`: "Every ROM is at L6 done, and no item of this file is open".
+- **Proof that the row is out of date:** it says ids `$23 / $24 / $2C` are "requested by code that the runs did not reach". The request sites `06:663D`, `06:688C` and `06:6A35` are executed in `cov_kitty_link` / `cov_kitty_recipe`. `sound_names_kitty.csv` names the ids (C). The runs read 8,279 of the 9,335 bytes.
+- **Correction:** settle the row (songs used; leftovers `0F:6CC2` and `0F:7BB1`) and update the README count.
+- **Confidence:** high.
+
+### M5. Same object, same bytes, different tag between the Japanese ROM (C) and US / Gold (I)
+- **Proof:** 19 names remain after the last correction (which settled 7 of 26), among them `Unused_HotSpotFx_PageFlipTbl`, the hand-newspaper frames, the album hand gestures, ball-head frames F5-F8, `Gfx_1A_5182`, `Gfx_1A_7E00`, `Gfx_1E_7D00`, `Gfx_21_6AC7_Unref` and `CannotCombineSamePicture`.
+- `CONTRIBUTING.md` makes a negative claim I unless a proof covers it. 15 of the 102 rows of `sym_settled_unused_jp.csv` are C, while `sym_unconclusive_jp.md:27` (text in `tools/make_doubts.py:114`) says C holds only "for the four ball-head frames".
+- **Correction:** one rule for the three ROMs, I unless the note states the proof; fix the sentence.
+- **Confidence:** high.
+
+### M6. Comment tags contradict name tags on negative claims
+- **Proof:** in `comments_jp.csv`, 32 header comments tagged C ("No caller", "Never run", "nothing jumps here") sit on names tagged I (for example lines 49, 63, 64, 94, 104, 121-124, 353, 355, 364, 6149); 40 in US and in Gold. They include the seven routines retagged to I by the last correction.
+- **Correction:** retag these comments I, and check that a negative header comment is not stronger than its name.
+- **Confidence:** high.
+
+### M7. `tools/regen.py` does not do what the rules say
+- **Proof:**
+  - `CLAUDE.md` ("regenerate everything with one command") and `CONTRIBUTING.md:39` ("or `tools/regen.py` for the whole chain", for `roms/<rom>/`). The tool has chains only for Hello Kitty and the prototype. For the Japanese, international and Gold ROMs it draws maps only: no names, `.sym`, doubts, RAM, constants, comments, source or port.
+  - `python3 tools/regen.py --kitty K --jp J --from BOGUS --dry` prints "regen: done" and exits 0 with no step run. The code takes the same path without `--dry`, so a mistyped step name looks like success.
+- **Correction:** document the scope or add the three chains; `ap.error` when `--from` matches no step.
+- **Confidence:** very high.
+
+### M8. `cited_files.py` and `doc_anchors.py` miss most forms of a dead reference
+- **Proof (planted in `docs/00_overview.md`):**
+  - `cited_files.py` reported only the control. Missed: a missing script and file inside a longer command span, `disasm/no_such.csv`, a bare file name, a command in a fenced block. The documented commands are therefore not checked.
+  - `doc_anchors.py` reported only the control. Missed: a link with a title (`[y](file.md#x "t")`), a reference link (`[r]: file.md#x`), an HTML `<a href>`.
+  - Neither reads CSV files: `roms/us_eu/port/l3_open_us.csv`, deleted, is still cited in 12 notes of each of `sym_names_us.csv` / `sym_names_gold.csv` and 14 of each hand layer.
+- **Correction:** scan every path-like token, fenced blocks included; read the note columns of the CSV tables; replace the 52 citations by `disasm/sym_settled_unused_<tag>.csv`.
+- **Confidence:** very high. The current Markdown has no such dead path (checked separately).
+
+## LOW
+
+- **L1. RAM tags.** `docs/02_wram_hram_map.md:262,264` tag `0xD50F` and `0xD51F` I; `ram_names_jp.csv:112,114` tag `wArrowAnimFrame` / `wArrowAnimTick` C. These are the only 2 mismatches in 751 compared rows. `wram_doc_table.py` counts the letters and never compares them. Confidence: high.
+- **L2. Size column.** `sym_settled_unused_jp.csv:62` gives `Reti_Unused` 30 bytes; it is one `reti` (`00:0367`; `Irq_Serial` starts at `00:0368`; `unused_jp.csv` says 1). `0D:77E0` says 288 and the next label is 32 bytes on. Cause: `make_doubts.py` takes the length of the type block, not of the label. Confidence: very high.
+- **L3. Dead checker pattern.** In `check_repo_consistency.py`, `quoted('really-unused total', ...)` matches no text and has no `need=`, so it passes without testing anything. Confidence: high.
+- **L4. History words** in comments copied to the source ("renamed from ...", "was ...", "old name"), against the repository's rule: `comments_jp.csv:326,1448,1450,1451,1516,3854,4688,5571,5767,6614,6662,6666,6700`. Line 5881 cites `Run_ScaledPosition`, now `Run_OffscreenTest`. Confidence: high.
+- **L5. Withdrawn name still used.** `wram_access_jp.csv:10197-10198` (US 8014-8015, Gold 8015-8016) use `Cam_BootHiddenCombo_Check`, which `comments_jp.csv:6614` calls wrong. Confidence: high.
+- **L6. Exact duplicate rows:** `sym_types_jp.csv` 6, `sym_types_us.csv` and `sym_types_gold.csv` 8 each, `rom_operands_{jp,us,gold}.csv` 25 / 23 / 23, `catalog_jp.csv` 8. Harmless to the build. Confidence: high.
+- **L7. Old file name.** `trace_config_{us,gold}.json:129` cite `extra_roots.json`; the file is `extra_roots_jp.json`. Confidence: high.
+
+## Checked and found right
+- `make check` for the five trees gives the five documented md5. Both port builds round-trip byte-exact.
+- Names: no duplicate name or address in any ROM. Every I name is in its settled list. No type range is out of bounds.
+- `port_addr.py --check` / `--scan`, `port_sounds.py --check` and `unused_table.py --check` pass (within the limits of H6).
+- 6,907 US / Gold comments compared token by token through the byte map: no wrong address found beyond those of H5.
+- Markdown links, `§` numbers and paths, including those inside commands: all exist, apart from placeholders and the declared outside files.
+- The Makefile and the workflow agree with each other (the workflow was read, not run).
+
+## Not checked
+- Nothing was run in BGB; the full checker was not run.
+- The sensor, cable and TCRF tables were only checked for row width and cited paths, not against their recordings.
+- The expensive runs (core corpora, forced runs) were not repeated; the published npz files were taken as the evidence.
+- `unused_proto.csv` spans (up to the next label, padding included) look large against the settled list, but this was not proven and is not a finding.
+- `04:55C7` against `04:55C3` for the stamp table in US / Gold stays unresolved.
+- `port_sounds.py` was not tested with a planted error.

@@ -18,6 +18,8 @@ def headings(f):
         m = re.match(r'#{1,6} (.*)$', l)
         if m and not code: out.append(m[1])
     return out
+# inline links (with or without a title), reference definitions, HTML links
+LINK = r'(?m)\]\(<?([^)#\s>]*)#([^)\s>]+)>?(?:\s+["\'][^)]*)?\)|^\s*\[[^\]]+\]:\s*<?([^#\s>]*)#([^\s>]+)|href=["\']([^"\'#]*)#([^"\']+)["\']'
 def main():
     ls = subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '*.md'], cwd=REPO, capture_output=True, text=True, check=True).stdout.split('\n')
     files = [f for f in ls if f and not f.startswith('source/') and os.path.exists(os.path.join(REPO, f))]
@@ -36,7 +38,8 @@ def main():
         open(os.path.join(REPO, 'docs/index.md'), 'w', encoding='utf-8').write(s)
     dead, n = [], 0
     for f in files:
-        for m in re.finditer(r'\]\(([^)#\s]*)#([^)\s]+)\)', read(f)):
+        for m in re.finditer(LINK, read(f)):
+            m = [None] + [x for x in m.groups() if x is not None]
             if '://' in m[1]: continue
             t = os.path.normpath(os.path.join(os.path.dirname(f), m[1])) if m[1] else f
             if t in A:

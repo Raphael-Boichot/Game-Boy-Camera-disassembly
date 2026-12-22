@@ -159,7 +159,7 @@
 0a:4f58 Cam_CommitVectorToSRAM
 0a:4fbd Cam_PopcountSampleLoop
 0a:5091 Cam_PopcountSampleLoop_inner
-0a:6a41 Cam_BootHiddenCombo_Check
+0a:6a41 FxShared_ReduceBody_G2_OuterLoopTail
 0a:6a52 Cam_BootSelfTest_Entry
 0a:6a7b Cam_CalibSanityCheck
 0a:6b56 Cam_CalibSanityCheck_HexDigitWrite

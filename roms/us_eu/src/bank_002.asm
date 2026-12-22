@@ -1861,7 +1861,7 @@ Unused_Photo_SaveReceived_Far_Stray46E6::
 ; -- cross-references, generated from the code --
 ; Called by: Photo_SaveReceived_Far
 ; ================================================================================================================
-; C: zeroes C bytes at HL. L3 pass: no organic run reached it (BGB replays, BGB scenarios, core organic runs); C from
+; C: zeroes C bytes at HL. L3 pass: reached in the organic recipe runs of the core (trace/cov_jp_recipe.npz); C from
 ; the code: zeroes C bytes at HL (called from Photo_SaveShot_Far on its jr_002_4684 path)
 Sram_ZeroTagBytes::
     xor a                                         ; $46E9
@@ -3204,9 +3204,9 @@ jr_002_4c74:
 ; ================================================================================================================
 ; Photo_LoadImage_Far
 ; Loads picture A ($FB8 bytes: image, thumbnail, tag) into `wPhotoImage`. A below the photo count: its SRAM slot.
-; A from the count to 29: the empty-picture placeholder `AlbumB_UnusedSlotB_Tiles`. A of 30 and up: Album B
-; picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-23 only when unlocked (`AlbumB_CheckGate`), else the
-; locked placeholder `AlbumB_UnusedSlotA_Tiles`.
+; A from the count to 29: the empty-picture placeholder `AlbumB_EmptyPicture_Tiles`. A of 30 and up: Album B
+; picture A - 30 from `AlbumB_SlotTbl` in ROM; pictures 16-29 only when unlocked (`AlbumB_CheckGate`), else the
+; locked placeholder `AlbumB_LockedPicture_Tiles`.
 ; -- cross-references, generated from the code --
 ; Called by: HotSpot_LoadTargetPhoto, HotSpotFx_02_FadeThroughBlack, Mode0C_State02_Setup,
 ;     Mode0E_State04_PickDone, Mode0E_State0D_PickSecond, Mode0F_State0E_CopyDo, Photo_LoadToVram_Far
@@ -3250,11 +3250,11 @@ jr_002_4cab:
 
 
 jr_002_4cb6:
-    farcopy Mem_CopyFromBank, AlbumB_UnusedSlotB_Tiles, wPhotoImage, $0fb8 ; $4CB6
+    farcopy Mem_CopyFromBank, AlbumB_EmptyPicture_Tiles, wPhotoImage, $0fb8 ; $4CB6
     jp Far_Call_Return                            ; $4CC4
 
 
-    ; Album B: pictures 16-23 are gated.
+    ; Album B: pictures 16-29 are gated.
 jr_002_4cc7:
     sub $1e                                       ; $4CC7
     cp $10                                        ; $4CC9
@@ -3263,7 +3263,7 @@ jr_002_4cc7:
     call AlbumB_CheckGate                         ; $4CCD
     jr nz, jr_002_4ce3                            ; $4CD0
 
-    farcopy Mem_CopyFromBank, AlbumB_UnusedSlotA_Tiles, wPhotoImage, $0fb8 ; $4CD2
+    farcopy Mem_CopyFromBank, AlbumB_LockedPicture_Tiles, wPhotoImage, $0fb8 ; $4CD2
     jp Far_Call_Return                            ; $4CE0
 
 
@@ -3291,10 +3291,12 @@ jr_002_4ce3:
 
 ; ================================================================================================================
 ; AlbumB_CheckGate
-; Whether Album B picture A (16-23) is unlocked: builds a mask from the statistics and best scores (BCD, docs §3):
-; bit 0 photos taken >= 60, bit 1 printed >= 30, bit 2 transferred >= 15, bit 3 / 4 the BALL best score's second
-; byte >= $07 / $10, bit 5 / 6 Space Fever II >= 3,000 / 5,000, bit 7 RUN! RUN! RUN!'s second byte >= $82; NZ when
-; the bit of picture A (AlbumB_CheckGate_Tbl4D80 (Japanese ROM), one bit each) is set. A is kept.
+; Whether Album B picture A (16-29) is unlocked: builds a mask of 14 tests in E and D from the statistics and best
+; scores (BCD, docs §3), then tests it against the two bytes of picture A in AlbumB_CheckGate_Tbl4DB7; NZ when the
+; picture is open. E: bit 0 photos taken >= 60, bit 1 erased >= 60, bit 2 sent >= 15, bits 3 / 4 received A / B >=
+; 5, bit 5 printed >= 30, bits 6 / 7 Space Fever II >= 3,000 / 5,000. D: bit 0 Space Fever II >= 7,000, bits 1-3
+; the BALL best score's second byte >= $05 / $07 / $10, bits 4 / 5 RUN! RUN! RUN!'s second byte >= $82 / $83. A is
+; kept.
 ; -- cross-references, generated from the code --
 ; Called by: Photo_GetSramAddress_Far, Photo_LoadImage_Far
 ; Calls: Counters_Load_Far
@@ -3313,7 +3315,7 @@ AlbumB_CheckGate::
     farcall Counters_Load_Far                     ; $4D05
     ld de, $0000                                  ; $4D0D
 
-    ; Bit 0: 60 photos taken.
+    ; Bits 0-4 of E: 60 photos taken, 60 erased, 15 sent, 5 received A, 5 received B.
     ld a, [wCntTaken + $1]                        ; $4D10
     and a                                         ; $4D13
     jr nz, jr_002_4d1d                            ; $4D14
@@ -3363,7 +3365,7 @@ jr_002_4d46:
 
     set 4, e                                      ; $4D4D
 
-    ; Bit 1: 30 printed.
+    ; Bit 5 of E: 30 printed.
 jr_002_4d4f:
     ld a, [wCntPrinted + $1]                      ; $4D4F
     and a                                         ; $4D52
@@ -3376,7 +3378,7 @@ jr_002_4d4f:
 jr_002_4d5c:
     set 5, e                                      ; $4D5C
 
-    ; Bits 5 and 6: Space Fever II 3,000 and 5,000.
+    ; Bits 6 and 7 of E and bit 0 of D: Space Fever II 3,000, 5,000 and 7,000.
 jr_002_4d5e:
     ld a, [wBestShooter + $3]                     ; $4D5E
     ld hl, wBestShooter + $2                      ; $4D61
@@ -3402,7 +3404,7 @@ jr_002_4d78:
 jr_002_4d7a:
     set 6, e                                      ; $4D7A
 
-    ; Bits 3 and 4: BALL.
+    ; Bits 1 to 3 of D: BALL.
 jr_002_4d7c:
     ld a, [wBestBall + $1]                        ; $4D7C
     cp $05                                        ; $4D7F
@@ -3422,7 +3424,7 @@ jr_002_4d8d:
 jr_002_4d8f:
     set 1, d                                      ; $4D8F
 
-    ; Bit 7: RUN! RUN! RUN!.
+    ; Bits 4 and 5 of D: RUN! RUN! RUN!.
 jr_002_4d91:
     ld a, [wBestRun + $1]                         ; $4D91
     cp $82                                        ; $4D94
@@ -3444,7 +3446,7 @@ jr_002_4da0:
     ld c, a                                       ; $4DA6
     ld b, $00                                     ; $4DA7
 
-    ; The bit of picture A - 16 tested against D.
+    ; The two mask bytes of picture A, at (A - 16) x 2: the first against E, the second against D.
     ld hl, AlbumB_CheckGate_Tbl4DB7               ; $4DA9
     add hl, bc                                    ; $4DAC
     ld a, [hl+]                                   ; $4DAD
@@ -4453,7 +4455,7 @@ jr_002_519d:
 ; Photo_GetSramAddress_Far
 ; Where picture A is: A = the bank, BC = the address, carry clear. A photo: its RAM bank (slot / 2 + 1) and $A000
 ; or $B000. A from the count to 29: the empty placeholder in ROM. A >= 30: the Album B picture in ROM (the locked
-; placeholder for pictures 16-23 still locked). Used by the print job and the thumbnail loaders.
+; placeholder for pictures 16-29 still locked). Used by the print job and the thumbnail loaders.
 ; -- cross-references, generated from the code --
 ; Called by: AnimEd_LoadEntryThumb, AnimEd_PreviewTick, Compose_FusionLoadRows, Compose_LoadFusionPreview1,
 ;     Compose_LoadFusionPreview2, Compose_LoadPhotoThumb, Compose_LoadQuad0, Compose_LoadQuad1 (+ 15 more)
@@ -4487,8 +4489,8 @@ Photo_GetSramAddress_Far::
 
     ; A slot past the count: the empty placeholder.
 jr_002_51ec:
-    ld bc, AlbumB_UnusedSlotB_Tiles               ; $51EC
-    ld a, BANK(AlbumB_UnusedSlotB_Tiles)          ; $51EF
+    ld bc, AlbumB_EmptyPicture_Tiles              ; $51EC
+    ld a, BANK(AlbumB_EmptyPicture_Tiles)         ; $51EF
     jp Far_Call_Return                            ; $51F1
 
 
@@ -4502,8 +4504,8 @@ jr_002_51f4:
     call AlbumB_CheckGate                         ; $51FA
     jr nz, jr_002_5207                            ; $51FD
 
-    ld bc, AlbumB_UnusedSlotA_Tiles               ; $51FF
-    ld a, BANK(AlbumB_UnusedSlotA_Tiles)          ; $5202
+    ld bc, AlbumB_LockedPicture_Tiles             ; $51FF
+    ld a, BANK(AlbumB_LockedPicture_Tiles)        ; $5202
     jp Far_Call_Return                            ; $5204
 
 

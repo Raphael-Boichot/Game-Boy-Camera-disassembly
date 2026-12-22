@@ -1197,11 +1197,12 @@ Jump_000_0387:
 ; ================================================================================================================
 ; GAME_INIT
 ; DEBAGAME prototype: Screen 0, the start: LCD off, the maps and OAM cleared, WRAM from `wMABIKI2` to $C0EF
-; cleared; the DUMP address $A000 bank 0; dither 1, contrast $0A and the matrix built (`SET_DITH_MATRIX`); the
-; movie variables (`wB_MODE` 4, counters), the settings' mode, brightness `wAKARUSA` $3A, the flags and the copy
-; mode cleared, the settings' cursor $15; the title drawn (`TITL_GAMEN`), scroll and palettes set, the window at
-; (4, $60); the title screen next (`SEQ_TITL`), LCD on ($C7). Developers' name: same code as GAME_INIT in the old
-; build of table 2A at old 0392 and 35 at old 0658 (31 bytes, masked match).
+; cleared; the DUMP address $A000 bank 0; dither 1, contrast $0A, and `SET_DITH_MATRIX` called without loading the
+; contrast into C, so the matrix is built from another row (README, "A quirk"); the movie variables (`wB_MODE` 4,
+; counters), the settings' mode, brightness `wAKARUSA` $3A, the flags and the copy mode cleared, the settings'
+; cursor $15; the title drawn (`TITL_GAMEN`), scroll and palettes set, the window at (4, $60); the title screen
+; next (`SEQ_TITL`), LCD on ($C7). Developers' name: same code as GAME_INIT in the old build of table 2A at old
+; 0392 and 35 at old 0658 (31 bytes, masked match).
 ; -- cross-references, generated from the code --
 ; Called by: MAIN_SUB
 ; Calls: BGP_DEF_SET, DMACLR, LCDCOFF, OBJP_DEF_SET, SCYX_SET0, SET_DITH_MATRIX, TITL_GAMEN, VRAM_CLR
@@ -1232,7 +1233,7 @@ jr_000_0398:
     ld [wDUMP_BANK], a                            ; $03A8
     ld a, $01                                     ; $03AB
 
-    ; Dither on, contrast $0A, the matrix built.
+    ; Dither on, contrast $0A; the matrix built with C = 0, not with this contrast (README, "A quirk").
     ld [wDITHER], a                               ; $03AD
     ld a, $0a                                     ; $03B0
     ld [wCONTRAST], a                             ; $03B2
@@ -7489,11 +7490,11 @@ jr_000_1ed6:
 
 ; ================================================================================================================
 ; OamDma_Run
-; DEBAGAME prototype: Call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret.
+; DEBAGAME prototype: Call $FFB6 (the OAM DMA stub DMADATA copied to HRAM); ret.
 ; -- cross-references, generated from the code --
 ; Called by: VBLANK_SUB
 ; ================================================================================================================
-; C: call $FFB6 (the OAM DMA stub Data_00_0317 copied to HRAM); ret
+; C: call $FFB6 (the OAM DMA stub DMADATA copied to HRAM); ret
 OamDma_Run::
     call $ffb6                                    ; $1EF6
     ret                                           ; $1EF9

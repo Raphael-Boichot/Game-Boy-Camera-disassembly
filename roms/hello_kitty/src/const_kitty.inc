@@ -12,9 +12,9 @@ DEF MODE_STAMP_WINDOW          EQU $05 ; C mode: forced BGB screen (stamp window
 DEF MODE_PRINTING              EQU $06 ; C mode: BGB screens with the printer helper on the link (06:1F please wait, 06:21, 06:24 the fruit
 DEF MODE_EXCHANGE              EQU $07 ; C mode: BGB screen 07:02 (give / receive)
 DEF MODE_EXCHANGE_PHOTO_TRAIN  EQU $08 ; C mode: BGB linked exchange (two units): the giving unit chooses its photo on the photo train (sta
-DEF MODE_EXCHANGE_COMMUNICATING EQU $09 ; C mode: BGB linked exchange (two units): giving states $01-$05
+DEF MODE_EXCHANGE_COMMUNICATING EQU $09 ; C mode: BGB linked exchange (two units): giving states $01-$05, receiving states $08-$0E
 DEF MODE_NAME_CARD             EQU $0a ; C mode: BGB screens 0A:01 (the finished card) and 0A:02 (change / print / cancel)
-DEF MODE_NAME_CARD_EDIT        EQU $0b ; C mode: BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos
+DEF MODE_NAME_CARD_EDIT        EQU $0b ; C mode: BGB screens 0B:04 / 08 / 0A / 0C / 0E / 10 (photos, name, blood type, birthday, boy or gir
 DEF MODE_RECORD_BOOK           EQU $0c ; C mode: BGB screen 0C:01 (photo counters and Kitts)
 DEF MODE_FACTORY_CHECK         EQU $0d ; C mode: BGB screens 0D:01-02 (quick factory check) and 0D:04-05 (factory calibration); boot condit
 DEF MODE_KITT_GAMES_HOST       EQU $0e ; C mode: BGB screens 0E:03-16 (the host who asks for the Kitts of the scratch card and the 15 puzzl

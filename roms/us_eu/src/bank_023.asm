@@ -13,7 +13,7 @@ SECTION "ROM Bank $023", ROMX[$4000], BANK[$23]
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 9 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
-; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll
+; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll
 Gfx_23_4000_CreditsGirlFrame09::
     INCBIN "data/bank_23/Gfx_23_4000_CreditsGirlFrame09.2bpp" ; $4000, 1216 bytes
 
@@ -389,7 +389,7 @@ Map_23_6C00_Mode1F_State0A_PageSound2::
 ; Listed in: Credits_ScrollFrameTbl
 ; ================================================================================================================
 ; C: frame 12 of the staff-roll dancer (a dancing girl, not identified): {lo,hi,bank,duration} table 09:518F (13
-; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State15_CreditsScroll | the real
+; records, 12 frames each), 0x500 bytes copied alternately to $8000 / $8500 by Mode08_State16_CreditsScroll | the real
 ; tile data stops at 23:7040 (the parlor map starts there): ...
 Gfx_23_6C80_CreditsGirlFrame12::
     INCBIN "data/bank_23/Gfx_23_6C80_CreditsGirlFrame12.2bpp" ; $6C80, 960 bytes
@@ -402,7 +402,7 @@ Gfx_23_6C80_CreditsGirlFrame12::
 ;     state $04 (SHOOT parlor - menu page b), mode $01 state $06 (SHOOT parlor - intro page c)
 ; Listed in: Parlor_AnimateB_PtrTbl731E, Parlor_PageTbl
 ; ================================================================================================================
-; C: map of page 1 of the SHOOT parlor (04:73FA list): 18 rows of 32 bytes (0x240 up to 23:7280); Parlor_LoadPage
+; C: map of page 1 of the SHOOT parlor (04:73A6 list): 18 rows of 32 bytes (0x240 up to 23:7280); Parlor_LoadPage
 ; (04:739B) ends each page list ($FF) with {lo,hi,bank} stored in $D7D9-$D7DB, which Parlor_SpiralWipeIn (04:7425)
 ; hands to Map_SpiralWipeIn (00:0E35); the coverage shows columns 0-19 of 18 ...
 Map_23_7040_Parlor_Page1::
@@ -415,7 +415,7 @@ Map_23_7040_Parlor_Page1::
 ; Shown on: mode $01 state $04 (SHOOT parlor - menu page b)
 ; Listed in: Parlor_AnimateB_PtrTbl731E
 ; ================================================================================================================
-; C: 0x160 bytes (11 rows): second entry of Parlor_AnimateB_PtrTbl7372, copied from bank $23 to $9800 by
+; C: 0x160 bytes (11 rows): second entry of Parlor_AnimateB_PtrTbl731E, copied from bank $23 to $9800 by
 ; Parlor_AnimateB (04:7312) every 20 frames, alternating with the first 11 rows of 23:7040; only 4 tiles of row 0
 ; differ ($D7-$DA instead of $D4-$D1): a blink of the face
 Map_23_7280_Parlor_Page1_AltTopRows::

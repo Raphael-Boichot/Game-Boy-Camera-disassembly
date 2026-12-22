@@ -205,6 +205,7 @@ for _t, _d, _r, _s in (('us', 'roms/us_eu/', A.rom_us, 'gbcam_us.sym'), ('gold',
     _r = os.path.abspath(_r)
     _tool('sound', 'tools/port_sounds.py', _t, '--rom', _r, '--check')
     _tool('state', 'tools/state_names.py', '--rom', _r, '--names', _d + 'disasm/sym_names_%s.csv' % _t, '--sym', _d + _s, '--shared', _d + 'disasm/state_shared_%s.csv' % _t, '--out', _d + 'disasm/state_names_%s.csv' % _t, '--check')
+    if A.rom: _tool('neverread', 'tools/never_reached_port.py', _t, '--jp', os.path.abspath(A.rom), '--rom', _r, '--check')
     _same('neverrun', _d + 'port/never_run_%s.csv' % _t, 'tools/port_never_run.py', _d.rstrip('/'), _t, 'OUT', _d + 'trace/cov_%s_runs.npz' % _t, _d + 'trace/cov_%s_witness.npz' % _t, '--rom', _r)
 _kt = 'roms/hello_kitty/trace/'
 _kold = ','.join([_kt + 'cov_kitty_runs.npz'] + sorted(_kt + f for f in os.listdir(P(_kt)) if re.fullmatch(r'cov_kitty_(?!runs|recipe)\w+\.npz', f)))
@@ -212,6 +213,9 @@ for _t, _d in (('jp', 'jp_rev_a'), ('us', 'us_eu'), ('gold', 'gold'), ('kitty', 
     _c = 'roms/%s/trace/' % _d
     _same('covcmp', _c + 'coverage_compare_%s.csv' % _t, 'tools/coverage_compare.py', _t, _kold if _t == 'kitty' else _c + 'cov_%s_runs_v1.npz' % _t, _c + 'cov_%s_recipe.npz' % _t, '--out', 'OUT')
 _tool('wramtable', 'tools/wram_doc_table.py', '--check')
+_tool('csvwidth', 'tools/csv_width.py')
+_tool('complabel', 'tools/comment_labels.py')
+_tool('noteruns', 'tools/note_runs.py')
 _tool('cited', 'tools/cited_files.py')
 _tool('anchors', 'tools/doc_anchors.py')
 _nc = {f: re.findall(p, rd(f)) for f, p in (('docs/01_toolchain_and_status.md', r'([\d,]+) operands read as constants'), ('docs/02_wram_hram_map.md', r'([\d,]+) operands read as constants'), ('skills/gb-rom-disassembly/SKILL.md', r'([\d,]+) operands, 62 mode-table bytes'))}
@@ -811,8 +815,6 @@ else:
     n += quoted('really-unused total', r"Today's count: (\d+) spans, ([\d,]+) B", lambda m: ((US, UB), (int(m.group(1)), num(m.group(2)))), need=('README.md',))
     n += quoted('really-unused total', r'\| on screen only in forced runs[^\n]*\n\| \*\*total\*\* \| \*\*(\d+)\*\* \| \*\*([\d,]+)\*\* \|', lambda m: ((US, UB), (int(m.group(1)), num(m.group(2)))), need=('README.md',))
     n += quoted('really-unused total', r'\| \| \*\*([\d,]+)\*\* \| \*\*(\d+) spans\*\* \|', lambda m: ((UB, US), (num(m.group(1)), int(m.group(2)))), need=('README.md',))
-    n += quoted('really-unused total', r'(\d+) / ([\d,]+) B now\.', lambda m: ((US, UB), (int(m.group(1)), num(m.group(2)))), docs=('README.md',))
-    n += quoted('really-unused total', r'23,\d\d\d B here', lambda m: ((UB,), (num(m.group(0).split()[0]),)), docs=('README.md',))
 # tier table rows (the README's own wording of each tier -> the csv tier)
 TIERS = [('no loader in either ROM', ['no loader']), ('never on screen, never read organically', ['never shown']), ('on screen only when state is forced', ['forced only']),
          ('leftovers', ['scrap']), ('head rows of used maps', ['head rows']), ('withdrawn, used', ['used (withdrawn)']), ('on screen in normal play', ['shown']), ('TCRF label', ['TCRF']),

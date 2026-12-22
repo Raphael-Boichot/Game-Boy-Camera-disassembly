@@ -83,8 +83,8 @@ Map_26_5100_Mode08_State00_Init::
 ; Shown on: mode $0E state $09 (Link-cable exchange - exchange done a), mode $0E state $11 (Link-cable exchange -
 ;     exchange done b)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
-; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenA
+; C: copied to VRAM/WRAM by Link_ShowScreenA (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: reached in the organic
+; recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: map loaded by Link_ShowScreenA
 Map_26_5340_Link_ShowScreenA::
     INCBIN "data/bank_26/Map_26_5340_Link_ShowScreenA.tilemap" ; $5340, 576 bytes
 
@@ -211,8 +211,8 @@ Map_26_6300_Mode08_State0C_RecordInit::
 ; Shown on: mode $0E state $09 (Link-cable exchange - exchange done a), mode $0E state $11 (Link-cable exchange -
 ;     exchange done b)
 ; ================================================================================================================
-; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: no organic run reached it
-; (BGB replays, BGB scenarios, core organic runs); C from the code: map loaded by Link_ShowScreenB (07:4B9E)
+; C: copied to VRAM/WRAM by Link_ShowScreenB (roms/jp_rev_a/assets/catalog_jp.csv). L3 pass: reached in the organic
+; recipe runs of the core (trace/cov_jp_recipe.npz); C from the code: map loaded by Link_ShowScreenB (07:4B9E)
 Map_26_6540_Link_ShowScreenB::
     INCBIN "data/bank_26/Map_26_6540_Link_ShowScreenB.tilemap" ; $6540, 576 bytes
 
@@ -344,7 +344,7 @@ Map_26_7BC0_Parlor_Page2::
 ; ================================================================================================================
 ; Gfx_26_7E00_Album_LoadNumeralTileB
 ; Numeral table: Album_LoadNumeralTileB (04:7D21) copies 32 bytes from $7E00 + A x 32 (the second digit set of the
-; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile; was Gfx_26_7E20_..._Aux.
+; album); same layout as Gfx_0C_7E00_Album_LoadNumeralTile.
 ; -- cross-references, generated from the code --
 ; Address taken by: Album_LoadNumeralTileB
 ; ================================================================================================================

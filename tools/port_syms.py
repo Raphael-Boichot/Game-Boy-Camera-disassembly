@@ -223,9 +223,9 @@ for (b, ad) in keys:
     rep.append(['%02x' % b, '%04x' % ad, r[2], '%02x:%04x' % (tb, ta), nm, kind if not why else kind + '-differs', why])
 os.makedirs(a.outdir, exist_ok=True)
 with open(os.path.join(a.outdir, 'sym_names_%s.csv' % a.suffix), 'w', newline='', encoding='utf-8') as f:
-    w = csv.writer(f); w.writerow(['bank', 'addr', 'name', 'conf', 'note', 'source']); w.writerows(sorted(out, key=lambda x: (x[0], x[1])))
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['bank', 'addr', 'name', 'conf', 'note', 'source']); w.writerows(sorted(out, key=lambda x: (x[0], x[1])))
 with open(os.path.join(a.outdir, 'port_report_%s.csv' % a.suffix), 'w', newline='', encoding='utf-8') as f:
-    w = csv.writer(f); w.writerow(['jp_bank', 'jp_addr', 'jp_name', 'new_loc', 'new_name', 'fate', 'why']); w.writerows(rep)
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['jp_bank', 'jp_addr', 'jp_name', 'new_loc', 'new_name', 'fate', 'why']); w.writerows(rep)
 # ---------------------------------------------------------------- types
 trows = []
 for r in csv.reader(open(a.types, encoding='utf-8')):
@@ -269,7 +269,7 @@ for k, tg in sorted(json.load(open(a.trace))['tables'].items()):
     tb, ta = (int(x, 16) for x in k.split(':'))
     if tg: trows.append(['%02x' % tb, '%04x' % ta, '%04x' % (ta + 2 * len(tg)), 'data', '2', 'rst $18 table of this build (%d words, from its trace)' % len(tg)])
 with open(os.path.join(a.outdir, 'sym_types_%s.csv' % a.suffix), 'w', newline='', encoding='utf-8') as f:
-    w = csv.writer(f); w.writerow(['bank', 'start', 'end', 'type', 'width', 'note']); w.writerows(trows)
+    w = csv.writer(f, lineterminator='\n'); w.writerow(['bank', 'start', 'end', 'type', 'width', 'note']); w.writerows(trows)
 c = collections.Counter(x[5] for x in rep)
 print('names:', dict(c), 'written', len(out)); print('type rows: JP -> %d pieces' % len(trows))
 print('address tokens left unchanged (no mapped label at that address): %d' % len(untok))
