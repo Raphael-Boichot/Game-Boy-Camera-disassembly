@@ -3,6 +3,7 @@
 
   tools/kitty_songs.py KITTY.gb JP.gb [--check]            writes roms/hello_kitty/assets/songs_kitty.csv
   tools/kitty_songs.py KITTY.gb JP.gb --bgb OUTDIR         plays the unlisted songs in BGB (forced) and writes one WAV each
+  (roms/hello_kitty/assets/unlisted_songs/ holds them as MP3: ffmpeg -i NAME.wav -c:a libmp3lame -b:a 128k NAME.mp3)
 
 The two ROMs have the same music engine (docs §16.20): a table of words, one 11-byte header per song {transposition, duration table,
 four track lists}, a track list of pattern pointers ended by $00xx (stop) or $FFxx + address (loop), and patterns made of lengths

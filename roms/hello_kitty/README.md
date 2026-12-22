@@ -113,7 +113,7 @@ C, code; checked on six saves the game writes in the core (`tools/kitty_sram_sav
   * One song is the Japanese one: id `0x0E`, the slide show (Japanese ids `0x15` and `0x21`). The other 46 ids are new; none is an edited Japanese song.
   * 42 ids are played. Nothing asks for `0x05`, `0x06`, `0x07`, `0x25` and `0x2F`.
   * `Snd_RequestSong` ignores an id of `0x30` or more, so the request for `0x3F` does nothing.
-  * **Four complete songs are missing from the table:** `0F:6CC2` (three tracks, 10.7 s), `0F:7BB1` (6.4 s), `0F:7C21` (16 s) and `0F:7D01` (9.6 s). All four loop, no table entry or code points to them, and BGB plays them when a table entry is patched to their address.
+  * **Four complete songs are missing from the table:** `0F:6CC2` (three tracks, 10.7 s), `0F:7BB1` (6.4 s), `0F:7C21` (16 s) and `0F:7D01` (9.6 s). All four loop, no table entry or code points to them, and BGB plays them when a table entry is patched to their address. Recordings: [`assets/unlisted_songs/`](assets/unlisted_songs/); how to hear them in the game: [the trivia page](../../docs/unused_and_trivia.md#pocket-camera-hello-kitty-prototype).
 * **Sound effects (C, `tools/kitty_sound_requests.py`, [`assets/sound_requests_kitty.csv`](assets/sound_requests_kitty.csv)).** The table gives, for each id, the code, the object script or the key-prompt table that asks for it.
 
 | Channel | Ids | Requested | Only chained from another effect | Asked for by nothing |

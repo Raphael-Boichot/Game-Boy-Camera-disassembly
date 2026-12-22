@@ -148,6 +148,19 @@ Game Genie `083-32A-FA6` puts it back in the picker, as page 08 (international a
 | Four print error pictures | print with no printer connected: error #02 with one of four pictures drawn at random (`Rng_Next & 3`, table `06:4464`), the message sliding under it | real camera; BGB (12 runs), C |
 | Erase or copy a photo with no question | album, on a photo page: hold START and press A with the hand on the trash can (the fifth icon) to throw the photo away at once, or on the two Kittys (the sixth icon) to copy it at once; A alone asks first (これをポイッしますか？, then an animation) | `Mode03_State02` (`05:71DC`-`7262`); BGB, two photos kept then Start + A: 2 photos -> 1 (trash can), 2 -> 3 (Kittys), C |
 
+*Four tunes that the game never plays* (`tools/kitty_songs.py`; decoding from the bytes and playback in BGB, C). They are complete and they loop, but the song table has no entry for them and no code points to them. None of them is a song of the Japanese Pocket Camera.
+
+The four recordings are in the folder [`roms/hello_kitty/assets/unlisted_songs/`](../roms/hello_kitty/assets/unlisted_songs/) (MP3, recorded in BGB, each tune played twice).
+
+To hear one in the game, make the main menu play it: change its entry in the song table (`0F:5733`), open the main menu and wait. The hex patch was tested in BGB, one tune at a time. The Game Genie codes are derived from the same two bytes and were not tried on a Game Genie; both codes of a row are needed.
+
+| Tune | Tracks | Length of one loop | Hex editor: `0x3D733` and `0x3D734`, `0x46 0x59` -> | Game Genie |
+|---|---|---|---|---|
+| [`0F:6CC2`](../roms/hello_kitty/assets/unlisted_songs/unlisted_song_0F_6CC2.mp3) | 3 | 10.7 s | `0xC2 0x6C` | `C27-33A-F73` + `6C7-34A-80F` |
+| [`0F:7BB1`](../roms/hello_kitty/assets/unlisted_songs/unlisted_song_0F_7BB1.mp3) | 2 | 6.4 s | `0xB1 0x7B` | `B17-33A-F73` + `7B7-34A-80F` |
+| [`0F:7C21`](../roms/hello_kitty/assets/unlisted_songs/unlisted_song_0F_7C21.mp3) | 2 | 16.1 s | `0x21 0x7C` | `217-33A-F73` + `7C7-34A-80F` |
+| [`0F:7D01`](../roms/hello_kitty/assets/unlisted_songs/unlisted_song_0F_7D01.mp3) | 2 | 9.6 s | `0x01 0x7D` | `017-33A-F73` + `7D7-34A-80F` |
+
 ### Pocket Camera Prototype (Japan) ("DEBAGAME")
 
 **Unused assets** (`tools/proto_unused_sheet.py`; every unused block in [`assets/unused_proto.csv`](../roms/prototype_debagame/assets/unused_proto.csv); every text in clear, source, listings and PC memory strings, in [`assets/text_sections_proto.csv`](../roms/prototype_debagame/assets/text_sections_proto.csv)): the graphics documented by [TCRF](https://tcrf.net/Proto:Game_Boy_Camera) (fourteen pictures, the NEO logo, the editor UI, the arrow cursor), located byte-exact and named `Unused_TCRF_*`, and what this project found besides them.

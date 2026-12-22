@@ -1,0 +1,6 @@
+step,light,scene_lux,reflectance,captures,pieces_executed,set_changes,last_reg1,last_C
+1,room,300,0.18,83,,,E4,1D52
+2,grey object in direct sun,100000,0.18,127,0A:40A2 0A:40A9 0A:4138,1->0 at $001F,20,0010
+3,window,1000,0.18,129,0A:40A2 0A:40A9 0A:40BA,0->1 at $0048,E0,04BD
+4,white object in direct sun,100000,0.9,128,0A:40A2 0A:40A9 0A:40B2 0A:4138,1->0 at $001F,20,0010
+5,room,300,0.18,104,0A:40A2 0A:40A9 0A:40BA,0->1 at $0048,E4,1D18

@@ -222,6 +222,9 @@ _lh = list(csv.DictReader(open(os.path.join(ROOT, 'roms/jp_rev_a/experiments/bgb
 _lm = re.search(r'The other (\d+) heads: (\d+) hit in BGB, (\d+) explained', open(os.path.join(ROOT, 'docs/17_printing.md'), encoding='utf-8').read())   # need= the bullet of docs 17.7
 if not _lm or tuple(map(int, _lm.groups())) != (len(_lh), len(_lh) - _lb, _lb) or any(not r['hit_in'] and not r['note'] for r in _lh): bad('leftheads', 'docs 17.7 (need=The other N heads: a hit in BGB, b explained) quotes %s, left_heads.csv gives %s, or a head has neither a scene nor a reason' % (_lm and _lm.groups(), (len(_lh), len(_lh) - _lb, _lb)))
 else: ok('leftheads', '%d heads: %d hit in BGB, %d explained, as docs 17.7 says' % (len(_lh), len(_lh) - _lb, _lb))
+_l0 = list(csv.DictReader(io.StringIO(rd('roms/jp_rev_a/experiments/bgb_retrace/set0_light.csv'))))   # the same heads under the sensor model
+if {h for r in _l0 for h in r['pieces_executed'].split()} == {r['head'] for r in _lh if not r['hit_in']}: ok('leftheads', 'set0_light.csv: the sensor model runs the %d pieces that BGB cannot' % _lb)
+else: bad('leftheads', 'set0_light.csv does not run every piece without a BGB hit: rerun tools/jp/sensor_set0_run.py')
 _tool('cited', 'tools/cited_files.py')
 _tool('anchors', 'tools/doc_anchors.py')
 _nc = {f: re.findall(p, rd(f)) for f, p in (('docs/01_toolchain_and_status.md', r'([\d,]+) operands read as constants'), ('docs/02_wram_hram_map.md', r'([\d,]+) operands read as constants'), ('skills/gb-rom-disassembly/SKILL.md', r'([\d,]+) operands, 62 mode-table bytes'))}
