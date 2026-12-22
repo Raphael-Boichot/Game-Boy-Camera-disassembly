@@ -1893,9 +1893,9 @@ Menu07_CursorCallback::
 ; Menu cursor object: the D-pad picks the next item from the 8-byte item records, A selects (as 02:4CFD).
 ; -- cross-references, generated from the code --
 ; Called by: Menu07_CursorCallback
-; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
+; Reads: hPlayMenu_CursorUpdate_FFD1, hPlayMenu_CursorUpdate_FFD3, wFadeRunning, wKeysNew, wKeysNewRepeat,
 ;     wMenu07_CursorUpdate_D8F4
-; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Writes: hKittHost_YesNoCursor_FFD2, hStamp_ObjSlideIn_FFD4
 ; ================================================================================================================
 ; C: menu cursor object: the D-pad picks the next item from the 8-byte item records, A selects (as 02:4CFD)
 Menu07_CursorUpdate::
@@ -1929,9 +1929,9 @@ Menu07_CursorUpdate::
     jp nz, Jump_007_47fe                          ; $474E
 
 jr_007_4751:
-    ldh a, [hMode07_StateTable_FFD1]              ; $4751
+    ldh a, [hPlayMenu_CursorUpdate_FFD1]          ; $4751
     ld c, a                                       ; $4753
-    ldh a, [hMode07_StateTable_FFD3]              ; $4754
+    ldh a, [hPlayMenu_CursorUpdate_FFD3]          ; $4754
     ld b, a                                       ; $4756
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $4757
     ld l, a                                       ; $475A
@@ -1944,7 +1944,7 @@ jr_007_4751:
     rl h                                          ; $4767
     add hl, bc                                    ; $4769
     ld a, [hl+]                                   ; $476A
-    ldh [hMode07_StateTable_FFD2], a              ; $476B
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $476B
     ld a, [hl+]                                   ; $476D
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $476E
     ret                                           ; $4770
@@ -2040,15 +2040,15 @@ jr_007_47b2:
 ; -- cross-references, generated from the code --
 ; Jumped to from: Menu07_CursorUpdate
 ; Calls: Obj_Sound
-; Reads: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3, wMenu07_CursorUpdate_D8F4
-; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wMenu07_CursorUpdate_D8F4
+; Reads: hPlayMenu_CursorUpdate_FFD1, hPlayMenu_CursorUpdate_FFD3, wMenu07_CursorUpdate_D8F4
+; Writes: hKittHost_YesNoCursor_FFD2, hStamp_ObjSlideIn_FFD4, wMenu07_CursorUpdate_D8F4
 ; Takes the address of: wObjCmd_SetDC61
 ; ================================================================================================================
 Jump_007_47bf:
     ; The entry of the item, eight bytes, in the table of the direction pressed.
-    ldh a, [hMode07_StateTable_FFD1]              ; $47BF
+    ldh a, [hPlayMenu_CursorUpdate_FFD1]          ; $47BF
     ld c, a                                       ; $47C1
-    ldh a, [hMode07_StateTable_FFD3]              ; $47C2
+    ldh a, [hPlayMenu_CursorUpdate_FFD3]          ; $47C2
     ld b, a                                       ; $47C4
     ld a, [wMenu07_CursorUpdate_D8F4]             ; $47C5
     ld l, a                                       ; $47C8
@@ -2079,7 +2079,7 @@ Jump_007_47bf:
     rl h                                          ; $47EE
     add hl, bc                                    ; $47F0
     ld a, [hl+]                                   ; $47F1
-    ldh [hMode07_StateTable_FFD2], a              ; $47F2
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $47F2
     ld a, [hl+]                                   ; $47F4
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $47F5
     ld hl, wObjCmd_SetDC61                        ; $47F7
@@ -4669,7 +4669,7 @@ Puzzle15_PosRecord_Tbl57FB::
 ; HL = 07:57FB + 2 x + 8 y of $D970-$D971.
 ; -- cross-references, generated from the code --
 ; Reads: wPuzzleEmptyX, wPuzzleEmptyY
-; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0
+; Writes: hCopyReqSrcDstCnt, hObject_RunAll_FFD0
 ; Address taken by: Puzzle15_ObjTick
 ; ================================================================================================================
 ; C: HL = 07:57FB + 2 x + 8 y of $D970-$D971
@@ -4692,7 +4692,7 @@ Puzzle15_PosRecord::
     ld a, [hl+]                                   ; $5832
     ldh [hCopyReqSrcDstCnt + $4], a               ; $5833
     ld a, [hl+]                                   ; $5835
-    ldh [hMode07_StateTable_FFD0], a              ; $5836
+    ldh [hObject_RunAll_FFD0], a                  ; $5836
     jp Far_Return                                 ; $5838
 
 
@@ -4758,7 +4758,7 @@ jr_007_586b:
 ; HFFD2 / hFFD4 (object position) from Puzzle15_ScreenPosAddr.
 ; -- cross-references, generated from the code --
 ; Calls: Far_Call
-; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Writes: hKittHost_YesNoCursor_FFD2, hStamp_ObjSlideIn_FFD4
 ; Address taken by: Jump_002_5115, Jump_002_5138, Jump_002_515a, Jump_002_517d, Puzzle15_ObjToCell
 ; ================================================================================================================
 ; C: hFFD2 / hFFD4 (object position) from Puzzle15_ScreenPosAddr
@@ -4772,7 +4772,7 @@ Puzzle15_CursorToCell::
 
 jr_007_5890:
     ld a, [hl+]                                   ; $5890
-    ldh [hMode07_StateTable_FFD2], a              ; $5891
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $5891
     ld a, [hl+]                                   ; $5893
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $5894
     jp Far_Return                                 ; $5896

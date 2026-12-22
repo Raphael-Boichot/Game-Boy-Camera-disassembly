@@ -1,5 +1,5 @@
 addr,region,reads,writes,ptr_loads,banks,top_functions,written_consts
-c000,WRAM,0,0,60,00:6 01:14 02:1 04:12 05:9 06:12 07:6,Photo_LoadEmptyThumb:2 Photo_LoadToBufferAndVram:2 Photo_LoadThumbToVram:2 Photo_LoadToVramScreenOff:2,
+c000,WRAM,0,0,62,00:6 01:14 02:3 04:12 05:9 06:12 07:6,Photo_LoadEmptyThumb:2 Photo_LoadToBufferAndVram:2 Photo_LoadThumbToVram:2 Photo_LoadToVramScreenOff:2,
 c050,WRAM,0,0,1,06:1,06:5320:1,
 c070,WRAM,0,0,3,04:3,Fx28_Reduce2xTile2x2_FlipH:1 Fx29_Reduce2xQuadTL_FlipH:1 Fx2D_CopyLeftHalf_OnFlipH:1,
 c080,WRAM,0,0,6,04:5 07:1,Fx01_MirrorRtoL:1 Fx0A_Reduce2xQuadTR:1 Fx0E_CopyRightHalf:1 Fx11_CopyQuads_TR_BL:1,
@@ -82,7 +82,7 @@ d063,WRAM,0,1,0,0f:1,0f:4562:1,
 d064,WRAM,0,2,24,0f:26,Sfx1_Step_28:1 Sfx1_Step_2A:1 Sfx1_Step_26:1 Sfx1_Step_25:1,00:2
 d066,WRAM,2,7,7,0f:16,.code:20:2 Sfx1_Step_08:2 .code:2b:1 Sfx1_Step_0E:1,60:2 01:1 40:1 85:1 b0:1
 d067,WRAM,4,11,0,0f:15,.code:17:3 .code:19:2 0f:4915:2 .code:1e:1,87:6 83:1 85:1 f0:1 86:1
-d068,WRAM,0,63,1,00:2 01:5 02:1 05:24 06:8 07:22 0f:2,.code:1a:6 .code:3:2 ObjCmd_SoundCh1:1 Obj_SoundCh1:1,01:3 11:3 16:3 29:3 28:3 2e:3
+d068,WRAM,0,63,1,00:2 01:5 02:1 05:24 06:8 07:22 0f:2,.code:1a:5 .code:3:2 ObjCmd_SoundCh1:1 Obj_SoundCh1:1,01:3 11:3 16:3 29:3 28:3 2e:3
 d069,WRAM,0,1,2,0f:3,Snd_StopSong:1 0f:54a7:1 Snd_MusicTick:1,00:1
 d070,WRAM,0,26,1,00:2 01:2 02:3 05:9 06:8 07:1 0f:2,ObjCmd_SoundCh2:1 Obj_SoundCh2:1 ScriptCmd_SoundCh2:1 01:6bcc:1,09:14 08:4 01:2 03:1
 d071,WRAM,0,2,1,0f:3,Sfx3_Stop:1 Sfx3_Begin:1 Snd_SilenceChannels:1,00:1
@@ -131,13 +131,13 @@ d801,WRAM,3,2,0,00:1 06:4,06:461c:2 00:196e:1 .code:6f:1 06:4559:1,00:1
 d810,WRAM,0,0,5,00:1 01:2 06:2,.code:5b:2 06:45b7:2 Map_CopyColumnToD810:1,
 d880,WRAM,2,7,0,00:8 06:1,00:03c6:1 Oam_HideUnused:1 00:03dd:1 00:1773:1,00:6
 d881,WRAM,1,3,0,00:4,00:1763:1 00:1773:1 00:1820:1 00:1b3f:1,
-d882,WRAM,5,5,34,00:8 01:9 02:8 05:8 06:6 07:4 08:1,.code:9e:2 Lcd_SetupInlineNoIE:2 .code:b7:2 Stamp_ObjSlideOut:2,00:1
+d882,WRAM,5,5,37,00:8 01:9 02:11 05:8 06:6 07:4 08:1,.code:9e:2 Lcd_SetupInlineNoIE:2 .code:b7:2 Stamp_ObjSlideOut:2,00:1
 d883,WRAM,3,1,2,00:1 02:4 08:1,Fade_StartOut:2 00:0381:1 .code:5a:1 .code:87:1,
 d884,WRAM,2,1,0,00:1 02:2,Fade_StartOut:2 00:0381:1,
 d885,WRAM,2,1,0,00:1 02:2,Fade_StartOut:2 00:0381:1,
-d886,WRAM,2,4,0,00:5 02:1,.code:37:2 .code:9e:1 Lcd_SetupInlineNoIE:1 00:1a29:1,
+d886,WRAM,4,9,0,00:5 02:8,.code:37:2 PhotoTrain_PageBackSlide:2 PhotoTrain_PageForwardSlide:2 .code:9e:1,00:2 78:1
 d887,WRAM,0,2,0,00:2,.code:9e:1 Lcd_SetupInlineNoIE:1,
-d888,WRAM,0,2,0,00:2,.code:9e:1 Lcd_SetupInlineNoIE:1,
+d888,WRAM,2,7,0,00:2 02:7,PhotoTrain_PageBackSlide:2 PhotoTrain_PageForwardSlide:2 .code:9e:1 Lcd_SetupInlineNoIE:1,00:1 a0:1 78:1
 d889,WRAM,0,10,0,00:2 02:8,.code:9e:1 Lcd_SetupInlineNoIE:1 02:7887:1 02:7895:1,
 d88a,WRAM,0,13,0,00:13,Stat_SetIdle:1 Stat_SetTileToggleAt4F:1 Stat_SetTileToggleAt4F_B:1 Stat_SetTileToggleBAt4F:1,4f:4 ff:1 1f:1 07:1 17:1 27:1
 d88b,WRAM,2,2,10,00:4 06:10,.code:9e:2 Lcd_SetupInlineNoIE:2 Mode08_State00:1 06:65ff:1,
@@ -175,7 +175,7 @@ d8e1,WRAM,7,2,0,02:7 06:2,KeyPrompt_TickA:1 KeyPrompt_TickB:1 KeyPrompt_TickC:1 
 d8e2,WRAM,1,0,1,05:1 06:1,05:4036:1 Mode0B_State10:1,
 d8e3,WRAM,3,1,0,00:1 08:3,00:17da:1 Sgb_InitDataSnd:1 Sgb_FreezeScreen:1 Sgb_UnfreezeScreen:1,
 d8e4,WRAM,2,4,0,00:2 08:4,Sgb_FreezeScreen:2 Sgb_UnfreezeScreen:2 00:1773:1 00:1820:1,ff:1 00:1
-d8e5,WRAM,1,2,0,00:1 01:1 06:1,.code:1b:1 .code:c:1 .code:1a:1,00:1 02:1
+d8e5,WRAM,1,2,0,00:1 01:1 06:1,.code:1b:1 .code:c:1 Mode07_State00:1,00:1 02:1
 d8e6,WRAM,0,0,4,02:2 06:2,KeyPrompt_Keys4ADB:1 KeyPrompt_Keys4B06:1 .code:194:1 KeyPrompt_LoadSoundsB:1,
 d8e8,WRAM,0,0,2,02:2,KeyPrompt_Keys4AF0:1 KeyPrompt_Keys4B1C:1,
 d8ea,WRAM,0,0,1,02:1,KeyPrompt_Keys4B3A:1,
@@ -193,7 +193,7 @@ d8f6,WRAM,2,4,0,05:6,Mode00_State04:1 Mode01_State03:1 Mode01_State04:1 Mode01_S
 d8f7,WRAM,2,5,0,05:7,Mode00_State04:1 .code:44:1 .code:13:1 Mode03_State02:1,
 d8f8,WRAM,1,3,0,05:1 07:3,Mode00_State04:1 .code:7:1 Mode04_State01:1 07:6caa:1,
 d8f9,WRAM,2,4,0,05:1 06:5,Mode00_State04:1 NameCardEdit_RedrawScreen:1 Mode0B_State01:1 .code:7a:1,00:1
-d8fa,WRAM,1,4,0,06:5,.code:1a:1 06:65c8:1 06:6689:1 06:669e:1,00:1
+d8fa,WRAM,1,4,0,06:5,Mode07_State00:1 06:65c8:1 06:6689:1 06:669e:1,00:1
 d8fb,WRAM,1,2,0,07:3,.code:1a:1 Mode12_State01:1 07:4938:1,
 d8fc,WRAM,2,3,0,02:1 05:4,Mode02_State01:2 .code:2f:1 .code:26:1 05:510d:1,00:1
 d8fd,WRAM,9,5,0,02:1 05:13,.code:2f:1 .code:26:1 Mode02_State01:1 .code:4f:1,08:3 13:1 00:1
@@ -363,8 +363,8 @@ d9f5,WRAM,2,1,0,00:2 05:1,Blit_MaskPass_SrcA:1 Stamp_BlitFromD9F3:1 .code:12c:1,
 d9f6,WRAM,1,1,0,00:1 05:1,.code:1da:1 .code:12c:1,a0:1
 d9f7,WRAM,1,1,0,00:1 05:1,.code:1da:1 .code:12c:1,c5:1
 d9f8,WRAM,1,1,0,00:1 05:1,.code:1da:1 .code:12c:1,00:1
-d9fb,WRAM,9,3,0,02:2 06:10,02:4c23:1 02:4c32:1 .code:1a:1 06:648a:1,01:1
-d9fc,WRAM,6,3,1,06:10,06:6554:2 06:6573:2 06:60db:1 .code:1a:1,00:1
+d9fb,WRAM,9,3,0,02:2 06:10,02:4c23:1 02:4c32:1 Mode07_State00:1 06:648a:1,01:1
+d9fc,WRAM,11,3,1,02:5 06:10,PhotoTrain_TurnPageBack:2 PhotoTrain_TurnPageForward:2 .code:72:1 PhotoTrain_PageBackDrawMap:1,00:1
 d9fd,WRAM,8,3,0,02:1 06:10,.code:50:1 Exchange_RequestPage:1 Mode07_State02:1 06:6279:1,00:1 01:1
 d9fe,WRAM,7,9,0,00:7 06:9,.code:f:2 .code:38:2 00:1e98:2 .code:10:1,01:3 00:3 ff:2 f0:1
 d9ff,WRAM,2,1,1,06:4,06:60db:1 06:60fe:1 06:64e0:1 06:65ff:1,
@@ -623,7 +623,7 @@ ff8a,HRAM,12,13,0,00:25,Far_CallKeepA:2 Copy_FarDEtoHL:2 Copy_FarInverted:2 Copy
 ff8b,HRAM,35,78,0,00:105 05:2 08:6,Copy_FarDEtoHL:3 Copy_FarUnrolled:3 Vram_CopyHBlankFar:3 FrameRec_LoadMap:3,05:6 02:2 0f:2
 ff8c,HRAM,31,106,0,00:9 01:88 04:26 05:5 06:7 07:2,Sram_Format:4 Sram_VerifyPhotoInfo:3 Sram_VerifyVector:3 Sram_VerifyIdCard:3,10:18 00:16 02:10 08:6 01:5
 ff8d,HRAM,8,6,0,00:3 02:2 05:8 07:1,Mode_Set:2 00:0cf5:1 Fade_SetModeFromObject:1 Fade_End:1,
-ff8e,HRAM,40,132,1,00:2 01:35 02:10 05:43 06:25 07:58,State_Set:2 01:6bf7:2 01:6c57:2 01:6c6d:2,02:18 07:11 06:10 08:9 03:9 01:9
+ff8e,HRAM,42,132,1,00:2 01:35 02:12 05:43 06:25 07:58,State_Set:2 01:6bf7:2 01:6c57:2 01:6c6d:2,02:18 07:11 06:10 08:9 03:9 01:9
 ff8f,HRAM,0,1,0,00:1,Mode_Set:1,
 ff90,HRAM,2,4,0,00:1 01:5,State_Set:1 01:6bf7:1 01:6c57:1 01:6c6d:1,
 ff95,HRAM,10,7,0,00:1 02:5 05:4 06:1 07:6,Mode_Set:1 02:4d83:1 02:4eda:1 02:5480:1,01:1

@@ -95,7 +95,7 @@ DEF wMode14_State01_D8F0       EQU $d8f0 ; I 1  touched by Mode14_State01 (3), K
 DEF wMode14_State01_D8F1       EQU $d8f1 ; I 1  touched by Mode14_State01 (3), KittHost_TextStep (3), Mode14_State00 (1)
 DEF wReturnModeB               EQU $d8f2 ; C 1  a mode saved by Mode_SaveReturnD8F2 (b), the mode the print error screen $14 goes back to 
 DEF wReturnStateB              EQU $d8f3 ; C 1  its state, saved by Mode_SaveReturnD8F2 (c)  (hand)
-DEF wMenu07_CursorUpdate_D8F4  EQU $d8f4 ; I 1  touched by Menu07_CursorUpdate (6), Scratch_CursorUpdate (5), Mode07_StateTable (5)
+DEF wMenu07_CursorUpdate_D8F4  EQU $d8f4 ; I 1  touched by Menu07_CursorUpdate (6), Scratch_CursorUpdate (5), PlayMenu_CursorUpdate (4)
 DEF wMode01_State02_D8F5       EQU $d8f5 ; I 1  touched by Mode01_State02 (3), Mode00_State04 (1), Mode01_State00 (1)
 DEF wMode01_State05_D8F6       EQU $d8f6 ; I 1  touched by Mode01_State05 (2), Mode00_State04 (1), Mode01_State03 (1)
 DEF wMode03_State02_D8F7       EQU $d8f7 ; I 1  touched by Mode03_State02 (4), Mode00_State04 (1), Mode03_State00 (1)
@@ -269,11 +269,11 @@ DEF wBlit_MaskPass_SrcA_D9F5   EQU $d9f5 ; I 1  touched by Blit_MaskPass_SrcA (1
 DEF wBlit_MaskPass_SrcB_D9F6   EQU $d9f6 ; I 1  touched by Blit_MaskPass_SrcB (1), Stamp_SetBlitArea (1)
 DEF wBlit_MaskPass_SrcB_D9F7   EQU $d9f7 ; I 1  touched by Blit_MaskPass_SrcB (1), Stamp_SetBlitArea (1)
 DEF wBlit_MaskPass_SrcB_D9F8   EQU $d9f8 ; I 1  touched by Blit_MaskPass_SrcB (1), Stamp_SetBlitArea (1)
-DEF wMode07_StateTable_D9FB    EQU $d9fb ; I 1  touched by Mode07_StateTable (3), Obj_DrawPhotoIndex (2), Mode07_State00 (1)
-DEF wMode07_StateTable_D9FC    EQU $d9fc ; I 1  touched by Mode07_StateTable (4), Exchange_RequestPage (1), Mode07_State00 (1)
+DEF wPhotoTrainItem            EQU $d9fb ; C 1  photo train of the exchange (mode $08): the place of the photo under the cursor, byte 6 of
+DEF wPhotoTrainPage            EQU $d9fc ; C 1  photo train of the exchange (mode $08): the page of 8 photos, 0-3; - 1 at 06:6565, + 1 at 
 DEF wMode07_State02_D9FD       EQU $d9fd ; I 1  touched by Mode07_State02 (4), Exchange_ObjFollowD9FD (1), Exchange_RequestPage (1)
 DEF wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE EQU $d9fe ; I 1  touched by ObjScript_00_1E44_Mode09_ExchangeCommunicating_State03 (4), Mode09_State05 (2),
-DEF wExchange_RequestPage_D9FF EQU $d9ff ; I 1  touched by Exchange_RequestPage (2), Mode07_StateTable (1), Mode08_State00 (1)
+DEF wExchange_RequestPage_D9FF EQU $d9ff ; I 1  touched by Exchange_RequestPage (2), PhotoTrain_CursorUpdate_Far (1), Mode08_State00 (1)
 DEF wMode09_State0A_DA00       EQU $da00 ; I 1  touched by Mode09_State0A (2), Link_CountdownDA00 (1), Exchange_RequestPage (1)
 DEF wMode09_State0A_DA01       EQU $da01 ; I 1  touched by Mode09_State0A (2), Exchange_RequestPage (1), Mode09_State03 (1)
 DEF wUnusedLinkBufXor          EQU $da02 ; I 1  the Japanese wUnusedLinkBufXor, through 1 paired access site (06:6071); same code
@@ -447,10 +447,10 @@ DEF hObjCmd_SetCallback_FFC8   EQU $ffc8 ; I 1  touched by ObjCmd_SetCallback (1
 DEF hObject_RunAll_FFC9        EQU $ffc9 ; I 1  touched by Object_RunAll (2), Objects_DrawAll (1), KeyPrompt_Wait (1)
 DEF hObject_RunAll_FFCA        EQU $ffca ; I 1  touched by Object_RunAll (2), Objects_DrawAll (1), KeyPrompt_Wait (1)
 DEF hCopyReqSrcDstCnt          EQU $ffcb ; I 5  the Japanese hCopyReqSrcDstCnt, through 1 paired access site (04:4b2c); same code
-DEF hMode07_StateTable_FFD0    EQU $ffd0 ; I 1  touched by Mode07_StateTable (2), Object_RunAll (1), Obj_HideSprite (1)
-DEF hMode07_StateTable_FFD1    EQU $ffd1 ; I 1  touched by Mode07_StateTable (4), PlayMenu_CursorUpdate (3), Album_CursorUpdate (3)
-DEF hMode07_StateTable_FFD2    EQU $ffd2 ; I 1  touched by Mode07_StateTable (5), KittHost_YesNoCursor (4), Stamp_ObjPlaceOnStart (3)
-DEF hMode07_StateTable_FFD3    EQU $ffd3 ; I 1  touched by Mode07_StateTable (4), PlayMenu_CursorUpdate (3), Album_CursorUpdate (3)
+DEF hObject_RunAll_FFD0        EQU $ffd0 ; I 1  touched by Object_RunAll (1), Obj_HideSprite (1), Puzzle15_ObjTick (1)
+DEF hPlayMenu_CursorUpdate_FFD1 EQU $ffd1 ; I 1  touched by PlayMenu_CursorUpdate (3), Album_CursorUpdate (3), Scratch_CursorUpdate (3)
+DEF hKittHost_YesNoCursor_FFD2 EQU $ffd2 ; I 1  touched by KittHost_YesNoCursor (4), PhotoTrain_CursorUpdate_Far (4), Stamp_ObjPlaceOnStar
+DEF hPlayMenu_CursorUpdate_FFD3 EQU $ffd3 ; I 1  touched by PlayMenu_CursorUpdate (3), Album_CursorUpdate (3), Scratch_CursorUpdate (3)
 DEF hStamp_ObjSlideIn_FFD4     EQU $ffd4 ; I 1  touched by Stamp_ObjSlideIn (4), Stamp_ObjSlideOut (4), PrintGame_ObjKitty (4)
 DEF hObjCmd_Loop_FFD7          EQU $ffd7 ; I 1  touched by ObjCmd_Loop (2), Gfx_00_1DAB_Mode12_SlideShow_State00 (1), ObjCmd_SetLoop (1)
 DEF hExchange_ObjFollowD9FD_FFD8 EQU $ffd8 ; I 1  touched by Exchange_ObjFollowD9FD (3), Puzzle15_ObjMoving (2), Scratch_CursorUpdate (2)

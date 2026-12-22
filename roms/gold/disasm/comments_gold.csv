@@ -4457,7 +4457,7 @@ bank,addr,place,label,tag,text
 07,6519,step,SpaceFever_DecodePath,C,"Two lists: all the X, then all the Y."
 07,651D,step,SpaceFever_DecodePath,C,0 ends a list.
 07,6527,step,SpaceFever_DecodePath,C,"Up to 127: that many differences follow, one per point."
-07,6531,step,SpaceFever_DecodePath,C,Bit 7: a run. (count - 128) + 1 points with the same difference.
+07,6531,step,SpaceFever_DecodePath,C,Bit 7: a run. (count - 128) + 2 points with the same difference.
 07,653F,step,SpaceFever_DecodePath,C,The second list goes to the odd addresses.
 07,6548,header,SpaceFever_Collide_Waves,C,"Space Fever II (mode $07, the shooting game of PLAY): Shots vs enemies; enemies vs player; bullets vs player/shots."
 07,6555,header,SpaceFever_Collide_Boss,C,"Space Fever II (mode $07, the shooting game of PLAY): Shots vs boss; player collisions."

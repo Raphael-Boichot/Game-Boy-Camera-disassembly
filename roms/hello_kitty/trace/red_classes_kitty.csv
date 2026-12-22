@@ -27,7 +27,6 @@ addr,routine,red_bytes,effect,gate,forced-mode,forced-run,not-run
 00:24A6,Photo_LoadEmptyPicture,58,0,0,0,58,0
 00:256F,Photo_LoadEmptyThumb,50,0,0,0,0,50
 00:25A1,Img_ReduceToThumbnail,25,0,0,0,0,25
-01:4B61,Photo_LoadToVram,80,0,0,0,80,0
 01:5691,RecordBook_CountHundreds,18,0,0,0,0,18
 01:56B1,RecordBook_CountTens,3,0,0,0,0,3
 01:58C7,ScriptCmd_SoundCh1,6,0,0,0,0,6
@@ -143,15 +142,10 @@ addr,routine,red_bytes,effect,gate,forced-mode,forced-run,not-run
 05:4492,Mode0D_State02,8,0,0,0,8,0
 05:47E5,Unused_TakePhotos_SetPlaneMasks,29,0,0,0,0,29
 05:4A4F,Mode02_State02,1,0,0,0,1,0
-05:4B1B,Mode02_State04,23,0,0,0,23,0
-05:4BA1,Mode02_State06,8,0,0,0,0,8
 05:4CF4,Mode02_State0A,28,0,0,0,28,0
 05:4D10,Unused_Mode02_State0C,14,0,0,0,0,14
 05:4EB0,TakePhotos_PlaceFrameObjects,16,0,0,0,0,16
 05:4F3F,TakePhotos_FrameCallback,4,0,0,0,0,4
-05:5018,TakePhotos_FrameCallback2,22,0,0,0,0,22
-05:51E5,Mode02_State0D,81,0,0,0,81,0
-05:5244,Mode02_State0E,97,0,0,0,52,45
 05:564E,Stamp_BuildGraphicsLayer,1,0,0,0,0,1
 05:5695,Stamp_BuildMaskLayer,1,0,0,0,0,1
 05:5F29,Stamp_SetShiftMasks,6,0,0,0,0,6
@@ -162,7 +156,7 @@ addr,routine,red_bytes,effect,gate,forced-mode,forced-run,not-run
 05:64D5,Digits_LowNibbleTileAddr,1,0,0,0,0,1
 05:64F2,Digits_HighNibbleTileAddr,1,0,0,0,0,1
 05:6B97,Mode03_State06,10,0,0,0,0,10
-05:6E5C,Photo_DrawNumber,6,0,0,0,0,6
+05:6E5C,Photo_DrawNumber,4,0,0,0,0,4
 05:6F7A,Mode03_State00,13,0,0,0,0,13
 05:70B0,Mode03_State01,13,0,0,0,0,13
 05:71BC,Mode03_State02,6,0,0,0,0,6
@@ -190,11 +184,9 @@ addr,routine,red_bytes,effect,gate,forced-mode,forced-run,not-run
 06:4E1D,NameCardEdit_FieldAction,6,0,0,0,0,6
 06:536E,Mode0B_State05,1,0,0,0,0,1
 06:6086,Counters_AddReceived,14,0,0,0,0,14
-06:60B8,Exchange_RequestPage,6,0,0,0,0,6
+06:60B8,Exchange_RequestPage,4,0,0,0,0,4
 06:62ED,Mode07_State03,12,0,0,0,12,0
-06:6323,Mode07_StateTable,156,0,0,0,0,156
-06:667A,Mode08_State02,8,0,0,0,0,8
-06:66F4,Mode08_State03,32,0,0,0,0,32
+06:66F4,Mode08_State03,6,0,0,0,0,6
 06:6749,Mode09_State01,10,0,0,0,0,10
 06:6808,Mode09_State02,8,0,0,0,0,8
 06:68FA,Mode09_State05,6,0,0,0,0,6
@@ -283,10 +275,8 @@ addr,routine,red_bytes,effect,gate,forced-mode,forced-run,not-run
 0F:4D63,Sfx4_Step_01,26,0,0,0,26,0
 0F:4D81,Sfx4_Init_0D,8,0,0,0,8,0
 0F:4D8D,Sfx4_Init_0F,8,0,0,0,8,0
-0F:4DC6,Sfx4_Init_0E,8,0,0,0,8,0
-0F:4DCE,Sfx4_Step_0E,15,0,0,0,15,0
 0F:4DF6,Sfx4_Init_07,8,0,0,0,8,0
-0F:4DFE,Sfx4_Step_07,24,0,0,0,24,0
+0F:4DFE,Sfx4_Step_07,13,0,0,0,13,0
 0F:4E91,Sfx4_Init_11,8,0,0,0,8,0
 0F:4E99,Sfx4_Step_11,21,0,0,0,21,0
 0F:4EB2,Sfx4_Init_08,8,0,0,0,8,0
@@ -300,8 +290,6 @@ addr,routine,red_bytes,effect,gate,forced-mode,forced-run,not-run
 0F:504D,Sfx3_Init_02,14,0,0,0,14,0
 0F:5060,Sfx3_Step_04,20,0,0,0,20,0
 0F:507B,Sfx3_Init_04,14,0,0,0,14,0
-0F:50BA,Sfx3_Step_05_0A,24,0,0,0,24,0
-0F:50D2,Sfx3_Init_05_0A,14,0,0,0,14,0
 0F:50E5,Sfx3_Init_06,18,0,0,0,18,0
 0F:50F7,Sfx3_Step_06,36,0,0,0,36,0
 0F:5138,Sfx3_Begin_Wave518A,8,0,0,0,8,0

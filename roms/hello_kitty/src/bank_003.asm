@@ -163,7 +163,7 @@ Leftover_03_5208::
 ; ================================================================================================================
 ; OamList_03_5250_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
-; Data: 48 bytes
+; Data: 144 bytes
 ; Shown on: mode $02 state $04, mode $02 state $09
 ; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01, ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
@@ -173,17 +173,6 @@ OamList_03_5250_Mode02_TakePhotos_State01::
     db $14, $08, $c5, $00, $14, $00, $c4, $00, $0c, $08, $c3, $00, $04, $08, $c2, $00
     db $0c, $00, $c1, $00, $04, $00, $c0, $01, $14, $08, $cb, $00, $14, $00, $ca, $00
     db $0c, $08, $c9, $00, $04, $08, $c8, $00, $0c, $00, $c7, $00, $04, $00, $c6, $01
-
-
-; ================================================================================================================
-; Leftover_03_5280
-; -- cross-references, generated from the code --
-; Data: 96 bytes
-; Shown on: mode $02 state $04, mode $02 state $09
-; Listed in: ObjScript_02_4358_Mode02_TakePhotos_State01, ObjScript_02_4398_Mode02_TakePhotos_State01
-; ================================================================================================================
-; I: leftover: 96 bytes (03:5280-52DF) that no run reads or executes and that no code names
-Leftover_03_5280::
     db $14, $08, $d1, $00, $14, $00, $d0, $00, $0c, $08, $cf, $00, $04, $08, $ce, $00
     db $0c, $00, $cd, $00, $04, $00, $cc, $01, $14, $08, $d7, $00, $14, $00, $d6, $00
     db $0c, $08, $d5, $00, $04, $08, $d4, $00, $0c, $00, $d3, $00, $04, $00, $d2, $01
@@ -195,7 +184,7 @@ Leftover_03_5280::
 ; ================================================================================================================
 ; OamList_03_52E0_Mode02_TakePhotos_State01
 ; -- cross-references, generated from the code --
-; Data: 16 bytes
+; Data: 120 bytes
 ; Shown on: mode $02 state $09
 ; Listed in: ObjScript_02_4398_Mode02_TakePhotos_State01
 ; ================================================================================================================
@@ -203,19 +192,9 @@ Leftover_03_5280::
 ; (trace/read_screens_kitty*.npz); kind OAM from the evidence of tools/kitty_layout_kinds.py
 OamList_03_52E0_Mode02_TakePhotos_State01::
     db $10, $08, $e7, $00, $08, $08, $e6, $00, $10, $00, $e5, $00, $08, $00, $e4, $01
-
-
-; ================================================================================================================
-; Leftover_03_52F0
-; -- cross-references, generated from the code --
-; Data: 104 bytes
-; Shown on: mode $02 state $09
-; Listed in: ObjScript_02_4398_Mode02_TakePhotos_State01
-; ================================================================================================================
-; I: leftover: 104 bytes (03:52F0-5357) that no run reads or executes and that no code names
-Leftover_03_52F0::
     db $10, $08, $eb, $00, $08, $08, $ea, $00, $10, $00, $e9, $00, $08, $00, $e8, $01
     db $10, $08, $ef, $00, $08, $08, $ee, $00, $10, $00, $ed, $00, $08, $00, $ec, $01
+
     db $10, $24, $71, $00, $08, $24, $70, $00, $10, $1c, $6f, $00, $08, $1c, $6e, $00
     db $10, $14, $6d, $00, $08, $14, $6c, $00, $10, $0c, $6b, $00, $08, $0c, $6a, $00
     db $10, $04, $69, $00, $08, $04, $68, $00, $10, $fc, $67, $00, $08, $fc, $66, $00
@@ -283,7 +262,7 @@ Leftover_03_633C::
 ; Shown on: mode $06 state $23, mode $1B state $00
 ; Listed in: ObjScript_02_75F0_Mode06_Printing_State24
 ; ================================================================================================================
-; C: read in the runs by VramQueue_Run, Obj_DrawSprite, Map_CopyRect; first read on the screen Mode06_Printing_State19
+; C: read in the runs by Obj_DrawSprite; first read on the screen Mode06_Printing_State19
 ; (trace/read_screens_kitty*.npz)
 OamList_03_637C_Mode06_Printing_State19::
     db $0a, $0c, $2d, $30, $0a, $04, $2e, $10, $0a, $fc, $2d, $10, $fa, $08, $21, $10
@@ -336,29 +315,19 @@ Leftover_03_6524::
 ; ================================================================================================================
 ; OamList_03_67EC_Mode08_ExchangePhotoTrain_State05
 ; -- cross-references, generated from the code --
-; Data: binary (680 bytes, INCBIN)
+; Data: binary (976 bytes, INCBIN)
 ; Listed in: ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05,
 ;     ObjScript_02_7DF0_Mode08_ExchangePhotoTrain_State05
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode08_ExchangePhotoTrain_State05
 ; (trace/read_screens_kitty*.npz)
 OamList_03_67EC_Mode08_ExchangePhotoTrain_State05::
-    INCBIN "data/bank_03/OamList_03_67EC_Mode08_ExchangePhotoTrain_State05.bin" ; $67EC, 680 bytes
-
-; ================================================================================================================
-; Leftover_03_6A94
-; -- cross-references, generated from the code --
-; Data: binary (296 bytes, INCBIN)
-; Listed in: ObjScript_02_4790_Mode08_ExchangePhotoTrain_State05
-; ================================================================================================================
-; I: leftover: 296 bytes (03:6A94-6BBB) that no run reads or executes and that no code names
-Leftover_03_6A94::
-    INCBIN "data/bank_03/Leftover_03_6A94.bin" ; $6A94, 296 bytes
+    INCBIN "data/bank_03/OamList_03_67EC_Mode08_ExchangePhotoTrain_State05.bin" ; $67EC, 976 bytes
 
 ; ================================================================================================================
 ; OamList_03_6BBC_Mode09_ExchangeCommunicating_State0A
 ; -- cross-references, generated from the code --
-; Data: 104 bytes
+; Data: 160 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: read in the runs by Obj_DrawSprite; first read on the screen Mode09_ExchangeCommunicating_State0A
@@ -372,15 +341,6 @@ OamList_03_6BBC_Mode09_ExchangeCommunicating_State0A::
     db $08, $08, $13, $10, $08, $00, $12, $10, $08, $f8, $11, $10, $00, $08, $03, $10
     db $00, $00, $02, $10, $00, $f8, $01, $11
 
-
-; ================================================================================================================
-; Leftover_03_6C24
-; -- cross-references, generated from the code --
-; Data: 56 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; I: leftover: 56 bytes (03:6C24-6C5B) that no run reads or executes and that no code names
-Leftover_03_6C24::
     db $08, $08, $10, $10, $08, $00, $00, $10, $18, $f0, $30, $10, $10, $f0, $20, $10
     db $18, $08, $33, $10, $18, $00, $32, $10, $18, $f8, $31, $10, $10, $08, $23, $10
     db $10, $00, $22, $10, $10, $f8, $21, $10, $08, $f8, $11, $10, $00, $08, $03, $10

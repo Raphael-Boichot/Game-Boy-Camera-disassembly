@@ -4322,7 +4322,7 @@ Stamp_CursorCallback::
 ; Reads: wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5F, wKeysNew,
 ;     wKeysNewRepeat, wStamp_CursorUpdate_D996, wStamp_CursorUpdate_D9A8, wStamp_CursorUpdate_D9A9,
 ;     wStamp_CursorUpdate_D9AA (+ 5 more)
-; Writes: hMode07_StateTable_FFD2, hObject_RunAll_FFC5, hObject_RunAll_FFC6, hObject_RunAll_FFC9,
+; Writes: hKittHost_YesNoCursor_FFD2, hObject_RunAll_FFC5, hObject_RunAll_FFC6, hObject_RunAll_FFC9,
 ;     hObject_RunAll_FFCA, hStamp_ObjSlideIn_FFD4, wSndSfx1, wStamp_CursorUpdate_D996 (+ 4 more)
 ; ================================================================================================================
 ; C: object callback: position from $D9A9-$D9AA; in step $D994 = 0 shows it (00:222C), = 2 reads the D-pad ($D8DA) to
@@ -4335,7 +4335,7 @@ Stamp_CursorUpdate::
     ld de, $fffa                                  ; $584c: $11 $fa $ff (a number, not a RAM address: ram_exclude)
     add hl, de                                    ; $584F
     ld a, [wStamp_CursorUpdate_D9A9]              ; $5850
-    ldh [hMode07_StateTable_FFD2], a              ; $5853
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $5853
     ld a, [wStamp_CursorUpdate_D9AA]              ; $5855
     add [hl]                                      ; $5858
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $5859
@@ -4437,7 +4437,7 @@ jr_005_58a2:
     rl h                                          ; $58E5
     add hl, bc                                    ; $58E7
     ld a, [hl+]                                   ; $58E8
-    ldh [hMode07_StateTable_FFD2], a              ; $58E9
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $58E9
     ld [wStamp_CursorUpdate_D9A9], a              ; $58EB
     ld a, [hl+]                                   ; $58EE
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $58EF
@@ -5552,7 +5552,7 @@ jr_005_622b:
 ; Jumped to from: AlbumText_CursorUpdate
 ; Calls: Call_000_2205
 ; Reads: wAlbumText_CursorUpdate_D98F
-; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4, wAlbumText_CursorUpdate_D98F,
+; Writes: hKittHost_YesNoCursor_FFD2, hStamp_ObjSlideIn_FFD4, wAlbumText_CursorUpdate_D98F,
 ;     wAlbumText_CursorUpdate_D991, wAlbumText_ObjPosFromD990, wSndSfx1
 ; ================================================================================================================
 Jump_005_625d:
@@ -5594,7 +5594,7 @@ jr_005_625d:
     rl h                                          ; $6293
     add hl, bc                                    ; $6295
     ld a, [hl+]                                   ; $6296
-    ldh [hMode07_StateTable_FFD2], a              ; $6297
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $6297
     ld [wAlbumText_ObjPosFromD990], a             ; $6299
     ld a, [hl+]                                   ; $629C
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $629D
@@ -7069,7 +7069,6 @@ FrameRec_LoadTiles_Tbl6AAD::
     db BANK(Gfx_35_6A00_Mode11_StrawberryChannel_State07)
 
 
-
 ; ================================================================================================================
 ; FrameRec_LoadMap_Tbl6AC5
 ; -- cross-references, generated from the code --
@@ -7871,7 +7870,7 @@ jr_005_6e43:
 ; -- cross-references, generated from the code --
 ; Calls: Bin_ToBcd, Copy_FarDEtoHL, Vram_CopyHBlankFar
 ; Address taken by: Album_ObjDrawIndex, Album_ObjDrawIndexB, Obj_DrawPhotoCount, Obj_DrawPhotoCountPlus1,
-;     Obj_DrawPhotoIndex, Obj_DrawPhotoIndex_4C23, Obj_DrawPhotoIndex_4C32
+;     Obj_DrawPhotoIndex, Obj_DrawPhotoIndex_4C23, Obj_DrawPhotoIndex_4C32, Obj_DrawPhotoIndex_4C41
 ; ================================================================================================================
 ; C: A (0 taken as 1) as BCD (00:0C9A) with digit tiles of 0C:7840 into $87B0; mode $02 state $03; runs in the camera
 ; view and the album

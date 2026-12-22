@@ -22,9 +22,10 @@ Gfx_0C_4000_Mode05_StampWindow_State06::
 ; Leftover_0C_7880
 ; Leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names. (I)
 ; -- cross-references, generated from the code --
+; Data: 96 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 160 bytes (0C:7880-791F) that no run reads or executes and that no code names
+; I: leftover: 96 bytes (0C:7880-78DF) that no run reads or executes and that no code names
 Leftover_0C_7880::
     db $7f, $4a, $7f, $4a, $ff, $ee, $7f, $42, $ff, $e2, $7f, $70, $1f, $1f, $00, $00
     db $7f, $4e, $7f, $48, $ff, $ee, $7f, $42, $ff, $ee, $7f, $70, $1f, $1f, $00, $00
@@ -32,10 +33,20 @@ Leftover_0C_7880::
     db $7f, $4e, $7f, $42, $ff, $e2, $7f, $42, $ff, $e2, $7f, $70, $1f, $1f, $00, $00
     db $7f, $4e, $7f, $4a, $ff, $ee, $7f, $4a, $ff, $ee, $7f, $70, $1f, $1f, $00, $00
     db $7f, $4e, $7f, $4a, $ff, $ee, $7f, $42, $ff, $ee, $7f, $70, $1f, $1f, $00, $00
-    db $7f, $40, $7f, $40, $ff, $e8, $7f, $48, $ff, $e1, $7f, $70, $1f, $1f
+
+
+; ================================================================================================================
+; Src_0C_78E0_Mode02_TakePhotos_State06
+; -- cross-references, generated from the code --
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; C: read in the runs by Vram_CopyHBlank; first read on the screen Mode02_TakePhotos_State06
+; (trace/read_screens_kitty*.npz)
+Src_0C_78E0_Mode02_TakePhotos_State06::
+    db $7f, $40, $7f, $40, $ff, $e8, $7f, $48, $ff, $e1, $7f, $70, $1f, $1f, $00, $00
 
     ; padding
-    ds $32, $00
+    ds $30, $00
 
 
 ; ================================================================================================================
@@ -61,11 +72,10 @@ Gfx_0C_7920_Mode02_TakePhotos_State06::
     db $fa, $e6, $fe, $22, $ff, $27, $fe, $22, $ff, $27, $fe, $0e, $f8, $f8, $00, $00
     db $fa, $e6, $fe, $a2, $ff, $e7, $fe, $a2, $ff, $e7, $fe, $0e, $f8, $f8, $00, $00
     db $fa, $e6, $fe, $a2, $ff, $e7, $fe, $22, $ff, $e7, $fe, $0e, $f8, $f8, $00, $00
-
-    db $fa, $06, $fe, $02, $ff, $17, $fe, $12, $ff, $87, $fe, $0e, $f8, $f8
+    db $fa, $06, $fe, $02, $ff, $17, $fe, $12, $ff, $87, $fe, $0e, $f8, $f8, $00, $00
 
     ; padding
-    ds $52, $00
+    ds $50, $00
 
 
 ; ================================================================================================================
@@ -217,34 +227,12 @@ Gfx_0C_7E20_Mode06_Printing_State24::
 ; ================================================================================================================
 ; Src_0C_7E80_Prn_SendPacketByte
 ; -- cross-references, generated from the code --
-; Data: binary (65 bytes, INCBIN)
+; Data: binary (256 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
 ; C: read in the runs by Vram_CopyHBlank, Prn_SendPacketByte, VramQueue_Run
 Src_0C_7E80_Prn_SendPacketByte::
-    INCBIN "data/bank_0c/Src_0C_7E80_Prn_SendPacketByte.bin" ; $7E80, 65 bytes
-
-; ================================================================================================================
-; Leftover_0C_7EC1
-; -- cross-references, generated from the code --
-; Data: 191 bytes
-; No reference in the code (reached by fall-through, a computed jump, or not at all).
-; ================================================================================================================
-; I: leftover: 191 bytes (0C:7EC1-7F7F) that no run reads or executes and that no code names
-Leftover_0C_7EC1::
-    db $00, $24, $24, $24, $7e, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $5a, $42, $42, $42
-    db $42, $3a, $7a, $3a, $3a, $0a, $0a, $0a, $0a, $04, $0e, $04, $04, $00, $00, $00
-    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5c, $5e, $5c, $5e, $42, $42, $42
-    db $42, $3a, $7a, $3a, $7a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00, $00
-    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5c, $5e, $5c, $5e, $42, $42, $42
-    db $42, $5a, $5a, $5a, $5a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00, $00
-    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5a, $5a, $5a, $5a, $2a, $7a, $2a
-    db $2a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $0a, $04, $0e, $04, $04, $00, $00, $00
-    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5a, $5a, $5a, $5a, $42, $42, $42
-    db $42, $5a, $5a, $5a, $5a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00, $00
-    db $00, $3c, $3c, $3c, $7e, $42, $42, $42, $42, $5a, $5a, $5a, $5a, $42, $42, $42
-    db $42, $3a, $7a, $3a, $7a, $42, $42, $42, $42, $3c, $7e, $3c, $3c, $00, $00
-
+    INCBIN "data/bank_0c/Src_0C_7E80_Prn_SendPacketByte.bin" ; $7E80, 256 bytes
 
 ; ================================================================================================================
 ; Gfx_0C_7F80_Mode02_TakePhotos_State08

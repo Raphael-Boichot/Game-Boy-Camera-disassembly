@@ -863,7 +863,7 @@ bank,addr,place,label,tag,text
 02,4FF9,header,StrawberryCh_DotTick,C,StrawberryCh_DotPosition; hidden ($C0) while $D92C is set.
 02,500B,header,StrawberryCh_DotHidden,C,"Waits for $D92C = 0, then back to 02:4FF9."
 02,501C,header,StrawberryCh_HintTick,C,HFFD8 - 1 ends it; a key ($D8D9 & $33) ends it early.
-02,5070,header,Puzzle15_ObjFrameByD97C,C,"Object command of the puzzle's bar marker: its x (`hMode07_StateTable_FFD2`) from the 17-byte table after the routine, indexed by the units left in `wPuzzleTimeLeft` (0: $C0, off the screen; 1-16: $18 to $90 in steps of 8), so the marker follows the end of the bar."
+02,5070,header,Puzzle15_ObjFrameByD97C,C,"Object command of the puzzle's bar marker: its x (`hKittHost_YesNoCursor_FFD2`) from the 17-byte table after the routine, indexed by the units left in `wPuzzleTimeLeft` (0: $C0, off the screen; 1-16: $18 to $90 in steps of 8), so the marker follows the end of the bar."
 02,5099,header,Puzzle15_ObjWaitMove,C,"Waits for $D975 bit 0, then 02:50AB."
 02,50AB,header,Puzzle15_ObjMoving,C,"While $D975 bit 0 is clear counts hFFD8 down, then back to 02:5099."
 02,50AB,step,Puzzle15_ObjMoving,C,The puzzle is moving: 20 more frames.
@@ -2143,7 +2143,7 @@ bank,addr,place,label,tag,text
 06,6134,header,PhotoTrain_LoadPageMap,C,"The map of page A (pointer table 06:6129, bank $16) into HL ($9800 in mode $08 state $00); runs in the linked exchange (BGB)."
 06,6134,step,PhotoTrain_LoadPageMap,C,"The map of the page, $260 bytes of bank $16."
 06,6168,header,PhotoTrain_FillEmptyTiles,C,"8 x the same 256 bytes of 17:7800 (the empty-slot picture) into $9000-$97FF; mode $08 state $00, runs in the linked exchange (BGB)."
-06,6198,header,Mode07_State00,C,"EXCHANGE (こうかん, mode $07, the option window): objects and scripts cleared, three far copies; the photo train's cursor and page cleared, photo 1 (`wMode07_StateTable_D9FB`); the return point mode $09 state 0 (the link stopped, back to the menu); the frame callback, the LCD; the serial registers and the link's page count and connected flag cleared; the music, four objects; a fade in to state 1."
+06,6198,header,Mode07_State00,C,"EXCHANGE (こうかん, mode $07, the option window): objects and scripts cleared, three far copies; the photo train's cursor and page cleared, photo 1 (`wPhotoTrainItem`); the return point mode $09 state 0 (the link stopped, back to the menu); the frame callback, the LCD; the serial registers and the link's page count and connected flag cleared; the music, four objects; a fade in to state 1."
 06,6199,step,Mode07_State00,C,"Set up with the LCD off: objects and scripts cleared, three far copies."
 06,61CE,step,Mode07_State00,C,"The page, cursor and direction reset; the return point set."
 06,61F6,step,Mode07_State00,C,The serial port and the link state cleared; the exchange music.
@@ -2165,14 +2165,14 @@ bank,addr,place,label,tag,text
 06,630F,step,Mode07_State04,C,The other one waits.
 06,6318,header,Mode07_Exchange,C,ModeTable entry $07: BGB screen 07:02 (give / receive).
 06,6323,header,Mode07_StateTable,C,"State table of mode $07, read by $0189 with hFF8E."
-06,644C,step,Call_006_6443,C,"(`06:6443`, the exchange screen's cursor object) Left / Right choose give or receive."
+06,644C,step,Call_006_6443,C,"A direction key: DE = the place of the next item in the record of the item under the cursor (2 left, 3 right, 4 up, 5 down). The item table is the object's own (`PhotoTrain_ItemTbl` on the photo train)."
 06,6466,step,Call_006_6443,C,"A: the choice confirmed, with its sound and objects."
-06,6565,step,Jump_006_6554,C,(`06:6554`) The photo train's page: the next or previous page requested.
-06,6573,step,Jump_006_6573,C,"The page ends, the object stops."
-06,657D,step,Jump_006_6573,C,A sound; the next page.
-06,658B,step,Jump_006_6573,C,The leaving script.
-06,6592,step,Jump_006_6573,C,"The place of the cursor, eight bytes an item."
-06,65B6,header,Mode08_State00,C,"The photo train (mode $08, the leader picks a photo; roms/hello_kitty/README.md, Photo exchange and Two linked units in the core): the LCD off with the LCD STAT interrupt off, objects and scripts cleared, one far copy, the train's cursor restored; the number of photos to browse into `wExchange_RequestPage_D9FF` (the giver's own count, or the partner's when this unit receives); the empty tiles and the map of page `wMode07_StateTable_D9FC` (`PhotoTrain_FillEmptyTiles`, `PhotoTrain_LoadPageMap`); a fade in to state 1, the LCD and the music."
+06,6565,step,PhotoTrain_TurnPageBack,C,"The previous page of 8 photos, and the script that slides it in."
+06,6573,step,PhotoTrain_TurnPageForward,C,"The page ends, the object stops."
+06,657D,step,PhotoTrain_TurnPageForward,C,A sound; the next page.
+06,658B,step,PhotoTrain_TurnPageForward,C,The script that slides it in.
+06,6592,step,PhotoTrain_TurnPageForward,C,"The place of the cursor, eight bytes an item."
+06,65B6,header,Mode08_State00,C,"The photo train (mode $08, the leader picks a photo; roms/hello_kitty/README.md, Photo exchange and Two linked units in the core): the LCD off with the LCD STAT interrupt off, objects and scripts cleared, one far copy, the train's cursor restored; the number of photos to browse into `wExchange_RequestPage_D9FF` (the giver's own count, or the partner's when this unit receives); the empty tiles and the map of page `wPhotoTrainPage` (`PhotoTrain_FillEmptyTiles`, `PhotoTrain_LoadPageMap`); a fade in to state 1, the LCD and the music."
 06,65B6,step,Mode08_State00,C,LYC interrupt off; the LCD turned off at the next VBlank.
 06,65CC,step,Mode08_State00,C,Objects and scripts cleared; the far copies.
 06,65EF,step,Mode08_State00,C,"The photo count: the own one (bit 7 cleared) for the leader, the other unit's otherwise."
@@ -2192,14 +2192,14 @@ bank,addr,place,label,tag,text
 06,66F4,header,Mode08_State03,C,"Another page: the choice flag cleared, the page fetched (`Exchange_RequestPage`; a failure shows message 3); state 2."
 06,671C,header,Mode08_ExchangePhotoTrain,C,ModeTable entry $08: BGB linked exchange (two units): the giving unit chooses its photo on the photo train (states $00-$05).
 06,6733,header,Mode09_State00,C,"Stops the link (`Link_Stop`, with a delay, until it stops), clears `wLnkConnected` and goes to the option window (mode $01 state 3); the return point of the exchange screens."
-06,6749,header,Mode09_State01,C,"The giver confirms the photo (it leads): LCD off, objects, scripts and memory cleared, two far copies; photo `wMode07_StateTable_D9FB` in frame $28 (or the no-photo picture); its record ($55 bytes of `wSlotTagOwnerCopy`) to $CF00 for the link, the sender's sex (`wIdCard` + $0D) to `wLinkSenderGender`, the slot's checksum (`Link_SumSlotBuffer`); question 5 (`KeyPrompt_LoadSounds`); a fade in to state 2, the LCD STAT interrupt on."
+06,6749,header,Mode09_State01,C,"The giver confirms the photo (it leads): LCD off, objects, scripts and memory cleared, two far copies; photo `wPhotoTrainItem` in frame $28 (or the no-photo picture); its record ($55 bytes of `wSlotTagOwnerCopy`) to $CF00 for the link, the sender's sex (`wIdCard` + $0D) to `wLinkSenderGender`, the slot's checksum (`Link_SumSlotBuffer`); question 5 (`KeyPrompt_LoadSounds`); a fade in to state 2, the LCD STAT interrupt on."
 06,6777,step,Mode09_State01,C,"LCD off, objects, scripts and memory cleared, the screen's tiles."
 06,67A8,step,Mode09_State01,C,"The photo to give in frame $28, or the no-photo picture."
 06,67D2,step,Mode09_State01,C,"Its record to $CF00, the sender's sex, the slot checksum; question 5."
 06,6808,header,Mode09_State02,C,The answer: yes (bit 0 of `wMode06_State0A_D8DF`) starts the transfer (state 3); no (bit 1) back to the photo train.
 06,6808,step,Mode09_State02,C,Yes: the transfer.
 06,6817,step,Mode09_State02,C,No: back to the photo train.
-06,6827,header,Mode09_State03,C,"The communicating screen: LCD off, objects cleared, two far copies, the countdown `wMode09_State0A_DA00` / `wMode09_State0A_DA01` at $200 frames, the music, three objects (scripts 00:1EB4, 00:1E1B, 00:1E44). The giver queues the page as its slot (`wLnkSlot`, ready) and waits for the end (state 5); the receiver asks for photo `wMode07_StateTable_D9FB` - 1 and follows the transfer (state 4)."
+06,6827,header,Mode09_State03,C,"The communicating screen: LCD off, objects cleared, two far copies, the countdown `wMode09_State0A_DA00` / `wMode09_State0A_DA01` at $200 frames, the music, three objects (scripts 00:1EB4, 00:1E1B, 00:1E44). The giver queues the page as its slot (`wLnkSlot`, ready) and waits for the end (state 5); the receiver asks for photo `wPhotoTrainItem` - 1 and follows the transfer (state 4)."
 06,6827,step,Mode09_State03,C,LYC interrupt off; the LCD turned off at the next VBlank.
 06,683D,step,Mode09_State03,C,Objects and scripts cleared; the far copies.
 06,6866,step,Mode09_State03,C,The countdown set ($200 frames).
@@ -2222,7 +2222,7 @@ bank,addr,place,label,tag,text
 06,6A12,step,Exchange_InitScreen,C,The animation runs; the callback and the LCD.
 06,6A2A,step,Exchange_InitScreen,C,The music and the three objects.
 06,6A4E,header,Mode09_State08,C,"The unit that waits (the other leads): the waiting screen (`Exchange_InitScreen`), a fade in to state $0A."
-06,6A59,header,Mode09_State0A,C,"The waiting unit reads the partner's commands (`wLnkCmdRx`): $EF (the partner left) goes to state 0; bit 7, a page request: the 8 thumbnails of page (command AND 3) loaded (`Photos_LoadPage8`) and sent, a countdown of $B4 frames, state $0B; bit 6, a photo chosen: its number ((command AND $1F) + 1) into `wMode07_StateTable_D9FB`, a countdown of $200 frames; the giver confirms it (state $0C), the receiver waits for it (state $0E)."
+06,6A59,header,Mode09_State0A,C,"The waiting unit reads the partner's commands (`wLnkCmdRx`): $EF (the partner left) goes to state 0; bit 7, a page request: the 8 thumbnails of page (command AND 3) loaded (`Photos_LoadPage8`) and sent, a countdown of $B4 frames, state $0B; bit 6, a photo chosen: its number ((command AND $1F) + 1) into `wPhotoTrainItem`, a countdown of $200 frames; the giver confirms it (state $0C), the receiver waits for it (state $0E)."
 06,6A5E,step,Mode09_State0A,C,"Bit 7: a page request ($EF: the partner left, back to state 0)."
 06,6A69,step,Mode09_State0A,C,The asked page loaded and sent; at most $B4 frames; state $0B.
 06,6A8A,step,Mode09_State0A,C,Bit 6: the photo slot chosen by the partner (low 5 bits); the countdown set; state $0C (fade) or $0E by direction.
@@ -2230,7 +2230,7 @@ bank,addr,place,label,tag,text
 06,6ABB,step,Mode09_State0B,C,The animation stops.
 06,6AC2,step,Mode09_State0B,C,Too long: message 3.
 06,6ACA,step,Mode09_State0B,C,The page is sent: the next command.
-06,6AD4,header,Mode09_State0C,C,"The giver confirms the photo the receiver chose: as state 1 (photo `wMode07_StateTable_D9FB` in frame $28, its record to $CF00, the sender's sex), $100 bytes of $C800 to $8E00, question $0A (`KeyPrompt_LoadSoundsB`); a fade in to state $0D."
+06,6AD4,header,Mode09_State0C,C,"The giver confirms the photo the receiver chose: as state 1 (photo `wPhotoTrainItem` in frame $28, its record to $CF00, the sender's sex), $100 bytes of $C800 to $8E00, question $0A (`KeyPrompt_LoadSoundsB`); a fade in to state $0D."
 06,6B2F,step,Mode09_State0C,C,"The photo the receiver chose, in frame $28."
 06,6B53,step,Mode09_State0C,C,"Its record to $CF00, the sender's sex, $100 bytes of $C800 to $8E00, question $0A."
 06,6B9F,header,Mode09_State0D,C,The giver's answer: yes (bit 0) sends the photo (state 9); no (bit 1) refuses (`wLnkReadyTx` $EF) and waits again (state 8).

@@ -55,7 +55,7 @@ sfx1,19,SFX1_19,C,8,an effect id of channel sfx1,05:59BF 05:6332 06:4966 06:5221
 sfx1,1A,SFX1_1A,C,3,an effect id of channel sfx1,07:49E7 07:5D1E 07:6194 | SlideShow_FrameCallback; Puzzle15_FrameCallback2 (0F:0A 15 puzzle: a drawing); Mode10_State02 (10:02 Scratch card board)
 sfx1,1D,SFX1_1D,C,4,an effect id of channel sfx1,01:6E9B 05:5028 05:6355 06:49BC | Mode06_State0D (06:0D Printing: print intensity while START is held (うすい / こい)); TakePhotos_FrameCallback2 (02:01 Take photos: camera view); AlbumText_CursorUpdate; NameCardEdit_PhotoCursorUpdate (0B:04 Name card: choose a photo)
 sfx1,1E,SFX1_EXCHANGE_1E,C,2,"every site in Mode07 (07:02 Exchange: give or receive, Left / Right between the two items); requested and heard in a BGB replay of normal play (keys A Start Up A Right Left Right: 3 writes of $1E to wSndSfx1 from 06:6281 / 06:6293; C after a BGB replay)",06:6281 06:6293 | Mode07_State02 (07:02 Exchange: give or receive)
-sfx1,20,SFX1_20,C,8,an effect id of channel sfx1,05:5909 05:597F 05:62B7 05:62BF 05:62D4 06:48EB 06:490E 06:64D9 | Stamp_CursorUpdate; AlbumText_CursorUpdate; NameCardEdit_PhotoCursorUpdate (0B:04 Name card: choose a photo); Mode07_Exchange (07:00 Exchange)
+sfx1,20,SFX1_20,C,8,an effect id of channel sfx1,05:5909 05:597F 05:62B7 05:62BF 05:62D4 06:48EB 06:490E 06:64D9 | Stamp_CursorUpdate; AlbumText_CursorUpdate; NameCardEdit_PhotoCursorUpdate (0B:04 Name card: choose a photo); PhotoTrain_CursorUpdate_Far
 sfx1,23,SFX1_23,C,3,an effect id of channel sfx1,05:59B7 05:7298 05:72CB | Stamp_CursorUpdate; Mode03_State02 (03:02 View photos: album)
 sfx1,28,SFX1_28,C,1,an effect id of channel sfx1,05:5121 | TakePhotos_FrameCallback3
 sfx1,29,SFX1_29,C,1,an effect id of channel sfx1,06:6267 | Mode07_State02 (07:02 Exchange: give or receive)
@@ -68,7 +68,7 @@ sfx1,36,SFX1_TAKE_PHOTOS_36,C,2,"every site in TakePhotos (02:01, the lens picke
 sfx1,38,SFX1_38,C,3,an effect id of channel sfx1,05:5146 06:495D 07:545C | TakePhotos_FrameCallback3; NameCardEdit_PhotoCursorUpdate (0B:04 Name card: choose a photo); StrawberryCh_FrameCallbackA (11:02 StrawberryChannel)
 sfx1,3A,SFX1_3A,C,4,an effect id of channel sfx1,02:7484 02:74BF 02:74FD 02:7542 | PrintGame_SaveKittyPos; PrintGame_ObjKitty
 sfx1,3C,SFX1_3C,C,2,an effect id of channel sfx1,02:4ED3 05:730A | Album_CursorUpdate; Mode03_State02 (03:02 View photos: album)
-sfx3,01,SFX3_MODE07_EXCHANGE_01,I,2,every site in Mode07_Exchange,06:655F 06:657E | Mode07_Exchange (07:00 Exchange)
+sfx3,01,SFX3_01,C,2,an effect id of channel sfx3,06:655F 06:657E | PhotoTrain_TurnPageBack; PhotoTrain_TurnPageForward
 sfx3,03,SFX3_03,C,1,an effect id of channel sfx3,02:6FD0 | AppleGame_ObjCatch (06:1B Printing)
 sfx3,08,SFX3_08,C,4,an effect id of channel sfx3,05:4796 05:50DD 05:7271 07:6CB2 | Mode01_State05 (01:05 Option menu: Name / Record book / Exchange); TakePhotos_FrameCallback3; Mode03_State02 (03:02 View photos: album); Mode04_State01 (04:01 Play menu: Scratch card / 15 puzzle / Slide show / Strawberry Channel)
 sfx3,09,SFX3_09,C,14,an effect id of channel sfx3,01:6BCD 02:7003 05:413D 05:4699 05:609D 05:66CC 05:6C39 05:73B8 ... | Mode06_State02 (06:02 Printing); AppleGame_ObjCatch (06:1B Printing); Mode00_State02 (00:02 Boot: throw away all the save data?); Mode01_State02 (01:02 Main menu: Take / View / Play); Mode05_State01 (05:01 StampWindow); Mode03_State0B (03:0B ViewAlbum)

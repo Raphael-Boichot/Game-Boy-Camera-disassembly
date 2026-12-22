@@ -8,7 +8,6 @@ bank,start,end,kind,ev,label,basis
 02,4000,4008,OAM,I,Leftover_02_4000_ObjScript,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,40C8,4110,OAM,I,Leftover_02_40C8,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,4334,4358,OAM,I,Leftover_02_4334,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-02,4578,45C0,OAM,I,Leftover_02_4578,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,4628,4654,OAM,I,Leftover_02_4628,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,4728,4790,OAM,I,Leftover_02_4728,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,4824,484C,OAM,I,Leftover_02_4824,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
@@ -17,7 +16,6 @@ bank,start,end,kind,ev,label,basis
 02,49BC,4A14,OAM,I,Leftover_02_49BC,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,62AA,630C,OAM,I,Leftover_02_62AA,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,6E95,6EFF,OTHER,I,Leftover_02_6E95,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-02,7CB5,7DC7,OTHER,I,Leftover_02_7CB5,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 02,7F97,7FB9,OAM,I,Leftover_02_7F97,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,4000,4064,OAM,I,Leftover_03_4000_OamList,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,4064,40C8,OAM,I,Leftover_03_4064_OamList,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
@@ -26,13 +24,9 @@ bank,start,end,kind,ev,label,basis
 03,4898,48E0,OAM,I,Leftover_03_4898,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,5160,51C0,OAM,I,Leftover_03_5160,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,5208,5250,OAM,I,Leftover_03_5208,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-03,5280,52E0,OAM,I,Leftover_03_5280,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-03,52F0,5358,OAM,I,Leftover_03_52F0,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,5BF0,5D3C,OAM,I,Leftover_03_5BF0,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,633C,637C,OAM,I,Leftover_03_633C,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,6524,67EC,OAM,I,Leftover_03_6524,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-03,6A94,6BBC,OAM,I,Leftover_03_6A94,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-03,6C24,6C5C,OAM,I,Leftover_03_6C24,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,6EB8,6EE8,OAM,I,Leftover_03_6EB8,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,6FB4,7148,OAM,I,Leftover_03_6FB4,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 03,7188,72D0,OAM,I,Leftover_03_7188,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
@@ -45,13 +39,13 @@ bank,start,end,kind,ev,label,basis
 07,4829,4894,OTHER,I,Leftover_07_4829,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 07,57DB,57FB,TBL,I,Leftover_07_57DB,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 07,59BE,59EF,TBL,I,Leftover_07_59BE,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-0C,7880,7920,T_UI,I,Leftover_0C_7880,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
+0C,7880,78E0,T_UI,I,Leftover_0C_7880,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
+0C,78E0,7920,T_UI,I,Src_0C_78E0_Mode02_TakePhotos_State06,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0C,7A60,7AE0,T_UI,I,Leftover_0C_7A60,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0C,7B05,7B40,T_UI,I,Leftover_0C_7B05,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0C,7B51,7C40,T_UI,I,Leftover_0C_7B51,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0C,7D80,7E20,T_UI,I,Leftover_0C_7D80,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-0C,7E80,7EC1,T_UI,I,Src_0C_7E80_Prn_SendPacketByte,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
-0C,7EC1,7F80,T_UI,I,Leftover_0C_7EC1,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
+0C,7E80,7F80,T_UI,I,Src_0C_7E80_Prn_SendPacketByte,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0D,54FF,5D00,T_UI,I,Leftover_0D_54FF,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 0D,6C00,7E26,TBL,C,Src_0D_6C00_StampCat07_Mask,"loader table: a stamp category record of 05:5425 (graphics, masks, small tiles) or a camera-frame record of 05:69E7 (the record table, the 136-byte maps written with $A0 added)"
 0D,7E26,7E28,T_UI,C,Src_0D_6C00_StampCat07_Mask,seen in VRAM tile memory while the core corpora were replayed (tools/kitty_display_track.py)
@@ -61,8 +55,6 @@ bank,start,end,kind,ev,label,basis
 0F,4000,4025,SOUND,I,Leftover_0F_4000_Snd_NoiseNR43Tbl,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 0F,4025,4039,SOUND,I,Leftover_0F_4025_Snd_LengthTbl,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 0F,46D3,46FD,SOUND,I,Leftover_0F_46D3,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-0F,6CC2,6DF1,SOUND,I,Leftover_0F_6CC2,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
-0F,7BB1,7D71,SOUND,I,Leftover_0F_7BB1,hand reading of the bytes (assets/leftover_kinds_kitty.csv)
 10,5800,5900,T_UI,I,Src_10_5800_Mode09_ExchangeCommunicating_State04,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 10,5A03,5B00,T_UI,I,Leftover_10_5A03,"owner, by eye: the kind of this bank range in assets/layout_kind_owner_kitty.csv"
 11,5FE0,6000,T_UI,I,Src_11_5FE0_Mode0B_NameCardEdit_State10,hand reading of the bytes (assets/leftover_kinds_kitty.csv)

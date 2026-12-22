@@ -52,17 +52,12 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 02,77D4,77D8,5,PrintGame_ShowResult,GATE,02:77A8,jr nc (30 2a) [branch],PrintGame_ShowResult,02:77D4<-02:77A8 branch; 02:77D4<-02:77AC branch,PRINTER
 05,4357,4357,1,Mode00_State07,GATE,05:42C2,jp nz (c2 57 43) [branch],Mode00_State07,05:4357<-05:42C2 branch,INPUT
 05,47E5,4801,29,Unused_TakePhotos_SetPlaneMasks,BEHIND,05:4D10,behind Unused_Mode02_State0C,Unused_Mode02_State0C,05:47E5<-05:4D13 call,UNREACHABLE
-05,4BB0,4BB7,8,Mode02_State06,GATE,05:4BAE,jr nz (20 08) [after cc],Mode02_State06,05:4BB0<-05:4BAE after cc,INPUT
 05,4D10,4D18,9,Unused_Mode02_State0C,TABLE,,table 05:52B6,,05:4D10<-- table 05:52B6; 05:4D10<-- record table 05:52B6,UNREACHABLE
 05,4D1C,4D20,5,Unused_Mode02_State0C,BEHIND,05:4D10,behind Unused_Mode02_State0C,Unused_Mode02_State0C,05:4D1C<-05:4D16 after call,UNREACHABLE
 05,4EEE,4EF5,8,TakePhotos_PlaceFrameObjects,GATE,05:4EEC,jr z (28 08) [after cc],TakePhotos_PlaceFrameObjects,05:4EEE<-05:4EEC after cc,INPUT
 05,4EFE,4F05,8,TakePhotos_PlaceFrameObjects,GATE,05:4EFC,jr z (28 08) [after cc],TakePhotos_PlaceFrameObjects,05:4EFE<-05:4EFC after cc,INPUT
 05,4F9C,4F9D,2,TakePhotos_FrameCallback,GATE,05:4F9A,jr nz (20 02) [after cc],TakePhotos_FrameCallback,05:4F9C<-05:4F9A after cc,INPUT
 05,4FD4,4FD5,2,TakePhotos_FrameCallback,GATE,05:4FD2,jr nz (20 02) [after cc],TakePhotos_FrameCallback,05:4FD4<-05:4FD2 after cc,INPUT
-05,5047,505C,22,TakePhotos_FrameCallback2,GATE,05:5045,jr z (28 16) [after cc],TakePhotos_FrameCallback2,05:5047<-05:5045 after cc,INPUT
-05,525E,527F,34,Mode02_State0E,FORCED,05:525C,jr c (38 22) [after cc],Mode02_State0E,05:525E<-05:525C after cc,SENSOR
-05,529C,529E,3,Mode02_State0E,FORCED,05:529A,jr z (28 0e) [after cc],Mode02_State0E,05:529C<-05:529A after cc,SENSOR
-05,52A2,52A9,8,Mode02_State0E,BEHIND,05:529C,behind Mode02_State0E,Mode02_State0E,05:52A2<-05:529C after call,SENSOR
 05,5680,5680,1,Stamp_BuildGraphicsLayer,GATE,05:567E,jr nc (30 01) [after cc],Stamp_BuildGraphicsLayer,05:5680<-05:567E after cc,INPUT
 05,56CB,56CB,1,Stamp_BuildMaskLayer,GATE,05:56C9,jr nc (30 01) [after cc],Stamp_BuildMaskLayer,05:56CB<-05:56C9 after cc,INPUT
 05,5F80,5F85,6,Stamp_SetShiftMasks,GATE,05:5F6C,jr nz (20 12) [branch],Stamp_SetShiftMasks,05:5F80<-05:5F6C branch,INPUT
@@ -72,7 +67,6 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 05,64E6,64E6,1,Digits_LowNibbleTileAddr,GATE,05:64E4,jr nz (20 01) [after cc],Digits_LowNibbleTileAddr,05:64E6<-05:64E4 after cc,ARGS
 05,6501,6501,1,Digits_HighNibbleTileAddr,GATE,05:64FF,jr nz (20 01) [after cc],Digits_HighNibbleTileAddr,05:6501<-05:64FF after cc,ARGS
 05,6C0A,6C13,10,Mode03_State06,GATE,05:6BF5,jr c (38 13) [branch],Mode03_State06,05:6C0A<-05:6BF5 branch,UNREACHABLE
-05,6E69,6E6A,2,Photo_DrawNumber,GATE,05:6E67,jr nz (20 02) [after cc],Photo_DrawNumber,05:6E69<-05:6E67 after cc,INPUT
 05,6EA3,6EA4,2,Photo_DrawNumber,GATE,05:6EA1,jr nz (20 02) [after cc],Photo_DrawNumber,05:6EA3<-05:6EA1 after cc,INPUT
 05,6EAD,6EAE,2,Photo_DrawNumber,GATE,05:6EAB,jr nz (20 02) [after cc],Photo_DrawNumber,05:6EAD<-05:6EAB after cc,INPUT
 05,7060,706C,13,Mode03_State00,GATE,05:704C,jr c (38 12) [branch],Mode03_State00,05:7060<-05:704C branch,UNREACHABLE
@@ -97,12 +91,8 @@ bank,start,end,bytes,owner,class,gate,gate_insn,gate_owner,ways,verdict
 06,537D,537D,1,Mode0B_State05,GATE,06:537B,jr z (28 35) [after cc],Mode0B_State05,06:537D<-06:537B after cc,INPUT
 06,609A,60A0,7,Counters_AddReceived,GATE,06:6098,jr z (28 07) [after cc],Counters_AddReceived,06:609A<-06:6098 after cc,LINK
 06,60A7,60AD,7,Counters_AddReceived,GATE,06:60A5,jr z (28 07) [after cc],Counters_AddReceived,06:60A7<-06:60A5 after cc,LINK
-06,60F8,60FD,6,Exchange_RequestPage,GATE,06:60F6,jr z (28 06) [after cc],Exchange_RequestPage,06:60F8<-06:60F6 after cc; 06:60FA<-06:60F4 branch,LINK
-06,648A,64DF,86,Mode07_StateTable,GATE,06:6451,jr nz (20 37) [branch],Mode07_StateTable,06:648A<-06:6451 branch; 06:648A<-06:6456 branch; 06:648A<-06:645B branch; 06:648A<-06:6460 branch,LINK
-06,651E,6525,8,Mode07_StateTable,GATE,06:651C,jr c (38 08) [after cc],Mode07_StateTable,06:651E<-06:651C after cc,LINK
-06,6554,6591,62,Mode07_StateTable,BEHIND,06:648A,behind Mode07_StateTable,Mode07_StateTable,06:6554<-06:64D0 branch; 06:6573<-06:64D5 branch,LINK
-06,6681,6688,8,Mode08_State02,GATE,06:667F,jr z (28 08) [after cc],Mode08_State02,06:6681<-06:667F after cc,LINK
-06,66F4,6713,32,Mode08_State03,TABLE,,table 06:6727,,06:66F4<-- table 06:6727; 06:66F4<-- record table 06:6727,LINK
+06,60FA,60FD,4,Exchange_RequestPage,GATE,06:60F4,jr c (38 04) [branch],Exchange_RequestPage,06:60FA<-06:60F4 branch,LINK
+06,670E,6713,6,Mode08_State03,GATE,06:6703,jp c (da 0e 67) [branch],Mode08_State03,06:670E<-06:6703 branch,LINK
 06,67C8,67D1,10,Mode09_State01,GATE,06:67B3,jr c (38 13) [branch],Mode09_State01,06:67C8<-06:67B3 branch,LINK
 06,681E,6825,8,Mode09_State02,GATE,06:681C,jr z (28 08) [after cc],Mode09_State02,06:681E<-06:681C after cc,LINK
 06,6903,6908,6,Mode09_State05,GATE,06:6901,jr nz (20 06) [after cc],Mode09_State05,06:6903<-06:6901 after cc,LINK

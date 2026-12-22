@@ -49,7 +49,10 @@ PATHS = [  # name, save, path, free frames, printer injections
     ('lens_slideshow', 'kitts', 'A - A - Down - Down - A', 3200, []),
     ('soft_reset_menu', 'kitts', 'A - A+B+Select+Start*20', 900, []),           # A+B+Select+Start: Frame_UpdateAll jumps to the reset at 00:1810
     ('soft_reset_camera', 'kitts', 'A - A - A+B+Select+Start*20', 900, []),
-] + [('stamps_page%d' % p_, 'kitts', 'photo: - - Down A - Down A - Start -' + ' Right Right' + ' Down' * p_ + ' Left' + ' Down' * 16, 120, []) for p_ in range(8)]
+] + [('stamps_page%d' % p_, 'kitts', 'photo: - - Down A - Down A - Start -' + ' Right Right' + ' Down' * p_ + ' Left' + ' Down' * 16, 120, []) for p_ in range(8)] + [
+    # the exposure overlay kept open: the idle animations of its two cursors start after 112 and 176 frames
+    ('exposure_hold', 'kitts', 'A - A - Start*1100 Start+Up*60 Start+Right*60 Start*600', 200, []),
+] + [('album_full_keep_%s' % k, 'kitts', 'A A' + ' A A' * 31 + ' - ' + k + ' - -', 200, []) for k in 'AB']    # the 31st photo: question 1 (state $0E)
 FORCED = [('forced_mode_%02X' % m, m) for m in (0x13, 0x15, 0x16, 0x17, 0x18, 0x19, 0x1A, 0x1B, 0x1C, 0x1D)]
 BIT = dict(A=1, B=2, Select=4, Start=8, Right=0x10, Left=0x20, Up=0x40, Down=0x80)
 def core_mask(b): return ((b << 4) | (b >> 4)) & 0xFF      # the core's key byte has the nibbles swapped (tools/kitty_scenarios.py)

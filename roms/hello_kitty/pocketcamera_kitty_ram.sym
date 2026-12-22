@@ -267,8 +267,8 @@
 00:D9F6 wBlit_MaskPass_SrcB_D9F6
 00:D9F7 wBlit_MaskPass_SrcB_D9F7
 00:D9F8 wBlit_MaskPass_SrcB_D9F8
-00:D9FB wMode07_StateTable_D9FB
-00:D9FC wMode07_StateTable_D9FC
+00:D9FB wPhotoTrainItem
+00:D9FC wPhotoTrainPage
 00:D9FD wMode07_State02_D9FD
 00:D9FE wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
 00:D9FF wExchange_RequestPage_D9FF
@@ -445,10 +445,10 @@
 00:FFC9 hObject_RunAll_FFC9
 00:FFCA hObject_RunAll_FFCA
 00:FFCB hCopyReqSrcDstCnt
-00:FFD0 hMode07_StateTable_FFD0
-00:FFD1 hMode07_StateTable_FFD1
-00:FFD2 hMode07_StateTable_FFD2
-00:FFD3 hMode07_StateTable_FFD3
+00:FFD0 hObject_RunAll_FFD0
+00:FFD1 hPlayMenu_CursorUpdate_FFD1
+00:FFD2 hKittHost_YesNoCursor_FFD2
+00:FFD3 hPlayMenu_CursorUpdate_FFD3
 00:FFD4 hStamp_ObjSlideIn_FFD4
 00:FFD7 hObjCmd_Loop_FFD7
 00:FFD8 hExchange_ObjFollowD9FD_FFD8

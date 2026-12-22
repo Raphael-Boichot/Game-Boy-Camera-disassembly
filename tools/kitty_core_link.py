@@ -21,7 +21,9 @@ Scenarios (each from power-on): recv_leads (the receiver leads; the giver confir
 refuses with B on the photo shown), full_album_receiver (the receiver's
 save holds 30 photos taken by keys in the plain core: A, A, A A thirty times, B three times; the giver leads), cable_pulled (the receiver leads; the cable is taken out when it reaches the photo train,
 08:01, during the first page request: no byte goes through from then on), giver_leads (the receiver waits on "もらう" without pressing A and the giver leads, as the BGB
-exchange of: the control).
+exchange of: the control), recv_leads_right_photo (the giver's album holds 30 photos; the
+receiver leads and picks the photo of the right-hand column: the train runs to the right, script 02:7DFC, the frames 03:6A94-6BBB), recv_turns_pages (the giver's album holds 30 photos; the
+receiver turns the pages of the photo train both ways: scripts 02:7D45 and 02:7CB5, the page maps 16:7400-7FFF).
 Writes trace/read_screens_kitty_link.npz (the screen of each byte's first read, tools/kitty_first_screens.py) and the coverage of all scenarios (ex / dr / rdr, as the other trace/cov_kitty_*.npz: organic, no poke) and a report: scenario,
 unit, end mode:state, the mode:state changes in order (fades $1E left out), bytes moved, the nonzero bytes of SRAM $2000-$2FFF (the
 first photo slot), and the checked points (executed / read).
@@ -76,6 +78,8 @@ SCEN = [  # name, giver taps, receiver taps, free frames after the longer path
     ('cable_pulled', GIVE + idle(24) + ' A - - A', idle(12) + ' ' + TAKE + idle(10) + ' A - - - A', 1500, ('receiver', (0x08, 0x01))),
     ('full_album_receiver', GIVE + idle(8) + ' A - A - A - A - A - A - A - A', 'A Start Up A Right' + idle(30) + ' A - A - A - A', 1500, None, FULL),
     ('giver_leads', GIVE + idle(8) + ' A - A - A - A - A - A - A - A', 'A Start Up A Right' + idle(30) + ' A - A - A - A', 2500),
+    ('recv_leads_right_photo', 'A Start Up A' + idle(29) + ' A - - A - - A - - A', idle(12) + ' ' + TAKE + idle(10) + ' Right - A - - - A - - - A - - - A - - - A - - - A', 1500, None, SAV, FULL),
+    ('recv_turns_pages', 'A Start Up A' + idle(60) + ' A - - A - - A - - A', idle(12) + ' ' + TAKE + idle(10) + ' Right - -' * 10 + ' Left - -' * 10 + ' A - - - A - - - A - - - A - - - A', 1500, None, SAV, FULL),
 ]
 def fl(b, ad): return ad if b == 0 else b * 0x4000 + ad - 0x4000
 CHK = [('x', fl(6, 0x6AD4), 1, 'Mode09_State0C'), ('x', fl(6, 0x5FF8), 1, 'KeyPrompt_LoadSoundsB'), ('r', fl(6, 0x5F55), 42, 'KeyPrompt_LoadSounds_Tbl5F7F_Entry5F55'),
@@ -86,7 +90,7 @@ for sc in SCEN:
     name, pg, pt, after = sc[:4]; cut = sc[4] if len(sc) > 4 else None; pulled = False; savr = sc[5] if len(sc) > 5 else SAV
     U = []
     for L, role, path in ((LIBS[0], 'giver', pg), (LIBS[1], 'receiver', pt)):
-        sv = SAV if role == 'giver' else savr; L.gb_cov_clear(); L.gb_reset(bytes(sv), len(sv)); L.gb_set_organic(1); L.gb_link_enable(1)
+        sv = (sc[6] if len(sc) > 6 else SAV) if role == 'giver' else savr; L.gb_cov_clear(); L.gb_reset(bytes(sv), len(sv)); L.gb_set_organic(1); L.gb_link_enable(1)
         U.append(dict(L=L, role=role, path=path, t=0, keys=demo(path), modes=[], pend=None, lastf=-1, dr=arr(L, 'gb_cov_dread_ptr', N)))
     end = (max(len(u['keys']) for u in U) + after) * FRAME; moved = 0
     while min(u['t'] for u in U) < end:

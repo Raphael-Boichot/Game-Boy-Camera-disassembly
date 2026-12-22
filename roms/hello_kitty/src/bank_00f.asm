@@ -3398,7 +3398,6 @@ Sfx4_Init_0D::
 ; Sfx4_Init_0F
 ; Sfx4 init handler of the sound ids $0F (entries of Sfx4_InitTbl).
 ; -- cross-references, generated from the code --
-; Address taken by: Sfx4_Init_0E, Sfx4_Step_0E
 ; Listed in: Sfx4_InitTbl
 ; ================================================================================================================
 ; C: Sfx4 init handler of the sound ids $0F (entries of Sfx4_InitTbl)
@@ -3408,10 +3407,21 @@ Sfx4_Init_0F::
     jp Snd_Sfx_Start                              ; $4D92
 
 
+
+; ================================================================================================================
+; Sfx4_Data_4D95
+; -- cross-references, generated from the code --
+; Data: 49 bytes
+; Address taken by: Sfx4_Init_0E, Sfx4_Step_0E
+; ================================================================================================================
+; C: the same 49 bytes as the Japanese Sfx4_Data_4DC0 (1F:4DC0); read in the runs by Sfx4_Step_07, Snd_Sfx_Start;
+; first read on the screen Mode02_TakePhotos_State0E (trace/read_screens_kitty*.npz)
+Sfx4_Data_4D95::
     db $00, $f0, $08, $80, $09, $0a, $0b, $0c, $0d, $0e, $0f, $1c, $1d, $1e, $1f, $24
-    db $25, $26, $27, $34, $35, $36, $37, $44, $45, $46, $47, $54, $55, $56, $57, $64
-    db $65, $66, $67, $74, $75, $76, $77, $84, $85, $86, $87, $94, $95, $96, $97, $a4
-    db $00
+    db $25, $26, $27, $34, $35
+
+    db $36, $37, $44, $45, $46, $47, $54, $55, $56, $57, $64, $65, $66, $67, $74, $75
+    db $76, $77, $84, $85, $86, $87, $94, $95, $96, $97, $a4, $00
 
 
 ; ================================================================================================================
@@ -3423,7 +3433,7 @@ Sfx4_Init_0F::
 ; C: Sfx4 init handler of the sound ids $0E (entries of Sfx4_InitTbl)
 Sfx4_Init_0E::
     ld a, $02                                     ; $4DC6
-    ld hl, Sfx4_Init_0F + $8                      ; $4DC8
+    ld hl, Sfx4_Data_4D95                         ; $4DC8
     jp Snd_Sfx_Start                              ; $4DCB
 
 
@@ -3448,7 +3458,7 @@ Sfx4_Step_0E::
     ld hl, wSndSfx4 + $4                          ; $4DD3
     ld c, [hl]                                    ; $4DD6
     inc [hl]                                      ; $4DD7
-    ld hl, Sfx4_Init_0F + $C                      ; $4DD8
+    ld hl, Sfx4_Data_4D95 + $4                    ; $4DD8
     jr jr_00f_4e0b                                ; $4DDB
 
     db $00, $40, $4e, $80, $4c, $3f, $6b, $3d, $3c, $2f, $2e, $2d, $2c, $1f, $1e, $1d
@@ -4406,7 +4416,6 @@ Sfx3_Step_01::
 ; -- cross-references, generated from the code --
 ; Calls: Sfx3_Begin_Wave51CA
 ; Writes: wSndSfx3
-; Address taken by: Sfx3_Init_05_0A
 ; Listed in: Sfx3_InitTbl
 ; ================================================================================================================
 ; C: Sfx3 init handler of the Kitty sound ids $01; same code as the Japanese Sfx3_Init_01_MainMenuShoot (its game role
@@ -4419,6 +4428,16 @@ Sfx3_Init_01::
     jp Jump_00f_5222                              ; $50B2
 
 
+
+; ================================================================================================================
+; Snd_0F_50B5_Mode02_TakePhotos_State0E
+; -- cross-references, generated from the code --
+; Data: 5 bytes
+; Address taken by: Sfx3_Init_05_0A
+; ================================================================================================================
+; C: read in the runs by Snd_Sfx_Start; first read on the screen Mode02_TakePhotos_State0E
+; (trace/read_screens_kitty*.npz)
+Snd_0F_50B5_Mode02_TakePhotos_State0E::
     db $80, $50, $20, $40, $c5
 
 
@@ -4476,7 +4495,7 @@ Sfx3_Init_05_0A::
     call Sfx3_Begin_Wave51BA                      ; $50D2
     ld a, $80                                     ; $50D5
     ld [wSndSfx3 + $5], a                         ; $50D7
-    ld hl, Sfx3_Init_01 + $E                      ; $50DA
+    ld hl, Snd_0F_50B5_Mode02_TakePhotos_State0E  ; $50DA
     jp Jump_00f_5222                              ; $50DD
 
 
@@ -6319,14 +6338,16 @@ Snd_0F_5AA0_Mode05_StampWindow_State06::
     INCBIN "data/bank_0f/Snd_0F_5AA0_Mode05_StampWindow_State06.bin" ; $5AA0, 4642 bytes
 
 ; ================================================================================================================
-; Leftover_0F_6CC2
+; Unused_Song_0F_6CC2
 ; -- cross-references, generated from the code --
 ; Data: binary (303 bytes, INCBIN)
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 303 bytes (0F:6CC2-6DF0) that no run reads or executes and that no code names
-Leftover_0F_6CC2::
-    INCBIN "data/bank_0f/Leftover_0F_6CC2.bin" ; $6CC2, 303 bytes
+; C: 3 tracks, 641 frames: complete looped song that no entry of the song table 0F:572F points to (header found by its
+; layout, tools/kitty_songs.py, assets/songs_kitty.csv); heard in BGB by pointing the main-menu entry at it in a ROM
+; copy (forced)
+Unused_Song_0F_6CC2::
+    INCBIN "data/bank_0f/Unused_Song_0F_6CC2.bin" ; $6CC2, 303 bytes
 
 ; ================================================================================================================
 ; Snd_0F_6DF1_Mode11_StrawberryChannel_State07
@@ -6341,14 +6362,68 @@ Snd_0F_6DF1_Mode11_StrawberryChannel_State07::
     INCBIN "data/bank_0f/Snd_0F_6DF1_Mode11_StrawberryChannel_State07.bin" ; $6DF1, 3520 bytes
 
 ; ================================================================================================================
-; Leftover_0F_7BB1
+; Unused_Song_0F_7BB1
 ; -- cross-references, generated from the code --
-; Data: binary (448 bytes, INCBIN)
+; Data: 112 bytes
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; I: leftover: 448 bytes (0F:7BB1-7D70) that no run reads or executes and that no code names
-Leftover_0F_7BB1::
-    INCBIN "data/bank_0f/Leftover_0F_7BB1.bin" ; $7BB1, 448 bytes
+; C: 384 frames: complete looped song that no entry of the song table 0F:572F points to (header found by its layout,
+; tools/kitty_songs.py, assets/songs_kitty.csv); heard in BGB by pointing the main-menu entry at it in a ROM copy
+; (forced)
+Unused_Song_0F_7BB1::
+    db $00, $94, $41, $bc, $7b, $c2, $7b, $00, $00, $00, $00, $c8, $7b, $ff, $ff, $bc
+    db $7b, $f7, $7b, $ff, $ff, $c2, $7b, $9d, $93, $00, $80, $a3, $40, $a6, $4a, $a1
+    db $4a, $a3, $48, $40, $3a, $a6, $44, $a1, $44, $a6, $40, $a1, $3c, $a3, $3a, $a3
+    db $36, $a6, $40, $a1, $40, $a3, $3a, $a6, $44, $a1, $44, $a3, $36, $40, $a6, $3a
+    db $a1, $36, $a2, $32, $01, $00, $9d, $93, $00, $80, $a2, $32, $01, $32, $01, $a1
+    db $32, $32, $32, $32, $a3, $32, $a2, $2c, $01, $2c, $01, $a1, $2c, $2c, $2c, $2c
+    db $a3, $2c, $28, $3a, $2c, $3c, $30, $3a, $a6, $32, $a1, $30, $a2, $2c, $01, $00
+
+
+; ================================================================================================================
+; Unused_Song_0F_7C21
+; -- cross-references, generated from the code --
+; Data: 224 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; C: 960 frames: complete looped song that no entry of the song table 0F:572F points to (header found by its layout,
+; tools/kitty_songs.py, assets/songs_kitty.csv); heard in BGB by pointing the main-menu entry at it in a ROM copy
+; (forced)
+Unused_Song_0F_7C21::
+    db $00, $94, $41, $2c, $7c, $32, $7c, $00, $00, $00, $00, $38, $7c, $ff, $ff, $2c
+    db $7c, $84, $7c, $ff, $ff, $32, $7c, $9d, $93, $00, $81, $a5, $01, $a5, $01, $a3
+    db $40, $a6, $40, $a1, $40, $a2, $44, $a3, $40, $a2, $3a, $a4, $32, $a4, $01, $a3
+    db $36, $a6, $36, $a1, $36, $a2, $3c, $a3, $40, $a1, $3a, $36, $a4, $3a, $01, $a3
+    db $40, $a6, $40, $a1, $40, $a2, $52, $a3, $4e, $a2, $4a, $a8, $48, $a2, $44, $48
+    db $a3, $4a, $4e, $a2, $52, $a3, $4e, $a7, $4a, $a6, $4a, $a1, $4a, $a1, $4a, $01
+    db $a7, $01, $00, $9d, $93, $00, $80, $a2, $32, $01, $a1, $32, $32, $32, $01, $a2
+    db $3a, $01, $a1, $3a, $3a, $3a, $01, $a2, $32, $3a, $32, $3a, $a7, $32, $a1, $32
+    db $a1, $01, $a2, $32, $01, $a6, $32, $a1, $32, $a2, $32, $32, $32, $32, $28, $01
+    db $a6, $28, $a1, $28, $28, $28, $28, $28, $28, $28, $28, $28, $a2, $30, $01, $a6
+    db $30, $a1, $30, $a2, $30, $30, $30, $30, $32, $01, $a6, $32, $a1, $32, $32, $32
+    db $32, $32, $32, $32, $32, $32, $a2, $32, $01, $a6, $32, $a1, $32, $a2, $40, $3c
+    db $a1, $3c, $3c, $a2, $3a, $36, $36, $36, $36, $a3, $36, $a2, $3c, $40, $a3, $44
+    db $48, $a2, $4a, $a3, $48, $a7, $44, $a6, $44, $a1, $44, $44, $01, $a7, $01, $00
+
+
+; ================================================================================================================
+; Unused_Song_0F_7D01
+; -- cross-references, generated from the code --
+; Data: 112 bytes
+; No reference in the code (reached by fall-through, a computed jump, or not at all).
+; ================================================================================================================
+; C: 576 frames: complete looped song that no entry of the song table 0F:572F points to (header found by its layout,
+; tools/kitty_songs.py, assets/songs_kitty.csv); heard in BGB by pointing the main-menu entry at it in a ROM copy
+; (forced)
+Unused_Song_0F_7D01::
+    db $00, $94, $41, $0c, $7d, $12, $7d, $00, $00, $00, $00, $18, $7d, $ff, $ff, $0c
+    db $7d, $40, $7d, $ff, $ff, $12, $7d, $9d, $98, $00, $81, $a3, $3a, $a2, $3a, $a3
+    db $3c, $a8, $40, $a2, $01, $a4, $01, $a3, $40, $a2, $40, $a3, $3a, $a7, $32, $a4
+    db $32, $01, $a2, $36, $36, $36, $a3, $40, $a2, $48, $a8, $4a, $a4, $01, $00, $9d
+    db $93, $00, $81, $a8, $01, $a2, $01, $a2, $3a, $3a, $3a, $a3, $3c, $a4, $40, $a8
+    db $01, $a2, $01, $40, $a2, $40, $40, $a3, $3a, $a4, $32, $a2, $30, $30, $30, $a3
+    db $3a, $a2, $4e, $a4, $52, $a6, $52, $a1, $52, $a1, $52, $a6, $01, $a3, $01, $00
+
 
 ; ================================================================================================================
 ; Snd_0F_7D71_Mode12_SlideShow_State01

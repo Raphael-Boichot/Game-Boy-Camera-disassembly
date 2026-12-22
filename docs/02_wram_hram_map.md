@@ -190,24 +190,24 @@ Bank 5 is therefore a **mode bank** (`0x1F`, `0x20`).
 | `0xC014` | 1 | [9] scroll: stop row | byte | 09 | Record byte 2 (or 0xFC) = the value of [0xC012] at which the scroll step ends (09:4232, 4270). | C |
 | `0xC015` | 1 | [9] scroll: record byte 3 (pause) | byte | 09 | Pause counter in sub-state 5: while joypad 0xFFA1 is 0 and [0xC015] is non-zero it counts [0xC011] to 0x1E then decrements itself (09:40C5-40E0). | C |
 | `0xC016` | 1 | [9] scroll: record byte 4 (type) | byte 0/1/2 | 09 | Exit selector: 0 -> keep scrolling, 1 -> next sub-state, 2 -> sub-state 9, else [0xC004]=1 and sub-state 10 (09:40E5-4105). | C |
-| `0xC018-0xC3D7` | 960 | [9] scroll: tilemap row buffer | rows of 32 bytes (BG-map tile numbers; first 5 bytes of a row also hold the control record) | 09 | At least 30 rows x 32 B ([C011] up to 0x1E): 0xC018-0xC3D7; each 00:1720 call copies up to 18 rows (b stops at 0x12, 00:1763-1766) of the bank-0x29 source … | C (layout) / ? (extent) |
+| `0xC018-0xC3D7` | 960 | [9] scroll: tilemap row buffer | rows of 32 bytes (BG-map tile numbers; first 5 bytes of a row also hold the control record) | 09 | At least 30 rows x 32 B ([C011] up to 0x1E): 0xC018-0xC3D7; each 00:1720 call copies up to 18 rows (b stops at 0x12, 00:1763-1766) of the bank-0x29 source … | C |
 | `0xC080-0xC0FF` | 128 | [6] quadrant composite pieces (top-right, etc.) | 8 tiles (0x80 B) per tile row x 7 rows, row stride 0x100 | 06 | 06:5871 builds a 2x2 composite of 4 photos: [0xD7F9] -> 0xC000, [0xD7FB] -> 0xC080, [0xD7FA] -> 0xC700, [0xD7FC] -> 0xC780 (offsets passed in HL … | C |
 | `0xC1E0-0xC3BF` | 480 | [4] icon tile buffer 2 (30 tiles) | 30 x 16 B | 04 | Second icon plane (inverted mask), uploaded to 0x8520 (bc=0x01E0). | C |
 | `0xC200-0xC47F` | 640 | [5] 160x16-px band: curve plot / text line | 20 x 2 tiles (2 tile rows of 20 tiles x 16 B = 0x280 bytes; row 0 0xC200-0xC33F, row 1 0xC340-0xC47F) | 05 | Cleared by 05:5FAE; ruler marks at 0xC210, 0xC250, 0xC291, 0xC2D0, 0xC310 (05:5FBC-5FD6, 16 bytes of 0x01 each, second tile row +0x130); horizontal lines at … | C (buffer/format) / I (printer) |
-| `0xC330-0xC33F` | 16 | [6]/[0A] effect region: tile (3,3) | entry address inside the photo | 06/0A | Entry of the block routine 06:76C0 (a=8) in the region-entry list 06:73EF-7477; the 0A twin (0A:5A19-5A1C) copies sensor-buffer data from SRAM 0xA430 … | C (entry) / I (effect) |
+| `0xC330-0xC33F` | 16 | [6]/[0A] effect region: tile (3,3) | entry address inside the photo | 06/0A | Entry of the block routine 06:76C0 (a=8) in the region-entry list 06:73EF-7477; the 0A twin (0A:5A19-5A1C) copies sensor-buffer data from SRAM 0xA430 … | C |
 | `0xC3C0-0xC59F` | 480 | [4] icon source graphics (blit source) | 30 tiles x 16 B | 04 | Sprite graphics for the software blit 00:1EA4 (record bytes 2-4 = {0xC0,0xC3,0x00} = source 0xC3C0, bank/WRAM 0) and for the icon builders. | C |
 | `0xC400-0xC40F` | 16 | [6]/[0A] effect region: row 4 | entry address inside the photo | 06/0A | Entry 06:746F-7474 (a=0x0A, jp 0x7480); 0A:5A0D-5A18 copies SRAM 0xA500 -> 0xC400, 10 tile rows (b=0x0A, helper 0A:5100): tile rows 4-13. | C (entry) |
 | `0xC480-0xC493` | 20 | [5] 20-tile text/notes source line | 20 tile codes: 9F x5, 4F, 9F x4, 4F, 9F x4, 4F, 9F x4 template, filled in place | 05 | The 20-byte template at 05:5C7E is copied to 0xC480 (05:5C0C-5C19), then 4 groups of 5 bytes are filled from 4 values (ld hl,0xD9BD ...): value 0 -> … | C (format) / I (note names) |
 | `0xC5A0-0xC68F` | 240 | [4] icon source mask (blit mask) | 15 tiles x 16 B (bc=0x00F0 cleared at 04:5A38) | 04 | Mask for the blit (record bytes 5-7 = {0xA0,0xC5,0x00} = 0xC5A0) and source of buffer 2. | C |
-| `0xC60E-0xC60F` | 2 | [0A] second write cursor (mirror) | pointer in BC | 0A | 0A:5577-55B9: copies 7 tile rows of the SRAM sensor buffer (0xA800...) to 0xC700 … | C (copy pattern) / ? (effect) |
+| `0xC60E-0xC60F` | 2 | [0A] second write cursor (mirror) | pointer in BC | 0A | 0A:5577-55B9: copies 7 tile rows of the SRAM sensor buffer (0xA800...) to 0xC700 … | C |
 | `0xC700-0xC7FF` | 256 | [6]/[0A] photo tile row 7 (halves 0xC700/0xC780) | entry addresses inside the photo | 06/0A | Entry points (HL = 0xC700 or 0xC780, a=7 tile rows) of the region routines 06:758F/7480; 0A:590C copies SRAM 0xA800 -> 0xC700 (7 rows), 0A:5A70 copies … | C (entry) |
-| `0xC800-0xCDA1` | 1442 | [0] software sprite-to-BG blit: patch list | entries of 5 bytes: addr_lo, addr_hi, and_mask, or_byte0, or_byte1; list ended by a zero address word | 00/04 | 00:1EA4 copies an 8-byte sprite record (width px, height px, source ptr/bank, mask ptr/bank) to 0xFFD5-0xFFDC, then builds for every pixel row x tile … | C (format) / I (max size) |
+| `0xC800-0xCDA1` | 1442 | [0] software sprite-to-BG blit: patch list | entries of 5 bytes: addr_lo, addr_hi, and_mask, or_byte0, or_byte1; list ended by a zero address word | 00/04 | 00:1EA4 copies an 8-byte sprite record (width px, height px, source ptr/bank, mask ptr/bank) to 0xFFD5-0xFFDC, then builds for every pixel row x tile … | C |
 | `0xC802` | 1 | [0] blit patch list: first entry AND mask | byte | 00 | Third byte of entry 0 (see 0xC800). | C |
 | `0xC803` | 1 | [0] blit patch list: first entry OR bytes (cleared) | byte | 00 | Fourth/fifth byte of entry 0, zeroed by 00:209C before ORing. | C |
 | `0xCA00-0xCA0F` | 16 | [6]/[0A] effect region: row 10 | entry address inside the photo | 06/0A | Entry 06:745F-7464 (a=4, jp 0x7480); 0A:59F5-5A00 copies SRAM 0xAB00 -> 0xCA00, 4 tile rows (10-13). | C (entry) |
-| `0xCD0E-0xCD0F` | 2 | [0A] second write cursor (mirror) | pointer in BC | 0A | Same pattern as 0xC60E in 0A:55BA-55FC: SRAM 0xA100... is copied to 0xC000 … | C (copy pattern) / ? (effect) |
+| `0xCD0E-0xCD0F` | 2 | [0A] second write cursor (mirror) | pointer in BC | 0A | Same pattern as 0xC60E in 0A:55BA-55FC: SRAM 0xA100... is copied to 0xC000 … | C |
 | `0xCE00-0xCEFF` | 256 | Thumbnail (slot bytes E00-EFF) | 4x4 tiles x 16 B, 2bpp; valid area 32x28 px, 1-px frame | 02/09 (07 reuse) | Cleared (02:471D-4723, 02:47DE-47E4), built from the photo by 00:2583 (02:472C, 02:47ED; HL -> 3-byte record {0x00,0xC0,0x00} at 02:47B3 = source 0xC000 … | C |
-| `0xCE00-0xCEFF` | 256 | [7] motion-path table (x,y pairs) | byte pairs: x at 0xCE00+2n, y at 0xCE01+2n, n = step | 07 | 07:6557 decodes a delta-coded list (run lengths with bit 7 = repeat, running sum in A) into every second byte of 0xCE00 (ld [de],a ; inc de ; inc de … | C (format) / ? (extent, screens) |
+| `0xCE00-0xCEFF` | 256 | [7] motion-path table (x,y pairs) | byte pairs: x at 0xCE00+2n, y at 0xCE01+2n, n = step | 07 | 07:6557 decodes a delta-coded list (run lengths with bit 7 = repeat, running sum in A) into every second byte of 0xCE00 (ld [de],a ; inc de ; inc de … | C |
 | `0xCF00-0xCF11` | 18 | Tag: owner copy F00-F11 | ID 4 + name 9 + gender/blood 1 + birth 4 | 02 | On a new shot 02:46F0 copies 18 bytes from the camera-owner buffer 0xDA49-0xDA5A (02:4742-4747) into both tag copies (primary at 0xCF00, echo at 0xCF5C … | C |
 | `0xCF12-0xCF14` | 3 | Tag: reception counters F12-F14 | 3 bytes, binary, cap 99 | 02 | 02:462F (store a received picture): +1 on F12 if [0xDA56] bit 0, on F13 if bit 1, on F14 always (cap 0x63, 00:4668-4684), once for each tag copy (de=0 … | C |
 | `0xCF15-0xCF32` | 30 | Tag: F15-F32 (comments + 3 zero bytes) | tile codes | 02 | Not accessed individually in proven code of this range; comments are written to SRAM directly (02:494B, per README) … | C |
@@ -229,7 +229,7 @@ Bank 5 is therefore a **mode bank** (`0x1F`, `0x20`).
 | `0xD300-0xD3FF` | 256 | VRAM write queue (ring buffer) | 64 entries x 4 bytes FF, ptr_lo, ptr_hi, bank; page 0xD3 | 00/08 | Write index 0xD520, read index 0xD521 (byte offsets inside page 0xD3, only L is incremented so they wrap at 256; zeroed at boot 00:01B6-01B9) … | C |
 | `0xD400-0xD49F` | 160 | OAM shadow buffer | 40 x 4 bytes (Y, X, tile, attr) | shared | Source of the VBlank OAM DMA (page 0xD4, 00:03F0). 00:0895 fills all 160 bytes with 0xF0 (Y=240, off-screen) and zeroes the cursor 0xFF9A … | C |
 | `0xD4A0-0xD4FF` | 96 | (after the OAM shadow) free | - | - | No proven access; the DMA reads only 0xD400-0xD49F. A sprite list longer than 40 entries would spill into it unchecked (never DMA'd). | U |
-| `0xDE00-0xDFFE` | 511 | Stack (top of WRAM) | stack, grows down (first push writes 0xDFFE,0xDFFD) | hw | No absolute access in the table … | C (location) / ? (depth) |
+| `0xDE00-0xDFFE` | 511 | Stack (top of WRAM) | stack, grows down (first push writes 0xDFFE,0xDFFD) | hw | No absolute access in the table … | C |
 | `0xDFFF` | 1 | Initial SP value (top of stack) | - | hw | Only used as the immediate of ld sp,0xDFFF; the byte itself is never addressed or pushed to (first push writes 0xDFFE,0xDFFD); not cleared by the … | U (the byte itself) / C (SP value) |
 
 </details>
@@ -905,7 +905,7 @@ The range is **not one structure**: it is a stack of unrelated overlays plus two
 | `0xDB2C-0xDB4B` | 32 | del_acc[2][16] | 32 x s8: DB2C-DB3B = X acceleration, DB3C-DB4B = Y acceleration | 4 | Initial values: X acceleration 0 (16 x 00), Y acceleration 2 (16 x 02): a downward pull, so the burst falls back. | C (values); I (gravity reading) |
 | `0xDB4C` | 1 | del_done | u8 0/1 | 4 | Phase-finished flag: cleared at 04:516A (before phase 1) and 04:5185 (before phase 2), set at 04:524E (all radii 0), 04:52E6 and 04:5303 (X and Y … | C |
 | `0xDB4D-0xDB5C` | 16 | print_src_table[4] | 4 entries x 4 bytes (lo, hi, bank, pad) | 0,6,8 | Sources of band data … | C |
-| `0xDB5D-0xDB6C` | 16 | print_src_table2[4] | 4 entries x 4 bytes (same layout) | 0,8 | Second table … | C (reader); ? (entries 0, 2, 3 never written) |
+| `0xDB5D-0xDB6C` | 16 | print_src_table2[4] | 4 entries x 4 bytes (same layout) | 0,8 | Second table … | C (entries 0, 2, 3 never written) |
 | `0xDB6D` | 1 | print_layout_type | u8 0..4 | 0,6,8 | Page layout: 0 plain (08:462D), 1 framed (08:467A), 4 info page (08:475F), 08:4B09 := 0, 06:5B22 := (0xD5EA xor 1) + 2 (2 or 3, the 4-photo layouts) … | C |
 | `0xDB6E` | 1 | print_return_idx | u8 0..4 | 0,6,8 | Return-target index: table 00:3483 = 1C 08, 1C 08, 18 00, 18 00, 1E 05 (mode, state) used when the job ends (00:346E) … | C (use); I (the pairs are (mode,state)) |
 | `0xDB6F` | 1 | print_pages | u8 (0 = not set) | 0,6,8 | Number of pages of the job (08:4637, 08:4684, 08:4771, 08:4B16, 06:5B18); 00:3321: after DBC3 is incremented, equality with DB6F sets DBC5 := 1 (last … | C |
@@ -1312,19 +1312,35 @@ The first list gives facts that cross several of the tables above. The second gi
 * **Sound editor leftovers**: the last inferred roles of section 3 (the performer bounce counter `0xD896`, the animator finished flags `0xD8AF`, `0xD8BA-0xD8BE`, `0xD8C1-0xD8C3`, `0xD905`, `0xD91B-0xD91D`, `0xD9D4`) are C from their code (§2.13; BGB never touched `0xD8BA` and `0xD8C3`, the others ran); the performer sprite sheet is shared with mode `0x20` (`5:7ABC` and `5:4F15` both add `00/48/90` to `0xFFBA`).
 * `0xDA5B-0xDA5E` (tag owner ID): no proven reader (BGB: 12 writes in modes `0x09`, `0x0A`, `0x1C`, no read).
 
-**Unknown (`ROADMAP.md`, item 34)**
+**Limits and meanings, from the code and from measurements (C)**
 
-* **Stack depth (?).** The stack starts at `0xDFFE`; `0xDE00` is the bottom of the area reserved here, not a measured limit.
-* **Extent of three buffers (?).** The bank 9 scroll buffer `0xC018` (`0x3C0` bytes reserved), the motion paths `0xCE00` of bank 7 (steps per path) and the patch list `0xC800` of bank 0 (records of 5 bytes): the formats are traced, the largest size used is not.
-* **Effect regions `0xC330`, `0xC400`, `0xCA00`** (banks 6 and 0A): copied and restored as units. That they are the tile (3,3), the row 4 and the row 10 of the photo is I: no instruction states the geometry.
-* **Mirror cursors `0xC60E` and `0xCD0E`** (`0A:557A`, `0A:55C0`): the copy-and-mirror pattern is traced, the effect (vertical mirror halves) is I. The pictures of the effect slots are in §16.28.
-* **Bank 3 fades and flashes**: the first steps are traced, the full set of step functions is not listed.
-* **`0xD5E3`-`0xD5EB`, `0xD5FF`**: the option values and the page number are traced, not matched one by one to what the screen shows.
-* **`0xD6B1`, `0xD6E1`** (sentinel `0xFF` bytes around the timing array) are status I: consistent use, no instruction states the purpose. BGB wrote them (27 times, modes `0x0E`, `0x12`, `0x13`) and never read them: the two scan loops that would end on them did not run.
-* **`0xD7C1`** (border number): which values the print screens accept was not traced (`08:4EF9-50F6`).
-* **`0xD818`** (rapid fire of the shooter): no proven code sets it. The `+0x40` shift of the third menu target when the best score is below `0x0020` (`7:59F9-5A0E`) is probably an unlock (I).
-* **Animation tables not matched to their pictures**: the previews of BALL (`5:7687`, `5:76D4`, `5:7713`) and the frame table `7:4354` of mode `0x0E` (decoded: sprite pairs, durations, loop jumps).
-* **`0xDB5D-0xDB6C`**: why only `0xDB61` of the table `0xDB5D-0xDB6C` is ever written (the second source of the descriptor bit 5; the five layouts use bit 5 with source 1 only).
+* **Stack depth.** The stack starts at `0xDFFE` and never went below `0xDFA9` (86 bytes) in 10,619 recorded paths replayed in the core, in prints, in a photo exchange and in the final states of the BGB runs. Nothing uses the 425 bytes of `0xDE00-0xDFA8` under it.
+* **Extent of three buffers.**
+  * Credits scroll buffer `0xC018`: the staff roll fills rows 0 to 10 (`0xC018-0xC177`, core run of the whole roll). The row index can address 30 rows (`0x3C0` bytes).
+  * Motion paths `0xCE00` of bank 7: 255, 224, 164, 234 and 215 points for the four waves and the boss (the five lists decoded). The longest, the game menu's, ends at `0xCFFD`.
+  * Patch list `0xC800` of bank 0: the largest picture is the 40 x 48 stamp. Off the 8-pixel grid it needs 6 tiles x 48 rows x 5 bytes + 2 = 1,442 bytes, up to `0xCDA1`.
+* **Effect regions `0xC330`, `0xC400`, `0xCA00`** (banks 6 and 0A). The photo starts at `0xC000`, with 16 bytes per tile and 16 tiles per row, so they are the tile at row 3, column 3, the start of tile row 4 and the start of tile row 10.
+* **Mirror cursors `0xC60E` and `0xCD0E`** belong to `Fx03_MirrorBtoT` (`0A:5577`) and `Fx04_MirrorTtoB` (`0A:55BA`): one half of the photo is copied upside down onto the other. The BGB pictures are in §16.28.
+* **Bank 3 fades and flashes** are the hot spot transitions, 16 entries: plain swap, checkerboard, stripe wipe, fade through black (`03:66DC`), negative, white flash (`03:6801`), column shear, centre window, wave, then the page flips `0x08-0x0F` (`HotSpotFx_*`).
+* **`0xD5E3-0xD5EB`** are the choices of the MAGIC menu (mode `0x16`).
+  * `0xD5E3`: the item, 0 TRICK LENSES, 1 MONTAGE, 2 PANORAMA, 3 GAME FACE.
+  * `0xD5E4` / `0xD5E5`: row and lens of TRICK LENSES. `0xD5E6` / `0xD5E7`: row and layout of MONTAGE. Both rows are always 0.
+  * `0xD5E8`: row of PANORAMA (shoot, print). `0xD5E9` and `0xD5EA`: direction chosen on each row.
+  * `0xD5EB`: row of GAME FACE (shoot, BALL, and DOODLE while Select is held).
+* **`0xD5FF`** is the frame shown by the wild frame picker: the screen prints it plus one, as two digits (`WildFramePicker_DrawPageNumber`, `08:52A0`).
+* **`0xD6B1`, `0xD6E1`** are the bytes before and after the 47 timing entries.
+  * `0xD6E1` = `0xFF` is a stop for the two loops that look for the end of a range by bit 6 (`03:4B8D`, `03:4BD4`). A range always has its end inside the table, so the loops stop before it.
+  * `0xD6B1` is the base address of a table read with an index that starts at 1 (`03:48F6`), so its own byte is never read. BGB agrees: 27 writes, no read.
+* **`0xD7C1`** (border number) runs from 0 to `0x12`. The picker gives 0-17 (`08:4F45`); `0x12`, the plain border, comes with the built-in and Album B pictures (`02:4E57`). The print and load code (`08:50F6`, `02:4E31`) does no range check: a larger byte `F54` in a damaged save would read past the 19 entries of `Border_SrcTbl`.
+* **`0xD818`** (rapid fire of the shooter) is always 0: the ROM has two references to it, a read (`07:57E4`) and the store of 0 (`07:5979`). The rapid-fire branch is therefore dead.
+* **BALL menu animations** (mode `0x20`, BGB pictures; sprite lists of bank 2):
+  * `05:7687`, lists `0x84-0x86`: the up arrow under the chosen BGM number, at three heights.
+  * `05:76D4`, lists `0x81-0x83`: the down arrow above the chosen FACE number.
+  * `05:7713`, lists `0x87-0x8D`: dark stripes that sweep up and down through the word of the current row, BGM or FACE.
+* **Exchange screen animations** (`07:4354`, modes `0x0E`, BGB pictures; sprite lists of bank 1): the two figures under the signs あげる and もらう.
+  * Lists `0xBF-0xC2` are the legs and body of the left one and `0xC5-0xC8` those of the right one, two steps of 32 frames.
+  * Lists `0xBD` / `0xBE` are the left one's hammer, raised or down, and `0xC3` / `0xC4` the right one's. The figure of the chosen side raises its hammer. The last two sequences swap both positions every 4 frames.
+* **`0xDB5D-0xDB6C`**: entry n is the address of source n of the indirect print records. Only source 1, the border map, is indirect in the five print layouts, so only its entry (`0xDB61`) is filled (`Border_FillPrintSource`, `08:5106`).
 
 ### 2.13 RAM names in the source (L4)
 

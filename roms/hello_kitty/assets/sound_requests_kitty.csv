@@ -1,0 +1,138 @@
+channel,id,played,verdict,requested_by,jp_name
+sfx1,01,yes,requested,code 05:508E 05:50AB 07:4940 07:5501; cursor move 02:5878 ObjScript_02_584A_KittHost_YesNoCursor,SFX1_KEY_LEFT_RIGHT
+sfx1,02,yes,requested,code 02:5298 05:5054 05:5071 05:6305 06:499F,SFX1_KEY_UP_DOWN
+sfx1,03,yes,requested,code 01:6ED0 01:6EEB 02:5B5A 05:592B 05:73DA 06:474D 06:573D 06:576B ...; cursor move 02:4F45 ObjScript_02_4F15_Mode03_ViewAlbum_State02,SFX1_KEY_A
+sfx1,04,no,nothing asks for it,,SFX1_KEY_B
+sfx1,05,yes,requested,code 01:6C42 01:6D21 02:5973 02:715F 05:4F4F 05:6C8F; accept 00:1CC2 Gfx_00_1CBA_Mode12_SlideShow_State01; accept 02:4DDB ObjScript_02_4DB7_Mode01_MainMenu_State02; accept 02:4E26 ObjScript_02_4DF2_Mode01_MainMenu_State00; accept 02:5ADB ObjScript_02_598B_Mode0E_KittGamesHost_State08,SFX1_KEY_START
+sfx1,06,yes,requested,"key prompt 0, B (06:5D9D); key prompt 7, B (06:5EE4); key prompt 8, B (06:5F0E)",SFX1_KEY_SELECT
+sfx1,07,yes,requested,cursor move 02:4E22 ObjScript_02_4DF2_Mode01_MainMenu_State00,SFX1_MAIN_MENU_MOVE
+sfx1,08,yes,requested,code 05:467D; accept 02:4F49 ObjScript_02_4F15_Mode03_ViewAlbum_State02,SFX1_MAIN_MENU_PAGE_DOWN
+sfx1,09,yes,requested,sound 02:6663 ObjScript_02_6663_Mode06_Printing_State07; sound 02:6854 ObjScript_02_6663_Mode06_Printing_State07,SFX1_MAIN_MENU_PAGE_UP
+sfx1,0A,no,nothing asks for it,,SFX1_MAIN_MENU_PAGE_TURN
+sfx1,0B,yes,requested,code 01:6BF8 05:51CF,SFX1_BEEP_REFUSED
+sfx1,0C,no,nothing asks for it,,SFX1_SPACE_FEVER_ENEMY_KILL
+sfx1,0D,yes,requested,accept 02:589A ObjScript_02_584A_KittHost_YesNoCursor; refuse 02:5870 ObjScript_02_584A_KittHost_YesNoCursor,SFX1_SPACE_FEVER_BIG_ENEMY_KILL
+sfx1,0E,yes,requested,"code 07:5496; key prompt 7, Start (06:5EE6)",SFX1_CHOOSE_D
+sfx1,0F,yes,requested,code 07:54D7,SFX1_SPACE_FEVER_TARGET_KILL
+sfx1,10,yes,requested,code 07:622F,SFX1_TAG_DIGITS_JINGLE
+sfx1,11,yes,requested,code 05:519C 06:4547,SFX1_CONFIRM
+sfx1,12,no,nothing asks for it,,SFX1_PANEL_OPEN
+sfx1,13,no,nothing asks for it,,SFX1_PANEL_CLOSE
+sfx1,14,no,nothing asks for it,,SFX1_HOTSPOT_SOUND_01
+sfx1,15,no,nothing asks for it,,SFX1_HOTSPOT_SOUND_02
+sfx1,16,yes,requested,"code 01:6C0D 01:6C1C 02:51A3; cursor move 00:1CBE Gfx_00_1CBA_Mode12_SlideShow_State01; cursor move 02:4DD7 ObjScript_02_4DB7_Mode01_MainMenu_State02; cursor move 02:5517 ObjScript_02_54E3_Scratch_CursorUpdate; cursor move 02:5AD7 ObjScript_02_598B_Mode0E_KittGamesHost_State08; key prompt 2, B (06:5DFC); ...",SFX1_OPTION_CHANGE
+sfx1,17,yes,requested,"code 06:6914 06:6BED; key prompt 2, A (06:5DFA); key prompt 7, A (06:5EE2)",SFX1_HOTSPOT_SOUND_04
+sfx1,18,no,nothing asks for it,,SFX1_HOTSPOT_SOUND_05
+sfx1,19,yes,requested,code 05:59BF 05:6332 06:4966 06:5221 06:55AA 06:5710 06:64EB 07:5E0C; sound 02:5FF8 ObjScript_02_5FF8_Mode02_TakePhotos_State08; sound 02:6060 ObjScript_02_5FF8_Mode02_TakePhotos_State08; accept 02:586C ObjScript_02_584A_KittHost_YesNoCursor; accept 02:58C8 ObjScript_02_584A_KittHost_YesNoCursor; accept 02:58EE ObjScript_02_584A_KittHost_YesNoCursor; ...,SFX1_COMPOSE_LAYOUT_KEY
+sfx1,1A,yes,requested,code 07:49E7 07:5D1E 07:6194,SFX1_HOTSPOT_SOUND_07
+sfx1,1B,no,nothing asks for it,,SFX1_SPACE_FEVER_MENU_PICK_GAME
+sfx1,1C,no,nothing asks for it,,SFX1_HOTSPOT_SOUND_09
+sfx1,1D,yes,requested,code 01:6E9B 05:5028 05:6355 06:49BC,SFX1_PANEL_OPEN_ALIAS_1D
+sfx1,1E,yes,requested,code 06:6281 06:6293,SFX1_CHOOSE
+sfx1,1F,no,nothing asks for it,,SFX1_HOTSPOT_SOUND_12
+sfx1,20,yes,requested,code 05:5909 05:597F 05:62B7 05:62BF 05:62D4 06:48EB 06:490E 06:64D9,SFX1_STEP_FAST
+sfx1,21,no,nothing asks for it,,SFX1_STEP_VALUE
+sfx1,22,no,nothing asks for it,,SFX1_DIRECTION_KEY
+sfx1,23,yes,requested,code 05:59B7 05:7298 05:72CB,SFX1_BALL_POINT
+sfx1,24,no,nothing asks for it,,SFX1_UNREQUESTED_24_FALLING_TONE
+sfx1,25,no,nothing asks for it,,SFX1_SPACE_FEVER_START
+sfx1,26,no,nothing asks for it,,SFX1_SPACE_FEVER_BOSS_DEATH
+sfx1,27,no,nothing asks for it,,SFX1_SPACE_FEVER_WAVE0_END
+sfx1,28,yes,requested,code 05:5121,SFX1_SHUTTER_SOUND_1
+sfx1,29,yes,requested,"code 06:6267; sound 01:56DC RecordBook_FlowerScript; sound 01:56F3 RecordBook_FlowerScript; sound 01:570A Script_01_5703_Mode0C_RecordBook_State01; key prompt 0, A (06:5D9B); key prompt 3, A (06:5E24); ...",SFX1_CHOOSE_B
+sfx1,2A,yes,requested,code 05:50F8,SFX1_CHOOSE_C
+sfx1,2B,no,nothing asks for it,,SFX1_BALL_POINT_ALIAS_2B
+sfx1,2C,yes,requested,accept 02:551B ObjScript_02_54E3_Scratch_CursorUpdate,SFX1_DJ_PERFORM_SE_1
+sfx1,2D,yes,requested,sound 02:5545 ObjScript_02_54E3_Scratch_CursorUpdate; sound 02:5579 ObjScript_02_54E3_Scratch_CursorUpdate; sound 02:55BD ObjScript_02_54E3_Scratch_CursorUpdate; sound 02:5601 ObjScript_02_54E3_Scratch_CursorUpdate,SFX1_DJ_PERFORM_SE_2
+sfx1,2E,no,nothing asks for it,,SFX1_DJ_PERFORM_SE_3
+sfx1,2F,yes,requested,"code 05:722C 07:5D00 07:61FE; key prompt 9, A (06:5F2B)",SFX1_DJ_PERFORM_SE_4
+sfx1,30,yes,requested,sound 02:6DD9 ObjScript_02_6DD0_Mode05_StampWindow_State06; sound 02:790A ObjScript_02_7901_Mode03_ViewAlbum_State0B; sound 02:7B26 ObjScript_02_7B22_Mode0B_NameCardEdit_State04,SFX1_RUN_CELEBRATION
+sfx1,31,yes,requested,code 05:59E2; sound 02:791F ObjScript_02_7901_Mode03_ViewAlbum_State0B; sound 02:7B3B ObjScript_02_7B22_Mode0B_NameCardEdit_State04,SFX1_DJ_PERFORM_SE_6
+sfx1,32,no,nothing asks for it,,SFX1_DJ_PERFORM_SE_7
+sfx1,33,no,nothing asks for it,,SFX1_DJ_PERFORM_SE_8
+sfx1,34,yes,requested,code 07:477B 07:4790 07:47A1 07:47B8,SFX1_DJ_PERFORM_SE_9
+sfx1,35,yes,requested,code 05:6091,SFX1_RUN_JUMP
+sfx1,36,yes,requested,code 05:4F8B 05:4FC2,SFX1_PAGE_STEP
+sfx1,37,yes,requested,"key prompt 3, B (06:5E26); key prompt 4, B (06:5E5B); key prompt 5, B (06:5E90); key prompt 10, B (06:5F57)",SFX1_COPY_BROWSE
+sfx1,38,yes,requested,code 05:5146 06:495D 07:545C,SFX1_CURSOR_MOVE
+sfx1,39,no,nothing asks for it,,SFX1_MENU_CHOOSE
+sfx1,3A,yes,requested,"code 02:7484 02:74BF 02:74FD 02:7542; key prompt 0, Start (06:5D9F); key prompt 2, Start (06:5DFE)",SFX1_PICK_PHOTO
+sfx1,3B,no,nothing asks for it,,SFX1_ERASE_ANIM
+sfx1,3C,yes,requested,code 02:4ED3 05:730A,SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE
+sfx1,3D,no,nothing asks for it,,SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3D
+sfx1,3E,no,nothing asks for it,,SFX1_SPACE_FEVER_PLAYER_DEATH_JINGLE_ALIAS_3E
+music,01,yes,requested,code 05:407F 05:4108 05:4243,
+music,02,yes,requested,code 05:42AC,
+music,03,yes,requested,code 05:45DB 05:471D,
+music,04,yes,requested,code 05:701F 05:712B,
+music,05,no,nothing asks for it,,
+music,06,no,nothing asks for it,,
+music,07,no,nothing asks for it,,
+music,08,yes,requested,code 07:50CE,
+music,09,yes,requested,code 07:50BA,
+music,0A,yes,requested,code 07:50B0,
+music,0B,yes,requested,code 07:50C4,
+music,0C,yes,requested,code 07:50A6,
+music,0D,yes,requested,code 07:48E9,
+music,0E,yes,requested,code 07:498B,
+music,0F,yes,requested,code 07:50E2,
+music,10,yes,requested,"Mode14_State00, one of 4 at random (06:4470)",
+music,11,yes,requested,code 05:43F9 05:44E7 05:7365,
+music,12,yes,requested,code 05:6025,
+music,13,yes,requested,code 05:6BE3,
+music,14,yes,requested,code 01:6ACB,
+music,15,yes,requested,code 07:5AFD,
+music,16,yes,requested,code 05:445D 07:60C0 07:614D,
+music,17,yes,requested,code 05:746B,
+music,18,yes,requested,code 05:7546,
+music,19,yes,requested,"Mode14_State00, one of 4 at random (06:4472)",
+music,1A,yes,requested,"Mode14_State00, one of 4 at random (06:4474)",
+music,1B,yes,requested,"Mode14_State00, one of 4 at random (06:4476)",
+music,1C,yes,requested,code 01:74CC 07:40CC,
+music,1D,yes,requested,code 01:7274 01:72C7,
+music,1E,yes,requested,code 06:5673,
+music,1F,yes,requested,code 06:50DD,
+music,20,yes,requested,code 05:6699,
+music,21,yes,requested,code 06:6202,
+music,22,yes,requested,code 07:50D8,
+music,23,yes,requested,code 06:663D,
+music,24,yes,requested,code 06:688C 06:6A35,
+music,25,no,nothing asks for it,,
+music,26,yes,requested,code 06:5D29,
+music,27,yes,requested,code 05:5195,
+music,28,yes,requested,code 05:4A42 05:4B5E 05:4F56,
+music,29,yes,requested,code 05:4477 05:5206 07:5378,
+music,2A,yes,requested,code 07:6C73,
+music,2B,yes,requested,code 07:6784,
+music,2C,yes,requested,code 07:5DB1,
+music,2D,yes,requested,code 07:67BB,
+music,2E,yes,requested,code 07:5086 07:5160 07:5284,
+music,2F,no,nothing asks for it,,
+sfx3,01,yes,requested,code 06:655F 06:657E; sound 02:6522 ObjScript_02_6518_Mode06_Printing_State05,SFX3_MAIN_MENU_SHOOT
+sfx3,02,no,nothing asks for it,,SFX3_MAIN_MENU_VIEW_ARCADE
+sfx3,03,yes,requested,code 02:6FD0,SFX3_SPACE_FEVER_BOSS_HIT
+sfx3,04,no,nothing asks for it,,SFX3_UNREQUESTED_04
+sfx3,05,no,nothing asks for it,,SFX3_SHUTTER_SOUND_3
+sfx3,06,no,nothing asks for it,,SFX3_SHUTTER_SOUND_2
+sfx3,07,no,nothing asks for it,,SFX3_UNREQUESTED_07
+sfx3,08,yes,requested,code 05:4796 05:50DD 05:7271 07:6CB2,SFX3_DELETE_DIALOG_FIRST
+sfx3,09,yes,requested,"code 01:6BCD 02:7003 05:413D 05:4699 05:609D 05:66CC 05:6C39 05:73B8 ...; key prompt 6, B (06:5EBA); key prompt 9, B (06:5F2D)",SFX3_DELETE_DIALOG_SECOND
+sfx3,0A,yes,requested,"key prompt 1, B (06:5DD2)",SFX3_SHUTTER_SOUND_3_ALIAS_0A
+sfx4,01,no,nothing asks for it,,SFX4_STAMP_COMMIT
+sfx4,02,yes,requested,code 0F:451F,SFX4_DEATH_NOISE
+sfx4,03,no,chained,"the step handler of sfx1 $26, which nothing asks for",SFX4_SHUTTER_SOUND_4
+sfx4,04,yes,requested,code 05:631A 06:4988 0F:47DA; sound 02:65B1 ObjScript_02_659A_Mode06_Printing_State08,SFX4_RUN_HURDLE_HIT
+sfx4,05,no,nothing asks for it,,SFX4_ERASE_ANIM
+sfx4,06,no,chained,"the step handler of sfx1 $3B, which nothing asks for",SFX4_ERASE_ANIM_TAIL
+sfx4,07,no,nothing asks for it,,SFX4_SPACE_FEVER_FIRE_SHOTS
+sfx4,08,no,nothing asks for it,,SFX4_SPACE_FEVER_PLAYER_DEATH
+sfx4,09,no,nothing asks for it,,SFX4_HOTSPOT_SOUND_25
+sfx4,0A,yes,requested,"code 05:411F 05:71FA; key prompt 6, A (06:5EB8)",SFX4_LINK_CHOOSE
+sfx4,0B,yes,requested,code 02:6BD1,SFX4_HOTSPOT_SOUND_27
+sfx4,0C,yes,requested,code 05:639E,SFX4_HOTSPOT_SOUND_28
+sfx4,0D,no,nothing asks for it,,SFX4_HOTSPOT_SOUND_29
+sfx4,0E,yes,requested,"key prompt 1, A (06:5DD0)",SFX4_HOTSPOT_SOUND_30
+sfx4,0F,no,nothing asks for it,,SFX4_HOTSPOT_SOUND_31
+sfx4,10,no,nothing asks for it,,SFX4_HOTSPOT_SOUND_32
+sfx4,11,no,nothing asks for it,,SFX4_RUN_FLAG_HEIGHT
+sfx4,12,yes,requested,code 05:636F,SFX4_MUSIC_SELECT

@@ -53,6 +53,7 @@ What it checks (each line of the report is one check)
   portaddr   the notes and comments of the international and Gold tables quote addresses of their own ROM (tools/port_addr.py --check, --scan)
   neverrun, covcmp  never_run_{us,gold}.csv and coverage_compare_*.csv equal a fresh run on the current coverage files; sound, state: the same for the sound and state tables of the two ports
   wramtable  the count table of docs §2.0 equals tools/wram_doc_table.py
+  leftheads  docs 17.7: the heads left out by the first BGB printer jobs, as left_heads.csv
   cited      every repository path written in backticks in a Markdown file exists (tools/cited_files.py, which lists the paths that are absent on purpose)
   anchors    every link to a heading in the Markdown files reaches a heading that exists (tools/doc_anchors.py; --fix repairs docs/index.md)
   texts      (with the ROMs) tools/text_check.py: every text decoded from character codes (Album B names and comments, the text tables of the trees, the prototype's screen texts) equals
@@ -216,6 +217,11 @@ _tool('wramtable', 'tools/wram_doc_table.py', '--check')
 _tool('csvwidth', 'tools/csv_width.py')
 _tool('complabel', 'tools/comment_labels.py')
 _tool('noteruns', 'tools/note_runs.py')
+# the heads of docs 17.7 that the first BGB printer jobs left out (tools/jp/bgb_left_heads.py): counts quoted, no head without a scene or a reason
+_lh = list(csv.DictReader(open(os.path.join(ROOT, 'roms/jp_rev_a/experiments/bgb_retrace/left_heads.csv'), encoding='utf-8'))); _lb = sum(not r['hit_in'] for r in _lh)
+_lm = re.search(r'The other (\d+) heads: (\d+) hit in BGB, (\d+) explained', open(os.path.join(ROOT, 'docs/17_printing.md'), encoding='utf-8').read())   # need= the bullet of docs 17.7
+if not _lm or tuple(map(int, _lm.groups())) != (len(_lh), len(_lh) - _lb, _lb) or any(not r['hit_in'] and not r['note'] for r in _lh): bad('leftheads', 'docs 17.7 (need=The other N heads: a hit in BGB, b explained) quotes %s, left_heads.csv gives %s, or a head has neither a scene nor a reason' % (_lm and _lm.groups(), (len(_lh), len(_lh) - _lb, _lb)))
+else: ok('leftheads', '%d heads: %d hit in BGB, %d explained, as docs 17.7 says' % (len(_lh), len(_lh) - _lb, _lb))
 _tool('cited', 'tools/cited_files.py')
 _tool('anchors', 'tools/doc_anchors.py')
 _nc = {f: re.findall(p, rd(f)) for f, p in (('docs/01_toolchain_and_status.md', r'([\d,]+) operands read as constants'), ('docs/02_wram_hram_map.md', r'([\d,]+) operands read as constants'), ('skills/gb-rom-disassembly/SKILL.md', r'([\d,]+) operands, 62 mode-table bytes'))}
@@ -552,13 +558,24 @@ if A.rom_kitty:
         elif tuple(int(x) for x in mm.groups()) != want: bad('kitty', 'roms/hello_kitty/README.md: unused assets quoted %s, the table gives %s' % (mm.groups(), want))
         elif not os.path.exists(KD + 'assets/never_reached_kitty.png'): bad('kitty', 'assets/never_reached_kitty.png missing')
         else: ok('kitty', 'unused-asset table and its README quote agree (%d items)' % len(_ua))
-        # the never-read sprite layouts (tools/kitty_sprite_layouts.py): its counts quoted in the Kitty README
-        _sl = list(csv.DictReader(open(KD + 'assets/sprite_layouts_unread_kitty.csv', encoding='utf-8'))); _sc = collections.Counter(r['class'] for r in _sl)
-        mm = re.search(r'([\d,]+) layouts \(([\d,]+) bytes\) are never read in the runs.*?; (\d+) are named only by object scripts of bank `0x02` that no run started.*?, (\d+) by words that a run read.*?, (\d+) only from code, (\d+) by nothing', _untag(open(KD + 'README.md', encoding='utf-8').read()), re.S)   # need= the sprite-layout paragraph
-        want = (len(_sl), sum(int(r['bytes']) for r in _sl), _sc['unread-data-ref'], _sc['read-ref'], _sc['code-ref'], _sc['none'])
-        if not mm: bad('kitty', 'roms/hello_kitty/README.md no longer quotes assets/sprite_layouts_unread_kitty.csv (need=N layouts (B bytes) are never read in the runs ... a ... b ... c only from code, d by nothing)')
+        # the never-read sprite layouts (tools/kitty_sprite_layouts.py), the sound requests and the songs: the tables fresh, their counts quoted in the Kitty README
+        _kr = _untag(open(KD + 'README.md', encoding='utf-8').read())
+        for _tool, _args, _what in (('kitty_sprite_layouts', [A.rom_kitty], 'sprite_layouts_unread_kitty.csv'), ('kitty_sound_requests', [A.rom_kitty], 'sound_requests_kitty.csv'), ('kitty_songs', [A.rom_kitty, A.rom], 'songs_kitty.csv')):
+            if _tool == 'kitty_songs' and not A.rom: continue
+            _m = subprocess.run([sys.executable, 'tools/%s.py' % _tool] + _args + ['--check'], capture_output=True, text=True, cwd=ROOT)
+            (ok if _m.returncode == 0 else bad)('kitty', '%s fresh' % _what if _m.returncode == 0 else 'tools/%s.py --check: %s' % (_tool, ((_m.stdout + _m.stderr).strip().split('\n') or [''])[-1][:300]))
+        _sl = list(csv.DictReader(open(KD + 'assets/sprite_layouts_unread_kitty.csv', encoding='utf-8'))); _sn = sum('no script and no code' in r['verdict'] for r in _sl)
+        mm = re.search(r'(\d+) of the \d+ layouts \(([\d,]+) bytes\) are never read in the runs.*?\* (\d+) are shown by an object script.*?\* (\d+) are named by nothing', _kr, re.S)   # need= the sprite-layouts bullet
+        want = (len(_sl), sum(int(r['bytes']) for r in _sl), len(_sl) - _sn, _sn)
+        if not mm: bad('kitty', 'roms/hello_kitty/README.md no longer quotes assets/sprite_layouts_unread_kitty.csv (need=N of the T layouts (B bytes) are never read in the runs ... * a are shown by an object script ... * b are named by nothing)')
         elif tuple(int(x.replace(',', '')) for x in mm.groups()) != want: bad('kitty', 'roms/hello_kitty/README.md: sprite layouts quoted %s, the table gives %s' % (mm.groups(), want))
         else: ok('kitty', 'never-read sprite layouts quoted as in the table (%d)' % len(_sl))
+        _sr = list(csv.DictReader(open(KD + 'assets/sound_requests_kitty.csv', encoding='utf-8')))
+        for _ch in ('sfx1', 'sfx3', 'sfx4'):
+            _v = collections.Counter(r['verdict'] for r in _sr if r['channel'] == _ch); want = (sum(_v.values()), _v['requested'], _v['chained'], sum(_v.values()) - _v['requested'] - _v['chained'])
+            mm = re.search(r'\| %s \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|' % _ch, _kr)   # need= the table of "Music and sounds"
+            if not mm or tuple(map(int, mm.groups())) != want: bad('kitty', 'roms/hello_kitty/README.md, "Music and sounds": %s quoted %s, assets/sound_requests_kitty.csv gives %s' % (_ch, mm and mm.groups(), want))
+            else: ok('kitty', 'sound ids of %s quoted as in the table' % _ch)
         # the screens the core runs reach (tools/kitty_modes_seen.py): the counts quoted in the Kitty README
         _ms = list(csv.DictReader(open(KD + 'trace/modes_seen_kitty.csv'))); want = (len(_ms), sum(r['check'] == 'end' for r in _ms), sum(r['check'] != 'end' for r in _ms))
         mm = re.search(r'modes_seen_kitty\.csv\)?, written by `tools/kitty_modes_seen\.py` from the four corpora: (\d+) \(mode, state\) pairs.*?; (\d+) of them end on their pair when replayed from a cold boot in the core, (\d+) ', _untag(open(KD + 'README.md', encoding='utf-8').read()))   # need= the screens-reached bullet

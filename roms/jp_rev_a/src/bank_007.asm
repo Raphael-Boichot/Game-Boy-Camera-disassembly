@@ -7055,7 +7055,7 @@ jr_007_6565:
 
     jr jr_007_655b                                ; $656D
 
-    ; Bit 7: a run. (count - 128) + 1 points with the same difference.
+    ; Bit 7: a run. (count - 128) + 2 points with the same difference.
 jr_007_656f:
     res 7, c                                      ; $656F
     inc c                                         ; $6571

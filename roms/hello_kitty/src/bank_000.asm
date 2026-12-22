@@ -407,7 +407,7 @@ Far_Jump::
 ; Far call: B = bank; pushes the caller's bank; the callee returns through jp $0173.
 ; -- cross-references, generated from the code --
 ; Called by: Album_ObjLoadSlot, Album_SlotOp6D18, Album_StorePhoto6D60, AlbumText_ObjCursorCallback,
-;     AlbumText_ObjLoadGlyphPage, Bank05_FrameUpdate, Bank06_FrameCallback, Bank06_FrameUpdate (+ 189 more)
+;     AlbumText_ObjLoadGlyphPage, Bank05_FrameUpdate, Bank06_FrameCallback, Bank06_FrameUpdate (+ 191 more)
 ; Reads: hRomBankShadow
 ; Writes: hRomBankShadow
 ; ================================================================================================================
@@ -427,7 +427,7 @@ Far_Call::
 ; Far call keeping A through hFF8A: B = bank; HL = target.
 ; -- cross-references, generated from the code --
 ; Called by: Album_ObjDrawIndex, Album_ObjDrawIndexB, Album_ObjLoadSlot, Album_SlotOp6D18, Album_StorePhoto6D60,
-;     Cam_ApplyEffectOrFrame, CameraFrame_Type04, CameraFrame_Type06 (+ 86 more)
+;     Cam_ApplyEffectOrFrame, CameraFrame_Type04, CameraFrame_Type06 (+ 91 more)
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
 ; ================================================================================================================
@@ -1793,7 +1793,7 @@ jr_000_0661:
 ; Copy BC bytes from DE to VRAM at HL in H-blank steps (current bank).
 ; -- cross-references, generated from the code --
 ; Called by: Call_006_6443, Jump_006_45b7, Mode02_State01, Mode08_State01, Mode0B_State04, Mode0B_State05,
-;     Mode0F_State0C, Mode11_State07 (+ 10 more)
+;     Mode0F_State0C, Mode11_State07 (+ 12 more)
 ; Calls: Vram_WaitHBlankLine
 ; ================================================================================================================
 ; C: copy BC bytes from DE to VRAM at HL in H-blank steps (current bank)
@@ -1989,7 +1989,7 @@ jr_000_070c:
 ; The same from bank A.
 ; -- cross-references, generated from the code --
 ; Called by: Album_LoadTilesBank0D, Album_LoadTilesBank15, Album_MenuItemGfx, Bcd_DrawDigitVram,
-;     FrameRec_LoadDefault, FrameRec_LoadTiles, IdCard_DrawBirthday, IdCard_DrawBirthdayDigit (+ 58 more)
+;     FrameRec_LoadDefault, FrameRec_LoadTiles, IdCard_DrawBirthday, IdCard_DrawBirthdayDigit (+ 60 more)
 ; Calls: Vram_CopyHBlank
 ; Reads: hBankTmp, hRomBankShadow
 ; Writes: hBankTmp, hRomBankShadow
@@ -7163,7 +7163,7 @@ Call_000_1dd8:
 ; callback at $1E0C (record `ObjScript_00_1E1B_Mode09_ExchangeCommunicating_State03`) switches its object to this
 ; script (`ld de, $1DE8`, `Call_000_2205`) once `$D9FE` is $FF.
 ; -- cross-references, generated from the code --
-; Reads: hMode07_StateTable_FFD2
+; Reads: hKittHost_YesNoCursor_FFD2
 ; Writes: hCopyReqSrcDstCnt, wObjScript_00_1E44_Mode09_ExchangeCommunicating_State03_D9FE
 ; Address taken by: Gfx_00_1E04_Mode09_ExchangeCommunicating_State0A
 ; ================================================================================================================
@@ -7173,7 +7173,7 @@ Call_000_1dd8:
 Gfx_00_1DE8_SlideShow_ObjFollowD908::
     db $16, $1f, $f4, $1d, $6d, $1f, $00, $02, $1e, $1f, $ec, $47
 
-    ldh a, [hMode07_StateTable_FFD2]              ; $1DF4
+    ldh a, [hKittHost_YesNoCursor_FFD2]           ; $1DF4
     cp $c0                                        ; $1DF6
     ret c                                         ; $1DF8
 
@@ -7538,10 +7538,10 @@ ObjCmd_Wait::
 ; HFFC7-hFFC8 = the next word (the per-frame callback).
 ; -- cross-references, generated from the code --
 ; Writes: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8
-; Listed in: Leftover_02_7CB5, ObjScript_02_4DB7_Mode01_MainMenu_State02,
-;     ObjScript_02_4DF2_Mode01_MainMenu_State00, ObjScript_02_5032_Mode11_StrawberryChannel_State04,
-;     ObjScript_02_51EC_Puzzle15_ObjArrived, ObjScript_02_521E_Puzzle15_ObjTick,
-;     ObjScript_02_5239_Puzzle15_ObjTick, ObjScript_02_5254_Puzzle15_ObjTick (+ 27 more)
+; Listed in: ObjScript_02_4DB7_Mode01_MainMenu_State02, ObjScript_02_4DF2_Mode01_MainMenu_State00,
+;     ObjScript_02_5032_Mode11_StrawberryChannel_State04, ObjScript_02_51EC_Puzzle15_ObjArrived,
+;     ObjScript_02_521E_Puzzle15_ObjTick, ObjScript_02_5239_Puzzle15_ObjTick, ObjScript_02_5254_Puzzle15_ObjTick,
+;     ObjScript_02_526F_Puzzle15_ObjTick (+ 27 more)
 ; ================================================================================================================
 ; C: hFFC7-hFFC8 = the next word (the per-frame callback)
 ObjCmd_SetCallback::
@@ -7620,7 +7620,8 @@ ObjCmd_Loop::
 ; ObjCmd_SetPos
 ; HFFD2 / hFFD4 = the next two bytes, fractions hFFD1 / hFFD3 = 0.
 ; -- cross-references, generated from the code --
-; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4
+; Writes: hKittHost_YesNoCursor_FFD2, hPlayMenu_CursorUpdate_FFD1, hPlayMenu_CursorUpdate_FFD3,
+;     hStamp_ObjSlideIn_FFD4
 ; Listed in: ObjScript_02_4DB7_Mode01_MainMenu_State02, ObjScript_02_4DF2_Mode01_MainMenu_State00,
 ;     ObjScript_02_4F15_Mode03_ViewAlbum_State02, ObjScript_02_5032_Mode11_StrawberryChannel_State04,
 ;     ObjScript_02_54E3_Scratch_CursorUpdate, ObjScript_02_598B_Mode0E_KittGamesHost_State08,
@@ -7629,10 +7630,10 @@ ObjCmd_Loop::
 ; C: hFFD2 / hFFD4 = the next two bytes, fractions hFFD1 / hFFD3 = 0
 ObjCmd_SetPos::
     xor a                                         ; $1F3A
-    ldh [hMode07_StateTable_FFD1], a              ; $1F3B
-    ldh [hMode07_StateTable_FFD3], a              ; $1F3D
+    ldh [hPlayMenu_CursorUpdate_FFD1], a          ; $1F3B
+    ldh [hPlayMenu_CursorUpdate_FFD3], a          ; $1F3D
     ld a, [hl+]                                   ; $1F3F
-    ldh [hMode07_StateTable_FFD2], a              ; $1F40
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $1F40
     ld a, [hl+]                                   ; $1F42
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $1F43
     scf                                           ; $1F45
@@ -7645,14 +7646,14 @@ ObjCmd_SetPos::
 ; HFFD2 / hFFD4 = hFFD8 / hFFD9 + the next two bytes.
 ; -- cross-references, generated from the code --
 ; Reads: hExchange_ObjFollowD9FD_FFD8, hScratch_CursorUpdate_FFD9
-; Writes: hMode07_StateTable_FFD2, hStamp_ObjSlideIn_FFD4
+; Writes: hKittHost_YesNoCursor_FFD2, hStamp_ObjSlideIn_FFD4
 ; Listed in: ObjScript_02_54E3_Scratch_CursorUpdate
 ; ================================================================================================================
 ; C: hFFD2 / hFFD4 = hFFD8 / hFFD9 + the next two bytes
 ObjCmd_SetPosRel::
     ldh a, [hExchange_ObjFollowD9FD_FFD8]         ; $1F47
     add [hl]                                      ; $1F49
-    ldh [hMode07_StateTable_FFD2], a              ; $1F4A
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $1F4A
     inc hl                                        ; $1F4C
     ldh a, [hScratch_CursorUpdate_FFD9]           ; $1F4D
     add [hl]                                      ; $1F4F
@@ -7669,7 +7670,7 @@ ObjCmd_SetPosRel::
 ; ObjCmd_SetFrac
 ; HFFD1 / hFFD3 = the next two bytes.
 ; -- cross-references, generated from the code --
-; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD3
+; Writes: hPlayMenu_CursorUpdate_FFD1, hPlayMenu_CursorUpdate_FFD3
 ; Listed in: ObjScript_02_4DB7_Mode01_MainMenu_State02, ObjScript_02_4DF2_Mode01_MainMenu_State00,
 ;     ObjScript_02_4F15_Mode03_ViewAlbum_State02, ObjScript_02_54E3_Scratch_CursorUpdate,
 ;     ObjScript_02_584A_KittHost_YesNoCursor, ObjScript_02_598B_Mode0E_KittGamesHost_State08,
@@ -7678,9 +7679,9 @@ ObjCmd_SetPosRel::
 ; C: hFFD1 / hFFD3 = the next two bytes
 ObjCmd_SetFrac::
     ld a, [hl+]                                   ; $1F65
-    ldh [hMode07_StateTable_FFD1], a              ; $1F66
+    ldh [hPlayMenu_CursorUpdate_FFD1], a          ; $1F66
     ld a, [hl+]                                   ; $1F68
-    ldh [hMode07_StateTable_FFD3], a              ; $1F69
+    ldh [hPlayMenu_CursorUpdate_FFD3], a          ; $1F69
     scf                                           ; $1F6B
     ret                                           ; $1F6C
 
@@ -8162,9 +8163,8 @@ Objects_Unfreeze::
 ; Calls: Call_BC, Call_HL, Obj_ApplySpeed, Obj_LoadSlotToHram, Obj_SaveSlotFromHram
 ; Reads: hObjCmd_SetCallback_FFC7, hObjCmd_SetCallback_FFC8, hObject_RunAll_FFC5, hObject_RunAll_FFC6,
 ;     hObject_RunAll_FFC9, hObject_RunAll_FFCA, hRomBankShadow, wObjects_Freeze_DC60
-; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0, hObject_RunAll_FFC5, hObject_RunAll_FFC6,
-;     hObject_RunAll_FFC9, hObject_RunAll_FFCA, hRomBankShadow, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E (+ 1
-;     more)
+; Writes: hCopyReqSrcDstCnt, hObject_RunAll_FFC5, hObject_RunAll_FFC6, hObject_RunAll_FFC9, hObject_RunAll_FFCA,
+;     hObject_RunAll_FFD0, hRomBankShadow, wGfx_00_1DAB_Mode12_SlideShow_State00_DC5E (+ 1 more)
 ; Takes the address of: wObject_CreateWithParam_DAEE
 ; Address taken by: Bank05_FrameUpdate, Bank06_FrameUpdate, Frame_UpdateAll, Puzzle15_FrameCallback,
 ;     Puzzle15_FrameCallback2
@@ -8248,7 +8248,7 @@ jr_000_2136:
     ld a, [hl+]                                   ; $2139
     ldh [hCopyReqSrcDstCnt + $4], a               ; $213A
     ld a, [hl+]                                   ; $213C
-    ldh [hMode07_StateTable_FFD0], a              ; $213D
+    ldh [hObject_RunAll_FFD0], a                  ; $213D
 
 jr_000_213f:
     ld a, l                                       ; $213F
@@ -8332,9 +8332,10 @@ jr_000_2174:
 ; Position (hFFD1-hFFD4) + speed (hFFCB-hFFCC).
 ; -- cross-references, generated from the code --
 ; Called by: Object_RunAll
-; Reads: hCopyReqSrcDstCnt, hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3,
+; Reads: hCopyReqSrcDstCnt, hKittHost_YesNoCursor_FFD2, hPlayMenu_CursorUpdate_FFD1, hPlayMenu_CursorUpdate_FFD3,
 ;     hStamp_ObjSlideIn_FFD4
-; Writes: hMode07_StateTable_FFD1, hMode07_StateTable_FFD2, hMode07_StateTable_FFD3, hStamp_ObjSlideIn_FFD4
+; Writes: hKittHost_YesNoCursor_FFD2, hPlayMenu_CursorUpdate_FFD1, hPlayMenu_CursorUpdate_FFD3,
+;     hStamp_ObjSlideIn_FFD4
 ; ================================================================================================================
 ; C: position (hFFD1-hFFD4) + speed (hFFCB-hFFCC)
 Obj_ApplySpeed::
@@ -8343,21 +8344,21 @@ Obj_ApplySpeed::
     ld c, a                                       ; $217D
     ldh a, [hCopyReqSrcDstCnt + $1]               ; $217E
     ld b, a                                       ; $2180
-    ldh a, [hMode07_StateTable_FFD1]              ; $2181
+    ldh a, [hPlayMenu_CursorUpdate_FFD1]          ; $2181
     add c                                         ; $2183
-    ldh [hMode07_StateTable_FFD1], a              ; $2184
-    ldh a, [hMode07_StateTable_FFD2]              ; $2186
+    ldh [hPlayMenu_CursorUpdate_FFD1], a          ; $2184
+    ldh a, [hKittHost_YesNoCursor_FFD2]           ; $2186
     adc b                                         ; $2188
-    ldh [hMode07_StateTable_FFD2], a              ; $2189
+    ldh [hKittHost_YesNoCursor_FFD2], a           ; $2189
 
     ; Y: the same.
     ldh a, [hCopyReqSrcDstCnt + $2]               ; $218B
     ld c, a                                       ; $218D
     ldh a, [hCopyReqSrcDstCnt + $3]               ; $218E
     ld b, a                                       ; $2190
-    ldh a, [hMode07_StateTable_FFD3]              ; $2191
+    ldh a, [hPlayMenu_CursorUpdate_FFD3]          ; $2191
     add c                                         ; $2193
-    ldh [hMode07_StateTable_FFD3], a              ; $2194
+    ldh [hPlayMenu_CursorUpdate_FFD3], a          ; $2194
     ldh a, [hStamp_ObjSlideIn_FFD4]               ; $2196
     adc b                                         ; $2198
     ldh [hStamp_ObjSlideIn_FFD4], a               ; $2199
@@ -8586,14 +8587,14 @@ Obj_SetCallback::
 ; -- cross-references, generated from the code --
 ; Called by: AlbumText_CursorUpdate, NameCardEdit_PhotoCursorUpdate, TakePhotos_FrameCursorTick
 ; Jumped to from: KeyPrompt_Wait, Stamp_CursorUpdate, Stamp_ObjStepNot0
-; Writes: hCopyReqSrcDstCnt, hMode07_StateTable_FFD0
+; Writes: hCopyReqSrcDstCnt, hObject_RunAll_FFD0
 ; ================================================================================================================
 ; C: hFFCF-hFFD0 = 0
 Obj_HideSprite::
     ld a, $00                                     ; $222C
     ldh [hCopyReqSrcDstCnt + $4], a               ; $222E
     ld a, $00                                     ; $2230
-    ldh [hMode07_StateTable_FFD0], a              ; $2232
+    ldh [hObject_RunAll_FFD0], a                  ; $2232
     ret                                           ; $2234
 
 
@@ -10570,7 +10571,7 @@ Snd_Tick_Tramp::
 ; -- cross-references, generated from the code --
 ; No reference in the code (reached by fall-through, a computed jump, or not at all).
 ; ================================================================================================================
-; C: read in the runs by Copy_DEtoHL, Snd_Tick_Tramp; first read on the screen Mode05_StampWindow_State06
+; C: read in the runs by Copy_DEtoHL; first read on the screen Mode05_StampWindow_State06
 ; (trace/read_screens_kitty*.npz)
 Src_00_2E00_Mode05_StampWindow_State06::
     db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00

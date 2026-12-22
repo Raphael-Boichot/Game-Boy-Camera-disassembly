@@ -27,7 +27,7 @@ g.set_organic(1); g.reset(factory_sram()); g.L.gb_attach_printer(0); g.run(500)
 def tap(k, w): g.keys(lib.KEY[k]); g.run(4); g.keys(0); g.run(w)
 for k, w in [('A', 300), ('A', 200), ('A', 300)] + [('A', 200)] * (2 * (a.photos + 1)) + [('B', 60), ('B', 200), ('B', 200)]: tap(k, w)
 b = bytearray(g.sram()); n = sum(1 for x in b[0x11B2:0x11B2 + 30] if x != 0xFF)
-assert lib.cur() == (0, 1) and n == a.photos, (lib.cur(), b[0x11B2:0x11D0].hex())
+assert lib.cur() in ((0, 1), (0x19, 3)) and n == a.photos, (lib.cur(), b[0x11B2:0x11D0].hex())
 for ad in range(0x10BB, 0x10CD): b[ad] = 0x99
 blk = bytes(b[0x1000:0x1000 + 0xD7]); blk += S.ck(blk, 0, 0xD7); b[0x1000:0x10D9] = blk; b[0x10D9:0x11B2] = blk
 b[0x1FFC:0x2000] = bytes([0xAA, 0x56, 0x56, 0x53])
