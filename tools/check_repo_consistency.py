@@ -58,6 +58,7 @@ What it checks (each line of the report is one check)
   anchors    every link to a heading in the Markdown files reaches a heading that exists (tools/doc_anchors.py; --fix repairs docs/index.md)
   texts      (with the ROMs) tools/text_check.py: every text decoded from character codes (Album B names and comments, the text tables of the trees, the prototype's screen texts) equals
              what that ROM's own table gives, and the docs §16.27 table quotes them as decoded
+  sramck     (with the four ROMs) boot_faults.csv equals a fresh run of tools/sram_checksum_boot_test.py (docs §23)
   facts      every figure tagged <!--f:KEY--> in README.md, ROADMAP.md, the four ROM pages of docs/ and roms/*/README.md equals what tools/facts.py computes from the files (and the
              current figures of the roadmap's status tables carry a tag); every ROM with never-run code gives each piece a verdict
   source     (--roundtrip) roms/jp_rev_a/src/ is exactly what tools/make_source.py writes, and it builds the ROM byte-exact (PNG -> 2bpp, rgbasm, rgblink, rgbfix); the README sentence that quotes its counts
@@ -403,6 +404,9 @@ if getattr(A, 'rom_kitty', None):
     (ok if not _m.returncode else bad)('kitty', (_m.stdout or _m.stderr).strip()[-300:])
     _m = subprocess.run([sys.executable, 'tools/kitty_puzzle.py', A.rom_kitty, '--core', '--check'], capture_output=True, text=True, cwd=ROOT, env=_OLDT)   # the 15 puzzle campaign (deterministic)
     (ok if not _m.returncode else bad)('kitty', (_m.stdout or _m.stderr).strip()[-300:])
+    if A.rom and A.rom_us and A.rom_gold:                          # docs §23: the boot against damaged SRAM blocks (4 s)
+        _m = subprocess.run([sys.executable, 'tools/sram_checksum_boot_test.py', '--jp', A.rom, '--us', A.rom_us, '--gold', A.rom_gold, '--kitty', A.rom_kitty, '--check'], capture_output=True, text=True, cwd=ROOT)
+        (ok if not _m.returncode else bad)('sramck', (_m.stdout + _m.stderr).strip()[-300:])
     if A.rom:                                                      # L4: RAM / SRAM tables, RAM names, constants, the SRAM map on the game's own saves
         _m = subprocess.run([sys.executable, 'tools/kitty_l4.py', A.rom_kitty, A.rom, '--check'], capture_output=True, text=True, cwd=ROOT)
         (ok if not _m.returncode else bad)('kitty', 'L4: ' + (_m.stdout + _m.stderr).strip().replace('\n', ' / ')[-400:])

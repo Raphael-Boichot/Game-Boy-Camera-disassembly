@@ -17,6 +17,7 @@ folder is given where it is read (`docs/index.md`).
 * Mini-games and counters: `ball/`, `run_race/`, `run_record/`, `sf2/`, `dj_fields/`, `dj_se/`, `score_caps/`, `counters/`,
   `cheat_checks/`, `credits_parlor/`.
 * Japan / international comparisons: `atlas2/`, `intl_compare/`, `us_jp_compare/`, `corocoro_intl/`, `credits_intl/`.
+* `sram_checksums/`: what the boot does with each damaged SRAM block, on the four ROMs that check them (docs §23).
 * `albumb_thresholds/`, `jofamo_article/`, `secret/` (the factory screens of the boot calibration), and the parts of `frames/`,
   `guide_walk/`, `never_read/`, `screens/`, `stamps/`, `stamps_rom/`, `unidentified/` (the display-tracking census, `really_unused.*`),
   `unused/` that no TCRF row cites (the cited files stay in `tcrf_check/assets/` under the same folder name).

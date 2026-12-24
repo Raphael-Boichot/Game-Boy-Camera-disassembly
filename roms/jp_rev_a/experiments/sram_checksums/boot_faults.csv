@@ -1,0 +1,117 @@
+rom,block,fault,first_copy,second_copy,also
+jp,none,none,kept,kept,
+jp,photo tag,main,= echo,kept,
+jp,photo tag,echo,kept,= main,
+jp,photo tag,both,reset,reset,photo 1 zeroed; slot 1 freed in the vector
+jp,photo tag,signature,reset,reset,photo 1 zeroed; slot 1 freed in the vector
+jp,photo tag,differ,kept,kept,
+jp,photo tag,swap,kept,kept,
+jp,settings,main,= echo,kept,
+jp,settings,echo,kept,= main,
+jp,settings,both,reset,reset,
+jp,settings,signature,reset,reset,
+jp,settings,differ,kept,kept,
+jp,settings,swap,kept,kept,
+jp,photo vector,main,= echo,kept,
+jp,photo vector,echo,kept,= main,
+jp,photo vector,both,reset,reset,
+jp,photo vector,signature,reset,reset,
+jp,photo vector,differ,kept,kept,
+jp,photo vector,swap,kept,kept,
+jp,owner,main,= echo,kept,
+jp,owner,echo,kept,= main,
+jp,owner,both,reset,reset,
+jp,owner,signature,reset,reset,
+jp,owner,differ,kept,kept,
+jp,owner,swap,kept,kept,
+jp,calibration,main,= echo,kept,camera uses its own vector
+jp,calibration,echo,kept,= main,camera uses its own vector
+jp,calibration,both,kept,kept,camera uses the default vector
+jp,calibration,differ,kept,kept,camera uses the default vector
+jp,calibration,swap,kept,kept,camera uses the vector of the save
+us,none,none,kept,kept,
+us,photo tag,main,= echo,kept,
+us,photo tag,echo,kept,= main,
+us,photo tag,both,reset,reset,photo 1 zeroed; slot 1 freed in the vector
+us,photo tag,signature,reset,reset,photo 1 zeroed; slot 1 freed in the vector
+us,photo tag,differ,kept,kept,
+us,photo tag,swap,kept,kept,
+us,settings,main,= echo,kept,
+us,settings,echo,kept,= main,
+us,settings,both,reset,reset,
+us,settings,signature,reset,reset,
+us,settings,differ,kept,kept,
+us,settings,swap,kept,kept,
+us,photo vector,main,= echo,kept,
+us,photo vector,echo,kept,= main,
+us,photo vector,both,reset,reset,
+us,photo vector,signature,reset,reset,
+us,photo vector,differ,kept,kept,
+us,photo vector,swap,kept,kept,
+us,owner,main,= echo,kept,
+us,owner,echo,kept,= main,
+us,owner,both,reset,reset,
+us,owner,signature,reset,reset,
+us,owner,differ,kept,kept,
+us,owner,swap,kept,kept,
+us,calibration,main,= echo,kept,camera uses its own vector
+us,calibration,echo,kept,= main,camera uses its own vector
+us,calibration,both,kept,kept,camera uses the default vector
+us,calibration,differ,kept,kept,camera uses the default vector
+us,calibration,swap,kept,kept,camera uses the vector of the save
+gold,none,none,kept,kept,
+gold,photo tag,main,= echo,kept,
+gold,photo tag,echo,kept,= main,
+gold,photo tag,both,reset,reset,photo 1 zeroed; slot 1 freed in the vector
+gold,photo tag,signature,reset,reset,photo 1 zeroed; slot 1 freed in the vector
+gold,photo tag,differ,kept,kept,
+gold,photo tag,swap,kept,kept,
+gold,settings,main,= echo,kept,
+gold,settings,echo,kept,= main,
+gold,settings,both,reset,reset,
+gold,settings,signature,reset,reset,
+gold,settings,differ,kept,kept,
+gold,settings,swap,kept,kept,
+gold,photo vector,main,= echo,kept,
+gold,photo vector,echo,kept,= main,
+gold,photo vector,both,reset,reset,
+gold,photo vector,signature,reset,reset,
+gold,photo vector,differ,kept,kept,
+gold,photo vector,swap,kept,kept,
+gold,owner,main,= echo,kept,
+gold,owner,echo,kept,= main,
+gold,owner,both,reset,reset,
+gold,owner,signature,reset,reset,
+gold,owner,differ,kept,kept,
+gold,owner,swap,kept,kept,
+gold,calibration,main,= echo,kept,camera uses its own vector
+gold,calibration,echo,kept,= main,camera uses its own vector
+gold,calibration,both,kept,kept,camera uses the default vector
+gold,calibration,differ,kept,kept,camera uses the default vector
+gold,calibration,swap,kept,kept,camera uses the vector of the save
+kitty,none,none,kept,kept,
+kitty,photo tag,main,reset,reset,photo 1 zeroed
+kitty,photo tag,echo,kept,kept,
+kitty,photo tag,both,reset,reset,photo 1 zeroed
+kitty,photo tag,signature,reset,reset,photo 1 zeroed
+kitty,photo tag,differ,kept,kept,
+kitty,photo tag,swap,kept,kept,
+kitty,photo vector,main,reset,reset,
+kitty,photo vector,echo,kept,kept,
+kitty,photo vector,both,reset,reset,
+kitty,photo vector,signature,reset,reset,
+kitty,photo vector,differ,kept,kept,
+kitty,photo vector,swap,kept,kept,
+kitty,owner,main,reset,reset,
+kitty,owner,echo,kept,kept,
+kitty,owner,both,reset,reset,
+kitty,owner,signature,reset,reset,
+kitty,owner,differ,kept,kept,
+kitty,owner,swap,kept,kept,
+kitty,calibration,main,= echo,kept,camera uses its own vector
+kitty,calibration,echo,kept,= main,camera uses its own vector
+kitty,calibration,both,kept,kept,camera uses the default vector
+kitty,calibration,differ,kept,kept,camera uses the default vector
+kitty,calibration,swap,kept,kept,camera uses the vector of the save
+kitty,counters,data,kept,no echo,
+kitty,counters,signature,reset,no echo,name card photos zeroed; ID card reset

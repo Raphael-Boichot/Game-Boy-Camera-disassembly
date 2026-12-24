@@ -222,6 +222,8 @@ Callers (the only far-call sites in the ROM): boot = bank 9, `Boot_EraseAllPromp
 
 ### 3.6 Self-repair rules (answers "what does the camera do with a bad block?")
 
+The short version, with the checksum rules, the Hello Kitty differences and the test of every case, is §23 ([`23_sram_checksums.md`](23_sram_checksums.md)).
+
 For each block the ROM checks `Magic` (primary or echo), then the checksums of both copies:
 
 | Situation | Action |

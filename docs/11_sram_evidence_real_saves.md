@@ -19,7 +19,7 @@ Rule (`bank2:0x432F`): `lo = Σ bytes + 0x4E`, `hi = XOR bytes ^ 0x54`, over the
 | Photo tags `F00` / echo `F5C` | 990 slots × 2 | 957 slots: both valid and identical; **3 slots both valid but different** (`2021-05-19_6` slots 5-7: primary `1A`-filled, echo all-zero — a priority test, §3.8); 30 slots both bad (`2023-06-01`); **0 slots with exactly one bad copy** |
 
 Consequence: the "primary wins" rule of §3.6 is *visible* in the data (the 3 slots), but **no save contains a block
-with exactly one damaged copy, so the "copy the good one over the bad one" path is known from the code only**.
+with exactly one damaged copy**: the "copy the good one over the bad one" path is known from the code and from saves damaged on purpose (§23.7).
 
 ### 11.2 The never-written area: per-save evidence
 
