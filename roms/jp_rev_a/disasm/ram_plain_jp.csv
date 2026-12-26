@@ -1,0 +1,876 @@
+key,plain
+wLinkBuffer,"Exchange buffer of the link cable: the 4,096 bytes received from, or sent to, the other camera"
+wPrintReadback,"Page to print, read back from the screen memory (240 tiles)"
+wPhotoImage,"The photo being viewed, shot, edited or printed: 128 x 112 pixels, 224 tiles, the first $E00 bytes of an album slot"
+wPreviewImage,"Small preview of a photo, 64 x 56 pixels (animation editor)"
+wBlendRows,One tile row of each of the two photos that FUSION mixes
+wLevelTileStaging,"Tiles of the 4-row level display of the D.J. screens, before their copy to the screen"
+wIconTiles1,"Icon under construction, 30 tiles (pen and stamp tools)"
+wReducedRows,Photo rows reduced 2:1 (SPLIT / FUSION screen)
+wThumbGrid,One photo quadrant reduced to 4 x 4 tiles
+wSettingsPreset,"Factory song of the D.J., 89 packed bytes in the format of the save"
+wAnimScript,"List of (picture, duration) pairs of the title and logo scenes"
+_RAM,Start of the work RAM: first byte of the clear loop at power-on
+wCredAnimPhase,Credits: animation phase
+wCredFrameTimer,Credits: frame timer
+wCredSpritePhase,Credits: which sprite of the 6-step animation is shown
+wCredSubDivider,Credits: slow counter
+wScrollScriptDone,Scrolling text: 1 when the script has ended
+wCredStepCounter,"Credits: number of steps done, ends the scene"
+wCredJitter,"Credits: random shake of 4 sprite pairs (dx, dy)"
+wScrollSubstate,Scrolling text: step of the scroll engine (0-10)
+wScrollSrcRow,Scrolling text: next row to read from the ROM
+wScrollBufWriteRow,Scrolling text: row being filled in the row buffer
+wScrollDispRow,Scrolling text: row being shown
+wScrollBgRow,Scrolling text: row of the background map
+wScrollRecFlag,"Scrolling text: control record, ""loop"" flag"
+wScrollStopRow,Scrolling text: row where the scroll stops
+wScrollRecPause,Scrolling text: length of the pause
+wScrollRecType,"Scrolling text: what follows the pause (0 = go on, 1 = next step, 2 = other step, else = end)"
+wScrollRowBuf,Scrolling text: rows waiting to be shown (30 rows of 32 bytes)
+wQuadPieces,"Pieces of the 4-photo picture, right half"
+wIconTiles2,"Mask of the icon under construction, 30 tiles"
+wBandBuffer,"One strip of 160 x 16 pixels: the format of a printer band (D.J. score print, curves, text)"
+wEffRegionTile33,"Entry point of the picture effects in the photo: tile (3, 3)"
+wIconSrcGfx,Source picture of the icon or stamp to draw
+wEffRegionRow4,Entry point of the picture effects in the photo: tile row 4
+wTextLineSrc,20 characters of the text line to draw (D.J. score print)
+wIconSrcMask,Mask of the icon or stamp to draw
+wEffRegionRow7,"Entry point of the picture effects in the photo: tile row 7, left half"
+wEffRegionRow7Right,"Entry point of the picture effects in the photo: tile row 7, right half"
+wBlitPatchList,"Pen and stamp drawing: list of the tile bytes to change, with their masks"
+wBlitFirstAndMask,Mask of the first entry of the list above
+wBlitFirstOrBytes,Pixels of the first entry of the list above
+wEffRegionRow10,Entry point of the picture effects in the photo: tile row 10
+wMotionPath,"Space Fever II: path followed by the enemies, (x, y) pairs"
+wThumbnail,"Thumbnail of the photo, 32 x 32 pixels, 16 tiles"
+wSlotTagOwnerCopy,"Photo tag: ID, name, gender, blood type and birth date of the author of the photo"
+wSlotTagRecvCounters,"Photo tag: number of times received by a male owner, by a female owner, in all"
+wSlotTagComment,Photo tag: comment (27 characters) and 3 zero bytes
+wSlotTagCopyFlag,Photo tag: 1 when the photo is an album copy
+wSlotTagImageCheck,"Photo tag: sum and XOR of the photo, taken when it was shot"
+wSlotTagHotspotFields,Photo tag: the five hot-spots
+wSlotTagMagic,"Photo tag: the word ""Magic"""
+wSlotTagEcho,Echo (second copy) of the photo tag
+wSlotTagEchoCopyFlag,Echo of the copy flag
+wSlotTail,"Rest of the 4,096-byte buffer: never loaded nor saved, crossed only by the link exchange and the clears"
+wLinkPeerGenderBlood,Last byte exchanged by the link: gender and blood type of the other owner
+wRunState,"RUN! RUN! RUN!: state of the race, one block (details in the next rows)"
+wCollisionMask0,Space Fever II: hit mask of the first boss
+wBgRowBuffer,D.J. performance screen: one row of background tiles (equaliser)
+wReducerResult,Photo reduction: the two bytes just computed
+wRunPlayerPos,"RUN! RUN! RUN!: position of the player, 16 bits"
+wReducerAccum,Photo reduction: eight running sums
+wRunPlayerSpeedLevel,RUN! RUN! RUN!: speed level of the player
+wRunPlayerRunCounter,"RUN! RUN! RUN!: number of A presses, sets the speed and the jump"
+wRunPlayerTickStep,RUN! RUN! RUN!: animation step of the player
+wRunPlayerJumpHeight,RUN! RUN! RUN!: height of the jump
+wRunPlayerAirIndex,RUN! RUN! RUN!: progress of the jump
+wRunPlayerStepSize,RUN! RUN! RUN!: distance won at each A press
+wRunPlayerPose,RUN! RUN! RUN!: pose of the player
+wRunPlayerAnimCounter,RUN! RUN! RUN!: animation counter of the player
+wRunChickPos,"RUN! RUN! RUN!: position of the chick, 16 bits"
+wRunChickSpeed,RUN! RUN! RUN!: speed of the chick
+wRunChickAnimStep,RUN! RUN! RUN!: animation step of the chick
+wRunChickState,RUN! RUN! RUN!: state of the chick
+wRunChickAnimCounter,RUN! RUN! RUN!: animation counter of the chick
+wRunMolePos,"RUN! RUN! RUN!: position of the mole, 16 bits"
+wRunMoleSpeed,RUN! RUN! RUN!: speed of the mole
+wRunMoleAnimStep,RUN! RUN! RUN!: animation step of the mole
+wRunMoleState,RUN! RUN! RUN!: state of the mole
+wRunMoleAnimCounter,RUN! RUN! RUN!: animation counter of the mole
+wRunCameraPos,RUN! RUN! RUN!: scroll position of the track
+wRunRunner3Pos,"RUN! RUN! RUN!: position of the fourth runner, 16 bits"
+wRunRunner3Speed,RUN! RUN! RUN!: speed of the fourth runner
+wRunBannerState,RUN! RUN! RUN!: state of the podium banner
+wCollisionMask1,Space Fever II: hit mask of the second boss
+wRunStumbleCounter,RUN! RUN! RUN!: stumble counter
+wRunFinishLineState,RUN! RUN! RUN!: state of the finish line
+wRunRaceExtra,"RUN! RUN! RUN!: variables of the race end and of the result screen, one block (details in the next rows)"
+wRunFlagY,RUN! RUN! RUN!: height of the flag on its pole
+wRunFlagLevel,RUN! RUN! RUN!: level of the flag
+wRunFlagCounter,RUN! RUN! RUN!: flag animation counter
+wRunFlagState,RUN! RUN! RUN!: state of the flag
+wRunUnusedD04C,"Cleared for the podium, never read"
+wRunStartDash,RUN! RUN! RUN!: start reaction ($FF = false start)
+wRunTopSpeedFxTimer,RUN! RUN! RUN!: frames left of the top-speed effect
+wRunRaceCounter,"RUN! RUN! RUN!: race counter, incremented after the countdown"
+wRunPlayerLeads,RUN! RUN! RUN!: 1 when the player leads by a wide margin
+wRunConfettiFlicker,RUN! RUN! RUN!: confetti flicker counter
+wRunConfetti,"RUN! RUN! RUN!: 10 confetti of 6 bytes (position, speed, picture)"
+wCollisionMask2,Space Fever II: hit mask of the third boss
+wRunCrownY,RUN! RUN! RUN!: height of the crown
+wRunCelebrationStep,RUN! RUN! RUN!: step of the celebration
+wRunResultMusicOn,RUN! RUN! RUN!: 1 while the result music plays
+wRunPickPose,RUN! RUN! RUN!: pose on the character choice screen
+wRunPickAnimCounter,RUN! RUN! RUN!: animation counter of the character choice screen
+wPrintAnimPacket,Printing animation: one tile waiting for its copy to the screen
+wVramQueue,"Queue of the copies to do during the vertical blanking, 4 bytes each, circular"
+wOamShadow,"Sprite table: 40 sprites of 4 bytes (Y, X, tile, attributes), sent to the screen at every frame"
+wUnusedD4A0,"Rest of the page of the sprite table: overrun when more than 40 sprites are asked for, never sent to the screen"
+wSpriteAnimFrame,Sprite animations 0-14: current picture of each
+wArrowAnimFrame,Arrow animation: current picture
+wSpriteAnimTick,Sprite animations 0-14: frames spent on the current picture
+wArrowAnimTick,Arrow animation: frames spent on the current picture
+wVqWriteIdx,Copy queue: write position
+wVqReadIdx,Copy queue: read position
+wUnusedD522,"Set to 0 at power-on, never read"
+wSoftResetEnable,1 = A + B + Select + Start restarts the camera
+wPaletteTarget,"Palettes to reach at the end of the fade: background, sprites 0, sprites 1"
+wRngSeedTmp,Random numbers: scratch byte of the seeding
+wRngModulus,"Random numbers: modulus, always 255"
+wRngIndex,Random numbers: position in the table (0-54)
+wRngTable,"Random numbers: table of 55 values, built at power-on from the seed at SRAM $02FFF"
+wPhotoCount,Number of photos in the album (0-30)
+wStockPictureCount,"Number of Album B pictures that can be shown: 24, or 30 with the CoroCoro tag"
+wPhotoVectorRam,"State vector: photo number of each of the 30 slots, renumbered without holes (from SRAM $011B2)"
+wGamefacePresent,1 when a Game Face is saved (from SRAM $010D1)
+wCoroFlag,1 when the CoroCoro tag is found (SRAM $01FFD-$01FFF)
+wDitherParams,Dithering: thresholds of the current contrast level
+wCamGainSel,Gain step in use
+wCamGainCommitted,Gain step kept by the exposure search
+wCamGainAlt,"Second gain step, for the second live register set"
+wCamA000Shadow,Copy of the camera register $A000 (capture control)
+wCamA001Shadow,"Copy of the camera register $A001 (gain G, edge mode N and VH)"
+wCamExposureShadow,"Copy of the camera registers $A002-$A003 (exposure time C, high byte first)"
+wCamA004Shadow,"Copy of the camera register $A004 (edge ratio E, inversion I, reference voltage V)"
+wCamA005Shadow,"Copy of the camera register $A005 (zero point Z, offset O)"
+wCamBrightnessSetpoint,BRIGHTNESS setting (default 84)
+wCamContrastRow,"CONTRAST setting, 1-16 (default 8)"
+wCamDitherMode,"Dithering style: 0 = none (flat), 1 = first ramp, else second ramp"
+wCamFactoryVo,"Factory calibration: the 12 V values, then the 12 O values found"
+wCamCalibVector,"Calibration vector, 12 bytes (from SRAM $04FF2, echo $11FF2)"
+wCamBootV,V found at power-on for each of the 5 register sets
+wCamBootO,O found at power-on for each of the 5 register sets
+wCamBootMatrixRef,Black levels used by the searches at power-on
+wMode,MODE: the screen being shown ($00-$21)
+wState,STATE: the step inside the screen
+wSubstate,"Step inside the state, on the longer screens"
+wJitterX,Random horizontal shake of the menu sprites
+wJitterY,Random vertical shake of the menu sprites
+wBlinkCounter,Blink counter of the four corner sprites
+wPageIsStock,1 when the page of thumbnails shows Album B
+wMsgStripSel,Message shown at the top of the album screens
+wIconSel,Icon shown on the album screens
+wPhotoIndex,Photo selected in the album
+wPickerCursorTarget,Photo where the cursor goes next ($FF = none)
+wCursorSpriteVar,Look of the selection cursor
+wStockNavAllowed,1 when the screen can go on to Album B
+wScrollWobblePhase,Wobble of the album screens: phase
+wAbResult,"Answer of a yes / no screen: 1 = A, 2 = B"
+wMode1CursorA,SHOOT menu: cursor (5 choices)
+wMode1CursorB,SHOOT menu: cursor of another page
+wOptMenuCursor,MAGIC menu: cursor (4 choices)
+wOpt1Row,"TRICK LENSES: row, always 0"
+wOpt1Value,TRICK LENSES: lens chosen (9 choices)
+wOpt2Row,"MONTAGE: row, always 0"
+wOpt2Value,MONTAGE: montage chosen (7 choices)
+wOpt3Cursor,PANORAMA: cursor (2 rows)
+wOpt3ToggleA,PANORAMA: first option (0 / 1)
+wOpt3ToggleB,PANORAMA: second option (0 / 1)
+wOpt4Cursor,GAME FACE menu: cursor
+wYesnoH,VIEW menu: cursor (ALBUM / SHOW)
+wCopyPhotoIdxA,"Copy of the selected photo, album viewer"
+wPhotoNumberSel,Photo number chosen on the slider of the CHECK screen
+wShowMenuCursor,SHOW menu: cursor (SLIDE SHOW / ANIMATION / HOT-SPOT)
+wDoodleMenuCursor,DOODLE menu: cursor (STAMP / PAINT)
+wEditMenuCursor,EDIT menu: cursor (ALBUM / ANIMATION)
+wLinkMenuCursor,LINK menu: cursor (PRINT / TRANSFER)
+wCopyPhotoIdxB,"Copy of the selected photo, print screens"
+wSavedDc52,Link: 1 when this camera receives
+wCopyPhotoIdxC,"Copy of the selected photo, erase dialog"
+wCopyPhotoIdxD,"Copy of the selected photo, stamp tool"
+wCopyPhotoIdxE,"Copy of the selected photo, hot-spot editor"
+wCopyPhotoIdxF,"Copy of the selected photo, pen tool"
+wYesnoH8,PRINT menu: cursor (PRINT / OPTION)
+wHotSpotShownPhoto,Hot-spot viewer: photo shown
+wSlideshowIdx,Slide show: photo shown
+wChoice4Cursor,RECORD screen: cursor (4 choices)
+wYesnoV7,SPECIAL menu: cursor (HOT-SPOT / COMPOSE)
+wPageIndex8,"Page number of a print screen (6 pages, 8 with the CoroCoro tag)"
+wComposeLayout,"COMPOSE: 0 = SPLIT (4 photos), 1 = FUSION (2 photos)"
+wCursorXFrac,"Pen and stamp cursor: X, fraction of a pixel"
+wCursorX,"Pen and stamp cursor: X in the photo, pixels"
+wCursorYFrac,"Pen and stamp cursor: Y, fraction of a pixel"
+wCursorY,"Pen and stamp cursor: Y in the photo, pixels"
+wCursorVx,Pen and stamp cursor: horizontal speed
+wCursorVy,Pen and stamp cursor: vertical speed
+wPenIdleTimer,Pen: frames before the cursor stops when the keys are released
+wPenSpeed,Pen: speed option (0-2)
+wPenSize,Pen: size option (4 choices)
+wPenPattern,Pen: pattern option (4 choices)
+wPenRampIndex,"Pen: acceleration setting, always the same value"
+wPenKeys,Pen: keys held at this frame
+wPenMenuRow,"Pen options: row (size, pattern, speed)"
+wPenMenuFocus,"Pen options: 0 = cursor on the items, 1 = cursor on the rows"
+wPenMenuItem,Pen options: item under the cursor
+wPenMenuPage,Pen options: row that is unfolded
+wStampPaletteFocus,"Stamps: 0 = cursor on the stamps, 1 = cursor on the categories"
+wCategoryPosA,Stamps: last stamp used in each category
+wCategoryPosB,Stamps: last page used in each category
+wCategoryIndex,"Stamps: category shown (17 categories, number 3 = CoroCoro only)"
+wStampPage,Stamps: page shown
+wStampItem,Stamps: stamp selected
+wStampReturnState,Stamps: state to return to when the save is cancelled
+wStampRotateTimer,Stamps: time before the stamp is mirrored while A is held
+wStampPageLimitC2,"Stamps: last page of category 2, it depends on the BALL score"
+wHotspotBlock,"The five hot-spots of the photo: on / off, X, Y, sound, effect, jump, 5 bytes each (from the photo tag, $F36-$F53)"
+wHsEditSound,"Hot-spot being edited: sound (0-63, $FF = none)"
+wHsEditEffect,Hot-spot being edited: visual effect
+wHsEditJump,Hot-spot being edited: photo to jump to ($FF = none)
+wHsIsNew,1 when the hot-spot was just created
+wHsSelected,"Hot-spot under the cursor (0-4, $FF = none)"
+wHsCursorMode,"0 = cursor free on the photo, 1 = cursor on the list of the five hot-spots"
+wHsCursorX,Hot-spot cursor: column (0-14)
+wHsCursorY,Hot-spot cursor: row (0-12)
+wPickerScrollPhase,Rolling number of the hot-spot dialogs: phase
+wPickerDir,Rolling number of the hot-spot dialogs: direction
+wPickerButtonAnim,Look of the OK arrow
+wDialogChoice,Hot-spot editor: answer of the yes / no dialogs
+wDirtyFlag,1 when something was edited and not yet saved
+wSaveDialogWhat,"What the save dialog must save: photo, hot-spots or both"
+wSaveDialogScratch,"Set to 0 by the save dialog, never read"
+wSaveDialogResult,"Answer of the save dialog: 0 = saved, $FF = refused"
+wSaveTargetPhoto,Photo to save to
+wAutofillMode,"Animation editor, automatic fill: 0 = cancel, 1 = in order, 2 = shuffled"
+wChoiceCursorA,Cursor of several small choice screens (first)
+wChoiceCursorB,Cursor of several small choice screens (second)
+wBgAnimFrame,VIEW menu: picture of the animated background (0-7)
+wBgAnimMask,VIEW menu: speed of the animated background
+wCallerCode,Photo tools: which screen to return to
+wSliderTimer,Photo number slider: display timer
+wSliderTarget,Photo number slider: target position
+wSliderPos,Photo number slider: current position
+wSliderRedraw,Photo number slider: 1 = redraw the photo and its number
+wAnimListGuard,Zero byte placed before the animation list
+wAnimList,Animation: photo of each of the 47 entries ($FE = empty; bit 7 = Album B; from SRAM $01000)
+wAnimLoopFlag,Animation: loop flag (SRAM $0102F)
+wAnimTimingGuardLo,End marker placed before the loop bytes
+wAnimTiming,Animation: loop byte of each of the 47 entries (SRAM $01030)
+wAnimTimingGuardHi,End marker placed after the loop bytes
+wAnimSpeed,"Animation: speed, frames per photo (SRAM $0105F)"
+wAnimBorder,Animation: border (SRAM $01060)
+wCoroIndex,Animation editor: which of its three parallel tasks is running
+wCoroContext,Animation editor: saved registers of the three tasks (16 bytes each)
+wCtx0Ret,Task 0: return address
+wCtx0Pad,Task 0: unused end of its record
+wCtx1Ret,Task 1: return address
+wCtx2Ret,Task 2: return address
+wSprXTmp,"Sprite position, scratch X"
+wSprYTmp,"Sprite position, scratch Y"
+wCurEntryValue,Animation editor: photo under the cursor
+wCurEntryIndex,Animation editor: cursor position (0-46; bit 7 = entry picked up)
+wEditorMenuOption,"Animation editor: tool selected (LOOP, SORT, PACK, TEST, CLEAR)"
+wEditorRangeMode,Animation editor: 1 while a loop is being set
+wRangeAnchor,Loop being set: first end
+wRangeMovingEnd,Loop being set: second end
+wRangeDirection,Loop being set: side of the second end
+wRangeCursorXy,Loop being set: position of the two markers
+wRangeAnimDone,Loop being set: animation of the two markers finished
+wPlayEntry,Animation player: photo shown
+wPlayTick,Animation player: frames since the last photo
+wPlayLoopStart,Animation player: first entry of the current loop
+wPlayLoopCount,Animation player: number of turns done
+wPlayFlags,Animation player: bit 0 = end of the loop reached
+wPlayDone,Animation player: 1 when the list has ended
+wPreviewWait,Animation editor: delay before the preview is drawn
+wSparkRingIdx,Sparks of the animation editor: next free spark
+wSparkLife,"Sparks: frames left, 16 sparks"
+wSparkX,"Sparks: X, 16 words"
+wSparkY,"Sparks: Y, 16 words"
+wSparkVx,"Sparks: horizontal speed, 16 words"
+wSparkVy,"Sparks: vertical speed, 16 words"
+wPlayerPause,Animation player: pause
+wPlayerMusic,Animation player: music chosen (not saved)
+wSpriteXCounter,EDIT menu: position of the moving sprite
+wBlinkHold,DOODLE menu: blink time after a cursor move
+wBorderNumber,Border (frame) of the photo shown
+wActorFrame,"Slide show menu, two wandering sprites: picture"
+wActorTick,"Slide show menu, two wandering sprites: time on this picture"
+wActorPhase,"Slide show menu, two wandering sprites: speed accumulator"
+wActorCycleFlag,"Slide show menu, two wandering sprites: 1 at the end of a cycle"
+wActorX,"Slide show menu, two wandering sprites: X"
+wActorY,"Slide show menu, two wandering sprites: Y"
+wActorSpeed,"Slide show menu, two wandering sprites: speed"
+wActorSpeedTimer,"Slide show menu, two wandering sprites: time before a new random speed"
+wPlayOptA,Slide show: first option (0 = with music)
+wPlayOptB,"Slide show: 0 = random order (SHUFFLE), 1 = in order"
+wPlayInterval,Slide show: frames between two photos
+wPlayCountdown,Slide show: frames before the next photo
+wPlayDirection,"Slide show: +1 or -1, direction in the album"
+wShootInitFlag,"Set to 1 when SHOOT opens, never read"
+wMenuPageShadow,"SHOOT menu: page shown, never read"
+wMenuMapPtr,SHOOT menu: address and bank of the background map of the page
+wTimerRunning,Self-timer / time-lapse: 1 while it counts
+wTimerLastVbl,Self-timer / time-lapse: last frame counted
+wTimerFrames,Self-timer / time-lapse: frames left
+wTimerSeconds,Self-timer / time-lapse: seconds left
+wTimerMinutes,Self-timer / time-lapse: minutes left
+wTimerBeepAcc,Self-timer / time-lapse: frames since the last beep
+wShotsLeft,Time-lapse: photos left to take
+wShootVariant,"Kind of shot: 0 = plain, 1 = self-timer, 2 = time-lapse, 3 and more = trick lens, montage, panorama, Game Face"
+wShootPhase,Step of a shot made of several captures
+wSelftimerDelay,Self-timer: delay in seconds (default 5)
+wIntervalIndex,Time-lapse: interval chosen (1 second to 60 minutes)
+wIntervalShots,Time-lapse: number of photos chosen
+wShootEffectSel,SHOOT options: palette
+wShootRampSel,SHOOT options: dithering
+wShootCaptureSel,SHOOT options: flip
+wShutterSound,SHOOT options: shutter sound
+wBurstCount,Panorama: number of photos taken (0-3)
+wBurstPhotos,Panorama: the four photos
+wCursorAnimFrame,"MAGIC menu: cursor animation, picture"
+wCursorAnimTick,"MAGIC menu: cursor animation, time"
+wCompose4Cursor,SPLIT: quadrant selected
+wCompose2Cursor,FUSION: photo selected
+wCompose2Photos,FUSION: the two photos
+wCompose4Photos,SPLIT: the four photos
+wSelCursorTick,"PANORAMA print: cursor animation, time"
+wSelCursorFrame,"PANORAMA print: cursor animation, picture"
+wSelSlot,PANORAMA print: photo selected (0-3)
+wDoodleFromShutterbug,1 when the pen and stamp tools work on the Game Face
+wPrintCustomMargin,"Print job: 1 = use the margin byte below, 0 = default margins"
+wPrintMarginByte,"Print job: paper margins (high digit before, low digit after)"
+wPrintJobIndex,Print job: number of the photo being printed
+wPrintFirstPhotoFlag,Print job: 1 until the first photo is sent
+wPrintIdleCounter,Print selection: frames since the last cursor move
+wPrintExtraFlag,Print screen: 1 = print the comment card too
+wPrintMarginLines,Print option FEED MARGIN: lines between two photos (0-9)
+wPrintSelectBitmap,"Photos ticked for the print, one bit each (60 used)"
+wPrintCursor,Print selection: photo under the cursor
+wPrintCursorBlink,Print selection: cursor blink
+wPrintMarkerBlinkA,Print selection: blink of the first marker
+wPrintMarkerBlinkB,"Print selection: blink of the ""selected"" marker"
+wPrintAbortFlag,Print job: 1 when it ended with an error or a cancel
+wTitleSceneId,Title: scene being shown
+wSweepPos16,LINK menu: position of the moving spark
+wShootRapidFlag,"Space Fever II: automatic fire, never switched on"
+wShootPlayerX,Space Fever II: X of the ship
+wShootFireCount,Space Fever II: shots fired (odd = double shot)
+wShootDoubleHits,Space Fever II: hits of the current double shot
+wShootFlashTimer,"Space Fever II: hit flash, frames left"
+wShootFlashXy,"Space Fever II: hit flash, X and Y"
+wShootShotX,Space Fever II: X of the shots of the ship
+wShootShotY,Space Fever II: Y of the shots of the ship
+wShootEnemyBaseX,Space Fever II: X offset of the 3 enemies
+wShootEnemyBaseY,Space Fever II: Y offset of the 3 enemies
+wShootEnemyX,Space Fever II: X of the 3 enemies
+wShootEnemyY,Space Fever II: Y of the 3 enemies
+wShootPathPos,Space Fever II: progress of the 3 enemies on their path
+wShootPathEnd,Space Fever II: end of the path of the 3 enemies
+wShootPathSpeed,Space Fever II: speed of the 3 enemies
+wShootPathMirror,Space Fever II: path mirrored (bit 7) for the 3 enemies
+wShootEnemyState,"Space Fever II: 0 = alive, for the 3 enemies"
+wShootBulletRr,Space Fever II: next free enemy bullet
+wShootBulletX,Space Fever II: X of the enemy bullets
+wShootBulletY,Space Fever II: Y of the enemy bullets
+wShootWavePass,Space Fever II: passes done by the wave
+wShootFinishedMask,"Space Fever II: enemies that finished their pass, one bit each"
+wShootStartDelay,Space Fever II: frames before the wave starts
+wShootWaveEnemies,"Space Fever II: number written at each wave start, never read"
+wShootWaveDone,Space Fever II: 1 when the wave is over
+wShootWaveState,Space Fever II: wave and step of the round
+wShootBulletPairToggle,"Space Fever II: the boss fires one bullet or two, in turn"
+wShootBossHits,Space Fever II: hits on the boss (50 to destroy it)
+wShootBossMaskIdx,Space Fever II: silhouette used for the boss
+wShootBossTimer,"Space Fever II: end of the boss, frames"
+wShootScoreBcd,"Space Fever II: score, 8 decimal digits"
+wShootNewBestFlag,Space Fever II: 1 when the best score is beaten
+wShootStarType,"Space Fever II: the 10 stars, look"
+wShootStarX,"Space Fever II: the 10 stars, X"
+wShootStarY,"Space Fever II: the 10 stars, Y"
+wShootChoice,"Space Fever II: continue / quit, choice"
+wShootChoiceBob,"Space Fever II: continue / quit, cursor animation"
+wShootPlayerDied,Space Fever II: 1 when the ship was lost in this round
+wShootRound,"Space Fever II: round number, sets the speed"
+wShootBossVariant,Space Fever II: which boss appears
+wMode20Caller,BALL: which screen to return to
+wSndCursorPopFrames,D.J.: animation of the cursor when it lands on a field
+wSndNoteBlinkCounter,D.J.: blink counter of the note under the cursor
+wSndNoteBlinkPhase,D.J.: blink phase of the note under the cursor
+wPerformerFrameGroup,D.J. character: group of pictures
+wPerformerBeatPhase,D.J. character: pose given by the beat (0-5)
+wPerformerBounceCounter,D.J. character: height of the bounce
+wPerformerScriptId,D.J. character: gesture being played (0 = none)
+wPerformerTilesTarget,"D.J. character: tiles to show, first part"
+wPerformerTilesTarget2,"D.J. character: tiles to show, second part"
+wPerformerTilesShown,"D.J. character: tiles shown, first part"
+wPerformerTilesShown2,"D.J. character: tiles shown, second part"
+wPerformerUpdateFrames,D.J. character: frames since the last change of tiles
+wPerformerPose,D.J. character: pose
+wPerformerBeatAcc,D.J. character: beat counter
+wAnimSlotTimer,"D.J. small animations (2 speakers, cursor, character): time"
+wAnimSlotFrame,D.J. small animations: picture
+wAnimSlotX,D.J. small animations: X
+wAnimSlotY,D.J. small animations: Y
+wAnimSlotDone,D.J. small animations: 1 when finished
+wPerfControlCursor,"D.J. performance: control under the cursor (tempo, SOUND I, SOUND II, NOISE, level)"
+wPerfChannelState,"D.J. performance: state of SOUND I, SOUND II and NOISE (0 = off)"
+wPerfLevel,"D.J. performance: level, or sound effect number (0-8)"
+wPerformerSpeakingIcon,"D.J. character: 1 = ""speaking"" icon shown"
+wPerfNr51Mask,D.J. performance: which channels go to the loudspeakers
+wPerfChannelBlink,D.J. performance: blink of the three channel lamps
+wPerfTempoAtRelease,D.J. performance: tempo shown by the needle
+wPerfLevelAtRelease,D.J. performance: level shown by the slider
+wPerfEqualiserPhase,D.J. performance: equaliser animation
+wPerfPaused,D.J. performance: 1 = stopped
+wPerfPausedIcon,D.J. performance: play / pause icon shown
+wPerfPausedAtStart,D.J. performance: play / pause state when Start was pressed
+wPerfStartHold,D.J. performance: how long Start is held
+wPerfStepIncrement,"D.J. performance: +1 = forwards, $FF = backwards"
+wPerfPitchShift,"D.J. performance: pitch shift, semitones"
+wPerfPrintRow,D.J. score print: row being printed
+wPerfPrintBandFlags,D.J. score print: first / last band
+wSound1FieldCursor,"SOUND I page: field under the cursor, previous field, field to return to"
+wUnusedD8CB,Not used
+wSound1PlayStep,SOUND I: step being played (0-15)
+wSound1NoteCursor,SOUND I page: note under the cursor
+wSound1StereoEdit,SOUND I page: stereo value being edited
+wSound1VolAtten,"SOUND I: fade (0 = full volume, 15 = silent)"
+wSound2WaveCursor,SOUND II page: point of the wave under the cursor
+wWaveStaging,SOUND II: the 32 points of the wave to load in the sound chip
+wWaveGraphPhase,"SOUND II page: redraw of the wave, step"
+wWaveRedrawCountdown,"SOUND II page: redraw of the wave, delay"
+wSound2FieldCursor,"SOUND II page: field under the cursor, previous field, field to return to"
+wSound2PlayStep,SOUND II: step being played
+wSound2NoteCursor,SOUND II page: note under the cursor
+wSound2StereoEdit,SOUND II page: stereo value being edited
+wSound2VolAtten,SOUND II: fade
+wNoiseFieldCursor,"NOISE page: field under the cursor, previous field, field to return to"
+wNoisePlayStep,NOISE: step being played
+wNoiseNoteCursor,NOISE page: note under the cursor
+wNoiseStereoEdit,NOISE page: stereo / width value being edited
+wUnusedD900,Not used
+wNoiseVolAtten,NOISE: fade
+wTempoAcc,D.J. player: tempo accumulator
+wTickFlag,D.J. player: 1 when a new step starts
+wModRandPhase,"D.J. player: phase of the random modulation, SOUND I and II"
+wSound1ModBase,SOUND I: strength of the modulation for the current note
+wUnusedD908,Not used
+wSound2ModBase,SOUND II: strength of the modulation for the current note
+wUnusedD90A,Not used
+wSound1ModPhase,"SOUND I: modulation phase, 16 bits"
+wSound2ModPhase,"SOUND II: modulation phase, 16 bits"
+wSound1FreqCur,SOUND I: frequency sent to the sound chip
+wSound2FreqCur,SOUND II: frequency sent to the sound chip
+wSound1FreqBase,SOUND I: frequency of the note before modulation
+wSound2FreqBase,SOUND II: frequency of the note before modulation
+wNoiseNr43,NOISE: tone sent to the sound chip (register NR43)
+wRestFlags,"1 when the current step is a rest: SOUND I, SOUND II, NOISE"
+wRestCounters,"Length of the rest: SOUND I, SOUND II, NOISE"
+wUnusedD91E,Not used
+wUiSfxRequest,"Sound effect asked by the D.J. editor: written, never played by this ROM"
+wNr21Nr22Shadow,SOUND I: values for the registers NR21 and NR22
+wUnusedD931,Not used (place of NR23)
+wNr24ControlShadow,SOUND I: value for the register NR24
+wNr30Nr32Shadow,"SOUND II: values for the registers NR30, NR31, NR32"
+wUnusedD936,Not used (place of NR33)
+wNr34ControlShadow,SOUND II: value for the register NR34
+wNr41Nr42Shadow,NOISE: values for the registers NR41 and NR42
+wUnusedD93A,Not used (place of NR43)
+wNr44ControlShadow,NOISE: value for the register NR44
+wNr51PanShadow,"Stereo of the three channels, for the register NR51"
+wSound1DutyLen,"Song, SOUND I: duty and length (SRAM $01061)"
+wSound1Envelope,"Song, SOUND I: envelope up / down, time, volume (SRAM $01062)"
+wSound1Modulation,"Song, SOUND I: modulation depth, speed, kind (SRAM $01063-$01064)"
+wSound1Notes,"Song, SOUND I: 16 notes (SRAM $01065)"
+wSound1Stereo,"Song, SOUND I: stereo of the 16 notes (SRAM $01075)"
+wSound2UserWave,"Song, SOUND II: the 32 points of the wave (SRAM $01079)"
+wSound2WaveLen,"Song, SOUND II: wave pattern and length (SRAM $01089)"
+wSound2Modulation,"Song, SOUND II: modulation depth, speed, kind (SRAM $0108A-$0108B)"
+wSound2Notes,"Song, SOUND II: 16 notes (SRAM $0108C)"
+wSound2Stereo,"Song, SOUND II: stereo of the 16 notes (SRAM $0109C)"
+wLoopLengths,Song: loop length of SOUND I and SOUND II (SRAM $010A0)
+wNoiseEnvelope,"Song, NOISE: envelope up / down, time, volume (SRAM $010A1)"
+wNoiseGateLoop,"Song, NOISE: gate and loop length (SRAM $010A2)"
+wNoiseNotes,"Song, NOISE: 16 notes (SRAM $010A3)"
+wNoiseStereoWidth,"Song, NOISE: stereo and width flag of the 16 notes (SRAM $010B3-$010B8)"
+wTempo,"Song: tempo, default 120 (SRAM $010B9)"
+wSavedTunePresent,1 when a song is saved (SRAM $010BA)
+wStartPerformerSet,D.J. start menu: character (0-2)
+wDjTitlePerformerToggle,"D.J. title: character shown, changes at each visit"
+wStartTuneSource,"D.J. start menu: 0 = factory song, 1 = blank, 2 = saved song"
+wStartFactorySong,D.J. start menu: factory song (0-3)
+wBallPlayerPos,"BALL: position of the player (left, middle, right)"
+wBallPose,BALL: pose of the player
+wBallAnimTick,BALL: animation counter
+wBallIdleFrames,BALL: frames since the last key
+wBallPos,BALL: position of the 3 objects on their arc
+wBallDir,BALL: direction of the 3 objects
+wBallBlinkPhase,"BALL: blink of the lost object, phase"
+wBallBlinkCounter,"BALL: blink of the lost object, counter"
+wBallSpeedAcc,BALL: speed accumulator
+wBallNextIndex,BALL: object that moves next
+wBallScoreBcd,"BALL: score, 4 decimal digits"
+wBallGameoverBlink,"BALL: game over, blink counter"
+wBallGameoverDelay,"BALL: game over, delay"
+wDemoInputHoldoff,"BALL: demo, one-frame wait between two simulated keys"
+wBallBounceFlag,"BALL: set at a bounce, never read"
+wBallStepFlag,BALL: 1 at the frames when an object moves
+wBallGameoverTimeout,"BALL: game over, time left"
+wPickGfxToggle,BALL: which of two characters is loaded
+wMenuRow,BALL menu: row
+wMenuAnimATick,"BALL menu: animation of the row marker, time"
+wMenuAnimAPhase,"BALL menu: animation of the row marker, picture"
+wPickMusic,BALL menu: music chosen
+wPickCharacter,BALL menu: character chosen (0-2)
+wMenuAnimBTick,"BALL menu: animation of the music choice, time"
+wMenuAnimBPhase,"BALL menu: animation of the music choice, picture"
+wMenuAnimCTick,"BALL menu: animation of the character choice, time"
+wMenuAnimCPhase,"BALL menu: animation of the character choice, picture"
+wPickCharacter21,RUN! RUN! RUN!: character chosen (0-2)
+wPickGfxToggle21,RUN! RUN! RUN!: which of two characters is loaded
+wLinkAnimTickA,"Link screen: sprites 0 and 1, time"
+wLinkAnimIdxA,"Link screen: sprites 0 and 1, picture"
+wLinkAnimTickB,"Link screen: sprites 2 and 3, time"
+wLinkAnim2Frame,"Link screen: sprite 2, picture"
+wLinkAnim3Frame,"Link screen: sprite 3, picture"
+wLinkBarX,Link screen: position of the moving bars
+wLinkBarPhase,Link screen: animation of the moving bars
+wLinkBarDir,Link screen: direction of the moving bars
+wLinkLampScript,"Link screen: lamps, step and time"
+wLinkFlicker,Link screen: random flicker of the third lamp
+wLinkPickCount,Link screen: number of photos that can be chosen
+wLinkCancelLatch,Link screen: $EF when B asked to cancel
+wLinkTimeout,"Link screen: time left before giving up, 16 bits"
+wUnusedLinkBufXor,"XOR of the link buffer, written only by a debug routine that nothing calls"
+wUnusedLinkBufSum,"Sum of the link buffer, written only by a debug routine that nothing calls"
+wCopiesOfPhoto,COPY screen: copies made of this photo
+wCopiedMarkerXy,"COPY screen: position of the ""copied"" marker"
+wCopiedMarkerTimer,"COPY screen: time left of the ""copied"" marker"
+wLastPhotoSeen,COPY screen: photo that the count above is about
+wUnusedDA14,Not used
+wMenuItem,Main menu: item under the cursor (0-6)
+wMenuUpCol,Main menu: column to go back to when moving up
+wMenuSelUpper,Main menu: item from which SELECT was pressed on the upper page
+wMenuSelLower,Main menu: item from which SELECT was pressed on the lower page
+wMenuAnimTick,"Main menu: 5 animated icons, time"
+wMenuAnimFrame,"Main menu: 5 animated icons, picture"
+wMenuAnimY,"Main menu: 5 animated icons, Y"
+wMenuAnimX,"Main menu: 5 animated icons, X"
+wMenuTransStamp,Main menu: timing of the change of page
+wMenuItem3Phase,Main menu: animation of an icon of the lower page
+wMenuStateCopy,Main menu: state to restore after a cancel
+wEdgeDir,Pen and stamp cursor: side of the photo it is pushed against
+wEdgeCount,Pen and stamp cursor: frames pushed against the side (10 = open the options)
+wDecoTick,"RECORD screen: 4 decorative sprites, time"
+wDecoPhase,"RECORD screen: 4 decorative sprites, picture"
+wKbCursor,Keyboard: character being edited
+wKbKey,Keyboard: key under the cursor
+wKbPage,"Keyboard: page (3 character pages, confirm, birth date, blood type)"
+wKbTabTick,"Keyboard: animation of the 3 tabs, time"
+wKbTabFrame,"Keyboard: animation of the 3 tabs, picture"
+wShootFxVector,"SHOOT options: palette setting, 5 bytes"
+wOwnerId,"Camera owner: ID number, 8 digits (SRAM $02FB8)"
+wOwnerName,"Camera owner: name, 9 characters (SRAM $02FBC)"
+wOwnerGenderBlood,Camera owner: gender and blood type (SRAM $02FC5)
+wOwnerBirthYear,Camera owner: year of birth (SRAM $02FC6)
+wOwnerBirthMonth,Camera owner: month of birth (SRAM $02FC8)
+wOwnerBirthDay,Camera owner: day of birth (SRAM $02FC9)
+wTagOwnerId,Photo tag: ID of its author (slot $F00)
+wTagOwnerName,Photo tag: name of its author (slot $F04)
+wTagGenderBlood,Photo tag: gender and blood type of its author (slot $F0D)
+wTagBirth,Photo tag: birth date of its author (slot $F0E)
+wTagCountA,Photo tag: times received by a male owner (slot $F12)
+wTagCountB,Photo tag: times received by a female owner (slot $F13)
+wTagCountTotal,Photo tag: times received in all (slot $F14)
+wTagComment,"Photo tag: comment, 27 characters (slot $F15)"
+wTagCommentTail,Photo tag: the 3 bytes after the comment (slot $F30)
+wTagCopyFlag,Photo tag: 1 = album copy (slot $F33)
+wTagImageCheck,Photo tag: sum and XOR of the photo (slot $F34)
+wCmtCursor,Comment editor: character being edited (0-26)
+wCmtGridCell,Comment editor: character under the cursor
+wCmtCtrl,"Comment editor: control selected (grid, delete, left, right)"
+wCmtGridRow,Comment editor: first row of characters shown
+wCmtPhotoIndex,Comment editor: photo being commented
+wCntTaken,Counter: photos taken (SRAM $010BB)
+wCntErased,Counter: photos erased (SRAM $010BD)
+wCntSent,Counter: photos transferred (SRAM $010BF)
+wCntPrinted,Counter: photos printed (SRAM $010C1)
+wCntRecvA,Counter: photos received from a male owner (SRAM $010C3)
+wCntRecvB,Counter: photos received from a female owner (SRAM $010C4)
+wBestShooter,"Best score of Space Fever II, 8 digits (SRAM $010C5)"
+wBestBall,Best score of BALL (SRAM $010C9)
+wBestRun,"Best result of RUN! RUN! RUN!, stored as 99 minus the value (SRAM $010CB)"
+wStatsSpare,"Three spare bytes, copied with the counters and never used (SRAM $010CD)"
+wPrintIntensity,Print intensity (SRAM $010D0)
+wDelCx,"Erase animation, 16 pieces: centre X"
+wDelCy,"Erase animation, 16 pieces: centre Y"
+wDelX,"Erase animation, 16 pieces: X"
+wDelY,"Erase animation, 16 pieces: Y"
+wDelAngle,"Erase animation, 16 pieces: angle"
+wDelRadius,"Erase animation, 16 pieces: radius"
+wDelVel,"Erase animation, 16 pieces: speed X, then speed Y"
+wDelAcc,"Erase animation, 16 pieces: acceleration X, then Y"
+wDelDone,Erase animation: 1 when a phase is finished
+wPrintSrcTable,Print engine: addresses of the pictures of the page
+wPrintSrcTable2,Print engine: addresses of the border pictures
+wPrintLayoutType,"Print engine: page layout (0 = plain, 1 = framed, 2-3 = four photos, 4 = comment card)"
+wPrintReturnIdx,Print engine: screen to return to
+wPrintPages,Print engine: number of pages of the job
+wPrintBandDesc,"Print engine: description of the current band, 80 bytes from the ROM"
+wPrintScriptOff,Print engine: position in the page description
+wPrintBandNo,Print engine: band being printed
+wPrintPageNo,Print engine: page being printed
+wPrintFirstPage,Print engine: 1 on the first page (top margin)
+wPrintLastPage,Print engine: 1 on the last page (bottom margin)
+wPrintLastBand,Print engine: 1 on the last band of the page
+wPrintProgressStep,"Print engine: progress bar, step"
+wPrintProgressAcc,"Print engine: progress bar, value"
+wPrintLayoutFlag,"Print engine: 0 = plain print, border read from the photo tag; 1 = framed print"
+wBorderNormalised,Border choice: 1 once the default border was replaced
+wDelVariant,"Erase animation: 0 = one photo, 1 = all photos"
+wLinkSetupDone,Link screen: 1 once the serial port is ready
+wResultMsgId,"Number of the result or error message to show (printer, link)"
+wPrinterPrevStatus,"Printer: previous answer bytes, never read"
+wUnusedDBD2,Not used
+wPrinterLenTable,"Printer: packet lengths for compressed data, never used by this ROM"
+wPrinterDc0cTable,"Printer: compression flags, never used by this ROM (start)"
+wPrnBandCompFlags,"Printer: compression flags, never used by this ROM (rest)"
+wPrnSheets,"Printer: number of sheets, always 1"
+wPrnMargin,Printer: margins sent with the PRINT command
+wPrnPalette,"Printer: palette sent with the PRINT command, always $E4"
+wPrnCompEnable,"Printer: compression switch, always 0"
+wPrnBandCompFlag,"Printer: compression byte of the DATA packet, always 0"
+wPrnState,Printer: state of the session (0 = none)
+wPrnLastType,Printer: kind of the last packet answered
+wPrnSyncDone,Printer: 1 once the two sync bytes $88 $33 are sent
+wPrnHdrDone,Printer: 1 once the header is sent
+wPrnDataDone,Printer: 1 once the data are sent
+wPrnChkIdx,Printer: checksum byte being sent
+wPrnTargetLen,Printer: length of the part being sent
+wPrnHdrLen,Printer: length of the header
+wPrnDataLen,"Printer: length of the data, always 640 bytes"
+wPrnTxIdx,Printer: number of the byte being sent
+wPrnSrcPtr,Printer: address of the part being sent
+wPrnHdrPtr,Printer: address of the header
+wPrnDataPtr,Printer: address of the data
+wPrnBandPtrCopy,"Printer: copy of the address of the band, never read"
+wPrnChecksum,"Printer: checksum of the packet, 16 bits"
+wPrnTxPhase,"Printer: 0 = sending, 1 = waiting for the answer, 2 = finished"
+wPrnTrailCnt,Printer: count of the two final zero bytes
+wPrnStatus,Printer: last status byte received ($FF = no printer)
+wPrnDevId,Printer: identity byte received ($81 = Game Boy Printer)
+wPrnPrevRx,Printer: byte received before the last one
+wPrnIrqSeen,"Printer: written at each byte, never read"
+wPrnPktType,Printer: kind of the packet being sent
+wPrnHasData,Printer: 1 when the packet has a data part
+wPrnPktBuf,"Printer: packet being built, 12 bytes"
+wPrnUnused39,Not used
+wPrnTxBusy,Printer: 1 while a packet is being sent
+wPrnAbort,Printer: 1 = stop sending
+wPrnLastChunk,Printer: 1 when this is the last DATA packet of the page
+wPrnChunkCnt,Printer: DATA packets left
+wPrnUnused3f,Not used
+wPrnPollCnt,Printer: frames before the next status request
+wPrnPollEnable,Printer: 1 = ask for the status regularly
+wPrnBusySeen,Printer: 1 when the printer said it is busy
+wLnkTurn,Link: whose turn it is to send
+wLnkConnected,Link: 1 when the two cameras have found each other
+wLnkInitiator,Link: 1 on the camera that spoke first
+wLnkCmdArmed,Link: 1 when a command was started
+wLnkPages,"Link: length of the transfer, in blocks of 256 bytes"
+wLnkRxBase,Link: address where the received bytes go
+wLnkTxBase,Link: address of the bytes to send
+wLnkIndex,Link: number of the byte being exchanged
+wLnkEnded,Link: 1 when the link is closed
+wLnkHalfDone,Link: 1 when a page of thumbnails has been exchanged
+wLnkAbortReason,Link: why the exchange was refused
+wLnkStage,Link: step of the protocol
+wLnkRoleRx,"Link: 1 = this camera receives, 0 = it sends"
+wLnkAlbumFull,Link: 1 when the own album is full
+wLnkInfoTx,Link: information byte to send
+wLnkOwnCount,"Link: number of own photos, and the ""receive"" choice"
+wLnkCmdTx,Link: command to send
+wLnkInfoRx,Link: information byte received
+wLnkPeerCount,Link: number of photos of the other camera
+wLnkCmdRx,Link: command received
+wLnkSlot,Link: photo or page asked
+wLnkReadyTx,"Link: ""ready"" byte to send"
+wLnkReadySent,"Link: 1 once the ""ready"" byte is sent"
+wLnkFlag55,"Link: set when the byte $55 is received, never read"
+wLnkCancelSent,Link: 1 when this camera cancelled
+wUnusedDc5fDcff,Not used
+wSndUnused00,"Not used, except as the start of the clear loop"
+wSndTranspose,Sound driver: transposition of the song
+wSndDurTabLo,"Sound driver: address of the table of note lengths, low byte"
+wSndDurTabHi,"Sound driver: the same, high byte; also digit 0 of the jingle below"
+wSndSfx10Digits,Sound driver: digits 1-3 of the four-note jingle made from the photo checksum
+wSndUnused07,Not used
+wSndSeqIdx,Sound driver: position in the sequence of one sound effect
+wSndU09,"Cleared, never read"
+wSndUnused0b,Not used
+wSndFreeze,"Sound driver: 1 = do not change the instrument, never set"
+wSndU0e,"Cleared, never read"
+wSndUnused0f,Not used
+wSndTrack1,"Sound driver: music track 1 (square wave), 16 bytes"
+wSndTrack2,"Sound driver: music track 2 (square wave), 16 bytes"
+wSndTrack3,"Sound driver: music track 3 (wave), 16 bytes"
+wSndTrack4,"Sound driver: music track 4 (noise), 16 bytes"
+wSndCurTrack,Sound driver: track being processed (1-4)
+wSndTmp,Sound driver: scratch byte
+wSndUnused52,Not used
+wSndU55,"Written, never read"
+wSndUnused56,Not used
+wSndU5e,"Written, never read"
+wSndUnused5f,Not used
+wSndSfx1,"Sound driver: sound effect of channel 1, request and state"
+wSndMusicReq,Sound driver: song requested
+wSndSong,Sound driver: song playing (0 = none)
+wSndUnused6a,Not used
+wSndSfx3,"Sound driver: sound effect of channel 3, request and state"
+wSndSfx4,"Sound driver: sound effect of channel 4, request and state"
+wSndUnused80,Not used
+wStack,"Stack, it grows downwards from $DFFE"
+wStackTop,Start value of the stack pointer: the byte itself is never used
+hOamDmaRoutine,Small routine that sends the sprite table to the screen; it must run from here
+hScratchA,Scratch byte
+hScratchB,Scratch byte
+hScratchC,Scratch byte
+hScratchD,Scratch byte
+hDiffOrValue,Calibration: difference or measured value
+hPrevOrSign,Calibration: previous value or sign
+hDiff2,Calibration check: second difference
+hCalibSanityPassFlag,"Calibration check: 0 = OK, $FF = NG"
+hSarScratch,Calibration: scratch byte of the search of O
+hOamCursor,Sprites: next free place in the sprite table
+hRomBankShadow,Number of the ROM bank in use
+hBankTmp,ROM bank to restore after a copy or a far call
+hFarcallAArg,Value of A handed to a routine of another bank
+hKeyRepeatDelay,Keys: delay before the repeat
+hKeyRepeatPeriod,Keys: time between two repeats
+hKeysHeld,Keys: held now
+hKeysNew,Keys: pressed at this frame
+hKeysNewRepeat,"Keys: pressed at this frame, or repeated"
+hKeysReleased,Keys: released at this frame
+hKeysPrev,Keys: held at the previous frame
+hKeyRepeatCounter,Keys: repeat counter
+hKeysHeldSticky,Keys: held since the last turn of the main loop
+hKeysNewSticky,Keys: pressed since the last turn of the main loop
+hKeysRepeatSticky,Keys: pressed or repeated since the last turn of the main loop
+hLcdcShadow,"Screen control, copied to LCDC at every frame"
+hStatShadow,"Screen interrupt control, copied to STAT at every frame"
+hScyShadow,"Vertical scroll, copied to SCY at every frame"
+hScxShadow,"Horizontal scroll, copied to SCX at every frame"
+hLycShadowSplit1,"Line of the first screen split, copied to LYC at every frame"
+hBgpShadow,"Background palette, copied to BGP at every frame"
+hObp0Shadow,"Sprite palette 0, copied to OBP0 at every frame"
+hObp1Shadow,"Sprite palette 1, copied to OBP1 at every frame"
+hWyShadow,"Window position Y, copied to WY at every frame"
+hWxShadow,"Window position X, copied to WX at every frame"
+hSplit1Latch,First screen split: line in use for this frame
+hSplit2Line,Second screen split: line
+hSplit2Latch,Second screen split: line in use for this frame
+hScxBand1,Horizontal scroll after the first split
+hScxBand1Latch,"The same, in use for this frame"
+hScyBand1,Vertical scroll after the first split
+hScyBand1Latch,"The same, in use for this frame"
+hScxBand2,Horizontal scroll after the second split
+hScxBand2Latch,"The same, in use for this frame"
+hScyBand2,Vertical scroll after the second split
+hScyBand2Latch,"The same, in use for this frame"
+hSgbPresent,1 on a Super Game Boy
+hSgbMaskActive,Super Game Boy: $FF while its picture is frozen
+hStatHandlerIndex,Which routine answers the screen interrupt
+hSerialHandlerIndex,"Which routine answers the serial port: 0 = printer, 1 = link cable"
+hVblankTick,1 when a frame has passed: the main loop waits for it
+hFrameCounter,Frame counter that paces the animations
+hVblankCounter,"Free frame counter, for the self-timer"
+hStatSeenFlag,"Set by the screen interrupt, never read"
+hCopyReqSrcDstCnt,"Copy request to the screen memory: source, destination, length; nothing uses it"
+hCopyReqFlag,Copy request: 1 = waiting; nothing sets it
+hFillReqDst,Request to clear screen memory: address
+hFillReqWords,Request to clear screen memory: length
+hFillReqFlag,Request to clear screen memory: 1 = waiting
+hBlitWidth,Pen and stamp drawing: width and flags
+hBlitHeight,Pen and stamp drawing: height
+hBlitSrcA,Pen and stamp drawing: address of the picture
+hBlitSrcB,Pen and stamp drawing: address of the mask
+hBlitFlagMaskFromA,Pen and stamp drawing: 1 = mask made from the picture
+hBlitFlagStride,Pen and stamp drawing: 1 = picture taken from a wide sheet
+hBlitRows,Pen and stamp drawing: rows left
+hBlitDstTiles,"Pen and stamp drawing: width of the result, tiles"
+hBlitSrcTiles,"Pen and stamp drawing: width of the picture, tiles"
+hBlitStride,Pen and stamp drawing: distance between two rows of the picture
+hBlitShiftPage,Pen and stamp drawing: table used to shift the pixels
+hBlitTmp,Pen and stamp drawing: shifted pixels
+hBlitLeftMask,Pen and stamp drawing: mask of the left edge
+hBlitRightMask,Pen and stamp drawing: mask of the right edge
+hBootSp,First value of the stack pointer at power-on: the byte itself is never used
+~CF00-D17F,"Print engine: one strip of the photo being printed, 160 x 16 pixels (the format of a printer band)"
++CF54-CF54,Photo tag: border number
++CF5A-CF5B,Photo tag: checksum of $CF00-$CF59
++D5E2-D5E2,"Free byte, set to 0 with the menu cursors around it"
++D5F4-D5F4,"Free byte, set to 0 with the menu cursors around it"
++FFFA-FFFD,Stack during power-on only
+S:00000,"Last picture seen by the sensor, 128 x 128 pixels (256 tiles). A saved photo keeps the middle part, `$00100-0x00EFF`"
+S:01000,"Animation: photo of each of the 47 entries (`$FE` = empty, bit 7 set = Album B)"
+S:0102F,Animation: loop flag
+S:01030,"Animation: loop byte of each entry (`$80` + time at the start of a loop, time in between, `$40` + time at its end)"
+S:0105F,Animation: speed
+S:01060,Animation: border
+S:01061,"SOUND I: duty and gate, envelope, two modulation bytes"
+S:01065,SOUND I: the 16 notes
+S:01075,"SOUND I: stereo, 2 bits per note"
+S:01079,"SOUND II: the wave, 32 values of 4 bits"
+S:01089,"SOUND II: gain and wave pattern, two modulation bytes"
+S:0108C,SOUND II: the 16 notes
+S:0109C,"SOUND II: stereo, 2 bits per note"
+S:010A0,"Loop counts minus 1: SOUND I (high digit), SOUND II (low digit)"
+S:010A1,NOISE: envelope and gain
+S:010A2,"NOISE: gate (high digit), loop count minus 1 (low digit)"
+S:010A3,NOISE: the 16 notes
+S:010B3,"NOISE: stereo, 2 bits per note"
+S:010B7,"NOISE: one bit per note, chooses the kind of noise"
+S:010B9,Tempo of the song
+S:010BA,1 when a song is saved
+S:010BB,"Counter: photos taken (4 digits, low byte first)"
+S:010BD,Counter: photos erased
+S:010BF,Counter: photos transferred
+S:010C1,Counter: photos printed
+S:010C3,Counter: photos received from male owners (2 digits)
+S:010C4,Counter: photos received from female owners (2 digits)
+S:010C5,"Best score of Space Fever II (8 digits, low byte first)"
+S:010C9,Best score of BALL (4 digits)
+S:010CB,Best result of RUN! RUN! RUN! (99 minus the value on screen)
+S:010CD,"Spare bytes: saved and loaded with the counters, but their value is never used"
+S:010D0,Print intensity
+S:010D1,1 when a Game Face is saved
+S:010D2,"The word ""Magic"""
+S:010D7,Checksum of `$01000-0x010D6`
+S:010D9,Echo: second copy of `$01000-0x010D8`
+S:011B2,"Photo number of each of the 30 slots, minus 1 (`$FF` = free slot)"
+S:011D0,"The word ""Magic"""
+S:011D5,Checksum of `$011B2-0x011D4`
+S:011D7,Echo: second copy of `$011B2-0x011D6`
+S:011FC,"Game Face, 128 x 112 pixels (224 tiles). ""Erase all"" leaves it alone"
+S:01FFC,"Free byte in front of the tag: never read, never written"
+S:01FFD,"CoroCoro tag `56 56 53`, which opens the CoroCoro content. The camera repairs it but never creates it"
+S:02000,"Photo, 128 x 112 pixels (224 tiles)"
+S:02E00,"Thumbnail, 32 x 32 pixels (16 tiles)"
+S:02F00,"Author of the photo: ID number, 8 digits"
+S:02F04,"Author of the photo: name, 9 characters"
+S:02F0D,Author of the photo: gender and blood type
+S:02F0E,"Author of the photo: birth date, 8 digits"
+S:02F12,"Times this photo was received: by a male owner, by a female owner, in all"
+S:02F15,"Comment, 27 characters"
+S:02F30,Always zero
+S:02F33,1 when the photo is an album copy
+S:02F34,"Sum and XOR of the photo, computed when it was shot"
+S:02F36,The five hot-spots: on or off
+S:02F3B,The five hot-spots: column (0-14)
+S:02F40,The five hot-spots: row (0-12)
+S:02F45,"The five hot-spots: sound (0-63, `$FF` = none)"
+S:02F4A,"The five hot-spots: visual effect (0-6, `$FF` = none)"
+S:02F4F,"The five hot-spots: photo to jump to (0-29, `$FF` = none)"
+S:02F54,Border number
+S:02F55,"The word ""Magic"""
+S:02F5A,Checksum of `$02F00-0x02F59`
+S:02F5C,Echo: second copy of `$02F00-0x02F5B`
+S:02FB8,"**Slot 1 only.** Owner of the camera: ID number, name, gender and blood type, birth date, ""Magic"", checksum"
+S:02FD1,**Slot 1 only.** Echo: second copy of `$02FB8-0x02FD0`
+S:02FEA,"End of the slot: never read, never written (`$AA` from the factory)"
+S:02FFF,"**Slot 1 only.** Seed of the random numbers, changed at each power-on"
+S:04FF0,"**Slot 3 only.** Two factory bytes (`1B 13`), the tolerances of the fast calibration check. Read, never written by the camera"
+S:04FF2,"**Slot 3 only.** Calibration of the sensor: 12 bytes, then 2 checksum bytes"
+S:11FF2,**Slot 16 only.** Echo: second copy of the calibration `$04FF2-0x04FFF`

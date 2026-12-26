@@ -1,0 +1,77 @@
+key,plain
+C000-C09F,"Sprite table: 40 sprites of 4 bytes, copied to the screen hardware at each frame"
+wGAME_SEQ,Screen being shown (the names of the values: `SEQ_*`)
+C0A1-C0A3,"Screen fade: running flag, step, frame counter"
+wMEN_CHG_F,1 when the screen has to change
+wTITLE_FLAG,Title: counter that wakes the dog
+wINF_CUR,Cursor line of the menu
+wLOOP_COUNT,Dither matrix: rows left to build
+wHBLANK_F,Set while a picture is being sent to the screen memory
+wRAM_BANK_BUF,"Bank of the save memory, or $10 for the sensor registers"
+C0C4-C0C5,Picture being sent: address in the screen memory
+C0C6-C0C7,Picture being sent: address of the source
+wDRAWING_F,1 while the picture is being drawn
+wSAVE_FLAG,"Saving a picture: step (question, slot, confirmation)"
+wPICT_NUM,"Picture slot, 0-29"
+wPP_FLAG,Gallery: 1 while a picture is being sent to the screen
+wTIME_CT,Counter of the timer interrupt
+wMABIKI2,"Set to 0 when the program starts, not used after"
+wTEST,Test value shown on the movie screen
+wTEST1,Second test value
+wTEST2,Third test value
+wGAME_SSEQ,COM test: step
+wMY_OBJ_X,COM test: horizontal position of the sprite
+wMY_OBJ_Y,COM test: vertical position of the sprite
+wN_COM_FLG,"COM test: role on the link cable (not known yet, leads or follows)"
+wS_DATA,COM test: byte received from the link cable
+wOK_FLAG,Result of the last memory test
+C0DA-C0DB,Aging test of the save memory: number of passes done
+wE_DATA,Aging test: value expected at the first error
+wR_DATA,Aging test: value read at the first error
+wE_BANK,Aging test: bank of the first error
+C0DF-C0E0,Aging test: address of the first error
+wAGE_ERROR,Aging test: 1 when it stopped on an error
+C0E2-C0E3,DUMP screen: address shown
+wDUMP_BANK,DUMP screen: bank shown
+wPANASI,Movie screen: 1 while the keys wait to be released
+wPANASI2,Settings screen: delay between two repeats of a held key
+wCNF_CUR,Settings screen: cursor line
+wDITHER,"Dither pattern, 0-11"
+wYURAGI,"Set when the program starts, not used after"
+C0EC-C0EE,Dither matrix: the three starting values of a row
+C0EF-C0F1,Dither matrix: the three steps of a row
+wB_MODE,Sensor settings: register set (low digit) and edge mode (high digit)
+wPALETTE,"Palette operation applied to the picture, 0-5"
+wB_CNTR0,Sensor register $A000 (picture start and options)
+wB_CNTR1,Sensor register $A001 (gain G and edge)
+wB_CNTR2,"Sensor register $A002 (exposure C, high byte)"
+wB_CNTR3,"Sensor register $A003 (exposure C, low byte)"
+wB_CNTR4,Sensor register $A004 (edge ratio and reference voltage V)
+wB_CNTR5,Sensor register $A005 (offset O)
+C0FE-C12D,Dither matrix: 48 thresholds (3 levels x 16 cells) before they are sent to the sensor registers $A006-$A035
+wCONF_MODE,"Set when the program starts, not used after"
+wNUM_IN_F,"Settings screen: cleared when it opens, not used after"
+wAUTO_MODE,"Set when the program starts, not used after"
+wAKARUSA,Brightness chosen with the keys
+wCONTRAST,Contrast chosen with the keys
+wCHANGE_TH_FLAG,"Set to 0 when the program starts, not used after"
+wBUNKATU_MODE,"Lens effect of the movie screen (picture copy mode), 0-31"
+wIKKAI_FLAG,Movie screen: A was already pressed once
+D000-DE0D,"Picture buffer: the photo of the camera, 128 x 112 pixels, 224 tiles, filled piece by piece by the lens effects"
+wRESET_DFFF,"First value of the stack pointer: the stack grows downwards from here, over the end of the picture buffer"
+hCNT1,Keys held
+hTRG1,Keys just pressed
+hVBFLG,1 when a frame has ended
+FF88-FF8B,Scratch bytes
+FFA0-FFA2,Copies of the scroll registers
+FFA5-FFA8,"Animation counters (dog, faces)"
+hMAIN_AFURE,1 when the main loop has not finished in time for the frame
+hFLMCNT,Frame counter
+FFAC-FFAE,"Copies of the palettes OBP0, OBP1 and BGP"
+FFDF-FFFC,Not variables: constants of the code that look like addresses here
+hBANK_BUF,ROM bank in use
++DE0E-DFFE,"End of the picture slot, saved with the picture: the stack is here, so each saved picture ends with old return addresses"
++FFB6-FFBF,Small routine that sends the sprite table to the screen; it must run from here
+S:00000,"Last picture seen by the sensor, 128 x 128 pixels (256 tiles)"
+S:01000,No picture is stored here. Only the memory tests write it (PROTECT TEST: its last byte; AGING: all of it)
+S:02000,"The 30 picture slots of MOVIE TEST and GALLERY, 4,096 bytes each. The memory tests write over them too"

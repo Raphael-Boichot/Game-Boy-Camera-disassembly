@@ -223,9 +223,26 @@ static void q_callers(uint32_t*c2,uint32_t*c3){ int level=0; *c2=0; *c3=0;
   for(int k=0;k<8&&level<2;k++){ uint16_t a=g.sp+2*k; uint16_t w=rd(a)|(rd(a+1)<<8);
     if(w<3||w>=0x8000) continue; uint8_t bk=(w-3<0x4000)?0:(g.rombank&0x3F); uint8_t opc=rom_at_bank(w-3,bk);
     if(opc==0xCD||opc==0xC4||opc==0xCC||opc==0xD4||opc==0xDC){ uint32_t v=0x80000000u|((uint32_t)bk<<16)|(w-3); if(level==0) *c2=v; else *c3=v; level++; } } }
+#ifdef RAMLOG
+/* RAM access log (tools/ram_touch.py builds the core with -DRAMLOG; the default build has none of it): for every byte of SRAM (0-$1FFFF), WRAM ($20000 on)
+   and HRAM ($22000 on), the first reading instruction and the first six different writing instructions seen in organic runs, 0x80000000 | bank<<16 | PC.
+   Added at exit to the file named by GBCAM_RAMLOG. */
+#define RL_N 0x22080
+static uint32_t rl_r[RL_N], rl_w[6][RL_N];
+static int rl_idx(uint16_t a,int w){ if(a>=0xA000&&a<0xC000) return (g.rambank<0x10&&(!w||g.ramen==0x0A))?(int)(((g.rambank&0xF)<<13)|(a-0xA000)):-1;
+  if(a>=0xC000&&a<0xE000) return 0x20000+(a-0xC000); if(a>=0xFF80&&a<0xFFFF) return 0x22000+(a-0xFF80); return -1; }
+static void rl_read(uint16_t a){ int i; if(a<0xA000||!organic||(i=rl_idx(a,0))<0) return; if(!rl_r[i]) rl_r[i]=0x80000000u|cur_fetch_pc_bank; }
+static void rl_write(uint16_t a){ int i; if(a<0xA000||!organic||(i=rl_idx(a,1))<0) return; uint32_t v=0x80000000u|cur_fetch_pc_bank;
+  for(int k=0;k<6;k++){ if(rl_w[k][i]==v) return; if(!rl_w[k][i]){ rl_w[k][i]=v; return; } } }
+static void __attribute__((destructor)) rl_dump(void){ const char*e=getenv("GBCAM_RAMLOG"); if(!e||!*e) return; FILE*f=fopen(e,"ab"); if(!f) return;
+  fwrite(rl_r,1,sizeof rl_r,f); fwrite(rl_w,1,sizeof rl_w,f); fclose(f); }
+#endif
 /* data read of ROM: record coverage */
 static uint8_t rdd(uint16_t a){
   last_rd=a;
+#ifdef RAMLOG
+  rl_read(a);
+#endif
   if(a>=0xC000 && a<0xFFFF && q_n>=0 && in_q()){ uint16_t i=(a>=0xFF80)?(0x3F80+(a-0xFF80)):((a-0xC000)&0x1FFF); if(qwr[i]){ q_org=qwr[i]; q_org2=qwr2[i]; q_org3=qwr3[i]; } }
   if(a<0x8000){ uint32_t o2=romoff(a); if(!cov_rch1[o2] && rch_on()){ cov_rch1[o2]=0x80000000u|cur_fetch_pc_bank; q_callers(&cov_rch2[o2],&cov_rch3[o2]); } }
   if(a<0x8000 && q_org && in_q()){ uint32_t o=romoff(a); if(!cov_qsite[o]){ cov_qsite[o]=q_org; cov_qsite2[o]=q_org2; cov_qsite3[o]=q_org3; } }
@@ -269,6 +286,9 @@ static void wr_io(uint8_t o, uint8_t v){
 static int in_q(void);
 static void cam_log_capture(void);
 static void wr(uint16_t a, uint8_t v){
+#ifdef RAMLOG
+  rl_write(a);
+#endif
   if(a>=0xC000 && a<0xFFFF && !(a>=0xE000&&a<0xFF80) && !in_q()){ uint16_t i=(a>=0xFF80)?(0x3F80+(a-0xFF80)):(a-0xC000); if(q_n){ qwr[i]=0x80000000u|cur_fetch_pc_bank; q_callers(&qwr2[i],&qwr3[i]); } }
   if(a<0x2000){ g.ramen=v; return; }
   if(a<0x4000){ uint8_t old=g.rombank; g.rombank=v&0x3F; bsel_add(((cur_fetch_pc_bank>>16)<<24)|((cur_fetch_pc_bank&0xFFFF)<<8)|(v&0x3F),old,g.sp); return; }

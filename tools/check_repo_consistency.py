@@ -58,6 +58,7 @@ What it checks (each line of the report is one check)
   anchors    every link to a heading in the Markdown files reaches a heading that exists (tools/doc_anchors.py; --fix repairs docs/index.md)
   texts      (with the ROMs) tools/text_check.py: every text decoded from character codes (Album B names and comments, the text tables of the trees, the prototype's screen texts) equals
              what that ROM's own table gives, and the docs §16.27 table quotes them as decoded
+  ramtables  docs/ram_tables_*.md are what tools/ram_tables.py writes: every byte of the RAM in a row, the three retail ROMs alike, no touched byte in the "never touched" lists
   sramck     (with the four ROMs) boot_faults.csv equals a fresh run of tools/sram_checksum_boot_test.py (docs §23)
   facts      every figure tagged <!--f:KEY--> in README.md, ROADMAP.md, the four ROM pages of docs/ and roms/*/README.md equals what tools/facts.py computes from the files (and the
              current figures of the roadmap's status tables carry a tag); every ROM with never-run code gives each piece a verdict
@@ -182,6 +183,9 @@ for _t, _f, _r, _sym in (('jp', 'jp_rev_a', A.rom, 'pocketcamera_jp.sym'), ('us'
         shutil.rmtree(_tmp, ignore_errors=True)
     _m = subprocess.run([sys.executable, 'tools/sram_map.py', '--tag', _t, '--check'], capture_output=True, text=True, cwd=ROOT)
     (ok if not _m.returncode else bad)('sram', (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-300:])
+# the readable memory tables (tools/ram_tables.py)
+_m = subprocess.run([sys.executable, 'tools/ram_tables.py', '--check'], capture_output=True, text=True, cwd=ROOT)
+(ok if not _m.returncode else bad)('ramtables', (_m.stdout or _m.stderr).strip().replace('\n', ' / ')[-300:])
 # the WRAM summary and INDEX.md of the ported builds (tools/port_wram_index.py)
 for _t in ('us', 'gold'):
     _m = subprocess.run([sys.executable, 'tools/port_wram_index.py', '--tag', _t, '--check'], capture_output=True, text=True, cwd=ROOT)

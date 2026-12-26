@@ -2,6 +2,8 @@
 
 ## 2. WRAM / HRAM map (`0xC000-0xDFFF`, `0xFE00-0xFFFF`) — the consolidated, byte-level map
 
+To look up an address, start with the [memory tables](ram_tables_retail.md): one line per variable, in plain words. This section holds the evidence behind them.
+
 *Rebuilt from a recursive-descent trace of the ROM.*
 
 ### 2.0 Conventions, method and legend
@@ -1314,7 +1316,7 @@ The first list gives facts that cross several of the tables above. The second gi
 
 **Limits and meanings, from the code and from measurements (C)**
 
-* **Stack depth.** The stack starts at `0xDFFE` and never went below `0xDFA9` (86 bytes) in 10,619 recorded paths replayed in the core, in prints, in a photo exchange and in the final states of the BGB runs. Nothing uses the 425 bytes of `0xDE00-0xDFA8` under it.
+* **Stack depth.** The stack starts at `0xDFFE` and never went below `0xDFA7` (88 bytes) in the recorded paths replayed in the core (`roms/jp_rev_a/wram/ram_touch_jp.csv`), in prints, in photo exchanges and in the final states of the BGB runs. Nothing uses the 423 bytes of `0xDE00-0xDFA6` under it.
 * **Extent of three buffers.**
   * Credits scroll buffer `0xC018`: the staff roll fills rows 0 to 10 (`0xC018-0xC177`, core run of the whole roll). The row index can address 30 rows (`0x3C0` bytes).
   * Motion paths `0xCE00` of bank 7: 255, 224, 164, 234 and 215 points for the four waves and the boss (the five lists decoded). The longest, the game menu's, ends at `0xCFFD`.

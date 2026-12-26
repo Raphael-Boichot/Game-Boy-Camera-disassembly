@@ -25,6 +25,7 @@ MD5 `19b50a5f67ef4f0d015e7d813370756e` as dumped (`1d8097de3497db8b182bcd2a984b6
 | `assets/` | copy sites, the unused tables (`unused_proto.csv`, `never_reached_proto.csv`), the text sections, PC-memory strings, the download streams, the two arrays, the TCRF source ranges, the reconstructed pictures |
 | `screens/` | BGB captures of the screens, the forced maps, the old title screens, the arrays drawn |
 | `wram/`, `sram/`, `intake/` | RAM access tables; L0 header, per-bank comparison, round trip |
+| [memory tables](../../docs/ram_tables_debagame.md) | every byte of the save and of the work memory, by address, in plain words |
 
 Pipelines and commands: [`SETUP.md`](../../SETUP.md) (the prototype items); `tools/regen.py --proto` reruns them. Engine notes: the docstring of `tools/proto_trace.py`.
 

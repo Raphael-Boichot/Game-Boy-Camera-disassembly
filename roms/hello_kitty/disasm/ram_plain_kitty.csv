@@ -1,0 +1,193 @@
+key,plain
+wCardPhotos,"The three photos of the name card, 35 tiles each ($C230, $C460, $C690), as in the save"
+wBlitPatchList,List of pixels to change when a stamp is put on a photo
+wLinkSenderGender,"Last byte of the exchange buffer: boy or girl, sent by the other camera"
+wSnd_Init_D000,"Sound: written when the sound is switched on, never read by name"
+wSlotTagOwnerCopy_D100,"Same place, read as the owner of a photo by the code shared with the Japanese ROM"
+D380-D381,"Printing: number of fruits to catch for the page, and its companion"
+wMode06_State00_D3A2,Printing: 1 for a wild frame
+D3F4-D3F7,"Printing: address and bank of the pictures sent band by band, and the band counter"
+wMode06_State24_D3F9,Printing: working byte of the print states
+wMode06_State24_D3FC,Printing: options of the current job (one bit asks for the album page)
+wMode0B_State04_D400,"Part of the photo kept aside while a photo is chosen, cropped or printed"
+wMode14_State01_D801,Message screen: step of the message
+wMode14_State01_D810,"Text and tile column being prepared (message screen, name card, puzzle time bar)"
+wOamUsedEnd,Number of bytes used in the sprite table this frame; the rest is hidden
+wVramQueueCount,Length of the list at $D700 (always 0: the routine that fills it is never called)
+wLcdcShadow,"Copy of the LCDC register, sent at each frame"
+wBgpShadow,"Copy of the background palette BGP, sent at each frame"
+wObp0Shadow,"Copy of the sprite palette OBP0, sent at each frame"
+wObp1Shadow,"Copy of the sprite palette OBP1, sent at each frame"
+wScxShadow,Copy of the horizontal scroll SCX
+wScyShadow,Copy of the vertical scroll SCY
+wWxShadow,"Copy of the window position WX, minus 7"
+wWyShadow,Copy of the window position WY
+wLycShadow,Screen line of the first split (LYC)
+wStatShadow,Copy of the STAT register
+wFadeLevel,"Fade in or out: running level of the three palettes, two bytes each"
+wBoot_D895,1 after a soft reset (A + B + SELECT + START): the start-up key checks are skipped
+wMode06_State0A_D896,"Busy flags: bit 7 set blocks the soft reset, for example while a photo is being saved"
+wBoot_D8D2,"Sound switch: a value other than 0 would mute the sound, but nothing writes it"
+wMode06_State0E_D8D3,Printing: bit 7 tells that the frame has finished sliding
+wFadeRunning,1 while the screen fades
+wKeyRepeatDelay,Frames before a held key repeats for the first time
+wKeyRepeatPeriod,Frames between two repeats of a held key
+wKeysHeld,Keys held
+wKeysNew,Keys just pressed
+wKeysNewRepeat,Keys just pressed or repeated
+wKeysPrev,Keys held at the previous frame
+wKeyRepeatCounter,Frames left before the next repeat
+wMode06_State0A_D8DF,"Answer to the last question: bit 0 = A, bit 1 = B, bit 3 = START"
+wObjResult,Answer given by a moving object to the screen that waits for it; the meaning changes with the screen
+wKeyPrompt_TickA_D8E1,Button prompt: blink timer
+wNameCard_MakeIdNumber_D8E2,Name card: frame count that makes the random ID number
+wBoot_D8E3,1 on a Super Game Boy
+wBoot_D8E4,Super Game Boy: flag used to freeze and release its screen
+wFrame_UpdateAll_D8E5,Who uses the serial port: printer or link cable
+D8E6-D8EB,Button prompt: the sounds of its answers
+D8EC-D8F1,"Message screen and Kitt host: message number, text place in the screen memory, character set"
+wReturnModeB,Screen (mode) to go back to after a print error
+wReturnStateB,Step (state) to go back to after a print error
+wMenu07_CursorUpdate_D8F4,"Play menu, scratch card and slide show: cursor"
+D8F5-D8FC,"Last item used in each menu: main menu, option menu, album, play menu, name card, exchange, slide show, camera"
+wLensSel,Camera: lens in use (0-19)
+wTakePhotos_FrameCallback3_D8FE,Camera: cursor in the bar of the settings
+D8FF-D906,Animated frames of the camera and of the Strawberry Channel: image and time left of four animations
+D907-D908,Slide show and menus: values changed with the cursor (interval and order in the slide show)
+D927-D929,"Slide show: interval, time left, last photo shown"
+D92A-D92C,"Strawberry Channel: channel, page, blinking dot"
+D92D-D92E,Camera frame: address of the table of its corner pieces
+wTakePhotos_FrameCallback_D92F,Camera: kind of frame around the live picture
+wUnused_Mode02_State0C_D930,Written when the album opens; read only by code that is never called
+wMode06_State00_D931,"Printing: print frame or wild frame, kept from the album"
+wAlbum_SlotOp6D18_D932,Number of photos in the album
+wMode03_State02_D933,Album: page shown
+wCardBackgroundSel,Name card: background on screen
+wPrintFrame_Next_D935,Printing: frame chosen
+wAlbum_ObjFollowDAA6_D936,Album: frame of the photo shown
+D937-D938,"Numbers on screen: digit being drawn, and ""a digit was already drawn"""
+D939-D93A,Printing: speed of the moving picture
+D93B-D93C,Printing: address of the list of pages to print
+wReturnMode,Screen (mode) to go back to after a detour
+wReturnState,Step (state) to go back to after a detour
+D93F-D940,"Kitts won at the scratch card or at the 15 puzzle, 4 digits"
+D941-D942,Kitt host: address of the next character of the text
+wMode0E_State1E_D943,15 puzzle: 1 when the player gives up
+D944-D948,"Kitt host: address of the text table, line and character on screen"
+wKittsCheckTmp,"Copy of the Kitt counter, used to see whether the player can pay"
+D94C-D94E,Fruit game (while printing): direction and position of Kitty
+wMode06_State23_D94F,Fruit game: fruits caught
+wMode06_State10_D950,Fruit game: fruits still to fall
+wMode06_State10_D951,Fruit game: set when the fruits caught have to be paid in Kitts
+D952-D956,Scratch card: what was found on the scratched spots
+D957-D95F,"Scratch card: prizes, their drawings, the cursor"
+wPuzzleBoard,"15 puzzle: piece in each cell, 15 for the empty one"
+wPuzzleEmptyX,15 puzzle: column of the empty cell
+wPuzzleEmptyY,15 puzzle: row of the empty cell
+D972-D973,15 puzzle: previous column and row of the empty cell
+wPuzzleKind,"15 puzzle: picture used, 0 = drawing, 1 = photo, 2 = live camera"
+D975-D979,"15 puzzle: moving piece, shuffle and scripted keys"
+wPuzzlePicture,15 puzzle: number of the drawing or of the photo
+wScript_LoadCounterD97B,15 puzzle: counter of a repeated animation
+wPuzzleTimeLeft,"15 puzzle: time left, 16 units of 900 frames"
+D97D-D98A,"Name card editor: field, page, cursor, key under the cursor"
+wPrint_LoadItemPicture_D98B,Printing: item whose picture is loaded
+D98C-D992,Album comment: text cursor and keyboard cursor
+D993-D9F8,"Stamps: page, stamp, size, position, and the masks used to draw it on the photo"
+wPhotoTrainItem,Exchange: photo under the cursor
+wPhotoTrainPage,Exchange: page of 8 photos (0-3)
+D9FD-DA01,"Exchange: page asked for, countdown and state of the transfer"
+wTakePhotos_FrameCallback2_DA1E,Camera: brightness chosen by the player
+wTakePhotos_FrameCallback2_DA1F,Camera: contrast chosen by the player (1-16)
+wMode02_State00_DA20,Camera: dither mode
+wSlotTagBorder,Photo tag: frame number
+wCountTaken,Photos taken
+wCountErased,Photos thrown away
+wCountExchanged,Photos exchanged
+wCountPrinted,Photos printed
+wCountReceivedBoy,Photos received from boys
+wCountReceivedGirl,Photos received from girls
+wKitts,"Number of Kitts, the money of the game"
+wCardBackground,Name card: background saved
+wPrintGameRecord,Fruit game: record
+wPuzzleDrawingsDone,15 puzzle: drawings solved (0-5)
+wNameCardMade,$FF when the name card has been made
+wIdCard,"Owner of the camera: ID number, name, gender and blood type, birth date"
+DAEE-DC5D,Moving objects on screen: 16 records of 23 bytes
+DC5E-DC60,"Moving objects: address of the one being run, and the ""all frozen"" flag"
+DC61-DC66,Moving objects: three addresses set by their scripts for the menus
+DC67-DCDE,Background scripts: their slots
+DCDF-DCE0,Background scripts: address of the one being run
+wPrn_SendData_Abort_DD3C,Printer: the packet was given up
+wFrame_UpdateAll_DD40,Printer: poll it at each frame
+DF95-DFFF,"Stack, growing downwards from $DFFF"
+FF88-FF89,2:1 photo reduction: rows left
+hSram_Format_FF8C,Bank of the save memory in use
+hMode,Screen being shown (mode)
+hState,Step of that screen (state)
+hMode_Set_FF8F,Previous screen (mode); no instruction reads it
+hMode06_State03_FF90,"Previous step (state), to come back to"
+hMenuMode,Screen (mode) that the chosen menu item opens
+hMenuState,Step (state) that the chosen menu item opens
+FF97-FF99,Routine called by the serial interrupt: address and bank
+hFrame_UpdateAll_FF9A,"Sound asked for by the screen, played at the end of the frame"
+hVBlankDone,1 when a frame has ended
+FF9E-FFA0,Data copies: source bank and size
+FFA3-FFA7,Routines called at the screen splits
+FFAE-FFB2,Used only by a routine that is never called
+hCam_ORegister_SAR_Search_FFBB,Offset search of the calibration: current step
+FFC3-FFCA,Moving objects: addresses and position of the one being run
+hObject_RunAll_FFD0,"Moving objects: ""do not draw this one"" flag"
+FFD1-FFD4,Menus and objects: scratch for positions
+FFD7-FFD9,Menus and objects: scratch
+FFDA-FFEC,Background scripts: registers of the one being run
+FFF0-FFF9,Not variables: constants of the code that look like addresses here (speeds)
+hGfx_00_1DAB_Mode12_SlideShow_State00_FFFA,Not a variable: a constant of the code that looks like an address
+hBoot_FFFE,Not a variable: first value of the stack pointer before the boot sets its own
++D100-D37F,"Printing: one strip of the picture being printed, 160 x 16 pixels (the format of a printer band)"
++D500-D5FF,Second half of the same photo part
++D6A0-D6FF,"Rest of the page of the sprite table: written as if there were more sprites, never sent to the screen"
++DA82-DA84,Photo tag: 3 zero bytes
++FF80-FF87,Small routine that sends the sprite table to the screen; it must run from here
++FFD5-FFD6,Moving objects: two more bytes of the record of the one being run
++FFED-FFED,Background scripts: one more register of the one being run
+S:00000,"Last picture seen by the sensor, 128 x 128 pixels (256 tiles)"
+S:01000,"Counter: photos taken (4 digits, low byte first)"
+S:01002,Counter: photos thrown away
+S:01004,Counter: photos exchanged
+S:01006,Counter: photos printed
+S:01008,Counter: photos received from boys (2 digits)
+S:01009,Counter: photos received from girls (2 digits)
+S:0100A,"Number of Kitts, the money of the game (6 digits, low byte first)"
+S:0100D,Print intensity
+S:0100E,Name card: background
+S:0100F,Fruit game: record
+S:01010,15 puzzle: drawings solved (0-5)
+S:01011,`$FF` when the name card has been made
+S:01012,"The word ""Magic"", without any checksum: this block is not protected"
+S:01017,Free: only the complete format of the save writes it
+S:011B2,"Photo number of each of the 30 slots, minus 1 (`$FF` = free slot)"
+S:011D0,"The word ""Magic"""
+S:011D5,Checksum of `$011B2-0x011D4`
+S:011D7,"Echo: second copy of `$011B2-0x011D6`, written but never read back"
+S:011FC,"Name card: first photo, 40 x 56 pixels (35 tiles)"
+S:0142C,Name card: second photo
+S:0165C,Name card: third photo
+S:0188C,Free: only the complete format of the save writes it
+S:02000,"Photo, 128 x 112 pixels (224 tiles)"
+S:02E00,"Thumbnail, 32 x 32 pixels (16 tiles)"
+S:02F00,"Photo tag, same fields as on the Game Boy Camera: author, comment, copy flag, checksum of the photo, border"
+S:02F55,"The word ""Magic"""
+S:02F5A,Checksum of `$02F00-0x02F59`
+S:02F5C,"Echo: second copy of `$02F00-0x02F5B`, written but never read back"
+S:02FB8,"**Slot 1 only.** Owner of the camera: ID number, name, gender and blood type, birth date"
+S:02FCA,"**Slot 1 only.** The word ""Magic"""
+S:02FCF,**Slot 1 only.** Checksum of `$02FB8-0x02FCE`
+S:02FD1,"**Slot 1 only.** Echo of the owner, 12 bytes longer than the original, never read back"
+S:02FF6,End of the slot: only the complete format of the save writes it
+S:02FFF,"**Slot 1 only.** Seed of the random numbers, changed at each power-on"
+S:04FF0,**Slot 3 only.** Two factory bytes (`1B 13`)
+S:04FF2,"**Slot 3 only.** Calibration of the sensor: 12 bytes, then 2 checksum bytes"
+S:11FF2,**Slot 16 only.** Echo: second copy of the calibration `$04FF2-0x04FFF`
++D004-D006,"Sound driver: digits 1 to 3 of the jingle, read by the sound driver but never written: always 0"
++DAED-DAED,"First byte after the owner record: the routine that blanks the zeros of the birth date runs 4 bytes too far, up to 0xDAF0"

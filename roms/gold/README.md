@@ -2,6 +2,8 @@
 
 MD5 `b2999cfb6dacb439f501a71f30f91762`. The international ROM with modified assets.
 
+Memory, byte by byte, in plain words: [memory tables](../../docs/ram_tables_retail.md) (the same as the Japanese and international ROMs).
+
 ## Levels
 
 | Level | Status | Evidence |

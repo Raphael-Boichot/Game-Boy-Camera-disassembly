@@ -3,7 +3,7 @@ import ctypes as C, numpy as np, os
 import sys, platform
 HERE = os.path.dirname(os.path.abspath(__file__))
 _lib = {'Windows': 'gbcov.dll', 'Darwin': 'libgbcov.dylib'}.get(platform.system(), 'libgbcov.so')
-L = C.CDLL(os.path.join(HERE, _lib))
+L = C.CDLL(os.environ.get('GBCAM_CORE') or os.path.join(HERE, _lib))   # GBCAM_CORE: another build of the core (tools/ram_touch.py)
 L.gb_state_size.restype = C.c_size_t
 L.gb_load_rom.argtypes = [C.c_char_p]; L.gb_load_rom.restype = C.c_int
 L.gb_reset.argtypes = [C.c_char_p, C.c_size_t]
