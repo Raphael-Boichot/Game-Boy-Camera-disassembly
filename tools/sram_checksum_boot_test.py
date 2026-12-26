@@ -8,7 +8,9 @@ the ROM boots to its title screen with no key, and the SRAM is compared with the
 every case; --bgb runs the Japanese cases in BGB too (BGB_DIR) and fails if one outcome differs from the core's.
 Faults: main = one byte of the first copy changed; echo = one byte of the second copy; both = one byte in each;
   signature = one letter of "Magic" changed in both copies, the checksums recomputed; differ = both copies valid, with different data;
-  swap = two unequal data bytes exchanged in both copies, the checksums left alone (sum and XOR do not depend on the order).
+  swap = two unequal data bytes exchanged in both copies, the checksums left alone (sum and XOR do not depend on the order);
+  late = one byte of the first copy changed, one letter of "Magic" changed in the second and its checksum recomputed; late, boot 2 = the same save
+  after a second power-on (the first one copies the bad "Magic" over the good one, docs §23.8).
 Outcome of each copy: kept (the bytes put in the save), = main / = echo (rebuilt from the other copy), reset (the default block).
 Writes roms/jp_rev_a/experiments/sram_checksums/boot_faults.csv; --check compares it.
 """
@@ -53,13 +55,14 @@ def fault(sv, blk, kind):
     if kind in ('echo', 'both'): s[b + 2] ^= 0x20
     if kind == 'signature':
         for o in (a, b): s[o + n - 1] ^= 1; sign(s, o, n)
+    if kind.startswith('late'): s[a + 1] ^= 0x10; s[b + n - 1] ^= 1; sign(s, b, n)
     if kind == 'differ': s[b + 1] ^= 0x10; sign(s, b, n, cal)
     if kind == 'swap':
         for o in (a, b):
             i, j = next((i, i + 1) for i in range(n - 6) if s[o + i] != s[o + i + 1]); s[o + i], s[o + j] = s[o + j], s[o + i]
     return s
-KINDS = ('none', 'main', 'echo', 'both', 'signature', 'differ', 'swap')
-def cases(blocks): return [('none', 'none')] + [(b, k) for b in blocks for k in KINDS[1:] if not (b == 'calibration' and k == 'signature')]
+KINDS = ('none', 'main', 'echo', 'both', 'signature', 'differ', 'swap', 'late', 'late, boot 2')
+def cases(blocks): return [('none', 'none')] + [(b, k) for b in blocks for k in KINDS[1:] if not (b == 'calibration' and k in ('signature', 'late', 'late, boot 2'))]
 
 def outcome(blocks, name, put, got, blank, wram_vec):
     '''(first copy, second copy, what else changed) after the boot'''
@@ -99,6 +102,7 @@ def worker(tag, rom, bgb):
     if not bgb:
         for b, k in cases(blocks):
             put = base if b == 'none' else fault(base, blocks[b], k); got, v = core(put)
+            if k.endswith('boot 2'): got, v = core(got)
             w.writerow([tag, b, k] + outcome(blocks, b, put, got, blank, v))
         if kitty:                                                          # the counters: signature only
             for k, off in (('data', 0x1002), ('signature', 0x1016)):
@@ -111,6 +115,8 @@ def worker(tag, rom, bgb):
         for i, (b, k) in enumerate(cases(blocks)):
             put = base if b == 'none' else fault(base, blocks[b], k); p = os.path.join(d, 'c%d_in.sav' % i); open(p, 'wb').write(put)
             st = bgb_run.run(rom, p, os.path.join(d, 'c%d' % i), [], free=FRAMES - 250)['st']
+            if k.endswith('boot 2'):
+                open(p, 'wb').write(st['SRAM'][:0x20000]); st = bgb_run.run(rom, p, os.path.join(d, 'c%db' % i), [], free=FRAMES - 250)['st']
             w.writerow([tag, b, k] + outcome(blocks, b, put, bytearray(st['SRAM'][:0x20000]), blank, bytes(st['WRAM'][vec - 0xC000:vec - 0xC000 + 12])))
 
 if __name__ == '__main__':

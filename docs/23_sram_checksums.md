@@ -73,6 +73,7 @@ The camera checks the blocks **at power-on and after a soft reset only**, never 
 | bad | bad | the block is reset | default vector; nothing is written |
 
 * `Magic` missing from **both** copies also means a reset, even when the checksums are right.
+* `Magic` present in **one** copy is enough. This leaves a hole: a loss that shows only one boot later (§23.8).
 * The game itself reads only the first copy. The echo serves the power-on check alone.
 * When the game saves something, it writes both copies and computes both checksums again.
 
@@ -119,9 +120,7 @@ The camera checks the blocks **at power-on and after a soft reset only**, never 
 
 **To edit a protected block by hand:** change the data, keep `Magic`, compute the two bytes, write them after the block, then copy the whole block (data, `Magic`, checksum) over the echo. If you skip the last step, the camera still takes your first copy, but the spare holds the old data and comes back if the first copy is damaged. For the calibration vector never skip it: two different copies mean that neither is used.
 
-**The test.** `tools/sram_checksum_boot_test.py` fills a save, puts one fault in one block, boots the ROM and compares the SRAM before and after. The faults: one byte wrong in the first copy, in the echo, in both; `Magic` damaged in both; two valid but different copies; two bytes exchanged. The result for the four ROMs is [`boot_faults.csv`](../roms/jp_rev_a/experiments/sram_checksums/boot_faults.csv). BGB gives the same outcome as the core on all the Japanese cases.
-
-**Random damage.** §8, ["Booting damaged saves"](08_boot_factory_calibration_and_sanity_check.md#booting-damaged-saves), boots thousands of randomly damaged saves in BGB and counts those that do not reach the title screen.
+**The test.** `tools/sram_checksum_boot_test.py` fills a save, puts one fault in one block, boots the ROM and compares the SRAM before and after. The faults: one byte wrong in the first copy, in the echo, in both; `Magic` damaged in both; two valid but different copies; two bytes exchanged; the late loss of §23.8. The result for the four ROMs is [`boot_faults.csv`](../roms/jp_rev_a/experiments/sram_checksums/boot_faults.csv). BGB gives the same outcome as the core on all the Japanese cases.
 
 **The code.**
 
@@ -133,3 +132,28 @@ The camera checks the blocks **at power-on and after a soft reset only**, never 
 | photo checksum | `Sram_ComputeImageChecksums` `02:4005` | `01:4771` |
 
 All four are at the same addresses, with the same code, in the international and Gold ROMs. The same rules seen in 33 real saves are in §11.1.
+
+### 23.8 How well it holds: 6,000 damaged saves
+
+**Can a damaged save stop the camera from starting?** 6,000 saves were damaged at random and booted in BGB on the Japanese ROM: 500 for each of 12 kinds of damage, with right or wrong checksums (C, BGB; the full table is in [§8](08_boot_factory_calibration_and_sanity_check.md#booting-damaged-saves)).
+
+| Result | Saves |
+|---|---:|
+| title screen at the first power-on | 5,798 |
+| factory calibration first, title screen at the next power-on | 202 |
+| never reaches the title screen | 0 |
+
+* **The 202** have twelve `0xAA` in both copies of the calibration vector, the special value of §23.4. They all come from saves that were shifted or shuffled. The share depends on the kinds of damage chosen: it is not a failure rate of real cameras.
+* **Repairs take time.** The check lasts 0.11 s on a sound save and 1.4 s at worst, mostly spent clearing photo slots.
+
+**The late loss: a photo erased one power-on later (C, code, core and BGB).** The check looks for `Magic` in either copy, then trusts any copy whose checksum is right, without asking whether *that* copy has `Magic`.
+
+| Step | First copy | Echo |
+|---|---|---|
+| the damage | `Magic` good, checksum wrong | `Magic` damaged, checksum still right |
+| first power-on | rebuilt from the echo, so its `Magic` is now damaged too | unchanged |
+| second power-on | no `Magic` in either copy: **reset** | **reset** |
+
+After the first power-on the photo is still in the album. At the second one its slot is filled with zeros. The vector, the settings and the owner are lost the same way. The Japanese, international and Gold ROMs all do this; Hello Kitty resets the block at the first power-on, because it reads the first copy only.
+
+It takes bad luck: at least two changed bits must cancel in both the sum and the XOR. It happened in 5 of the 6,000 saves, all with more than 2,000 flipped bits. **If a save editor or a repair tool finds a copy with a right checksum and a damaged `Magic`, it should write `Magic` again and recompute the checksum before the next power-on.**

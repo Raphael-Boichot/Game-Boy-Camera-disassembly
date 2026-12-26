@@ -202,6 +202,7 @@ The project notes (formerly one README) are split into one file per section; the
 | 23.5 | &nbsp;&nbsp;[What has no checksum](23_sram_checksums.md#235-what-has-no-checksum) | `23_sram_checksums.md` |
 | 23.6 | &nbsp;&nbsp;[The two prototypes](23_sram_checksums.md#236-the-two-prototypes) | `23_sram_checksums.md` |
 | 23.7 | &nbsp;&nbsp;[Editing a save, and how this page was checked](23_sram_checksums.md#237-editing-a-save-and-how-this-page-was-checked) | `23_sram_checksums.md` |
+| 23.8 | &nbsp;&nbsp;[How well it holds: 6,000 damaged saves](23_sram_checksums.md#238-how-well-it-holds-6000-damaged-saves) | `23_sram_checksums.md` |
 | 20 | [TCRF's regional differences, item by item against the ROMs](20_tcrf_regional_differences.md#20-tcrfs-regional-differences-item-by-item-against-the-roms) | `20_tcrf_regional_differences.md` |
 | 21 | [The project against Pan Docs](21_pandocs_crosscheck.md#21-the-project-against-pan-docs) | `21_pandocs_crosscheck.md` |
 | 21.1 | &nbsp;&nbsp;[Agreement (A)](21_pandocs_crosscheck.md#211-agreement-a) | `21_pandocs_crosscheck.md` |
