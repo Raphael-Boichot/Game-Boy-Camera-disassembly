@@ -121,6 +121,8 @@ The camera checks the blocks **at power-on and after a soft reset only**, never 
 
 **The test.** `tools/sram_checksum_boot_test.py` fills a save, puts one fault in one block, boots the ROM and compares the SRAM before and after. The faults: one byte wrong in the first copy, in the echo, in both; `Magic` damaged in both; two valid but different copies; two bytes exchanged. The result for the four ROMs is [`boot_faults.csv`](../roms/jp_rev_a/experiments/sram_checksums/boot_faults.csv). BGB gives the same outcome as the core on all the Japanese cases.
 
+**Random damage.** §8, ["Booting damaged saves"](08_boot_factory_calibration_and_sanity_check.md#booting-damaged-saves), boots thousands of randomly damaged saves in BGB and counts those that do not reach the title screen.
+
 **The code.**
 
 | What | Japanese ROM | Hello Kitty |

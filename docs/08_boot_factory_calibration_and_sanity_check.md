@@ -44,6 +44,43 @@ So it is a **sanity check of the stored calibration**: the sensor measured now, 
 
 **With a factory-fresh save, in the core (C for the bytes and the rule, I for the sensor model's readings; `tools/jp/calib_screens_core.py`, the README figure).** A factory-fresh save as it is (tolerance `1B 13`, stored GAIN8 / GAINA `78` / `6A`), lens covered: the model reads `7C` / `6A`, differences `-04` / `+00`, **OK**. The same save with the vector of `CE10245109`'s calibration in intense light (stored `BD` / `B3`): differences `+41` / `+49`, beyond `1B` / `13`, **NG**. In light (22 lx at the sensor face, a room at 300 lx under incandescent light) the factory save itself fails: the verdict comes after about 2,600 frames instead of about 875 in the dark, and it is **NG**, which agrees with the check being made lens covered. The sensor model replaces the tests on real cameras.
 
+### Booting damaged saves
+
+**Question.** Can a damaged save stop the Japanese ROM before its title screen?
+
+**Answer (C, BGB).** 6,000 damaged saves were booted. **202 did not reach the title screen at the first power-on, and none was left stuck for good.** These 202 are exactly the saves whose two calibration vectors were both twelve `0xAA`. The ROM takes that for a new camera and runs the factory calibration (above). After a power cycle, all 202 reached the title. No other damage stopped the boot, with right or wrong checksums. All 5,798 other saves also went on to the main menu after Start.
+
+| Damage (500 saves each) | Title at the first power-on | Factory calibration first | Save check, ms | Title after, s |
+|---|---:|---:|---:|---:|
+| the 128 KB random, no valid checksum | 500 | 0 | 1,313 | 7.7 |
+| the 128 KB random, right checksums everywhere | 500 | 0 | 114-115 | 6.5-7.1 |
+| the same, the two copies of each block different | 500 | 0 | 114-115 | 6.5 |
+| one copy bad, in 1 to 34 blocks | 500 | 0 | 111-141 | 8.4 |
+| both copies bad, in 1 to 34 blocks | 500 | 0 | 111-1,415 | 8.4-9.7 |
+| `Magic` damaged in both copies, 1 to 33 blocks | 500 | 0 | 111-1,315 | 8.4-9.6 |
+| each block in its own state (intact, bad, random with right checksums, copies that differ) | 500 | 0 | 125-589 | 8.4-9.3 |
+| 1 to 100,000 single bits flipped | 500 | 0 | 111-1,412 | 7.7-10.0 |
+| one run of 16 bytes to 64 KB overwritten | 500 | 0 | 111-751 | 6.5-9.0 |
+| the calibration record only | 500 | 0 | 111 | 8.4-9.1 |
+| 4 KB pages filled with a pattern | 500 | 0 | 670-1,313 | 7.1-9.5 |
+| the save shifted, or its 4 KB pages shuffled | 298 | 202 | 111-1,320 | 6.6-8.4 |
+| **Total** | **5,798** | **202** | 111-1,415 | 6.5-10.0 |
+
+* **Why the shifted saves meet it.** The unused end of a photo slot is `0xAA` on a camera that never lost its battery. A shift or a shuffle can bring these bytes to both places of the calibration vector.
+* **Wrong checksums do take longer.** The check of a sound save takes 0.11 s. Rebuilding a copy adds little; resetting a block costs more, because a bad photo tag clears the whole slot. The worst case was 1.4 s. The rest of the difference in the last column is the second copyright screen, shown only with the CoroCoro tag (§16.12).
+* **Why nothing hangs.** The save check goes once through each block. The boot measurement is bounded too, whatever the vector says: at most three gains are tried, then five offset searches of a limited number of captures (§18.4).
+
+**One late effect: a photo lost at the second power-on (C, code and BGB).** The ROM asks for `Magic` in one copy only, then trusts any copy whose checksum is right. Two changed bits can cancel in both the sum and the XOR. An echo with a damaged `Magic` and a right checksum is then accepted and copied over the bad first copy. The photo is still there after this boot, but no copy has `Magic` any more, so the next boot clears the slot. It happened in 5 of the 6,000 saves, all with 2,342 to 4,903 flipped bits. Two of them were booted twice more, and both lost the photo that way.
+
+**How it was done.** `tools/jp/bgb_boot_fuzz.py` damages a synthetic save (30 photos, no real one) and boots it in BGB at full speed.
+
+* Execution watchpoints log the emulated time of each stage. A run stops as soon as it reaches the main menu or the end of the factory calibration, so a slow boot is never cut short.
+* A save counts as stopped only after 120 emulated seconds, twelve times the slowest boot seen. No save came to that limit.
+* BGB's sensor picture is fake. The three kinds that change the calibration vector with right checksums (1,500 saves) were therefore booted again in the project's core with the sensor model, at four lights from a covered lens to 10,000 lx. All 6,000 of these boots reached the title.
+* Not covered: the Super Game Boy, the other ROMs, and a battery that fails while the camera runs.
+
+One row per save: [`bgb_results.csv`](../roms/jp_rev_a/experiments/boot_fuzz/bgb_results.csv), [`bgb_summary.csv`](../roms/jp_rev_a/experiments/boot_fuzz/bgb_summary.csv) and [`core_sensor_model.csv`](../roms/jp_rev_a/experiments/boot_fuzz/core_sensor_model.csv). Family, index and seed rebuild the same save. The rules of each block are in §23.
+
 ### Second hidden combo (Select+Start+Up) — RESOLVED: "erase ALL photos?" shortcut in the *erase* album
 
 **Short answer.** Select+Start+Up is a hidden shortcut that exists **only on the "erase a photo"

@@ -229,7 +229,7 @@ For each block the ROM checks `Magic` (primary or echo), then the checksums of b
 | Situation | Action |
 |---|---|
 | both copies good, equal | nothing |
-| both good but different | **primary wins**, echo overwritten (Boichot's "first occurrence has priority") |
+| both good but different | **nothing at boot**: the four validators test each copy on its own and never compare the two, so the echo stays as it is (C, code and BGB, §8). The game reads the primary (Boichot's "first occurrence has priority"), and a vector write rebuilds both copies from RAM; a tag writer patches its field in each copy, so the rest of a tag can stay different (§3.3) |
 | one good, one bad | the good copy is copied over the bad one |
 | both bad (or no Magic) | **that block only** is reset: slot → formatted and marked erased; settings → defaults; vector → all `FF` (all photos disappear, data stay); owner → all zero |
 
